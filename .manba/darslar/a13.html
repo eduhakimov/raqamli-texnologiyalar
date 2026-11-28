@@ -1,0 +1,455 @@
+<!--meta
+{
+  "lead": "12-ma’ruzada internet va ijtimoiy tarmoqlar sotsiolog uchun axborot manbai ekanini bildingiz. Bugun — amaliyot: aniq bir ijtimoiy muammo bo‘yicha <b>professional qidiruv</b> o‘tkazasiz, topilganlarni «ishonchlilik filtri»dan o‘tkazasiz va tadqiqotga tayyor <b>manbalar reyestri</b>ni tuzasiz. O‘quv qidiruv tizimida 8 ta topshiriq sizni kutmoqda.",
+  "goals": [
+    "sotsiologik muammoni kalit so‘zlar va sinonimlarga aylantirib, qidiruv rejasini tuza olasiz",
+    "qidiruv operatorlaridan (\"…\", -, OR, site:, filetype:, after:) birgalikda foydalanib, kerakli manbalarni aniq topa olasiz",
+    "rasmiy statistika, ochiq ma’lumotlar, ilmiy maqolalar va ijtimoiy tarmoq postlarini farqlab, ularning tadqiqotdagi o‘rnini aniqlay olasiz",
+    "manbaning muallifi, dolzarbligi va ishonchliligini CRAAP mezonlari asosida baholay olasiz",
+    "topilgan raqamli axborotni manbalar reyestriga (jadvalga) tizimlashtira olasiz"
+  ],
+  "z": "Qidirma — top!",
+  "pyto": "Amaliyot qoidasi: har bir qidiruvdan oldin o‘zingizga savol bering — <b>«Menga aynan qanday hujjat kerak: raqammi, fikrmi, qonunmi?»</b>. Javob operatorni o‘zi tanlab beradi."
+}
+-->
+<div class="hook"><b class="q">Google’ga «yoshlar ishsizligi» deb yozsangiz, 2 million natija chiqadi. Qaysi biri sizga kerak?</b><p>Birinchi sahifada — yangilik, blog, referat, reklama va bitta rasmiy jadval aralash. Ko‘pchilik talaba birinchi 3 ta havolani oladi va «manbalar topildi» deydi. Professional sotsiolog esa 5 daqiqada aynan kerakli <b>rasmiy statistika</b>ni, so‘nggi <b>ilmiy maqola</b>ni va jamoatchilik fikrini aks ettiruvchi <b>ijtimoiy tarmoq muhokamalari</b>ni ajratib oladi. Farq — qidiruv texnikasi va tanqidiy baholashda. Bugun aynan shuni mashq qilamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Qidiruv so‘rovi (query)","d":"Qidiruv tizimiga kiritiladigan kalit so‘zlar va operatorlar birikmasi."},
+   {"t":"Qidiruv operatori","d":"Natijalarni aniqlashtiruvchi maxsus belgi yoki buyruq: \"…\", -, OR, site:, filetype:, after:."},
+   {"t":"Birlamchi manba","d":"Ma’lumot birinchi marta e’lon qilingan manba: rasmiy statistika, so‘rov natijalari, qonun matni, respondent posti."},
+   {"t":"Ikkilamchi manba","d":"Birlamchi ma’lumotni qayta hikoya qiluvchi yoki tahlil qiluvchi manba: yangilik maqolasi, referat, sharh."},
+   {"t":"Ochiq ma’lumotlar (open data)","d":"Davlat va tashkilotlar tomonidan erkin foydalanish uchun mashina o‘qiy oladigan formatda (xlsx, csv) e’lon qilingan ma’lumotlar to‘plami."},
+   {"t":"CRAAP testi","d":"Manbani 5 mezon bo‘yicha baholash usuli: dolzarblik (Currency), aloqadorlik (Relevance), muallif obro‘si (Authority), aniqlik (Accuracy), maqsad (Purpose)."},
+   {"t":"Manbalar reyestri","d":"Tadqiqot uchun topilgan manbalarning tartibli jadvali: muallif, sarlavha, yil, havola, turi, ishonchlilik bahosi, asosiy g‘oya."},
+   {"t":"Raqamli iz (digital trace)","d":"Foydalanuvchilarning onlayn faoliyati qoldirgan ma’lumot: postlar, izohlar, layklar, qidiruv so‘rovlari. Sotsiolog uchun «tabiiy» ma’lumot manbai."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">13.1-jadval. Sotsiolog uchun asosiy raqamli manbalar xaritasi</div>
+  <table><thead><tr><th>Manba turi</th><th>Qayerdan izlanadi</th><th>Nima beradi</th><th>Cheklovi</th></tr></thead><tbody>
+    <tr><td>Rasmiy statistika</td><td>stat.uz (rasmiy statistika portali)</td><td>Aholi, bandlik, migratsiya, daromad bo‘yicha raqamlar</td><td>Ba’zi ko‘rsatkichlar kechikib e’lon qilinadi</td></tr>
+    <tr><td>Ochiq ma’lumotlar</td><td>data.egov.uz</td><td>Excel/CSV to‘plamlar — o‘zingiz tahlil qilasiz</td><td>Tavsif va metodologiya ba’zan qisqa</td></tr>
+    <tr><td>Qonunchilik</td><td>lex.uz</td><td>Normativ-huquqiy hujjatlarning amaldagi matni</td><td>Ijtimoiy amaliyotni emas, me’yorni ko‘rsatadi</td></tr>
+    <tr><td>Ilmiy adabiyot</td><td>Google Scholar, ZiyoNET, CyberLeninka, universitet repozitoriylari</td><td>Nazariya, metodika, avvalgi tadqiqotlar</td><td>Ba’zi maqolalar pullik yoki eskirgan</td></tr>
+    <tr><td>OAV va yangiliklar</td><td>Yangilik saytlari</td><td>Hodisalar, ekspert fikrlari</td><td>Ikkilamchi; sarlavhalar bo‘rttirilgan bo‘lishi mumkin</td></tr>
+    <tr><td>Ijtimoiy tarmoqlar</td><td>Telegram kanallari va izohlar, Instagram, YouTube izohlari, Facebook guruhlari</td><td>Jonli jamoatchilik fikri, raqamli izlar, til va kayfiyat</td><td>Reprezentativ emas; botlar, reklama, anonim mualliflar</td></tr>
+  </tbody></table></div>
+  <div class="table-wrap"><div class="cap">13.2-jadval. Qidiruv operatorlari (Google va ko‘p qidiruv tizimlarida)</div>
+  <table><thead><tr><th>Operator</th><th>Misol</th><th>Nima qiladi</th></tr></thead><tbody>
+    <tr><td><code>"…"</code></td><td><code>"yoshlar ishsizligi"</code></td><td>Aynan shu iborani izlaydi</td></tr>
+    <tr><td><code>-</code></td><td><code>kontrakt -reklama</code></td><td>So‘zni natijalardan chiqaradi</td></tr>
+    <tr><td><code>OR</code></td><td><code>migratsiya OR migrant</code></td><td>Ikkisidan biri bo‘lsa yetarli (katta harflarda yoziladi)</td></tr>
+    <tr><td><code>site:</code></td><td><code>site:stat.uz ishsizlik</code></td><td>Faqat ko‘rsatilgan sayt (domen) ichida</td></tr>
+    <tr><td><code>filetype:</code></td><td><code>filetype:pdf hisobot</code></td><td>Faqat ko‘rsatilgan fayl turi (pdf, xlsx, docx…)</td></tr>
+    <tr><td><code>after:</code> / <code>before:</code></td><td><code>migratsiya after:2023</code></td><td>Ko‘rsatilgan sanadan keyin/oldin e’lon qilinganlar</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"<code>site:t.me kontrakt</code> so‘rovi Telegram’dagi ochiq kanal sahifalaridan «kontrakt» so‘zini izlaydi.","a":true,"e":"Telegram ochiq kanallarining veb-sahifalari t.me domenida joylashgan."},
+   {"s":"Yangilik saytidagi maqola rasmiy statistika bilan teng kuchli birlamchi manba hisoblanadi.","a":false,"e":"Yangilik odatda ikkilamchi manba: u statistikani qayta hikoya qiladi. Raqamni asl manbadan tekshiring."},
+   {"s":"Ijtimoiy tarmoq izohlari jamoatchilik kayfiyatini o‘rganish uchun foydali, lekin butun aholini aks ettirmaydi.","a":true,"e":"Ular raqamli iz sifatida qimmatli, ammo reprezentativ namuna emas."},
+   {"s":"<code>OR</code> operatorini kichik harflarda (<code>or</code>) yozish ham bir xil ishlaydi.","a":false,"e":"Google’da OR katta harflarda yoziladi; kichik «or» oddiy so‘z sifatida qabul qilinadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Izlash asoslari" data-sub="13.1-band">
+  <h2>Internet va ijtimoiy tarmoqlardan sotsiologik ma’lumotlarni izlash</h2>
+  <p class="lead-p">Yaxshi qidiruv klaviaturadan emas, <b>qog‘ozdan</b> boshlanadi. Avval muammoni bo‘laklarga ajratasiz, keyin har bir bo‘lak uchun kalit so‘zlar va manba turini tanlaysiz.</p>
+
+  <h3>Namunaviy topshiriq. Muammodan qidiruv rejasigacha</h3>
+  <p><b>Muammo:</b> «Andijon viloyati yoshlari orasida tashqi mehnat migratsiyasining sabablari».</p>
+  <ol class="steps">
+    <li><div class="st-title">Muammoni tushunchalarga ajrating</div><p>Kim? — <i>yoshlar</i>. Qayerda? — <i>Andijon viloyati</i>. Nima? — <i>tashqi mehnat migratsiyasi</i>. Nimani bilmoqchimiz? — <i>sabablar</i>.</p></li>
+    <li><div class="st-title">Har tushunchaga sinonim va shakllar toping</div><p>migratsiya / migrant / xorijga ishga ketish / mehnat muhojirlari; yoshlar / 18–30 yosh / talabalar; sabab / omil / motivatsiya. Rus va ingliz muqobillari: <i>трудовая миграция</i>, <i>labor migration</i>.</p></li>
+    <li><div class="st-title">Har tushuncha uchun manba turini belgilang</div><p>Raqamlar — rasmiy statistika va ochiq ma’lumotlar; sabablar nazariyasi — ilmiy maqolalar; migrantlarning o‘z ovozi — Telegram kanallari va izohlar.</p></li>
+    <li><div class="st-title">So‘rovlarni yozing</div><p><code>site:stat.uz migratsiya</code>, <code>"mehnat migratsiyasi" sabablari filetype:pdf</code>, <code>site:t.me migrant Andijon</code>.</p></li>
+    <li><div class="st-title">Natijalarni yozib boring</div><p>Har bir foydali manbani darhol reyestrga (13.4-band) kiriting — keyin qidirib topish qiyin bo‘ladi.</p></li>
+  </ol>
+
+  <h3>Ijtimoiy tarmoqlarda qidiruvning o‘ziga xosligi</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">✈️ Telegram</h4><ul class="clean"><li>Ilova ichidagi global qidiruv — ochiq kanal va guruhlar nomi bo‘yicha</li><li>Kanal ichida 🔍 — postlar matni bo‘yicha</li><li>Veb-qidiruvda <code>site:t.me</code> — ochiq kanallar sahifalari</li><li>Izohlar (comments) — jamoatchilik reaksiyasining eng boy manbai</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">📸 Instagram, TikTok, YouTube</h4><ul class="clean"><li>Heshteglar: <code>#migrant</code>, <code>#talabahayoti</code></li><li>Joylashuv (geoteg) bo‘yicha postlar</li><li>YouTube: video ostidagi izohlar va «Saralash: eng yangi»</li><li>Ko‘rishlar soni ≠ fikrlar soni: kim izoh yozganiga e’tibor bering</li></ul></div>
+  </div>
+  <div class="callout warn"><span class="ct">Etik chegara</span><p>Faqat <b>ochiq</b> (hamma ko‘ra oladigan) materiallar bilan ishlang. Yopiq guruhlar va shaxsiy yozishmalarga «yashirincha» kirib ma’lumot yig‘ish mumkin emas. Postlardan iqtibos keltirganda foydalanuvchi ismi va rasmini ko‘rsatmang (15–16-ma’ruzalar).</p></div>
+
+  <div class="w-trials" data-title="Sinov ishlari: natijani bashorat qiling"><script type="application/json">
+  [{"t":"Qo‘shtirnoqning kuchi","task":"<p>Ikki so‘rovni solishtiring: <code>yoshlar ishsizligi</code> va <code>\"yoshlar ishsizligi\"</code>.</p>","predict":{"q":"Qaysi biri kamroq natija beradi?","o":["Qo‘shtirnoqsizi","Qo‘shtirnoqlisi","Ikkalasi teng","Qo‘shtirnoqli so‘rov hech narsa topmaydi"],"a":1},"result":"Qo‘shtirnoqli so‘rov ancha kam, lekin aniqroq natija beradi.","why":"Qo‘shtirnoqsiz so‘rov ikki so‘z alohida-alohida uchragan sahifalarni ham topadi (masalan, «yoshlar va ishsizlik»). Qo‘shtirnoq aynan ketma-ketlikni talab qiladi."},
+   {"t":"Minusning xavfi","task":"<p>So‘rov: <code>talabalar ijtimoiy tarmoq -reklama</code></p>","predict":{"q":"Natijalardan qanday sahifalar chiqib ketadi?","o":["«reklama» so‘zi uchragan barcha sahifalar, hatto reklamaning ta’siri haqidagi ilmiy maqolalar ham","Faqat reklama bannerlari","Hech narsa chiqib ketmaydi","Faqat Instagram sahifalari"],"a":0},"result":"«reklama» so‘zi bor har qanday sahifa chiqariladi.","why":"Minus — «o‘tkir pichoq»: u so‘zni ma’nosidan qat’i nazar o‘chiradi. Foydali manbani ham yo‘qotish mumkin, shuning uchun uni ehtiyotkorlik bilan ishlating."},
+   {"t":"site: va domen","task":"<p>So‘rov: <code>site:uz migratsiya</code></p>","predict":{"q":"Nima topiladi?","o":["Faqat .uz domenidagi barcha saytlardan natijalar","Faqat stat.uz","Faqat uz.wikipedia.org","Xato beradi"],"a":0},"result":"Butun .uz domen zonasi bo‘yicha natijalar.","why":"site: operatori to‘liq sayt nomi bilan ham, domen zonasi (.uz, .edu, .gov) bilan ham ishlaydi — mamlakat yoki tashkilot turi bo‘yicha filtr sifatida qulay."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Qidiruv amaliyoti" data-sub="13.2-band">
+  <h2>Belgilangan sotsiologik muammo bo‘yicha internet va ijtimoiy tarmoqlardan tegishli ma’lumotlarni qidirish</h2>
+  <p class="lead-p">Endi qo‘lga olamiz. Quyida <b>o‘quv qidiruv tizimi</b> — 18 ta manbadan iborat kichik «internet». Har bir topshiriqni tanlang, so‘rov yozing, natijalarni ko‘ring va <b>✔ Tekshirish</b>ni bosing. Natija aynan kerakli manbalar to‘plamiga teng bo‘lishi va topshiriqda so‘ralgan operator ishlatilishi kerak.</p>
+  <div class="callout note"><span class="ct">Eslatma</span><p>O‘quv tizimidagi sarlavha va matnlar <b>to‘qima</b>, ular faqat mashq uchun tuzilgan. Domen nomlari esa haqiqiy manbalar qayerda joylashishini o‘rgatish uchun real ko‘rinishda berilgan.</p></div>
+
+  <div class="card a13-qs" id="a13-q1">
+    <style>
+      .a13-qs .a13-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+      .a13-qs select{padding:7px 9px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .86rem var(--f-body);max-width:100%}
+      .a13-qs .a13-task{margin:10px 0;padding:10px 14px;border-radius:12px;background:rgba(var(--accent-rgb),.08);border:1px solid rgba(var(--accent-rgb),.25);font-size:.93rem}
+      .a13-qs .a13-bar{display:flex;gap:8px;align-items:center;border:1px solid var(--line-2);border-radius:99px;padding:6px 8px 6px 16px;background:var(--surface)}
+      .a13-qs .a13-bar input{flex:1;border:0;background:transparent;color:var(--text);font:600 .98rem var(--f-mono);outline:none;min-width:0}
+      .a13-qs .a13-n{font-size:.82rem;color:var(--muted);margin:8px 4px}
+      .a13-qs .a13-r{padding:8px 4px;border-bottom:1px solid var(--line)}
+      .a13-qs .a13-r .u{font-size:.78rem;color:var(--ok);font-family:var(--f-mono)}
+      .a13-qs .a13-r .t{font-weight:700;color:var(--info);font-size:.98rem}
+      .a13-qs .a13-r .s{font-size:.86rem;color:var(--text-2)}
+      .a13-qs .a13-r .f{font:700 .68rem var(--f-mono);padding:1px 6px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);margin-right:6px;text-transform:uppercase}
+      .a13-qs .a13-res{max-height:360px;overflow:auto;margin-top:4px}
+      .a13-qs .a13-fb{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:.92rem;display:none}
+      .a13-qs .a13-fb.ok{display:block;background:rgba(5,150,105,.12);border:1px solid rgba(5,150,105,.35)}
+      .a13-qs .a13-fb.no{display:block;background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.3)}
+      .a13-qs .a13-sc{font:700 .9rem var(--f-display)}
+    </style>
+    <div class="a13-top"><b>🔎 O‘quv qidiruv tizimi</b><span style="flex:1"></span><select aria-label="Topshiriq"></select><span class="chip a13-sc">0 / 7</span></div>
+    <div class="a13-task"></div>
+    <div class="a13-bar"><span>🔍</span><input type="text" placeholder="So‘rovni yozing va Enter bosing…" aria-label="Qidiruv so‘rovi" spellcheck="false"><button class="btn sm primary a13-go" type="button">Izlash</button><button class="btn sm a13-chk" type="button">✔ Tekshirish</button></div>
+    <div class="a13-n"></div>
+    <div class="a13-res"></div>
+    <div class="a13-fb"></div>
+  </div>
+  <script>
+  (function(){
+    var DOCS=[
+      {u:'stat.uz/uz/matbuot-xizmati/yoshlar-ishsizligi-2024',t:'Yoshlar ishsizligi darajasi: 2024-yil yakunlari',s:'Hududlar kesimida yoshlar ishsizligi ko‘rsatkichlari. Metodologiya: mehnat resurslari bo‘yicha tanlanma kuzatuv.',k:'ishsizlik statistika yoshlar',f:'html',y:2025},
+      {u:'stat.uz/uz/rasmiy-statistika/mehnat-bozori',t:'Mehnat bozori: ishsizlik ko‘rsatkichlari jadvali',s:'Iqtisodiy faol aholi, bandlar va ishsizlar soni choraklar bo‘yicha. Excel jadval.',k:'ishsizlik mehnat bozori statistika',f:'xlsx',y:2024},
+      {u:'stat.uz/uz/nashrlar/tashqi-mehnat-migratsiyasi',t:'Tashqi mehnat migratsiyasi: statistik to‘plam',s:'Xorijga ishga ketgan fuqarolar, yo‘nalishlar va yosh tarkibi bo‘yicha ma’lumotlar.',k:'migratsiya statistika',f:'pdf',y:2023},
+      {u:'data.egov.uz/uzb/data/ishsizlar-soni-hududlar',t:'Hududlar kesimida ro‘yxatga olingan ishsizlar soni',s:'Ochiq ma’lumotlar portali. Viloyatlar bo‘yicha oylik ma’lumotlar to‘plami.',k:'ishsizlik ochiq ma’lumot hudud',f:'xlsx',y:2024},
+      {u:'data.egov.uz/uzb/data/xorijdagi-fuqarolar',t:'Xorijda vaqtincha mehnat faoliyatini yurituvchi fuqarolar',s:'Ochiq ma’lumot to‘plami: davlatlar bo‘yicha taqsimot.',k:'migratsiya migrant ochiq ma’lumot',f:'csv',y:2022},
+      {u:'t.me/andijon_yoshlari/1520',t:'Kontrakt to‘lovi yana oshdimi? Talabalar fikri',s:'Kanal obunachilari orasida so‘rov: 40 kishi ishtirok etdi. Izohlarda qizg‘in bahs.',k:'kontrakt talabalar ijtimoiy tarmoq telegram',f:'post',y:2025},
+      {u:'t.me/talaba_news/877',t:'Kontrakt pulini tejang: 20% chegirmali kurslar!',s:'Reklama. Kursga yoziling va kontrakt to‘lovi uchun pul ishlang.',k:'kontrakt reklama',f:'post',y:2025},
+      {u:'t.me/migrant_hayoti/311',t:'Rossiyada ishlayotgan yigitning kundaligi',s:'Migrant hayoti: ish sharoiti, uyga pul jo‘natish, oilani sog‘inish haqida post va 300 dan ortiq izoh.',k:'migrant telegram ijtimoiy tarmoq',f:'post',y:2024},
+      {u:'cyberleninka.ru/article/ijtimoiy-tarmoq-talabalar',t:'Ijtimoiy tarmoqlarning talabalar o‘zlashtirishiga ta’siri',s:'Ilmiy maqola. 350 nafar talaba ishtirokida so‘rov; ijtimoiy tarmoq va akademik natijalar bog‘liqligi.',k:'ijtimoiy tarmoq talabalar ilmiy maqola',f:'pdf',y:2021},
+      {u:'ziyonet.uz/referat/yoshlar-va-ishsizlik',t:'Yoshlar va ishsizlik muammosi (referat)',s:'Talaba referati. Ishsizlikning sabablari va oqibatlari haqida umumiy fikrlar.',k:'ishsizlik yoshlar referat',f:'docx',y:2016},
+      {u:'kun.uz/news/talabalar-ijtimoiy-tarmoq',t:'Talabalar ijtimoiy tarmoqda kuniga necha soat o‘tkazadi?',s:'Yangilik maqolasi: universitet so‘rovnomasi natijalari va mutaxassis izohi.',k:'talabalar ijtimoiy tarmoq yangilik',f:'html',y:2024},
+      {u:'instagram.com/pul_ishlash_kursi',t:'Ijtimoiy tarmoqda oyiga 1000$ ishlang!',s:'Reklama posti: talabalar uchun SMM kursi, «kafolatlangan daromad».',k:'ijtimoiy tarmoq reklama talabalar',f:'post',y:2025},
+      {u:'tadqiqot-markazi.uz/hisobotlar/yoshlar-onlayn',t:'Yoshlar va onlayn muhit: tadqiqot hisoboti',s:'Mustaqil tadqiqot markazi hisoboti: yoshlarning ijtimoiy tarmoqdan foydalanishi va onlayn xavfsizlik.',k:'yoshlar ijtimoiy tarmoq hisobot',f:'pdf',y:2022},
+      {u:'lex.uz/uz/docs/yoshlar-siyosati',t:'«Yoshlarga oid davlat siyosati to‘g‘risida»gi Qonun',s:'Qonunchilik ma’lumotlari milliy bazasi. Yoshlar huquqlari va davlat kafolatlari.',k:'yoshlar qonun',f:'html',y:2016},
+      {u:'youtube.com/watch?v=ichki-migratsiya',t:'Qishloqdan shaharga: ichki migratsiya haqida hujjatli film',s:'Video. Ichki migratsiya sabablari, aholi bilan intervyular.',k:'migratsiya video',f:'video',y:2023},
+      {u:'misol-blog.uz/fikr/yoshlar-dangasa',t:'Yoshlar ishsizligi — afsona! Ular shunchaki dangasa',s:'Muallifsiz fikr maqolasi. Hech qanday manba keltirilmagan, hissiy xulosalar.',k:'ishsizlik yoshlar blog fikr',f:'html',y:2025},
+      {u:'kun.uz/news/migrantlar-pul-otkazmalari',t:'Migrantlarning pul o‘tkazmalari oilalar daromadida',s:'Yangilik: mehnat migratsiyasi va oilaviy byudjet, ekspertlar fikri.',k:'migrant yangilik',f:'html',y:2025},
+      {u:'facebook.com/groups/ota-onalar-andijon',t:'Ota-onalar guruhi: maktab formasi muhokamasi',s:'Ijtimoiy tarmoq guruhi postlari va izohlari.',k:'ijtimoiy tarmoq ota-onalar',f:'post',y:2024}
+    ];
+    function N(x){ return x.toLowerCase().replace(/[‘’ʻʼ`´']/g,"'").replace(/^https?:\/\//,'').replace(/^www\./,''); }
+    function parse(q){
+      var toks=[], re=/(-?)"([^"]+)"|(\S+)/g, m;
+      while((m=re.exec(q))){ if(m[2]!==undefined) toks.push({neg:m[1]==='-',ph:N(m[2])}); else toks.push({raw:m[3]}); }
+      var P={cl:[],neg:[],site:[],ft:null,after:null,ops:{}};
+      for(var i=0;i<toks.length;i++){
+        var t=toks[i];
+        if(t.ph!==undefined){ if(t.neg){ P.neg.push(t.ph); P.ops.minus=1; } else { P.cl.push([t.ph]); P.ops.quote=1; } continue; }
+        if(t.raw==='OR'){ var nx=toks[i+1]; if(P.cl.length&&nx){ i++; P.cl[P.cl.length-1].push(nx.ph!==undefined?nx.ph:N(nx.raw)); P.ops.or=1; } continue; }
+        var l=N(t.raw);
+        if(l.indexOf('site:')===0){ P.site.push(N(l.slice(5))); P.ops.site=1; continue; }
+        if(l.indexOf('filetype:')===0){ P.ft=l.slice(9); P.ops.filetype=1; continue; }
+        if(l.indexOf('after:')===0){ P.after=parseInt(l.slice(6),10)||0; P.ops.after=1; continue; }
+        if(l.charAt(0)==='-'&&l.length>1){ P.neg.push(l.slice(1)); P.ops.minus=1; continue; }
+        P.cl.push([l]);
+      }
+      return P;
+    }
+    function hit(d,P){
+      var tx=N(d.t+' '+d.s+' '+d.k), u=N(d.u);
+      if(P.site.length&&!P.site.some(function(s){ var dom=u.split('/')[0]; return dom===s||dom.slice(-(s.length+1))==='.'+s||u.indexOf(s)===0; })) return false;
+      if(P.ft&&d.f!==P.ft) return false;
+      if(P.after&&d.y<P.after) return false;
+      for(var i=0;i<P.neg.length;i++) if(tx.indexOf(P.neg[i])>=0) return false;
+      for(i=0;i<P.cl.length;i++) if(!P.cl[i].some(function(w){ return tx.indexOf(w)>=0; })) return false;
+      return true;
+    }
+    function search(q){ var P=parse(q); return {P:P,ids:DOCS.map(function(d,i){return hit(d,P)?i:-1;}).filter(function(i){return i>=0;})}; }
+    var OPN={quote:'qo‘shtirnoq "…"',minus:'minus (-)',or:'OR',site:'site:',filetype:'filetype:',after:'after:'};
+    window.a13Qidiruv=function(id,TASKS){
+      var w=document.getElementById(id); if(!w) return;
+      var sel=w.querySelector('select'), inp=w.querySelector('input'), res=w.querySelector('.a13-res'), fb=w.querySelector('.a13-fb'), done={};
+      TASKS.forEach(function(t,i){ var o=document.createElement('option'); o.value=i; o.textContent=t.n; sel.appendChild(o); });
+      function showTask(){ var t=TASKS[+sel.value]; w.querySelector('.a13-task').innerHTML='<b>'+t.n+'.</b> '+t.d+(done[sel.value]?' <span style="color:var(--ok)">✅ bajarildi</span>':''); fb.className='a13-fb'; }
+      function run(){
+        var q=inp.value.trim(); if(!q){ res.innerHTML=''; w.querySelector('.a13-n').textContent=''; return null; }
+        var r=search(q);
+        w.querySelector('.a13-n').textContent='Natijalar: '+r.ids.length+' ta';
+        res.innerHTML=r.ids.map(function(i){ var d=DOCS[i]; return '<div class="a13-r"><div class="u">'+d.u+'</div><div class="t">'+d.t+'</div><div class="s"><span class="f">'+d.f+'</span>'+d.y+' · '+d.s+'</div></div>'; }).join('')||'<p style="color:var(--muted)">Hech narsa topilmadi. So‘rovni kengaytiring.</p>';
+        return r;
+      }
+      sel.addEventListener('change',showTask);
+      inp.addEventListener('keydown',function(e){ if(e.key==='Enter') run(); });
+      w.querySelector('.a13-go').addEventListener('click',run);
+      w.querySelector('.a13-chk').addEventListener('click',function(){
+        var r=run(), t=TASKS[+sel.value]; if(!r){ fb.className='a13-fb no'; fb.textContent='Avval so‘rov yozing.'; return; }
+        var ideal=search(t.q).ids, same=ideal.length===r.ids.length&&ideal.every(function(i){return r.ids.indexOf(i)>=0;});
+        var yoq=t.op.filter(function(o){return !r.P.ops[o];});
+        if(same&&!yoq.length){ done[sel.value]=1; fb.className='a13-fb ok'; fb.innerHTML='✅ <b>To‘g‘ri!</b> '+t.e; }
+        else if(same){ fb.className='a13-fb no'; fb.innerHTML='Natijalar to‘g‘ri, lekin topshiriq '+yoq.map(function(o){return '<code>'+OPN[o]+'</code>';}).join(', ')+' operatoridan foydalanishni talab qiladi.'; }
+        else {
+          var ort=r.ids.filter(function(i){return ideal.indexOf(i)<0;}).length, kam=ideal.filter(function(i){return r.ids.indexOf(i)<0;}).length;
+          fb.className='a13-fb no'; fb.innerHTML='Hali emas: '+(ort?'<b>'+ort+'</b> ta ortiqcha natija bor. ':'')+(kam?'<b>'+kam+'</b> ta kerakli manba topilmadi. ':'')+'<br><span style="color:var(--text-2)">Maslahat: '+t.h+'</span>';
+        }
+        w.querySelector('.a13-sc').textContent=Object.keys(done).length+' / '+TASKS.length; showTask(); fb.className=fb.className;
+      });
+      showTask();
+    };
+    window.a13Qidiruv('a13-q1',[
+      {n:'1-topshiriq: aniq ibora',d:'Faqat aynan <b>«yoshlar ishsizligi»</b> iborasi uchragan sahifalarni toping («yoshlar va ishsizlik» kabilar kerak emas).',q:'"yoshlar ishsizligi"',op:['quote'],h:'Iborani qo‘shtirnoqqa oling.',e:'Diqqat qiling: natijalar orasida rasmiy statistika bilan birga muallifsiz blog ham bor — ibora bir xil, ishonchlilik esa har xil (13.3-band).'},
+      {n:'2-topshiriq: rasmiy sayt',d:'Ishsizlik bo‘yicha materiallarni faqat rasmiy statistika saytidan — <b>stat.uz</b> — toping.',q:'site:stat.uz ishsizlik',op:['site'],h:'site:stat.uz va kalit so‘z.',e:'site: operatori «shovqin»ni bir zumda olib tashlaydi.'},
+      {n:'3-topshiriq: PDF hisobotlar',d:'<b>«ijtimoiy tarmoq»</b> mavzusidagi faqat PDF formatdagi hisobot va maqolalarni toping.',q:'filetype:pdf "ijtimoiy tarmoq"',op:['filetype'],h:'filetype:pdf va iborani qo‘shtirnoqda yozing.',e:'Ilmiy maqola va tahliliy hisobotlar ko‘pincha PDF ko‘rinishida e’lon qilinadi.'},
+      {n:'4-topshiriq: reklamasiz',d:'<b>Kontrakt</b> to‘lovi haqidagi materiallarni toping, lekin <b>reklama</b>larsiz.',q:'kontrakt -reklama',op:['minus'],h:'kontrakt -reklama',e:'Qolgan manba — talabalar fikri yig‘ilgan Telegram posti. Unda atigi 40 kishi qatnashgan: buni baholashda hisobga olasiz.'},
+      {n:'5-topshiriq: yangi materiallar',d:'<b>Migratsiya</b> haqidagi faqat <b>2023-yil va undan keyingi</b> materiallarni toping.',q:'migratsiya after:2023',op:['after'],h:'migratsiya after:2023',e:'Dolzarblik — CRAAP mezonlaridan biri. Eskirgan statistikadan xulosa chiqarmang.'},
+      {n:'6-topshiriq: Telegram ovozi',d:'Telegram’dagi ochiq kanallardan <b>migrant</b>lar hayoti haqidagi postlarni toping.',q:'site:t.me migrant',op:['site'],h:'site:t.me va kalit so‘z.',e:'Bunday postlar va ularning izohlari — migrantlarning «o‘z ovozi», sifat tahlili uchun qimmatli raqamli iz.'},
+      {n:'7-topshiriq: sinonimlar',d:'<b>«migratsiya»</b> yoki <b>«migrant»</b> so‘zi uchragan barcha materiallarni bitta so‘rov bilan toping.',q:'migratsiya OR migrant',op:['or'],h:'Ikki so‘z orasiga katta harflarda OR yozing.',e:'OR sinonimlar va so‘z shakllari ko‘p bo‘lgan o‘zbek tilida ayniqsa foydali.'}
+    ]);
+  })();
+  </script>
+
+  <div class="w-match" data-title="Ehtiyoj va operatorni moslang"><script type="application/json">
+  [["Faqat Ochiq ma’lumotlar portalidagi to‘plamlar kerak","site:data.egov.uz"],["Faqat Excel jadvallar kerak","filetype:xlsx"],["Aynan «mehnat migratsiyasi» iborasi","\"mehnat migratsiyasi\""],["Eskirgan materiallar kerak emas","after:2023"],["Reklama postlari xalaqit bermoqda","-reklama"],["«talaba» yoki «student» so‘zi bo‘lsa yetarli","talaba OR student"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Manbani baholash" data-sub="13.3-band">
+  <h2>Topilgan manbalarning muallifi, dolzarbligi va ishonchliligini baholash</h2>
+  <p class="lead-p">Topish — ishning yarmi. Endi har bir manbaga «ishonchlilik pasporti» beramiz. Buning uchun kutubxonachilar orasida keng tarqalgan <b>CRAAP testi</b>dan foydalanamiz (AQShdagi Kaliforniya shtat universiteti, Chiko kutubxonasida ishlab chiqilgan).</p>
+  <div class="table-wrap"><div class="cap">13.3-jadval. CRAAP mezonlari va sotsiolog uchun savollar</div>
+  <table><thead><tr><th>Mezon</th><th>Asosiy savol</th><th>Sotsiologik misol</th></tr></thead><tbody>
+    <tr><td><b>C</b> — Dolzarblik (Currency)</td><td>Qachon e’lon qilingan, yangilanganmi?</td><td>2016-yilgi ishsizlik darajasi bugungi holatni ko‘rsatmaydi</td></tr>
+    <tr><td><b>R</b> — Aloqadorlik (Relevance)</td><td>Mening muammomga, hududimga, guruhimga tegishlimi?</td><td>Toshkent bo‘yicha ma’lumot Andijon qishloqlari uchun to‘g‘ri kelmasligi mumkin</td></tr>
+    <tr><td><b>A</b> — Muallif (Authority)</td><td>Kim yozgan? Malakasi, tashkiloti bormi?</td><td>Rasmiy statistika idorasi ↔ anonim kanal admini</td></tr>
+    <tr><td><b>A</b> — Aniqlik (Accuracy)</td><td>Dalil, metodologiya, manbalar bormi? Boshqa manbalar tasdiqlaydimi?</td><td>«Talabalarning 90 foizi…» — necha kishi so‘ralgan? Qanday tanlangan?</td></tr>
+    <tr><td><b>P</b> — Maqsad (Purpose)</td><td>Xabar berishmi, ishontirishmi, sotishmi?</td><td>SMM kursi reklamasi «ijtimoiy tarmoqda pul ishlash oson» deydi — chunki kurs sotmoqda</td></tr>
+  </tbody></table></div>
+
+  <h3>Namunaviy topshiriq. Telegram postini baholash</h3>
+  <ol class="steps">
+    <li><div class="st-title">Kim?</div><p>Kanal: «Andijon yoshlari». Admini noma’lum, kanalning tavsifida tashkilot ko‘rsatilmagan → muallif obro‘si past.</p></li>
+    <li><div class="st-title">Qachon?</div><p>2025-yil sentabr — dolzarb.</p></li>
+    <li><div class="st-title">Qanday dalil?</div><p>Kanal obunachilari orasida 40 kishilik so‘rov. Tanlanma tasodifiy emas: so‘rovga faqat faol obunachilar javob bergan → reprezentativ emas.</p></li>
+    <li><div class="st-title">Nima maqsadda?</div><p>Muhokama ochish, auditoriyani faollashtirish.</p></li>
+    <li><div class="st-title">Xulosa</div><p><b>Ehtiyotkorlik bilan:</b> «barcha talabalar fikri» sifatida emas, balki «onlayn muhokamada uchraydigan dalillar va kayfiyatlar» misoli sifatida ishlatish mumkin.</p></li>
+  </ol>
+
+  <h3>Mashq: 6 ta manbaga «ishonchlilik pasporti»</h3>
+  <p>Har bir manba uchun bajarilgan mezonlarni belgilang (✓), so‘ng hukm chiqaring. Hukmingiz mutaxassis bahosi bilan solishtiriladi.</p>
+  <div class="card" id="a13-craap">
+    <style>
+      #a13-craap .a13c-card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}
+      #a13-craap .a13c-card.ok{border-color:var(--ok)}
+      #a13-craap .a13c-card.no{border-color:var(--bad)}
+      #a13-craap .a13c-src{font:700 .76rem var(--f-mono);color:var(--muted)}
+      #a13-craap .a13c-cr{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+      #a13-craap .a13c-cr label{display:inline-flex;align-items:center;gap:4px;font-size:.8rem;padding:4px 8px;border-radius:99px;border:1px solid var(--line-2);cursor:pointer}
+      #a13-craap .a13c-v{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+      #a13-craap .a13c-v button{border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);border-radius:10px;padding:6px 10px;font:600 .82rem var(--f-body);cursor:pointer}
+      #a13-craap .a13c-v button.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
+      #a13-craap .a13c-e{font-size:.86rem;margin-top:8px;color:var(--text-2);display:none}
+      #a13-craap .a13c-card.ok .a13c-e,#a13-craap .a13c-card.no .a13c-e{display:block}
+      #a13-craap .a13c-sc{font:700 1rem var(--f-display)}
+    </style>
+    <div class="a13c-list"></div>
+    <div class="a13c-sc">Natija: 0 / 6</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a13-craap'); if(!w) return;
+    var V=['✅ Ishonchli','⚠️ Ehtiyotkorlik bilan','⛔ Ishonchsiz'];
+    var S=[
+      {src:'stat.uz · 2025',t:'«Yoshlar ishsizligi darajasi: 2024-yil yakunlari»',d:'Rasmiy statistika idorasi sahifasi. Metodologiya va hisoblash usuli ko‘rsatilgan, hududlar kesimida jadvallar bor.',a:0,e:'Rasmiy muallif, yangi, metodologiya ochiq. Raqamlarni asos sifatida ishlatish mumkin (lekin ta’riflarga — «yoshlar» qaysi yosh oralig‘i? — e’tibor bering).'},
+      {src:'t.me/andijon_yoshlari · 2025',t:'«Talabalarning 90 foizi kontraktdan norozi!»',d:'Kanal obunachilari orasida 40 kishilik so‘rov. Admin noma’lum. Izohlarda 200 dan ortiq fikr.',a:1,e:'Dolzarb va mavzuga oid, lekin muallif noma’lum va namuna reprezentativ emas. Jamoatchilik kayfiyati misoli sifatida — ha, «barcha talabalar fikri» sifatida — yo‘q.'},
+      {src:'misol-blog.uz · 2025',t:'«Yoshlar ishsizligi — afsona! Ular shunchaki dangasa»',d:'Muallifi ko‘rsatilmagan fikr maqolasi. Bironta raqam yoki manba yo‘q, haqoratli umumlashmalar bor.',a:2,e:'Muallif, dalil va xolislik yo‘q — tadqiqotda faktlar manbai sifatida ishlatilmaydi. (Ammo jamoatchilik stereotiplarini o‘rganishda «tadqiqot obyekti» bo‘lishi mumkin!)'},
+      {src:'cyberleninka.ru · 2021',t:'«Ijtimoiy tarmoqlarning talabalar o‘zlashtirishiga ta’siri»',d:'Ilmiy jurnal maqolasi, mualliflar va ularning universiteti ko‘rsatilgan, 350 respondent, metodika va adabiyotlar ro‘yxati bor.',a:0,e:'Ilmiy, metodologiyasi ochiq. Yili 2021 — nazariy asos va taqqoslash uchun mos; eng so‘nggi holat uchun yangi ma’lumot bilan to‘ldiring.'},
+      {src:'ziyonet.uz · 2016',t:'«Yoshlar va ishsizlik muammosi» (referat)',d:'Talaba referati. Statistikalar 2010–2014-yillarga oid, manbalar ro‘yxati qisqa.',a:1,e:'Eskirgan va muallifi mutaxassis emas. G‘oyalar uchun o‘qish mumkin, lekin raqamlarni yangi rasmiy manbadan oling.'},
+      {src:'instagram.com · 2025',t:'«Ijtimoiy tarmoqda oyiga 1000$ ishlang!»',d:'SMM kursining reklama posti. «Talabalarning 80 foizi allaqachon ishlayapti» degan manbasiz da’vo.',a:2,e:'Asosiy maqsad — sotish. Manbasiz raqamlar reklama vositasi; tadqiqotda fakt sifatida ishlatilmaydi.'}
+    ];
+    var list=w.querySelector('.a13c-list'), score={};
+    S.forEach(function(s,i){
+      var c=document.createElement('div'); c.className='a13c-card';
+      c.innerHTML='<div class="a13c-src">'+s.src+'</div><b>'+s.t+'</b><div style="font-size:.88rem;color:var(--text-2)">'+s.d+'</div><div class="a13c-cr">'+['C dolzarb','R mavzuga oid','A muallif aniq','A dalil bor','P xolis maqsad'].map(function(x){return '<label><input type="checkbox"> '+x+'</label>';}).join('')+'<span class="chip a13c-b" style="padding:3px 10px">0/5</span></div><div class="a13c-v"></div><div class="a13c-e"></div>';
+      c.querySelectorAll('input').forEach(function(cb){ cb.addEventListener('change',function(){ c.querySelector('.a13c-b').textContent=c.querySelectorAll('input:checked').length+'/5'; }); });
+      var vb=c.querySelector('.a13c-v');
+      V.forEach(function(v,j){ var b=document.createElement('button'); b.type='button'; b.textContent=v; b.addEventListener('click',function(){
+        vb.querySelectorAll('button').forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel');
+        var ok=j===s.a; c.className='a13c-card '+(ok?'ok':'no'); score[i]=ok?1:0;
+        c.querySelector('.a13c-e').innerHTML=(ok?'✅ Mutaxassis ham shunday baholaydi. ':'❌ Mutaxassis bahosi: <b>'+V[s.a]+'</b>. ')+s.e;
+        var n=0; for(var k in score) n+=score[k]; w.querySelector('.a13c-sc').textContent='Natija: '+n+' / '+S.length;
+      }); vb.appendChild(b); });
+      list.appendChild(c);
+    });
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Lateral o‘qish</span><p>Professional fakt-tekshiruvchilar manbani faqat o‘zi orqali baholamaydi — ular <b>yangi oynada</b> muallif yoki tashkilot haqida boshqa manbalar nima deyishini tekshiradi. Bu usul «lateral (yonlama) o‘qish» deb ataladi va 17-ma’ruzada batafsil ko‘riladi.</p></div>
+</section>
+
+<section class="sec" data-toc="Tizimlashtirish" data-sub="13.4-band">
+  <h2>Tadqiqot uchun foydali raqamli axborotlarni tanlash va tizimlashtirish</h2>
+  <p class="lead-p">20 ta ochiq brauzer oynasi — tizim emas. Tadqiqotchi topilgan har bir manbani <b>manbalar reyestri</b>ga yozadi. Bu jadval keyin adabiyotlar ro‘yxati, tahlil va hisobot uchun «xom ashyo» bo‘ladi.</p>
+  <div class="table-wrap"><div class="cap">13.4-jadval. Manbalar reyestri namunasi (Google Sheets yoki Excel’da)</div>
+  <table><thead><tr><th>№</th><th>Muallif / tashkilot</th><th>Sarlavha</th><th>Yil</th><th>Turi</th><th>Havola</th><th>Kirilgan sana</th><th>CRAAP (0–5)</th><th>Asosiy g‘oya / raqam</th></tr></thead><tbody>
+    <tr><td>1</td><td>Rasmiy statistika idorasi</td><td>Yoshlar ishsizligi darajasi…</td><td>2025</td><td>statistika</td><td>stat.uz/…</td><td>2026-11-28</td><td>5</td><td>Hududlar bo‘yicha ishsizlik farqi</td></tr>
+    <tr><td>2</td><td>«Andijon yoshlari» kanali</td><td>Kontrakt to‘lovi yana oshdimi?</td><td>2025</td><td>ijtimoiy tarmoq</td><td>t.me/…</td><td>2026-11-28</td><td>2</td><td>Onlayn muhokamadagi asosiy dalillar</td></tr>
+    <tr><td>3</td><td>Ilmiy jurnal mualliflari</td><td>Ijtimoiy tarmoqlarning talabalar…</td><td>2021</td><td>ilmiy maqola</td><td>cyberleninka.ru/…</td><td>2026-11-28</td><td>4</td><td>350 respondent: bog‘liqlik kuchsiz</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Nega «kirilgan sana»?</span><p>Internet sahifalari o‘zgaradi va o‘chadi. Havolali manbani keltirganda unga qachon kirganingizni ko‘rsatish — ilmiy odob. Muhim sahifalarning nusxasini (PDF yoki skrinshot) saqlab qo‘ying.</p></div>
+
+  <ul class="checklist">
+    <li data-pts="1">Google Sheets’da «Manbalar reyestri» jadvalini 13.4-jadval ustunlari bilan yaratdim</li>
+    <li data-pts="1">Ustun sarlavhalarini qotirdim (Ko‘rinish → Qotirish → 1 qator)</li>
+    <li data-pts="1">«Turi» ustuni uchun ochiluvchi ro‘yxat (Ma’lumotlar → Ma’lumotlarni tekshirish) qo‘shdim</li>
+    <li data-pts="1">Kamida 5 ta manbani 13.2-banddagi so‘rovlar asosida kiritdim</li>
+    <li data-pts="1">Har biriga CRAAP bahosini qo‘ydim va jadvalni shu ustun bo‘yicha saraladim</li>
+  </ul>
+
+  <h3>Bonus: reyestrni Python bilan qayta ishlash</h3>
+  <p>Manbalar ko‘payganda jadvalni dastur yordamida filtrlash qulay. Quyidagi ikki mashqda reyestr Python ro‘yxati ko‘rinishida berilgan. Kod yozish shart emas, lekin bir-ikki qatorni o‘zgartirib ko‘rishga arziydi — <b>🧪 Tekshirish</b> natijani avtomatik baholaydi.</p>
+  <div class="w-py" data-title="1. Ishonchli manbalarni ajratish" data-desc="CRAAP bali 4 va undan yuqori bo‘lgan manbalarni yil bo‘yicha kamayish tartibida «yil | sarlavha» ko‘rinishida chiqaring.">
+  <script type="text/plain" class="kod">
+manbalar = [
+    {"sarlavha": "Yoshlar ishsizligi darajasi", "yil": 2025, "turi": "statistika", "ball": 5},
+    {"sarlavha": "Kontrakt to‘lovi: talabalar fikri", "yil": 2025, "turi": "ijtimoiy tarmoq", "ball": 2},
+    {"sarlavha": "Ijtimoiy tarmoqlar va o‘zlashtirish", "yil": 2021, "turi": "ilmiy maqola", "ball": 4},
+    {"sarlavha": "Yoshlar va ishsizlik (referat)", "yil": 2016, "turi": "referat", "ball": 2},
+    {"sarlavha": "Migrantlarning pul o‘tkazmalari", "yil": 2025, "turi": "yangilik", "ball": 3},
+    {"sarlavha": "Tashqi mehnat migratsiyasi", "yil": 2023, "turi": "statistika", "ball": 5},
+    {"sarlavha": "Migrant kundaligi", "yil": 2024, "turi": "ijtimoiy tarmoq", "ball": 2},
+]
+# 1) ball >= 4 bo‘lganlarini tanlang
+# 2) yil bo‘yicha kamayish tartibida saralang: sorted(..., key=lambda m: m["yil"], reverse=True)
+# 3) har birini: print(m["yil"], "|", m["sarlavha"])
+  </script>
+  <script type="application/json" class="testlar">[{"in":"","out":"2025 | Yoshlar ishsizligi darajasi\n2023 | Tashqi mehnat migratsiyasi\n2021 | Ijtimoiy tarmoqlar va o‘zlashtirish","nom":"reyestr filtri"}]</script>
+  <script type="text/plain" class="yechim">
+manbalar = [
+    {"sarlavha": "Yoshlar ishsizligi darajasi", "yil": 2025, "turi": "statistika", "ball": 5},
+    {"sarlavha": "Kontrakt to‘lovi: talabalar fikri", "yil": 2025, "turi": "ijtimoiy tarmoq", "ball": 2},
+    {"sarlavha": "Ijtimoiy tarmoqlar va o‘zlashtirish", "yil": 2021, "turi": "ilmiy maqola", "ball": 4},
+    {"sarlavha": "Yoshlar va ishsizlik (referat)", "yil": 2016, "turi": "referat", "ball": 2},
+    {"sarlavha": "Migrantlarning pul o‘tkazmalari", "yil": 2025, "turi": "yangilik", "ball": 3},
+    {"sarlavha": "Tashqi mehnat migratsiyasi", "yil": 2023, "turi": "statistika", "ball": 5},
+    {"sarlavha": "Migrant kundaligi", "yil": 2024, "turi": "ijtimoiy tarmoq", "ball": 2},
+]
+yaxshi = [m for m in manbalar if m["ball"] >= 4]
+for m in sorted(yaxshi, key=lambda m: m["yil"], reverse=True):
+    print(m["yil"], "|", m["sarlavha"])
+  </script></div>
+
+  <div class="w-py" data-title="2. Manba turlari bo‘yicha hisob" data-desc="Har bir manba turidan nechta borligini alifbo tartibida «turi: soni» ko‘rinishida chiqaring. Bu sizning manbalar «portfelingiz» qanchalik muvozanatli ekanini ko‘rsatadi.">
+  <script type="text/plain" class="kod">
+turlar = ["statistika", "ijtimoiy tarmoq", "ilmiy maqola", "referat", "yangilik", "statistika", "ijtimoiy tarmoq"]
+soni = {}
+for t in turlar:
+    # lug‘atda sanang: soni[t] = soni.get(t, 0) + 1
+    pass
+# alifbo tartibida chiqaring: for t in sorted(soni): ...
+  </script>
+  <script type="application/json" class="testlar">[{"in":"","out":"ijtimoiy tarmoq: 2\nilmiy maqola: 1\nreferat: 1\nstatistika: 2\nyangilik: 1","nom":"turlar soni"}]</script>
+  <script type="text/plain" class="yechim">
+turlar = ["statistika", "ijtimoiy tarmoq", "ilmiy maqola", "referat", "yangilik", "statistika", "ijtimoiy tarmoq"]
+soni = {}
+for t in turlar:
+    soni[t] = soni.get(t, 0) + 1
+for t in sorted(soni):
+    print(f"{t}: {soni[t]}")
+  </script></div>
+
+  <div class="w-order" data-title="Iqtibos (bibliografik yozuv) qismlarini tartiblang" data-desc="Internet manbasi uchun keng tarqalgan bibliografik yozuv tartibini tiklang."><script type="application/json">
+  ["Muallif yoki tashkilot nomi","Sarlavha","E’lon qilingan yili","Sayt (manba) nomi","Havola (URL)","Murojaat qilingan sana"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘ri yo‘l</th></tr></thead><tbody>
+    <tr><td>Faqat birinchi sahifadagi 3 ta natijani olish</td><td>Reklama va mashhur, lekin sifatsiz manbalar ustunlik qiladi</td><td>Operatorlar bilan so‘rovni aniqlashtirish, turli manba turlarini qidirish</td></tr>
+    <tr><td>Yangilikdagi raqamni asl manbasiz keltirish</td><td>Raqam buzilgan yoki kontekstdan uzilgan bo‘lishi mumkin</td><td>Raqamni birlamchi manbadan (stat.uz, hisobot) tekshirish</td></tr>
+    <tr><td>Telegram so‘rovini «jamiyat fikri» deb talqin qilish</td><td>Reprezentativlik muammosi, noto‘g‘ri xulosa</td><td>«Onlayn muhokama ishtirokchilari orasida» deb aniq yozish</td></tr>
+    <tr><td>Faqat bitta tilda izlash</td><td>Ko‘p ilmiy manbalar o‘tkazib yuboriladi</td><td>O‘zbek, rus va ingliz kalit so‘zlari bilan izlash</td></tr>
+    <tr><td>Manbani yozib qo‘ymaslik</td><td>Hisobot paytida topib bo‘lmaydi, plagiat xavfi</td><td>Darhol reyestrga kiritish, kirilgan sanani yozish</td></tr>
+    <tr><td>Postdan foydalanuvchi ismi bilan iqtibos olish</td><td>Shaxsiy ma’lumotni oshkor qilish, etika buzilishi</td><td>Anonimlashtirish: «foydalanuvchilardan biri yozganidek…»</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: ochiq ma’lumotlar ovchisi</h3>
+    <p>Ilmiy rahbaringiz so‘radi: «Menga <b>Ochiq ma’lumotlar portali</b>dan (data.egov.uz) <b>ishsizlik</b> bo‘yicha faqat <b>Excel (xlsx)</b> jadvallarini, <b>2024-yil va undan keyin</b> e’lon qilinganlarini topib bering». Bitta so‘rovda kamida uchta operatorni birlashtiring. <span class="xp">+50 XP</span></p>
+    <div class="card a13-qs" id="a13-boss">
+      <div class="a13-top"><b>🔎 O‘quv qidiruv tizimi</b><span style="flex:1"></span><select aria-label="Topshiriq"></select><span class="chip a13-sc">0 / 1</span></div>
+      <div class="a13-task"></div>
+      <div class="a13-bar"><span>🔍</span><input type="text" placeholder="So‘rovni yozing…" aria-label="Qidiruv so‘rovi" spellcheck="false"><button class="btn sm primary a13-go" type="button">Izlash</button><button class="btn sm a13-chk" type="button">✔ Tekshirish</button></div>
+      <div class="a13-n"></div>
+      <div class="a13-res"></div>
+      <div class="a13-fb"></div>
+    </div>
+    <script>
+    (function(){ if(window.a13Qidiruv) window.a13Qidiruv('a13-boss',[{n:'Boss',d:'data.egov.uz → ishsizlik → faqat xlsx → 2024-yildan boshlab.',q:'site:data.egov.uz ishsizlik filetype:xlsx after:2024',op:['site','filetype','after'],h:'site:, filetype: va after: operatorlarini bitta so‘rovda birlashtiring.',e:'Bitta aniq manba qoldi — aynan tahlil uchun kerakli jadval. Professional qidiruv shunday ko‘rinadi! 🏆'}]); })();
+    </script>
+    <p style="margin-top:14px"><b>Ikkinchi bosqich (real internetda):</b> xuddi shunday so‘rovni haqiqiy Google’da sinab ko‘ring va topilgan birinchi mos to‘plamni reyestringizga qo‘shing.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Faqat stat.uz saytidagi «aholi» haqidagi PDF fayllarni topish uchun qaysi so‘rov to‘g‘ri?","o":["site:stat.uz aholi filetype:pdf","stat.uz + aholi + pdf","\"stat.uz aholi pdf\"","aholi -stat.uz pdf"],"a":0,"e":"site: va filetype: operatorlari birgalikda ishlatiladi."},
+   {"q":"Telegram kanalidagi 40 kishilik so‘rov natijasi qanday ishlatilishi to‘g‘ri?","o":["Onlayn muhokama ishtirokchilari kayfiyatining misoli sifatida","Barcha talabalar fikri sifatida","Rasmiy statistika o‘rnida","Umuman ishlatib bo‘lmaydi va o‘qish ham mumkin emas"],"a":0,"e":"Raqamli iz qimmatli, lekin reprezentativ emas."},
+   {"q":"CRAAP testidagi «P» harfi nimani anglatadi?","o":["Manbaning maqsadi (Purpose)","Nashr sanasi","Sahifalar soni","Parol"],"a":0,"e":"Manba xabar berish, ishontirish yoki sotish maqsadidami?"},
+   {"q":"Yangilik saytidagi «ishsizlik 2 barobar oshdi» degan raqamni nima qilish kerak?","o":["Birlamchi manbadan (rasmiy statistika) tekshirish","Darhol hisobotga kiritish","E’tiborsiz qoldirish","Ijtimoiy tarmoqda so‘rash"],"a":0,"e":"Yangilik — ikkilamchi manba; raqam asl manbada tekshiriladi."},
+   {"q":"Manbalar reyestrida «kirilgan sana» ustuni nima uchun kerak?","o":["Internet sahifalari o‘zgarishi va o‘chishi mumkinligi uchun","Jadval chiroyli ko‘rinishi uchun","Muallifni aniqlash uchun","Fayl hajmini bilish uchun"],"a":0,"e":"Havolali manbalarni keltirishda murojaat sanasi ko‘rsatiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Sotsiologik muammodan qidiruv rejasini tuzish bosqichlarini ayting.</summary><p>Muammoni tushunchalarga ajratish (kim, qayerda, nima), har biriga sinonim va boshqa tildagi muqobillarni topish, manba turini belgilash, operatorlar bilan so‘rov yozish, natijani reyestrga kiritish.</p></details>
+    <details class="qa"><summary>Birlamchi va ikkilamchi manbalarning farqi nimada? Misol keltiring.</summary><p>Birlamchi — ma’lumot birinchi e’lon qilingan joy (stat.uz jadvali, qonun matni, respondent posti); ikkilamchi — uni qayta hikoya qiluvchi (yangilik, referat, sharh).</p></details>
+    <details class="qa"><summary>site:, filetype: va after: operatorlari qanday vazifani bajaradi?</summary><p>site: — qidiruvni sayt yoki domen bilan cheklaydi; filetype: — fayl turini (pdf, xlsx); after: — sanadan keyin e’lon qilinganlarni qoldiradi.</p></details>
+    <details class="qa"><summary>Ijtimoiy tarmoqlardan ma’lumot izlashning o‘ziga xosliklari va etik chegaralari qanday?</summary><p>Heshteglar, kanal ichida qidiruv, site:t.me, izohlar tahlili; faqat ochiq materiallar bilan ishlash, foydalanuvchi ismini oshkor qilmaslik, yopiq guruhlarga yashirincha kirmaslik.</p></details>
+    <details class="qa"><summary>CRAAP testining besh mezonini tushuntiring.</summary><p>Dolzarblik, aloqadorlik, muallif obro‘si, aniqlik (dalil va metodologiya), maqsad (xabar berish/ishontirish/sotish).</p></details>
+    <details class="qa"><summary>Nima uchun ijtimoiy tarmoq so‘rovlari reprezentativ emas?</summary><p>Ularda faqat platforma foydalanuvchilari, aniqrog‘i, faol obunachilar ishtirok etadi; tanlanma tasodifiy emas, botlar va takroriy ovozlar bo‘lishi mumkin.</p></details>
+    <details class="qa"><summary>Manbalar reyestrida qaysi ustunlar bo‘lishi kerak?</summary><p>№, muallif/tashkilot, sarlavha, yil, turi, havola, kirilgan sana, ishonchlilik bahosi, asosiy g‘oya yoki raqam.</p></details>
+    <details class="qa"><summary>«Lateral o‘qish» nima?</summary><p>Manbani baholash uchun boshqa oynalarda muallif yoki tashkilot haqida mustaqil manbalar nima deyishini tekshirish usuli.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Ilmiy axborot, akademik halollik va raqamli media savodxonligi»</b> (12 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi muammo uchun qidiruv rejasini tuzing: tushunchalar, sinonimlar (o‘zbek, rus, ingliz), manba turlari va kamida 6 ta operatorli so‘rov.</li>
+    <li>Kamida <b>10 ta</b> manba toping: 2 ta rasmiy statistika yoki ochiq ma’lumot, 2 ta ilmiy maqola, 2 ta OAV materiali, 3 ta ijtimoiy tarmoq posti/muhokamasi, 1 ta normativ hujjat.</li>
+    <li>Har bir manbani CRAAP bo‘yicha baholab, Google Sheets’da manbalar reyestrini tuzing.</li>
+    <li>1 sahifalik xulosa yozing: qaysi manbalar tadqiqot uchun asos, qaysilari faqat «jamoatchilik kayfiyati» misoli, qaysilari umuman yaroqsiz — va nima uchun.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: sotsiologik muammo"><script type="application/json">
+  ["Yoshlar orasida tashqi mehnat migratsiyasining sabablari","Talabalarning kontrakt to‘lovi bilan bog‘liq muammolari","Qishloq yoshlarining oliy ta’limga kirish imkoniyatlari","Ijtimoiy tarmoqlar va o‘smirlarning ruhiy salomatligi","Ayollarning tadbirkorlik faoliyatidagi to‘siqlar","Erta nikoh va uning ijtimoiy oqibatlari","Keksalarning raqamli xizmatlardan foydalanishi","Shahar transportiga aholining munosabati","Yoshlar orasida kitobxonlik darajasi","Oilaviy ajrimlar va ularning omillari","Nogironligi bo‘lgan shaxslarning bandligi","Ekologik muammolarga jamoatchilik munosabati (Orol, havo ifloslanishi)"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Qidiruv rejasi va operatorli so‘rovlar to‘g‘ri tuzilgan</td><td>1</td></tr>
+    <tr><td>10 ta manba talab qilingan turlar bo‘yicha topilgan</td><td>1</td></tr>
+    <tr><td>CRAAP baholari asoslangan, reyestr to‘liq va tartibli</td><td>1,5</td></tr>
+    <tr><td>Xulosa tanqidiy va mantiqiy</td><td>1</td></tr>
+    <tr><td>Etik talablarga rioya qilingan (shaxsiy ma’lumot yo‘q)</td><td>0,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Avval reja</b>Muammo → tushunchalar → sinonimlar → manba turi → so‘rov.</div>
+    <div><b>Operatorlar</b>"…", -, OR, site:, filetype:, after: — birgalikda eng kuchli.</div>
+    <div><b>Manbalar xaritasi</b>Statistika, ochiq ma’lumot, qonun, ilmiy maqola, OAV, ijtimoiy tarmoq — har birining o‘z o‘rni.</div>
+    <div><b>Ijtimoiy tarmoq</b>Jonli raqamli iz, lekin reprezentativ emas; faqat ochiq materiallar, ismlarsiz.</div>
+    <div><b>CRAAP</b>Dolzarblik, aloqadorlik, muallif, aniqlik, maqsad.</div>
+    <div><b>Birlamchi manba</b>Yangilikdagi raqamni asl manbadan tekshiring.</div>
+    <div><b>Reyestr</b>Har bir manba darhol jadvalga: havola va kirilgan sana bilan.</div>
+  </div>
+</section>

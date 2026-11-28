@@ -1,0 +1,153 @@
+ raqamli detektiv bo‘lasiz: kalit so‘zlar va qidiruv operatorlari bilan kerakli manbani bir necha soniyada topasiz, elektron kutubxonadan adabiyot tanlaysiz, manba ishonchliligini baholaysiz va topilganlarni tartibli manbalar ro‘yxatiga aylantirasiz.",
+ "goals": [
+ "sotsiologik mavzuni tadqiqot savoli va kalit so‘zlar to‘plamiga (o‘zbek, rus, ingliz tillarida) aylantira olasiz",
+ "qidiruv tizimi, ilmiy qidiruv (Google Scholar), elektron kutubxona, rasmiy statistika va huquqiy bazalarni maqsadga qarab tanlay olasiz",
+ "qidiruv operatorlaridan (\"…\", -, OR, site:, filetype:, intitle:, after:) foydalanib natijalarni toraytira olasiz",
+ "manbalarni CRAAP mezonlari (dolzarblik, moslik, muallif, aniqlik, maqsad) bo‘yicha baholay olasiz",
+ "topilgan manbalarni jadvalga tizimlashtirib, bibliografik tavsifini to‘g‘ri yoza olasiz"
+ ],
+ "z": "Raqamli detektiv",
+ "pyto": "Amaliyot qoidasi: avval o‘ylang, keyin qidiring . Qidiruv satriga yozishdan oldin 30 soniya sarflab kalit so‘zlar ro‘yxatini tuzing — bu sizga 30 daqiqa tejaydi. Simulyatordagi manbalar o‘quv maqsadida to‘qilgan, lekin operatorlar haqiqiy qidiruv tizimlaridagidek ishlaydi."
+}
+-->
+ Nega ikki talaba bitta mavzuda turli sifatdagi kurs ishi yozadi? 
+Aziz Google’ga «yoshlar migratsiya» deb yozdi va birinchi sahifadagi 5 ta saytdan (ulardan 3 tasi blog) parcha ko‘chirdi. Malika esa "mehnat migratsiyasi" yoshlar filetype:pdf after:2020 deb qidirdi, Google Scholar va elektron kutubxonani tekshirdi, rasmiy statistikadan jadval topdi va har bir manbani baholadi. Ikkalasi bir soat ishladi. Farq — qidiruv madaniyatida . Bugun shu madaniyatni amalda o‘rganamiz.
+Tayanch iboralar
+Nazariy eslatma
+1.1-jadval. Qidiruv operatorlari (Google va boshqa ko‘p tizimlarda)
+ Operator Misol Ma’nosi 
+ "…" "yoshlar bandligi" aynan shu ibora, so‘zlar shu tartibda 
+ - migratsiya -futbol bu so‘z bor sahifalarni chiqarib tashlash 
+ OR ajrim OR nikoh so‘zlardan biri bo‘lsa yetarli (katta harflar bilan!) 
+ site: site:stat.uz , site:uz faqat ko‘rsatilgan sayt yoki domen ichida 
+ filetype: filetype:pdf faqat shu turdagi fayllar (pdf, docx, xlsx, pptx) 
+ intitle: intitle:sotsiologiya so‘z sahifa sarlavhasida bo‘lsin 
+ after: / before: after:2020 ko‘rsatilgan sanadan keyin / oldin e’lon qilinganlar 
+ Esda tuting 
+Qidiruv tizimlari vaqti-vaqti bilan operatorlarni o‘zgartiradi: ba’zilari ishlamay qolishi, yangilari qo‘shilishi mumkin. Har bir tizimning «Kengaytirilgan qidiruv» (Advanced search) sahifasi xuddi shu imkoniyatlarni tugma va maydonlar orqali beradi.
+Sotsiologik tadqiqot uchun raqamli axborotlarni izlash va yig‘ish
+Qidiruv — tasodifiy «Google’lash» emas, balki rejali jarayon. Namunaviy topshiriqni qadamma-qadam bajaramiz. «Bajardim» tugmalarini bosib boring.
+Namunaviy topshiriq. «Yoshlar mehnat migratsiyasi» bo‘yicha qidiruv rejasi
+Mavzuni savolga aylantiring
+«Yoshlar mehnat migratsiyasi» — juda keng. Tadqiqot savoli: «Andijon viloyati yoshlarini xorijga mehnat migratsiyasiga undayotgan asosiy omillar qaysilar?» Endi nimani qidirish aniq: omillar, yoshlar, mehnat migratsiyasi, hudud.
+Kalit so‘zlar xaritasini tuzing
+Har bir tushuncha uchun sinonim va boshqa tillardagi muqobili: mehnat migratsiyasi — «трудовая миграция» — «labor migration»; yoshlar — «молодёжь» — «youth»; omillar — «sabablar», «факторы», «drivers». Ilmiy adabiyotning katta qismi rus va ingliz tillarida — uch tilda qidiring.
+Manba turlarini rejalashtiring
+Nazariya — darslik va monografiyalar (elektron kutubxona); empirik natijalar — ilmiy maqolalar (Google Scholar, CyberLeninka); raqamlar — rasmiy statistika (stat.uz); huquqiy asos — qonunchilik bazasi (lex.uz); jamoatchilik kayfiyati — yangiliklar va ijtimoiy tarmoqlar (faqat ehtiyotkorlik bilan).
+Qidiring va toraytiring
+Avval keng so‘rov, keyin operatorlar bilan toraytirish: "mehnat migratsiyasi" yoshlar → … filetype:pdf after:2019 → … site:uz .
+Baholang va saqlang
+Har bir manbani CRAAP bo‘yicha tez baholang. Yaroqlilarini jadvalga yozing: muallif, yil, sarlavha, havola, asosiy fikr, qaysi bo‘limda ishlatiladi. Faylni tartibli nom bilan saqlang.
+Sinov ishlari: avval bashorat, keyin tekshiruv
+Bashoratingizni belgilang, keyin pastdagi «Qidiruv kvesti» simulyatorida (1.3-bo‘lim) so‘rovni yozib tekshiring.
+Internet, elektron kutubxona va boshqa raqamli manbalardan sotsiologik mavzuga oid axborotlarni izlash
+Har bir manba turining o‘z «qurollari» bor. Hammasini bitta qidiruv tizimidan kutish — bitta kalit bilan barcha eshiklarni ochishga urinish.
+1.2-jadval. Sotsiolog uchun raqamli manbalar xaritasi
+ Manba Nima uchun Qidiruv maslahati 
+ Umumiy qidiruv (Google, Yandex, Bing) tezkor umumiy tasavvur, rasmiy sahifalar, hisobotlar operatorlar: site: , filetype:pdf 
+ Google Scholar (scholar.google.com) ilmiy maqola, dissertatsiya, kitoblar «Iqtiboslar soni» (Cited by), yil filtri, «O‘xshash maqolalar» 
+ ZiyoNET elektron kutubxonasi (library.ziyonet.uz) o‘zbek tilidagi darslik, qo‘llanma, referatlar muallif va mavzu bo‘yicha katalog 
+ CyberLeninka, DOAJ ochiq kirishli ilmiy jurnallar (rus va ingliz) rus tilidagi kalit so‘zlar bilan 
+ Open Textbook Library, BCcampus ingliz tilidagi bepul ochiq darsliklar fan bo‘limi bo‘yicha ko‘rish 
+ Rasmiy statistika (stat.uz), ochiq ma’lumotlar (data.egov.uz) aholi, bandlik, migratsiya raqamlari yil va hudud bo‘yicha; xlsx/csv yuklab olish 
+ LEX.UZ qonun va qarorlarning rasmiy matni hujjat nomi yoki raqami bo‘yicha 
+ Ijtimoiy tarmoqlar, forumlar jamoatchilik kayfiyati, tajribalar (o‘rganish obyekti sifatida) dalil emas — ma’lumot sifatida; 13, 15-amaliyotlarda batafsil 
+Simulyator: elektron kutubxona katalogi
+Bu katalogda fan dasturimizdagi haqiqiy adabiyotlar bor. Filtrlardan (til, tur, yil, mavzu) foydalanib topshiriqdagi manbani toping va «✔ Shu manba» tugmasini bosing.
+📚 Elektron katalog
+ Sarlavha / muallif 
+ Til hammasi o‘zbek rus ingliz 
+ Tur hammasi darslik o‘quv qo‘llanma ochiq darslik 
+ Yildan istalgan 2022 2023 2024 2025 
+ Mavzu hammasi axborot texnologiyalari ma’lumotlar bazasi tarmoqlar axborot xavfsizligi sun’iy intellekt ofis dasturlari iqtisodiyotda AKT dasturlash operatsion tizimlar robototexnika 
+ Maslahat 
+Yaxshi kitob yoki maqola topsangiz, uning adabiyotlar ro‘yxatini ko‘zdan kechiring — bu tayyor «qidiruv natijasi». Google Scholar’da esa teskarisi: «Cited by» (Iqtibos keltirganlar) havolasi shu maqoladan keyin yozilgan yangiroq ishlarni ko‘rsatadi.
+Kalit so‘zlar va qidiruv operatorlari yordamida kerakli manbalarni tanlash hamda ularning ishonchliligini baholash
+Endi asosiy mashg‘ulot: qidiruv tizimi simulyatori. 24 ta hujjatdan iborat «mini-internet»da operatorlar xuddi haqiqiy qidiruvdagidek ishlaydi. Har bir topshiriq siz yozgan so‘rov natijasiga qarab avtomatik tekshiriladi .
+Manba ishonchliligini baholash: CRAAP testi
+Topilgan manbani ishlatishdan oldin besh savol bering. Bu test AQShdagi Kaliforniya shtat universiteti (Chico) kutubxonachilari tomonidan taklif qilingan va butun dunyoda qo‘llanadi.
+1.3-jadval. CRAAP mezonlari
+ Mezon Savol Qizil bayroq 🚩 
+ C urrency — dolzarblik Qachon e’lon qilingan? Mavzu uchun yetarlicha yangimi? sanasi yo‘q; 10 yil oldingi statistika «hozirgi holat» sifatida 
+ R elevance — moslik Mening savolimga bevosita javob beradimi? Kimga mo‘ljallangan? mavzuga faqat bitta so‘z bilan bog‘liq 
+ A uthority — muallif Kim yozgan? Malakasi, tashkiloti? Aloqa ma’lumoti bormi? muallif noma’lum; anonim kanal 
+ A ccuracy — aniqlik Dalillar, manbalar, metod ko‘rsatilganmi? Boshqa manbalar tasdiqlaydimi? «so‘rovga ko‘ra…» deb, qaysi so‘rov ekani aytilmagan 
+ P urpose — maqsad Xabar berishmi, sotishmi, ishontirishmi? Xolismi? reklama, his-hayajonli sarlavha, bir tomonlama 
+Topilgan ma’lumotlarni saralash, tizimlashtirish va foydalanish uchun tayyorlash
+20 ta ochiq brauzer oynasi — bu tadqiqot emas. Topilgan manbalar jadval , papka va adabiyotlar ro‘yxati ga aylanmaguncha, ular hali «xom ashyo».
+Namunaviy topshiriq. Manbalar matritsasi
+Jadval oching (Excel yoki Google Sheets)
+Ustunlar: № · muallif · yil · sarlavha · manba turi · havola (URL/DOI) · kirilgan sana · asosiy fikr (1–2 gap) · CRAAP bahosi (1–5) · ishlatiladigan bo‘lim.
+Saralang
+Manba turi va bahosi bo‘yicha: avval ilmiy va rasmiy manbalar, keyin ikkilamchi. Bahosi 2 va undan pastlarni alohida varaqqa o‘tkazing (o‘chirmang — keyin kerak bo‘lishi mumkin).
+Fayllarni tartibli saqlang
+Papka: Kurs_ishi/Manbalar/ . Fayl nomi: 2022_Muallif_qisqa-sarlavha.pdf . «document(3).pdf» degan fayl bir oydan keyin hech narsa demaydi.
+Iqtiboslarni qayd eting
+Ko‘chirgan har bir parcha yoniga manba va sahifa. Iqtibos «…» ichida; o‘z so‘zingiz bilan aytilgan fikr ham manbasi bilan. Bu — akademik halollikning asosi.
+Bibliografik tavsifni yozing
+Kafedra talab qilgan uslubda (masalan, APA yoki GOST). Zotero kabi bepul dasturlar tavsifni avtomatik yaratadi.
+1.4-jadval. Manbalar matritsasi namunasi
+ № Muallif, yil Turi Asosiy fikr CRAAP Bo‘lim 
+ 1 (simulyatordagi #1), 2022 ilmiy maqola migratsiyaning asosiy omili — iqtisodiy 5 2.1 
+ 2 (#4), 2023 rasmiy hisobot yoshlar bandligi hududlar kesimida 5 1.2 
+ 3 (#14), 2022 forum yoshlar «ish haqi»ni ko‘p tilga oladi 2 faqat misol sifatida 
+Manbalar jadvalida kamida 8 ta manba, barcha ustunlar to‘ldirilgan
+Kamida 3 tilda (o‘zbek, rus, ingliz) qidirilgan
+Kamida 2 ta ilmiy maqola va 1 ta rasmiy statistik manba bor
+Har bir manbaga CRAAP bahosi qo‘yilgan
+Fayllar tartibli nomlangan va bitta papkada
+Bibliografik tavsiflar yagona uslubda yozilgan
+Mustaqil topshiriqlar
+Darsdagi avtomatik tekshiriladigan topshiriqlar xulosasi: qidiruv kvestidagi 6 ta topshiriq (1.3-bo‘lim), elektron katalogdagi 4 ta topshiriq (1.2-bo‘lim) va quyidagi testlar. Hammasini bajarib, natija panelida ballaringizni ko‘ring.
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘risi 
+ Butun gapni qidiruvga yozish: «yoshlar nega chet elga ketyapti menga kurs ishi uchun kerak» tasodifiy natijalar, ko‘p shovqin 2–4 ta kalit so‘z, keyin operatorlar 
+ Faqat o‘zbek tilida qidirish ilmiy adabiyotning katta qismi ko‘rinmaydi rus va ingliz tilidagi kalit so‘zlarni qo‘shing 
+ Birinchi sahifadagi 3 ta natija bilan cheklanish reklama va mashhur, lekin sifatsiz saytlar Scholar, kutubxona, rasmiy manbalarni ham tekshiring 
+ site: stat.uz (bo‘sh joy bilan) operator ishlamaydi site:stat.uz — qo‘sh nuqtadan keyin bo‘sh joysiz 
+ or kichik harfda oddiy so‘z deb tushuniladi OR — katta harflar bilan 
+ Manbani yozib olmaslik keyin qayerdan olganingizni topa olmaysiz; plagiat xavfi darhol manbalar jadvaliga yozing 
+Boss level
+Boss level: bitta so‘rov bilan ikki mavzu
+Rahbaringiz so‘radi: « Raqamli tafovut yoki ijtimoiy tarmoqlar haqida, 2022-yildan boshlab e’lon qilingan, PDF formatidagi manbalarni bitta so‘rov bilan toping». Natijada aynan kerakli manbalar chiqsin, docx va xlsx fayllar ham, eski maqolalar ham chiqmasin. +50 XP 
+ Maslahat: ikki iborani qo‘shtirnoqqa oling va ular orasiga OR qo‘ying; keyin fayl turi va sana operatorlarini qo‘shing.
+Mustahkamlash
+Nazorat savollari
+Qidiruvni boshlashdan oldin qanday tayyorgarlik ko‘riladi?
+Mavzu tadqiqot savoliga aylantiriladi, uch tilda kalit so‘zlar va sinonimlar ro‘yxati tuziladi, manba turlari rejalashtiriladi.
+Umumiy qidiruv tizimi va Google Scholar qanday farqlanadi?
+Umumiy tizim barcha sahifalarni topadi; Scholar faqat ilmiy adabiyotni (maqola, dissertatsiya, kitob) va iqtiboslar sonini ko‘rsatadi.
+Sotsiolog uchun qaysi raqamli manbalar muhim? Kamida 5 tasini ayting.
+Google Scholar, ZiyoNET kutubxonasi, CyberLeninka/DOAJ, rasmiy statistika (stat.uz), ochiq ma’lumotlar (data.egov.uz), LEX.UZ, ochiq darsliklar kutubxonalari.
+Qo‘shtirnoq, minus va OR operatorlarining vazifasi?
+«…» — aynan ibora; «-» — so‘zni chiqarib tashlash; «OR» — so‘zlardan biri bo‘lishi yetarli.
+site:, filetype: va after: operatorlariga misol keltiring.
+ site:stat.uz — faqat shu sayt; filetype:pdf — faqat PDF; after:2020 — 2020-yildan keyin e’lon qilinganlar.
+CRAAP testining beshta mezonini ayting.
+Dolzarblik (Currency), moslik (Relevance), muallif (Authority), aniqlik (Accuracy), maqsad (Purpose).
+Birlamchi va ikkilamchi manbalarni misollar bilan farqlang.
+Birlamchi — statistik jadval, qonun matni, so‘rov natijasi; ikkilamchi — darslik, sharh, yangilik maqolasi.
+Manbalar matritsasida qanday ustunlar bo‘ladi?
+Muallif, yil, sarlavha, tur, havola, kirilgan sana, asosiy fikr, baho, ishlatiladigan bo‘lim.
+Nima uchun manbani darhol yozib olish akademik halollik bilan bog‘liq?
+Manbasi yozilmagan parcha keyinchalik «o‘zimniki» bo‘lib qolishi — bilmagan holda plagiatga olib keladi.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Ilmiy axborot, akademik halollik va raqamli media savodxonligi» (12 soat).
+Variantingizdagi mavzu bo‘yicha tadqiqot savolini va uch tilda kalit so‘zlar xaritasini tuzing.
+Kamida 5 xil operatorli so‘rov yozing va har birining natijasini qisqacha izohlang (nechta natija, qaysi biri foydali chiqdi).
+8–10 ta manbadan iborat manbalar matritsasini to‘ldiring (kamida 2 ilmiy maqola, 1 rasmiy statistika, 1 qonun yoki rasmiy hujjat).
+Bitta shubhali onlayn materialni (yangilik yoki post) CRAAP bo‘yicha batafsil tahlil qiling.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Tadqiqot savoli aniq, kalit so‘zlar uch tilda 1 
+ Operatorli so‘rovlar to‘g‘ri yozilgan va izohlangan 1 
+ Manbalar matritsasi to‘liq, manba turlari xilma-xil 2 
+ CRAAP tahlili asoslangan, bibliografik tavsiflar yagona uslubda 1 
+Xulosa
+ Avval reja Savol → kalit so‘zlar (3 tilda) → manba turlari → qidiruv.
+ To‘g‘ri eshik Scholar — maqolalar, kutubxona — kitoblar, stat.uz — raqamlar, lex.uz — qonunlar.
+ Operatorlar "…", -, OR, site:, filetype:, intitle:, after: — natijani o‘nlab marta toraytiradi.
+ Filtrlar Elektron katalogda til, tur, yil, mavzu bo‘yicha faset qidiruv.
+ CRAAP Dolzarblik, moslik, muallif, aniqlik, maqsad — har manba uchun.
+ Tizimlashtirish Manbalar matritsasi, tartibli fayllar, yagona uslubdagi bibliografiya.
+ Halollik Har bir iqtibos va fikr manbasi bilan — plagiatdan himoya.

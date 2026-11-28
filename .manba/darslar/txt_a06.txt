@@ -1,0 +1,178 @@
+ saralash , filtrlash va guruhlash bilan javob topasiz. Mashqlar 20 respondentli o‘quv jadvali simulyatorida, so‘ng xuddi shuni Excel’da bajarasiz.",
+ "goals": [
+ "ma’lumotlarni bir yoki bir necha belgi bo‘yicha o‘sish va kamayish tartibida xavfsiz saralay olasiz",
+ "«tanlovni kengaytirish» qoidasini tushunib, saralashda satrlarni «buzish» xatosidan qochasiz",
+ "avtofiltr, matnli va sonli shartlar orqali kerakli respondentlarni ajratib, ularni sanay olasiz",
+ "ma’lumotlarni kategoriyalar bo‘yicha guruhlab, oraliq jamilar (soni, o‘rtacha) hisoblay olasiz",
+ "sonli belgilarni guruhlarga (yosh guruhlari) ajratib, tahlilga tayyorlay olasiz",
+ "saralash va guruhlash natijalarini sotsiologik mazmunda qisqa talqin qila olasiz"
+ ],
+ "z": "Sarala, ajrat, umumlashtir",
+ "pyto": "Bugungi oltin qoida: saralashdan oldin butun jadvalni tanlang (yoki aqlli jadvaldan foydalaning). Bitta ustunni alohida saralash — har bir respondentga boshqa birovning javobini «yopishtirib» qo‘yish demakdir."
+}
+-->
+ 300 ta anketa ichidan «Asakadan kelgan, TTJda yashovchi 1-kurs qizlari»ni qanday topasiz? 
+Ko‘z bilan qarab chiqsangiz — yarim soat va baribir xato. Excel’da — uchta bosish va 2 soniya. Instagram’dagi «Saralash: avval yangilari», Uzum’dagi «Narx: arzonidan qimmatiga» va «Filtr: faqat Andijon bo‘yicha yetkazib berish» — siz bu vositalardan har kuni foydalanasiz. Bugun ularni sotsiolog ko‘zi bilan ishlatamiz.
+Tayanch iboralar
+Nazariy eslatma
+6.1-jadval. Uch vosita — uch savol
+ Vosita Qaysi savolga javob beradi Ma’lumot o‘zgaradimi? Excel’da 
+ Saralash «Kim birinchi? Kim oxirgi? Qanday tartib?» Satrlar o‘rni o‘zgaradi (mazmuni emas) Ma’lumotlar → Saralash 
+ Filtrlash «Faqat kimlar? Nechta?» Yo‘q — mos kelmagan satrlar vaqtincha yashiriladi Ma’lumotlar → Filtr ( Ctrl + Shift + L ) 
+ Guruhlash «Har bir toifada qancha? O‘rtacha qancha?» Oraliq jami qatorlari qo‘shiladi (olib tashlash mumkin) Ma’lumotlar → Oraliq jami; yig‘ma jadval 
+Excelda ma’lumotlarni saralash, filtrlash va guruhlash
+🎯 Ish maqsadi
+Sotsiologik so‘rov ma’lumotlarini saralash, filtrlash va guruhlash orqali dastlabki tahlilga tayyorlash va oddiy savollarga formulasiz javob topish.
+🧰 Jihozlar
+Microsoft Excel yoki Google Sheets; 5-amaliyotda yaratilgan ishchi kitob (yoki pastdagi o‘quv jadvali). Simulyatordagi ma’lumotlar shartli, o‘quv maqsadida tuzilgan.
+Laboratoriya: so‘rov ma’lumotlari simulyatori
+20 respondentli jadval. Kodlar o‘rniga o‘qish qulay bo‘lishi uchun yorliqlar (Erkak/Ayol, TTJ…) ko‘rsatilgan. Ustun sarlavhasini bosing — bir darajali saralash; panellarda — ko‘p darajali saralash, filtrlar va guruhlash. Mustaqil topshiriqlarni aynan shu simulyatorda bajarasiz.
+ ⇅ Saralash 
+ 1-daraja: o‘sish ↑ kamayish ↓ 
+ 2-daraja: o‘sish ↑ kamayish ↓ 
+ Saralash ↺ Asl tartib 
+ ⏷ Filtr 
+ soat ≥ ≤ 
+ ball ≥ ≤ 
+ ✕ Filtrlarni tozalash 
+ ▤ Guruhlash 
+ Har bir o‘zgarishda: — guruhlanmasin — jins kurs hudud yashash platforma yosh guruhi 
+ faqat jamilar (2-daraja) 
+ ⚠ Faqat «soat» ustunini saralash 
+ 💥 Jadval buzildi! Faqat «soat» ustuni saralandi, qolgan ustunlar joyida qoldi. Endi har bir respondentga boshqa birovning soati «yopishdi» (qizil satrlar). Real Excel’da bu xato sezilmay qolishi mumkin — natijalar butunlay soxta bo‘ladi. ↶ Bekor qilish (Ctrl+Z) 
+Bajarish tartibi va hisobot shakli
+Excel’da: 5-amaliyot faylini oching (yoki simulyatordagi jadvalni qo‘lda kiriting), «Tahlil» degan yangi varaqqa nusxasini oling va quyidagilarni bajaring. Har bir natijani ekran rasmi bilan saqlang.
+Ko‘p darajali saralash (kurs ↑, soat ↓) — ekran rasmi «Saralash» oynasi bilan
+Kamida 3 ta filtr so‘rovi va ularning natija sonlari (holat qatorida)
+Oraliq jamilar: kurs bo‘yicha o‘rtacha soat; 2-daraja ko‘rinishi
+Yosh guruhlari ustuni (qayta guruhlash) va guruhlar bo‘yicha sonlar
+3–4 gapli sotsiologik talqin: qaysi guruhlar farq qiladi va nima uchun bo‘lishi mumkin
+Sotsiologik ma’lumotlarni berilgan belgilar asosida o‘sish yoki kamayish tartibida saralash
+Saralash — «reyting» qilish: eng yuqori balli, eng ko‘p vaqt sarflaydigan, eng yosh respondentlar. Lekin u faqat butun satrlar birga ko‘chgandagina to‘g‘ri ishlaydi.
+Namunaviy topshiriq: ko‘p darajali saralash
+ Shart: respondentlarni avval kurs bo‘yicha (1 → 4), har bir kurs ichida esa ijtimoiy tarmoqdagi kunlik soat bo‘yicha (ko‘pdan → kamga) tartiblang.
+Jadval ichidagi istalgan katakni tanlang
+Aqlli jadval bo‘lsa — Excel chegarani o‘zi biladi. Oddiy diapazon bo‘lsa — butun jadvalni (sarlavha bilan) tanlang.
+Saralash oynasini oching
+ Ma’lumotlar → Saralash (Data → Sort). «Ma’lumotlarimda sarlavhalar bor» belgisi qo‘yilganini tekshiring.
+1-daraja
+Ustun: kurs ; Saralash asosi: Qiymatlar; Tartib: O‘sish bo‘yicha.
+2-daraja
+«Daraja qo‘shish» → Ustun: soat ; Tartib: Kamayish bo‘yicha. OK.
+Tekshiring
+Simulyatorda xuddi shunday sozlab ko‘ring: 1-kurslar tepada, ular ichida 7,0 soatlik respondent birinchi.
+ Eng xavfli xato 
+Faqat bitta ustunni tanlab saralasangiz, Excel «Saralash ogohlantirishi»ni chiqaradi: «Tanlangan sohani kengaytirish» yoki «Joriy tanlov bilan davom etish» . Ikkinchisi — falokat: faqat shu ustun qiymatlari tartiblanadi va respondentlar javoblari aralashib ketadi. Simulyatordagi «⚠ Faqat «soat» ustunini saralash» tugmasi aynan shu holatni ko‘rsatadi. Xato bo‘lsa — darhol Ctrl + Z .
+6.2-jadval. Saralash turlari
+ Tur Misol Qayerda 
+ Son bo‘yicha ball: 97, 94, 91… (kamayish) Saralash oynasi yoki ⇅ tugmalari 
+ Matn bo‘yicha hudud: Andijon sh., Asaka, Marhamat… (A → Z) Shu yerda 
+ Maxsus ro‘yxat bo‘yicha «To‘liq qo‘shilaman, Qo‘shilaman, Qo‘shilmayman…» — alifbo emas, mazmun tartibi Tartib → Maxsus ro‘yxat 
+ Rang yoki belgi bo‘yicha Shartli formatlash bilan bo‘yalgan kataklar tepaga Saralash asosi → Katak rangi 
+ Ko‘p darajali kurs ↑, keyin soat ↓ Daraja qo‘shish 
+Filtrlash vositalari yordamida kerakli respondentlar yoki ko‘rsatkichlarni ajratib olish
+Filtr — «faqat …larni ko‘rsat» buyrug‘i. Sotsiologda u ikki vazifani bajaradi: kichik guruhni tahlil qilish (masalan, faqat TTJ talabalari) va xatolarni topish (yoshi 60 dan katta «talabalar»).
+Namunaviy topshiriq: TTJda yashovchi qizlar
+Filtrni yoqing
+Jadvaldagi katakda turib Ctrl + Shift + L (yoki Ma’lumotlar → Filtr ). Sarlavhalarda ▼ paydo bo‘ladi. Aqlli jadvalda ular allaqachon bor.
+Birinchi shart
+ jins ▼ → faqat «Ayol» belgisini qoldiring.
+Ikkinchi shart
+ yashash ▼ → faqat «TTJ». Turli ustunlardagi shartlar «VA» bilan birlashadi.
+Natijani o‘qing
+Holat qatorida: «20 ta yozuvdan 4 tasi topildi». Satr raqamlari ko‘k rangga kiradi — filtr yoqilganining belgisi.
+Filtrni tozalang
+ Ma’lumotlar → Tozalash — barcha satrlar qaytadi.
+6.3-jadval. Filtr shartlari
+ Shart turi Misol Sotsiologik savol 
+ Qiymatlar ro‘yxati hudud = Asaka yoki Xonobod Tuman talabalari shahar talabalaridan farq qiladimi? 
+ Sonli: katta/kichik soat > 5 «Og‘ir foydalanuvchilar» kimlar? 
+ Sonli: oraliqda yosh 17 dan 19 gacha Eng yosh talabalar guruhi 
+ Eng yaxshi 10 (Top 10) ball bo‘yicha eng yuqori 5 ta A’lochilar qaysi platformalarni ishlatadi? 
+ Matnli: o‘z ichiga oladi taklif *wi-fi* Necha kishi internet haqida yozgan? 
+ Kengaytirilgan filtr alohida shartlar diapazoni, «YOKI» turli ustunlarda (TTJ va 1-kurs) yoki (Ijara va 4-kurs) 
+ Slaycer (Slicer) 
+Aqlli jadval yoki yig‘ma jadvalda Qo‘yish → Slaycer — katta tugmalar ko‘rinishidagi filtr. Natijani taqdimotda «jonli» ko‘rsatish uchun juda qulay: «Endi faqat qizlarni ko‘ramiz…».
+ Filtrlangan jadvaldan nusxa 
+Filtrlangan ko‘rinishni nusxalasangiz, odatda faqat ko‘rinib turgan satrlar nusxalanadi. Lekin yashirilgan satrlar yo‘qolmaydi — ular jadvalda bor. Hisob-kitobda buni unutmang: oddiy SUM yashirilgan satrlarni ham qo‘shadi (7-ma’ruzada SUBTOTAL/AGGREGATE funksiyalari bilan farqini ko‘rasiz).
+Ma’lumotlarni kategoriyalar bo‘yicha guruhlash va tahlil uchun tayyorlash
+Saralash va filtr alohida respondentlarni ko‘rsatadi. Sotsiologni esa ko‘pincha guruhlar qiziqtiradi: «1-kurslar o‘rtacha necha soat?», «Qaysi hududdan ko‘p respondent?». Bu — umumlashtirish, ya’ni tahlilning birinchi qadami.
+Namunaviy topshiriq: oraliq jamilar
+ Shart: har bir kurs bo‘yicha respondentlar soni va o‘rtacha kunlik soatni toping.
+Guruh ustuni bo‘yicha saralang
+ kurs bo‘yicha o‘sish tartibida. Bu shart! Saralanmasa, bir kurs bir necha alohida guruhga bo‘linib ketadi.
+Aqlli jadvalni oddiy diapazonga aylantiring
+Oraliq jami aqlli jadvalda ishlamaydi: Jadval konstruktori → Diapazonga aylantirish . (Yoki nusxa varaqda ishlang.)
+Oraliq jami oynasi
+ Ma’lumotlar → Oraliq jami : «Har bir o‘zgarishda: kurs», «Funksiya: O‘rtacha», «Jamini qo‘shish: soat». OK.
+Tuzilma darajalari
+Chap tomondagi 1 2 3 tugmalari: 1 — faqat umumiy jami, 2 — faqat guruh jamilari, 3 — barcha satrlar. ⊟/⊞ — alohida guruhni yig‘ish/yoyish.
+Simulyatorda takrorlang
+«Guruhlash: kurs» va «faqat jamilar (2-daraja)» — xuddi Excel’ning 2-darajasi.
+Sonli belgini guruhlarga ajratish (qayta guruhlash)
+Yosh — son. Har bir yosh uchun alohida guruh (17, 18, 19…) mayda va tushunarsiz. Sotsiologik tahlilda yosh guruhlarga birlashtiriladi. Excel’da buning uchun yangi yordamchi ustun yaratiladi (formulasi 7-ma’ruzada; hozircha qo‘lda yoki filtr orqali to‘ldirish mumkin):
+6.4-jadval. Yosh guruhlari (simulyatorda «yosh guruhi»)
+ yosh ygr (yosh guruhi) 
+ 17, 18 17–18 
+ 19, 20 19–20 
+ 21 va undan katta 21 va katta 
+ Guruh chegaralari 
+Guruhlar bir-birini kesmasligi (18 yoshli ikki guruhga tushmasligi) va hammani qamrashi kerak (biror yosh chetda qolmasin). Chegaralarni tadqiqot mantiqidan tanlang: masalan, «voyaga yetmaganlar» (17) alohida tahlil qilinishi mumkin.
+Yig‘ma jadval — guruhlashning «turbo» rejimi
+ Qo‘yish → Yig‘ma jadval (PivotTable / Сводная таблица): maydonlarni sichqoncha bilan sudrab, bir necha soniyada «kurs × platforma» kesishma jadvali olinadi. Uni statistik ko‘rsatkichlar mavzusida (8–9-darslar) batafsil ishlatamiz; bugun faqat bilib qo‘ying: oraliq jami — bitta o‘lchov bo‘yicha guruhlash, yig‘ma jadval — ikki va undan ko‘p o‘lchov.
+Python’da guruhlash (ixtiyoriy, qiziquvchilar uchun)
+Katta ma’lumotlar (minglab respondent, ijtimoiy tarmoq postlari) bilan ishlovchi sotsiologlar guruhlashni dastur bilan bajaradi. Mantiqi Excel bilan bir xil: har bir toifaga «quti» ochib, ichiga respondentlarni sanaymiz. Ishga tushiring:
+ Talqinda ehtiyot bo‘ling 
+Natijada TikTok’ni asosiy platforma deb ko‘rsatganlarning o‘rtacha bali pastroq chiqadi. Bu «TikTok bahoni tushiradi» degani emas : birinchidan, ma’lumot shartli va atigi 20 kishi; ikkinchidan, bog‘liqlik sababiyat emas (balki boshqa omil — masalan, bo‘sh vaqt yoki kurs — ikkalasiga ta’sir qilayotgandir). Sotsiolog xulosani ehtiyotkor so‘zlar bilan yozadi: «…kuzatildi», «…ga qaraganda pastroq».
+Mustaqil topshiriqlar
+1–7-topshiriqlarni yuqoridagi simulyatorda bajaring va javobni kiriting — darhol tekshiriladi. 8-topshiriq — Python’da. Oson → qiyin.
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘risi 
+ Bitta ustunni «joriy tanlov bilan» saralash Respondentlar javoblari aralashadi — ma’lumot buziladi «Tanlovni kengaytirish» yoki aqlli jadval; xato bo‘lsa — Ctrl+Z 
+ Sarlavha satri ham saralanib ketgan «yosh» so‘zi jadval o‘rtasiga tushadi «Ma’lumotlarimda sarlavhalar bor» belgisi 
+ Jadval o‘rtasida bo‘sh satr Excel jadvalni ikki qism deb tushunadi, pastki qism saralanmaydi Bo‘sh satrlarni olib tashlang 
+ Saralanmagan ma’lumotda oraliq jami Bir kurs bir necha marta alohida guruh bo‘lib chiqadi Avval guruh ustuni bo‘yicha saralash 
+ Filtr yoqilganini unutish «Ma’lumot yo‘qolib qoldi» degan vahima; hisob qisman ma’lumotda Ko‘k satr raqamlari va ▼ belgisiga qarang; Tozalash 
+ Tartibli belgini so‘zlar bilan saralash «to‘rtinchi» «uchinchi»dan oldin Kodlar yoki maxsus ro‘yxat 
+Boss level
+Boss level: «Bir sahifalik dastlabki tahlil»
+5-amaliyotda guruhingizdan yig‘gan haqiqiy ma’lumotlaringiz (kamida 15 respondent) bilan Excel’da ishlang va bir sahifalik Word hisobot tayyorlang. Unda faqat bugungi vositalar natijalari bo‘lsin. +50 XP 
+Ko‘p darajali saralash natijasi: «eng faol 5 foydalanuvchi» jadvali (ID bilan, ismsiz)
+3 ta filtr so‘rovi: savol → shart → natija soni (jadvalda)
+Oraliq jamilar: kurs bo‘yicha soni va o‘rtacha soat (2-daraja ekran rasmi)
+Yosh guruhlari ustuni va har bir guruh soni
+Ehtiyotkor sotsiologik talqin: 4–5 gap, «sabab» emas, «kuzatildi» so‘zlari bilan; tanlanma kichikligi qayd etilgan
+Mustahkamlash
+Nazorat savollari
+Saralash, filtrlash va guruhlash qaysi savollarga javob beradi?
+Saralash — tartib va reyting; filtrlash — kerakli kichik guruhni ajratish va sanash; guruhlash — toifalar bo‘yicha umumiy ko‘rsatkichlar (soni, o‘rtacha).
+Ko‘p darajali saralash qanday bajariladi?
+Ma’lumotlar → Saralash; 1-daraja (masalan, kurs ↑), «Daraja qo‘shish» bilan 2-daraja (soat ↓); sarlavha belgisi tekshiriladi.
+«Tanlovni kengaytirish» ogohlantirishi nimani anglatadi?
+Faqat bitta ustun tanlangan; kengaytirilmasa, faqat shu ustun qiymatlari tartiblanib, satrlar mazmuni aralashadi.
+Avtofiltrda turli ustunlar va bitta ustun ichidagi shartlar qanday birlashadi?
+Turli ustunlar o‘rtasida — «VA»; bitta ustun ichida bir nechta qiymat — «YOKI».
+Kengaytirilgan filtr qachon kerak bo‘ladi?
+Turli ustunlardagi shartlarni «YOKI» bilan birlashtirish yoki natijani boshqa joyga ko‘chirish kerak bo‘lganda.
+Oraliq jami qanday ishlaydi va uning tuzilma darajalari nima?
+Saralangan jadvalda har bir toifa o‘zgarishida tanlangan funksiya natijasini qo‘shadi; 1 — umumiy jami, 2 — guruh jamilari, 3 — barcha satrlar.
+Sonli belgini qayta guruhlashda nimalarga e’tibor beriladi?
+Guruhlar kesishmasligi, barcha qiymatlarni qamrashi va tadqiqot mantiqiga mos bo‘lishi kerak.
+Guruhlash natijalarini talqin qilishda qanday ehtiyot choralari kerak?
+Tanlanma hajmini hisobga olish, bog‘liqlikni sababiyat deb e’lon qilmaslik, «kuzatildi», «nisbatan» kabi ehtiyotkor iboralar ishlatish.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Raqamli ma’lumotlarni qayta ishlash, Big Data va hisoblash sotsiologiyasi» (12 soat). Variantingizdagi savollarga o‘z ma’lumotlaringiz (5-amaliyot yoki mustaqil yig‘ilgan, kamida 20 respondent) asosida saralash, filtr va guruhlash bilan javob toping. Har bir javob: vosita, sozlamalar, ekran rasmi, natija va 1–2 gapli talqin.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Vositalar to‘g‘ri tanlangan va qo‘llangan, natijalar to‘g‘ri 2 
+ Saralashda satrlar buzilmagan, guruhlash oldidan saralash bajarilgan 1 
+ Ekran rasmlari va natijalar jadvali tushunarli 1 
+ Sotsiologik talqin ehtiyotkor va asosli (tanlanma hajmi, sababiyat emas) 1 
+Xulosa
+ Saralash O‘sish/kamayish, ko‘p darajali; tartibli so‘zlar uchun — kod yoki maxsus ro‘yxat.
+ Kengaytirish! Bitta ustunni alohida saralash — ma’lumotni buzish. Ctrl+Z — qutqaruvchi.
+ Filtr Yashiradi, o‘chirmaydi; ustunlar orasida VA, ustun ichida YOKI.
+ Kengaytirilgan filtr Turli ustunlar o‘rtasidagi YOKI shartlar uchun.
+ Oraliq jami Avval saralash; 1-2-3 darajalar; soni va o‘rtacha.
+ Qayta guruhlash Yosh → yosh guruhlari: kesishmaydigan va to‘liq qamrovli.
+ Talqin Kichik tanlanma, bog‘liqlik ≠ sabab, ehtiyotkor iboralar.

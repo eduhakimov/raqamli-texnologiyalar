@@ -1,0 +1,412 @@
+<!--meta
+{
+  "lead": "Qo‘lingizda «Talabalarning bo‘sh vaqti» so‘rovnomasining 40 ta anketasi. Bugun ulardan <b>raqamli portret</b> yasaysiz: qaysi mashg‘ulot eng ommabop (chastota va foiz), javob bermaganlar natijani qanday o‘zgartiradi (valid foiz), talabalar kuniga necha soat ijtimoiy tarmoqda (o‘rtacha, mediana, moda, oraliq, SD) — va oxirida bularni <b>sotsiolog tilida</b> 3–4 gapda aytib berasiz. Hisoblarni qo‘lda, Excel formulasi bilan va Python’da bajarasiz; har biri avtomatik tekshiriladi.",
+  "goals": [
+    "xom javoblardan mutlaq chastotalarni sanab, chastotalar jadvalini tuza olasiz",
+    "foiz, valid foiz va kumulyativ foizni hisoblab, yaxlitlash qoidasiga amal qila olasiz",
+    "o‘rtacha, mediana, moda, oraliq va standart chetlanishni qo‘lda, Excel’da va Python’da hisoblay olasiz",
+    "ko‘rsatkichni o‘zgaruvchi shkalasiga mos tanlay olasiz",
+    "natijalarni asos (n), foiz punkti, tanlanma xatosi va ehtiyotkor sabab-talqini bilan qisqa sotsiologik matnga aylantira olasiz"
+  ],
+  "z": "Sanab ko‘r — keyin gapir",
+  "pyto": "Bugungi oltin qoida: har bir foizni yozishdan oldin o‘zingizdan so‘rang — <b>«nechtadan?»</b>. 15 tadan 40 tasimi yoki 15 tadan 37 tasimi? Javob har xil: 37,5% va 40,5%."
+}
+-->
+<div class="hook"><b class="q">«Talabalarning 40 foizi bo‘sh vaqtini telefonda o‘tkazadi» — to‘g‘rimi?</b><p>40 ta anketadan 15 tasida «ijtimoiy tarmoqlar» deb yozilgan. 15 / 40 = 37,5%. Lekin 3 ta talaba bu savolga umuman javob bermagan. Javob berganlarga nisbatan: 15 / 37 = 40,5%. Demak, ikkala raqam ham «to‘g‘ri» — faqat <b>turli savollarga</b> javob beradi. Bugun shunday nozikliklarni o‘z qo‘lingiz bilan hisoblab ko‘rasiz va qaysi raqamni qachon aytishni o‘rganasiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Mutlaq chastota (f)","d":"Javob varianti necha marta uchragani: «ijtimoiy tarmoqlar» — 15 ta."},
+   {"t":"Nisbiy chastota","d":"Chastotaning jami songa nisbati: 15 / 40 = 0,375. Foizda — 37,5%."},
+   {"t":"Valid foiz","d":"Faqat javob berganlarga nisbatan foiz: 15 / 37 × 100 = 40,5%."},
+   {"t":"Kumulyativ foiz","d":"Shu va undan oldingi variantlar foizlari yig‘indisi. Tartibli shkalada: «baholarning 42,5% i 3 va undan past»."},
+   {"t":"O‘rtacha arifmetik","d":"Yig‘indi / soni. Excel: <code>AVERAGE</code>, Python: <code>statistics.mean</code>."},
+   {"t":"Mediana va moda","d":"Mediana — tartiblangan qatorning o‘rtasi (<code>MEDIAN</code>); moda — eng ko‘p uchraydigan qiymat (<code>MODE.SNGL</code>)."},
+   {"t":"Standart chetlanish","d":"Qiymatlarning o‘rtachadan o‘rtacha uzoqligi; tanlanmada (n − 1) ga bo‘linadi: <code>STDEV.S</code>, <code>statistics.stdev</code>."},
+   {"t":"Foiz punkti","d":"Ikki foiz orasidagi ayirma: 62% − 55% = 7 foiz punkti (7 foiz emas!)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">8.1-jadval. Bugungi hisob-kitoblar uchun formulalar</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Formula</th><th>Excel</th><th>Python</th></tr></thead><tbody>
+    <tr><td>Chastota</td><td>sanash</td><td><code>=COUNTIF(B2:B41;"Sport")</code></td><td><code>Counter(javoblar)</code></td></tr>
+    <tr><td>Foiz</td><td>f / N × 100</td><td><code>=C2/$C$7*100</code></td><td><code>f / n * 100</code></td></tr>
+    <tr><td>Valid foiz</td><td>f / (N − javobsizlar) × 100</td><td><code>=C2/($C$7-$C$6)*100</code></td><td><code>f / (n - m) * 100</code></td></tr>
+    <tr><td>Kumulyativ foiz</td><td>oldingi kumulyativ + joriy foiz</td><td><code>=E2+D3</code></td><td><code>kum += p</code></td></tr>
+    <tr><td>O‘rtacha / mediana / moda</td><td>Σx/n; o‘rtadagi; eng ko‘p</td><td><code>AVERAGE</code>, <code>MEDIAN</code>, <code>MODE.SNGL</code></td><td><code>mean</code>, <code>median</code>, <code>mode</code></td></tr>
+    <tr><td>Oraliq, SD</td><td>max − min; √(Σ(x − x̄)² / (n − 1))</td><td><code>MAX-MIN</code>, <code>STDEV.S</code></td><td><code>max(x)-min(x)</code>, <code>stdev</code></td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Yaxlitlash qoidasi</span><p>Foizlarni <b>1 xonagacha</b>, o‘rtacha va SD ni <b>2 xonagacha</b> yaxlitlang. Hisobni yaxlitlanmagan sonlar bilan bajaring, faqat natijani yaxlitlang. Yaxlitlangan foizlar yig‘indisi 99,9 yoki 100,1 bo‘lishi mumkin — bu xato emas, jadval ostida izoh yozing.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Javobsizlar bo‘lsa, valid foiz oddiy foizdan katta yoki teng bo‘ladi.","a":true,"e":"Maxraj kichrayadi (N − m), shuning uchun foiz kattalashadi yoki o‘zgarmaydi."},
+   {"s":"Nominal savolda (masalan, sevimli mashg‘ulot) kumulyativ foiz muhim ko‘rsatkich.","a":false,"e":"Variantlar tartibi ixtiyoriy — kumulyativ foiz ma’nosiz. U tartibli va miqdoriy shkalalar uchun."},
+   {"s":"Qiymatlar 1, 2, 2, 9 bo‘lsa, mediana 2 ga teng.","a":true,"e":"Juft son: (2 + 2) / 2 = 2."},
+   {"s":"62% va 55% orasidagi farqni «7 foizga ko‘p» deyish to‘g‘ri.","a":false,"e":"To‘g‘risi — «7 foiz punktga ko‘p». Nisbiy farq esa 7/55 ≈ 12,7%."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish tartibi va ma’lumot" data-sub="8.1-mavzu">
+  <h2>Sotsiologik ma’lumotlarning foizli va statistik ko‘rsatkichlarini hisoblash</h2>
+  <p class="lead-p">Shartli o‘quv so‘rovi: «Talabalarning bo‘sh vaqti», 40 respondent. Bugun ikki savol bilan ishlaymiz: <b>nominal</b> savol (bo‘sh vaqtni asosan qanday o‘tkazasiz?) va <b>miqdoriy</b> savol (kuniga ijtimoiy tarmoqlarda necha soat o‘tkazasiz?). Har bir savol turi uchun o‘z ko‘rsatkichlari bor.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">❶ Nominal savol → chastotalar</h4><p>Javoblar: <b>ijtimoiy tarmoq</b>, <b>do‘stlar bilan</b>, <b>sport</b>, <b>kitob</b>; 3 talaba javob bermagan. Ko‘rsatkichlar: f, foiz, valid foiz, moda.</p></div>
+    <div class="card"><h4 style="margin-top:0">❷ Miqdoriy savol → tavsifiy statistika</h4><p>15 talabadan olingan kunlik soatlar. Ko‘rsatkichlar: n, yig‘indi, o‘rtacha, mediana, moda, oraliq, standart chetlanish.</p></div>
+  </div>
+  <h3>Namunaviy topshiriq: bitta foizni «to‘liq» hisoblash</h3>
+  <ol class="steps">
+    <li><div class="st-title">Savolni aniqlang</div><p>«Talabalarning qancha qismi bo‘sh vaqtini sport bilan o‘tkazadi?» — nominal savol, ko‘rsatkich: foiz.</p></li>
+    <li><div class="st-title">Sanang (f)</div><p>«Sport» javoblarini sanaymiz: f = 7. Excel’da: <code>=COUNTIF(B2:B41;"sport")</code>.</p></li>
+    <li><div class="st-title">Asosni tanlang</div><p>Barcha respondentlar N = 40, javob berganlar 40 − 3 = 37. Hisobot uchun odatda valid foiz.</p></li>
+    <li><div class="st-title">Hisoblang va yaxlitlang</div><p>Foiz = 7/40 × 100 = 17,5%; valid foiz = 7/37 × 100 = 18,918… ≈ <b>18,9%</b>.</p></li>
+    <li><div class="st-title">Jumla qiling</div><p>«Savolga javob bergan 37 talabaning 18,9 foizi bo‘sh vaqtini asosan sport bilan o‘tkazishini bildirgan.»</p></li>
+  </ol>
+</section>
+
+<section class="sec" data-toc="Mutlaq va nisbiy chastotalar" data-sub="8.2-mavzu">
+  <h2>So‘rovnoma natijalari asosida mutlaq va nisbiy chastotalarni aniqlash</h2>
+  <p class="lead-p">Quyida 40 ta anketaning «Bo‘sh vaqtingizni asosan qanday o‘tkazasiz?» savoliga javoblari. Ularni sanang (sanalgan javobni bosib belgilab borishingiz mumkin), so‘ng jadvalni to‘ldiring va <b>Tekshirish</b> ni bosing. Foizlarni 1 xonagacha, kasrni nuqta yoki vergul bilan yozing.</p>
+  <div class="card" id="a08-ft">
+    <style>
+      #a08-ft .a08-chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 12px}
+      #a08-ft .a08-chips span{padding:4px 9px;border-radius:999px;font-size:.82rem;cursor:pointer;user-select:none;border:1px solid var(--line-2);background:var(--surface)}
+      #a08-ft .a08-chips span[data-k="T"]{background:#DBEAFE;color:#1E3A8A}
+      #a08-ft .a08-chips span[data-k="D"]{background:#FCE7F3;color:#831843}
+      #a08-ft .a08-chips span[data-k="S"]{background:#DCFCE7;color:#14532D}
+      #a08-ft .a08-chips span[data-k="K"]{background:#FEF3C7;color:#78350F}
+      #a08-ft .a08-chips span[data-k="M"]{background:#E5E7EB;color:#374151;font-style:italic}
+      #a08-ft .a08-chips span.x{opacity:.25;text-decoration:line-through}
+      #a08-ft table{width:100%;border-collapse:collapse;font-size:.9rem}
+      #a08-ft th,#a08-ft td{border:1px solid var(--line);padding:5px 7px;text-align:center}
+      #a08-ft th{background:var(--surface-2)}
+      #a08-ft td:first-child{text-align:left}
+      #a08-ft input{width:74px;font:.9rem var(--f-mono);padding:4px 6px;border:1px solid var(--line-2);border-radius:6px;background:var(--bg);color:var(--text);text-align:right}
+      #a08-ft input.ok{border-color:var(--ok);background:rgba(5,150,105,.12)}
+      #a08-ft input.no{border-color:var(--bad);background:rgba(220,38,38,.10)}
+      #a08-ft .a08-r{margin-top:10px;font-weight:600}
+    </style>
+    <h4 style="margin-top:0">🗳 40 ta javob (bosib belgilang)</h4>
+    <div class="a08-chips"></div>
+    <div class="table-wrap" style="margin:0"><table><thead><tr><th>Javob</th><th>f</th><th>Foiz, %</th><th>Valid foiz, %</th></tr></thead><tbody></tbody></table></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn sm primary a08-c">🧪 Tekshirish</button> <button type="button" class="btn sm a08-z">↺ Belgilarni tozalash</button></div>
+    <div class="a08-r"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a08-ft'); if(!w) return;
+    var SEQ='TKTDDTSDTT-TST-DDKSSDKTS-TTTKDSKDTKTTSTD'.replace(/-/g,'M').split('');
+    var NM={T:'Ijtimoiy tarmoq',D:'Do‘stlar bilan',S:'Sport',K:'Kitob',M:'Javob yo‘q'}, ORD=['T','D','S','K','M'];
+    var ch=w.querySelector('.a08-chips');
+    SEQ.forEach(function(k,i){var s=document.createElement('span');s.setAttribute('data-k',k);s.textContent=(i+1)+'. '+NM[k];s.onclick=function(){s.classList.toggle('x');};ch.appendChild(s);});
+    var N=SEQ.length, F={}; ORD.forEach(function(k){F[k]=0;}); SEQ.forEach(function(k){F[k]++;}); var V=N-F.M;
+    var h=''; ORD.forEach(function(k){ h+='<tr><td>'+NM[k]+'</td><td><input data-t="f" data-k="'+k+'" inputmode="decimal" aria-label="'+NM[k]+' chastotasi"></td><td><input data-t="p" data-k="'+k+'" inputmode="decimal" aria-label="'+NM[k]+' foizi"></td><td>'+(k==='M'?'—':'<input data-t="v" data-k="'+k+'" inputmode="decimal" aria-label="'+NM[k]+' valid foizi">')+'</td></tr>'; });
+    h+='<tr><td><b>Jami</b></td><td><input data-t="f" data-k="N" aria-label="Jami"></td><td>100</td><td>100</td></tr>';
+    w.querySelector('tbody').innerHTML=h;
+    function want(t,k){ if(k==='N') return N; if(t==='f') return F[k]; if(t==='p') return Math.round(F[k]/N*1000)/10; return Math.round(F[k]/V*1000)/10; }
+    w.querySelector('.a08-c').onclick=function(){
+      var ins=w.querySelectorAll('input'), ok=0;
+      ins.forEach(function(i){ var v=parseFloat(String(i.value).replace(',','.').replace('%','')), g=want(i.getAttribute('data-t'),i.getAttribute('data-k')); var good=!isNaN(v)&&Math.abs(v-g)<=0.1001; i.className=good?'ok':'no'; if(good) ok++; });
+      var r=w.querySelector('.a08-r');
+      r.innerHTML=(ok===ins.length?'🎉 Barcha '+ins.length+' katak to‘g‘ri! Valid foizlar yig‘indisi: 40,5 + 24,3 + 18,9 + 16,2 = 99,9 — yaxlitlash natijasi, xato emas.':'To‘g‘ri: <b>'+ok+' / '+ins.length+'</b>. Maslahat: f larni qayta sanang (jami 40 bo‘lishi kerak); foiz uchun maxraj 40, valid foiz uchun 40 − (javob yo‘q).');
+      if(window.KG&&window.KG.setScore) window.KG.setScore('a08-ft',ok,ins.length,'Chastotalar jadvali (qo‘lda)');
+    };
+    w.querySelector('.a08-z').onclick=function(){ ch.querySelectorAll('span').forEach(function(s){s.classList.remove('x');}); };
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Excel’da xuddi shu jadval</span><p>Javoblar B2:B41 da bo‘lsa: f — <code>=COUNTIF($B$2:$B$41;A2)</code>, javob yo‘q — <code>=COUNTBLANK($B$2:$B$41)</code>, jami — <code>=SUM(C2:C6)</code> (nazorat: 40), foiz — <code>=C2/$C$7*100</code>, valid foiz — <code>=C2/($C$7-$C$6)*100</code>. 7-amaliyotdagi mutlaq havolani eslang!</p></div>
+
+  <h3>Python’da chastota sanash</h3>
+  <p>Endi xuddi shu ishni dastur qilsin. Topshiriqlarda <code>input()</code> ni taklif matnisiz yozing; <b>🧪 Tekshirish</b> tugmasi dasturingizni bir nechta test bilan sinaydi.</p>
+  <div class="w-py" data-title="1. Foiz kalkulyatori" data-desc="Ikki butun son kiritiladi: variantni tanlaganlar soni k va jami respondentlar n. Foizni 1 xonagacha «37.5%» ko‘rinishida chiqaring." data-stdin="15\n40">
+  <script type="text/plain" class="kod">
+k = int(input())
+n = int(input())
+# f-satrda 1 xona: f"{x:.1f}"
+  </script>
+  <script type="application/json" class="testlar">[{"in":"15\n40","out":"37.5%","nom":"15 / 40"},{"in":"9\n37","out":"24.3%","nom":"9 / 37"},{"in":"1\n3","out":"33.3%"},{"in":"2\n3","out":"66.7%"}]</script>
+  <script type="text/plain" class="yechim">
+k = int(input())
+n = int(input())
+print(f"{k / n * 100:.1f}%")
+  </script></div>
+
+  <div class="w-py" data-title="2. Foiz va valid foiz" data-desc="Uch son kiritiladi: k (variantni tanlaganlar), n (jami anketalar), m (javob bermaganlar). Ikki qator chiqaring: «Foiz: X%» va «Valid foiz: Y%» (1 xonagacha)." data-stdin="15\n40\n3">
+  <script type="text/plain" class="kod">
+k = int(input())
+n = int(input())
+m = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"15\n40\n3","out":"Foiz: 37.5%\nValid foiz: 40.5%"},{"in":"6\n40\n3","out":"Foiz: 15.0%\nValid foiz: 16.2%"},{"in":"50\n200\n20","out":"Foiz: 25.0%\nValid foiz: 27.8%"},{"in":"10\n10\n0","out":"Foiz: 100.0%\nValid foiz: 100.0%","nom":"javobsizlar yo‘q"}]</script>
+  <script type="text/plain" class="yechim">
+k = int(input())
+n = int(input())
+m = int(input())
+print(f"Foiz: {k / n * 100:.1f}%")
+print(f"Valid foiz: {k / (n - m) * 100:.1f}%")
+  </script></div>
+
+  <div class="w-py" data-title="3. Chastotalar" data-desc="Bir qatorda vergul bilan ajratilgan javoblar kiritiladi. Har bir noyob javob uchun «javob: f» ni alifbo tartibida chiqaring. Maslahat: collections.Counter va sorted()." data-stdin="Telegram,Instagram,Telegram,YouTube,Telegram,Instagram">
+  <script type="text/plain" class="kod">
+from collections import Counter
+javoblar = input().split(",")
+  </script>
+  <script type="application/json" class="testlar">[{"in":"Telegram,Instagram,Telegram,YouTube,Telegram,Instagram","out":"Instagram: 2\nTelegram: 3\nYouTube: 1"},{"in":"ha,yo‘q,ha,ha,bilmayman","out":"bilmayman: 1\nha: 3\nyo‘q: 1"},{"in":"sport","out":"sport: 1","nom":"bitta javob"}]</script>
+  <script type="text/plain" class="yechim">
+from collections import Counter
+javoblar = input().split(",")
+f = Counter(j.strip() for j in javoblar)
+for javob in sorted(f):
+    print(f"{javob}: {f[javob]}")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Foiz, o‘rtacha va boshqalar" data-sub="8.3-mavzu">
+  <h2>Foiz, o‘rtacha qiymat va boshqa sodda tavsifiy statistik ko‘rsatkichlarni hisoblash</h2>
+  <p class="lead-p">Endi miqdoriy savol: 15 talaba kuniga ijtimoiy tarmoqlarda necha soat o‘tkazishini aytdi. Qiymatlarni tartiblang va hisoblang. Kalkulyatordan foydalanish mumkin — muhimi, qadamlarni tushunish.</p>
+  <div class="card" id="a08-st">
+    <style>
+      #a08-st .a08-vals{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+      #a08-st .a08-vals span{min-width:34px;text-align:center;padding:6px 8px;border-radius:10px;background:var(--surface-2);font:700 1rem var(--f-mono)}
+      #a08-st .a08-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:10px}
+      #a08-st label{display:flex;flex-direction:column;gap:4px;font-size:.88rem;font-weight:600}
+      #a08-st input{font:.95rem var(--f-mono);padding:6px 8px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg);color:var(--text)}
+      #a08-st input.ok{border-color:var(--ok);background:rgba(5,150,105,.12)}
+      #a08-st input.no{border-color:var(--bad);background:rgba(220,38,38,.10)}
+      #a08-st .a08-h{margin-top:10px;font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">⏱ Kunlik ijtimoiy tarmoq soatlari (15 talaba)</h4>
+    <div class="a08-vals"></div>
+    <div class="row"><button type="button" class="btn sm a08-sort">↕ Tartiblash</button></div>
+    <div class="a08-g">
+      <label>n (soni)<input data-k="n" inputmode="decimal"></label>
+      <label>Yig‘indi Σx<input data-k="s" inputmode="decimal"></label>
+      <label>O‘rtacha (2 xona)<input data-k="m" inputmode="decimal"></label>
+      <label>Mediana<input data-k="me" inputmode="decimal"></label>
+      <label>Moda<input data-k="mo" inputmode="decimal"></label>
+      <label>Oraliq (max − min)<input data-k="r" inputmode="decimal"></label>
+      <label>Standart chetlanish, n − 1 (2 xona)<input data-k="sd" inputmode="decimal"></label>
+    </div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn sm primary a08-chk">🧪 Tekshirish</button> <button type="button" class="btn sm a08-hint">💡 SD bo‘yicha yordam</button></div>
+    <div class="a08-h"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a08-st'); if(!w) return;
+    var X=[2,3,3,4,4,4,5,5,6,3,2,7,4,1,5], box=w.querySelector('.a08-vals'), sorted=false;
+    function show(){ var a=sorted?X.slice().sort(function(p,q){return p-q;}):X; box.innerHTML=a.map(function(v,i){return '<span title="'+(i+1)+'-o‘rin">'+v+'</span>';}).join(''); }
+    w.querySelector('.a08-sort').onclick=function(){ sorted=!sorted; show(); this.textContent=sorted?'↕ Asl tartib':'↕ Tartiblash'; };
+    var n=X.length, s=0; X.forEach(function(v){s+=v;}); var mu=s/n, q=0; X.forEach(function(v){q+=(v-mu)*(v-mu);});
+    var W={n:n,s:s,m:Math.round(mu*100)/100,me:4,mo:4,r:6,sd:Math.round(Math.sqrt(q/(n-1))*100)/100};
+    w.querySelector('.a08-chk').onclick=function(){
+      var ok=0, ins=w.querySelectorAll('input');
+      ins.forEach(function(i){ var v=parseFloat(String(i.value).replace(',','.')), k=i.getAttribute('data-k'), g=W[k], t=(k==='m'||k==='sd')?0.011:0.0001; var good=!isNaN(v)&&Math.abs(v-g)<=t; i.className=good?'ok':'no'; if(good) ok++; });
+      w.querySelector('.a08-h').innerHTML=ok===ins.length?'🎉 Hammasi to‘g‘ri! O‘rtacha (3,87) mediana va modadan (4) biroz kichik — kam vaqt o‘tkazadigan 1–2 talaba o‘rtachani pastga tortgan. SD ≈ 1,6 soat: ko‘pchilik talabalar 2,3–5,5 soat oralig‘ida.':'To‘g‘ri: <b>'+ok+' / '+ins.length+'</b>. Mediana uchun qiymatlarni tartiblang: 15 ta qiymatda 8-o‘rindagi son.';
+      if(window.KG&&window.KG.setScore) window.KG.setScore('a08-st',ok,ins.length,'Tavsifiy statistika (qo‘lda)');
+    };
+    w.querySelector('.a08-hint').onclick=function(){
+      var rows=X.map(function(v){var d=v-mu;return v+' − '+mu.toFixed(2)+' = '+d.toFixed(2)+' → '+(d*d).toFixed(2);});
+      w.querySelector('.a08-h').innerHTML='<b>Qadamlar:</b> 1) o‘rtachani toping; 2) har bir qiymatdan ayiring va kvadratga oshiring; 3) kvadratlar yig‘indisini (n − 1) = 14 ga bo‘ling; 4) ildiz chiqaring.<br><span style="font-family:var(--f-mono);font-size:.82rem">'+rows.slice(0,4).join('<br>')+'<br>… (qolgan 11 tasini o‘zingiz)</span><br>Excel’da tekshirish: <code>=STDEV.S(A1:A15)</code>.';
+    };
+    show();
+  })();
+  </script>
+
+  <h3>Tartibli shkala: kumulyativ foiz</h3>
+  <p>«Talabalik hayotidan qoniqasizmi?» (1 — umuman yo‘q … 5 — to‘liq) savoliga 40 javob: 1-baho — 2 ta, 2 — 5 ta, 3 — 10 ta, 4 — 15 ta, 5 — 8 ta. Kumulyativ foiz: «baholarning 42,5% i 3 va undan past», «57,5% i 4 va 5». Buni Python’da avtomatlashtiring.</p>
+  <div class="w-py" data-title="4. Kumulyativ foiz" data-desc="Bir qatorda 5 ta son — 1, 2, 3, 4, 5-baholar chastotasi (bo‘sh joy bilan ajratilgan). Har bir baho uchun «k-baho: P% (kumulyativ K%)» ni 1 xonagacha chiqaring." data-stdin="2 5 10 15 8">
+  <script type="text/plain" class="kod">
+f = [int(x) for x in input().split()]
+n = sum(f)
+kum = 0
+  </script>
+  <script type="application/json" class="testlar">[{"in":"2 5 10 15 8","out":"1-baho: 5.0% (kumulyativ 5.0%)\n2-baho: 12.5% (kumulyativ 17.5%)\n3-baho: 25.0% (kumulyativ 42.5%)\n4-baho: 37.5% (kumulyativ 80.0%)\n5-baho: 20.0% (kumulyativ 100.0%)"},{"in":"1 1 1 1 1","out":"1-baho: 20.0% (kumulyativ 20.0%)\n2-baho: 20.0% (kumulyativ 40.0%)\n3-baho: 20.0% (kumulyativ 60.0%)\n4-baho: 20.0% (kumulyativ 80.0%)\n5-baho: 20.0% (kumulyativ 100.0%)"},{"in":"0 3 0 0 7","out":"1-baho: 0.0% (kumulyativ 0.0%)\n2-baho: 30.0% (kumulyativ 30.0%)\n3-baho: 0.0% (kumulyativ 30.0%)\n4-baho: 0.0% (kumulyativ 30.0%)\n5-baho: 70.0% (kumulyativ 100.0%)","nom":"nol chastotalar"}]</script>
+  <script type="text/plain" class="yechim">
+f = [int(x) for x in input().split()]
+n = sum(f)
+kum = 0
+for i, son in enumerate(f, 1):
+    p = son / n * 100
+    kum += p
+    print(f"{i}-baho: {p:.1f}% (kumulyativ {kum:.1f}%)")
+  </script></div>
+
+  <div class="w-py" data-title="5. O‘rtacha va mediana" data-desc="Bir qatorda bo‘sh joy bilan ajratilgan sonlar (soatlar) kiritiladi. Ikki qator chiqaring: «O‘rtacha: X» va «Mediana: Y» — ikkalasi ham 2 xonagacha. statistics modulidan foydalaning." data-stdin="2 3 3 4 4 4 5 5 6 3 2 7 4 1 5">
+  <script type="text/plain" class="kod">
+import statistics
+x = [float(t) for t in input().split()]
+  </script>
+  <script type="application/json" class="testlar">[{"in":"2 3 3 4 4 4 5 5 6 3 2 7 4 1 5","out":"O‘rtacha: 3.87\nMediana: 4.00","nom":"15 talaba"},{"in":"4 5 5 6 10 100","out":"O‘rtacha: 21.67\nMediana: 5.50","nom":"chetki qiymat bilan"},{"in":"1 2 3 4","out":"O‘rtacha: 2.50\nMediana: 2.50"}]</script>
+  <script type="text/plain" class="yechim">
+import statistics
+x = [float(t) for t in input().split()]
+print(f"O‘rtacha: {statistics.mean(x):.2f}")
+print(f"Mediana: {statistics.median(x):.2f}")
+  </script></div>
+
+  <div class="w-trials" data-title="Bashorat qiling: ko‘rsatkichlar qanday o‘zgaradi?" data-desc="Yuqoridagi 5-topshiriq dasturiga yangi ma’lumot berib tekshiring."><script type="application/json">
+  [{"t":"Bitta «telefon fanati»","task":"<p>Ro‘yxat oxiriga <code>16</code> qo‘shing (kuniga 16 soat!).</p>","predict":{"q":"Qaysi ko‘rsatkich ko‘proq o‘zgaradi?","o":["O‘rtacha","Mediana","Ikkalasi bir xil","Hech biri"],"a":0},"result":"O‘rtacha 3,87 → 4,63; mediana 4 → 4","why":"Yig‘indiga 16 qo‘shildi, shuning uchun o‘rtacha keskin oshdi. Mediana faqat o‘rtadagi qiymatga qaraydi.","more":"Hisobotda: «yarim talabalar kuniga 4 soatdan ko‘p» (mediana) — bu chetki qiymatlardan himoyalangan jumla."},
+   {"t":"Hamma bir xil","task":"<p>Kiriting: <code>3 3 3 3 3</code></p>","predict":{"q":"Standart chetlanish nechaga teng?","o":["3","0","1","Hisoblab bo‘lmaydi"],"a":1},"result":"SD = 0","why":"Barcha qiymatlar o‘rtachaga teng — chetlanish yo‘q.","more":"Sotsiologiyada SD ≈ 0 — guruh fikri bir xil (konsensus) degani."},
+   {"t":"Juft sonli qator","task":"<p>Kiriting: <code>1 9</code></p>","predict":{"q":"Mediana?","o":["1","9","5","Mavjud emas"],"a":2},"result":"Mediana = 5,00","why":"Juft sonda ikki o‘rtadagi qiymatning o‘rtachasi olinadi: (1 + 9)/2.","more":"Bunday holatda mediana hech kim aytmagan qiymat bo‘lishi mumkin — bu normal."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Sotsiologik talqin" data-sub="8.4-mavzu">
+  <h2>Olingan natijalarni sotsiologik mazmun nuqtayi nazaridan qisqacha talqin qilish</h2>
+  <p class="lead-p">Raqamlar tayyor. Endi ularni o‘qituvchi, dekan yoki jurnalist tushunadigan 3–4 gapga aylantiring. Yaxshi talqin formulasi: <b>asos + asosiy raqam + taqqoslash + ehtiyotkor izoh</b>.</p>
+  <div class="table-wrap"><div class="cap">8.2-jadval. Talqin «tili»</div>
+  <table><thead><tr><th>Raqam</th><th>✕ Yomon talqin</th><th>✓ Yaxshi talqin</th></tr></thead><tbody>
+    <tr><td>Valid foiz 40,5%</td><td>«Talabalarning 40 foizi telefonga qaram»</td><td>«Javob bergan 37 talabaning 40,5 foizi bo‘sh vaqtini asosan ijtimoiy tarmoqlarda o‘tkazishini aytgan»</td></tr>
+    <tr><td>Mediana 4 soat</td><td>«Hamma 4 soat o‘tiradi»</td><td>«Talabalarning yarmi kuniga 4 soat va undan ko‘p vaqtini ijtimoiy tarmoqlarda o‘tkazadi»</td></tr>
+    <tr><td>Moda — ijtimoiy tarmoq</td><td>«Boshqa mashg‘ulotlar yo‘q»</td><td>«Eng ko‘p tanlangan javob — ijtimoiy tarmoqlar; ikkinchi o‘rinda — do‘stlar bilan muloqot (24,3%)»</td></tr>
+    <tr><td>SD 1,6 soat</td><td>(umuman tilga olinmaydi)</td><td>«Javoblar nisbatan bir xil: ko‘pchilik talabalar 2–6 soat oralig‘ida»</td></tr>
+  </tbody></table></div>
+
+  <h3>Talqin konstruktori</h3>
+  <p>Natijalar: shahar talabalarining 62% i (n = 120), qishloq talabalarining 55% i (n = 80) onlayn kurslarda o‘qiydi. Har bir qism uchun eng to‘g‘ri variantni tanlang va tekshiring.</p>
+  <div class="card" id="a08-tb">
+    <style>
+      #a08-tb .a08-sl{display:grid;gap:10px}
+      #a08-tb .a08-sl label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.9rem}
+      #a08-tb select{font:.9rem var(--f-body);padding:6px 8px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg);color:var(--text);max-width:100%}
+      #a08-tb select.ok{border-color:var(--ok);background:rgba(5,150,105,.10)}
+      #a08-tb select.no{border-color:var(--bad);background:rgba(220,38,38,.08)}
+      #a08-tb .a08-txt{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--surface-2);font-style:italic;line-height:1.6}
+      #a08-tb .a08-fb{margin-top:8px;font-size:.92rem}
+    </style>
+    <div class="a08-sl"></div>
+    <div class="a08-txt"></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn sm primary a08-k">🧪 Tekshirish</button></div>
+    <div class="a08-fb"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a08-tb'); if(!w) return;
+    var S=[
+      {l:'1. Asos (kim haqida?)',o:['O‘zbekistondagi barcha talabalarning','So‘rovda qatnashgan 200 talabadan shaharliklarning','Ko‘pchilik yoshlarning'],a:1,e:'Natija faqat so‘ralgan 200 talabaga tegishli; tanlanma butun mamlakatni ifodalamaydi.'},
+      {l:'2. Asosiy raqamlar',o:['62 foizi, qishloqdagilarning esa 55 foizi onlayn kurslarda o‘qiydi','62 foizi onlayn kurslarda o‘qiydi','aksariyati onlayn kurslarda o‘qiydi'],a:0,e:'Ikki guruhni solishtirish uchun ikkala raqam ham kerak.'},
+      {l:'3. Farqni nomlash',o:['— farq 7 foizni tashkil etadi','— farq 7 foiz punktni tashkil etadi','— shaharliklar 2 baravar ko‘p'],a:1,e:'62 − 55 = 7 <b>foiz punkti</b>; «7 foiz» noto‘g‘ri, «2 baravar» umuman xato.'},
+      {l:'4. Ishonchlilik',o:['Bu farq aniq isbotlangan.','Guruhlar kichik bo‘lgani uchun (qishloqda n = 80, tanlanma xatosi ≈ ±11%) farq tasodifiy bo‘lishi mumkin.','Raqamlar noto‘g‘ri bo‘lishi mumkin.'],a:1,e:'n = 80 da 55% uchun tanlanma xatosi ≈ 1,96·√(0,55·0,45/80) ≈ 0,11; 7 punktlik farq shu oraliq ichida.'},
+      {l:'5. Izoh (sabab haqida)',o:['Demak, qishloqda yashash onlayn o‘qishga xalaqit beradi.','Farq internet sifati, qurilmalar va bo‘sh vaqt kabi omillar bilan bog‘liq bo‘lishi mumkin — buni qo‘shimcha tadqiqot ko‘rsatadi.','Qishloq yoshlari o‘qishni xohlamaydi.'],a:1,e:'Bog‘liqlik sababni isbotlamaydi; ehtiyotkor, gipoteza shaklidagi izoh yoziladi.'}
+    ];
+    var box=w.querySelector('.a08-sl');
+    S.forEach(function(s,i){ var l=document.createElement('label'); l.innerHTML=s.l+'<select data-i="'+i+'"><option value="">— tanlang —</option>'+s.o.map(function(o,j){return '<option value="'+j+'">'+o+'</option>';}).join('')+'</select>'; box.appendChild(l); });
+    function txt(){ var p=[]; box.querySelectorAll('select').forEach(function(sel,i){ p.push(sel.value===''?'…':S[i].o[+sel.value]); }); w.querySelector('.a08-txt').textContent='«'+p[0]+' '+p[1]+' '+p[2]+'. '+p[3]+' '+p[4]+'»'; }
+    box.addEventListener('change',txt); txt();
+    w.querySelector('.a08-k').onclick=function(){ var ok=0, fb=[]; box.querySelectorAll('select').forEach(function(sel,i){ var g=sel.value!==''&&+sel.value===S[i].a; sel.className=g?'ok':'no'; if(g) ok++; else fb.push('<b>'+(i+1)+'.</b> '+S[i].e); });
+      w.querySelector('.a08-fb').innerHTML=ok===S.length?'🎉 Ajoyib sotsiologik talqin! Endi uni o‘z ma’lumotlaringiz uchun ham yozing.':'To‘g‘ri: '+ok+' / '+S.length+'<br>'+fb.join('<br>');
+      if(window.KG&&window.KG.setScore) window.KG.setScore('a08-tb',ok,S.length,'Talqin konstruktori'); };
+  })();
+  </script>
+  <div class="w-quiz" data-title="Qaysi talqin to‘g‘ri?"><script type="application/json">
+  [{"q":"Qoniqish bahosi: o‘rtacha 3,6, mediana 4, n = 40. Eng to‘g‘ri jumla?","o":["Talabalarning kamida yarmi hayotidan qoniqishini 4 yoki 5 ball bilan baholagan","Barcha talabalar 3,6 ball qo‘ygan","Talabalar 72% baxtli","Talabalar umuman qoniqmaydi"],"a":0,"e":"Mediana 4 — yarmi 4 va undan yuqori."},
+   {"q":"2025-yil 48%, 2026-yil 55% talaba volontyorlikda qatnashgan. To‘g‘ri ifoda?","o":["Ulush 7 foiz punktga oshgan","Ulush 7 foizga oshgan","Ulush 55% ga oshgan","Volontyorlar 2 baravar ko‘paygan"],"a":0,"e":"Ikki foiz ayirmasi — foiz punkti."},
+   {"q":"«Bo‘sh vaqt» savoliga 37 kishi javob bergan, 3 kishi javob bermagan. Hisobotda nima yozish kerak?","o":["Valid foizlar va «3 respondent javob bermagan» degan izoh","Faqat oddiy foizlar, javobsizlarni yashirish","Javobsizlarni eng ko‘p variantga qo‘shib qo‘yish","Hech narsa yozmaslik"],"a":0,"e":"Shaffoflik: asos va javobsizlar soni ko‘rsatiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Valid foizni 40 ga bo‘lib hisoblash</td><td>foizlar yig‘indisi 92,5% chiqadi</td><td>maxraj — javob berganlar (37)</td></tr>
+    <tr><td>Medianani tartiblanmagan qatordan olish</td><td>tasodifiy «o‘rtadagi» son</td><td>avval o‘sish tartibida joylash</td></tr>
+    <tr><td>Juft sonli qatorda bitta o‘rtadagini olish</td><td>noto‘g‘ri mediana</td><td>ikki o‘rtadagining o‘rtachasi</td></tr>
+    <tr><td>SD ni n ga bo‘lish (tanlanma uchun)</td><td>SD biroz kichik chiqadi</td><td>tanlanmada (n − 1): <code>STDEV.S</code></td></tr>
+    <tr><td>Oraliqlar yaxlitlangan foizlardan qayta hisoblanadi</td><td>yaxlitlash xatosi to‘planadi</td><td>yaxlitlanmagan qiymatlardan hisoblang</td></tr>
+    <tr><td>Kumulyativ foizni nominal savolda berish</td><td>ma’nosiz jumla: «sport va kitobgacha 75%»</td><td>faqat tartibli/miqdoriy shkalada</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: avtomatik chastotalar hisoboti</h3>
+    <p>Bir qatorda vergul bilan ajratilgan javoblar kiritiladi; <code>-</code> — javob yo‘q. Dastur SPSS’ning Frequencies jadvali kabi hisobot chiqarsin. <span class="xp">+60 XP</span></p>
+    <ul>
+      <li>Javoblar chastota bo‘yicha <b>kamayish</b> tartibida, teng bo‘lsa — <b>alifbo</b> tartibida: <code>javob: f | foiz% | valid%</code> (foizlar 1 xonagacha).</li>
+      <li>So‘ng <code>Javob yo‘q: m | foiz%</code> (javobsiz bo‘lmasa ham, 0 bilan).</li>
+      <li>Oxirida <code>Jami: N | 100.0%</code>.</li>
+    </ul>
+    <p><b>Maslahat:</b> <code>sorted(f.items(), key=lambda t: (-t[1], t[0]))</code>.</p>
+    <div class="w-py" data-title="Frequencies hisoboti" data-stdin="ha,yo‘q,ha,-,ha,yo‘q" data-rows="16">
+    <script type="text/plain" class="kod">
+from collections import Counter
+javoblar = [j.strip() for j in input().split(",")]
+# hisobotni yozing
+    </script>
+    <script type="application/json" class="testlar">[{"in":"tarmoq,kitob,tarmoq,do‘stlar,do‘stlar,tarmoq,sport,do‘stlar,tarmoq,tarmoq,-,tarmoq,sport,tarmoq,-,do‘stlar,do‘stlar,kitob,sport,sport,do‘stlar,kitob,tarmoq,sport,-,tarmoq,tarmoq,tarmoq,kitob,do‘stlar,sport,kitob,do‘stlar,tarmoq,kitob,tarmoq,tarmoq,sport,tarmoq,do‘stlar","out":"tarmoq: 15 | 37.5% | 40.5%\ndo‘stlar: 9 | 22.5% | 24.3%\nsport: 7 | 17.5% | 18.9%\nkitob: 6 | 15.0% | 16.2%\nJavob yo‘q: 3 | 7.5%\nJami: 40 | 100.0%","nom":"40 ta anketa"},{"in":"ha,yo‘q,ha,-,ha,yo‘q","out":"ha: 3 | 50.0% | 60.0%\nyo‘q: 2 | 33.3% | 40.0%\nJavob yo‘q: 1 | 16.7%\nJami: 6 | 100.0%"},{"in":"b,a,b,a,c","out":"a: 2 | 40.0% | 40.0%\nb: 2 | 40.0% | 40.0%\nc: 1 | 20.0% | 20.0%\nJavob yo‘q: 0 | 0.0%\nJami: 5 | 100.0%","nom":"teng chastotalar, javobsizsiz"}]</script>
+    <script type="text/plain" class="yechim">
+from collections import Counter
+javoblar = [j.strip() for j in input().split(",")]
+n = len(javoblar)
+m = javoblar.count("-")
+f = Counter(j for j in javoblar if j != "-")
+for javob, son in sorted(f.items(), key=lambda t: (-t[1], t[0])):
+    print(f"{javob}: {son} | {son / n * 100:.1f}% | {son / (n - m) * 100:.1f}%")
+print(f"Javob yo‘q: {m} | {m / n * 100:.1f}%")
+print(f"Jami: {n} | 100.0%")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"80 respondentdan 8 tasi javob bermagan, 36 tasi «Ha». «Ha» ning valid foizi?","o":["50,0%","45,0%","36,0%","44,4%"],"a":0,"e":"36 / (80 − 8) = 36 / 72 = 0,5."},
+   {"q":"Qiymatlar: 5, 1, 4, 2, 3, 9. Mediana?","o":["3,5","3","4","4,0 dan katta"],"a":0,"e":"Tartiblangan: 1, 2, 3, 4, 5, 9 → (3 + 4) / 2 = 3,5."},
+   {"q":"Qaysi Excel funksiyasi tanlanma standart chetlanishini hisoblaydi?","o":["STDEV.S","STDEV.P","VAR.P","AVERAGE"],"a":0,"e":"STDEV.S — tanlanma (n − 1), STDEV.P — bosh to‘plam (n)."},
+   {"q":"Qoniqish chastotalari: 1 — 4, 2 — 6, 3 — 10 (jami 40 ta javobdan). «3 va undan past» kumulyativ foizi?","o":["50,0%","25,0%","10,0%","20,0%"],"a":0,"e":"(4 + 6 + 10) / 40 = 20 / 40 = 50%."},
+   {"q":"Talqinda «shaharda 62%, qishloqda 55%» farqini qanday atash to‘g‘ri?","o":["7 foiz punkt","7 foiz","12,7 foiz punkt","1,13 foiz"],"a":0,"e":"Foizlar ayirmasi — foiz punkti."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Mutlaq va nisbiy chastota nima? Misol keltiring.</summary><p>Mutlaq — javob soni (15 ta), nisbiy — uning jami songa nisbati (15/40 = 0,375 yoki 37,5%).</p></details>
+    <details class="qa"><summary>Foiz va valid foiz qachon farq qiladi va hisobotda qaysi biri beriladi?</summary><p>Javobsizlar bo‘lganda farq qiladi. Odatda valid foiz beriladi va javobsizlar soni alohida ko‘rsatiladi.</p></details>
+    <details class="qa"><summary>Kumulyativ foiz qanday hisoblanadi va qaysi shkalalarda ishlatiladi?</summary><p>Oldingi variantlar foizlari ketma-ket qo‘shib boriladi; tartibli va miqdoriy shkalalarda mazmunli.</p></details>
+    <details class="qa"><summary>Medianani toq va juft sonli qatorda qanday topasiz?</summary><p>Avval tartiblaysiz; toqda — o‘rtadagi element, juftda — ikki o‘rtadagining o‘rtachasi.</p></details>
+    <details class="qa"><summary>Standart chetlanishni hisoblash bosqichlarini ayting.</summary><p>O‘rtacha → chetlanishlar → kvadratlar → yig‘indi → (n − 1) ga bo‘lish → kvadrat ildiz.</p></details>
+    <details class="qa"><summary>Nima uchun o‘rtacha bilan birga medianani ham berish foydali?</summary><p>Ularning farqi taqsimot qiyshiqligini va chetki qiymatlar ta’sirini ko‘rsatadi.</p></details>
+    <details class="qa"><summary>Foiz va foiz punktining farqi nimada?</summary><p>Foiz punkti — ikki foiz ayirmasi (62 − 55 = 7 p.p.), foizdagi o‘zgarish esa nisbiy (7/55 ≈ 12,7%).</p></details>
+    <details class="qa"><summary>Sotsiologik talqin qanday tuziladi?</summary><p>Asos (kim, n) + asosiy raqam + taqqoslash + ishonchlilik (tanlanma xatosi) + ehtiyotkor izoh (sabab emas, gipoteza).</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Raqamli ma’lumotlarni qayta ishlash, Big Data va hisoblash sotsiologiyasi»</b> (12 soat). Bugungi Boss topshirig‘idagi kabi dastur yordamida hisoblash — hisoblash sotsiologiyasining eng sodda ko‘rinishi: qoida bir marta yoziladi, keyin istalgan hajmdagi ma’lumotga qo‘llanadi.</p>
+  <ol class="num-list">
+    <li>Variantingizdagi savollar bo‘yicha kamida 30 javob to‘plang (guruhdoshlar, Google Forms).</li>
+    <li>Nominal savol uchun chastotalar jadvali (f, foiz, valid foiz) — Excel formulalari bilan.</li>
+    <li>Miqdoriy savol uchun n, o‘rtacha, mediana, moda, oraliq, SD — Excel’da va Boss dasturiga o‘xshash Python kodida; natijalar mos kelishini ko‘rsating.</li>
+    <li>4–5 gapli sotsiologik talqin yozing (asos, raqam, taqqoslash, ishonchlilik, izoh).</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Asosiy yangilik manbai (nominal) + kunlik yangilik o‘qish daqiqalari.","Sevimli sport turi + haftalik mashg‘ulot soati.","Universitetga qatnov usuli + yo‘l vaqti (daqiqa).","Afzal ko‘rgan ijtimoiy tarmoq + kunlik foydalanish soati.","Oylik xarajatning asosiy turi + oylik xarajat (ming so‘m).","Kitob janri + oyiga o‘qilgan sahifalar soni.","Kasb tanlashdagi asosiy omil + o‘qishdan qoniqish (1–5).","Bo‘sh vaqt mashg‘uloti + haftalik bo‘sh vaqt soati.","Onlayn xarid platformasi + oyiga buyurtmalar soni.","Musiqa janri + kunlik musiqa tinglash daqiqalari.","Chet tili + haftalik til o‘rganish soati.","Yashash joyi turi (TTJ/ijara/uy) + kunlik uyqu soati."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Ma’lumot yig‘ilgan (n ≥ 30), javobsizlar to‘g‘ri belgilangan</td><td>1</td></tr>
+    <tr><td>Chastotalar jadvali va foizlar xatosiz</td><td>1</td></tr>
+    <tr><td>Tavsifiy statistika Excel va Python’da mos</td><td>2</td></tr>
+    <tr><td>Talqin barcha 5 elementni o‘z ichiga oladi</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Avval sanang</b>Mutlaq chastota — har qanday foizning asosi; jami — nazorat.</div>
+    <div><b>Ikki xil foiz</b>Foiz — barchadan, valid foiz — javob berganlardan.</div>
+    <div><b>Kumulyativ</b>Faqat tartibli va miqdoriy savollarda.</div>
+    <div><b>Markaz</b>O‘rtacha, mediana, moda — uchalasini solishtirish taqsimotni ochib beradi.</div>
+    <div><b>Tarqoqlik</b>Oraliq va SD (n − 1) — fikrlar qanchalik bir xil.</div>
+    <div><b>Uch vosita</b>Qo‘lda tushunish, Excel’da tez, Python’da avtomatik — natija bir xil.</div>
+    <div><b>Talqin</b>Asos + raqam + foiz punkti + ±xato + ehtiyotkor izoh.</div>
+  </div>
+</section>

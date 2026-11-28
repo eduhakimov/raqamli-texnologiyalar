@@ -1,0 +1,226 @@
+ dalil emas, tekshiriladigan da’vo . Bu darsda raqamli axborotning ishonchliligini baholash mezonlarini, faktlarni tekshirish (fact-checking) usullarini va noto‘g‘ri axborot tadqiqot natijalarini qanday buzishini simulyatorlarda o‘rganasiz.",
+ "goals": [
+ "raqamli manbaning ishonchliligi, aniqligi va dolzarbligini CRAAP mezonlari asosida baholay olasiz",
+ "«lateral o‘qish» va SIFT usuli bilan manba muallifi va kelib chiqishini aniqlay olasiz",
+ "teskari rasm qidiruvi, arxiv, sana va metama’lumotlar yordamida da’volarni tekshira olasiz",
+ "misinformatsiya, dezinformatsiya va malinformatsiyani hamda manipulyatsiya turlarini farqlay olasiz",
+ "botlar, soxta javoblar va o‘z-o‘zini tanlash tadqiqot natijalarini qanday siljitishini tushuntira olasiz",
+ "manipulyativ diagrammalarni tanib, so‘rovnoma ma’lumotlarini shubhali javoblardan tozalay olasiz"
+ ],
+ "z": "Ishon, lekin tekshir",
+ "pyto": "Mening oltin qoidam: ulashishdan oldin 30 soniya to‘xtang . Muallif kim? Asl manba qayerda? Boshqa jiddiy manbalar ham shuni yozyaptimi? Shu uch savol sizni xatolarning ko‘pchiligidan saqlaydi."
+}
+-->
+ Bir rasm — ming yolg‘on? 
+Kuchli yomg‘irdan keyin Telegram’da «Andijonda ko‘chalarni suv bosdi!» degan rasm tarqaldi. Siz «Shahar infratuzilmasi va aholi xavotiri» mavzusida tadqiqot qilyapsiz va bu postni dalil sifatida keltirmoqchisiz. Ammo teskari rasm qidiruvi bu foto bir necha yil oldin boshqa mamlakatda olinganini ko‘rsatsa-chi? Bitta tekshirilmagan rasm butun tadqiqot xulosasini — va sizning ilmiy obro‘ingizni — yo‘qqa chiqarishi mumkin. Bugun «raqamli detektiv» bo‘lishni o‘rganamiz.
+Tayanch iboralar
+Kartani bosishdan oldin ta’rifni o‘zingiz aytib ko‘ring.
+Raqamli axborot manbalarining ishonchliligi, aniqligi va dolzarbligini baholash mezonlari
+Sotsiolog o‘z tadqiqotida ikki xil axborot bilan ishlaydi: o‘zi yig‘gan (so‘rovnoma, intervyu) va tayyor axborot (statistika, maqolalar, yangiliklar, ijtimoiy tarmoq postlari). Tayyor axborotning sifati — tadqiqot sifatining yarmi. «Axlat kirsa — axlat chiqadi» (garbage in, garbage out) qoidasi sotsiologiyaga ham tegishli.
+ Ta’rif 
+ Manba ishonchliligini baholash — axborot manbasining muallifi, maqsadi, dalillari, aniqligi va yangiligini tizimli mezonlar asosida tekshirib, undan tadqiqotda foydalanish mumkinligi va qay darajada foydalanish mumkinligi haqida asoslangan xulosa chiqarish.
+Uch asosiy sifat: ishonchlilik, aniqlik, dolzarblik
+🛡
+Ishonchlilik
+Kim aytyapti va nega unga ishonish mumkin? Muallif, tashkilot, obro‘, mustaqillik, tahririyat nazorati.
+🎯
+Aniqlik
+Raqamlar to‘g‘rimi, dalil bormi, usul tushuntirilganmi? Tanlanma hajmi, savol matni, xatolik chegarasi.
+🕒
+Dolzarblik
+Qachon e’lon qilingan, qachon yangilangan? Tadqiqot davriga mos keladimi?
+CRAAP testi — besh savollik «filtr»
+Kutubxonachilar va o‘qituvchilar orasida keng tarqalgan CRAAP testi (AQShdagi Kaliforniya shtat universiteti, Chico kutubxonasida ishlab chiqilgan) manbani besh mezon bo‘yicha tekshiradi. Nomi inglizcha so‘zlarning bosh harflaridan olingan:
+17.1-jadval. CRAAP mezonlari va sotsiolog uchun savollar
+ Mezon Asosiy savol Qizil bayroq 🚩 
+ C urrency — dolzarblik Qachon e’lon qilingan/yangilangan? Tadqiqotimga mos davrmi? Sana yo‘q; 10 yillik ma’lumot «bugungi holat» sifatida berilgan 
+ R elevance — mavzuga mosligi Mening savolim, hududim, guruhimga tegishlimi? Boshqa mamlakat yoki boshqa yosh guruhi haqidagi ma’lumotni «O‘zbekiston yoshlari» deb umumlashtirish 
+ A uthority — muallif obro‘si Kim yozgan? Malakasi, tashkiloti, aloqa ma’lumoti bormi? Muallif noma’lum, anonim kanal, «ekspertlar aytishicha» 
+ A ccuracy — aniqlik Dalillar, manbalar, usul ko‘rsatilganmi? Boshqa manbalar tasdiqlaydimi? Havolasiz raqamlar, imlo xatolari, faqat bitta manba 
+ P urpose — maqsad Xabar berish, o‘rgatish, sotish yoki ishontirishmi? Reklama, siyosiy tashviqot, «klik» uchun sarlavha, his-tuyg‘uni qo‘zg‘ash 
+ 5W — jurnalistning tez savollari 
+Qisqa variant: Who? (kim?), What? (nima aytilyapti?), When? (qachon?), Where? (qayerda, qaysi manbada?), Why? (nega e’lon qilingan?). Bu savollarga javob topa olmasangiz — manba tadqiqot uchun yaroqsiz.
+Manbalar ierarxiyasi: hamma manba teng emas
+ [svg]
+ 17.1-rasm. Manbalar ishonchliligining taxminiy ierarxiyasi. Pastki qatlamdagi axborot — tadqiqot uchun dalil emas, balki tekshiriladigan «signal»
+Diqqat: ierarxiya — qat’iy qonun emas. Rasmiy hisobot ham xato qilishi, anonim post esa haqiqat bo‘lishi mumkin. Lekin pastki qatlamdagi axborotni ishlatishdan oldin uni yuqoriroq qatlamdagi manba bilan tasdiqlash kerak. Sotsiologik tadqiqotda ijtimoiy tarmoq postlari ko‘pincha o‘rganish obyekti (jamoatchilik fikrining ifodasi) bo‘ladi, lekin fakt manbai sifatida emas — bu farqni unutmang.
+ Statistikani tekshirishda 4 savol 
+1) Kim o‘tkazgan va kim moliyalashtirgan? 2) Nechta respondent va ular qanday tanlangan? 3) Savol matni qanday edi? 4) Qachon va qayerda o‘tkazilgan? «Yoshlarning 70 foizi…» degan har qanday raqamni shu to‘rt savol bilan «so‘roq qiling».
+Manba detektivi: o‘zingiz baholang
+Quyida tadqiqot uchun topilgan oltita manba (o‘quv maqsadida tuzilgan misollar). Har biri uchun CRAAP mezonlarini belgilang: mezon bajarilgan bo‘lsa — ✓, yo‘q bo‘lsa — ✕. Keyin «Ekspert xulosasi» bilan solishtiring.
+🕵️ Manba detektivi (CRAAP)
+ 🎓 Ekspert xulosasi 
+Har bir mezon uchun ✓ yoki ✕ ni tanlang.
+Internet manbalarini solishtirish, mualliflik va manba kelib chiqishini aniqlash hamda faktlarni tekshirish usullari
+Professional faktcheker sayt dizayniga, «Biz haqimizda» sahifasiga yoki obunachilar soniga ishonmaydi. U boshqacha ishlaydi: saytdan chiqadi va u haqida boshqalar nima deyishini tekshiradi. Bu usul lateral (yonlama) o‘qish deb ataladi.
+⬇️ Vertikal o‘qish (havaskor)
+Saytni yuqoridan pastga o‘qiydi: dizayn chiroyli, logotip bor, «.org» domeni, ko‘p grafik — «ishonchli ekan» degan xulosa. Professional ko‘rinadigan sayt ham manipulyativ bo‘lishi mumkin.
+➡️ Lateral o‘qish (professional)
+Bir necha daqiqada yangi tablarda «Bu tashkilot kim? Kim moliyalashtiradi? Boshqa OAV bu raqamni yozganmi?» deb qidiradi. Stenford universiteti tadqiqotchilari professional faktcheklar aynan shunday ishlashini kuzatgan.
+SIFT usuli: 4 ta harakat
+Raqamli savodxonlik bo‘yicha tadqiqotchi Mayk Kolfild (Mike Caulfield) taklif qilgan SIFT usuli qisqa va amaliy:
+17.2-jadval. SIFT — faktlarni tekshirishning to‘rt qadami
+ Qadam Nima qilinadi Sotsiolog uchun misol 
+ S top — to‘xtang Hissiyotga berilmang, ulashishga shoshilmang. «Men bu manbani bilamanmi?» «87% talaba…» degan post g‘azablantirdi — demak, ayniqsa ehtiyot bo‘lish kerak 
+ I nvestigate the source — manbani o‘rganing Muallif/kanal kim? Lateral o‘qish Kanal reklama sotadimi? Avval soxta xabar tarqatganmi? 
+ F ind better coverage — yaxshiroq yoritilishini toping Shu mavzuni ishonchli manbalar qanday yozgan? Rasmiy statistika yoki universitet tadqiqotida shunga o‘xshash raqam bormi? 
+ T race to the original — asl manbagacha boring Iqtibos, rasm, raqamning birinchi paydo bo‘lgan joyini toping «So‘rovnoma» aslida 300 ovozli Instagram story bo‘lib chiqishi mumkin 
+Faktchekerning asboblar qutisi
+17.3-jadval. Bepul va ommabop tekshirish vositalari
+ Vosita Nima uchun Qanday ishlatiladi 
+ Google Lens, Yandex Rasmlar, TinEye Teskari rasm qidiruvi Rasmni yuklang yoki havolasini bering → eng eski nusxasini, boshqa kontekstlarni toping 
+ Wayback Machine (web.archive.org) Sahifaning eski holati URL kiriting → sahifa qaysi sanada nimani ko‘rsatganini ko‘ring (o‘chirilgan postlar ham) 
+ Qidiruv operatorlari Aniq iqtibos va sana bo‘yicha qidiruv "aniq ibora" , site:stat.uz , filetype:pdf , vaqt filtri 
+ EXIF / metama’lumot ko‘ruvchilar Foto qachon, qaysi qurilmada olingan Asl fayl kerak; ijtimoiy tarmoqlar ko‘pincha metama’lumotni o‘chiradi — bu ham hisobga olinadi 
+ Rasmiy saytlar (gov.uz, lex.uz, stat.uz) Rasmiy qarorlar, qonunlar, statistika «Vazirlik e’lon qildi» degan da’voni aynan vazirlik saytida qidiring 
+ Xaritalar va ko‘cha panoramalari Joyni aniqlash (geolokatsiya) Rasmdagi binolar, yozuvlar, belgilarni xarita bilan solishtiring 
+ Skrinshot — dalil emas 
+Skrinshotni har qanday grafik muharrirda yoki brauzerning «sahifa kodini ko‘rish» vositasi bilan bir daqiqada soxtalashtirish mumkin. Rasmiy bayonot skrinshotini ko‘rsangiz, uni asl saytda yoki rasmiy kanalda toping. Topa olmasangiz — «tasdiqlanmagan» deb belgilang.
+Endi asboblarni amalda ishlating. Har bir da’vo uchun vositalarni tanlang (har biri natija ochadi), so‘ng hukm chiqaring. Kamroq vosita bilan to‘g‘ri hukm — ko‘proq ball, lekin shoshilib xato qilsangiz — ball yo‘q!
+🔎 Faktcheck simulyatori
+Vaziyatlar o‘quv maqsadida to‘qilgan; real voqealarga aloqasi yo‘q.
+ Keyingi da’vo → 
+Manbalarni solishtirish: «uchburchak qoidasi»
+Muhim faktni tadqiqotda ishlatishdan oldin uni kamida uchta mustaqil manbada tekshiring. «Mustaqil» so‘ziga e’tibor bering: 10 ta Telegram kanal bitta postni forvard qilgan bo‘lsa, bu 10 ta manba emas — bitta manbaning 10 ta nusxasi. Asl manbani topish uchun xabar «oilasini» orqaga qarab kuzating: kim kimdan ko‘chirgan?
+17.4-jadval. Bir xil mavzu bo‘yicha manbalarni solishtirish shabloni
+ Savol Manba A Manba B Manba C 
+ Muallif / tashkilot … … … 
+ Sana … … … 
+ Asosiy raqam / da’vo … … … 
+ Usul (kimdan, nechta, qanday so‘ralgan) … … … 
+ Asl manbaga havola bormi? … … … 
+ Farq bo‘lsa — sababi ta’riflar farqi? davr farqi? tanlanma farqi? 
+Raqamlar farq qilishi — har doim ham kimdir yolg‘on gapiryapti degani emas. Ko‘pincha sabab ta’riflarda («yoshlar» — 14–30 yoshmi yoki 18–35?), davrda yoki tanlanmada bo‘ladi. Sotsiologning vazifasi — farqni tushuntirish.
+Noto‘g‘ri, manipulyativ va ishonchsiz axborotning sotsiologik tadqiqot natijalariga ta’siri
+Noto‘g‘ri axborot tadqiqotga ikki yo‘l bilan kiradi: tashqaridan — tadqiqotchi ishonchsiz manbaga tayanganda, va ichkaridan — so‘rovnomaga botlar, soxta yoki beparvo javoblar tushganda. Ikkala holatda ham xulosa buziladi, buzilgan xulosa esa qarorlarga — masalan, yotoqxona, transport yoki yoshlar siyosatiga — ta’sir qiladi.
+Axborot tartibsizligi: uch tur
+Tadqiqotchilar Kler Uordl (Claire Wardle) va Hosseyn Derakhshan Yevropa Kengashi uchun tayyorlagan hisobotda (2017) «axborot tartibsizligi»ni (information disorder) ikki o‘lchov — yolg‘onlik va zarar niyati — bo‘yicha uch turga ajratgan:
+17.5-jadval. Misinformatsiya, dezinformatsiya, malinformatsiya
+ Tur Yolg‘onmi? Zarar niyati? Misol 
+ Misinformatsiya Ha Yo‘q Buvingiz oilaviy chatga «sarimsoq virusdan saqlaydi» degan postni yaxshi niyatda forvard qildi 
+ Dezinformatsiya Ha Ha Soxta «vazirlik xati» ataylab tayyorlangan va tarqatilgan 
+ Malinformatsiya Yo‘q (haqiqat) Ha Kimningdir shaxsiy yozishmasi yoki manzili uni sharmanda qilish uchun e’lon qilingan 
+Manipulyatsiya turlari
+🧩
+Kontekstdan uzish
+Haqiqiy rasm, video yoki iqtibos boshqa vaqt/joyga «yopishtiriladi».
+✂️
+Tahrirlangan kontent
+Fotomontaj, kesilgan video, so‘zlari o‘zgartirilgan iqtibos, deepfake.
+🎭
+Soxta niqob (imposter)
+Rasmiy tashkilot yoki taniqli OAV nomi va logotipi ostidagi soxta sahifa.
+📊
+Manipulyativ diagramma
+Kesilgan o‘q, noto‘g‘ri masshtab, tanlab olingan davr (cherry-picking).
+🤖
+Botlar va troll fermalari
+Avtomatik akkauntlar «ommaviy fikr» illyuziyasini yaratadi, layk va izohlarni sun’iy ko‘paytiradi.
+😂
+Satira va parodiya
+Hazil sifatida yozilgan, lekin jiddiy yangilik sifatida qayta tarqatilgan matn.
+Tadqiqot natijalariga ta’sir mexanizmlari
+Noto‘g‘ri asos (nazariy qism)
+Kurs ishining kirish qismida tekshirilmagan raqam keltirilsa, butun muammo noto‘g‘ri qo‘yiladi: «87% talaba o‘yinga qaram» degan yolg‘on asosda keraksiz tadqiqot boshlanadi.
+Tanlanma siljishi
+Onlayn so‘rovnoma havolasi faqat bitta Telegram guruhga tashlansa, javob beruvchilar o‘sha guruh a’zolari bo‘ladi. Ijtimoiy tarmoq tahlilida esa eng faol va eng g‘azablangan foydalanuvchilar «ko‘pchilik»dek ko‘rinadi.
+Botlar va soxta javoblar
+Ochiq havolali so‘rovnomaga botlar yoki «sovg‘a» uchun takroriy to‘ldiruvchilar kirib, foizlarni siljitadi.
+Respondentlarning o‘zi dezinformatsiya ta’sirida
+Odamlar soxta xabarga ishongan bo‘lsa, ularning «fikri» ham shunga qarab shakllanadi. Bu — xato emas, balki o‘rganiladigan ijtimoiy hodisa; lekin tadqiqotchi buni sezishi va izohlashi kerak.
+Noto‘g‘ri taqdimot
+Natijalarning o‘zi to‘g‘ri bo‘lsa ham, manipulyativ diagramma o‘quvchida noto‘g‘ri taassurot qoldiradi.
+Simulyator: botlar va «norozilar ovozi» natijani qanchalik siljitadi?
+Universitetda 500 nafar talabaga «Yangi dars jadvalini qo‘llab-quvvatlaysizmi?» degan savol berildi. Talabalarning haqiqiy fikrini o‘zingiz belgilang, keyin botlar ulushini va o‘z-o‘zini tanlash effektini (norozilar so‘rovnomaga ko‘proq javob beradi) o‘zgartirib ko‘ring.
+🤖 Tanlanma siljishi simulyatori
+ Talabalarning haqiqiy qo‘llab-quvvatlashi: 40% 
+ Javoblar ichida botlar ulushi: 0% 
+Botlar qanday javob beradi?
+ Hammasi «Ha» Hammasi «Yo‘q» 
+ Norozilar javob berishga necha baravar faolroq: 1× 
+ Haqiqiy fikr (barcha talabalar) 
+ So‘rovnoma ko‘rsatgan natija 
+Xatolik (foiz punktlarda)
+0.0
+ Muhim xulosa 
+Tasodifiy xato tanlanma oshgani sari kamayadi, lekin tizimli siljish (bias) — yo‘q. 500 ta botli javob 50 ta toza javobdan yomonroq bo‘lishi mumkin. Shuning uchun sotsiolog «nechta javob yig‘dim?» deb emas, «kimlar javob berdi?» deb so‘raydi.
+Manipulyativ diagramma: bir xil raqam — ikki xil «haqiqat»
+Ikki yillik so‘rovnomada «Stipendiya miqdoridan qoniqaman» deganlar 48% dan 52% ga oshdi. Y o‘qi qayerdan boshlanishini o‘zgartiring va diagramma qanday «yolg‘on gapira boshlashini» kuzating.
+📊 Kesilgan o‘q tajribasi
+ Y o‘qi boshlanishi: 0% 
+ [svg]
+Haqiqiy o‘sish ×1.08 (48 → 52)
+Ko‘zga ko‘rinadigan o‘sish ×1.08 (ustun balandligi)
+Laboratoriya: so‘rovnomani shubhali javoblardan tozalang
+«Universitet oshxonasidan qoniqish» bo‘yicha onlayn so‘rovnomaga 12 ta javob keldi (1 — umuman qoniqmayman, 5 — to‘liq qoniqaman). Odatda so‘rovnoma 3–5 daqiqa oladi. Shubhali qatorlarni bosib belgilang. Belgilar: juda tez to‘ldirish , bir xil javoblar zanjiri (straight-lining), ma’nosiz ochiq javob , bir xil qurilma/IP va bir xil javoblar .
+🧹 Ma’lumotlarni tozalash laboratoriyasi
+ ID Vaqt S1 Ovqat S2 Narx S3 Tozalik S4 Navbat S5 Xizmat Ochiq javob IP (oxiri) 
+O‘rtacha qoniqish (hamma javob) 
+O‘rtacha qoniqish (tozalangan) 
+ ✔ Tozalashni tekshirish 
+Qatorni bosib belgilang (qayta bossangiz — bekor bo‘ladi).
+ Ikki tomonlama xavf 
+Ma’lumotni tozalash zarur, lekin «yoqmagan» javoblarni «shubhali» deb o‘chirish — soxtalashtirish. Qoida: mezonlar (masalan, «90 soniyadan kam va hamma javob bir xil») ma’lumot yig‘ishdan oldin belgilanadi va hisobotda ochiq yoziladi.
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘ri yo‘l 
+ Ko‘rishlar soni yoki obunachilar soniga qarab ishonish Ommabop yolg‘on «haqiqat» bo‘lib qoladi Muallif va dalillarni tekshiring (lateral o‘qish) 
+ Forvard qilingan 10 ta postni 10 ta manba deb hisoblash Soxta «tasdiq» Asl manbagacha boring; mustaqil manbalarni sanang 
+ Sanasiz yoki eski ma’lumotni bugungi holat deb keltirish Noto‘g‘ri xulosa Sana va davrni doim ko‘rsating 
+ Skrinshotni dalil sifatida ishlatish Soxta hujjatga tayanish Asl saytda/rasmiy kanalda toping 
+ Ochiq havolali so‘rovnomani himoyasiz qoldirish Botlar va takroriy javoblar Bir marta javob cheklovi, vaqt nazorati, nazorat savoli 
+ Ustunli diagrammada y o‘qini kesish Farq bo‘rttiriladi O‘qni 0 dan boshlang yoki kesishni aniq belgilang 
+ «Katta tanlanma — demak, to‘g‘ri» Tizimli siljish e’tiborsiz qoladi «Kim javob berdi?» deb so‘rang, tanlanma tarkibini tekshiring 
+Mustahkamlash
+// 1 DAQIQADA ESLAB QOLING
+Uch sifat: ishonchlilik, aniqlik, dolzarblik ; tekshirish filtri — CRAAP yoki 5W.
+Saytning o‘zini emas, u haqidagi boshqa manbalarni o‘qing — lateral o‘qish .
+SIFT: to‘xta → manbani o‘rgan → yaxshiroq yoritilishini top → asl manbagacha bor.
+Asboblar: teskari rasm qidiruvi, Wayback Machine, qidiruv operatorlari, rasmiy saytlar.
+Mis-, dez-, malinformatsiya: yolg‘onlik va zarar niyati bo‘yicha farqlanadi.
+Botlar va o‘z-o‘zini tanlash — tizimli siljish; ko‘p javob ≠ to‘g‘ri javob.
+ 📲 Oilaviy chat «Ertadan internet o‘chiriladi!» degan forvardni ko‘rsangiz — rasmiy manbada tekshirib, oilangizga ham tushuntiring.
+ 🛒 Uzum sharhlari Bir kunda yozilgan o‘nlab bir xil 5 yulduzli sharh — bot belgisi. Sotsiolog uchun bu «soxta jamoatchilik fikri» namunasi.
+ 🏛 my.gov.uz va lex.uz Yangi qaror yoki qonun haqidagi xabarni aynan rasmiy portallarda tekshiring.
+Yakuniy test
+Nazorat savollari
+Raqamli manbaning ishonchliligi, aniqligi va dolzarbligi deganda nima tushuniladi?
+Ishonchlilik — muallif va manbaning obro‘si, mustaqilligi; aniqlik — dalillar, usul va raqamlarning to‘g‘riligi; dolzarblik — axborotning yangiligi va tadqiqot davriga mosligi.
+CRAAP testining besh mezonini ayting va har biriga qizil bayroq misolini keltiring.
+Currency (sanasiz ma’lumot), Relevance (boshqa mamlakat ma’lumoti), Authority (anonim kanal), Accuracy (havolasiz raqam), Purpose (reklama yoki tashviqot).
+Birlamchi va ikkilamchi manbaning farqi nimada?
+Birlamchi — asl ma’lumot (statistika, hujjat, so‘rovnoma hisoboti); ikkilamchi — uni qayta bayon qiluvchi yoki tahlil qiluvchi manba (yangilik, sharh, post).
+Lateral o‘qish vertikal o‘qishdan nimasi bilan samaraliroq?
+Sayt o‘zi haqida xohlaganini yozishi mumkin; boshqa mustaqil manbalar uning kimligi va obro‘sini xolisroq ko‘rsatadi.
+SIFT usulining to‘rt qadamini tushuntiring.
+Stop — to‘xtash; Investigate the source — manbani o‘rganish; Find better coverage — ishonchliroq yoritishni topish; Trace to the original — asl manbagacha borish.
+Rasm yoki videoning haqiqiyligini qaysi usullar bilan tekshirasiz?
+Teskari rasm qidiruvi, eng eski nusxani topish, arxiv, metama’lumot (asl fayl bo‘lsa), geolokatsiya (binolar, yozuvlar), mustaqil manbalar bilan solishtirish.
+Misinformatsiya, dezinformatsiya va malinformatsiyani farqlang.
+Mis- — yolg‘on, lekin zarar niyatisiz; dez- — yolg‘on va ataylab; mal- — haqiqat, lekin zarar yetkazish uchun ishlatilgan.
+Botlar va o‘z-o‘zini tanlash so‘rovnoma natijasini qanday buzadi?
+Tanlanma tarkibini tizimli siljitadi: botlar bir tomonga javob beradi, norozilar ko‘proq qatnashadi. Natijada o‘lchangan foiz haqiqiydan farq qiladi, hatto xulosa teskarisiga aylanishi mumkin.
+Manipulyativ diagrammaning qanday belgilari bor?
+Kesilgan y o‘qi, notekis masshtab, tanlab olingan davr, 3D effektlar bilan bo‘rttirilgan ulushlar, manba va tanlanma hajmi ko‘rsatilmagan.
+Ma’lumotni tozalashda halollikni qanday saqlaysiz?
+Mezonlarni oldindan belgilash, ularni barcha javoblarga bir xil qo‘llash va hisobotda nechta javob nima sababdan chiqarilganini ochiq yozish.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Ilmiy axborot, akademik halollik va raqamli media savodxonligi» (12 soat). Ushbu ma’ruza doirasida variantingiz bo‘yicha faktcheking hisoboti tayyorlang:
+Variant mavzusida ijtimoiy tarmoqlardan yoki saytlardan 2 ta da’voni (raqam, rasm yoki iqtibos) toping.
+Har birini SIFT usulida tekshiring: har qadamda nima qilganingiz va nima topganingizni yozing (skrinshotlar bilan).
+Mavzu bo‘yicha 3 ta manbani CRAAP jadvali bilan baholang va 17.4-jadval shablonida solishtiring.
+Xulosa: har bir da’vo uchun hukm («rost», «yolg‘on», «kontekstdan uzilgan», «tekshirib bo‘lmaydi») va bu da’vo sotsiologik tadqiqotga qanday ta’sir qilishi mumkinligi (5–7 gap).
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ SIFT qadamlari har ikkala da’vo uchun to‘liq va dalillar (skrinshot, havola) bilan bajarilgan 2 
+ CRAAP jadvali va manbalarni solishtirish asoslangan 1 
+ Hukmlar to‘g‘ri va asoslangan, sotsiologik ta’sir tahlil qilingan 1 
+ Manbalar to‘g‘ri rasmiylashtirilgan (muallif, sana, URL, murojaat sanasi) 1 
+Xulosa
+ Uch sifat Ishonchlilik, aniqlik, dolzarblik — har bir manba uchun.
+ CRAAP / 5W Dolzarblik, moslik, muallif, aniqlik, maqsad — besh savollik filtr.
+ Lateral o‘qish Saytdan chiqib, u haqida boshqalar nima deyishini tekshiring.
+ SIFT To‘xta, manbani o‘rgan, yaxshiroq manba top, asl manbagacha bor.
+ Asboblar Teskari rasm qidiruvi, arxiv, operatorlar, rasmiy saytlar; skrinshot — dalil emas.
+ Mis/dez/mal Yolg‘onlik va zarar niyati bo‘yicha farqlanadi.
+ Tizimli siljish Botlar va o‘z-o‘zini tanlash natijani buradi — ko‘p javob ≠ to‘g‘ri javob.
+ Halol taqdimot O‘q 0 dan, tozalash mezonlari oldindan va ochiq.

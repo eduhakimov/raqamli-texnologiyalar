@@ -1,0 +1,353 @@
+<!--meta
+{
+  "lead": "Bugun qog‘oz anketalarni «raqamli hayot»ga olib o‘tamiz. «Talabalar va ijtimoiy tarmoqlar» mini-anketasi asosida avval jadval tuzilmasini loyihalaysiz (qaysi savol nechta ustun bo‘ladi?), keyin javoblarni kodlab kiritasiz va oxirida jadvalni tahlilga tayyor ko‘rinishga keltirasiz: aqlli jadval, muzlatilgan sarlavha, son formatlari va kiritishni nazorat qiluvchi tekshiruv qoidalari.",
+  "goals": [
+    "anketa savollaridan o‘zgaruvchilar ro‘yxatini va kodlash daftarini tuza olasiz",
+    "har bir savol turi (bitta javobli, bir nechta javobli, sonli, ochiq) uchun to‘g‘ri ustun tuzilmasini tanlay olasiz",
+    "respondent javoblarini «satr — respondent, ustun — o‘zgaruvchi» tamoyili bo‘yicha xatosiz kodlab kirita olasiz",
+    "yo‘qolgan qiymatlarni to‘g‘ri belgilay olasiz",
+    "jadvalni aqlli jadval, muzlatish, son formatlari va ma’lumotlarni tekshirish qoidalari bilan tahlilga tayyorlay olasiz"
+  ],
+  "z": "Kodla, kirit, tekshir",
+  "pyto": "Ma’lumot kiritishdagi har bir xato keyin tahlilda 10 barobar qimmatga tushadi. Shuning uchun bugun tezlik emas, <b>aniqlik</b> muhim. Tezlik o‘zi keladi."
+}
+-->
+<div class="hook"><b class="q">Bitta savol — to‘rtta ustun? Qanday qilib?</b><p>«Qaysi ijtimoiy tarmoqlardan foydalanasiz? (bir nechta javob mumkin)» savoliga bitta respondent «Telegram, Instagram», boshqasi «YouTube, TikTok, Telegram» deb javob berdi. Ularni bitta katakka yozsangiz, «Telegram’dan necha foiz talaba foydalanadi?» degan eng oddiy savolga javob topa olmaysiz. To‘g‘ri yechim — har bir tarmoq uchun alohida ustun. Bugun aynan shunday «arxitektura» qarorlarini qabul qilishni o‘rganasiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"O‘zgaruvchi (variable)","d":"Respondentlar bo‘yicha o‘zgaradigan belgi; jadvalda — bitta ustun. Nomi qisqa: <code>jins</code>, <code>q5_tg</code>."},
+   {"t":"Kod","d":"Javob variantining raqami: 1 — erkak, 2 — ayol. Raqamlar tez kiritiladi va oson sanaladi."},
+   {"t":"Kodlash daftari (codebook)","d":"O‘zgaruvchilar, savollar, kodlar va yo‘qolgan qiymat belgilari ro‘yxati. Alohida «Kodlar» varag‘ida."},
+   {"t":"Nominal o‘zgaruvchi","d":"Tartibsiz toifalar: jins, yashash joyi, platforma. Kod raqami faqat «nom», 2 > 1 degani emas."},
+   {"t":"Tartibli (ordinal) o‘zgaruvchi","d":"Toifalar tartibga ega: kurs, «to‘liq qo‘shilaman … umuman qo‘shilmayman» shkalasi."},
+   {"t":"Ikkilik (dummy) o‘zgaruvchi","d":"Faqat 1 yoki 0 qiymatli ustun: 1 — variant belgilangan, 0 — belgilanmagan. «Bir nechta javob» savollari uchun."},
+   {"t":"Yo‘qolgan qiymat (missing)","d":"Javob yo‘q. Bo‘sh katak yoki maxsus kod (9, 99) bilan belgilanadi, lekin hech qachon 0 bilan emas."},
+   {"t":"Ma’lumotlarni tekshirish (Data Validation)","d":"Katakka faqat ruxsat etilgan qiymat kiritilishini ta’minlovchi qoida: ro‘yxat, son oralig‘i."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">5.1-jadval. Savol turi → jadvaldagi tuzilma</div>
+  <table><thead><tr><th>Savol turi</th><th>Misol</th><th>Ustunlar</th><th>Qiymatlar</th></tr></thead><tbody>
+    <tr><td>Bitta javobli (nominal)</td><td>Qayerda yashaysiz?</td><td>1 ta</td><td>kodlar 1, 2, 3, 4</td></tr>
+    <tr><td>Bitta javobli (tartibli, shkala)</td><td>«…xalaqit beradi»ga munosabat</td><td>1 ta</td><td>1–4 (+ 9 «bilmayman»)</td></tr>
+    <tr><td>Sonli</td><td>Yoshingiz? Kuniga necha soat?</td><td>1 ta</td><td>son o‘zi (birliksiz)</td></tr>
+    <tr><td>Bir nechta javobli</td><td>Qaysi tarmoqlardan foydalanasiz?</td><td>variantlar soni</td><td>har birida 1/0</td></tr>
+    <tr><td>Ochiq (matnli)</td><td>Taklifingiz</td><td>1 ta</td><td>matn (keyin kodlanadi)</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Nominal o‘zgaruvchida 2-kod 1-koddan «katta» degan ma’noni bildiradi.","a":false,"e":"Nominal kodlar faqat nom: 2 — ayol, 1 — erkak; tartib yo‘q."},
+   {"s":"7 variantli «bir nechta javob» savoli jadvalda 7 ta ustun egallaydi.","a":true,"e":"Har bir variant — alohida 1/0 ustun."},
+   {"s":"Yosh ustuniga «19 yosh» deb yozish mumkin, Excel tushunadi.","a":false,"e":"Bu matn bo‘lib qoladi. Faqat son: 19."},
+   {"s":"Javob bermagan respondentning katagiga 0 yozish to‘g‘ri.","a":false,"e":"0 — haqiqiy qiymat. Bo‘sh katak yoki 9/99 kodi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Jadval yaratish" data-sub="5.1-mavzu">
+  <h2>Microsoft Excelda sotsiologik ma’lumotlar jadvalini yaratish</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">🎯 Ish maqsadi</h4><p>Qog‘oz yoki onlayn anketa javoblarini tahlilga tayyor, xatolardan himoyalangan Excel ishchi kitobiga aylantirish: kodlash daftari, ma’lumotlar jadvali va kiritish qoidalari bilan.</p></div>
+    <div class="card"><h4 style="margin-top:0">🧰 Jihozlar</h4><p>Microsoft Excel (2016+ / Microsoft 365) yoki Google Sheets, LibreOffice Calc. To‘ldirilgan anketalar (bugun — sahifadagi 3 ta namunaviy anketa va o‘z guruhingizdagi mini-so‘rov).</p></div>
+  </div>
+
+  <h3>Bugungi anketa: «Talabalar va ijtimoiy tarmoqlar»</h3>
+  <div class="card" style="background:#fff;color:#1A2233;font-family:'Times New Roman',Georgia,serif;max-width:680px;margin:10px auto;font-size:15px">
+    <p style="margin:.2em 0"><b>1.</b> Jinsingiz? ☐ 1. Erkak ☐ 2. Ayol</p>
+    <p style="margin:.2em 0"><b>2.</b> Yoshingiz (to‘liq yillar): ______</p>
+    <p style="margin:.2em 0"><b>3.</b> Kursingiz? ☐ 1 ☐ 2 ☐ 3 ☐ 4</p>
+    <p style="margin:.2em 0"><b>4.</b> Qayerda yashaysiz? ☐ 1. Ota-onam bilan ☐ 2. Talabalar turar joyida ☐ 3. Ijarada ☐ 4. Boshqa</p>
+    <p style="margin:.2em 0"><b>5.</b> Qaysi ijtimoiy tarmoqlardan foydalanasiz? <i>(bir nechta javob mumkin)</i> ☐ Telegram ☐ Instagram ☐ YouTube ☐ TikTok</p>
+    <p style="margin:.2em 0"><b>6.</b> Kuniga taxminan necha soat ijtimoiy tarmoqlarda bo‘lasiz? ______ soat</p>
+    <p style="margin:.2em 0"><b>7.</b> «Ijtimoiy tarmoqlar o‘qishimga xalaqit beradi» fikriga munosabatingiz: ☐ 1. To‘liq qo‘shilaman ☐ 2. Qo‘shilaman ☐ 3. Qo‘shilmayman ☐ 4. Umuman qo‘shilmayman ☐ 9. Bilmayman</p>
+    <p style="margin:.2em 0"><b>8.</b> Universitetga taklifingiz: ______________________</p>
+  </div>
+
+  <h3>Bajarish tartibi</h3>
+  <div class="w-order" data-title="Ish ketma-ketligi" data-desc="Qadamlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Anketa savollarini tahlil qilib, o‘zgaruvchilar ro‘yxatini tuzish","«Kodlar» varag‘ida kodlash daftarini yozish","«Ma’lumotlar» varag‘ida 1-satrga o‘zgaruvchi nomlarini yozish","Ustunlarga son formatlari va tekshirish qoidalarini o‘rnatish","Anketalarni bittadan, satrma-satr kodlab kiritish","Aqlli jadval, muzlatish, kengliklarni sozlash","Kiritilgan ma’lumotlarni tekshirish (noto‘g‘ri qiymatlar, dublikatlar)"]
+  </script></div>
+
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">«Kodlar» varag‘i: o‘zgaruvchi, savol, tur, kodlar, yo‘qolgan qiymat</li>
+    <li data-pts="1">«Ma’lumotlar» varag‘i: 1-satr — nomlar, A ustun — ID, kamida 15 respondent</li>
+    <li data-pts="1">Bir nechta javobli savol 0/1 ustunlarga ajratilgan</li>
+    <li data-pts="1">Kamida 3 ta ustunda ma’lumotlarni tekshirish qoidasi</li>
+    <li data-pts="1">Aqlli jadval, muzlatilgan sarlavha, son formatlari</li>
+    <li data-pts="1">Fayl nomi qoidaga mos, bulutda yoki 2 joyda saqlangan</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Tuzilmani shakllantirish" data-sub="5.2-mavzu">
+  <h2>Sotsiologik tadqiqot natijalari uchun Excel ishchi jadvalining tuzilishini shakllantirish</h2>
+  <p class="lead-p">Arxitektor avval chizma chizadi, keyin g‘isht teradi. Bizning chizmamiz — o‘zgaruvchilar ro‘yxati va kodlash daftari.</p>
+
+  <h3>Namunaviy topshiriq: ishchi kitob karkasi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Varaqlarni yarating va nomlang</div><p>Yorliq ustida ikki marta bosib: <code>README</code>, <code>Kodlar</code>, <code>Malumotlar</code>. Nomlarda bo‘sh joy va apostrof bo‘lmagani ma’qul — keyin formulalarda qulay.</p></li>
+    <li><div class="st-title">«Kodlar» varag‘i</div><p>Ustunlar: <code>ozgaruvchi | savol | turi | kodlar | yoqolgan</code>. Har bir savol uchun bitta (bir nechta javobli savol uchun — variantlar soniga teng) qator.</p></li>
+    <li><div class="st-title">O‘zgaruvchi nomlari</div><p>Qisqa, kichik harf, bo‘sh joysiz, savol raqami bilan: <code>id, jins, yosh, kurs, yashash, q5_tg, q5_ig, q5_yt, q5_tt, soat, q7_xalaqit, q8_taklif</code>.</p></li>
+    <li><div class="st-title">«Malumotlar» varag‘ining 1-satri</div><p>Nomlarni A1 dan boshlab o‘ngga yozing (Tab bilan). Birlashtirilgan katak, ikki qatorli sarlavha — yo‘q.</p></li>
+  </ol>
+
+  <div class="table-wrap"><div class="cap">5.2-jadval. «Talabalar va ijtimoiy tarmoqlar» kodlash daftari</div>
+  <table><thead><tr><th>O‘zgaruvchi</th><th>Savol</th><th>Turi</th><th>Kodlar</th><th>Yo‘qolgan</th></tr></thead><tbody>
+    <tr><td><code>id</code></td><td>—</td><td>matn</td><td>R001, R002…</td><td>—</td></tr>
+    <tr><td><code>jins</code></td><td>1</td><td>nominal</td><td>1 — erkak, 2 — ayol</td><td>bo‘sh</td></tr>
+    <tr><td><code>yosh</code></td><td>2</td><td>son</td><td>to‘liq yillar</td><td>bo‘sh</td></tr>
+    <tr><td><code>kurs</code></td><td>3</td><td>tartibli</td><td>1–4</td><td>bo‘sh</td></tr>
+    <tr><td><code>yashash</code></td><td>4</td><td>nominal</td><td>1 — ota-ona, 2 — TTJ, 3 — ijara, 4 — boshqa</td><td>bo‘sh</td></tr>
+    <tr><td><code>q5_tg</code> … <code>q5_tt</code></td><td>5</td><td>ikkilik (4 ustun)</td><td>1 — belgilangan, 0 — yo‘q</td><td>—</td></tr>
+    <tr><td><code>soat</code></td><td>6</td><td>son</td><td>soat, kasr vergul bilan</td><td>bo‘sh</td></tr>
+    <tr><td><code>q7_xalaqit</code></td><td>7</td><td>tartibli</td><td>1–4</td><td>9 — bilmayman, bo‘sh — javob yo‘q</td></tr>
+    <tr><td><code>q8_taklif</code></td><td>8</td><td>matn</td><td>erkin javob</td><td>bo‘sh</td></tr>
+  </tbody></table></div>
+
+  <h3>1-topshiriq. Kodlash daftarini loyihalang</h3>
+  <p>Jadvalni yopib qo‘ying va o‘zingizni sinang: har bir savol uchun o‘zgaruvchi turini va jadvalda nechta ustun egallashini tanlang.</p>
+  <div class="card" id="a05-kod">
+    <style>
+      #a05-kod .a05-r{display:grid;grid-template-columns:1fr 170px 90px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+      @media (max-width:640px){#a05-kod .a05-r{grid-template-columns:1fr 1fr}}
+      #a05-kod select{padding:5px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;width:100%}
+      #a05-kod .a05-r.ok select{border-color:var(--ok)} #a05-kod .a05-r.no select{border-color:var(--bad)}
+      #a05-kod .a05-hd{font-weight:700;color:var(--text-2);font-size:.8rem;text-transform:uppercase}
+      #a05-kod .a05-o{margin-top:10px;font-size:.92rem}
+    </style>
+    <div class="a05-r a05-hd"><span>Savol</span><span>Turi</span><span>Ustunlar</span></div>
+    <div class="a05-l"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a05-kc" type="button">🧪 Tekshirish</button></div>
+    <div class="a05-o"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a05-kod'); if(!w) return;
+    var TY=['— tanlang —','Nominal (kodlar)','Tartibli (shkala)','Son (miqdor)','Bir nechta javob (0/1)','Matn (ochiq javob)'];
+    var Q=[['1. Jinsingiz?',[1],1,'Ikki toifa, tartibsiz.'],['2. Yoshingiz (to‘liq yillar)',[3],1,'Miqdor — son.'],['3. Kursingiz?',[2,3],1,'Kurs tartibga ega (1 < 2 < 3 < 4); son sifatida ham qabul qilinadi.'],['4. Qayerda yashaysiz?',[1],1,'To‘rt toifa, tartibsiz.'],['5. Qaysi tarmoqlardan foydalanasiz? (bir nechta)',[4],4,'Har bir tarmoq — alohida 0/1 ustun: 4 ta.'],['6. Kuniga necha soat?',[3],1,'Miqdor — son (kasr bo‘lishi mumkin).'],['7. «…o‘qishimga xalaqit beradi» (1–4, 9)',[2],1,'Likert shkala — tartibli; 9 — maxsus kod.'],['8. Taklifingiz',[5],1,'Erkin matn; keyinchalik mazmun bo‘yicha kodlanadi.']];
+    var L=w.querySelector('.a05-l');
+    Q.forEach(function(q){ var r=document.createElement('div'); r.className='a05-r'; r.innerHTML='<span>'+q[0]+'</span>'; var s=document.createElement('select'); s.setAttribute('aria-label','Turi'); TY.forEach(function(t,i){ var o=document.createElement('option'); o.value=i; o.textContent=t; s.appendChild(o); }); var c=document.createElement('select'); c.setAttribute('aria-label','Ustunlar soni'); ['—','1','2','3','4','5','8'].forEach(function(t){ var o=document.createElement('option'); o.textContent=t; c.appendChild(o); }); r.appendChild(s); r.appendChild(c); L.appendChild(r); });
+    w.querySelector('.a05-kc').addEventListener('click',function(){ var ok=0, tot=0, xs=[]; w.querySelectorAll('.a05-l .a05-r').forEach(function(r,i){ var ss=r.querySelectorAll('select'), t=+ss[0].value, c=+ss[1].value, q=Q[i]; var good=q[1].indexOf(t)>=0&&c===q[2]; r.className='a05-r '+(good?'ok':'no'); if(good) ok++; else xs.push('• '+q[0]+' — '+q[3]); tot+=(c||0); });
+      w.querySelector('.a05-o').innerHTML='<b>'+ok+' / 8</b> to‘g‘ri. Siz tanlagan ustunlar jami: <b>'+tot+'</b> (+1 ta ID ustuni).'+(ok===8?' 🏆 To‘g‘ri: 8 savol → 11 ta o‘zgaruvchi ustuni + ID = 12 ustun.':'<div style="color:var(--text-2);margin-top:6px">'+xs.join('<br>')+'</div>'); });
+  })();
+  </script>
+</section>
+
+<section class="sec" data-toc="Satr va ustunlarga joylash" data-sub="5.3-mavzu">
+  <h2>Respondentlar va o‘zgaruvchilarga oid ma’lumotlarni satr hamda ustunlarda to‘g‘ri joylashtirish</h2>
+  <p class="lead-p">Endi — kiritish. Qoida oddiy: <b>bitta anketa — bitta satr</b>, chapdan o‘ngga, savollar tartibida. Klaviaturada: qiymat → <kbd>Tab</kbd> (o‘ngga) … satr oxirida <kbd>Enter</kbd> — Excel keyingi satrning boshiga qaytadi.</p>
+
+  <h3>Namunaviy topshiriq: bitta anketani kiritish</h3>
+  <ol class="steps">
+    <li><div class="st-title">ID bering va anketaga yozing</div><p>Qog‘oz anketaning yuqori burchagiga ham ID yozing (R001). Keyinchalik shubhali qiymatni asl anketa bilan solishtirasiz.</p></li>
+    <li><div class="st-title">Kodlarni kodlash daftaridan oling</div><p>«Ayol» → 2, «TTJ» → 2, «Qo‘shilaman» → 2. Kodlar daftari ekranning yonida ochiq tursin (ikkinchi oyna: <span class="menu">Ko‘rinish → Yangi oyna</span>).</p></li>
+    <li><div class="st-title">Bir nechta javob — 1/0</div><p>Belgilangan tarmoq — 1, belgilanmagani — 0 (bo‘sh emas! Bo‘sh «javob yo‘q» degani).</p></li>
+    <li><div class="st-title">Yo‘qolgan javob</div><p>Yosh yozilmagan — katak bo‘sh qoladi. «Bilmayman» — 9 (kodlash daftari bo‘yicha).</p></li>
+  </ol>
+
+  <h3>2-topshiriq. Uchta anketani kiriting</h3>
+  <p>Anketalarni o‘qing va jadvalga <b>kodlarni</b> kiriting (kodlash daftari yuqorida). Kasr sonni vergul bilan yozing. «Tekshirish» har bir katakni solishtiradi.</p>
+  <div class="card" id="a05-kirit">
+    <style>
+      #a05-kirit .a05-an{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+      @media (max-width:760px){#a05-kirit .a05-an{grid-template-columns:1fr}}
+      #a05-kirit .a05-a{background:#FFFDF6;color:#1A2233;border:1px solid #E9DFC4;border-radius:10px;padding:10px 12px;font:13.5px/1.45 "Times New Roman",Georgia,serif}
+      #a05-kirit .a05-a b{font-family:var(--f-body)}
+      #a05-kirit .a05-a .ck{color:#0F6E4F;font-weight:700}
+      #a05-kirit .a05-tw{overflow-x:auto;margin-top:12px;border:1px solid var(--line-2);border-radius:10px}
+      #a05-kirit table{border-collapse:collapse;background:#fff;color:#222;font:13px Calibri,"Segoe UI",sans-serif;min-width:760px;width:100%}
+      #a05-kirit th{background:#F0F2F1;border:1px solid #D4D4D4;padding:4px;font:600 12px var(--f-mono);color:#107C41}
+      #a05-kirit td{border:1px solid #E1E1E1;padding:0}
+      #a05-kirit td.id{padding:4px 6px;font-weight:700;background:#F7FBF9}
+      #a05-kirit td input{width:100%;min-width:44px;border:0;padding:5px 4px;font:13px Calibri,"Segoe UI",sans-serif;text-align:right;background:transparent;color:#222}
+      #a05-kirit td.ok{background:#DDF3EA} #a05-kirit td.no{background:#FDE2DF}
+      #a05-kirit .a05-o{margin-top:10px;font-size:.92rem}
+    </style>
+    <div class="a05-an">
+      <div class="a05-a"><b>Anketa R001</b><br>1. <span class="ck">☑ Ayol</span><br>2. Yosh: <span class="ck">19</span><br>3. Kurs: <span class="ck">☑ 2</span><br>4. <span class="ck">☑ Talabalar turar joyida</span><br>5. <span class="ck">☑ Telegram ☑ Instagram</span> ☐ YouTube ☐ TikTok<br>6. <span class="ck">3,5</span> soat<br>7. <span class="ck">☑ Qo‘shilaman</span></div>
+      <div class="a05-a"><b>Anketa R002</b><br>1. <span class="ck">☑ Erkak</span><br>2. Yosh: <span class="ck">18</span><br>3. Kurs: <span class="ck">☑ 1</span><br>4. <span class="ck">☑ Ota-onam bilan</span><br>5. <span class="ck">☑ Telegram</span> ☐ Instagram <span class="ck">☑ YouTube ☑ TikTok</span><br>6. <span class="ck">5</span> soat<br>7. <span class="ck">☑ Bilmayman</span></div>
+      <div class="a05-a"><b>Anketa R003</b><br>1. <span class="ck">☑ Ayol</span><br>2. Yosh: ______ <i>(yozilmagan)</i><br>3. Kurs: <span class="ck">☑ 1</span><br>4. <span class="ck">☑ Ijarada</span><br>5. ☐ Telegram <span class="ck">☑ Instagram</span> ☐ YouTube ☐ TikTok<br>6. <span class="ck">2</span> soat<br>7. <span class="ck">☑ Umuman qo‘shilmayman</span></div>
+    </div>
+    <div class="a05-tw"><table><thead><tr><th>id</th><th>jins</th><th>yosh</th><th>kurs</th><th>yashash</th><th>q5_tg</th><th>q5_ig</th><th>q5_yt</th><th>q5_tt</th><th>soat</th><th>q7_xalaqit</th></tr></thead><tbody class="a05-b"></tbody></table></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a05-ck" type="button">🧪 Tekshirish</button><button class="btn sm a05-cl" type="button">↻ Tozalash</button></div>
+    <div class="a05-o"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a05-kirit'); if(!w) return;
+    var A=[['R001','2','19','2','2','1','1','0','0','3,5','2'],['R002','1','18','1','1','1','0','1','1','5','9'],['R003','2','','1','3','0','1','0','0','2','4']];
+    var H=['id','jins','yosh','kurs','yashash','q5_tg','q5_ig','q5_yt','q5_tt','soat','q7_xalaqit'];
+    var B=w.querySelector('.a05-b');
+    A.forEach(function(r){ var tr=document.createElement('tr'); r.forEach(function(v,j){ var td=document.createElement('td'); if(j===0){ td.className='id'; td.textContent=v; } else { var i=document.createElement('input'); i.setAttribute('aria-label',r[0]+' '+H[j]); i.setAttribute('inputmode','decimal'); td.appendChild(i); } tr.appendChild(td); }); B.appendChild(tr); });
+    function nv(s){ s=String(s).trim(); if(s==='') return ''; var t=s.replace(',','.'); return /^-?\d+(\.\d+)?$/.test(t)?String(parseFloat(t)):'#'+s; }
+    var why={'0_9':'kasr vergul bilan: 3,5','1_10':'«Bilmayman» — maxsus kod 9','2_2':'yosh yozilmagan — katak bo‘sh qoladi (0 emas!)','1_6':'Instagram belgilanmagan — 0 (bo‘sh emas)','2_5':'Telegram belgilanmagan — 0'};
+    w.querySelector('.a05-ck').addEventListener('click',function(){ var ok=0, tot=0, xs=[]; B.querySelectorAll('tr').forEach(function(tr,i){ tr.querySelectorAll('td').forEach(function(td,j){ if(j===0) return; tot++; var v=td.querySelector('input').value; var good=nv(v)===nv(A[i][j])&&!(A[i][j]===''&&v.trim()!==''); td.className=good?'ok':'no'; if(good) ok++; else xs.push('• '+A[i][0]+', '+H[j]+(why[i+'_'+j]?' — '+why[i+'_'+j]:'')); }); });
+      w.querySelector('.a05-o').innerHTML='<b>'+ok+' / '+tot+'</b> katak to‘g‘ri.'+(ok===tot?' 🏆 Mukammal kiritish!':'<div style="color:var(--text-2);margin-top:6px">'+xs.slice(0,10).join('<br>')+'</div>'); });
+    w.querySelector('.a05-cl').addEventListener('click',function(){ B.querySelectorAll('input').forEach(function(i){ i.value=''; i.parentNode.className=''; }); w.querySelector('.a05-o').textContent=''; });
+  })();
+  </script>
+
+  <div class="w-quiz" data-title="3-topshiriq. Tuzilmadagi xatoni toping"><script type="application/json">
+  [{"q":"Talaba jadvalni shunday tuzdi: 1-satrda R001, R002, R003…; A ustunda «jins», «yosh», «kurs». Nima xato?","o":["Jadval «ag‘darilgan»: respondentlar satrlarda, o‘zgaruvchilar ustunlarda bo‘lishi kerak","Hech narsa — bu ham to‘g‘ri","ID’lar raqam bo‘lishi kerak","Jadval rangli bo‘lishi kerak"],"a":0,"e":"Saralash, filtr va statistik dasturlar «satr — respondent» tuzilmasini kutadi."},
+   {"q":"«soat» ustunida: 3, 2,5, «4 soat», 1. Qaysi qiymat muammo tug‘diradi?","o":["«4 soat» — matn, hisobda qatnashmaydi","2,5 — kasr bo‘lgani uchun","1 — juda kichik","3 — butun son"],"a":0,"e":"Birlik sarlavhada; katakda faqat son."},
+   {"q":"Sarlavha ikki qatorli: 1-satrda birlashtirilgan «5-savol», 2-satrda «Telegram | Instagram…». Nima qilasiz?","o":["Bitta satrga keltirish: q5_tg, q5_ig, q5_yt, q5_tt","Shunday qoldirish","Birlashtirishni uchinchi satrga ham qo‘shish","5-savolni o‘chirish"],"a":0,"e":"Birlashtirilgan va ko‘p qatorli sarlavhalar filtr va importni buzadi."},
+   {"q":"Bir nechta javobli savolda belgilanmagan variant katagi qanday to‘ldiriladi?","o":["0","Bo‘sh qoldiriladi","«yo‘q» deb yoziladi","99"],"a":0,"e":"Bo‘sh — «javob yo‘q»; 0 — «bu variant tanlanmagan». Ma’nolari farqli."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Formatlash va tayyorlash" data-sub="5.4-mavzu">
+  <h2>Jadvalni formatlash va keyingi tahlil uchun qulay ko‘rinishga keltirish</h2>
+  <p class="lead-p">Formatlashdan maqsad — ko‘zni quvontirish emas, <b>xatoni qiyinlashtirish va o‘qishni osonlashtirish</b>.</p>
+
+  <h3>Namunaviy topshiriq: jadvalni «qurollantirish»</h3>
+  <ol class="steps">
+    <li><div class="st-title">Aqlli jadval</div><p>Ma’lumotli istalgan katakda <kbd>Ctrl</kbd>+<kbd>T</kbd> → «Jadvalda sarlavhalar bor» belgisi. Jadvalga nom bering: <span class="menu">Jadval konstruktori → Jadval nomi: tbl_javoblar</span>.</p></li>
+    <li><div class="st-title">Sarlavhani muzlatish</div><p><span class="menu">Ko‘rinish → Sohalarni mahkamlash → Yuqori satrni mahkamlash</span>. ID ham ko‘rinib tursin desangiz — B2 katakni tanlab «Sohalarni mahkamlash».</p></li>
+    <li><div class="st-title">Son formatlari</div><p><code>id</code> va <code>q8_taklif</code> — Matn; <code>soat</code> — Son, 1 o‘nli belgi; kodli ustunlar — Umumiy. <kbd>Ctrl</kbd>+<kbd>1</kbd>.</p></li>
+    <li><div class="st-title">Tekshirish qoidalari</div><p><code>jins</code> ustunini tanlab: <span class="menu">Ma’lumotlar → Ma’lumotlarni tekshirish → Ruxsat: Ro‘yxat → Manba: 1;2</span>. <code>kurs</code>: Butun son, 1 dan 4 gacha. <code>soat</code>: O‘nli son, 0 dan 24 gacha. «Xato xabari» tabida tushunarli matn yozing.</p></li>
+    <li><div class="st-title">Kengliklar va ko‘rinish</div><p>Barcha ustunlarni tanlab, chegarada ikki marta bosish — avtomatik kenglik. Kodli ustunlarni markazga tekislash mumkin.</p></li>
+    <li><div class="st-title">Shartli formatlash (ixtiyoriy)</div><p><code>soat</code> ustunida 6 dan katta qiymatlar — och qizil fon: <span class="menu">Bosh sahifa → Shartli formatlash → Kataklarni ajratish qoidalari → Katta</span>.</p></li>
+  </ol>
+  <div class="callout warn"><span class="ct">Ro‘yxat ajratgichi</span><p>Tekshirish qoidasidagi ro‘yxat manbai hududiy sozlamaga bog‘liq: O‘zbekiston/Rossiya sozlamasida <code>1;2</code> (nuqtali vergul), AQSh sozlamasida <code>1,2</code>. Bitta yo‘l ishlamasa, ikkinchisini sinang yoki ro‘yxatni «Kodlar» varag‘idagi diapazondan oling.</p></div>
+
+  <div class="w-trials" data-title="Bashorat qiling, keyin Excel’da tekshiring"><script type="application/json">
+  [{"t":"Aqlli jadvalga yangi satr","task":"<p><kbd>Ctrl</kbd>+<kbd>T</kbd> bilan jadval yaratilgan. Oxirgi satrdan keyingi birinchi katakka <code>R016</code> yozib Enter bosing.</p>","predict":{"q":"Nima bo‘ladi?","o":["Oddiy katak bo‘lib qoladi","Jadval avtomatik kengayadi: yangi satr formati va tekshiruv qoidalari bilan","Xato chiqadi","Jadval o‘chadi"],"a":1},"result":"Jadval kengayadi.","why":"Aqlli jadval o‘zining chegarasini kuzatadi va formatni, formulalarni, tekshiruvlarni yangi satrga tarqatadi.","more":"Shuning uchun keyingi diagramma va yig‘ma jadvallar ham yangi ma’lumotni avtomatik oladi."},
+   {"t":"Tekshiruvni chetlab o‘tish","task":"<p><code>kurs</code> ustunida 1–4 qoidasi bor. Boshqa joyda yozilgan <code>7</code> ni nusxalab (<kbd>Ctrl</kbd>+<kbd>C</kbd>), <code>kurs</code> katagiga qo‘ying (<kbd>Ctrl</kbd>+<kbd>V</kbd>).</p>","predict":{"q":"Excel nima qiladi?","o":["Xato xabari chiqaradi","Qiymatni qabul qiladi — oddiy qo‘yish qoidani ham ustidan yozib yuboradi","Katakni o‘chiradi","7 ni 4 ga o‘zgartiradi"],"a":1},"result":"Qabul qiladi (va ko‘pincha qoidani ham o‘chiradi).","why":"Tekshiruv qo‘lda kiritishni nazorat qiladi; nusxalab qo‘yish uni chetlab o‘tadi.","more":"Ma’lumot kiritilgach, <span class=\"menu\">Ma’lumotlarni tekshirish → Noto‘g‘ri ma’lumotlarni belgilash</span> bilan tekshirib chiqing."},
+   {"t":"Birlashtirilgan katak va saralash","task":"<p>Sarlavhada A1:B1 birlashtirilgan. Butun jadvalni tanlab, <code>yosh</code> bo‘yicha saralashga urining.</p>","predict":{"q":"Natija?","o":["Saralanadi","Excel «bir xil o‘lchamli birlashtirilgan kataklar kerak» degan xato beradi","Faqat A ustun saralanadi","Jadval rangi o‘zgaradi"],"a":1},"result":"Saralash xato bilan to‘xtaydi.","why":"Birlashtirilgan kataklar saralash va filtrni buzadi.","more":"Yechim: birlashtirishni bekor qiling; vizual markazlash uchun «Tanlov markazida» tekislash."}]
+  </script></div>
+
+  <div class="w-match" data-title="4-topshiriq. Ustun va uning formati"><script type="application/json">
+  [["id (R001)","Matn"],["telefon (+998…)","Matn"],["soat (3,5)","Son, 1 o‘nli belgi"],["ulush (0,555)","Foiz (55,5 %)"],["anketa sanasi","Sana"],["jins (1/2)","Umumiy, ro‘yxatli tekshiruv"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">1–4-topshiriqlar yuqorida (kodlash daftari, kiritish, tuzilma xatolari, formatlar). Quyida yana to‘rttasi — avtomatik tekshiriladi.</p>
+
+  <div class="w-order" data-title="5. Ro‘yxatli tekshiruv qoidasini o‘rnatish" data-desc="jins ustuniga faqat 1 yoki 2 kiritilsin. Qadamlarni tartiblang."><script type="application/json">
+  ["jins ustunidagi ma’lumot kataklarini tanlash","Ma’lumotlar → Ma’lumotlarni tekshirish","«Ruxsat» ro‘yxatidan «Ro‘yxat»ni tanlash","«Manba» maydoniga 1;2 yozish","«Xato xabari» tabida matn yozish: «Faqat 1 (erkak) yoki 2 (ayol)»","OK bosib, 3 ni kiritib sinab ko‘rish"]
+  </script></div>
+
+  <h3>6. Hisoblang</h3>
+  <div class="card" id="a05-hisob">
+    <style>
+      #a05-hisob .a05-q{display:grid;grid-template-columns:1fr 110px 90px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+      @media (max-width:640px){#a05-hisob .a05-q{grid-template-columns:1fr 1fr}}
+      #a05-hisob input{padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .95rem var(--f-mono);width:100%}
+      #a05-hisob .fb{grid-column:1/-1;font-size:.88rem;color:var(--text-2)}
+      #a05-hisob .a05-q.ok input{border-color:var(--ok)} #a05-hisob .a05-q.no input{border-color:var(--bad)}
+    </style>
+    <div class="a05-q" data-a="18" data-e="1 (id) + 10 + 7 = 18 ustun."><span>a) Anketada 10 ta bitta javobli savol va 7 variantli bitta «bir nechta javob» savoli bor. ID bilan birga jadvalda nechta ustun bo‘ladi?</span><input type="text" aria-label="javob"><button class="btn sm" type="button">Tekshirish</button><div class="fb"></div></div>
+    <div class="a05-q" data-a="R" data-e="A…Z — 26 harf; 18-harf — R."><span>b) O‘sha jadvalda oxirgi (18-) ustun qaysi harf bilan belgilanadi?</span><input type="text" aria-label="javob"><button class="btn sm" type="button">Tekshirish</button><div class="fb"></div></div>
+    <div class="a05-q" data-a="251" data-e="1-satr — sarlavha, 2…251 — 250 respondent."><span>c) 250 ta respondent kiritildi, 1-satr — sarlavha. Oxirgi respondent nechanchi satrda?</span><input type="text" aria-label="javob"><button class="btn sm" type="button">Tekshirish</button><div class="fb"></div></div>
+    <div class="a05-q" data-a="300" data-e="2 dan 301 gacha: 301 − 2 + 1 = 300."><span>d) Ma’lumotlar A2:L301 diapazonida (sarlavha 1-satrda). Nechta respondent bor?</span><input type="text" aria-label="javob"><button class="btn sm" type="button">Tekshirish</button><div class="fb"></div></div>
+    <div class="a05-q" data-a="3" data-e="R003 yoshi yozilmagan (bo‘sh). R001 va R002 javob bergan. Shuning uchun o‘rtacha 2 ta qiymatdan: (19 + 18) / 2 = 18,5. Agar 0 yozilganda — 3 ta qiymatdan 12,3 chiqardi!"><span>e) 2-topshiriqdagi uchta anketada «yosh» ustunida bo‘sh katak o‘rniga 0 yozilsa, o‘rtacha yosh nechta qiymatdan hisoblanadi?</span><input type="text" aria-label="javob"><button class="btn sm" type="button">Tekshirish</button><div class="fb"></div></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a05-hisob'); if(!w) return;
+    w.querySelectorAll('.a05-q').forEach(function(q){ var inp=q.querySelector('input'), fb=q.querySelector('.fb');
+      function chk(){ var v=inp.value.trim().toUpperCase().replace(',','.'), a=q.dataset.a.toUpperCase(); var ok=(isNaN(+a)?v===a:(v!==''&&+v===+a)); q.className='a05-q '+(ok?'ok':'no'); fb.innerHTML=ok?'✅ To‘g‘ri. '+q.dataset.e:'❌ Yana o‘ylab ko‘ring.'; }
+      q.querySelector('button').addEventListener('click',chk); inp.addEventListener('keydown',function(e){ if(e.key==='Enter') chk(); }); });
+  })();
+  </script>
+
+  <div class="w-quiz" data-title="7. Vaziyatli savollar"><script type="application/json">
+  [{"q":"Operator 200 ta qog‘oz anketani kiritadi. Xatolarni kamaytirishning eng samarali usuli?","o":["Har bir kodli ustunga tekshiruv qoidasi o‘rnatish","Operatorga ko‘proq kofe berish","Jadvalni rangli qilish","Kiritishdan keyin hammasini ko‘z bilan tekshirish"],"a":0,"e":"Qoidalar noto‘g‘ri qiymatni kiritish paytidayoq to‘xtatadi."},
+   {"q":"Ochiq savol javoblari («taklif») bilan nima qilinadi?","o":["Matn ustunida saqlanadi, keyin mazmun bo‘yicha guruhlanib kodlanadi","O‘chirib tashlanadi","Bitta umumiy katakka qo‘shib yoziladi","Har bir so‘z alohida ustunga"],"a":0,"e":"Kontent-tahlil uchun asl matn saqlanadi, kodlar alohida ustunda."},
+   {"q":"Excel’da 300-satrga tushganda sarlavhalar ko‘rinmay qoldi. Yechim?","o":["Ko‘rinish → Sohalarni mahkamlash → Yuqori satr","Sarlavhani har 20 satrda takrorlash","Shriftni kattalashtirish","Jadvalni bo‘lib tashlash"],"a":0,"e":"Muzlatish — eng oddiy yechim."},
+   {"q":"Respondent ID nima uchun kerak?","o":["Har bir satrni asl anketa bilan bog‘lash va dublikatlarni topish uchun","Jadvalni uzunroq qilish uchun","Excel talab qilgani uchun","Respondent ismini yashirish uchun emas"],"a":0,"e":"ID — satrning «pasporti»; shaxsiy ma’lumotni ham almashtiradi."}]
+  </script></div>
+
+  <div class="w-tf" data-title="8. To‘g‘rimi?"><script type="application/json">
+  [{"s":"Aqlli jadvalga yangi satr qo‘shilsa, tekshiruv qoidalari ham avtomatik tarqaladi.","a":true,"e":"Jadval formati va qoidalari yangi satrga o‘tadi."},
+   {"s":"Nusxalab qo‘yilgan qiymat tekshiruv qoidasini chetlab o‘tishi mumkin.","a":true,"e":"Shuning uchun «Noto‘g‘ri ma’lumotlarni belgilash» bilan qayta tekshiriladi."},
+   {"s":"«Kodlar» varag‘i faqat chop etish uchun kerak.","a":false,"e":"U tahlilchi, operator va boshqa tadqiqotchilar uchun ma’lumotning «lug‘ati»."},
+   {"s":"O‘zbekiston hududiy sozlamasida ro‘yxatli tekshiruv manbai ko‘pincha 1;2 ko‘rinishida yoziladi.","a":true,"e":"Ro‘yxat ajratgichi — nuqtali vergul."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>So‘zlar bilan kiritish («ayol», «Ayol», «A»)</td><td>Bir toifa uch xil yoziladi, sanash noto‘g‘ri</td><td>Kodlar + ro‘yxatli tekshiruv</td></tr>
+    <tr><td>Bir nechta javob bitta katakda</td><td>Har bir variant ulushini hisoblab bo‘lmaydi</td><td>Variantlar soniga teng 0/1 ustunlar</td></tr>
+    <tr><td>Belgilanmagan variant — bo‘sh katak</td><td>«Tanlamadi» va «javob bermadi» chalkashadi</td><td>Tanlamadi — 0</td></tr>
+    <tr><td>Yo‘qolgan javob — 0</td><td>O‘rtacha va foizlar buziladi</td><td>Bo‘sh katak yoki 9/99</td></tr>
+    <tr><td>ID’siz jadval</td><td>Satrni asl anketa bilan bog‘lab bo‘lmaydi</td><td>A ustun — R001…</td></tr>
+    <tr><td>Kodlash daftari yo‘q</td><td>Bir oydan keyin «q7 dagi 3» nimaligini hech kim eslamaydi</td><td>«Kodlar» varag‘i</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: guruh so‘rovi — haqiqiy ma’lumotlar bazasi</h3>
+    <p>Bugungi «Talabalar va ijtimoiy tarmoqlar» anketasini guruhingizdagi kamida <b>15 nafar</b> talabaga (qog‘ozda yoki ovozli so‘rab) to‘ldiring. Excel’da to‘liq ishchi kitob yarating va keyingi amaliyotda (saralash, filtr, guruhlash) aynan shu fayl bilan ishlaysiz. <span class="xp">+50 XP</span></p>
+    <ul class="checklist">
+      <li data-pts="2">README, Kodlar, Malumotlar varaqlari; kodlash daftari to‘liq</li>
+      <li data-pts="2">12 ta ustun nomlari qoidaga mos; har bir satr — bitta respondent, ID bilan</li>
+      <li data-pts="2">Bir nechta javob — 0/1; yo‘qolgan qiymatlar to‘g‘ri; birliklar katakda yo‘q</li>
+      <li data-pts="2">jins, kurs, yashash, soat, q7 ustunlarida tekshiruv qoidalari; «Noto‘g‘ri ma’lumotlarni belgilash» natijasi — 0 ta</li>
+      <li data-pts="2">Aqlli jadval (nomlangan), muzlatilgan sarlavha, son formatlari</li>
+      <li data-pts="2">Respondent ismlari faylda yo‘q; fayl nomi qoidaga mos va zaxira nusxa bor</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"«Qayerda yashaysiz?» (4 variant, bitta javob) jadvalda nechta ustun egallaydi?","o":["1 ta","4 ta","2 ta","0 — u matn"],"a":0,"e":"Bitta javobli savol — bitta ustun, ichida kod 1–4."},
+   {"q":"«Bilmayman» javobi qanday kodlanadi?","o":["Kodlash daftarida belgilangan maxsus kod (masalan, 9)","0","Bo‘sh katak","Eng katta shkala qiymati"],"a":0,"e":"Bu ham javob, lekin shkalaga kirmaydi."},
+   {"q":"Qaysi o‘zgaruvchi nomi eng qulay?","o":["q7_xalaqit","7-savol: o‘qishga xalaqit","Savol 7","q 7"],"a":0,"e":"Qisqa, bo‘sh joysiz, mazmunli."},
+   {"q":"Kursga 1–4 dan boshqa qiymat kiritilmasligi uchun?","o":["Ma’lumotlarni tekshirish: butun son 1–4","Shartli formatlash","Saralash","Muzlatish"],"a":0,"e":"Tekshiruv qoidasi kiritishni cheklaydi."},
+   {"q":"Excel’da qatorga qiymatlarni chapdan o‘ngga kiritishda qaysi tugma bilan keyingi katakka o‘tiladi?","o":["Tab","Enter","Esc","F2"],"a":0,"e":"Tab — o‘ngga; satr oxirida Enter — keyingi satr boshiga."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Anketadan o‘zgaruvchilar ro‘yxatini qanday tuzasiz?</summary><p>Har bir savol turini aniqlayman: bitta javobli — 1 ustun, sonli — 1 ustun, ochiq — 1 ustun, bir nechta javobli — variantlar soniga teng 0/1 ustunlar; boshiga ID qo‘shaman.</p></details>
+    <details class="qa"><summary>Kodlash daftarida qanday ma’lumotlar bo‘ladi?</summary><p>O‘zgaruvchi nomi, savol raqami yoki matni, turi (nominal, tartibli, son, ikkilik, matn), kodlar va ularning ma’nosi, yo‘qolgan qiymat belgisi.</p></details>
+    <details class="qa"><summary>Nominal va tartibli o‘zgaruvchilarning farqi nimada?</summary><p>Nominal toifalar tartibsiz (jins, yashash joyi); tartibli toifalar tartibga ega (kurs, Likert shkala).</p></details>
+    <details class="qa"><summary>Bir nechta javobli savolda 0 va bo‘sh katakning farqi nima?</summary><p>0 — variant tanlanmagan; bo‘sh — respondent savolga umuman javob bermagan.</p></details>
+    <details class="qa"><summary>Nima uchun yo‘qolgan qiymatni 0 bilan belgilab bo‘lmaydi?</summary><p>0 haqiqiy son sifatida o‘rtacha va boshqa ko‘rsatkichlarga kiradi va ularni buzadi.</p></details>
+    <details class="qa"><summary>Ma’lumotlarni tekshirish qoidasining qanday turlarini bilasiz?</summary><p>Butun son (oraliq), o‘nli son, ro‘yxat, sana, matn uzunligi; har biriga kiritish va xato xabari qo‘shiladi.</p></details>
+    <details class="qa"><summary>Aqlli jadvalning afzalliklari nimada?</summary><p>Avtomatik filtr, chiziqli bezak, nom bilan murojaat, yangi satrlarga format, formula va tekshiruvlarning tarqalishi.</p></details>
+    <details class="qa"><summary>Jadvalni keyingi tahlilga tayyorlashning yakuniy qadamlari qaysilar?</summary><p>Muzlatish, son formatlari, kengliklarni moslash, noto‘g‘ri ma’lumotlarni belgilash, dublikatlarni tekshirish, faylni to‘g‘ri nom bilan va zaxira nusxa bilan saqlash.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Raqamli sotsiologik tadqiqot metodlari va onlayn ma’lumot yig‘ish»</b> (12 soat). Variantingiz bo‘yicha 8–10 savollik anketa tuzing, kamida 20 respondentdan ma’lumot yig‘ing (onlayn yoki qog‘ozda) va Excel’da ushbu darsdagi talablar asosida ishchi kitob yarating. Hisobotda ma’lumot qanday yig‘ilgani va qanday kodlangani qisqacha yozilsin.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Talabalarning kitob o‘qish odati: oyiga kitoblar soni, janrlar (bir nechta javob), format.","Talabalarning yarim kunlik ishi: ishlaydimi, soha, haftalik soat, daromad oralig‘i.","Shahar transporti: transport turi (bir nechta javob), haftalik safarlar, qoniqish (Likert).","Onlayn xaridlar: platformalar (bir nechta javob), oylik xaridlar soni, to‘lov usuli.","Sport va sog‘lom turmush: sport turi, haftalik mashg‘ulot, uyqu soati.","Talabalar yotoqxonasi: qoniqish darajasi 5 ta jihat bo‘yicha (Likert matritsa).","Bo‘sh vaqt: mashg‘ulotlar (bir nechta javob), haftalik soat, kim bilan o‘tkazadi.","Ota-onalar bilan muloqot: messenjerlar (bir nechta javob), kunlik xabarlar, muloqot tili.","Ovqatlanish odatlari: kunlik ovqatlar, fast-fud chastotasi, oshxona bahosi (1–5).","Kasb tanlash motivlari: 6 ta motiv bo‘yicha Likert, kurs, jins.","Raqamli savodxonlik: o‘zini baholash (1–5) 5 ta ko‘nikma bo‘yicha, qurilmalar (bir nechta javob).","Ekologik xulq: plastikdan foydalanish, chiqindini saralash, ekologik aksiyalarda qatnashish."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Jadval tuzilmasi to‘g‘ri (satr — respondent, ustun — o‘zgaruvchi, ID, 0/1 ustunlar)</td><td>2</td></tr>
+    <tr><td>Kodlash daftari to‘liq va jadval bilan mos</td><td>1</td></tr>
+    <tr><td>Tekshiruv qoidalari, formatlash, muzlatish, aqlli jadval</td><td>1</td></tr>
+    <tr><td>Ma’lumot yig‘ish jarayoni tavsiflangan, shaxsiy ma’lumotlar himoyalangan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Avval chizma</b>O‘zgaruvchilar ro‘yxati va kodlash daftari — kiritishdan oldin.</div>
+    <div><b>Savol turi → tuzilma</b>Bitta javob — 1 ustun; bir nechta javob — har variant 0/1 ustun.</div>
+    <div><b>Satr = anketa</b>ID bilan, chapdan o‘ngga, Tab va Enter bilan.</div>
+    <div><b>0 ≠ bo‘sh</b>0 — tanlanmagan; bo‘sh — javob yo‘q; 9 — bilmayman.</div>
+    <div><b>Tekshiruv qoidalari</b>Ro‘yxat va oraliqlar xatoni kiritish paytida to‘xtatadi.</div>
+    <div><b>Tahlilga tayyor</b>Ctrl+T, muzlatish, son formatlari, noto‘g‘ri ma’lumotlarni belgilash.</div>
+  </div>
+</section>

@@ -1,0 +1,209 @@
+ qachon ishonchli bo‘lishini o‘rganasiz.",
+ "goals": [
+ "onlayn so‘rovnoma va elektron anketa tushunchalarini, so‘rov usullarini (PAPI, CAPI, CATI, CAWI) farqlay olasiz",
+ "elektron anketaning tarkibiy qismlarini (kirish, filtr, asosiy blok, demografik blok, yakun) to‘g‘ri joylashtira olasiz",
+ "savol turlarini maqsadga qarab tanlab, yo‘naltiruvchi, ikki ma’noli va noaniq savollarni tuzata olasiz",
+ "anketani respondentlarga yetkazish kanallarini va javoblarni raqamli yig‘ish tamoyillarini tushuntira olasiz",
+ "onlayn so‘rovlarning afzallik va cheklovlarini, ishonchlilikka ta’sir etuvchi omillarni (qamrov, tanlanma, o‘z-o‘zini tanlash) baholay olasiz"
+ ],
+ "z": "Yaxshi savol — yarim javob",
+ "pyto": "Bugungi asosiy qoida: ko‘p javob ≠ to‘g‘ri javob . «Tanlanma simulyatori»da buni o‘z ko‘zingiz bilan ko‘rasiz — 2000 kishidan so‘rab ham noto‘g‘ri natija olish mumkin!"
+}
+-->
+ 1936-yilgi eng mashhur so‘rov xatosi nimani o‘rgatadi? 
+AQShda «Literary Digest» jurnali prezident saylovi oldidan 2 milliondan ortiq kishidan so‘radi va Landon g‘alaba qozonadi deb bashorat qildi. Natijada esa Ruzvelt katta farq bilan yutdi. Jurnal manzillarni telefon ma’lumotnomalari va avtomobil egalari ro‘yxatidan olgan edi — o‘sha davrda bular nisbatan badavlat qatlam. Shu yili Jorj Gellap ancha kichik, lekin to‘g‘ri tuzilgan tanlanma bilan g‘olibni to‘g‘ri aytdi. Bugungi Telegram so‘rovnomasi ham xuddi shu tuzoqqa tushishi mumkin: javob beruvchilar kim? 
+Tayanch iboralar
+Onlayn so‘rovnoma va elektron anketa tushunchasi, ularning tuzilishi hamda sotsiologik tadqiqotlardagi o‘rni
+So‘rov (survey) — sotsiologiyaning eng ko‘p qo‘llanadigan usuli. Raqamli davrda u qog‘ozdan ekranga ko‘chdi, lekin uning mantig‘i — bir xil savolni ko‘p odamga bir xil tarzda berish — o‘zgarmadi.
+ Ta’rif 
+ Onlayn so‘rovnoma — respondentlar internet orqali elektron anketani mustaqil to‘ldiradigan ma’lumot yig‘ish usuli. Elektron anketa — shu so‘rovning vositasi: savollar, javob variantlari, o‘tish qoidalari va tekshiruvlardan iborat raqamli shakl.
+2.1-jadval. So‘rov o‘tkazish usullari
+ Qisqartma To‘liq nomi Qanday o‘tadi Misol 
+ PAPI Paper-and-Pencil Interviewing qog‘oz anketa, qalam bilan auditoriyada tarqatilgan anketa 
+ CAPI Computer-Assisted Personal Interviewing intervyuer yuzma-yuz, planshetga kiritadi mahallada uyma-uy so‘rov (KoboToolbox) 
+ CATI Computer-Assisted Telephone Interviewing intervyuer qo‘ng‘iroq qiladi, kompyuterga kiritadi call-markaz orqali so‘rov 
+ CAWI Computer-Assisted Web Interviewing respondent o‘zi internetda to‘ldiradi Google Forms havolasi 
+Elektron anketaning tuzilishi
+Yaxshi anketa — xuddi yaxshi ilova kabi: foydalanuvchi qayerda turganini, nima qilishi kerakligini va qancha qolganini biladi. Klassik tuzilish beshta blokdan iborat:
+ [svg]
+ 2.1-rasm. Elektron anketaning 5 bloki
+ Kirish (murojaat). Kim so‘rayapti, nima uchun, qancha vaqt oladi, javoblar anonimmi va qanday ishlatiladi. Bu — respondent ishonchining kaliti va xabardor rozilikning bir qismi.
+ Filtr savollar. Respondent bosh to‘plamga tegishlimi? «Siz Andijonda yashaysizmi?» Yo‘q bo‘lsa — anketa muloyim yakunlanadi.
+ Asosiy blok. Tadqiqot savollari. Oson va qiziqarli savollardan boshlanadi, nozik (daromad, din, siyosat) savollar o‘rtaroqda, ishonch paydo bo‘lgach beriladi.
+ Demografik («pasport») blok. Yosh, jins, ta’lim, hudud. Odatda oxirida — zerikarli savollar boshida respondentni qochiradi.
+ Yakun. Minnatdorchilik, natijalar qayerda e’lon qilinishi, aloqa uchun ma’lumot.
+Platformalar
+2.2-jadval. Ommabop onlayn so‘rov platformalari
+ Platforma Kuchli tomoni E’tibor bering 
+ Google Forms bepul, oson, Google Sheets bilan bog‘lanadi dizayn va murakkab mantiq imkoniyatlari cheklangan 
+ Microsoft Forms Office 365 bilan integratsiya, Excel’ga eksport to‘liq imkoniyat uchun Microsoft hisobi kerak 
+ SurveyMonkey, Typeform chiroyli dizayn, kuchli tahlil bepul versiyada javoblar soni/imkoniyatlar cheklangan 
+ LimeSurvey ochiq kodli, o‘z serveringizga o‘rnatish mumkin sozlash texnik bilim talab qiladi 
+ KoboToolbox dala so‘rovlari, internetsiz ishlaydi, gumanitar tashkilotlarda ommabop avval forma yaratish mantig‘ini o‘rganish kerak 
+ Telegram so‘rovnomasi (poll) bir zumda, guruh ichida faqat bitta savol, demografiya yo‘q — ilmiy tadqiqotga yaramaydi 
+ Sotsiologik tadqiqotdagi o‘rni 
+Onlayn so‘rov ayniqsa: (1) internetdan faol foydalanadigan guruhlar (talabalar, IT xodimlari, onlayn hamjamiyatlar) tadqiqotida; (2) tez «puls» o‘lchash (pilot so‘rov, kurs baholash) uchun; (3) nozik mavzularda (yuzma-yuz aytish noqulay bo‘lgan fikrlar) foydali. Butun aholi haqidagi xulosalar uchun esa u ko‘pincha boshqa usullar bilan birga (aralash rejim, mixed-mode) qo‘llanadi.
+Savollarni shakllantirish, respondentlarga yetkazish va javoblarni raqamli shaklda yig‘ish tamoyillari
+Anketadagi har bir savol — o‘lchov asbobi. Egri chizg‘ich bilan to‘g‘ri chiziq chizib bo‘lmaganidek, yomon savol bilan to‘g‘ri ma’lumot olib bo‘lmaydi.
+Savol turlari
+2.3-jadval. Elektron anketadagi savol turlari
+ Tur Ko‘rinishi Qachon ishlatiladi 
+ Ochiq savol matn maydoni sabab, fikr, taklif; variantlarni oldindan bilmaganda 
+ Yopiq: bitta javob ○ dumaloq tugmalar variantlar bir-birini istisno qiladi: jins, kurs 
+ Yopiq: bir nechta javob ☐ katakchalar «Qaysi ijtimoiy tarmoqlardan foydalanasiz?» 
+ Yarim yopiq variantlar + «Boshqa: ____» asosiy variantlar ma’lum, lekin hammasi emas 
+ Shkala (Likert, 1–5, 0–10) chiziqli shkala munosabat, qoniqish, ishonch darajasi 
+ Matritsa (jadval) bir nechta qator × bitta shkala bir xil shkala bilan bir nechta obyektni baholash 
+ Reyting (tartiblash) variantlarni tartiblash ustuvorliklar: «eng muhimidan boshlab joylang» 
+Savol yozishning oltin qoidalari
+✕ Yomon
+«Siz ham universitetimizdagi zamonaviy kutubxonani yaxshi deb hisoblaysizmi?»
+Yo‘naltiruvchi: «siz ham», «zamonaviy» — javobni oldindan aytib qo‘ygan.
+✓ Yaxshi
+«Universitet kutubxonasi ishini qanday baholaysiz?» (1 — juda yomon … 5 — juda yaxshi)
+Neytral, aniq, shkalasi tushunarli.
+ Bitta savol — bitta fikr. «Ustozlar va dars jadvali sizga yoqadimi?» — ikki savol bitta qilib berilgan (inglizcha «double-barreled»).
+ Yo‘naltirmang. Baholovchi so‘zlar («zamonaviy», «zararli»), «ko‘pchilik fikricha…» kabi bosim yo‘q.
+ Sodda va aniq til. Atamalarni respondent tushunadimi? «Raqamli tafovut» o‘rniga «internetdan foydalanish imkoniyati».
+ Aniq vaqt doirasi. «Tez-tez» emas, «oxirgi 7 kunda necha marta».
+ Variantlar to‘liq va kesishmaydigan. «18–20, 20–25» xato: 20 yoshli qaysini tanlaydi? To‘g‘risi: «18–20, 21–25, 26 va undan katta».
+ Qo‘shaloq inkor yo‘q. «Yotoqxonani yopmaslikka qarshi emasmisiz?» — miyani chalkashtiradi.
+ «Bilmayman / javob berishga qiynalaman» variantini kerak joyda qo‘shing — aks holda respondent tasodifiy tanlaydi.
+Simulyator: «Savol doktori»
+Har bir «bemor» savolning tashxisini qo‘ying. To‘g‘ri tashxisdan keyin tuzatilgan varianti ko‘rinadi.
+🩺 Savol doktori
+ Keyingi bemor → 
+Respondentlarga yetkazish
+Anketa havolasi respondentga qanday yetib borishi — kim javob berishini belgilaydi. Shuning uchun tarqatish kanali — texnik emas, metodologik qaror.
+2.4-jadval. Tarqatish kanallari
+ Kanal Afzalligi Kim chetda qolishi mumkin 
+ Shaxsiy havola (email, SMS) aniq ro‘yxat bo‘yicha kimga yuborilgani ma’lum → javob berish darajasini hisoblash mumkin ro‘yxatda yo‘qlar 
+ Telegram guruh/kanal tez, arzon, yoshlar orasida qamrov keng kanalga a’zo bo‘lmaganlar, Telegram’dan foydalanmaydiganlar 
+ Instagram/Facebook reklama yoki post katta auditoriya, demografik nishonlash tarmoqdan foydalanmaydigan katta yoshlilar 
+ QR kod (afisha, auditoriya) oflayn joyni onlayn anketaga ulaydi o‘sha joyga kelmaganlar 
+ «Qor ko‘chkisi» (snowball): «do‘stlaringizga ham yuboring» qiyin topiladigan guruhlarga yetish tanlanma bir xil doiradagi odamlardan iborat bo‘lib qoladi 
+ Saytga joylash (embed) sayt tashrifchilari uchun qulay saytga kirmaganlar 
+Javoblarni raqamli yig‘ish tamoyillari
+⚡
+Avtomatik jadval
+Har bir javob — jadvalda yangi qator; har bir savol — ustun. Qo‘lda kiritish yo‘q.
+✅
+Tekshiruv (validatsiya)
+Yosh maydoniga faqat 16–99 oralig‘idagi son; email — email formatida. Xato kiritish shu zahoti to‘xtatiladi.
+🔀
+Mantiqiy o‘tish
+«Ishlaysizmi? — Yo‘q» deganlar ish haqidagi bo‘limni ko‘rmaydi (branching, skip logic).
+⭐
+Majburiy savollar
+Faqat haqiqatan zarur savollar majburiy. Ortiqcha majburiylik respondentni anketani tashlab ketishga undaydi.
+🔒
+Anonimlik
+Email to‘plash o‘chirilgan, ism so‘ralmaydi — agar tadqiqot uni talab qilmasa.
+⏱
+Vaqt va paradata
+Ba’zi platformalar to‘ldirish vaqtini qayd etadi: 30 savolga 40 soniya sarflagan respondent javobi shubhali.
+Onlayn so‘rovlarning afzalliklari, cheklovlari va natijalar ishonchliligiga ta’sir etuvchi omillar
+Onlayn so‘rov — tez va arzon. Ammo «tez» va «arzon» — «to‘g‘ri» degani emas. Ishonchlilikni nimalar buzishini bilsangiz, ularni oldini olishingiz mumkin.
+👍 Afzalliklar
+tezlik: javoblar soatlar ichida
+arzonlik: chop etish va yo‘l xarajati yo‘q
+avtomatik kiritish → kamroq xato
+geografik cheklov yo‘q
+nozik savollarga samimiyroq javob (intervyuer yo‘q)
+multimedia: rasm, video, audio savollar
+mantiqiy o‘tish va validatsiya
+👎 Cheklovlar
+internetdan foydalanmaydiganlar qamrab olinmaydi
+bosh to‘plam ro‘yxati ko‘pincha yo‘q
+past javob berish darajasi
+o‘z-o‘zini tanlash: faqat qiziqqanlar javob beradi
+tushunmovchilikni aniqlashtirib bo‘lmaydi (intervyuer yo‘q)
+takroriy javoblar, botlar, «tez bosib chiqish»
+savolni telefon ekranida o‘qish noqulayligi
+Ishonchlilikka ta’sir etuvchi omillar
+2.5-jadval. Onlayn so‘rov xatolari va ularni kamaytirish
+ Xato manbai Nima bo‘ladi Qanday kamaytiriladi 
+ Qamrov xatosi (coverage) bosh to‘plamning bir qismi umuman yetib bo‘lmaydi (internet yo‘q) aralash rejim: onlayn + telefon/yuzma-yuz 
+ Tanlanma xatosi (sampling) tasodifiy tanlanmada ham natija tasodifan farq qiladi tanlanma hajmini oshirish; xatolik chegarasini ko‘rsatish 
+ O‘z-o‘zini tanlash faqat mavzuga qiziqqanlar yoki kuchli norozilar javob beradi taklifni aniq ro‘yxat bo‘yicha yuborish, eslatmalar 
+ Javob bermaslik (nonresponse) javob berganlar bermaganlardan farq qiladi qisqa anketa, eslatma, rag‘bat; tarkibni tekshirish va tortish (weighting) 
+ O‘lchov xatosi yomon savol, noaniq shkala, yo‘naltiruvchi matn pilot so‘rov (10–20 kishi), savollarni tahrirlash 
+ Ijtimoiy maqbullik respondent «yaxshi ko‘rinadigan» javobni tanlaydi anonimlik, neytral matn 
+ Sifatsiz javoblar bir xil variantni ketma-ket bosish, 1 daqiqada tugatish, takroriy topshirish diqqat savoli («bu yerda 3 ni tanlang»), vaqt nazorati, bitta javob cheklovi 
+ Formula (ma’lumot uchun) 
+Oddiy tasodifiy tanlanmada ulush uchun taxminiy xatolik chegarasi (95% ishonch bilan): ±1,96 × √(p(1−p)/n) . p = 0,5 va n = 400 bo‘lsa, ≈ ±4,9 foiz punkt; n = 1600 bo‘lsa ≈ ±2,5. E’tibor bering: hajm 4 barobar oshsa, xato faqat 2 barobar kamayadi. Va eng muhimi — bu formula faqat tasodifiy tanlanmada ma’noga ega; qiyshiq tanlanmani hajm tuzatmaydi.
+Simulyator: tanlanma qayerdan olinganiga qarab natija qanday o‘zgaradi?
+Tasavvur qiling: viloyatda 10 000 kattalar bor. Savol: «Yangiliklarni asosan televizordan olasizmi?» Haqiqiy javob simulyator ichida ma’lum (yoshlar orasida kam, katta yoshlilar orasida ko‘p). Tarqatish kanalini va tanlanma hajmini tanlang, so‘rovni bir necha marta o‘tkazing va natijani haqiqat bilan solishtiring.
+🎯 Tanlanma simulyatori
+ Tarqatish kanali: 
+ Tanlanma hajmi: 400 respondent 
+ ▶ So‘rov o‘tkazish ⟳ 10 marta o‘tkazish Tozalash 
+ — haqiqiy ulush
+ — so‘rov natijasi
+ — xato (foiz punkt)
+ — formula bo‘yicha ±
+Tanlanma tarkibi (chap — bosh to‘plam, o‘ng — sizning tanlanmangiz):
+Natijalar tarixi shu yerda paydo bo‘ladi…
+ Tajriba topshirig‘i 
+1) «Tasodifiy» kanalda n = 100 va n = 2000 bilan 10 martadan o‘tkazing — natijalar tarqoqligi qanday o‘zgardi? 2) «Instagram reklama»da n = 3000 qiling. Xato kamaydimi? Nega? Javobingizni «Mustahkamlash» bo‘limidagi savollar bilan solishtiring.
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘risi 
+ Telegram poll natijasini «talabalar fikri» deb e’lon qilish faqat faol a’zolar fikri, demografiya noma’lum «guruh a’zolari orasidagi tezkor so‘rov» deb aniq yozish 
+ Kirish matnisiz anketa ishonchsizlik, javob berish darajasi past maqsad, anonimlik, vaqt, tadqiqotchi kim — 3–4 gapda 
+ 50 ta savol, hammasi majburiy yarmida tashlab ketish, tasodifiy bosish 10–15 daqiqadan oshmasin; faqat zarurlari majburiy 
+ Demografik savollar boshida zerikish, «nega buni so‘rayapti?» degan shubha oxirida, qisqa 
+ Pilot so‘rovsiz tarqatish noaniq savollar keyin tuzatib bo‘lmaydi avval 10–20 kishida sinab ko‘rish 
+ Javob berish darajasini yozmaslik natija ishonchliligini baholab bo‘lmaydi nechta taklif, nechta javob — hisobotda ko‘rsating 
+Mustahkamlash
+// 1 DAQIQADA ESLAB QOLING
+So‘rov usullari: PAPI (qog‘oz), CAPI (planshet, yuzma-yuz), CATI (telefon), CAWI (onlayn).
+Anketa: kirish → filtr → asosiy blok → demografiya → yakun.
+Savol: bitta fikr, neytral, aniq vaqt, kesishmaydigan to‘liq variantlar.
+Tarqatish kanali kim javob berishini belgilaydi — bu metodologik qaror.
+Qamrov, tanlanma, o‘z-o‘zini tanlash, javob bermaslik, o‘lchov — besh asosiy xato manbai.
+Katta, lekin qiyshiq tanlanma — kichik, lekin to‘g‘ri tanlanmadan yomon.
+ 🎓 Kurs baholash Semestr oxirida o‘qituvchi va fanni anonim onlayn baholash.
+ 🏢 Marketing Uzum yoki bank ilovasidagi «Xizmatimizni 1–10 bilan baholang» — bu ham elektron anketa.
+ 🏛 Davlat Davlat xizmatlari sifatini baholash so‘rovlari — fuqaro fikrini tez yig‘ish.
+Yakuniy test
+Nazorat savollari
+Onlayn so‘rovnoma va elektron anketa tushunchalarini farqlang.
+Onlayn so‘rovnoma — ma’lumot yig‘ish usuli (respondent internetda o‘zi javob beradi); elektron anketa — shu usulning vositasi (savollar va qoidalar to‘plami).
+PAPI, CAPI, CATI va CAWI usullarini qisqacha tavsiflang.
+PAPI — qog‘oz; CAPI — intervyuer yuzma-yuz, kompyuter/planshetga kiritadi; CATI — telefon orqali; CAWI — respondent internetda o‘zi to‘ldiradi.
+Elektron anketa qanday bloklardan iborat?
+Kirish (murojaat), filtr savollar, asosiy blok, demografik blok, yakun (minnatdorchilik).
+Kirish matnida nimalar bo‘lishi kerak?
+Tadqiqotchi kim, maqsad, taxminiy vaqt, anonimlik/maxfiylik kafolati, ma’lumot qanday ishlatilishi, ixtiyoriylik.
+Savol yozishning kamida 5 ta qoidasini ayting.
+Bitta savol — bitta fikr; yo‘naltirmaslik; sodda til; aniq vaqt doirasi; variantlar to‘liq va kesishmaydigan; qo‘shaloq inkor yo‘q; kerak joyda «bilmayman».
+Ochiq va yopiq savollarning afzallik va kamchiliklari?
+Ochiq — boy, kutilmagan javoblar, lekin qayta ishlash qiyin. Yopiq — tez to‘ldiriladi va hisoblanadi, lekin variantlar tadqiqotchi tasavvuri bilan cheklangan.
+Tarqatish kanali tanlash nima uchun metodologik qaror?
+Kanal kim javob berishini belgilaydi: Instagram yoshlarni, Telegram kanal a’zolarini qamraydi — natija shu guruh fikri bo‘lib qoladi.
+Onlayn so‘rovning uchta afzalligi va uchta cheklovini ayting.
+Afzallik: tezlik, arzonlik, avtomatik kiritish. Cheklov: qamrov xatosi, o‘z-o‘zini tanlash, past javob berish darajasi.
+Nega katta, ammo qiyshiq tanlanma ishonchli natija bermaydi?
+Tizimli siljish hajmga bog‘liq emas: n oshganda faqat tasodifiy xato kamayadi, tarkibdagi nomutanosiblik esa qoladi.
+Sifatsiz onlayn javoblarni qanday aniqlash mumkin?
+Diqqat savollari, juda qisqa to‘ldirish vaqti, bir xil variantni ketma-ket tanlash, takroriy javoblar, ma’nosiz ochiq javoblar.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Raqamli sotsiologik tadqiqot metodlari va onlayn ma’lumot yig‘ish» (12 soat).
+Variantingizdagi mavzu bo‘yicha 10–12 savoldan iborat elektron anketa loyihasini yozing (hozircha Word yoki daftarda): kirish matni, kamida 1 filtr, 4 xil savol turi, demografik blok, yakun.
+Har bir savol yoniga uning turini va nima uchun shu tur tanlanganini yozing.
+Anketani 3 nafar kursdoshingizga o‘qitib, ular tushunmagan yoki ikkilangan savollarni tuzating (mini-pilot). O‘zgarishlarni «oldin → keyin» jadvalida ko‘rsating.
+Tarqatish rejasini yozing: kanal, kutilayotgan respondentlar, kimlar chetda qolishi mumkin va buni qanday kamaytirasiz.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Anketa tuzilishi to‘liq (kirish, filtr, asosiy, demografik, yakun) 1 
+ Savollar qoidalarga mos: yo‘naltiruvchi, qo‘shaloq, kesishuvchi variantlar yo‘q 2 
+ Mini-pilot o‘tkazilgan, «oldin → keyin» jadvali bor 1 
+ Tarqatish rejasi va mumkin bo‘lgan xatolar tahlili 1 
+Xulosa
+ CAWI Onlayn so‘rov — respondent internetda o‘zi to‘ldiradi; PAPI, CAPI, CATI — boshqa rejimlar.
+ 5 blok Kirish, filtr, asosiy blok, demografiya, yakun.
+ Savol — asbob Bitta fikr, neytral, aniq, to‘liq va kesishmaydigan variantlar.
+ Savol turlari Ochiq, bitta/ko‘p javob, yarim yopiq, shkala, matritsa, reyting.
+ Kanal = tanlanma Havola qayerda tarqalsa, javob o‘sha yerdan keladi.
+ Ishonchlilik Qamrov, tanlanma, o‘z-o‘zini tanlash, javob bermaslik, o‘lchov xatolari.
+ Hajm ≠ sifat Literary Digest saboqi: 2 million qiyshiq javobdan to‘g‘ri tanlangan kichik tanlanma yaxshi.

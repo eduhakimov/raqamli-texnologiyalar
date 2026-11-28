@@ -1,0 +1,520 @@
+<!--meta
+{
+  "lead": "Final! 17 ta mashg‘ulotda o‘rgangan hamma narsa — qidiruv, Google Forms, Excel, statistika, vizuallashtirish, bulut, etika, sun’iy intellekt — bugun bitta <b>kichik sotsiologik tadqiqot loyihasiga</b> yig‘iladi. Muammodan boshlab, ma’lumot yig‘ish, tozalash, tahlil va vizuallashtirishdan o‘tib, 1 sahifalik elektron hisobot va qisqa taqdimot bilan yakunlaysiz.",
+  "goals": [
+    "kichik sotsiologik tadqiqotning muammosi, maqsadi, vazifalari, ob’ekti va predmetini mantiqan bog‘langan holda shakllantira olasiz",
+    "tadqiqot savoliga mos ma’lumot yig‘ish usulini (onlayn so‘rovnoma, intervyu, kontent-tahlil, kuzatuv) va tanlanmani asoslab tanlay olasiz",
+    "raqamli vositalar zanjirini (Forms → Sheets → Drive → tahlil → grafik) tashkil etib, ma’lumotlarni xavfsiz saqlay olasiz",
+    "xom ma’lumotlarni tozalash (takror, bo‘sh, noto‘g‘ri, sinov javoblari) va chastota tahlilini bajara olasiz",
+    "natijalarni xulosali sarlavhalar, cheklovlar va tavsiyalar bilan qisqa elektron hisobot yoki taqdimotga aylantira olasiz"
+  ],
+  "z": "Muammodan — xulosagacha",
+  "pyto": "Loyiha qoidasi: <b>hamma narsa bitta tadqiqot savoliga xizmat qilsin</b>. Har bir anketa savoli, har bir grafik va har bir slayd uchun so‘rang: «Bu mening savolimga javob berishga yordam beradimi?» Yo‘q bo‘lsa — olib tashlang."
+}
+-->
+<div class="hook"><b class="q">Bir haftada haqiqiy tadqiqot qilsa bo‘ladimi?</b><p>Ha — agar u <b>kichik va aniq</b> bo‘lsa. «Yoshlar muammolari» — bu dissertatsiya mavzusi. «ADU 1-kurs talabalari darsdan tashqari vaqtini nimaga sarflaydi?» — bu bir haftalik loyiha: 15 savollik Google Forms, Telegram guruhlarda tarqatish, 60–100 ta javob, Sheets’da tozalash, 3 ta grafik, 1 sahifalik hisobot. Professional sotsiologlar ham katta tadqiqotdan oldin aynan shunday <b>pilot (sinov) tadqiqot</b> o‘tkazadi.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Tadqiqot muammosi","d":"Jamiyatda kuzatilgan, lekin yetarli o‘rganilmagan va hal qilinishi kerak bo‘lgan ziddiyat yoki bilim bo‘shlig‘i."},
+   {"t":"Maqsad","d":"Tadqiqot oxirida nimaga erishilishi — bitta gap, «aniqlash», «baholash», «o‘rganish» kabi fe’l bilan."},
+   {"t":"Vazifalar","d":"Maqsadga olib boradigan 3–5 ta aniq qadam: «…ni aniqlash», «…ni solishtirish», «…bo‘yicha tavsiya ishlab chiqish»."},
+   {"t":"Ob’ekt va predmet","d":"Ob’ekt — kim/nima o‘rganiladi (1-kurs talabalari); predmet — ularning qaysi jihati (bo‘sh vaqt tuzilmasi)."},
+   {"t":"Tanlanma (sample)","d":"Bosh to‘plamdan tadqiqotga olingan respondentlar guruhi. Uning hajmi (n) va tanlash usuli natijalarni umumlashtirish chegarasini belgilaydi."},
+   {"t":"Pilot tadqiqot","d":"Asosiy tadqiqotdan oldin kichik guruhda (5–10 kishi) anketa va jarayonni sinab ko‘rish."},
+   {"t":"Ma’lumotlarni tozalash (data cleaning)","d":"Takroriy, bo‘sh, mantiqan noto‘g‘ri va sinov javoblarini aniqlash va chiqarish yoki tuzatish."},
+   {"t":"Annotatsiya (abstract)","d":"Hisobotning 80–150 so‘zlik qisqa mazmuni: maqsad, usul va n, asosiy natija, xulosa."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Loyiha kursning barcha qismlarini birlashtiradi. Quyidagi jadval — sizning «xaritangiz»: qaysi bosqichda qaysi darsga qaytib qarash kerak.</p>
+  <div class="table-wrap"><div class="cap">18.1-jadval. Loyiha bosqichlari va kurs darslari</div>
+  <table><thead><tr><th>Bosqich</th><th>Raqamli vosita</th><th>Qaysi darslar</th></tr></thead><tbody>
+    <tr><td>Mavzu va adabiyot izlash</td><td>Google, Google Scholar, ZiyoNET, elektron kutubxonalar</td><td>1-amaliy, 17-ma’ruza (manba ishonchliligi)</td></tr>
+    <tr><td>Anketa tuzish va yig‘ish</td><td>Google Forms, Telegram</td><td>2-ma’ruza, 2–3-amaliy</td></tr>
+    <tr><td>Saqlash va hamkorlik</td><td>Google Drive, Google Sheets</td><td>13-ma’ruza, 14-amaliy</td></tr>
+    <tr><td>Tozalash va hisoblash</td><td>Excel / Sheets, Python</td><td>6–8-ma’ruza, 5–9-amaliy</td></tr>
+    <tr><td>Vizuallashtirish</td><td>Excel, Looker Studio, Canva</td><td>10–11-ma’ruza, 10–12, 16-amaliy</td></tr>
+    <tr><td>Etika va maxfiylik</td><td>Rozilik matni, anonimlashtirish</td><td>15–16-ma’ruza</td></tr>
+    <tr><td>SI yordami (ixtiyoriy)</td><td>Chatbotlar — ehtiyotkor va oshkor</td><td>18-ma’ruza, 17-amaliy</td></tr>
+    <tr><td>Hisobot va taqdimot</td><td>Word / Docs, PowerPoint / Slides</td><td>4–5-ma’ruza, 4-amaliy, 16-amaliy</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"«Yoshlar muammolari» — bir haftalik talaba loyihasi uchun yaxshi mavzu.","a":false,"e":"Juda keng: aniq guruh, joy va jihatni belgilang."},
+   {"s":"Pilot tadqiqot anketadagi tushunarsiz savollarni oldindan topishga yordam beradi.","a":true,"e":"5–10 kishida sinab, savollarni tuzatish — standart amaliyot."},
+   {"s":"Telegram guruhda tarqatilgan so‘rovnoma natijalarini butun O‘zbekiston yoshlari uchun umumlashtirish mumkin.","a":false,"e":"Bu — qulaylik bo‘yicha tanlanma; xulosalar faqat shu guruh uchun, cheklov sifatida yoziladi."},
+   {"s":"Respondentlar roziligi anketaning birinchi sahifasida olinadi.","a":true,"e":"Xabardor rozilik — 16-ma’ruza; javob berishdan oldin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Loyiha va ish tartibi" data-sub="18.1-mavzu">
+  <h2>Raqamli vositalar yordamida kichik sotsiologik tadqiqot loyihasini ishlab chiqish</h2>
+  <p class="lead-p">Bugungi mashg‘ulot — loyihaning «yo‘l xaritasi». Siz uni 2–3 kishilik jamoada bajarasiz: bitta loyiha, umumiy Drive papkasi, aniq taqsimlangan rollar.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">🎯 Ish maqsadi</h4><p>Raqamli vositalar yordamida kichik sotsiologik tadqiqotni rejalashtirish, ma’lumotlarni yig‘ish, saqlash, qayta ishlash va vizuallashtirish jarayonini tashkil etish hamda natijalarni qisqa elektron hisobot yoki taqdimot shaklida rasmiylashtirish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">🧰 Vositalar</h4><ul><li>Google Forms (yoki Microsoft Forms) — anketa</li><li>Google Sheets / Excel — ma’lumotlar va hisob</li><li>Google Drive — saqlash va jamoaviy ish</li><li>Looker Studio, Canva — vizuallashtirish</li><li>Google Docs / Word, Slides / PowerPoint — hisobot va taqdimot</li><li>Telegram — anketani tarqatish (rozilik bilan)</li></ul></div>
+  </div>
+  <div class="table-wrap"><div class="cap">18.2-jadval. Bir haftalik loyiha rejasi</div>
+  <table><thead><tr><th>Kun</th><th>Ish</th><th>Natija (artefakt)</th></tr></thead><tbody>
+    <tr><td>1</td><td>Muammo, maqsad, vazifalar, usul, tanlanma</td><td>Loyiha kartasi (1 sahifa)</td></tr>
+    <tr><td>2</td><td>Anketa (10–15 savol) + rozilik matni; pilot 5–10 kishida</td><td>Forms havolasi, tuzatilgan savollar</td></tr>
+    <tr><td>3–4</td><td>Ma’lumot yig‘ish; Drive papkalarini tartiblash</td><td>Sheets’dagi xom javoblar (60+)</td></tr>
+    <tr><td>5</td><td>Tozalash, chastota va kross-jadvallar</td><td>«toza» varaq, jadvallar</td></tr>
+    <tr><td>6</td><td>3–4 grafik, dashboard</td><td>Grafiklar, xulosali sarlavhalar</td></tr>
+    <tr><td>7</td><td>Hisobot va taqdimot</td><td>1–2 sahifalik hisobot, 5 slayd</td></tr>
+  </tbody></table></div>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">🧭</div><h4>Loyiha rahbari</h4><p>Reja, muddatlar, loyiha kartasi, yakuniy hisobot.</p></div>
+    <div class="feature"><div class="ic">📋</div><h4>Ma’lumotlar mas’uli</h4><p>Anketa, yig‘ish, Drive tartibi, tozalash, maxfiylik.</p></div>
+    <div class="feature"><div class="ic">📊</div><h4>Tahlilchi-dizayner</h4><p>Jadvallar, grafiklar, dashboard, taqdimot.</p></div>
+  </div>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Loyiha kartasi: muammo, maqsad, 3–5 vazifa, ob’ekt/predmet, usul, tanlanma</li>
+    <li data-pts="1">Anketa havolasi va rozilik matni (ilovada savollar ro‘yxati)</li>
+    <li data-pts="1">Drive papka tuzilmasi va «toza» ma’lumotlar varag‘i (tozalash qadamlari yozilgan)</li>
+    <li data-pts="1">Kamida 3 ta xulosali sarlavhali grafik va 1 ta jadval</li>
+    <li data-pts="1">1–2 sahifalik hisobot (annotatsiya, natijalar, xulosa, cheklovlar) yoki 5 slaydlik taqdimot</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Muammo, maqsad, usul" data-sub="18.2-mavzu">
+  <h2>Kichik sotsiologik tadqiqotning muammosi, maqsadi, vazifalari va ma’lumot yig‘ish usulini belgilash</h2>
+  <p class="lead-p">Tadqiqot dasturi — «uyning poydevori». Muammo noaniq bo‘lsa, anketa ham, grafik ham, xulosa ham noaniq bo‘ladi. Eng ko‘p vaqtni aynan shu bosqichga sarflang.</p>
+  <div class="table-wrap"><div class="cap">18.3-jadval. Tadqiqot dasturi elementlari (namuna)</div>
+  <table><thead><tr><th>Element</th><th>Yomon</th><th>Yaxshi</th></tr></thead><tbody>
+    <tr><td>Mavzu</td><td>Yoshlar va internet</td><td>ADU 1-kurs talabalarining bo‘sh vaqti va ijtimoiy tarmoqlar</td></tr>
+    <tr><td>Muammo</td><td>Yoshlar ko‘p telefon o‘ynaydi</td><td>Talabalarning bo‘sh vaqti tarmoqlarga ko‘proq sarflanmoqda, lekin bu vaqt qaysi faoliyatlar hisobiga «olinayotgani» noma’lum</td></tr>
+    <tr><td>Maqsad</td><td>Internetni o‘rganish</td><td>1-kurs talabalarining bo‘sh vaqt tuzilmasida ijtimoiy tarmoqlarning o‘rnini aniqlash</td></tr>
+    <tr><td>Vazifalar</td><td>So‘rovnoma qilish</td><td>1) kunlik tarmoq vaqtini aniqlash; 2) asosiy platformalarni aniqlash; 3) tarmoq vaqti va kitob o‘qish/sport o‘rtasidagi bog‘liqlikni solishtirish; 4) tavsiyalar ishlab chiqish</td></tr>
+    <tr><td>Ob’ekt / predmet</td><td>Hamma</td><td>Ob’ekt: ADU 1-kurs talabalari; predmet: bo‘sh vaqt tuzilmasi va tarmoq faolligi</td></tr>
+    <tr><td>Usul va tanlanma</td><td>Do‘stlardan so‘rash</td><td>Onlayn anketa (Google Forms, 14 savol), fakultet Telegram guruhlari orqali; maqsad n ≥ 80; qulaylik tanlanmasi — cheklov sifatida qayd etiladi</td></tr>
+  </tbody></table></div>
+
+  <div class="table-wrap"><div class="cap">18.4-jadval. Ma’lumot yig‘ish usulini tanlash</div>
+  <table><thead><tr><th>Usul</th><th>Qachon</th><th>Raqamli vosita</th><th>Ehtiyot</th></tr></thead><tbody>
+    <tr><td>Onlayn so‘rovnoma (miqdoriy)</td><td>«Qancha?», «qanchalik?», «nechta foiz?» savollari</td><td>Google/Microsoft Forms</td><td>Tanlanma siljishi, bot va takroriy javoblar</td></tr>
+    <tr><td>Chuqur intervyu (sifat)</td><td>«Nima uchun?», «qanday his qiladi?»</td><td>Diktofon, Zoom/Meet, transkripsiya</td><td>Audio yozish uchun rozilik, anonimlashtirish</td></tr>
+    <tr><td>Kontent-tahlil</td><td>Postlar, izohlar, e’lonlar, yangiliklar mazmuni</td><td>Ijtimoiy tarmoqlar, Sheets, kodbook</td><td>Ochiq ma’lumot ham etik cheklovga ega (16-ma’ruza)</td></tr>
+    <tr><td>Kuzatuv</td><td>Xatti-harakatni bevosita ko‘rish (kutubxona, avtobus bekati)</td><td>Kuzatuv varag‘i (Forms yoki Sheets)</td><td>Kuzatuvchi ta’siri, shaxsiy hayotga hurmat</td></tr>
+  </tbody></table></div>
+
+  <h3>Namunaviy topshiriq: loyiha kartasi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Kuzatuvdan boshlang</div><p>«Kutubxonada bo‘sh joy yo‘q, lekin TTJ’dagilar kutubxonaga bormaydi» — ziddiyat → muammo.</p></li>
+    <li><div class="st-title">Savolni toraytiring</div><p>Kim? (TTJ’da yashovchi 1–2-kurs) Qayerda? (ADU) Nima? (kutubxonadan foydalanish va to‘siqlar).</p></li>
+    <li><div class="st-title">Maqsadni bitta gapda yozing</div><p>«TTJ’da yashovchi talabalarning universitet kutubxonasidan foydalanish darajasi va to‘siqlarini aniqlash».</p></li>
+    <li><div class="st-title">3–5 vazifa</div><p>Har biri fe’l bilan va o‘lchanadigan: «haftalik tashriflar sonini aniqlash», «to‘siqlarni (vaqt, masofa, Wi-Fi) baholash»…</p></li>
+    <li><div class="st-title">Usul va tanlanma</div><p>«Qancha?» → so‘rovnoma; «nima uchun?» → 5 ta qisqa intervyu. Aralash usul (mixed methods).</p></li>
+    <li><div class="st-title">Etika</div><p>Rozilik matni, anonimlik, ma’lumotlarni saqlash muddati.</p></li>
+  </ol>
+
+  <h3>Loyiha konstruktori</h3>
+  <p><b>Topshiriq 1:</b> O‘z loyihangiz kartasini yig‘ing. Konstruktor elementlar o‘zaro mosligini tekshiradi va tayyor kartani chiqaradi (uni nusxalab, hisobotga qo‘yishingiz mumkin). <span class="xp">+30 XP</span></p>
+  <div class="card" id="a18-lk">
+    <style>
+      #a18-lk .a18-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      @media (max-width:760px){#a18-lk .a18-g{grid-template-columns:1fr}}
+      #a18-lk label{display:block;font-weight:700;font-size:.9rem;margin:8px 0 3px}
+      #a18-lk input[type=text],#a18-lk textarea,#a18-lk select,#a18-lk input[type=number]{width:100%;box-sizing:border-box;padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.92rem}
+      #a18-lk textarea{min-height:64px;resize:vertical}
+      #a18-lk .a18-ck{display:flex;gap:8px;align-items:center;font-weight:400;font-size:.9rem;margin:6px 0}
+      #a18-lk .a18-ck input{accent-color:var(--accent)}
+      #a18-lk ul.a18-fb{padding-left:18px;margin:6px 0;font-size:.88rem}
+      #a18-lk ul.a18-fb li.ok{color:var(--ok)}
+      #a18-lk ul.a18-fb li.no{color:var(--bad)}
+      #a18-lk .a18-card{margin-top:10px;padding:12px 14px;border-radius:14px;border:2px solid var(--accent);background:rgba(var(--accent-rgb),.06);font-size:.92rem;display:none;white-space:pre-wrap}
+      #a18-lk .a18-sc{font:800 1.3rem var(--f-mono);color:var(--accent)}
+    </style>
+    <h4 style="margin-top:0">🧱 Loyiha konstruktori</h4>
+    <button class="btn sm a18-ex" type="button">📄 Namuna bilan to‘ldirish</button>
+    <div class="a18-g">
+      <div>
+        <label for="a18-mv">Mavzu</label><input type="text" id="a18-mv" placeholder="Kim? Qayerda? Nima?">
+        <label for="a18-mu">Muammo (ziddiyat yoki bilim bo‘shlig‘i)</label><textarea id="a18-mu" placeholder="…, lekin … noma’lum"></textarea>
+        <label for="a18-mq">Maqsad (bitta gap, fe’l bilan)</label><input type="text" id="a18-mq" placeholder="… ni aniqlash">
+        <label for="a18-vz">Vazifalar (har biri yangi qatorda)</label><textarea id="a18-vz" placeholder="1) … ni aniqlash&#10;2) … ni solishtirish&#10;3) … bo‘yicha tavsiya ishlab chiqish"></textarea>
+      </div>
+      <div>
+        <label for="a18-us">Ma’lumot yig‘ish usuli</label>
+        <select id="a18-us"><option value="">— tanlang —</option><option value="sor">Onlayn so‘rovnoma</option><option value="int">Chuqur intervyu</option><option value="kon">Kontent-tahlil</option><option value="kuz">Kuzatuv</option><option value="ara">Aralash (so‘rovnoma + intervyu)</option></select>
+        <label for="a18-n">Rejalashtirilgan hajm (n)</label><input type="number" id="a18-n" min="0" placeholder="masalan, 80">
+        <label for="a18-tn">Tanlash usuli</label>
+        <select id="a18-tn"><option value="">— tanlang —</option><option value="qul">Qulaylik (Telegram guruhlar orqali)</option><option value="kv">Kvota (kurslar bo‘yicha teng)</option><option value="tas">Tasodifiy (ro‘yxatdan)</option><option value="qor">Qor ko‘chkisi (tanishlar orqali)</option></select>
+        <label>Etika va saqlash</label>
+        <label class="a18-ck"><input type="checkbox" class="a18-e1"> Xabardor rozilik matni bor</label>
+        <label class="a18-ck"><input type="checkbox" class="a18-e2"> Anonimlik (ism, telefon so‘ralmaydi)</label>
+        <label class="a18-ck"><input type="checkbox" class="a18-e3"> Ma’lumotlar yopiq Drive papkasida, faqat jamoaga ochiq</label>
+        <div style="margin-top:10px"><b>Moslik bahosi:</b> <span class="a18-sc">0</span> / 100</div>
+        <ul class="a18-fb"></ul>
+      </div>
+    </div>
+    <button class="btn sm primary a18-mk" type="button">🪪 Loyiha kartasini yaratish</button>
+    <div class="a18-card"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a18-lk'); if(!w) return;
+    function $(s){return w.querySelector(s);}
+    var E={mv:$('#a18-mv'),mu:$('#a18-mu'),mq:$('#a18-mq'),vz:$('#a18-vz'),us:$('#a18-us'),n:$('#a18-n'),tn:$('#a18-tn'),e1:$('.a18-e1'),e2:$('.a18-e2'),e3:$('.a18-e3')};
+    var fb=$('.a18-fb'), sc=$('.a18-sc'), card=$('.a18-card'), US={sor:'Onlayn so‘rovnoma',int:'Chuqur intervyu',kon:'Kontent-tahlil',kuz:'Kuzatuv',ara:'Aralash (so‘rovnoma + intervyu)'}, TN={qul:'Qulaylik tanlanmasi',kv:'Kvota tanlanmasi',tas:'Tasodifiy tanlanma',qor:'Qor ko‘chkisi tanlanmasi'};
+    var FEL=/(aniqla|o‘rgan|organ|bahola|solishtir|tahlil|ishlab chiq|tavsifla|o‘lcha|olcha)/i;
+    function vaz(){return E.vz.value.split(/\n/).map(function(x){return x.trim();}).filter(function(x){return x.length>5;});}
+    function tekshir(){
+      var r=[],s=0,mv=E.mv.value.trim(),mu=E.mu.value.trim(),mq=E.mq.value.trim(),v=vaz(),us=E.us.value,n=parseInt(E.n.value,10)||0,tn=E.tn.value;
+      function q(ok,p,t){if(ok)s+=p;r.push('<li class="'+(ok?'ok':'no')+'">'+(ok?'✓ ':'✗ ')+t+'</li>');}
+      q(mv.split(/\s+/).length>=5,10,'Mavzu aniq (kim, qayerda, nima — kamida 5 so‘z)');
+      q(mu.length>=40,10,'Muammo yozilgan (ziddiyat yoki bo‘shliq, kamida bir gap)');
+      q(mq.length>=15&&FEL.test(mq),15,'Maqsadda natija fe’li bor (aniqlash, baholash, o‘rganish…)');
+      q(v.length>=3&&v.length<=5,15,'3–5 ta vazifa');
+      q(v.length>0&&v.every(function(x){return FEL.test(x);}),10,'Har bir vazifa fe’l bilan');
+      q(!!us,10,'Usul tanlangan');
+      var nok=!us?false:(us==='sor'||us==='ara')?n>=30:(us==='int')?(n>=5&&n<=30):(us==='kon')?n>=50:n>=10;
+      q(nok,15,'Hajm usulga mos ('+(us==='int'?'intervyu: 5–30':us==='kon'?'kontent: 50+ birlik':us==='kuz'?'kuzatuv: 10+':'so‘rovnoma: 30+')+')');
+      q(!!tn,5,'Tanlash usuli ko‘rsatilgan');
+      q(E.e1.checked&&E.e2.checked&&E.e3.checked,10,'Etika: rozilik, anonimlik, xavfsiz saqlash');
+      if(tn==='qul'||tn==='qor') r.push('<li class="no">ℹ Qulaylik/qor ko‘chkisi tanlanmasi — xulosalar faqat shu guruh uchun; buni «Cheklovlar»da yozing.</li>');
+      sc.textContent=s; fb.innerHTML=r.join(''); return s;
+    }
+    Object.keys(E).forEach(function(k){E[k].addEventListener('input',tekshir);E[k].addEventListener('change',tekshir);});
+    $('.a18-ex').addEventListener('click',function(){E.mv.value='ADU 1-kurs talabalarining bo‘sh vaqti va ijtimoiy tarmoqlar';E.mu.value='Talabalarning bo‘sh vaqti ijtimoiy tarmoqlarga tobora ko‘proq sarflanmoqda, lekin bu vaqt qaysi faoliyatlar (kitob, sport, muloqot) hisobiga «olinayotgani» noma’lum.';E.mq.value='1-kurs talabalarining bo‘sh vaqt tuzilmasida ijtimoiy tarmoqlarning o‘rnini aniqlash';E.vz.value='1) kunlik tarmoq vaqtini aniqlash\n2) asosiy platformalarni aniqlash\n3) tarmoq vaqti va kitob o‘qishni solishtirish\n4) tavsiyalar ishlab chiqish';E.us.value='sor';E.n.value='80';E.tn.value='qul';E.e1.checked=E.e2.checked=E.e3.checked=true;tekshir();});
+    $('.a18-mk').addEventListener('click',function(){var s=tekshir();card.style.display='block';
+      if(s<80){card.textContent='Karta hali tayyor emas (ball: '+s+'). Qizil bandlarni tuzating — 80 dan yuqori ball kerak.';return;}
+      card.textContent='🪪 LOYIHA KARTASI\n\nMavzu: '+E.mv.value.trim()+'\nMuammo: '+E.mu.value.trim()+'\nMaqsad: '+E.mq.value.trim()+'\nVazifalar:\n'+vaz().map(function(x){return '  • '+x.replace(/^\d+[).]\s*/,'');}).join('\n')+'\nUsul: '+US[E.us.value]+'; n = '+E.n.value+'; '+TN[E.tn.value]+'\nEtika: xabardor rozilik, anonimlik, yopiq Drive papkasi'+((E.tn.value==='qul'||E.tn.value==='qor')?'\nCheklov: tanlanma reprezentativ emas — xulosalar faqat ishtirokchilar guruhi uchun.':'')+'\n\n✅ Moslik bahosi: '+s+'/100';});
+    tekshir();
+  })();
+  </script>
+
+  <div class="w-quiz" data-title="Topshiriq 2. Maqsad va vazifalar"><script type="application/json">
+  [{"q":"Qaysi maqsad eng to‘g‘ri yozilgan?","o":["Andijon shahridagi talabalarning jamoat transportidan qoniqish darajasini aniqlash","Transportni o‘rganish va yaxshilash va hamma muammolarni hal qilish","Avtobuslar haqida","Talabalar transportni yoqtirmasligini isbotlash"],"a":0,"e":"Aniq ob’ekt, joy va o‘lchanadigan natija; «isbotlash» — xulosani oldindan belgilash."},
+   {"q":"Qaysi biri vazifa emas, balki usul?","o":["Google Forms orqali anketa o‘tkazish","Kutish vaqtini aniqlash","Kurslar bo‘yicha qoniqishni solishtirish","Tavsiyalar ishlab chiqish"],"a":0,"e":"Anketa — vosita/usul; vazifa esa nima aniqlanishini aytadi."},
+   {"q":"«Nima uchun talabalar kutubxonaga bormaydi?» savoli uchun eng mos usul?","o":["Chuqur intervyu (yoki aralash usul)","Faqat kuzatuv","Faqat kutubxona statistikasi","Kontent-tahlil"],"a":0,"e":"«Nima uchun» — sabab va ma’no; sifat usuli kerak."},
+   {"q":"Ob’ekt va predmet to‘g‘ri ajratilgan javob?","o":["Ob’ekt — TTJ’da yashovchi talabalar; predmet — kutubxonadan foydalanish to‘siqlari","Ob’ekt — kutubxona; predmet — talabalar","Ob’ekt — Google Forms; predmet — anketa","Ob’ekt va predmet bir xil"],"a":0,"e":"Ob’ekt — kim; predmet — uning o‘rganiladigan jihati."}]
+  </script></div>
+
+  <div class="w-match" data-title="Topshiriq 3. Tadqiqot savoli ↔ usul"><script type="application/json">
+  [["Talabalarning necha foizi yarim kunlik ishlaydi?","Onlayn so‘rovnoma"],["Mahalla faollari yoshlar bilan ishlashda qanday qiyinchiliklarni his qiladi?","Chuqur intervyu"],["Shahar Telegram kanallarida transport haqidagi izohlar qanday mavzularda?","Kontent-tahlil"],["Kutubxona o‘quv zalida talabalar vaqtini qanday o‘tkazadi?","Kuzatuv"],["Kitobxonlik darajasi qancha va o‘qimaslik sabablari nima?","Aralash usul"]]
+  </script></div>
+
+  <div class="w-trials" data-title="Bashorat qiling: dizayn xatosi natijaga qanday ta’sir qiladi?"><script type="application/json">
+  [{"t":"Faqat Instagram’da tarqatish","task":"<p>«Talabalar qaysi tarmoqdan ko‘p foydalanadi?» anketasi faqat Instagram sahifada tarqatildi.</p>","predict":{"q":"Natijada nima bo‘ladi?","o":["Instagram ulushi haqiqatdagidan yuqori chiqadi","Natija aniq bo‘ladi","Telegram ulushi oshadi","Hech qanday ta’sir yo‘q"],"a":0},"result":"Instagram ulushi «bo‘rttiriladi».","why":"Tarqatish kanali tanlanmani siljitadi (17-ma’ruza: tanlanma siljishi).","more":"Bir nechta kanaldan tarqating va cheklovni yozing."},
+   {"t":"Yo‘naltiruvchi savol","task":"<p>Savol: <i>«Ijtimoiy tarmoqlar o‘qishingizga zarar yetkazishiga rozimisiz?»</i></p>","predict":{"q":"Qanday xato?","o":["Yo‘naltiruvchi (leading) savol — «zarar» so‘zi javobni oldindan belgilaydi","Savol juda qisqa","Savol ochiq","Xato yo‘q"],"a":0},"result":"Yo‘naltiruvchi savol.","why":"Respondent «kutilgan» javobga moyil bo‘ladi.","more":"Neytral variant: «Ijtimoiy tarmoqlar o‘qishingizga qanday ta’sir qiladi? (ijobiy / ta’siri yo‘q / salbiy)»."},
+   {"t":"Pilotsiz anketa","task":"<p>Anketada «Kuniga qancha vaqt?» savoli bor, lekin variantlar: «1–2 soat», «2–4 soat», «4+ soat».</p>","predict":{"q":"Pilot nimani ko‘rsatgan bo‘lardi?","o":["Variantlar ustma-ust tushadi (2 soat ikki joyda) va «1 soatdan kam» yo‘q","Hammasi to‘g‘ri","Savol ortiqcha","Variantlar juda ko‘p"],"a":0},"result":"Kesishuvchi va to‘liq bo‘lmagan variantlar.","why":"Variantlar bir-birini istisno qilishi va barcha holatlarni qamrashi kerak.","more":"«1 soatdan kam», «1–2», «3–4», «5 va undan ko‘p»."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yig‘ish, saqlash, tahlil" data-sub="18.3-mavzu">
+  <h2>Raqamli vositalar yordamida ma’lumotlarni yig‘ish, saqlash, qayta ishlash va vizuallashtirish jarayonini tashkil etish</h2>
+  <p class="lead-p">Ma’lumot — loyihaning qoni. U toza bo‘lishi, xavfsiz saqlanishi va bir manzildan ikkinchisiga yo‘qotishsiz «oqishi» kerak. Buni <b>ma’lumot quvuri</b> (data pipeline) deyishadi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 660 150" role="img" aria-label="Ma’lumot quvuri: Forms, Sheets, tozalash, tahlil, grafik, hisobot">
+      <g font-family="Nunito, sans-serif" font-size="13" text-anchor="middle">
+        <rect x="8" y="40" width="92" height="60" rx="12" fill="rgba(124,185,232,.2)" stroke="#7CB9E8"/><text x="54" y="66" font-weight="700" fill="#2563EB">Forms</text><text x="54" y="84" fill="#64748B" font-size="11">yig‘ish</text>
+        <rect x="118" y="40" width="92" height="60" rx="12" fill="rgba(52,211,153,.18)" stroke="#34D399"/><text x="164" y="66" font-weight="700" fill="#059669">Sheets</text><text x="164" y="84" fill="#64748B" font-size="11">xom varaq</text>
+        <rect x="228" y="40" width="92" height="60" rx="12" fill="rgba(251,191,36,.18)" stroke="#F59E0B"/><text x="274" y="66" font-weight="700" fill="#B45309">Tozalash</text><text x="274" y="84" fill="#64748B" font-size="11">toza varaq</text>
+        <rect x="338" y="40" width="92" height="60" rx="12" fill="rgba(167,139,250,.18)" stroke="#A78BFA"/><text x="384" y="66" font-weight="700" fill="#7C3AED">Tahlil</text><text x="384" y="84" fill="#64748B" font-size="11">jadvallar</text>
+        <rect x="448" y="40" width="92" height="60" rx="12" fill="rgba(251,113,133,.16)" stroke="#FB7185"/><text x="494" y="66" font-weight="700" fill="#E11D48">Grafik</text><text x="494" y="84" fill="#64748B" font-size="11">dashboard</text>
+        <rect x="558" y="40" width="92" height="60" rx="12" fill="rgba(100,116,139,.16)" stroke="#64748B"/><text x="604" y="66" font-weight="700" fill="#334155">Hisobot</text><text x="604" y="84" fill="#64748B" font-size="11">Docs/Slides</text>
+        <g stroke="#94A3B8" stroke-width="2"><line x1="100" y1="70" x2="116" y2="70"/><line x1="210" y1="70" x2="226" y2="70"/><line x1="320" y1="70" x2="336" y2="70"/><line x1="430" y1="70" x2="446" y2="70"/><line x1="540" y1="70" x2="556" y2="70"/></g>
+        <text x="330" y="130" fill="#64748B" font-size="12">Hammasi bitta yopiq Google Drive papkasida · xom varaq hech qachon o‘zgartirilmaydi</text>
+      </g>
+    </svg>
+    <figcaption><b>18.1-rasm.</b> Kichik tadqiqotning ma’lumot quvuri</figcaption>
+  </figure>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">📁 Drive papka tuzilmasi</h4><pre class="code">Loyiha_TTJ_2026/
+├── 01_Reja/        loyiha kartasi, anketa matni
+├── 02_Xom/         Forms javoblari (faqat o‘qish!)
+├── 03_Toza/        tozalangan varaq + tozalash jurnali
+├── 04_Tahlil/      jadvallar, grafiklar
+└── 05_Hisobot/     hisobot, taqdimot</pre></div>
+    <div class="card"><h4 style="margin-top:0">🔐 Xavfsiz saqlash qoidalari</h4><ul><li>Papka faqat jamoa a’zolariga ochiq (havola orqali «hamma» emas)</li><li>Xom ma’lumot alohida, uning nusxasi bilan ishlang</li><li>Fayl nomi: <code>2026-11-28_toza_v2</code> — sana va versiya</li><li>Shaxsiy ma’lumot so‘ralmaydi; so‘ralgan bo‘lsa — alohida faylda, tahlildan oldin olib tashlanadi</li><li>Loyiha tugagach, kelishilgan muddatda xom ma’lumot o‘chiriladi</li></ul></div>
+  </div>
+
+  <div class="w-order" data-title="Topshiriq 4. Ma’lumot quvurini tartiblang" data-desc="Kichik tadqiqotda ma’lumot bilan ishlash bosqichlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Forms’da rozilik sahifasi bilan anketa yaratish va 5–10 kishida pilot o‘tkazish","Anketani Telegram guruhlarda tarqatish va javoblarni Sheets’ga ulash","Xom varaqni «02_Xom» papkasida qulflab, nusxasini «03_Toza»ga olish","Takroriy, bo‘sh, noto‘g‘ri va sinov javoblarini chiqarish, tozalash jurnalini yozish","Chastota va kross-jadvallarni hisoblash","Xulosali sarlavhali grafiklar va dashboard tayyorlash"]
+  </script></div>
+
+  <h3>Mini tadqiqot simulyatori</h3>
+  <p><b>Topshiriq 5:</b> Pastda «Google Forms»dan kelgan 30 ta xom javob bor (savol: <i>«Bo‘sh vaqtingizni asosan nimaga sarflaysiz?»</i>). Ularda muammolar yashiringan. Tozalash qoidalarini birma-bir yoqing, jadval va natija qanday o‘zgarishini kuzating. <span class="xp">+30 XP</span></p>
+  <div class="card" id="a18-ms">
+    <style>
+      #a18-ms .a18-g2{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+      @media (max-width:760px){#a18-ms .a18-g2{grid-template-columns:1fr}}
+      #a18-ms .a18-tw{max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+      #a18-ms table{width:100%;border-collapse:collapse;font-size:.8rem}
+      #a18-ms td,#a18-ms th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;white-space:nowrap}
+      #a18-ms th{position:sticky;top:0;background:var(--surface-2);backdrop-filter:blur(6px)}
+      #a18-ms tr.off td{text-decoration:line-through;color:var(--muted);background:rgba(251,113,133,.08)}
+      #a18-ms label{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border:1px solid var(--line);border-radius:10px;margin:5px 0;font-size:.88rem;cursor:pointer;background:var(--surface)}
+      #a18-ms label.on{border-color:var(--ok);background:rgba(52,211,153,.1)}
+      #a18-ms input{accent-color:var(--ok);margin-top:3px}
+      #a18-ms .a18-kp{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+      #a18-ms .a18-kp div{flex:1;min-width:90px;text-align:center;padding:8px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+      #a18-ms .a18-kp b{display:block;font:800 1.4rem var(--f-mono);color:var(--accent)}
+      #a18-ms svg{width:100%;height:auto}
+      #a18-ms svg text{fill:var(--text);font-family:var(--f-body)}
+      #a18-ms .a18-msg{font-weight:700;margin-top:6px}
+    </style>
+    <div class="a18-g2">
+      <div class="a18-tw"><table><thead><tr><th>#</th><th>Vaqt belgisi</th><th>ID</th><th>Kurs</th><th>Javob</th></tr></thead><tbody class="a18-tb"></tbody></table></div>
+      <div>
+        <b>Tozalash qoidalari</b>
+        <label><input type="checkbox" data-r="dup"> Bir xil ID dan takroriy javoblar (faqat birinchisini qoldirish)</label>
+        <label><input type="checkbox" data-r="bo"> Asosiy savolga javob bo‘sh</label>
+        <label><input type="checkbox" data-r="kurs"> Kurs 1–4 oralig‘ida emas (masalan, 7 yoki 0)</label>
+        <label><input type="checkbox" data-r="test"> Sinov javoblari («test», «asdf», pilotdagi TEST ID)</label>
+        <div class="a18-kp"><div><b class="a18-n0">30</b>xom</div><div><b class="a18-n1">30</b>toza</div><div><b class="a18-n2">0</b>chiqarildi</div></div>
+        <div class="a18-ch"></div>
+        <div class="a18-msg"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a18-ms'); if(!w) return;
+    var R=[
+      ['09:02','T01','1','Ijtimoiy tarmoqlar'],['09:05','R101','1','Ijtimoiy tarmoqlar'],['09:07','R102','2','Sport'],['09:11','R103','1','Kitob o‘qish'],['09:12','R104','3','Ijtimoiy tarmoqlar'],
+      ['09:15','R105','2','Do‘stlar bilan uchrashuv'],['09:16','R105','2','Do‘stlar bilan uchrashuv'],['09:20','R106','1','Ijtimoiy tarmoqlar'],['09:23','R107','4','Yarim kunlik ish'],['09:25','R108','7','Sport'],
+      ['09:31','R109','2',''],['09:33','R110','1','Ijtimoiy tarmoqlar'],['09:40','R111','3','Kitob o‘qish'],['09:41','R112','2','Ijtimoiy tarmoqlar'],['09:44','R113','1','asdf'],
+      ['09:50','R114','4','Yarim kunlik ish'],['09:52','R115','2','Sport'],['09:55','R116','1','Ijtimoiy tarmoqlar'],['10:01','R116','1','Ijtimoiy tarmoqlar'],['10:03','R117','3','Do‘stlar bilan uchrashuv'],
+      ['10:06','R118','0','Kitob o‘qish'],['10:10','R119','2','Ijtimoiy tarmoqlar'],['10:12','R120','1',''],['10:15','R121','3','Sport'],['10:18','R122','4','Ijtimoiy tarmoqlar'],
+      ['10:21','R123','2','Kitob o‘qish'],['10:25','T02','2','test'],['10:30','R124','1','Ijtimoiy tarmoqlar'],['10:32','R125','3','Ijtimoiy tarmoqlar'],['10:36','R116','1','Sport']
+    ];
+    var tb=w.querySelector('.a18-tb'), K={};
+    function holat(){
+      var seen={},out=[];
+      R.forEach(function(r,i){var sabab='';
+        if(K.test&&(/^T\d/.test(r[1])||/^(test|asdf)$/i.test(r[3]))) sabab='sinov';
+        else if(K.bo&&!r[3]) sabab='bo‘sh';
+        else if(K.kurs&&!(+r[2]>=1&&+r[2]<=4)) sabab='kurs';
+        else if(K.dup&&seen[r[1]]) sabab='takror';
+        if(!sabab) seen[r[1]]=1;
+        out.push(sabab);
+      });
+      return out;
+    }
+    function chiz(){
+      var h=holat(), toza=[];
+      tb.innerHTML=R.map(function(r,i){if(!h[i]) toza.push(r); return '<tr class="'+(h[i]?'off':'')+'" title="'+(h[i]||'')+'"><td>'+(i+1)+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+(r[3]||'<i>(bo‘sh)</i>')+'</td></tr>';}).join('');
+      w.querySelector('.a18-n1').textContent=toza.length; w.querySelector('.a18-n2').textContent=R.length-toza.length;
+      var c={}; toza.forEach(function(r){var k=r[3]||'(bo‘sh)'; c[k]=(c[k]||0)+1;});
+      var a=Object.keys(c).map(function(k){return [k,c[k]];}).sort(function(x,y){return y[1]-x[1]||(x[0]<y[0]?-1:1);}), mx=a.length?a[0][1]:1, s='';
+      a.forEach(function(p,i){var bw=Math.round(p[1]/mx*150);s+='<text x="0" y="'+(16+i*22)+'" font-size="11">'+p[0]+'</text><rect x="130" y="'+(5+i*22)+'" width="'+bw+'" height="14" rx="4" fill="'+(i===0?'var(--accent)':'#94A3B8')+'"/><text x="'+(134+bw)+'" y="'+(16+i*22)+'" font-size="11">'+p[1]+' ('+(p[1]/toza.length*100).toFixed(1)+'%)</text>';});
+      w.querySelector('.a18-ch').innerHTML='<svg viewBox="0 0 330 '+(10+a.length*22)+'">'+s+'</svg>';
+      var n=Object.keys(K).filter(function(k){return K[k];}).length, top=a[0];
+      w.querySelector('.a18-msg').textContent=n===4?'🏆 Toza! n = '+toza.length+'. Xulosali sarlavha: «'+top[0]+' — eng ko‘p tanlangan javob ('+(top[1]/toza.length*100).toFixed(1)+'%)». Tozalash jurnalida '+(R.length-toza.length)+' ta yozuv chiqarilganini va sabablarini yozing.':'Yoqilgan qoidalar: '+n+'/4. Jadvaldagi muammoli qatorlarni toping: takror ID, bo‘sh javob, kurs 0 va 7, test yozuvlari.';
+    }
+    w.querySelectorAll('input').forEach(function(i){i.addEventListener('change',function(){K[i.dataset.r]=i.checked;i.parentNode.classList.toggle('on',i.checked);chiz();});});
+    chiz();
+  })();
+  </script>
+  <div class="callout warn"><span class="ct">E’tibor bering</span><p>R116 uch marta javob bergan, uchinchi marta esa boshqa javob bilan («Sport»). Qaysi birini qoldirish kerak? Qoidani oldindan belgilang (masalan, «birinchi javob») va uni tozalash jurnaliga yozing. Muhimi — qoidani natijaga qarab tanlamaslik: bu «ma’lumotni moslashtirish» bo‘lib qoladi.</p></div>
+
+  <h3>Python bilan tozalash</h3>
+  <div class="w-py" data-title="Topshiriq 6. Yosh ustunini tozalash" data-desc="1-qatorda n, keyin n qator «id;yosh». Takroriy ID (birinchisi qoladi) va noto‘g‘ri yoshlar (butun son emas yoki 16–35 oralig‘idan tashqari) chiqariladi. Chiqarish: «Qabul qilindi: k», «Chiqarildi: m», «O‘rtacha yosh: x» (1 xona). Diqqat: takrorlanish faqat qabul qilingan yozuvlar bo‘yicha tekshiriladi." data-stdin="6\nR1;18\nR2;19\nR2;19\nR3;abc\nR4;45\nR5;20">
+  <script type="text/plain" class="kod">
+n = int(input())
+qatorlar = [input().split(';') for i in range(n)]
+# shu yerdan davom ettiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"6\nR1;18\nR2;19\nR2;19\nR3;abc\nR4;45\nR5;20","out":"Qabul qilindi: 3\nChiqarildi: 3\nO‘rtacha yosh: 19.0","nom":"aralash muammolar"},{"in":"4\nA;17\nB;35\nC;16\nD;36","out":"Qabul qilindi: 3\nChiqarildi: 1\nO‘rtacha yosh: 22.7","nom":"chegaralar 16 va 35"},{"in":"5\nX;abc\nX;21\nY;20\nY;22\nZ;18","out":"Qabul qilindi: 3\nChiqarildi: 2\nO‘rtacha yosh: 19.7","nom":"noto‘g‘ri yozuvdan keyingi takror"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+qatorlar = [input().split(';') for i in range(n)]
+korilgan = set()
+yoshlar = []
+for idx, yosh in qatorlar:
+    if idx in korilgan:
+        continue
+    if not yosh.isdigit():
+        continue
+    y = int(yosh)
+    if y < 16 or y > 35:
+        continue
+    korilgan.add(idx)
+    yoshlar.append(y)
+print("Qabul qilindi:", len(yoshlar))
+print("Chiqarildi:", n - len(yoshlar))
+print(f"O‘rtacha yosh: {sum(yoshlar) / len(yoshlar):.1f}")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Hisobot va taqdimot" data-sub="18.4-mavzu">
+  <h2>Olingan natijalarni umumlashtirish va qisqa elektron hisobot yoki taqdimot shaklida rasmiylashtirish</h2>
+  <p class="lead-p">Tadqiqot hisobot yozilmaguncha tugamagan hisoblanadi. Qisqa elektron hisobot — 1–2 sahifa, lekin unda sotsiologik ishning barcha elementlari bor.</p>
+  <div class="table-wrap"><div class="cap">18.5-jadval. Qisqa elektron hisobot tuzilmasi</div>
+  <table><thead><tr><th>Bo‘lim</th><th>Hajmi</th><th>Nima yoziladi</th></tr></thead><tbody>
+    <tr><td>Sarlavha va mualliflar</td><td>2 qator</td><td>Mavzu, jamoa, guruh, sana</td></tr>
+    <tr><td>Annotatsiya</td><td>80–150 so‘z</td><td>Maqsad, usul va n, asosiy natija (raqam bilan), xulosa</td></tr>
+    <tr><td>Kirish</td><td>1 abzas</td><td>Muammo va dolzarblik, maqsad va vazifalar</td></tr>
+    <tr><td>Metodika</td><td>1 abzas</td><td>Usul, vosita, sana, tanlanma, tozalash qoidalari, etika, SI’dan foydalanish (bo‘lsa)</td></tr>
+    <tr><td>Natijalar</td><td>2–4 grafik/jadval</td><td>Xulosali sarlavhalar, har grafikka 1–2 gap izoh</td></tr>
+    <tr><td>Xulosa va tavsiyalar</td><td>3–5 band</td><td>Vazifalarga mos javoblar, amaliy takliflar</td></tr>
+    <tr><td>Cheklovlar</td><td>2–3 gap</td><td>Tanlanma, onlayn usul, o‘z-o‘ziga hisobot berish</td></tr>
+    <tr><td>Ilova</td><td>—</td><td>Anketa, to‘liq jadvallar, tozalash jurnali</td></tr>
+  </tbody></table></div>
+
+  <div class="w-order" data-title="Topshiriq 7. 5 slaydlik taqdimot tartibi" data-desc="Loyiha himoyasi uchun slaydlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Muammo va savol: «TTJ talabalari nega kutubxonaga bormaydi?»","Usul: onlayn so‘rovnoma (n = 84) + 5 ta intervyu, rozilik va anonimlik","Asosiy natija: «TTJ talabalarining 62 foizi kutubxonaga oyiga bir martadan kam boradi»","Sabablar: masofa va ish vaqti — grafik va intervyudan iqtibos","Tavsiya va cheklov: kechki soatlarda ishlaydigan o‘quv zali; tanlanma faqat bitta fakultet"]
+  </script></div>
+
+  <h3>Annotatsiya tekshirgichi</h3>
+  <p><b>Topshiriq 8:</b> O‘z loyihangiz (yoki namunaviy TTJ tadqiqoti) bo‘yicha 80–150 so‘zlik annotatsiya yozing. Tekshirgich 6 ta majburiy elementni qidiradi. <span class="xp">+25 XP</span></p>
+  <div class="card" id="a18-an">
+    <style>
+      #a18-an textarea{width:100%;box-sizing:border-box;min-height:150px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;resize:vertical}
+      #a18-an ul{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}
+      #a18-an li{padding:7px 10px;border-radius:10px;border:1px solid var(--line);font-size:.88rem}
+      #a18-an li.ok{border-color:var(--ok);background:rgba(52,211,153,.1)}
+      #a18-an .a18-wc{font:700 .9rem var(--f-mono)}
+      #a18-an .a18-v{font-weight:700;margin-top:6px}
+    </style>
+    <h4 style="margin-top:0">📝 Annotatsiya tekshirgichi <span class="a18-wc"></span></h4>
+    <textarea aria-label="Annotatsiya matni" placeholder="Tadqiqotning maqsadi — … aniqlash. … 2026-yil noyabr oyida Google Forms orqali onlayn so‘rovnoma o‘tkazildi (n = …). Natijalar shuni ko‘rsatdiki, …% … . Xulosa qilib aytganda, … . Tadqiqotning cheklovi — …"></textarea>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn sm a18-nm" type="button">📄 Namunani ko‘rish</button></div>
+    <ul></ul>
+    <div class="a18-v"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a18-an'); if(!w) return;
+    var ta=w.querySelector('textarea'), ul=w.querySelector('ul'), wc=w.querySelector('.a18-wc'), v=w.querySelector('.a18-v');
+    var C=[
+      ['Maqsad',/maqsad/i],
+      ['Usul (so‘rovnoma, intervyu…)',/(so‘rovnoma|sorovnoma|so'rovnoma|intervyu|kontent|kuzatuv|anketa)/i],
+      ['Tanlanma hajmi (n = …)',/(n\s*=\s*\d+|\d+\s*(nafar|ta respondent|kishi|talaba))/i],
+      ['Natija raqam bilan (%)',/\d+([.,]\d+)?\s*(%|foiz)/i],
+      ['Xulosa',/(xulosa|demak|shunday qilib|natijada)/i],
+      ['Cheklov',/(cheklov|faqat bitta|umumlashtirib bo‘lmaydi|umumlashtirib bolmaydi|reprezentativ)/i]
+    ];
+    var NM='Tadqiqotning maqsadi — TTJ’da yashovchi 1–2-kurs talabalarining universitet kutubxonasidan foydalanish darajasi va to‘siqlarini aniqlash. 2026-yil noyabr oyida Google Forms orqali onlayn so‘rovnoma o‘tkazildi (n = 84) va 5 nafar talaba bilan qisqa intervyu olindi. Natijalar shuni ko‘rsatdiki, respondentlarning 62 foizi kutubxonaga oyiga bir martadan kam boradi; asosiy to‘siqlar — masofa (41%) va kutubxonaning ish vaqti (35%). Intervyularda kechki soatlarda o‘qish uchun joy yetishmasligi ta’kidlandi. Xulosa qilib aytganda, kutubxonaning ish vaqtini kechki soatlarga uzaytirish yoki TTJ’da o‘quv zalini tashkil etish tavsiya etiladi. Tadqiqotning cheklovi — qulaylik tanlanmasi va faqat bitta fakultet qamrab olingani, shuning uchun natijalarni barcha talabalarga umumlashtirib bo‘lmaydi.';
+    function upd(){var t=ta.value,n=(t.trim().match(/\S+/g)||[]).length,ok=0;
+      ul.innerHTML=C.map(function(c){var b=c[1].test(t);if(b)ok++;return '<li class="'+(b?'ok':'')+'">'+(b?'✅ ':'⬜ ')+c[0]+'</li>';}).join('');
+      var hj=n>=80&&n<=150; wc.textContent=n+' so‘z'+(hj?' ✓':'');
+      v.textContent=t.trim()?(ok===6&&hj?'🏆 Annotatsiya to‘liq: barcha 6 element bor va hajmi me’yorda.':'Elementlar: '+ok+'/6'+(hj?'':' · hajm 80–150 so‘z bo‘lishi kerak')):'';}
+    ta.addEventListener('input',upd);
+    w.querySelector('.a18-nm').addEventListener('click',function(){ta.value=NM;upd();});
+    upd();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Himoya uchun maslahat</span><p>3 daqiqalik nutqni telefonda yozib, o‘zingiz tinglang. Agar «e-e-e» ko‘p bo‘lsa yoki 3 daqiqadan oshsa — matnni qisqartiring. Hay’at savollariga tayyorlaning: «Tanlanmangiz qanchalik ishonchli?», «Nega aynan bu usul?», «Qaysi natija sizni hayron qoldirdi?»</p></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Juda keng mavzu</td><td>Bir haftada hech narsa aniq chiqmaydi</td><td>Kim? Qayerda? Nima? — toraytirish</td></tr>
+    <tr><td>Maqsad va anketa savollari bog‘lanmagan</td><td>Javoblar vazifalarga javob bermaydi</td><td>Har bir savolni vazifaga «bog‘lash» jadvali</td></tr>
+    <tr><td>Pilotsiz anketa</td><td>Kesishuvchi variantlar, tushunarsiz savollar</td><td>5–10 kishida sinov</td></tr>
+    <tr><td>Xom ma’lumot ustida bevosita ishlash</td><td>Asl javoblar yo‘qoladi, xatoni qaytarib bo‘lmaydi</td><td>Xom varaq qulflanadi, nusxa bilan ishlanadi</td></tr>
+    <tr><td>Tozalash qoidasini natijaga qarab tanlash</td><td>Ma’lumotni moslashtirish — akademik qoidabuzarlik</td><td>Qoidalar oldindan, tozalash jurnali bilan</td></tr>
+    <tr><td>Cheklovlar yozilmagan</td><td>Ortiqcha umumlashtirish</td><td>Tanlanma va usul cheklovlari alohida bo‘limda</td></tr>
+    <tr><td>Drive papka «havolasi bor hammaga» ochiq</td><td>Respondent ma’lumotlari oshkor bo‘lishi mumkin</td><td>Faqat jamoa a’zolariga ruxsat</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: xom javobdan xulosagacha — bitta dasturda</h3>
+    <p>Forms’dan eksport qilingan xom javoblarni tozalab, chastota jadvalini chiqaradigan va hisobot uchun bitta xulosa jumlasini yozadigan dastur tuzing. <span class="xp">+60 XP</span></p>
+    <p><b>Kiritish:</b> n, keyin n qator <code>id;kurs;javob</code>.<br>
+    <b>Tozalash qoidalari</b> (shu tartibda tekshiriladi): javob bo‘sh — chiqariladi; kurs 1–4 oralig‘idagi butun son emas — chiqariladi; ID oldin qabul qilingan — chiqariladi (birinchisi qoladi).<br>
+    <b>Chiqarish:</b> <code>Toza javoblar: k/n</code>; so‘ng har bir javob uchun <code>javob: c (p%)</code> — soni kamayish, teng bo‘lsa alifbo tartibida, p 1 xona; oxirida <code>Xulosa: eng ko‘p tanlangan javob — X (p%)</code>.</p>
+    <div class="w-py" data-title="Xom javobdan xulosagacha" data-stdin="7\nR1;1;Sport\nR2;2;Kitob\nR2;2;Kitob\nR3;5;Sport\nR4;1;\nR5;3;Sport\nR6;4;Tarmoqlar" data-rows="16">
+    <script type="text/plain" class="kod">
+n = int(input())
+# id, kurs, javob = input().split(';')
+    </script>
+    <script type="application/json" class="testlar">[{"in":"7\nR1;1;Sport\nR2;2;Kitob\nR2;2;Kitob\nR3;5;Sport\nR4;1;\nR5;3;Sport\nR6;4;Tarmoqlar","out":"Toza javoblar: 4/7\nSport: 2 (50.0%)\nKitob: 1 (25.0%)\nTarmoqlar: 1 (25.0%)\nXulosa: eng ko‘p tanlangan javob — Sport (50.0%)","nom":"barcha muammolar"},{"in":"3\nA;1;Tarmoqlar\nB;2;Tarmoqlar\nC;3;Kitob","out":"Toza javoblar: 3/3\nTarmoqlar: 2 (66.7%)\nKitob: 1 (33.3%)\nXulosa: eng ko‘p tanlangan javob — Tarmoqlar (66.7%)","nom":"toza ma’lumot"},{"in":"5\nX;0;Sport\nX;2;Kitob\nY;x;Sport\nZ;3;Kitob\nW;4;Sport","out":"Toza javoblar: 3/5\nKitob: 2 (66.7%)\nSport: 1 (33.3%)\nXulosa: eng ko‘p tanlangan javob — Kitob (66.7%)","nom":"noto‘g‘ri kursdan keyin to‘g‘ri yozuv"},{"in":"4\nA;1;Sport\nB;2;Kitob\nC;3;Sport\nD;4;Kitob","out":"Toza javoblar: 4/4\nKitob: 2 (50.0%)\nSport: 2 (50.0%)\nXulosa: eng ko‘p tanlangan javob — Kitob (50.0%)","nom":"teng soni — alifbo"}]</script>
+    <script type="text/plain" class="yechim">
+n = int(input())
+qabul = set()
+javoblar = []
+for i in range(n):
+    idx, kurs, javob = input().split(';')
+    if javob.strip() == "":
+        continue
+    if kurs not in ("1", "2", "3", "4"):
+        continue
+    if idx in qabul:
+        continue
+    qabul.add(idx)
+    javoblar.append(javob)
+k = len(javoblar)
+print(f"Toza javoblar: {k}/{n}")
+sanoq = {}
+for j in javoblar:
+    sanoq[j] = sanoq.get(j, 0) + 1
+tartib = sorted(sanoq.items(), key=lambda x: (-x[1], x[0]))
+for j, c in tartib:
+    print(f"{j}: {c} ({c / k * 100:.1f}%)")
+eng, c = tartib[0]
+print(f"Xulosa: eng ko‘p tanlangan javob — {eng} ({c / k * 100:.1f}%)")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Tadqiqotning qaysi elementi «kim o‘rganiladi?» savoliga javob beradi?","o":["Ob’ekt","Predmet","Maqsad","Usul"],"a":0,"e":"Ob’ekt — kim/nima; predmet — uning qaysi jihati."},
+   {"q":"Xom ma’lumot varag‘i bilan qanday ishlanadi?","o":["U o‘zgartirilmaydi; nusxasida tozalanadi","Darhol tozalanadi va saqlanadi","O‘chirib tashlanadi","Hammaga ochiq qilinadi"],"a":0,"e":"Asl javoblar doim tiklanadigan bo‘lishi kerak."},
+   {"q":"Telegram guruhlar orqali yig‘ilgan javoblar qanday tanlanma?","o":["Qulaylik tanlanmasi","Tasodifiy tanlanma","Kvota tanlanmasi","Bosh to‘plam"],"a":0,"e":"Kim ko‘rsa, o‘sha javob beradi — cheklov sifatida yoziladi."},
+   {"q":"Annotatsiyada nima bo‘lishi shart emas?","o":["Anketaning barcha savollari","Maqsad","Usul va n","Asosiy natija raqam bilan"],"a":0,"e":"Savollar — ilovada."},
+   {"q":"30 ta xom javobdan 10 tasi chiqarildi. Hisobotda nima yoziladi?","o":["n = 20 va chiqarish sabablari (tozalash jurnali)","n = 30","Faqat «ma’lumotlar tozalandi»","Hech narsa"],"a":0,"e":"Shaffoflik: yakuniy n va tozalash qoidalari."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Tadqiqot muammosi qanday shakllantiriladi?</summary><p>Kuzatilgan ziddiyat yoki bilim bo‘shlig‘i sifatida: «…, lekin … noma’lum». U aniq guruh, joy va jihat bilan toraytiriladi.</p></details>
+    <details class="qa"><summary>Maqsad va vazifalarning farqi nimada?</summary><p>Maqsad — yakuniy natija (bitta gap); vazifalar — unga olib boruvchi 3–5 ta aniq, o‘lchanadigan qadam.</p></details>
+    <details class="qa"><summary>Ob’ekt va predmetga misol keltiring.</summary><p>Ob’ekt — ADU 1-kurs talabalari; predmet — ularning bo‘sh vaqt tuzilmasi va ijtimoiy tarmoq faolligi.</p></details>
+    <details class="qa"><summary>Ma’lumot yig‘ish usulini qanday tanlaysiz?</summary><p>Savol turiga qarab: «qancha?» — so‘rovnoma; «nima uchun?» — intervyu; matnlar mazmuni — kontent-tahlil; xatti-harakat — kuzatuv; ikkalasi kerak bo‘lsa — aralash usul.</p></details>
+    <details class="qa"><summary>Pilot tadqiqot nima uchun kerak?</summary><p>Anketadagi noaniq, yo‘naltiruvchi yoki kesishuvchi variantli savollarni, to‘ldirish vaqtini va texnik muammolarni asosiy yig‘ishdan oldin aniqlash uchun.</p></details>
+    <details class="qa"><summary>Ma’lumot quvuri bosqichlarini ayting.</summary><p>Forms (yig‘ish) → Sheets (xom varaq) → tozalash (toza varaq) → tahlil (jadvallar) → grafik/dashboard → hisobot/taqdimot.</p></details>
+    <details class="qa"><summary>Ma’lumotlarni tozalashning asosiy qoidalari qaysilar?</summary><p>Takroriy, bo‘sh, mantiqan noto‘g‘ri (diapazondan tashqari) va sinov javoblarini chiqarish; qoidalarni oldindan belgilash va tozalash jurnalini yuritish.</p></details>
+    <details class="qa"><summary>Tadqiqot ma’lumotlarini xavfsiz saqlash uchun nima qilinadi?</summary><p>Yopiq Drive papka, faqat jamoaga ruxsat, xom va toza fayllarni ajratish, shaxsiy ma’lumot so‘ramaslik yoki alohida saqlash, kelishilgan muddatda o‘chirish.</p></details>
+    <details class="qa"><summary>Qisqa elektron hisobot qanday bo‘limlardan iborat?</summary><p>Sarlavha, annotatsiya, kirish, metodika, natijalar, xulosa va tavsiyalar, cheklovlar, ilova.</p></details>
+    <details class="qa"><summary>Cheklovlar bo‘limiga nimalar yoziladi?</summary><p>Tanlanma turi va hajmi, onlayn usul ta’siri, o‘z-o‘ziga hisobot berish (respondent aytgani har doim ham haqiqat emas), vaqt va hudud chegaralari.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Raqamli sotsiologik tadqiqot metodlari va onlayn ma’lumot yig‘ish»</b> (12 soat). Variantingiz bo‘yicha 2–3 kishilik jamoada to‘liq mini-loyihani bajaring: loyiha kartasi → anketa va pilot → kamida 40 ta javob → tozalash jurnali → 3 grafik → 1–2 sahifalik hisobot va 5 slaydlik taqdimot. Natijani Discord’dagi dars postiga yuboring.</p>
+  <div class="w-variant" data-title="Individual (jamoaviy) loyiha mavzusi"><script type="application/json">
+  ["TTJ’da yashovchi talabalarning kutubxonadan foydalanishi va to‘siqlar.","1-kurs talabalarining bo‘sh vaqti va ijtimoiy tarmoqlar.","Talabalarning yarim kunlik ishi: sabablari va o‘qishga ta’siri.","Shahar jamoat transportidan talabalar qoniqishi.","Talabalarning onlayn xarid odatlari va ishonch omillari.","Yoshlarning kitobxonligi: o‘qish chastotasi va janrlar.","Talabalarning sport bilan shug‘ullanishi va to‘siqlar.","Raqamli davlat xizmatlaridan (my.gov.uz) talabalarning foydalanishi.","Talabalarning SI vositalaridan o‘qishda foydalanishi va munosabati.","Mahalla yoshlarining jamoat ishlarida ishtiroki.","Talabalar uyqusi, dars jadvali va o‘zlashtirish haqida o‘z bahosi.","Talabalarning moliyaviy savodxonligi: stipendiya va xarajatlarni rejalashtirish."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (loyiha)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Loyiha kartasi: muammo, maqsad, vazifalar, ob’ekt/predmet, usul, tanlanma mantiqan bog‘langan</td><td>1</td></tr>
+    <tr><td>Anketa sifati (pilot, neytral savollar, rozilik), ma’lumotlar xavfsiz saqlangan</td><td>1</td></tr>
+    <tr><td>Tozalash jurnali, to‘g‘ri chastota/kross-jadvallar va xulosali grafiklar</td><td>1</td></tr>
+    <tr><td>Hisobot: annotatsiya, natijalar, xulosa, tavsiyalar va cheklovlar</td><td>1</td></tr>
+    <tr><td>Taqdimot va himoya: 3–5 daqiqa, savollarga asosli javob, jamoaviy ish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Kichik va aniq</b>Kim? Qayerda? Nima? — bir haftalik loyiha uchun torroq mavzu.</div>
+    <div><b>Dastur — poydevor</b>Muammo → maqsad → 3–5 vazifa → ob’ekt/predmet → usul → tanlanma.</div>
+    <div><b>Usul savoldan</b>Qancha — so‘rovnoma; nima uchun — intervyu; matn — kontent-tahlil.</div>
+    <div><b>Pilot</b>5–10 kishida sinov anketani qutqaradi.</div>
+    <div><b>Ma’lumot quvuri</b>Forms → Sheets → tozalash → tahlil → grafik → hisobot, hammasi yopiq Drive’da.</div>
+    <div><b>Tozalash jurnali</b>Qoidalar oldindan; xom varaq o‘zgarmaydi; yakuniy n ko‘rsatiladi.</div>
+    <div><b>Hisobot</b>Annotatsiya, metodika, natijalar, xulosa, tavsiya, cheklov.</div>
+    <div><b>Kurs yakuni</b>Raqamli vositalar — sotsiologning qo‘lidagi asbob; savol, etika va talqin — sizniki.</div>
+  </div>
+</section>

@@ -1,0 +1,232 @@
+ «ma’lumot manbai» emas, ishonch bildirgan inson . Bu darsda raqamli tadqiqotning etik qoidalarini, xabardor rozilikni, respondent maxfiyligini ta’minlash usullarini hamda akademik halollik va mualliflik huquqini simulyatorlar orqali o‘rganasiz.",
+ "goals": [
+ "raqamli sotsiologik tadqiqotning asosiy etik tamoyillarini (hurmat, zarar yetkazmaslik, adolat) misollar bilan tushuntira olasiz",
+ "xabardor rozilik (informed consent) shaklining majburiy elementlarini bilib, onlayn so‘rovnoma uchun to‘g‘ri rozilik matnini tuza olasiz",
+ "anonimlik va konfidensiallik, anonimlashtirish va psevdonimlashtirish farqini ajrata olasiz",
+ "respondentni bilvosita tanib olish xavfini (kvazi-identifikatorlar, k-anonimlik) baholab, ma’lumotni umumlashtirish orqali kamaytira olasiz",
+ "plagiat turlarini, iqtibos va havola qoidalarini, Creative Commons litsenziyalarini farqlay olasiz",
+ "ijtimoiy tarmoqlardagi «ochiq» ma’lumotlardan foydalanishning etik cheklovlarini asoslab bera olasiz"
+ ],
+ "z": "Ishonch — eng qimmat ma’lumot",
+ "pyto": "Bugungi qoidam oddiy: respondent o‘rniga o‘zingizni qo‘ying . «Mening javobim shunday ishlatilsa, rozi bo‘larmidim?» degan savolga «yo‘q» deb javob bersangiz — demak, etik muammo bor."
+}
+-->
+ «So‘rovnoma anonim» degan yozuvga ishonsa bo‘ladimi? 
+Tasavvur qiling: fakultetda «Talabalar va ijara uy narxlari» bo‘yicha anonim so‘rovnoma o‘tkazildi. Hisobotda shunday jadval chiqdi: «Psixologiya, 3-kurs, Xo‘jaobod tumanidan, 24 yosh — oilasida jiddiy moliyaviy qiyinchilik bor» . Ism yozilmagan. Lekin guruhda bunday talaba bitta! Butun kurs kim haqida gap ketayotganini darhol tushunadi. Ism yo‘qligi hali anonimlik degani emas. Bugun respondentni qanday qilib haqiqatan himoya qilishni — va o‘zingizni ham etik xatolardan qanday saqlashni o‘rganamiz.
+Tayanch iboralar
+Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.
+Raqamli sotsiologik tadqiqotlarda etik me’yorlar, xabardor rozilik va tadqiqotchining mas’uliyati
+Sotsiolog odamlar hayotiga «kirib boradi»: ularning fikri, daromadi, oilasi, diniy qarashlari, sog‘lig‘i haqida so‘raydi. Raqamli muhitda bu ma’lumotlar bir zumda nusxalanadi, tarqaladi va abadiy saqlanib qolishi mumkin. Shuning uchun etika — ixtiyoriy «chiroyli qo‘shimcha» emas, balki tadqiqotning poydevori .
+ Ta’rif 
+ Raqamli tadqiqot etikasi — onlayn so‘rovnomalar, ijtimoiy tarmoq ma’lumotlari, raqamli intervyular va katta ma’lumotlar bilan ishlashda inson huquqlari, sha’ni va xavfsizligini ta’minlovchi, shuningdek, tadqiqot natijalarining halol va ishonchli bo‘lishini kafolatlovchi qoidalar majmui.
+Nega aynan raqamli tadqiqotda etika keskinlashadi?
+📋
+Nusxa ko‘chirish oson
+Google Sheets jadvali bitta «Ulashish» tugmasi bilan butun guruhga ochilib qolishi mumkin. Qog‘oz anketani yo‘qotish qiyin, faylni «tarqatib yuborish» — oson.
+🔗
+Ma’lumotlar bog‘lanadi
+Telefon raqami, Telegram nik, IP-manzil, yozilgan vaqt — alohida «zararsiz», lekin birgalikda shaxsni aniqlab qo‘yadi.
+♾️
+Internet unutmaydi
+Ijtimoiy tarmoqda iqtibos keltirilgan post qidiruv orqali topiladi va muallifi tanilib qoladi — hatto siz ismini yozmasangiz ham.
+Uchta asosiy tamoyil
+Zamonaviy tadqiqot etikasi asosida 1979-yilda AQShda e’lon qilingan Belmont hisoboti dagi uchta tamoyil yotadi. Ular keyinchalik ko‘plab mamlakatlar va universitetlarning etika kodekslariga asos bo‘lgan. Raqamli sotsiologiyada ular quyidagicha talqin qilinadi:
+16.1-jadval. Etik tamoyillar va ularning raqamli tadqiqotdagi ko‘rinishi
+ Tamoyil Mazmuni Raqamli tadqiqotdagi amaliy talab 
+ Shaxsga hurmat (respect for persons) Inson o‘zi qaror qabul qiladi; zaif guruhlar alohida himoyalanadi Xabardor rozilik, istalgan payt chiqish huquqi, voyaga yetmaganlar uchun ota-ona roziligi 
+ Foyda va zarar yetkazmaslik (beneficence) Xavfni kamaytirish, foydani oshirish Ortiqcha ma’lumot yig‘maslik, maxfiylik, travmatik savollarni ehtiyotkorlik bilan berish, psixologik yordam manzilini ko‘rsatish 
+ Adolat (justice) Tadqiqot yuki va foydasi teng taqsimlanadi Faqat «qulay» guruhni (masalan, faqat Instagram foydalanuvchilarini) jamiyat nomidan gapirtirmaslik; internetga kirishi yo‘q guruhlarni unutmaslik 
+Bularga sotsiologik amaliyotda yana ikkita tamoyil qo‘shiladi: halollik (ma’lumotni soxtalashtirmaslik, «kerakli» natijani to‘qib chiqarmaslik) va shaffoflik (usul, tanlanma va cheklovlarni ochiq yozish).
+ Bilasizmi? 
+Ko‘plab xorijiy universitetlarda odamlar ishtirokidagi har qanday tadqiqot oldin etika qo‘mitasi (IRB — Institutional Review Board, Yevropada — Ethics Committee) tomonidan ko‘rib chiqiladi. Talabaning kurs ishi uchun o‘tkaziladigan kichik so‘rovnoma ham ko‘pincha ilmiy rahbar tomonidan etika nuqtayi nazaridan tekshiriladi.
+Xabardor rozilik: «Roziman» tugmasidan ko‘proq narsa
+Xabardor rozilikning mohiyati uchta so‘zda: xabardor (nima bo‘lishini tushunadi), ixtiyoriy (bosim yo‘q), layoqatli (qaror qabul qila oladi — masalan, 18 yoshga to‘lgan yoki ota-onasi rozi). Onlayn so‘rovnomada rozilik odatda birinchi sahifadagi qisqa matn va «Roziman, davom etaman» / «Rozi emasman» tugmalari ko‘rinishida bo‘ladi.
+✕ Yomon misol
+ «Assalomu alaykum! Fakultet topshirig‘i bilan so‘rovnoma. Barcha talabalar to‘ldirishi SHART. Ism-familiya va guruhingizni yozing.» 
+Maqsad noaniq, majburlash bor, ixtiyoriylik yo‘q, ortiqcha shaxsiy ma’lumot so‘ralmoqda, kim ko‘rishi aytilmagan.
+✓ Yaxshi misol
+ «Men — ADU Sotsiologiya yo‘nalishi talabasi. Talabalarning ijara uy xarajatlarini o‘rganyapman. So‘rovnoma 5 daqiqa oladi, ism so‘ralmaydi. Ishtirok ixtiyoriy, istalgan savolni o‘tkazib yuborishingiz yoki to‘xtatishingiz mumkin. Natijalar faqat umumlashtirilgan holda kurs ishida ishlatiladi va 2027-yil iyunida o‘chiriladi. Savollar: @tadqiqotchi_nik.» 
+Endi o‘zingiz rozilik shaklini yig‘ing. Quyidagi elementlardan keraklilarini yoqing — o‘ng tomonda respondent ko‘radigan matn paydo bo‘ladi. Diqqat: ba’zi elementlar zararli !
+🧩 Xabardor rozilik shakli konstruktori
+📱 So‘rovnoma: 1-sahifa
+ Etik sifat: 0 % 
+ 🔍 Etika qo‘mitasiga topshirish 
+Elementlarni tanlang va «Etika qo‘mitasiga topshirish» tugmasini bosing.
+Tadqiqotchining mas’uliyati: tadqiqotning butun «hayot sikli» bo‘yicha
+Etik mas’uliyat so‘rovnoma tarqatilganda tugamaydi. U g‘oya paydo bo‘lgan kundan boshlanib, ma’lumotlar o‘chirilgan kungacha davom etadi.
+Rejalashtirish
+Savollar zarurmi? Har bir savol uchun «Bu menga qaysi tadqiqot vazifasi uchun kerak?» deb so‘rang. Kerak bo‘lmaganini o‘chiring ( ma’lumotlarni minimallashtirish ).
+Rozilik
+Tushunarli tilda xabardor rozilik oling. Voyaga yetmaganlar (masalan, maktab o‘quvchilari) uchun ota-ona yoki vasiy roziligi kerak.
+Yig‘ish
+Ishonchli platforma (Google Forms, Microsoft Forms va h.k.) tanlang. «Email manzillarini yig‘ish» kabi sozlamalarni keraksiz bo‘lsa o‘chiring.
+Saqlash va qayta ishlash
+Fayllarga kirishni cheklang, ikki bosqichli autentifikatsiya yoqing, psevdonim/kod ishlating, kalit jadvalni alohida saqlang.
+E’lon qilish
+Natijani faqat umumlashtirilgan ko‘rinishda bering, kichik guruhlarni (3–5 kishidan kam) alohida ko‘rsatmang, iqtiboslarni tanib bo‘lmaydigan qiling.
+Yakunlash
+Va’da qilingan muddatda xom ma’lumotlarni o‘chiring yoki anonimlashtirib arxivlang. Respondentlarga natijalar haqida qisqa xabar berish — yaxshi amaliyot.
+ Diqqat: zaif guruhlar 
+Voyaga yetmaganlar, nogironligi bor shaxslar, kasal odamlar, mahkumlar, migrantlar, zo‘ravonlik qurbonlari bilan ishlashda talablar keskinroq. Masalan, maktab o‘quvchilari o‘rtasidagi so‘rovnoma uchun ota-ona roziligi va maktab ma’muriyati ruxsati kerak. «Tibbiy», «diniy», «siyosiy» va «jinsiy hayotga oid» savollar alohida ehtiyotkorlikni talab qiladi — ko‘pgina qonunchiliklarda (masalan, Yevropa Ittifoqining GDPR’ida) ular alohida toifadagi ma’lumotlar hisoblanadi.
+Respondentlarning shaxsiy ma’lumotlari va maxfiyligini ta’minlash tamoyillari
+O‘tgan darsda shaxsiy ma’lumot turlari va ularni texnik himoyalash (parol, shifrlash, kirish huquqlari) haqida gaplashdik. Bugun boshqa savol: tahlil va hisobot paytida respondentni qanday qilib «ko‘rinmas» qilish mumkin — shunda ham ma’lumot ilmiy jihatdan foydali qolsinmi?
+Anonimlik va konfidensiallik — sinonim emas
+16.2-jadval. Respondentni himoyalashning ikki rejimi
+ Anonimlik Konfidensiallik 
+ Tadqiqotchi kimligini biladimi? Yo‘q — hech kim bilmaydi Ha, lekin oshkor qilmaydi 
+ Tipik holat Ism so‘ralmaydigan onlayn so‘rovnoma (email yig‘ilmaydi) Intervyu, fokus-guruh, takroriy (panel) so‘rov 
+ Asosiy xavf Kvazi-identifikatorlar orqali bilvosita tanib olish Fayl sizib chiqishi, tadqiqotchining ehtiyotsizligi 
+ Respondentga to‘g‘ri va’da «Ismingiz so‘ralmaydi, javoblarni siz bilan bog‘lab bo‘lmaydi» «Ismingiz faqat menda qoladi va hech qayerda ko‘rsatilmaydi» 
+ Yolg‘on va’da 
+Fokus-guruh yoki Zoom-intervyuda «bu anonim» deyish — noto‘g‘ri: boshqa ishtirokchilar va tadqiqotchi sizni ko‘rib turibdi. To‘g‘ri so‘z — «konfidensial». Respondentga bajara olmaydigan va’dani bermang.
+Identifikatorlar zinapoyasi
+ [svg]
+ 16.1-rasm. Ma’lumotlar tarkibidagi uch qatlam: bevosita identifikatorlar, kvazi-identifikatorlar va tadqiqot belgilari
+Kvazi-identifikatorlar xavfi ilmiy tadqiqotlarda ham ko‘rsatilgan: AQShda informatika olimi Latanya Sweeney pochta indeksi, tug‘ilgan sana va jins birikmasi aholining katta qismini noyob tarzda aniqlab qo‘yishini ko‘rsatgan. Sotsiologik so‘rovnomada «tuman + yosh + fakultet» xuddi shunday ishlaydi — ayniqsa kichik guruhlarda.
+Maxfiylikni ta’minlashning 6 ta tamoyili
+ Minimallashtirish. Faqat tadqiqot vazifasi uchun zarur ma’lumot yig‘iladi. Aniq tug‘ilgan sana o‘rniga — yosh oralig‘i.
+ Maqsadga bog‘liqlik. Kurs ishi uchun yig‘ilgan ma’lumot keyin boshqa maqsadda (masalan, reklama yoki dekanatga hisobot uchun) ishlatilmaydi.
+ Psevdonimlashtirish. Ismlar R01, R02… kodlari bilan almashtiriladi; «kod — ism» kalit jadvali alohida, parolli joyda saqlanadi.
+ Umumlashtirish (generalizatsiya). 19 yosh → «18–22»; Xo‘jaobod tumani → «Andijon viloyati»; aniq daromad → daromad guruhi.
+ Kichik katakchalarni yashirish (small cell suppression). Jadvalda 3 (ba’zi tashkilotlarda 5) dan kam kishi bo‘lgan katakchalar ko‘rsatilmaydi yoki birlashtiriladi.
+ Iqtiboslarni himoyalash. Intervyudan iqtibos keltirilganda noyob tafsilotlar (ish joyi, mahalla nomi, voqea sanasi) olib tashlanadi; ism o‘rniga «Respondent 7, ayol, 20–25 yosh».
+ Qonun nima deydi? 
+O‘zbekistonda 2019-yilda qabul qilingan «Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonun shaxsga doir ma’lumotlarga ishlov berishni subyektning roziligi va qonunda belgilangan asoslar bilan bog‘laydi. Yevropa Ittifoqining GDPR reglamentida esa psevdonimlashtirilgan ma’lumot hali ham shaxsiy ma’lumot hisoblanadi, to‘liq anonimlashtirilgani esa — yo‘q. Aniq moddalarni lex.uz saytida tekshiring.
+Laboratoriya: respondentni «ko‘rinmas» qiling
+Quyida o‘nta talabaning so‘rovnoma javoblari. Oxirgi ustun — nozik savol: «Oilangizda moliyaviy qiyinchilik bormi?» . Har bir ustun uchun himoya usulini tanlang. Tizim jonli ravishda k qiymatini (eng kichik «egizaklar» guruhi hajmi) va ma’lumotning tahlil uchun foydaliligini hisoblaydi. Maqsad: k ≥ 3 bo‘lsin, lekin foydalilik imkon qadar yuqori qolsin. Qizil qatorlar — noyob, ya’ni tanib olinishi mumkin bo‘lgan respondentlar.
+🕶 Anonimlashtirish laboratoriyasi
+ # Ism Yosh Jins Hudud Yo‘nalish Moliyaviy qiyinchilik 
+k-anonimlik (eng kichik guruh)
+k = 1
+Tahlil uchun foydalilik
+ ↺ Boshidan 
+ Xulosa laboratoriyadan 
+Maxfiylik va foydalilik o‘rtasida doim muvozanat bor: hammasini o‘chirsangiz, xavf nolga tushadi, lekin tahlil qiladigan narsa qolmaydi. Yaxshi tadqiqotchi tadqiqot savoliga kerakli belgilarni saqlab, qolganini umumlashtiradi. Masalan, «yo‘nalishlar bo‘yicha farq» o‘rganilayotgan bo‘lsa, yo‘nalishni qoldirib, jins yoki hududni umumlashtirish mumkin.
+Kichik katakchalarni yashirish: amaliy misol
+Fakultet bo‘yicha hisobotda «Moliyaviy qiyinchilik bor» deganlar soni quyidagicha chiqdi. Qaysi katak xavfli?
+16.3-jadval. Kichik katakchalarni yashirishdan oldin va keyin
+ Yo‘nalish / kurs Oldin Keyin (qoida: 3 dan kam — yashiriladi) 
+ Sotsiologiya, 1-kurs 14 14 
+ Sotsiologiya, 2-kurs 9 9 
+ Psixologiya, 4-kurs (sirtqi) 1 <3 (yoki «Boshqa guruhlar» bilan birlashtiriladi) 
+ Ijtimoiy ish, 3-kurs 2 <3 
+«1» raqami ko‘rsatilsa, kursdoshlar o‘sha yagona talabani topishi qiyin emas. Ammo ehtiyot bo‘ling: agar jami son va boshqa kataklar berilgan bo‘lsa, yashirilgan qiymatni ayirish yo‘li bilan topish mumkin. Shuning uchun ba’zan ikkinchi katakni ham yashirish (ikkilamchi yashirish) kerak bo‘ladi.
+Raqamli ma’lumotlardan foydalanishda akademik halollik, mualliflik huquqi va etik cheklovlarga rioya qilish masalalari
+Internetda hamma narsa «bir bosishda» nusxalanadi: maqola, diagramma, Telegram kanal posti, birovning so‘rovnoma natijalari. Ammo «topish oson» degani «olish mumkin» degani emas. Bu bo‘limda uch savolga javob beramiz: boshqalarning ishidan qanday halol foydalanish , nimani qonun himoya qiladi va «ochiq» ma’lumotning ham chegarasi bor .
+Akademik halollik: nima uning buzilishi hisoblanadi?
+16.4-jadval. Akademik halollikni buzishning asosiy turlari
+ Turi Misol Nega xavfli 
+ To‘g‘ridan-to‘g‘ri plagiat ZiyoNET’dagi referatdan 3 sahifani o‘zgartirmasdan ko‘chirish Boshqaning mehnatini o‘zlashtirish 
+ Parafraz-plagiat («mozaika») So‘zlarni sinonimga almashtirib, manbani ko‘rsatmaslik G‘oya baribir boshqaniki 
+ O‘z-o‘zini plagiat qilish O‘tgan semestrdagi kurs ishini yangi topshiriq sifatida qayta topshirish O‘qituvchini chalg‘itish, bir ish uchun ikki baho 
+ Ma’lumotni to‘qish (fabrication) So‘rovnoma 23 kishi to‘ldirgan, hisobotda «150 respondent» deb yozish Ilmiy firibgarlik — eng og‘ir buzilish 
+ Ma’lumotni soxtalashtirish (falsification) «Noqulay» javoblarni o‘chirib, kerakli foizni chiqarish Jamiyat noto‘g‘ri xulosaga keladi 
+ Manbasiz SI matni Sun’iy intellekt yozgan matnni o‘zingizniki sifatida topshirish Muallifni yashirish; SI xatolari ham tekshirilmaydi 
+ Sotsiologga xos xavf 
+Sotsiologiyada eng og‘ir qoidabuzarlik — respondentlarni o‘ylab topish . Talaba «vaqtim yetmadi» deb 50 ta anketani o‘zi to‘ldirsa, bu shunchaki «baho uchun hiyla» emas: bunday «natija» kimningdir qaroriga (masalan, yotoqxona siyosatiga) asos bo‘lishi mumkin. To‘g‘ri yo‘l — haqiqiy respondentlar sonini halol yozish va cheklovni ko‘rsatish: «Tanlanma kichik (n = 23), natijalar dastlabki xarakterga ega».
+Iqtibos, havola va parafraz
+Boshqa muallif fikridan foydalanish — mutlaqo normal, ilm shunday rivojlanadi. Muhimi — manbani ko‘rsatish . Sotsiologiyada ko‘p qo‘llanadigan uslublardan biri — APA (American Psychological Association) uslubi: matn ichida (Muallif, yil), oxirida to‘liq ro‘yxat.
+Matn ichida
+Raqamli tengsizlik nafaqat internetga kirish, balki undan foydalanish ko‘nikmalari bilan ham bog‘liq (Sadikova, 2023).
+To‘g‘ridan-to‘g‘ri iqtibos bo‘lsa — qo‘shtirnoq va sahifa: (Sadikova, 2023, 45-b.).
+Adabiyotlar ro‘yxatida
+Sadikova, F. S. (2023). Raqamli axborot texnologiyalari: o‘quv qo‘llanma . Buxoro: Sadriddin Salim Buxoriy.
+Veb-manba uchun: muallif/tashkilot, yil, sarlavha, URL va murojaat sanasi.
+Mualliflik huquqi: nima himoyalanadi?
+O‘zbekistonda bu sohani «Mualliflik huquqi va turdosh huquqlar to‘g‘risida»gi Qonun tartibga soladi. Umumiy qoida: asar (matn, rasm, foto, diagramma dizayni, video, musiqa, dastur kodi) yaratilgan paytdan boshlab himoyalanadi — ro‘yxatdan o‘tkazish shart emas. Shu bilan birga, faktlar va g‘oyalar o‘z-o‘zidan himoyalanmaydi, ularning ifoda shakli himoyalanadi. Ko‘plab mamlakatlar qonunchiligida ta’lim va ilmiy maqsadda manbasi ko‘rsatilgan holda, asoslangan hajmda iqtibos keltirishga ruxsat beriladi.
+16.5-jadval. Sotsiolog uchun amaliy qo‘llanma
+ Nima qilmoqchisiz? Mumkinmi? Shart 
+ Statistika agentligining jadvalidagi raqamlardan foydalanish ✅ Ha Manba va sana ko‘rsatiladi 
+ Xorijiy maqoladan 2–3 gaplik iqtibos keltirish ✅ Ha Qo‘shtirnoq + havola 
+ Kitobning butun bobini taqdimotga ko‘chirish ❌ Yo‘q Qisqa xulosa qilib, havola bering 
+ Google’dan topilgan fotoni kurs ishi muqovasiga qo‘yish ⚠ Litsenziyaga bog‘liq CC litsenziyali yoki o‘zingiz olgan rasm ishlating 
+ Boshqa talabaning so‘rovnoma natijalarini o‘zingizniki deb ko‘rsatish ❌ Yo‘q Ruxsat olib, «Manba: …» deb yozish mumkin 
+Creative Commons: litsenziya «konstruktori»
+Creative Commons — muallif «qaysi shartlarda foydalanish mumkin»ligini oldindan aytib qo‘yadigan ochiq litsenziyalar. Ular to‘rt «g‘isht»dan yig‘iladi:
+BY
+Attribution — muallifni ko‘rsatish
+Barcha CC litsenziyalarida (CC0 dan tashqari) majburiy.
+SA
+ShareAlike — xuddi shunday tarqatish
+O‘zgartirilgan asar ham shu litsenziya bilan tarqatiladi.
+NC
+NonCommercial — notijorat
+Pul ishlash maqsadida foydalanish mumkin emas.
+ND
+NoDerivatives — o‘zgartirmaslik
+Faqat asl holida tarqatish mumkin (kesish, tarjima, qayta chizish — yo‘q).
+ CC0 — muallif barcha huquqlardan iloji boricha voz kechgan, «jamoat mulki»ga yaqin holat. Vikipediya matnlari asosan CC BY-SA litsenziyasida.
+«Ochiq» degani «hamma narsaga ruxsat» emas
+Ijtimoiy tarmoqlar sotsiolog uchun oltin kon: jamoatchilik fikri, munozaralar, til, qadriyatlar. Ammo ochiq profildagi post muallifi u tadqiqot obyektiga aylanishini kutmagan bo‘lishi mumkin. Shuning uchun etik cheklovlar:
+Platforma qoidalari (foydalanish shartlari) ma’lumotni avtomatik yig‘ishga ruxsat beradimi — tekshiring.
+Yopiq guruhlar, shaxsiy chatlar, «faqat do‘stlar uchun» postlar — ruxsatsiz tadqiqot materiali emas.
+Iqtibos keltirilgan post qidiruvda topilmasligi uchun matnni biroz parafraz qiling (ayniqsa nozik mavzularda).
+Nik, avatar, profil havolasini hisobotga qo‘ymang; kerak bo‘lsa — «Foydalanuvchi A».
+Jamoat arboblari (deputat, rasmiy kanal) va oddiy fuqarolarga turlicha yondashing: oddiy odam maxfiyligi kuchliroq himoyalanadi.
+Yig‘ilgan ma’lumotni faqat e’lon qilingan maqsadda ishlating va muddati tugagach o‘chiring.
+Endi bilimlaringizni haqiqiy vaziyatlarda sinab ko‘ring. Har bir vaziyatda uchta yo‘l bor — qaysi biri etik jihatdan eng to‘g‘ri?
+⚖️ Etik dilemma: tadqiqotchi qarori
+ Keyingi vaziyat → 
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘ri yo‘l 
+ «Anonim» deb yozib, email yoki telefon yig‘ish Respondentni aldash, ishonchni yo‘qotish Sozlamalarni va’daga moslang yoki «konfidensial» deb yozing 
+ Ism o‘chirildi — «demak, anonim» Kvazi-identifikatorlar orqali tanib olish Yosh, hudud, guruhni umumlashtiring; k ≥ 3 ni tekshiring 
+ Kalit jadvalni ma’lumot bilan bir papkada saqlash Psevdonimlashtirish ma’nosini yo‘qotadi Kalitni alohida, parolli joyda saqlang 
+ «Majburiy» yoki tahdidli so‘rovnoma Rozilik haqiqiy emas, javoblar ham noxolis Ixtiyoriylik va chiqish huquqini yozing 
+ Hisobotda 1–2 kishilik kataklarni ko‘rsatish Kichik guruh a’zolari oshkor bo‘ladi Kichik katakchalarni yashiring yoki birlashtiring 
+ «Manba: internet», «Google’dan olindi» Tekshirib bo‘lmaydi, plagiatga yaqin Muallif, yil, sarlavha, URL, murojaat sanasi 
+ Respondentlarni «to‘ldirib qo‘yish» Ilmiy firibgarlik Haqiqiy n ni yozing, cheklovni ochiq ayting 
+Mustahkamlash
+// 1 DAQIQADA ESLAB QOLING
+Etika tamoyillari: shaxsga hurmat, zarar yetkazmaslik, adolat + halollik va shaffoflik.
+Xabardor rozilik: maqsad, kim, vaqt, ixtiyoriylik, chiqish huquqi, yig‘iladigan ma’lumot, maxfiylik, saqlash muddati.
+Anonimlik — hech kim bilmaydi; konfidensiallik — tadqiqotchi biladi, lekin oshkor qilmaydi.
+Psevdonim ≠ anonim: kalit jadval bor ekan, ma’lumot shaxsga oid.
+Kvazi-identifikatorlarni umumlashtiring, k ≥ 3, kichik kataklarni yashiring.
+Plagiat, to‘qish, soxtalashtirish — akademik halollikning asosiy buzilishlari; manba doim ko‘rsatiladi.
+ 🏛 my.gov.uz va OneID Davlat xizmatlarida rozilik tugmasini bosganingizda ham xuddi shu tamoyil: qaysi ma’lumot, qaysi maqsadda ishlatilishini bilish huquqingiz bor.
+ 💳 Payme / Click Ilova ruxsat so‘raganda (kontaktlar, joylashuv) — bu ham «rozilik». Keraksiz ruxsatni bermaslik — raqamli gigiyena.
+ 🎓 Kurs ishi Antiplagiat tizimi faqat ko‘chirmani topadi; to‘qilgan respondentlarni esa faqat sizning vijdoningiz «tekshiradi».
+Yakuniy test
+Nazorat savollari
+Raqamli tadqiqot etikasi nima va nega u an’anaviy tadqiqotdagidan ham muhimroq?
+Inson huquqlari va ilmiy halollikni ta’minlovchi me’yorlar. Raqamli ma’lumot oson nusxalanadi, boshqa ma’lumotlar bilan bog‘lanadi va uzoq saqlanadi — shuning uchun oshkor bo‘lish xavfi yuqori.
+Belmont hisobotining uch tamoyilini sotsiologik misollar bilan tushuntiring.
+Shaxsga hurmat — rozilik va chiqish huquqi; zarar yetkazmaslik — nozik savollarni ehtiyotkorlik bilan berish, maxfiylik; adolat — faqat qulay guruhni emas, internetdan foydalanmaydiganlarni ham hisobga olish.
+Onlayn so‘rovnomadagi rozilik matnida qaysi elementlar bo‘lishi shart?
+Maqsad, tadqiqotchi va aloqa, vaqt, ixtiyoriylik, chiqish va savolni o‘tkazish huquqi, yig‘iladigan ma’lumot, maxfiylik va foydalanish, saqlash joyi va muddati, nozik savollar haqida ogohlantirish, «Roziman/Rozi emasman» tanlovi.
+Anonimlik va konfidensiallikning farqi nimada?
+Anonimlikda hech kim, hatto tadqiqotchi ham respondentni bilmaydi; konfidensiallikda tadqiqotchi biladi, lekin oshkor qilmaslik majburiyatini oladi.
+Nega psevdonimlashtirilgan ma’lumot to‘liq anonim hisoblanmaydi?
+«Kod — ism» kalit jadvali mavjud ekan, ma’lumotni yana aniq shaxsga bog‘lash mumkin.
+Kvazi-identifikatorlar va k-anonimlik qanday bog‘liq?
+k-anonimlik kvazi-identifikatorlar birikmasi bo‘yicha har bir respondent kamida k kishilik guruhda ekanini bildiradi. Umumlashtirish (yosh oraliqlari, viloyat) k ni oshiradi.
+Kichik katakchalarni yashirish nima va unda qanday tuzoq bor?
+Kam sonli kishi bo‘lgan kataklarni ko‘rsatmaslik. Tuzoq: jami va boshqa kataklar orqali yashirilgan qiymatni ayirib topish mumkin — ikkilamchi yashirish kerak bo‘ladi.
+Akademik halollikni buzishning qanday turlarini bilasiz?
+To‘g‘ridan-to‘g‘ri plagiat, parafraz-plagiat, o‘z-o‘zini plagiat qilish, ma’lumotni to‘qish, soxtalashtirish, SI matnini muallifni ko‘rsatmay topshirish.
+Creative Commons litsenziyasining to‘rt elementini ayting.
+BY — muallifni ko‘rsatish, SA — shu litsenziyada tarqatish, NC — notijorat, ND — o‘zgartirmaslik. CC0 — huquqlardan voz kechish.
+Ijtimoiy tarmoqdagi ochiq postlardan foydalanishda qanday etik cheklovlar bor?
+Platforma qoidalari, yopiq guruhlar uchun ruxsat, nik va avatarlarni ko‘rsatmaslik, nozik mavzularda iqtibosni parafraz qilish, oddiy fuqarolar maxfiyligini kuchliroq himoyalash, maqsadga bog‘liqlik.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Ilmiy axborot, akademik halollik va raqamli media savodxonligi» (12 soat). Ushbu ma’ruza doirasida variantingiz bo‘yicha etik paket tayyorlang:
+Variant mavzusida 8–10 savollik onlayn so‘rovnoma loyihasi (Google Forms yoki qog‘ozda) va unga xabardor rozilik matni.
+Har bir savol nima uchun kerakligini ko‘rsatuvchi minimallashtirish jadvali («savol → tadqiqot vazifasi»); keraksiz savollarni o‘chirib, sababini yozing.
+ Maxfiylik rejasi : anonimmi yoki konfidensialmi; qaysi kvazi-identifikatorlar qanday umumlashtiriladi; fayllar qayerda, qancha muddat saqlanadi.
+Mavzu bo‘yicha 3 ta manbani APA uslubida rasmiylashtiring va bitta CC litsenziyali rasm toping (litsenziyasini ko‘rsating).
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Rozilik matni barcha majburiy elementlarni o‘z ichiga oladi, sodda tilda, bosimsiz 2 
+ Minimallashtirish jadvali asoslangan, ortiqcha shaxsiy savollar yo‘q 1 
+ Maxfiylik rejasi aniq (umumlashtirish, saqlash, muddat, kichik kataklar) 1 
+ Manbalar APA uslubida to‘g‘ri, CC litsenziya to‘g‘ri ko‘rsatilgan 1 
+Xulosa
+ Etika — poydevor Hurmat, zarar yetkazmaslik, adolat, halollik va shaffoflik har bir bosqichda.
+ Xabardor rozilik Tushunarli, ixtiyoriy, chiqish huquqi bilan — «Majburiy!» so‘zi yo‘q.
+ Mas’uliyat zanjiri Rejalash → rozilik → yig‘ish → saqlash → e’lon → o‘chirish.
+ Anonim ≠ konfidensial Bajara oladigan va’dangizni bering, sozlamalarni va’daga moslang.
+ Ism o‘chirish yetmaydi Kvazi-identifikatorlarni umumlashtiring, k ≥ 3, kichik kataklarni yashiring.
+ Psevdonim Kalit jadval alohida qulf ostida — aks holda himoya yo‘q.
+ Akademik halollik Manba doim ko‘rsatiladi; to‘qish va soxtalashtirish — ilmiy firibgarlik.
+ Mualliflik va CC Faktlar erkin, ifoda himoyalangan; BY, SA, NC, ND shartlarini o‘qing.

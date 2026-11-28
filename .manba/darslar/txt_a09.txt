@@ -1,0 +1,151 @@
+ statistik dasturga olib kirish, o‘zgaruvchilarni to‘g‘ri belgilash, yoshni guruhlarga ajratish, chastotalar, tavsifiy statistika va kesishma jadval chiqarish — va natijani o‘qib, dastlabki xulosa yozish vaqti. Bularning barchasini sahifadagi «Mini-Stat» simulyatorida (PSPP/Jamovi mantig‘ida) va Python’da bajarasiz, so‘ng uyda haqiqiy bepul dasturda takrorlaysiz.",
+ "goals": [
+ "so‘rovnoma natijalarini CSV ko‘rinishida statistik dasturga import qila olasiz",
+ "o‘zgaruvchilarga qisqa nom, to‘g‘ri o‘lchov shkalasi va yo‘q qiymat kodlarini bera olasiz",
+ "miqdoriy o‘zgaruvchini guruhlarga qayta kodlay olasiz (Recode)",
+ "Frequencies, Descriptives va Crosstabs tahlillarini bajarib, chiqish jadvallarini o‘qiy olasiz",
+ "xuddi shu amallarni Python’da (csv, statistics, Counter) dasturlay olasiz",
+ "natijalarni kichik tanlanma cheklovlarini hisobga olgan holda dastlabki talqin qila olasiz"
+ ],
+ "z": "Import → Belgila → Tahlil → O‘qi",
+ "pyto": "Dasturda tahlil tugmasini bosishdan oldin har doim Variables oynasiga qarang: nomlar qisqami, shkalalar to‘g‘rimi, 99 «yo‘q qiymat» deb belgilanganmi? Bu 1 daqiqalik tekshiruv soatlab xatoni qidirishdan qutqaradi."
+}
+-->
+ Nega «o‘rtacha yosh 28,8» chiqdi, agar respondentlarning deyarli hammasi talaba bo‘lsa? 
+Chunki anketada «yoshingizni aytishni xohlamasangiz, 99 yozing» degan qoida bor edi va bir kishi 99 yozdi. Dastur buni haqiqiy yosh deb oldi. 16 kishilik kichik tanlanmada bitta «99» o‘rtachani 24,1 dan 28,8 ga ko‘tarib yuboradi. Statistik dasturda ishlash — tugmalarni bosish emas, balki dasturga ma’lumot haqida to‘g‘ri gapirish : qaysi ustun nima, qaysi kod «javob yo‘q» degani, qaysi shkala. Bugun shuni mashq qilamiz.
+Tayanch iboralar
+Nazariy eslatma
+9.1-jadval. Bir xil amal — turli dasturlarda
+ Amal PSPP / SPSS Jamovi Python 
+ Import File ▸ Import Data ▸ Text (CSV) ☰ ▸ Open ▸ fayl csv.DictReader , pd.read_csv 
+ O‘zgaruvchini belgilash Variable View Data ▸ Setup lug‘at (dict), astype 
+ Yo‘q qiymat Missing ▸ Discrete: 99 Setup ▸ Missing values: == 99 if x != 99 , na_values=[99] 
+ Qayta kodlash Transform ▸ Recode into Different Variables Data ▸ Transform if/elif yoki pd.cut 
+ Chastotalar Analyze ▸ Descriptive Statistics ▸ Frequencies Exploration ▸ Descriptives (Frequency tables) Counter , value_counts() 
+ Kesishma jadval Analyze ▸ Descriptive Statistics ▸ Crosstabs Frequencies ▸ Independent Samples (χ² test) pd.crosstab 
+Sotsiologik ma’lumotlarni statistik dastur yordamida qayta ishlash
+Bugungi mashg‘ulot — kichik, lekin to‘liq «statistik dastur sikli». Siz uni avval brauzerdagi simulyatorda, keyin (mustaqil ish sifatida) haqiqiy dasturda bajarasiz.
+🎯 Ish maqsadi
+Onlayn so‘rovnoma natijalarini statistik dasturga import qilish, o‘zgaruvchilarni belgilash, asosiy tahlillarni bajarish va natijalarni dastlabki talqin qilish ko‘nikmasini egallash.
+🧰 Dasturlar
+Sahifadagi «Mini-Stat» simulyatori va Python bloklari (o‘rnatish shart emas).
+Uy uchun: PSPP (gnu.org/software/pspp) yoki Jamovi (jamovi.org) — ikkalasi ham bepul, Windows/macOS/Linux.
+Ma’lumot: «Yoshlar va onlayn savdo» shartli so‘rovi, 16 respondent (CSV).
+Bajarish tartibi
+Import
+CSV matnni dasturga olib kirish va satr/ustunlar sonini tekshirish (16 × 7).
+O‘zgaruvchilarni belgilash
+Qisqa nomlar, to‘g‘ri o‘lchov turi, yosh uchun yo‘q qiymat 99.
+Qayta kodlash
+Yoshni «18–24», «25–34», «35+» guruhlariga ajratish.
+Tahlil
+Frequencies (onlayn xarid), Descriptives (yosh), Crosstabs (hudud × onlayn xarid).
+O‘qish va talqin
+Natijalar jadvalidan kerakli raqamlarni topish va 3–4 gapli dastlabki xulosa.
+Hisobot shakli
+Import qilingan ma’lumot va to‘ldirilgan Variables oynasining ekran rasmi
+Recode natijasi (yosh_guruh chastotalari)
+Frequencies, Descriptives va Crosstabs chiqish jadvallari
+Python’dagi tahlil natijalari bilan solishtirish
+3–4 gapli dastlabki talqin (asos, raqamlar, cheklovlar)
+Sotsiologik ma’lumotlarni statistik dasturiy muhitga kiritish yoki import qilish
+Ma’lumotni dasturga ikki yo‘l bilan olib kirish mumkin: qo‘lda kiritish (qog‘oz anketalar) va import (Google Forms, Excel, CSV). Onlayn so‘rovlarda deyarli har doim ikkinchi yo‘l ishlatiladi.
+✍ Qo‘lda kiritish
+Avval o‘zgaruvchilar (Variables) yaratiladi, keyin Data oynasiga satrma-satr kiritiladi. Xatoni kamaytirish uchun ikki kishi alohida kiritib, natijalar solishtiriladi.
+📥 Import
+Google Forms ▸ Javoblar ▸ Sheets ▸ File ▸ Download ▸ CSV. Dasturda: File ▸ Import Data. Ajratuvchi (vergul), birinchi qator — nomlar, kodirovka UTF-8 ekanini tekshiring.
+ CSV tuzoqlari 
+1) Savol matni ustun nomi bo‘lib keladi — uzun va bo‘sh joyli; 2) o‘zbekcha «o‘», «g‘» harflari kodirovka noto‘g‘ri bo‘lsa «buziladi»; 3) javob ichida vergul bo‘lsa, u qo‘shtirnoqqa olinadi — oddiy «split» buni buzadi; 4) bo‘sh katak — tizim yo‘q qiymati.
+Endi simulyatorda ishlang. Mini-Stat — PSPP va Jamovi mantig‘idagi o‘quv dasturi. Har bir bosqich pastdagi topshiriqlar ro‘yxatida avtomatik belgilanadi. Ishingiz shu brauzerda saqlanadi.
+📈 Mini-Stat: «Yoshlar va onlayn savdo» (16 respondent)
+ 📥 Import 
+ 🔢 Data 
+ 🏷 Variables 
+ 🔁 Recode 
+ 📊 Analyze 
+ 📄 Output 
+ ↺ Simulyatorni boshidan boshlash 
+Python’da import: CSV ni o‘qish
+Statistik dastur importda nima qiladi? Faylni satrlarga, satrlarni vergul bo‘yicha kataklarga ajratadi va birinchi satrni o‘zgaruvchi nomlari sifatida oladi. Buni Python’da o‘zingiz yozing.
+O‘zgaruvchilarni belgilash va asosiy statistik qayta ishlash amallarini bajarish
+Import qilingan ma’lumot hali «xom»: nomlar uzun, ba’zi shkalalar noto‘g‘ri, 99 kodi haqiqiy yosh bo‘lib turibdi. Variables oynasida tartib o‘rnating, so‘ng Recode va Analyze bilan ishlang.
+9.2-jadval. Bugungi ma’lumot uchun kodlash kitobi
+ Ustun (savol) Tavsiya etilgan nom O‘lchov turi Yo‘q qiymat 
+ № id Nominal (identifikator) — 
+ Jinsingiz jins Nominal — 
+ Yoshingiz (to‘liq yil; aytmasangiz 99) yosh Scale 99 
+ Yashash joyingiz hudud Nominal — 
+ Onlayn xarid qilasizmi? onlayn Nominal — 
+ Kuniga internetda necha soat? soat Scale — 
+ Internet sifatidan qoniqish (1–5) qoniqish Ordinal bo‘sh katak 
+ Haqiqiy dasturda 
+ PSPP: pastdagi «Variable View» yorlig‘i → Name ustuniga nom, Measure ustunidan shkala, Missing ustunida «Discrete missing values: 99». Jamovi: ustun sarlavhasini ikki marta bosing → Setup: nom, «Measure type», «Missing values» maydoniga == 99 .
+Python’da: yo‘q qiymat va qayta kodlash
+ E’tibor bering 
+Recode’dagi tartib — xuddi IF zanjiridagidek: avval yo‘q qiymat , keyin guruhlar. Aks holda 99 «35+» guruhiga tushib qoladi. Simulyatorda buni o‘zingiz sinab ko‘ring: Missing’ni belgilamasdan Recode qiling va natijani solishtiring.
+Olingan natijalarni jadval shaklida ko‘rish va dastlabki talqin qilish
+Mini-Stat’ning Output oynasidagi jadvallardan kerakli raqamlarni toping va kiriting. Bu — statistik dastur bilan ishlashdagi eng muhim ko‘nikma: ko‘p raqamlar ichidan keraklisini topish .
+🔎 Output’ni o‘qish topshiriqlari
+ 1. Frequencies (onlayn): onlayn xarid qiluvchilarning valid foizi, % 
+ 2. Descriptives (yosh, 99 chiqarilgan): o‘rtacha yosh (2 xona) 
+ 3. Descriptives (yosh): 99 belgilanmaganda o‘rtacha qanchaga «ko‘tarilgan» edi? (2 xona) 
+ 4. Frequencies (qoniqish): nechta javob yo‘q (Missing)? 
+ 5. Crosstabs (hudud × onlayn): shaharliklarning necha foizi onlayn xarid qiladi? 
+ 6. Crosstabs: qishloqdagilarning necha foizi onlayn xarid qiladi? 
+ 7. Crosstabs: kutilgan chastotasi 5 dan kichik kataklar soni 
+ 🧪 Tekshirish 
+Dastlabki talqin
+ Namuna 
+«So‘rovda 16 yosh ishtirok etdi (o‘rtacha yoshi 24,1; bir kishi yoshini ko‘rsatmagan). Ularning 56 foizi onlayn xarid qilishini bildirgan. Shaharda yashovchilarning 8 nafaridan 7 tasi, qishloqda yashovchilarning esa 8 nafaridan 2 tasi onlayn xarid qiladi. Farq katta ko‘rinsa-da, tanlanma juda kichik (n = 16) va barcha kataklarda kutilgan chastota 5 dan kam, shuning uchun xi-kvadrat natijasi (χ² = 6,35; p ≈ 0,012) taxminiy hisoblanadi. Xulosani tekshirish uchun kattaroq tanlanma kerak.»
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘risi 
+ Uzun savol matni nom bo‘lib qolgan sintaksis va formulalarda ishlatib bo‘lmaydi, jadvallar o‘qilmaydi qisqa nom + yorliq 
+ 99 Missing deb belgilanmagan o‘rtacha yosh 24,1 o‘rniga 28,8; Recode’da 99 → «35+» tahlildan oldin Missing 
+ Baholar (1–5) Scale qoldirilgan dastur ularni «sof son» deb, tartibli shkalaga mos bo‘lmagan tahlillarni taklif qiladi Ordinal 
+ Kesishma jadvalda ustun foizlarini solishtirish noto‘g‘ri savolga javob mustaqil o‘zgaruvchi (hudud) bo‘yicha satr foizlari 
+ Kichik tanlanmada p-qiymatga «ko‘r-ko‘rona» ishonish kutilgan chastotalar < 5 — test noaniq ogohlantirishni hisobotda yozing, kattaroq n 
+ CSV’ni Excel’da ochib, saqlab, qayta import qilish sanalar va kasr ajratuvchilari o‘zgarib ketishi mumkin asl CSV’ni bevosita import qiling 
+Boss level
+Boss level: o‘z «Crosstabs»ingizni yozing
+Statistik dasturning kesishma jadvali va xi-kvadrat hisobini Python’da takrorlang. Birinchi qatorda k, keyin k ta satr «satr_kategoriya,ustun_kategoriya». +70 XP 
+Har bir satr kategoriyasi uchun (alifbo tartibida) bitta qator: Qishloq: Ha 2 (25.0%), Yo‘q 6 (75.0%) — ustun kategoriyalari ham alifbo tartibida, foiz — satr foizi.
+Oxirgi qator: Xi-kvadrat = 6.35, df = 1 (χ² 2 xonagacha; df = (satrlar − 1)(ustunlar − 1)).
+χ² = Σ (kuzatilgan − kutilgan)² / kutilgan, kutilgan = satr jami × ustun jami / N.
+Mustahkamlash
+Nazorat savollari
+Ma’lumotni statistik dasturga olib kirishning qanday usullari bor?
+Qo‘lda kiritish (Data View) va import (CSV, XLSX, SAV fayllar). Onlayn so‘rovlar natijasi odatda CSV orqali import qilinadi.
+CSV import qilishda nimalarga e’tibor berish kerak?
+Ajratuvchi, birinchi qator nomlar ekani, kodirovka (UTF-8), javob ichidagi vergullar, bo‘sh kataklar.
+O‘zgaruvchi nomi va yorlig‘ining farqi?
+Nom — qisqa identifikator ( yosh ), yorliq — to‘liq savol matni (chiqish jadvallarida ko‘rinadi).
+Import paytida dastur shkalalarni qanday aniqlaydi va nima uchun ularni tekshirish kerak?
+Ko‘pincha sonli ustunlarni Scale, matnlilarni Nominal deb oladi. Identifikator va baholar (1–5) noto‘g‘ri belgilanishi mumkin — qo‘lda to‘g‘rilanadi.
+Yo‘q qiymat (99) belgilanmasa qanday xatolar yuzaga keladi?
+O‘rtacha va SD buziladi, Recode’da noto‘g‘ri guruhga tushadi, chastota jadvalida «99 yosh» paydo bo‘ladi.
+Recode qanday bajariladi va natija qayerga yoziladi?
+Qiymat oraliqlari yangi kodlarga moslanadi (18–24 → 1 …); natija yangi o‘zgaruvchiga (INTO) yoziladi, asl o‘zgaruvchi saqlanadi.
+Frequencies, Descriptives va Crosstabs qaysi o‘zgaruvchilar uchun ishlatiladi?
+Frequencies — kategorial (va kam qiymatli) o‘zgaruvchilar; Descriptives — Scale; Crosstabs — ikki kategorial o‘zgaruvchi bog‘liqligi.
+Kichik tanlanmada kesishma jadval natijalarini talqin qilishda nimani hisobga olasiz?
+Kutilgan chastotalar 5 dan kichikligi, foizlarning beqarorligi; natija dastlabki/taxminiy deb ko‘rsatiladi.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Raqamli ma’lumotlarni qayta ishlash, Big Data va hisoblash sotsiologiyasi» (12 soat). Bugungi ish — shu mavzuning amaliy yadrosi: import, tozalash, kodlash, tahlil. Big Data loyihalarida ham aynan shu bosqichlar bor, faqat ular dastur kodi bilan avtomatlashtiriladi.
+PSPP yoki Jamovi’ni o‘rnating. Bugungi 16 respondentli CSV’ni (simulyatordagi Import oynasidan nusxa oling, onlayn.csv nomi bilan UTF-8 da saqlang) import qiling va simulyatordagi barcha bosqichlarni haqiqiy dasturda takrorlang.
+Variantingiz bo‘yicha kamida 20 javobli kichik Google Forms so‘rovi o‘tkazing, CSV’ni import qiling, o‘zgaruvchilarni belgilang.
+Frequencies, Descriptives, bitta Recode va bitta Crosstabs bajaring; Output’ni saqlang.
+3–4 gapli dastlabki talqin yozing va kichik tanlanma cheklovlarini ko‘rsating.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Dastur o‘rnatilgan, CSV to‘g‘ri import qilingan 1 
+ Variables: nomlar, shkalalar, Missing to‘g‘ri 1 
+ Recode, Frequencies, Descriptives, Crosstabs bajarilgan 2 
+ Talqin: raqamlar to‘g‘ri o‘qilgan, cheklovlar ko‘rsatilgan 1 
+Xulosa
+ Import Google Forms → CSV → File ▸ Import; satr/ustun sonini tekshiring.
+ Nom + yorliq Qisqa nom tahlil uchun, savol matni — yorliqda.
+ Shkalalar Avtomatik aniqlashga ishonmang: id — Nominal, 1–5 baho — Ordinal.
+ Missing 99 belgilanmasa, o‘rtacha ham, Recode ham buziladi.
+ Recode Avval yo‘q qiymat, keyin guruhlar; natija yangi o‘zgaruvchida.
+ Uch tahlil Frequencies — kategoriyalar, Descriptives — sonlar, Crosstabs — bog‘liqlik.
+ Talqin Raqamlarni Output’dan aniq oling, kichik n va kutilgan chastotalar haqida ogohlantiring.

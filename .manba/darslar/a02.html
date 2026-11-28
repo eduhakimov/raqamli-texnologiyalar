@@ -1,0 +1,470 @@
+<!--meta
+{
+  "lead": "Bugun siz birinchi haqiqiy tadqiqot vositangizni yasaysiz — <b>Google Forms</b>dagi elektron anketa. Avval shu sahifadagi <b>Forms simulyatori</b>da anketa quramiz, savol turlarini tanlaymiz, sozlamalarni anonim so‘rovga moslaymiz, «telefonda» o‘zimiz to‘ldirib ko‘ramiz va javoblar qanday yig‘ilishini kuzatamiz. Keyin xuddi shu ishni haqiqiy Google Forms’da bajarasiz.",
+  "goals": [
+    "Google Forms’da yangi shakl yaratib, sarlavha, tavsif va bo‘limlarni rasmiylashtira olasiz",
+    "tadqiqot maqsadidan indikator va savollarga o‘tib, maqsadga mos elektron anketa tuza olasiz",
+    "savol turlarini (qisqa javob, variantli, katakcha, ro‘yxat, shkala, jadval, sana) to‘g‘ri tanlab, javob variantlarini shakllantira olasiz",
+    "majburiy savol, javob validatsiyasi va so‘rovnoma sozlamalarini (email, 1 ta javob, progress chizig‘i) tadqiqot etikasiga mos sozlay olasiz",
+    "anketani havola, QR kod yoki ichki kod orqali tarqatib, javoblar yig‘ilishini nazorat qila olasiz"
+  ],
+  "z": "Anketa — bu vosita",
+  "pyto": "Simulyatorda 8 ta talab bor — ular siz ishlagan sari avtomatik ✅ bo‘ladi. Hammasi yashil bo‘lgach, xuddi shu anketani haqiqiy Google Forms’da yarating: bu sizning «Boss level»ingiz."
+}
+-->
+<div class="hook"><b class="q">10 daqiqada 100 ta javob olish mumkinmi?</b><p>Ha — agar anketa to‘g‘ri tuzilgan bo‘lsa. Google Forms bepul, Google hisobi bo‘lgan har kim undan foydalana oladi, javoblar esa avtomatik ravishda jadvalga tushadi. Lekin noto‘g‘ri sozlangan bitta katakcha — masalan, yoqilib qolgan «email to‘plash» — butun so‘rovning anonimligini buzadi, respondentlarning yarmi esa uzun va majburiy savollardan charchab, anketani tashlab ketadi. Bugungi mashg‘ulot — «tugmalarni bosish» emas, balki <b>tadqiqotchi qarorlari</b> haqida.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Google Forms","d":"Google’ning bepul onlayn shakl va so‘rovnoma yaratish xizmati (forms.google.com). Javoblar avtomatik yig‘iladi va Google Sheets’ga ulanadi."},
+   {"t":"Shakl (form)","d":"Savollar, tavsif, bo‘limlar va sozlamalardan iborat elektron anketa fayli. Google Drive’da saqlanadi."},
+   {"t":"Savol turi","d":"Javob shakli: qisqa javob, paragraf, bir nechta variantdan biri, katakchalar, ochiluvchi ro‘yxat, chiziqli shkala, jadval, sana, vaqt."},
+   {"t":"Majburiy savol (Required)","d":"Javobsiz shaklni yuborib bo‘lmaydigan savol. Qizil yulduzcha (*) bilan belgilanadi."},
+   {"t":"Bo‘lim (Section)","d":"Shaklni sahifalarga bo‘lish. Javobga qarab boshqa bo‘limga o‘tkazish (branching) imkonini beradi."},
+   {"t":"Javob validatsiyasi","d":"Kiritilayotgan javobni tekshirish qoidasi: yosh — 16 dan 99 gacha son, email — to‘g‘ri formatda."},
+   {"t":"Javoblar yorlig‘i (Responses)","d":"Kelgan javoblarning xulosasi (diagrammalar), har bir savol va har bir respondent bo‘yicha ko‘rinishi; Sheets’ga bog‘lash."},
+   {"t":"Tasdiqlash xabari","d":"Respondent shaklni yuborganidan keyin ko‘radigan matn: minnatdorchilik va natijalar qayerda e’lon qilinishi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">2.1-jadval. Google Forms muharriri xaritasi</div>
+  <table><thead><tr><th>Joy</th><th>Nima bor</th><th>Nima uchun</th></tr></thead><tbody>
+    <tr><td>Yuqori yorliqlar</td><td><b>Savollar</b> (Questions) · <b>Javoblar</b> (Responses) · <b>Sozlamalar</b> (Settings)</td><td>tuzish · natijalar · parametrlar</td></tr>
+    <tr><td>Yon panel (o‘ngda)</td><td>➕ savol qo‘shish, savollarni import, sarlavha va tavsif, rasm, video, bo‘lim qo‘shish</td><td>anketa tuzilishi</td></tr>
+    <tr><td>Yuqori o‘ng burchak</td><td>🎨 mavzu (rang, shrift), 👁 oldindan ko‘rish (Preview), yuborish/nashr qilish tugmasi, ⋮ qo‘shimcha</td><td>dizayn, sinov, tarqatish</td></tr>
+    <tr><td>Savol kartasi</td><td>savol matni, tur tanlash, variantlar, «Majburiy» tugmasi, ⋮ (tavsif, validatsiya, variantlarni aralashtirish, bo‘limga o‘tish)</td><td>har bir savolni sozlash</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Eslatma</span><p>Google o‘z xizmatlarining interfeysini vaqti-vaqti bilan yangilaydi: tugmalar nomi yoki joyi biroz o‘zgarishi mumkin (masalan, tarqatish tugmasi ba’zi versiyalarda «Send», yangilarida «Publish»). Mantiq esa o‘zgarmaydi: <b>tuzish → sozlash → sinash → tarqatish → kuzatish</b>.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Google Forms’dan foydalanish uchun pullik obuna kerak.","a":false,"e":"Google hisobi bilan bepul."},
+   {"s":"Javoblarni Google Sheets jadvaliga bog‘lash mumkin.","a":true,"e":"Javoblar yorlig‘idagi «Link to Sheets» tugmasi."},
+   {"s":"Oldindan ko‘rish (Preview) rejimida yuborilgan javob ham haqiqiy javoblar qatoriga qo‘shiladi.","a":true,"e":"Ha! Shuning uchun sinov javoblarini tarqatishdan oldin o‘chirib tashlash kerak (Javoblar → ⋮ → barcha javoblarni o‘chirish)."},
+   {"s":"Bo‘limlar javobga qarab respondentni boshqa savollarga yo‘naltirish imkonini beradi.","a":true,"e":"«Javobga qarab bo‘limga o‘tish» (Go to section based on answer)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="So‘rovnoma tashkil etish" data-sub="2.1-mavzu">
+  <h2>Google Forms yordamida onlayn sotsiologik so‘rovnoma tashkil etish</h2>
+  <p class="lead-p">Avval butun jarayonni qushdek yuqoridan ko‘ramiz: Google Forms’da so‘rovnoma tashkil etish 7 qadamdan iborat. Namunaviy mavzu: <b>«Talabalarning kitob o‘qish odatlari»</b>.</p>
+  <ol class="steps">
+    <li><div class="st-title">Shakl yarating</div><p><code>forms.google.com</code> → «Bo‘sh shakl» (Blank) yoki Google Drive → «Yaratish» → Google Forms. Fayl avtomatik Drive’ga saqlanadi — alohida «Saqlash» tugmasi yo‘q.</p></li>
+    <li><div class="st-title">Sarlavha va tavsif</div><p>Sarlavha: «Talabalarning kitob o‘qish odatlari». Tavsif (murojaat): kim so‘rayapti, maqsad, ~5 daqiqa, anonim, ixtiyoriy, natija qanday ishlatiladi.</p></li>
+    <li><div class="st-title">Savollarni qo‘shing</div><p>Filtr → asosiy blok → demografiya. Har savol uchun mos tur.</p></li>
+    <li><div class="st-title">Sozlamalarni tekshiring</div><p>Email to‘plash o‘chiq (anonimlik), progress chizig‘i yoqilgan, tasdiqlash xabari yozilgan.</p></li>
+    <li><div class="st-title">Sinab ko‘ring</div><p>👁 Preview orqali o‘zingiz to‘ldiring, 2–3 kursdoshga sinov uchun yuboring. Sinov javoblarini keyin o‘chiring.</p></li>
+    <li><div class="st-title">Tarqating</div><p>Havola (qisqartirilgan), QR kod, Telegram guruh — tarqatish rejasiga ko‘ra.</p></li>
+    <li><div class="st-title">Kuzating va yoping</div><p>Javoblar sonini kuzating, eslatma yuboring, yetarli bo‘lgach «Javob qabul qilish»ni o‘chiring.</p></li>
+  </ol>
+  <div class="w-order" data-title="Jarayonni tartiblang"><script type="application/json">
+  ["Tadqiqot maqsadi va savollar ro‘yxatini qog‘ozda tayyorlash","forms.google.com’da yangi bo‘sh shakl yaratish","Sarlavha, tavsif va savollarni kiritish","Sozlamalarni anonim so‘rovga moslash","Preview orqali sinab ko‘rish va sinov javoblarini o‘chirish","Havola yoki QR kod orqali tarqatish","Javoblarni kuzatib, so‘rovni yopish"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Maqsadga mos anketa" data-sub="2.2-mavzu">
+  <h2>Google Forms muhitida sotsiologik tadqiqot maqsadiga mos elektron anketa yaratish</h2>
+  <p class="lead-p">Anketa savollari «xayolga kelganicha» emas, <b>tadqiqot maqsadidan</b> kelib chiqadi. Sotsiologiyada buni <b>operatsionallashtirish</b> deyishadi: mavhum tushunchani o‘lchanadigan belgilarga (indikatorlarga) aylantirish.</p>
+  <div class="table-wrap"><div class="cap">2.2-jadval. Maqsad → indikator → savol → tur</div>
+  <table><thead><tr><th>Vazifa</th><th>Indikator</th><th>Savol</th><th>Google Forms turi</th></tr></thead><tbody>
+    <tr><td>O‘qish faolligini aniqlash</td><td>oxirgi oyda o‘qilgan kitoblar soni</td><td>«Oxirgi 30 kunda nechta kitob o‘qib tugatdingiz?»</td><td>Bir nechta variantdan biri (0 / 1 / 2–3 / 4+)</td></tr>
+    <tr><td>O‘qish formatini aniqlash</td><td>qog‘oz, elektron, audio</td><td>«Qaysi formatlarda o‘qiysiz?»</td><td>Belgilash katakchalari</td></tr>
+    <tr><td>Munosabatni o‘lchash</td><td>o‘qishga qiziqish darajasi</td><td>«Kitob o‘qish sizga qanchalik yoqadi?»</td><td>Chiziqli shkala 1–5</td></tr>
+    <tr><td>To‘siqlarni aniqlash</td><td>vaqt, narx, qiziqish yo‘qligi</td><td>«Ko‘proq o‘qishingizga nima xalaqit beradi?»</td><td>Paragraf (ochiq savol)</td></tr>
+    <tr><td>Guruhlarni solishtirish</td><td>kurs, jins</td><td>«Kursingiz?»</td><td>Ochiluvchi ro‘yxat</td></tr>
+  </tbody></table></div>
+
+  <h3>Simulyator: Forms muharriri</h3>
+  <p>Quyidagi muharrir Google Forms’ning soddalashtirilgan nusxasi. O‘z variantingiz yoki «kitob o‘qish» mavzusida anketa tuzing. O‘ngdagi <b>talablar</b> siz ishlagan sari avtomatik tekshiriladi. «👁 Ko‘rish» yorlig‘ida anketani telefondagidek to‘ldiring, «📊 Javoblar»da natijani ko‘ring.</p>
+
+  <div class="card" id="a02-gf">
+    <style>
+      #a02-gf{--gf:#673AB7}
+      #a02-gf .gf-top{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);margin-bottom:12px}
+      #a02-gf .gf-top button{border:0;background:transparent;color:var(--text-2);padding:9px 12px;font:700 .92rem var(--f-body);cursor:pointer;border-bottom:3px solid transparent}
+      #a02-gf .gf-top button.on{color:var(--gf);border-bottom-color:var(--gf)}
+      [data-theme=dark] #a02-gf .gf-top button.on{color:#C4B5FD;border-bottom-color:#C4B5FD}
+      #a02-gf .gf-g{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px}
+      @media (max-width:860px){#a02-gf .gf-g{grid-template-columns:1fr}}
+      #a02-gf .gf-c{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+      #a02-gf .gf-c.head{border-top:8px solid var(--gf)}
+      #a02-gf .gf-c.q{border-left:5px solid #4285F4}
+      #a02-gf input[type=text],#a02-gf textarea,#a02-gf select{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;margin:3px 0}
+      #a02-gf .gf-title{font:800 1.3rem var(--f-display)!important}
+      #a02-gf .gf-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+      #a02-gf .gf-row > *{flex:1 1 160px}
+      #a02-gf .gf-tools{display:flex;justify-content:flex-end;gap:10px;align-items:center;margin-top:6px;font-size:.88rem}
+      #a02-gf .gf-tools label{display:flex;gap:5px;align-items:center;cursor:pointer;flex:none}
+      #a02-gf .gf-tools button{border:0;background:transparent;cursor:pointer;font-size:1.05rem;flex:none}
+      #a02-gf .gf-req{padding:12px;border-radius:14px;background:var(--surface-2);font-size:.88rem;position:sticky;top:70px;align-self:start}
+      #a02-gf .gf-req div{padding:5px 0;border-bottom:1px dashed var(--line)}
+      #a02-gf .gf-req div.ok{color:var(--ok)}
+      #a02-gf .gf-set label{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+      #a02-gf .gf-set input[type=checkbox]{width:20px;height:20px;accent-color:var(--gf)}
+      #a02-gf .gf-set select{max-width:220px}
+      #a02-gf .gf-ph{max-width:380px;margin:0 auto;border:10px solid #1A2233;border-radius:30px;padding:12px;background:#EDE7F6;color:#1A2233;max-height:620px;overflow:auto}
+      #a02-gf .gf-ph .pc{background:#fff;border-radius:10px;padding:12px;margin-bottom:10px}
+      #a02-gf .gf-ph .pc.h{border-top:8px solid var(--gf)}
+      #a02-gf .gf-ph .pc.err{outline:2px solid #D93025}
+      #a02-gf .gf-ph input[type=text],#a02-gf .gf-ph textarea,#a02-gf .gf-ph select,#a02-gf .gf-ph input[type=date]{background:#fff;color:#1A2233;border:1px solid #ccc;width:100%;box-sizing:border-box;padding:7px;border-radius:6px}
+      #a02-gf .gf-ph label{display:flex;gap:8px;align-items:center;padding:3px 0}
+      #a02-gf .gf-ph .sc{display:flex;justify-content:space-between;gap:4px;text-align:center;font-size:.85rem}
+      #a02-gf .gf-ph .sc label{flex-direction:column;gap:2px}
+      #a02-gf .gf-ph .st{color:#D93025}
+      #a02-gf .gf-ph .bar{height:8px;border-radius:8px;background:#D1C4E9;margin-bottom:10px;overflow:hidden}
+      #a02-gf .gf-ph .bar i{display:block;height:100%;width:100%;background:var(--gf)}
+      #a02-gf .gf-ph .sub{background:var(--gf);color:#fff;border:0;border-radius:6px;padding:9px 18px;font-weight:700;cursor:pointer}
+      #a02-gf .gf-rs .rq{padding:10px 12px;border-radius:12px;background:var(--surface-2);margin-bottom:8px}
+      #a02-gf .gf-rs .rb{display:grid;grid-template-columns:140px 1fr 40px;gap:8px;align-items:center;font-size:.86rem;margin:3px 0}
+      #a02-gf .gf-rs .rb i{display:block;height:12px;border-radius:6px;background:var(--gf)}
+      #a02-gf .gf-send code{display:block;padding:8px 10px;border-radius:8px;background:var(--surface-2);word-break:break-all;margin:6px 0}
+    </style>
+    <div class="gf-top"><button type="button" data-t="ed" class="on">✏ Savollar</button><button type="button" data-t="set">⚙ Sozlamalar</button><button type="button" data-t="pv">👁 Ko‘rish</button><button type="button" data-t="rs">📊 Javoblar <span class="gf-rc">0</span></button><button type="button" data-t="sd">📤 Yuborish</button></div>
+    <div class="gf-g">
+      <div class="gf-main"></div>
+      <div class="gf-req"><b>📋 Talablar (avtomatik tekshiruv)</b><div class="gf-rl"></div><div style="border:0;margin-top:6px"><b class="gf-sc">0 / 8</b></div></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a02-gf'); if(!w) return;
+    var TY={short:'Qisqa javob',para:'Paragraf',mc:'Bir nechta variantdan biri',cb:'Belgilash katakchalari',dd:'Ochiluvchi ro‘yxat',scale:'Chiziqli shkala',date:'Sana'};
+    var DEF_MSG='Javobingiz qayd etildi.';
+    var F={title:'Nomsiz shakl',desc:'',q:[{t:'',ty:'mc',o:['Variant 1'],req:false,min:1,max:5}],set:{email:'no',limit:false,edit:false,prog:false,shuf:false,summ:false,accept:true,msg:DEF_MSG},resp:[],seen:false};
+    var tab='ed', main=w.querySelector('.gf-main');
+    function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+    function opts(q){ return q.o.map(function(x){return x.trim();}).filter(Boolean); }
+    var RQ=[
+      ['Sarlavha yozilgan; tavsifda «anonim» so‘zi va vaqt («daqiqa») bor',function(){ return F.title.trim()!=='Nomsiz shakl' && F.title.trim().length>=5 && /anonim/i.test(F.desc) && /daqiqa/i.test(F.desc); }],
+      ['Kamida 6 ta savol, har birining matni yozilgan',function(){ return F.q.length>=6 && F.q.every(function(q){return q.t.trim().length>=5;}); }],
+      ['Kamida 4 xil savol turi ishlatilgan',function(){ var s={}; F.q.forEach(function(q){s[q.ty]=1;}); return Object.keys(s).length>=4; }],
+      ['Kamida bitta chiziqli shkala 1 dan 5 (yoki ko‘proq) gacha',function(){ return F.q.some(function(q){return q.ty==='scale'&&q.min===1&&q.max>=5;}); }],
+      ['Variantli savollarda ≥2 ta, takrorlanmagan variant',function(){ var c=F.q.filter(function(q){return q.ty==='mc'||q.ty==='cb'||q.ty==='dd';}); return c.length>0 && c.every(function(q){ var o=opts(q).map(function(x){return x.toLowerCase();}); return o.length>=2 && o.filter(function(x,i){return o.indexOf(x)===i;}).length===o.length; }); }],
+      ['Majburiy savollar bor, lekin hammasi emas',function(){ var n=F.q.filter(function(q){return q.req;}).length; return n>=1 && n<F.q.length; }],
+      ['Anonim so‘rov sozlamalari: email yig‘ilmaydi, progress chizig‘i yoqilgan, o‘z tasdiqlash xabari yozilgan',function(){ return F.set.email==='no' && F.set.prog && F.set.msg.trim()!==DEF_MSG && F.set.msg.trim().length>=10; }],
+      ['«Ko‘rish»da kamida 3 ta sinov javobi yuborilgan va «Javoblar»da ko‘rilgan',function(){ return F.resp.length>=3 && F.seen; }]
+    ];
+    function check(){
+      var rl=w.querySelector('.gf-rl'), n=0; rl.innerHTML='';
+      RQ.forEach(function(r,i){ var ok=r[1](); if(ok) n++; var d=document.createElement('div'); d.className=ok?'ok':''; d.textContent=(ok?'✅ ':'⬜ ')+(i+1)+'. '+r[0]; rl.appendChild(d); });
+      w.querySelector('.gf-sc').textContent=n+' / '+RQ.length+(n===RQ.length?' 🎉':'');
+      w.querySelector('.gf-rc').textContent=F.resp.length;
+      if(window.KG&&window.KG.setScore) window.KG.setScore('a02-gf',n,RQ.length,'Forms simulyatori talablari');
+    }
+    function ed(){
+      var h='<div class="gf-c head"><input type="text" class="gf-title" data-f="title" value="'+esc(F.title)+'" aria-label="shakl sarlavhasi"><textarea rows="3" data-f="desc" placeholder="Shakl tavsifi (murojaat): kim so‘rayapti, maqsad, necha daqiqa, anonimmi…" aria-label="shakl tavsifi">'+esc(F.desc)+'</textarea></div>';
+      F.q.forEach(function(q,i){
+        h+='<div class="gf-c q" data-i="'+i+'"><div class="gf-row"><input type="text" data-k="t" value="'+esc(q.t)+'" placeholder="Savol matni" aria-label="savol matni"><select data-k="ty" aria-label="savol turi">'+Object.keys(TY).map(function(k){return '<option value="'+k+'"'+(k===q.ty?' selected':'')+'>'+TY[k]+'</option>';}).join('')+'</select></div>';
+        if(q.ty==='mc'||q.ty==='cb'||q.ty==='dd') h+='<textarea rows="3" data-k="o" placeholder="Har bir variant — alohida qatorda" aria-label="variantlar">'+esc(q.o.join('\n'))+'</textarea>';
+        if(q.ty==='scale') h+='<div class="gf-row"><label>dan <select data-k="min"><option'+(q.min===0?' selected':'')+'>0</option><option'+(q.min===1?' selected':'')+'>1</option></select></label><label>gacha <select data-k="max">'+[2,3,4,5,6,7,8,9,10].map(function(v){return '<option'+(q.max===v?' selected':'')+'>'+v+'</option>';}).join('')+'</select></label></div>';
+        if(q.ty==='short') h+='<div style="color:var(--muted);font-size:.88rem">Qisqa javob matni…</div>';
+        if(q.ty==='para') h+='<div style="color:var(--muted);font-size:.88rem">Uzun javob matni…</div>';
+        if(q.ty==='date') h+='<div style="color:var(--muted);font-size:.88rem">📅 kun / oy / yil</div>';
+        h+='<div class="gf-tools"><button type="button" data-a="up" title="Yuqoriga">⬆</button><button type="button" data-a="cp" title="Nusxa">⧉</button><button type="button" data-a="del" title="O‘chirish">🗑</button><label><input type="checkbox" data-k="req"'+(q.req?' checked':'')+'> Majburiy</label></div></div>';
+      });
+      h+='<button class="btn primary sm" type="button" data-a="add">➕ Savol qo‘shish</button>';
+      main.innerHTML=h;
+    }
+    function st(){
+      var s=F.set;
+      main.innerHTML='<div class="gf-c gf-set"><b>Javoblar</b>'+
+        '<label>Email manzillarni to‘plash<select data-s="email"><option value="no"'+(s.email==='no'?' selected':'')+'>To‘planmasin</option><option value="ver"'+(s.email==='ver'?' selected':'')+'>Tasdiqlangan (Google hisobidan)</option><option value="inp"'+(s.email==='inp'?' selected':'')+'>Respondent o‘zi kiritadi</option></select></label>'+
+        '<label>1 ta javob bilan cheklash (Google hisobiga kirish talab qilinadi)<input type="checkbox" data-s="limit"'+(s.limit?' checked':'')+'></label>'+
+        '<label>Yuborilgandan keyin tahrirlashga ruxsat<input type="checkbox" data-s="edit"'+(s.edit?' checked':'')+'></label>'+
+        '<label>Javob qabul qilinmoqda<input type="checkbox" data-s="accept"'+(s.accept?' checked':'')+'></label>'+
+        '<b style="display:block;margin-top:12px">Taqdimot</b>'+
+        '<label>Progress chizig‘ini ko‘rsatish<input type="checkbox" data-s="prog"'+(s.prog?' checked':'')+'></label>'+
+        '<label>Savollar tartibini aralashtirish<input type="checkbox" data-s="shuf"'+(s.shuf?' checked':'')+'></label>'+
+        '<label>Natijalar xulosasini respondentlarga ko‘rsatish<input type="checkbox" data-s="summ"'+(s.summ?' checked':'')+'></label>'+
+        '<div style="padding-top:10px">Tasdiqlash xabari:<textarea rows="2" data-s="msg">'+esc(s.msg)+'</textarea></div></div>'+
+        '<div class="gf-c" style="font-size:.9rem;color:var(--text-2)">💡 <b>Etika eslatmasi:</b> email yig‘ilsa yoki «1 ta javob» yoqilsa (u Google hisobiga kirishni talab qiladi), respondent o‘zini anonim his qilmaydi va Google hisobi yo‘qlar javob bera olmaydi. Anonim so‘rovda takroriy javoblarga qarshi boshqa usullardan foydalaning: tarqatishni nazorat qilish, diqqat savoli, keyin tozalash.</div>';
+    }
+    function pv(){
+      var s=F.set, Q=F.q.slice(); if(s.shuf) Q=Q.map(function(q,i){return [Math.random(),q,i];}).sort(function(a,b){return a[0]-b[0];}).map(function(x){return x[1];});
+      var h='<div class="gf-ph">'+(s.prog?'<div class="bar"><i></i></div>':'')+'<div class="pc h"><div style="font-size:1.3rem;font-weight:800">'+esc(F.title)+'</div><div style="white-space:pre-wrap;font-size:.9rem;margin-top:6px">'+esc(F.desc)+'</div>'+(s.email!=='no'?'<div style="margin-top:8px;font-size:.85rem;color:#5f6368">📧 Email: '+(s.email==='ver'?'talaba@gmail.com (avtomatik yoziladi)':'<input type="text" placeholder="Emailingiz">')+'</div>':'')+(Q.some(function(q){return q.req;})?'<div class="st" style="font-size:.82rem;margin-top:6px">* Majburiy savol</div>':'')+'</div>';
+      if(!s.accept){ main.innerHTML=h+'<div class="pc">⛔ <b>«'+esc(F.title)+'» shakli endi javob qabul qilmayapti.</b><br>Agar xato deb o‘ylasangiz, shakl egasiga murojaat qiling.</div></div>'; return; }
+      Q.forEach(function(q){
+        var i=F.q.indexOf(q), nm='p'+i, o=opts(q);
+        h+='<div class="pc" data-p="'+i+'"><div style="font-weight:700;margin-bottom:6px">'+esc(q.t||'Savol')+(q.req?' <span class="st">*</span>':'')+'</div>';
+        if(q.ty==='short') h+='<input type="text" name="'+nm+'">';
+        if(q.ty==='para') h+='<textarea rows="3" name="'+nm+'"></textarea>';
+        if(q.ty==='date') h+='<input type="date" name="'+nm+'">';
+        if(q.ty==='mc') h+=o.map(function(x){return '<label><input type="radio" name="'+nm+'" value="'+esc(x)+'"> '+esc(x)+'</label>';}).join('');
+        if(q.ty==='cb') h+=o.map(function(x){return '<label><input type="checkbox" name="'+nm+'" value="'+esc(x)+'"> '+esc(x)+'</label>';}).join('');
+        if(q.ty==='dd') h+='<select name="'+nm+'"><option value="">Tanlang</option>'+o.map(function(x){return '<option>'+esc(x)+'</option>';}).join('')+'</select>';
+        if(q.ty==='scale'){ var a=[]; for(var v=q.min;v<=q.max;v++) a.push('<label>'+v+'<input type="radio" name="'+nm+'" value="'+v+'"></label>'); h+='<div class="sc">'+a.join('')+'</div>'; }
+        h+='</div>';
+      });
+      h+='<button class="sub" type="button">Yuborish</button> <span class="pv-msg" style="font-size:.85rem;color:#D93025"></span></div>';
+      main.innerHTML=h;
+      main.querySelector('.sub').addEventListener('click',function(){
+        var ans={}, bad=0;
+        F.q.forEach(function(q,i){
+          var c=main.querySelector('[data-p="'+i+'"]'), v;
+          if(q.ty==='cb') v=[].map.call(c.querySelectorAll('input:checked'),function(x){return x.value;});
+          else if(q.ty==='mc'||q.ty==='scale'){ var x=c.querySelector('input:checked'); v=x?x.value:''; }
+          else v=c.querySelector('input,textarea,select').value.trim();
+          var empty = Array.isArray(v)? !v.length : !v;
+          c.classList.toggle('err', q.req && empty); if(q.req&&empty) bad++;
+          ans[i]=v;
+        });
+        if(bad){ main.querySelector('.pv-msg').textContent='Bu savol majburiy — '+bad+' ta savolga javob bering.'; return; }
+        F.resp.push(ans);
+        main.querySelector('.gf-ph').innerHTML='<div class="pc h"><div style="font-size:1.2rem;font-weight:800">'+esc(F.title)+'</div><p style="white-space:pre-wrap">'+esc(F.set.msg)+'</p><a href="#" class="pv-again" style="color:var(--gf)">Yana javob yuborish</a>'+(F.set.summ?'<p style="font-size:.85rem;color:#5f6368">📊 Natijalar xulosasi respondentlarga ochiq (sozlama yoqilgan)</p>':'')+'</div>';
+        main.querySelector('.pv-again').addEventListener('click',function(e){ e.preventDefault(); pv(); });
+        check();
+      });
+    }
+    function rs(){
+      F.seen=F.resp.length>0;
+      var h='<div class="gf-c gf-rs"><b style="font-size:1.1rem">'+F.resp.length+' ta javob</b> '+(F.set.accept?'<span style="color:var(--ok)">● javob qabul qilinmoqda</span>':'<span style="color:var(--bad)">● qabul qilinmayapti</span>')+'<div style="font-size:.85rem;color:var(--text-2);margin:4px 0 10px">Haqiqiy Google Forms’da bu yerda «Sheets’ga bog‘lash» tugmasi bor — keyingi amaliyot mavzusi.</div>';
+      if(!F.resp.length) h+='<p>Hali javob yo‘q. «👁 Ko‘rish» yorlig‘ida anketani to‘ldirib yuboring.</p>';
+      else F.q.forEach(function(q,i){
+        h+='<div class="rq"><b>'+esc(q.t||'Savol')+'</b> <small style="color:var(--muted)">('+TY[q.ty]+')</small>';
+        if(q.ty==='mc'||q.ty==='cb'||q.ty==='dd'||q.ty==='scale'){
+          var cnt={}, keys=q.ty==='scale'?(function(){var a=[];for(var v=q.min;v<=q.max;v++)a.push(String(v));return a;})():opts(q);
+          keys.forEach(function(k){cnt[k]=0;});
+          F.resp.forEach(function(r){ var v=r[i]; (Array.isArray(v)?v:[v]).forEach(function(x){ if(x!=='' && x!=null) cnt[x]=(cnt[x]||0)+1; }); });
+          var mx=Math.max.apply(null,keys.map(function(k){return cnt[k]||0;}).concat([1]));
+          keys.forEach(function(k){ h+='<div class="rb"><span>'+esc(k)+'</span><span><i style="width:'+((cnt[k]||0)/mx*100)+'%"></i></span><span>'+(cnt[k]||0)+'</span></div>'; });
+        } else {
+          var t=F.resp.map(function(r){return r[i];}).filter(Boolean).slice(-5);
+          h+= t.length? '<ul style="margin:6px 0 0">'+t.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>' : '<div style="color:var(--muted)">javob yo‘q</div>';
+        }
+        h+='</div>';
+      });
+      h+='</div>';
+      main.innerHTML=h; check();
+    }
+    function sd(){
+      var code='forms.gle/'+(F.title.length*7919%100000).toString(36)+'Xa2';
+      main.innerHTML='<div class="gf-c gf-send"><b>📤 Shaklni yuborish</b>'+
+        '<p><b>🔗 Havola:</b><code>https://docs.google.com/forms/d/e/1FAIpQL…/viewform</code><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="sh"> Havolani qisqartirish</label><code class="shc" style="display:none">https://'+code+'</code></p>'+
+        '<p><b>✉ Email:</b> qabul qiluvchilar manzili, mavzu va xabar. Aniq ro‘yxatga yuborilganda javob berish darajasini hisoblash oson.</p>'+
+        '<p><b>&lt;/&gt; Saytga joylash (embed):</b><code>&lt;iframe src="https://docs.google.com/forms/d/e/…/viewform?embedded=true" width="640" height="800"&gt;&lt;/iframe&gt;</code></p>'+
+        '<p><b>▦ QR kod:</b> havolani QR kodga aylantirib (masalan, brauzerning «QR kod yaratish» funksiyasi orqali), auditoriya yoki yotoqxona e’lonlar taxtasiga joylang.</p>'+
+        '<p><b>👥 Hammualliflar:</b> ⋮ → «Hammualliflar qo‘shish» — jamoa a’zolari shaklni tahrirlay oladi (respondentlar emas!).</p></div>';
+      main.querySelector('.sh').addEventListener('change',function(){ main.querySelector('.shc').style.display=this.checked?'block':'none'; });
+    }
+    function show(){ [].forEach.call(w.querySelectorAll('.gf-top button'),function(b){b.className=b.dataset.t===tab?'on':'';}); ({ed:ed,set:st,pv:pv,rs:rs,sd:sd})[tab](); check(); }
+    w.querySelector('.gf-top').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b){ tab=b.dataset.t; show(); } });
+    main.addEventListener('input',function(e){
+      var t=e.target;
+      if(t.dataset.f){ F[t.dataset.f]=t.value; check(); return; }
+      if(t.dataset.s){ F.set[t.dataset.s]= t.type==='checkbox'? t.checked : t.value; check(); return; }
+      var c=t.closest('.gf-c.q'); if(!c||!t.dataset.k) return; var q=F.q[+c.dataset.i];
+      if(t.dataset.k==='t') q.t=t.value;
+      if(t.dataset.k==='o') q.o=t.value.split('\n');
+      check();
+    });
+    main.addEventListener('change',function(e){
+      var t=e.target; if(t.dataset.s){ F.set[t.dataset.s]= t.type==='checkbox'? t.checked : t.value; check(); return; }
+      var c=t.closest('.gf-c.q'); if(!c||!t.dataset.k) return; var q=F.q[+c.dataset.i];
+      if(t.dataset.k==='ty'){ q.ty=t.value; if((q.ty==='mc'||q.ty==='cb'||q.ty==='dd') && !opts(q).length) q.o=['Variant 1']; ed(); }
+      if(t.dataset.k==='req') q.req=t.checked;
+      if(t.dataset.k==='min') q.min=+t.value;
+      if(t.dataset.k==='max') q.max=+t.value;
+      check();
+    });
+    main.addEventListener('click',function(e){
+      var b=e.target.closest('button[data-a]'); if(!b) return; var a=b.dataset.a;
+      if(a==='add'){ F.q.push({t:'',ty:'mc',o:['Variant 1'],req:false,min:1,max:5}); ed(); check(); return; }
+      var c=b.closest('.gf-c.q'), i=+c.dataset.i;
+      if(a==='del'){ F.q.splice(i,1); }
+      if(a==='cp'){ var q=F.q[i]; F.q.splice(i+1,0,{t:q.t,ty:q.ty,o:q.o.slice(),req:q.req,min:q.min,max:q.max}); }
+      if(a==='up' && i>0){ var x=F.q[i]; F.q[i]=F.q[i-1]; F.q[i-1]=x; }
+      if(F.q.length && F.resp.length && a==='del'){ F.resp=[]; F.seen=false; }
+      ed(); check();
+    });
+    show();
+  })();
+  </script>
+</section>
+
+<section class="sec" data-toc="Savol turlari va sozlamalar" data-sub="2.3-mavzu">
+  <h2>Turli savol turlaridan foydalanish, javob variantlarini shakllantirish va so‘rovnoma parametrlarini sozlash</h2>
+  <p class="lead-p">Google Forms’da 10 dan ortiq savol turi bor. To‘g‘ri tur — keyinchalik toza va hisoblash oson ma’lumot demak.</p>
+
+  <div class="table-wrap"><div class="cap">2.3-jadval. Google Forms savol turlari</div>
+  <table><thead><tr><th>Tur (inglizcha nomi)</th><th>Qachon</th><th>Natija jadvalda</th></tr></thead><tbody>
+    <tr><td>Qisqa javob (Short answer)</td><td>yosh, shahar nomi, bitta so‘z</td><td>matn yoki son</td></tr>
+    <tr><td>Paragraf (Paragraph)</td><td>fikr, taklif, sabab — ochiq savol</td><td>uzun matn (keyin kodlash kerak)</td></tr>
+    <tr><td>Bir nechta variantdan biri (Multiple choice)</td><td>jins, kurs, «ha/yo‘q»</td><td>bitta qiymat</td></tr>
+    <tr><td>Belgilash katakchalari (Checkboxes)</td><td>«qaysi tarmoqlardan foydalanasiz?»</td><td>vergul bilan ajratilgan bir nechta qiymat</td></tr>
+    <tr><td>Ochiluvchi ro‘yxat (Dropdown)</td><td>uzun ro‘yxat: viloyat, fakultet</td><td>bitta qiymat</td></tr>
+    <tr><td>Chiziqli shkala (Linear scale)</td><td>qoniqish, rozilik 1–5 yoki 0–10</td><td>son</td></tr>
+    <tr><td>Jadval (Multiple choice grid / Checkbox grid)</td><td>bir nechta xizmatni bitta shkala bilan baholash</td><td>har qator — alohida ustun</td></tr>
+    <tr><td>Sana, Vaqt (Date, Time)</td><td>tadbir sanasi, uyg‘onish vaqti</td><td>sana/vaqt formatida</td></tr>
+    <tr><td>Fayl yuklash (File upload)</td><td>rasm, hujjat — respondent Google hisobiga kirishi shart</td><td>Drive’dagi faylga havola</td></tr>
+  </tbody></table></div>
+
+  <h3>Javob variantlarini shakllantirish</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">✅ Yaxshi amaliyot</h4><ul class="clean"><li>variantlar to‘liq va kesishmaydi</li><li>«Boshqa» (Other) varianti — kutilmagan javoblar uchun</li><li>«Bilmayman / javob berishni xohlamayman» — nozik savollarda</li><li>tartibsiz variantlarni aralashtirish (Shuffle option order) — birinchi variantni tanlash odatini kamaytiradi</li><li>shkala chetlariga yorliq: 1 — «umuman qoniqmayman», 5 — «to‘liq qoniqaman»</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">⛔ Xato</h4><ul class="clean"><li>shkala variantlarini aralashtirish (1, 4, 2, 5, 3 — chalkashlik!)</li><li>bir xil ma’noli variantlar: «Telegram», «telegram», «TG»</li><li>«Ha» / «Yo‘q» savoliga katakchalar — ikkalasini belgilash mumkin bo‘lib qoladi</li><li>yoshni ochiluvchi ro‘yxatda 16 dan 99 gacha sanash — qisqa javob + validatsiya qulayroq</li></ul></div>
+  </div>
+
+  <h3>Javob validatsiyasi va mantiqiy o‘tish</h3>
+  <p>Savol kartasidagi ⋮ menyusida <b>«Javob validatsiyasi»</b> bor. Masalan, yosh uchun: <i>Son → Oraliqda → 16 va 99</i>, xato matni: «Yoshingizni 16 dan 99 gacha son bilan kiriting». Variantli savolda esa <b>«Javobga qarab bo‘limga o‘tish»</b>: «Ishlaysizmi?» — «Ha» → «Ish» bo‘limi, «Yo‘q» → «Demografiya» bo‘limi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 640 170" role="img" aria-label="Bo‘limlar orqali mantiqiy o‘tish">
+      <defs><marker id="a02-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#465068"/></marker></defs>
+      <g font-family="Nunito, sans-serif" font-size="13">
+        <rect x="10" y="55" width="150" height="60" rx="12" fill="#C4B5FD"/><text x="85" y="80" text-anchor="middle" font-weight="700" fill="#1A2233">1-bo‘lim</text><text x="85" y="99" text-anchor="middle" fill="#1A2233">«Ishlaysizmi?»</text>
+        <rect x="245" y="10" width="160" height="56" rx="12" fill="#FDE68A"/><text x="325" y="34" text-anchor="middle" font-weight="700" fill="#1A2233">2-bo‘lim: Ish</text><text x="325" y="52" text-anchor="middle" fill="#1A2233">soat, daromad, sabab</text>
+        <rect x="470" y="55" width="160" height="60" rx="12" fill="#99F6E4"/><text x="550" y="80" text-anchor="middle" font-weight="700" fill="#1A2233">3-bo‘lim</text><text x="550" y="99" text-anchor="middle" fill="#1A2233">Demografiya</text>
+        <path d="M160,75 L243,40" stroke="#465068" stroke-width="2" marker-end="url(#a02-ar)"/><text x="190" y="46" fill="#465068">Ha</text>
+        <path d="M405,40 L468,75" stroke="#465068" stroke-width="2" marker-end="url(#a02-ar)"/>
+        <path d="M160,100 C260,150 380,150 468,100" fill="none" stroke="#465068" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a02-ar)"/><text x="315" y="150" text-anchor="middle" fill="#465068">Yo‘q → ish savollarini o‘tkazib yuborish</text>
+      </g>
+    </svg>
+    <figcaption><b>2.1-rasm.</b> «Javobga qarab bo‘limga o‘tish» sxemasi</figcaption>
+  </figure>
+
+  <h3>So‘rovnoma parametrlari (Sozlamalar)</h3>
+  <div class="table-wrap"><div class="cap">2.4-jadval. Asosiy sozlamalar va tadqiqotchi qarori</div>
+  <table><thead><tr><th>Sozlama</th><th>Nima qiladi</th><th>Anonim talabalar so‘rovida</th></tr></thead><tbody>
+    <tr><td>Email manzillarni to‘plash</td><td>respondent emailini yozib qoladi</td><td>❌ o‘chiq — anonimlik buziladi</td></tr>
+    <tr><td>1 ta javob bilan cheklash</td><td>takrorlashni to‘xtatadi, lekin Google hisobiga kirishni talab qiladi</td><td>odatda ❌ — hisobsiz respondentlar chetda qoladi</td></tr>
+    <tr><td>Javobni tahrirlashga ruxsat</td><td>yuborilgandan keyin o‘zgartirish</td><td>ixtiyoriy</td></tr>
+    <tr><td>Progress chizig‘i</td><td>qancha qolganini ko‘rsatadi</td><td>✅ yoqing — tashlab ketish kamayadi</td></tr>
+    <tr><td>Savollar tartibini aralashtirish</td><td>har respondentga boshqa tartib</td><td>⚠ ehtiyot bo‘ling: anketa mantig‘i (filtr → asosiy → demografiya) buziladi</td></tr>
+    <tr><td>Natijalar xulosasini ko‘rsatish</td><td>respondent boshqalarning javoblarini ko‘radi</td><td>❌ odatda o‘chiq — keyingi javoblarga ta’sir qiladi</td></tr>
+    <tr><td>Tasdiqlash xabari</td><td>yuborishdan keyingi matn</td><td>✅ minnatdorchilik + natijalar qayerda</td></tr>
+  </tbody></table></div>
+
+  <div class="w-trials" data-title="Sozlama natijasini oldindan ayting"><script type="application/json">
+  [{"t":"1 ta javob bilan cheklash","task":"<p>Anketa qishloq maktabi o‘qituvchilariga Telegram orqali yuborildi. «1 ta javob bilan cheklash» yoqilgan.</p>","predict":{"q":"Nima bo‘lishi mumkin?","o":["Google hisobi yo‘q yoki unga kirmagan o‘qituvchilar javob bera olmaydi","Hech narsa o‘zgarmaydi","Javoblar ikki barobar ko‘payadi","Anketa ochilmaydi"],"a":0},"result":"Respondentdan Google hisobiga kirish talab qilinadi.","why":"Bu sozlama takrorlarni to‘xtatadi, lekin qamrovni toraytiradi — tanlanma qiyshayishi mumkin."},
+   {"t":"Shkala variantlarini aralashtirish","task":"<p>«Qoniqish darajasi: 1 2 3 4 5» savolida «variantlarni aralashtirish» yoqilgan (bir nechta variantdan biri turi bilan).</p>","predict":{"q":"Oqibati?","o":["Respondent tartibsiz shkalani ko‘rib chalkashadi","Ma’lumot sifati oshadi","Hech qanday ta’siri yo‘q","Shkala avtomatik tartiblanadi"],"a":0},"result":"Tartibli variantlar aralashib ketadi.","why":"Aralashtirish faqat tartibsiz (nominal) variantlar uchun: tarmoqlar ro‘yxati, sabablar."},
+   {"t":"Preview’dagi sinov","task":"<p>Siz Preview’da anketani 5 marta to‘ldirdingiz, keyin havolani tarqatdingiz.</p>","predict":{"q":"Javoblar jadvalida nima bo‘ladi?","o":["5 ta sinov javobi haqiqiy javoblar bilan aralashib turadi","Sinov javoblari avtomatik o‘chadi","Sinov javoblari alohida varaqda","Hech narsa saqlanmagan"],"a":0},"result":"Sinov javoblari ham saqlangan.","why":"Tarqatishdan oldin Javoblar → ⋮ → «Barcha javoblarni o‘chirish»."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tarqatish va yig‘ish" data-sub="2.4-mavzu">
+  <h2>Tayyor anketani respondentlarga tarqatish va javoblarni yig‘ish jarayonini tashkil etish</h2>
+  <p class="lead-p">Anketa tayyor — endi u respondentga yetib borishi va javoblar nazorat ostida yig‘ilishi kerak. Simulyatordagi «📤 Yuborish» va «📊 Javoblar» yorliqlarini qayta ko‘ring.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">🔗</div><h4>Havola</h4><p>«Havolani qisqartirish» bilan forms.gle/… ko‘rinishi — Telegram va SMS uchun qulay.</p></div>
+    <div class="feature"><div class="ic">✉</div><h4>Email</h4><p>Aniq ro‘yxatga yuborish — javob berish darajasini hisoblash imkonini beradi.</p></div>
+    <div class="feature"><div class="ic">&lt;/&gt;</div><h4>Embed</h4><p>Kafedra saytiga yoki blogga iframe kodi bilan joylash.</p></div>
+    <div class="feature"><div class="ic">▦</div><h4>QR kod</h4><p>Auditoriya, yotoqxona, oshxona e’lonlarida — oflayn joydan onlayn anketaga.</p></div>
+    <div class="feature"><div class="ic">💬</div><h4>Messenjer</h4><p>Guruh va kanallarda havola + qisqa murojaat matni + muddat.</p></div>
+    <div class="feature"><div class="ic">👥</div><h4>Jamoa</h4><p>Hammualliflar shaklni birga tahrirlaydi; havolani esa faqat respondentlar oladi.</p></div>
+  </div>
+  <h3>Yig‘ish jarayonini boshqarish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Muddat va maqsadli son</div><p>Masalan, «7 kun, kamida 100 javob». Tarqatish xabarida muddatni yozing.</p></li>
+    <li><div class="st-title">Kuzatish</div><p>Javoblar yorlig‘i: <b>Xulosa</b> (diagrammalar), <b>Savol</b> bo‘yicha, <b>Alohida</b> (har bir respondent). ⋮ menyusida yangi javob haqida email-bildirishnoma yoqiladi.</p></li>
+    <li><div class="st-title">Eslatma</div><p>2–3 kundan keyin bitta muloyim eslatma. Ko‘p eslatma — spam.</p></li>
+    <li><div class="st-title">Tarkibni tekshirish</div><p>Kurslar, jinslar ulushi kutilganga mosmi? Biror guruh kam bo‘lsa — o‘sha guruhga qo‘shimcha tarqating.</p></li>
+    <li><div class="st-title">Yopish</div><p>«Javob qabul qilinmoqda» tugmasini o‘chiring, yopilish xabarini yozing. Keyin — eksport (3-amaliyot).</p></li>
+  </ol>
+  <div class="w-match" data-title="Vaziyat va to‘g‘ri harakat"><script type="application/json">
+  [["Respondentlar Telegram guruhida","Qisqartirilgan havola + murojaat matni"],["Talabalar oshxonada navbatda turadi","QR kodli e’lon"],["Kafedra saytiga tashrif buyuruvchilar","Embed (iframe) kodi"],["Aniq ro‘yxat: 60 ta magistrant emaili","Email orqali yuborish"],["Kerakli javoblar soni yig‘ildi","«Javob qabul qilinmoqda»ni o‘chirish"],["Hamkasb anketani birga tahrirlashi kerak","Hammualliflar qo‘shish"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p"><b>1–8-topshiriqlar</b> — Forms simulyatoridagi 8 ta talab (2.2-bo‘lim): ular avtomatik tekshiriladi. Quyidagi 9–10-topshiriqlar esa vaziyatli testlar.</p>
+  <div class="w-quiz" data-title="9. Tadqiqotchi qarori"><script type="application/json">
+  [{"q":"Anonim so‘rov: «Universitetda korrupsiya holatlariga duch kelganmisiz?» Qaysi sozlamalar to‘plami to‘g‘ri?","o":["Email yig‘ilmaydi, 1 javob cheklovi o‘chiq, natijalar xulosasi yopiq","Tasdiqlangan email yig‘iladi, 1 javob cheklovi yoqiq","Respondent emailini o‘zi kiritadi","Natijalar xulosasi hammaga ochiq"],"a":0,"e":"Nozik mavzuda anonimlik — birinchi o‘rinda."},
+   {"q":"Yoshni so‘rashning eng toza usuli?","o":["Qisqa javob + validatsiya: son, 16 dan 99 gacha","Paragraf","Katakchalar 16, 17, … 99","Sana turida tug‘ilgan kun (majburiy)"],"a":0,"e":"Toza son ma’lumot, keraksiz shaxsiy ma’lumotsiz."},
+   {"q":"«Qaysi ijtimoiy tarmoqlardan foydalanasiz?» uchun qaysi tur va sozlama?","o":["Belgilash katakchalari + «Boshqa» varianti","Bir nechta variantdan biri","Chiziqli shkala","Qisqa javob"],"a":0,"e":"Bir nechta javob + kutilmagan variantlar uchun «Boshqa»."},
+   {"q":"«Ishlaysizmi?» degan savolga «Yo‘q» deganlar ish haqidagi savollarni ko‘rmasligi uchun nima qilinadi?","o":["Ish savollarini alohida bo‘limga ajratib, «javobga qarab bo‘limga o‘tish»ni sozlash","Ish savollarini majburiy qilish","Savollar tartibini aralashtirish","Email yig‘ish"],"a":0,"e":"Branching — bo‘limlar orqali."}]
+  </script></div>
+  <div class="w-match" data-title="10. Savol va Google Forms turi"><script type="application/json">
+  [["«Oxirgi marta qachon kutubxonaga borgansiz?»","Sana"],["«Kutubxona, oshxona, Wi-Fi ni 1–5 bilan baholang»","Bir nechta variantli jadval (grid)"],["«Fakultetingiz?» (14 ta fakultet)","Ochiluvchi ro‘yxat"],["«Universitetni do‘stlaringizga tavsiya qilasizmi? 0–10»","Chiziqli shkala"],["«Talabalar hayotini yaxshilash bo‘yicha taklifingiz»","Paragraf"],["«Sizning jinsingiz?»","Bir nechta variantdan biri"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Sarlavha «Nomsiz shakl» qolgan, tavsif yo‘q</td><td>ishonchsizlik, past javob berish darajasi</td><td>aniq sarlavha + murojaat matni</td></tr>
+    <tr><td>Email yig‘ish yoqilgan «anonim» so‘rov</td><td>anonimlik va’dasi buziladi — etik xato</td><td>Sozlamalar → Email → «To‘planmasin»</td></tr>
+    <tr><td>Sinov javoblari o‘chirilmagan</td><td>natijalarda soxta javoblar</td><td>tarqatishdan oldin barcha javoblarni o‘chiring</td></tr>
+    <tr><td>Hamma savollar majburiy</td><td>tashlab ketish, «tasodifiy» javoblar</td><td>faqat tahlil uchun zarurlarini majburiy qiling</td></tr>
+    <tr><td>Tahrirlash havolasini respondentlarga yuborish</td><td>istalgan kishi savollarni o‘zgartira oladi!</td><td>respondentga faqat «Yuborish» oynasidagi havola</td></tr>
+    <tr><td>Yoshga «Paragraf» turi</td><td>«o‘n to‘qqiz», «19 yosh», «19» — tozalash azobi</td><td>qisqa javob + son validatsiyasi</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: haqiqiy Google Forms so‘rovnomasi</h3>
+    <p>Simulyatorda tuzgan anketangizni <b>haqiqiy Google Forms</b>’da yarating (variantingiz mavzusida, «Mustaqil ish» bo‘limiga qarang), kamida <b>10 ta haqiqiy javob</b> yig‘ing va Javoblar yorlig‘ining skrinshotini Discord’dagi dars postiga yuboring. Bajarilgan bandlarni belgilang. <span class="xp">+50 XP</span></p>
+    <ul class="checklist">
+      <li data-pts="2">Sarlavha va murojaat matni: maqsad, vaqt, anonimlik, ixtiyoriylik</li>
+      <li data-pts="2">8–12 savol, kamida 5 xil tur, kamida bitta jadval (grid) yoki shkala</li>
+      <li data-pts="2">Kamida bitta javob validatsiyasi (masalan, yosh 16–99)</li>
+      <li data-pts="2">Kamida bitta «javobga qarab bo‘limga o‘tish» (branching)</li>
+      <li data-pts="1">Sozlamalar anonim so‘rovga mos, progress chizig‘i va tasdiqlash xabari bor</li>
+      <li data-pts="1">Sinov javoblari o‘chirilgan, havola qisqartirilgan</li>
+      <li data-pts="2">Kamida 10 ta haqiqiy javob yig‘ilgan</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Google Forms’da yaratilgan shakl qayerda saqlanadi?","o":["Google Drive’da, avtomatik","Kompyuterning ish stolida","Faqat brauzer xotirasida","Email ichida"],"a":0,"e":"Alohida «saqlash» tugmasi yo‘q."},
+   {"q":"Bir nechta javobni tanlash mumkin bo‘lgan savol turi?","o":["Belgilash katakchalari (Checkboxes)","Bir nechta variantdan biri","Ochiluvchi ro‘yxat","Chiziqli shkala"],"a":0,"e":"Katakchalar — bir nechta, dumaloq tugmalar — bitta."},
+   {"q":"«1 ta javob bilan cheklash» sozlamasining yon ta’siri?","o":["Respondentdan Google hisobiga kirish talab qilinadi","Savollar soni kamayadi","Anketa rangsiz bo‘ladi","Javoblar o‘chadi"],"a":0,"e":"Hisobsiz respondentlar chetda qoladi."},
+   {"q":"Javoblar yorlig‘ida qaysi uchta ko‘rinish bor?","o":["Xulosa, Savol, Alohida (Summary, Question, Individual)","Rang, Shrift, Rasm","Savollar, Sozlamalar, Mavzu","Excel, Word, PowerPoint"],"a":0,"e":"Umumiy diagrammalar, savol bo‘yicha va har bir respondent bo‘yicha."},
+   {"q":"So‘rov yakunlangach birinchi navbatda nima qilinadi?","o":["«Javob qabul qilinmoqda»ni o‘chirish","Shaklni o‘chirib tashlash","Email yig‘ishni yoqish","Savollarni aralashtirish"],"a":0,"e":"Keyin ma’lumot eksport qilinadi va tahlil qilinadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Google Forms’da yangi shakl qanday yaratiladi?</summary><p>forms.google.com → bo‘sh shakl, yoki Google Drive → Yaratish → Google Forms. Shakl Drive’da avtomatik saqlanadi.</p></details>
+    <details class="qa"><summary>Operatsionallashtirish nima va anketa tuzishda qanday qo‘llanadi?</summary><p>Mavhum tushunchani o‘lchanadigan indikatorlarga aylantirish: «o‘qish faolligi» → «oxirgi 30 kunda o‘qilgan kitoblar soni».</p></details>
+    <details class="qa"><summary>Google Forms’dagi asosiy savol turlarini sanang.</summary><p>Qisqa javob, paragraf, bir nechta variantdan biri, katakchalar, ochiluvchi ro‘yxat, fayl yuklash, chiziqli shkala, jadvallar, sana, vaqt.</p></details>
+    <details class="qa"><summary>«Boshqa» varianti va variantlarni aralashtirish qachon ishlatiladi?</summary><p>«Boshqa» — barcha variantlarni oldindan bilmaganda; aralashtirish — tartibsiz (nominal) variantlarda, shkalalarda emas.</p></details>
+    <details class="qa"><summary>Javob validatsiyasiga ikki misol keltiring.</summary><p>Yosh: son, 16 dan 99 gacha; email: matn → email manzil formati; javob uzunligi: kamida 20 belgi.</p></details>
+    <details class="qa"><summary>Anonim so‘rovda qaysi sozlamalar o‘chiq bo‘lishi kerak va nega?</summary><p>Email to‘plash (shaxsni aniqlaydi), odatda «1 ta javob» (hisobga kirishni talab qiladi), natijalar xulosasini ko‘rsatish (boshqalar javobiga ta’sir qiladi).</p></details>
+    <details class="qa"><summary>Anketani tarqatishning kamida 4 usulini ayting.</summary><p>Havola (qisqartirilgan), email, embed kodi, QR kod, messenjer guruhlari.</p></details>
+    <details class="qa"><summary>Javoblarni yig‘ish jarayonini qanday boshqarasiz?</summary><p>Muddat va maqsadli son belgilanadi, javoblar kuzatiladi, eslatma yuboriladi, tarkib tekshiriladi, yetarli bo‘lgach qabul to‘xtatiladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Raqamli sotsiologik tadqiqot metodlari va onlayn ma’lumot yig‘ish»</b> (12 soat).</p>
+  <ol class="num-list">
+    <li>Variantingiz mavzusida «maqsad → indikator → savol → tur» jadvalini tuzing (kamida 8 qator).</li>
+    <li>Shu jadval asosida haqiqiy Google Forms anketasini yarating (Boss level talablari bilan).</li>
+    <li>Tarqatish rejasini yozing va kamida 10 ta javob yig‘ing.</li>
+    <li>Qisqa hisobot (1 sahifa): nechta taklif, nechta javob, javob berish darajasi; qaysi savollar respondentlarga qiyin bo‘ldi; keyingi safar nimani o‘zgartirasiz.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Talabalarning kitob o‘qish odatlari","Universitet oshxonasi xizmatlaridan qoniqish","Talabalar va mobil o‘yinlar","Yoshlarning sportga munosabati","Talabalarning yarim kunlik ishi","Ijtimoiy tarmoqlarda o‘tkaziladigan vaqt","Talabalarning uyqu rejimi","Onlayn xarid odatlari","Kasb tanlash motivlari","Universitet tadbirlarida ishtirok","Yotoqxonada yashash sharoitlari","Talabalarning moliyaviy savodxonligi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Maqsad → indikator → savol jadvali mantiqiy</td><td>1</td></tr>
+    <tr><td>Anketa Boss level talablariga to‘liq mos</td><td>2</td></tr>
+    <tr><td>Kamida 10 ta haqiqiy javob, tarqatish rejasi bor</td><td>1</td></tr>
+    <tr><td>Hisobot: javob berish darajasi va xulosalar</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Jarayon</b>Reja → shakl → savollar → sozlamalar → sinov → tarqatish → kuzatish.</div>
+    <div><b>Maqsaddan savolga</b>Tushuncha → indikator → savol → Google Forms turi.</div>
+    <div><b>To‘g‘ri tur</b>Yosh — qisqa javob + validatsiya; tarmoqlar — katakchalar; qoniqish — shkala.</div>
+    <div><b>Variantlar</b>To‘liq, kesishmaydigan; «Boshqa», «Bilmayman»; shkalani aralashtirmang.</div>
+    <div><b>Sozlamalar = etika</b>Anonim so‘rovda email yig‘ilmaydi, progress chizig‘i yoqiladi.</div>
+    <div><b>Tarqatish</b>Havola, email, embed, QR, messenjer — kanal tanlanmani belgilaydi.</div>
+    <div><b>Nazorat</b>Sinov javoblarini o‘chiring, javoblarni kuzating, vaqtida yoping.</div>
+  </div>
+</section>

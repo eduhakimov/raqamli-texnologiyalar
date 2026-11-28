@@ -1,0 +1,175 @@
+ uslublar , avtomatik mundarija, taglavhalar, havolalar — sotsiologik anketa va hisobotni bir necha daqiqada professional ko‘rinishga keltiradigan vositalar.",
+ "goals": [
+ "Word interfeysi (lenta, tablar, guruhlar, holat qatori) elementlarini topib, vazifasini tushuntira olasiz",
+ "matnni yaratish, tahrirlash (izlash va almashtirish, imlo tekshiruvi) va formatlashning belgi, abzats, sahifa darajalarini farqlay olasiz",
+ "sotsiologik anketa uchun raqamlangan savollar, javob variantlari va matritsa-jadval tayyorlash usullarini qo‘llay olasiz",
+ "hisobotda sarlavha uslublari, avtomatik mundarija, taglavha, izoh va iqtiboslardan foydalana olasiz",
+ "qo‘lda formatlash o‘rniga uslublar orqali yagona rasmiylashtirish tamoyilini asoslab bera olasiz",
+ "eng zarur tezkor tugmalarni yodda saqlab, ishni tezlashtira olasiz"
+ ],
+ "z": "Uslub — sizning avtopilotingiz",
+ "pyto": "Bugungi asosiy sir: matnni ko‘rinishi bilan emas, vazifasi bilan belgilang . «Bu qator katta va qalin bo‘lsin» emas, «bu — 1-darajali sarlavha». Qolganini Word o‘zi qiladi."
+}
+-->
+ Mundarijani qo‘lda yozdingizmi? Endi 2-bobga bitta sahifa qo‘shing… 
+Kurs ishini topshirishga bir soat qoldi. Rahbar «kirishga yana bir abzats qo‘shing» dedi. Natijada barcha boblar bir sahifaga siljidi — qo‘lda yozilgan mundarijadagi 15 ta raqam endi noto‘g‘ri. Jadvallarni ham qayta raqamlash kerak: «3-jadval» endi aslida 4-jadval… Word’da bularning hammasi bitta tugma bilan yangilanadi — faqat hujjat boshidanoq to‘g‘ri tuzilgan bo‘lsa.
+Tayanch iboralar
+Atamalarda Word’ning inglizcha va ruscha interfeys nomlari ham berilgan — kompyuteringizda qaysi til o‘rnatilgan bo‘lsa, shunisini toping.
+Microsoft Word dasturining matnli hujjatlarni yaratish, tahrirlash va formatlash imkoniyatlari
+Microsoft Word — Microsoft 365 (Office) paketining matn muharriri. Uning bepul muqobillari ham bor: Google Docs (brauzerda), LibreOffice Writer. Bu darsdagi tamoyillar uchalasida ham bir xil ishlaydi — faqat menyu nomlari biroz farq qiladi.
+Interfeys bilan tanishuv
+Raqamli nuqtalarni bosing — har bir element vazifasi pastda chiqadi.
+ [svg]
+Yaratish va tahrirlash
+📄 Yaratish
+ Fayl → Yaratish : bo‘sh hujjat yoki shablon (hisobot, rezyume, xat). Kafedra shabloni bo‘lsa — har doim shundan boshlang. Hujjatni darhol to‘g‘ri nom bilan saqlang va avtosaqlash ni yoqing (OneDrive’da).
+✏ Tahrirlash
+Izlash va almashtirish ( Ctrl + H ), imlo va grammatika ( F7 ), so‘zlar soni, O‘zgarishlarni kuzatish ( Ctrl + Shift + E ) va izohlar ( Taqriz → Yangi izoh ) — rahbar bilan ishlash uchun.
+ Bilasizmi? 
+Word’ning o‘zbek tili imlo lug‘ati har doim ham o‘rnatilmagan bo‘ladi — shunda butun matn qizil chiziq bilan to‘lib ketadi. Taqriz → Til → Tekshirish tilini o‘rnatish orqali tilni to‘g‘ri belgilang yoki imlo tekshiruvini shu matn uchun o‘chiring. Lotin yozuvida o‘ , g‘ harflaridagi belgi bir xil bo‘lishi uchun «Almashtirish» bilan o' ni o‘ ga almashtirib chiqish foydali.
+Formatlashning to‘rt darajasi
+Word’da har bir formatlash buyrug‘i ma’lum darajaga tegishli. Darajani tushunish — «nega abzats o‘rtasidagi so‘zni tanlab, markazga tekislasam, butun abzats markazga ketdi?» degan savolga javob.
+5.1-jadval. Formatlash darajalari
+ Daraja Nimaga ta’sir qiladi Misollar Qayerda 
+ Belgi (character) Tanlangan harf va so‘zlarga Shrift, o‘lcham, qalin, kursiv, rang, indeks (m²) Bosh sahifa → Shrift 
+ Abzats (paragraph) Butun abzatsga (Enter’gacha) Tekislash, chekinish, qatorlar oralig‘i, oldidan/keyin interval, ro‘yxat Bosh sahifa → Abzats 
+ Sahifa / bo‘lim (section) Bo‘limdagi barcha sahifalarga Qog‘oz o‘lchami, yo‘nalish, hoshiyalar, ustunlar, kolontitullar Maket 
+ Hujjat (document) Butun faylga Mavzu (tema), uslublar to‘plami, standart shrift Dizayn 
+ ¶ tugmasi — rentgen 
+ Ctrl + Shift + 8 yashirin belgilarni ko‘rsatadi: ¶ — abzats oxiri, · — bo‘sh joy, → — tabulyatsiya. Agar matnni bo‘sh joylar bilan «markazga surgan» yoki Enter bilan keyingi sahifaga o‘tgan bo‘lsangiz — rentgen hammasini fosh qiladi. To‘g‘ri yo‘l: markaz uchun Ctrl + E , yangi sahifa uchun Ctrl + Enter .
+Sotsiologik anketa, tadqiqot hisoboti, jadval va boshqa ilmiy-amaliy hujjatlarni tayyorlash usullari
+Endi nazariyani sotsiologning uchta asosiy hujjatiga qo‘llaymiz: anketa (respondent uchun), hisobot (o‘quvchi uchun) va jadval (ma’lumot uchun).
+Anketa: respondentga qulay, kodlashga tayyor
+Qog‘oz anketa ko‘pincha Word’da tayyorlanadi (onlayn variant esa keyingi amaliyotlarda Google Forms’da). Uning namunaviy bo‘lagi:
+ 5. Raqamli kutubxonadan qanchalik tez-tez foydalanasiz? (bitta javobni belgilang) 
+☐ 1. Har kuni ☐ 2. Haftada 1–3 marta ☐ 3. Haftada bir martadan kam ☐ 4. Umuman foydalanmayman
+ 6. Quyidagi fikrlarga qanchalik qo‘shilasiz? (har bir qatorda bitta katakni belgilang) 
+ Fikr To‘liq qo‘shilaman Qo‘shilaman Qo‘shilmayman Umuman qo‘shilmayman 
+ 6.1. Kerakli kitobni tez topaman ☐ 1 ☐ 2 ☐ 3 ☐ 4 
+ 6.2. Sayt telefonda qulay ishlaydi ☐ 1 ☐ 2 ☐ 3 ☐ 4 
+Savollarni avtomatik raqamlang
+Raqamlangan ro‘yxat ( Bosh sahifa → Raqamlash ) yoki ko‘p darajali ro‘yxat (5, 5.1, 5.2). Savol qo‘shsangiz yoki o‘chirsangiz — raqamlar o‘zi to‘g‘rilanadi.
+Javob variantlariga kod raqam bering
+«☐ 1. Har kuni» — keyin ma’lumot kiritishda aynan shu raqam (kod) yoziladi. Katakcha belgisi: Qo‘yish → Belgi (☐) yoki Dasturchi tabidagi «Bayroqcha» boshqaruv elementi (elektron to‘ldirish uchun).
+Matritsa savollar — jadvalda
+Bir xil shkala (Likert) bilan baholanadigan bir nechta fikr — jadval: satrlar — fikrlar, ustunlar — javoblar. Bu joyni tejaydi va respondent adashmaydi.
+Savol va variantlarini ajratmang
+Savol bir sahifada, variantlari keyingisida qolmasligi uchun: savol abzatsida Abzats → Sahifadagi joylashuv → Keyingisi bilan birga (Keep with next).
+Bloklarni sahifa uzilishi bilan ajrating
+Yangi blok yangi sahifadan — Ctrl + Enter , Enter’ni ko‘p bosish emas.
+Hisobot: tuzilma, mundarija, havolalar
+5.2-jadval. Hisobot uchun Word vositalari
+ Vazifa Vosita Yo‘l 
+ Bo‘lim nomlari Sarlavha 1, Sarlavha 2 uslublari Bosh sahifa → Uslublar 
+ Mundarija Avtomatik mundarija Havolalar → Mundarija; yangilash — F9 
+ Jadval va rasm nomlari Taglavha (avtomatik raqam) Havolalar → Taglavha qo‘yish 
+ «(2-jadvalga qarang)» O‘zaro havola Havolalar → O‘zaro havola 
+ Manba yoki izoh sahifa ostida Sahifa osti izohi (footnote) Havolalar → Izoh qo‘yish ( Ctrl + Alt + F ) 
+ Adabiyotlar ro‘yxati Iqtiboslar va bibliografiya (APA, GOST uslublari) Havolalar → Iqtibos qo‘yish → Bibliografiya 
+ Sahifa raqami (titulda yo‘q) Kolontitul + «Birinchi sahifa boshqacha» Qo‘yish → Sahifa raqami 
+ Keng jadval uchun albom sahifa Bo‘lim uzilishi Maket → Uzilishlar → Keyingi sahifa 
+Jadval: ma’lumotni toza ko‘rsatish
+Jadval qo‘yish: Qo‘yish → Jadval ; Excel’dan nusxalangan jadval uchun «Manba formatini saqlash» yoki «Faqat matn» tanlovlari.
+Tab bilan ajratilgan matnni bir zumda jadvalga aylantirish: Qo‘yish → Jadval → Matnni jadvalga aylantirish .
+Uzun jadvalda sarlavha qatori har sahifada takrorlansin: Jadval xususiyatlari → Satr → Sarlavha qatori sifatida takrorlash .
+Sonlar — o‘ngga yoki o‘nli belgi bo‘yicha tekislanadi; birliklar sarlavhada («Ulushi, %»), har katakda emas.
+Bo‘sh katak qoldirmang: ma’lumot yo‘q bo‘lsa — «–» belgisi va izoh.
+Simulyator: «aqlli hisobot» quring
+Quyida hisobot qoralamasi. Hamma qatorlar hozircha «Oddiy» uslubda, bittasi esa qo‘lda sarlavhaga o‘xshatib bezatilgan. Vazifa: qatorni bosing, lentadan uslubni tanlang. Navigatsiya paneli va mundarija qanday o‘zgarishini kuzating. Keyin «Sarlavha 1» uslubining rangini o‘zgartirib ko‘ring — bitta bosish butun hujjatni yangilaydi!
+ Uslublar: 
+ Oddiy 
+ Nom 
+ Sarlavha 1 
+ Sarlavha 2 
+ Qo‘lda: 19pt B 
+ «Sarlavha 1» rangi: To‘q ko‘k Qora To‘q qizil Yashil 
+ o‘lchami: 16 15 18 
+ 🧭 Navigatsiya paneli 
+ MUNDARIJA ↻ Mundarijani yangilash (F9) 
+ 🧪 Tekshirish ↻ Qaytadan 
+Vazifa: hisobot nomiga — «Nom»; Kirish, Metodologiya, Natijalar, Xulosa — «Sarlavha 1»; Tanlanma, So‘rovnoma vositasi — «Sarlavha 2» uslubini bering. Keyin mundarijani yangilang.
+Hujjatlarning tarkibiy elementlarini yagona uslubda rasmiylashtirish tamoyillari
+Brendlar — Uzum, Payme, Telegram — dizaynida qat’iy «uslub qo‘llanmasi»ga amal qiladi: bitta shrift, cheklangan ranglar, bir xil tugmalar. Ilmiy hujjat ham shunday: bir xil elementlar bir xil ko‘rinishda bo‘lsa, o‘quvchi mazmunga e’tibor beradi, bezakka emas.
+Tarkibiy elementlar va ularning uslublari
+5.3-jadval. Hisobotning tarkibiy elementlari uchun namunaviy uslublar xaritasi
+ Element Uslub Namunaviy parametrlar 
+ Asosiy matn Oddiy (Normal) Times New Roman 14, interval 1,5, chekinish 1,25 sm, ikki chet bo‘yicha 
+ Bob nomi Sarlavha 1 14–16 pt, qalin, BOSH HARFLAR, markazda, yangi sahifadan 
+ Paragraf nomi Sarlavha 2 14 pt, qalin, chapdan chekinish bilan 
+ Jadval/rasm nomi Taglavha (Caption) 12 pt; jadval nomi ustida, rasm nomi ostida 
+ Jadval ichi Jadval matni (o‘z uslubingiz) 12 pt, interval 1,0, chekinishsiz 
+ Iqtibos Iqtibos (Quote) Kursiv, chapdan chekinish 
+ Ro‘yxatlar Ro‘yxat abzatsi Bir xil belgi yoki raqam formati butun hujjatda 
+Yagona uslubning 7 qoidasi
+ Avval uslub, keyin matn. Hujjatni boshlashdan oldin «Oddiy» va sarlavha uslublarini talablarga moslang (o‘ng tugma → O‘zgartirish).
+ Qo‘lda formatlashni minimal qiling. Faqat alohida so‘zni ajratish (kursiv atama) uchun. Butun abzats yoki sarlavha — faqat uslub orqali.
+ Nusxalangan matnni «tozalang». Internetdan yoki boshqa fayldan qo‘yishda — Qo‘yish → Faqat matnni saqlash (Keep Text Only) yoki qo‘ygandan keyin Ctrl + Space / Ctrl + Shift + N .
+ Raqamlashni avtomatlashtiring. Bob raqamlari ko‘p darajali ro‘yxatni sarlavha uslublariga bog‘lab, jadval va rasm raqamlari — taglavhalar orqali.
+ Bir xil elementlar — bir xil formatda. Barcha jadvallar bir xil chiziq va shriftda, barcha diagrammalar bir xil rang palitrasida.
+ Formatlash cho‘tkasidan foydalaning. Bitta to‘g‘ri bezatilgan elementni tanlab, «Formatlash cho‘tkasi» (Format Painter) tugmasini bosing va boshqa elementga suring. Ikki marta bossangiz — cho‘tka bir nechta joyga qo‘llanadi (Esc — to‘xtatish).
+ Shablonga aylantiring. Tayyor sozlamalarni .dotx shablon qilib saqlang — keyingi kurs ishi, anketa va hisobot avtomatik bir xil chiqadi.
+ Formatni «tekshirish» 
+Biror matn nega boshqacha ko‘rinayotganini bilish uchun uni tanlab, Shift + F1 bosing — «Formatlashni ko‘rsatish» paneli uslub va qo‘lda qo‘shilgan formatlashni alohida ko‘rsatadi.
+ [svg]
+ 5.2-rasm. Qo‘lda formatlash va uslub orqali formatlash: farq hujjat qanchalik uzun bo‘lsa, shunchalik katta
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘risi 
+ Sarlavhalar qo‘lda kattalashtirilgan Mundarija va navigatsiya ishlamaydi Sarlavha 1, 2 uslublari 
+ Mundarija qo‘lda yozilgan Har o‘zgarishda raqamlar noto‘g‘ri Havolalar → Mundarija, keyin F9 
+ Enter bilan keyingi sahifaga o‘tish Matn qo‘shilsa, hamma narsa siljiydi Ctrl + Enter (sahifa uzilishi) 
+ Bo‘sh joylar bilan tekislash yoki chekinish Notekis, shrift o‘zgarsa buziladi Tekislash tugmalari, chekinish, tabulyatsiya 
+ Jadval va rasm raqamlari qo‘lda Qo‘shimcha jadvaldan keyin raqamlar chalkashadi Taglavha + o‘zaro havola 
+ Titul varag‘ida sahifa raqami Rasmiylashtirish talabi buzilgan «Birinchi sahifa boshqacha» belgisi 
+ Topshirishdan oldin maydonlar yangilanmagan Mundarijada eski sahifa raqamlari Ctrl + A → F9 , keyin PDF 
+Mustahkamlash
+// 1 DAQIQADA ESLAB QOLING
+Formatlash darajalari: belgi → abzats → sahifa (bo‘lim) → hujjat.
+Sarlavha = uslub, qo‘lda bezak emas. Mundarija va navigatsiya uslublarga tayanadi.
+Havolalar tabi: mundarija, taglavha, o‘zaro havola, izoh, iqtibos va bibliografiya.
+Anketa: avtomatik raqamlash, kodli variantlar, matritsa — jadvalda, «Keyingisi bilan birga».
+Topshirishdan oldin: ¶ bilan tekshirish, Ctrl + A → F9 , PDF.
+ 🎓 Kurs ishi Uslublar bilan yozilgan 30 sahifalik ish rahbar talabiga 5 daqiqada moslashadi.
+ 🏢 Ish joyida Hokimlik yoki kompaniya hisobotlari ham korporativ shablon asosida tayyorlanadi.
+ 📝 Grant arizasi Belgilangan hajm (so‘zlar soni) va formatga qat’iy rioya qilinmasa, ariza ko‘rib chiqilmasligi mumkin.
+Yakuniy test
+Nazorat savollari
+Word lentasi qanday tuzilgan? Asosiy tablarni ayting.
+Lenta tablar va guruhlardan iborat: Fayl, Bosh sahifa, Qo‘yish, Dizayn, Maket, Havolalar, Xatlar, Taqriz, Ko‘rinish. Har bir tab ichida buyruqlar guruhlarga (Shrift, Abzats, Uslublar…) ajratilgan.
+Formatlashning qanday darajalari bor?
+Belgi (shrift, rang), abzats (tekislash, interval, chekinish), sahifa/bo‘lim (hoshiya, yo‘nalish, kolontitul), hujjat (tema, uslublar to‘plami).
+Uslub nima va u qo‘lda formatlashdan nimasi bilan afzal?
+Nomlangan formatlash to‘plami. Bir xil elementlar bir xil ko‘rinadi, mundarija va navigatsiya ishlaydi, o‘zgartirish bitta joyda bajariladi.
+Avtomatik mundarija qanday yaratiladi va yangilanadi?
+Sarlavhalarga Sarlavha 1, 2 uslublari beriladi; Havolalar → Mundarija; o‘zgarishdan keyin mundarija ustida F9 yoki «Mundarijani yangilash».
+Sotsiologik anketani Word’da tayyorlashda qanday vositalardan foydalaniladi?
+Raqamlangan ro‘yxat, kodli javob variantlari, ☐ belgisi yoki bayroqcha boshqaruv elementi, matritsa savollar uchun jadval, «Keyingisi bilan birga» sozlamasi, sahifa uzilishi.
+Taglavha va o‘zaro havola nima uchun kerak?
+Taglavha jadval va rasmlarni avtomatik raqamlaydi, o‘zaro havola matndan ularga yangilanadigan havola beradi — jadval qo‘shilsa ham raqamlar to‘g‘ri qoladi.
+Titul varag‘ida sahifa raqamini qanday yashirish mumkin?
+Kolontitulni ochib, «Birinchi sahifa boshqacha» (Different First Page) belgisini qo‘yish orqali.
+Nusxalangan matn formatini qanday tozalash mumkin?
+«Faqat matnni saqlash» bilan qo‘yish yoki qo‘ygandan keyin «Formatlashni tozalash», Ctrl + Space , Ctrl + Shift + N .
+Yashirin belgilar (¶) nimani ko‘rsatadi va nega foydali?
+Abzats oxiri, bo‘sh joylar, tabulyatsiya va uzilishlarni. Ortiqcha bo‘sh joy va Enter’lar bilan qilingan «soxta» formatlashni topishga yordam beradi.
+Shablon (.dotx) sotsiolog uchun qanday foyda beradi?
+Uslublar, sahifa parametrlari, titul va tuzilma bir marta sozlanadi; barcha anketa va hisobotlar bir xil, talablarga mos chiqadi.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Ilmiy axborot, akademik halollik va raqamli media savodxonligi» (12 soat). Bu darsga bog‘liq qismi — ilmiy matnni to‘g‘ri rasmiylashtirish, manbalarga havola va adabiyotlar ro‘yxatini Word vositalari bilan yuritish.
+Kafedra talablariga mos Word shablonini (.dotx) tayyorlang: «Oddiy», «Sarlavha 1», «Sarlavha 2», «Taglavha» uslublari sozlangan, titul varag‘i bilan.
+Variantingiz bo‘yicha hujjat tayyorlang: avtomatik mundarija, kamida bitta taglavhali jadval va unga o‘zaro havola, kamida 3 ta manba Havolalar → Iqtibos orqali va avtomatik bibliografiya.
+Ish yakunida ¶ rejimidagi va navigatsiya panelidagi ekran rasmlarini ilova qiling.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Hujjat mazmuni va tuzilmasi topshiriqqa to‘liq mos 2 
+ Sarlavhalar uslublar bilan, mundarija avtomatik va yangilangan 1 
+ Jadval/rasm taglavhalari, o‘zaro havolalar, manbalar to‘g‘ri rasmiylashtirilgan 1 
+ Qo‘lda formatlash va «bo‘sh joy bilan tekislash» yo‘q (¶ ekran rasmi bilan isbotlangan) 1 
+Xulosa
+ Interfeys Lenta → tablar → guruhlar; holat qatorida so‘zlar soni, navigatsiya paneli — hujjat xaritasi.
+ To‘rt daraja Belgi, abzats, sahifa (bo‘lim), hujjat — har buyruq o‘z darajasiga ta’sir qiladi.
+ Uslublar Sarlavha — uslub; uslub o‘zgarsa, hamma joy o‘zgaradi.
+ Avtomatika Mundarija, taglavha, o‘zaro havola, bibliografiya — F9 bilan yangilanadi.
+ Anketa Avtomatik raqam, kodli variantlar, matritsa — jadval, savol variantlaridan ajralmasin.
+ Hisobot Titul (raqamsiz), mundarija, boblar, jadval nomi ustida, rasm nomi ostida.
+ Toza hujjat ¶ bilan tekshiring: bo‘sh joylar va Enter’lar bilan formatlash yo‘q.
+ Shablon Bir marta sozlang — har safar to‘g‘ri chiqadi.

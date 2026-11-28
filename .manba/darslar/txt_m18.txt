@@ -1,0 +1,211 @@
+ sun’iy intellekt (SI) aslida nima ekanini, sotsiolog uni qayerda haqiqiy yordamchi qilib ishlata olishini va qayerda u xavfli bo‘lishini simulyatorlar orqali o‘rganasiz.",
+ "goals": [
+ "sun’iy intellekt, mashinali o‘qitish, chuqur o‘qitish va generativ SI tushunchalarini farqlab, ularning o‘zaro bog‘liqligini tushuntira olasiz",
+ "katta til modeli (LLM) qanday matn hosil qilishini (keyingi tokenni bashorat qilish) sodda model orqali izohlay olasiz",
+ "SI vositalarining sotsiologik tadqiqotdagi qo‘llanish yo‘nalishlarini (izlash, transkripsiya, kodlash, tonallik tahlili, umumlashtirish) misollar bilan ko‘rsata olasiz",
+ "SI natijasini inson kodlashi va dastlabki ma’lumot bilan solishtirib, aniqligini baholay olasiz",
+ "gallyutsinatsiya, tarafkashlik (bias), maxfiylik va akademik halollik bilan bog‘liq xavflarni aniqlay olasiz",
+ "SI’dan mas’uliyatli foydalanish qoidalarini (tekshirish, oshkor qilish, shaxsiy ma’lumotni yubormaslik) amalda qo‘llay olasiz"
+ ],
+ "z": "SI — yordamchi, muallif emas",
+ "pyto": "Bugungi oltin qoida: SI aytgan har bir raqam va har bir manba — tekshirilmaguncha gumon . SI juda ishonchli ohangda yozadi, lekin ishonchli ohang — haqiqat belgisi emas."
+}
+-->
+ Kompyuter «o‘ylaydimi» yoki shunchaki «taxmin qiladimi»? 
+Telefoningizda xabar yozayotganda klaviatura keyingi so‘zni taklif qiladi: «Ertaga» deb yozsangiz — «darsga», «uchrashamiz»… Bu — eng sodda til modeli. ChatGPT, Gemini, Claude kabi tizimlar ham, juda soddalashtirib aytganda, keyingi so‘z bo‘lagini bashorat qilish mashinasi — faqat milliardlab matnlarda o‘qitilgan va juda katta. Sotsiolog uchun bu ham imkoniyat (minglab izohni bir necha daqiqada guruhlash), ham xavf (ishonchli ko‘rinadigan, lekin to‘qib chiqarilgan «faktlar»). Bugun ikkalasini ham o‘z ko‘zingiz bilan ko‘rasiz.
+Tayanch iboralar
+Atamaning ma’nosini avval o‘zingiz eslang, keyin kartani bosib tekshiring.
+Sun’iy intellekt tushunchasi, uning asosiy imkoniyatlari va zamonaviy raqamli texnologiyalar tizimidagi o‘rni
+Har kuni bir necha marta SI bilan «uchrashasiz»: Instagram lentasidagi tavsiyalar, YouTube’dagi keyingi video, Google Translate, telefonning yuz bilan qulf ochishi, Yandex Go’dagi narx va marshrut. Bularning barchasi — SI. Lekin «SI» so‘zi ostida turli texnologiyalar yashiringan.
+ Ta’rif 
+ Sun’iy intellekt — kompyuter tizimlarining odatda inson intellektini talab qiladigan vazifalarni bajarish qobiliyati: nutq va tasvirni tanish, tabiiy tilni tushunish, bashorat qilish, qaror qabul qilish va yangi kontent yaratish. Atama 1956-yilda AQShdagi Dartmut seminarida (John McCarthy va hamkasblari) taklif qilingan.
+SI «matryoshkasi»: kim kimning ichida?
+Ko‘pchilik «SI», «mashinali o‘qitish», «neyron tarmoq» va «ChatGPT»ni sinonim deb o‘ylaydi. Aslida ular bir-birining ichiga joylashgan tushunchalar:
+ [svg]
+ 18.1-rasm. SI tushunchalarining ierarxiyasi: har bir ichki doira — tashqi doiraning bir qismi
+18.1-jadval. SI turlari: «tor» va «umumiy»
+ Tur Nimani qila oladi Misollar Holati 
+ Tor (zaif) SI — narrow AI Bitta yoki cheklangan doiradagi vazifani yaxshi bajaradi Yuzni tanish, spam-filtr, tarjimon, tavsiya tizimi, shaxmat dasturi Bugun mavjud barcha tizimlar shu turga kiradi 
+ Generativ SI (tor SI’ning zamonaviy ko‘rinishi) Ko‘p turdagi matn, rasm, kod yaratadi, savollarga javob beradi ChatGPT, Gemini, Claude, Copilot, rasm generatorlari Juda keng qo‘llanmoqda, lekin xato qiladi 
+ Umumiy SI — AGI (artificial general intelligence) Inson kabi istalgan intellektual vazifani o‘rgana oladigan tizim — Gipotetik; olimlar orasida munozara mavzusi 
+Qisqa tarix: 70 yillik yo‘l
+18.2-jadval. SI rivojlanishidagi muhim bosqichlar
+ Yil Voqea Ahamiyati 
+ 1950 Alan Tyuring «Mashina o‘ylay oladimi?» savolini qo‘ydi (Tyuring testi) SI’ning falsafiy asosi 
+ 1956 Dartmut seminari — «artificial intelligence» atamasi SI fan sohasi sifatida tug‘ildi 
+ 1966 ELIZA — psixoterapevtga taqlid qiluvchi ilk chatbot Odamlar oddiy dasturga ham «inson» sifatida munosabatda bo‘lishi ko‘rindi (ELIZA effekti) 
+ 1997 IBM Deep Blue shaxmat bo‘yicha jahon chempioni Garri Kasparovni yengdi Tor SI kuchi 
+ 2012 Chuqur neyron tarmoqlar tasvirni tanish tanlovida keskin yutuqqa erishdi Chuqur o‘qitish davri boshlandi 
+ 2017 «Transformer» arxitekturasi taklif qilindi («Attention Is All You Need» maqolasi) Zamonaviy LLM’larning asosi 
+ 2022 ChatGPT ommaga taqdim etildi Generativ SI kundalik vositaga aylandi 
+ Sotsiologik kuzatuv 
+1966-yilgi ELIZA juda sodda qoidalar bilan ishlagan, lekin foydalanuvchilar u bilan shaxsiy sirlarini bo‘lishgan. Bu hodisa bugun ham dolzarb: odamlar chatbotga «suhbatdosh» sifatida ishonadi. Sotsiolog uchun bu — texnologiya va inson munosabatlari haqidagi qiziq tadqiqot mavzusi.
+LLM qanday matn yozadi? O‘zingiz sinab ko‘ring
+Katta til modeli «bilimlar bazasidan javobni qidirib topmaydi». U matnni bo‘lak-bo‘lak davom ettiradi : har qadamda «bu yerdan keyin qaysi token kelishi ehtimoli yuqori?» deb hisoblaydi va bittasini tanlaydi. Quyidagi o‘yinchoq-modelda o‘nlab o‘zbekcha gaplardan o‘rganilgan so‘z juftliklari bor. Harorat (temperature) slayderi tanlov qanchalik «ijodiy» (tasodifiy) bo‘lishini boshqaradi — haqiqiy chatbotlarda ham shunday parametr bor.
+🔮 Keyingi so‘zni bashorat qiluvchi mini-model
+ Boshlang‘ich so‘z: 
+ talabalar so‘rovnoma yoshlar internet respondentlar 
+ Harorat: 1.0 
+ ➕ Keyingi so‘z 
+ ⚡ 8 ta so‘z 
+ ↺ Qaytadan 
+ Model ko‘rib chiqayotgan nomzodlar (ehtimollik): 
+Haroratni 0.2 ga tushiring — model har doim eng ehtimolli so‘zni tanlaydi va matn bir xil, «zerikarli» bo‘ladi. 2.0 ga ko‘taring — kam uchraydigan so‘zlar ham tanlanadi va gap ma’nosiz bo‘lib qolishi mumkin. Haqiqiy LLM ham xuddi shu tamoyilda ishlaydi, faqat u yuzlab milliard parametrli va oldingi butun matnni hisobga oladi.
+ Muhim xulosa 
+Model gapni «to‘g‘ri bo‘lgani uchun» emas, «ehtimolli bo‘lgani uchun» davom ettiradi. Shuning uchun u grammatik jihatdan silliq, lekin faktik jihatdan noto‘g‘ri gap yozishi mumkin. Mini-modelda «talabalar internet narxidan norozi» degan gap chiqishi — tadqiqot natijasi emas, faqat korpusdagi so‘z juftliklarining natijasi. Haqiqiy LLM’da ham shunday: u «so‘rovnoma o‘tkazmagan», faqat matnlarni davom ettiradi.
+SI’ning asosiy imkoniyatlari
+👁
+Tanish (perception)
+Tasvir, yuz, nutq, qo‘lyozmani tanish. Misol: intervyu audiosini matnga aylantirish (transkripsiya).
+🗣
+Tilni qayta ishlash (NLP)
+Tarjima, xulosa yozish, matnni toifalash, tonallik va mavzularni aniqlash.
+📈
+Bashorat va tasniflash
+Ma’lumotlardagi qonuniyatni topib, kelajakni taxmin qilish: talabaning o‘qishni tashlab ketish xavfi, transport yuklamasi.
+🎯
+Tavsiya
+Instagram, YouTube, Uzum’dagi «sizga yoqishi mumkin» — foydalanuvchi xatti-harakatiga qarab tanlash.
+✍️
+Generatsiya
+Yangi matn, rasm, jadval, kod yaratish: anketa savollari qoralamasi, taqdimot rejasi.
+🤖
+Agentlar
+Bir necha qadamli vazifani bajaruvchi tizimlar: qidirish → o‘qish → jadvalga yozish. Yangi va tez rivojlanayotgan yo‘nalish.
+Raqamli texnologiyalar tizimidagi o‘rni
+SI alohida «sehrli quti» emas — u siz oldingi darslarda o‘rgangan texnologiyalar ustiga quriladi: ma’lumotlar (bazalar, Big Data), hisoblash quvvati (bulutli serverlar, videokartalar), internet (o‘qitish uchun matnlar, xizmatni yetkazish) va ilovalar (Word, Excel, Google Docs, Telegram botlarga o‘rnatilgan yordamchilar). Bugun SI ofis dasturlariga ham kirib kelgan: Microsoft 365 Copilot, Google Workspace’dagi Gemini — siz o‘rgangan Word va Excel ichida ishlaydi.
+Sun’iy intellekt vositalaridan sotsiologik ma’lumotlarni izlash, qayta ishlash, tahlil qilish va umumlashtirishda foydalanish yo‘nalishlari
+Sotsiolog ishining katta qismi — matn bilan ishlash: maqolalar, intervyu yozuvlari, anketadagi ochiq javoblar, ijtimoiy tarmoq izohlari. Aynan shu yerda SI eng ko‘p vaqtni tejaydi. Quyida tadqiqot bosqichlari bo‘yicha qo‘llanish yo‘nalishlari.
+18.3-jadval. Tadqiqot bosqichlari bo‘yicha SI’dan foydalanish
+ Bosqich SI nima qila oladi Misol (sotsiologiya) Inson nima qilishi shart 
+ 1. Izlash Mavzu bo‘yicha kalit so‘zlar, sinonimlar, qidiruv so‘rovlarini taklif qilish; ilmiy maqolalarni topish va qisqacha mazmunini berish (ilmiy qidiruvga moslashgan xizmatlar) «Yoshlar migratsiyasi» bo‘yicha o‘zbek, rus, ingliz tilidagi kalit so‘zlar ro‘yxati Har bir manbani asl nusxada ochib, mavjudligini va mazmunini tekshirish 
+ 2. Yig‘ish va tayyorlash Anketa savollari qoralamasi, intervyu yo‘riqnomasi, tarjima, audioni matnga o‘girish (transkripsiya) Fokus-guruh audiosini matnga o‘girish Respondentlar roziligi; transkriptni audio bilan solishtirib tuzatish 
+ 3. Qayta ishlash Ma’lumotni tozalash bo‘yicha maslahat, Excel formulalari va Python kodi yozib berish, matnlarni standartlashtirish «Andijon sh.», «andijon», «Andijon shahri» → bitta qiymat Formula/kod natijasini kichik namunada qo‘lda tekshirish 
+ 4. Tahlil Ochiq javoblarni toifalarga ajratish (kodlash), tonallik tahlili, mavzularni aniqlash, jadvallarni izohlash 500 ta izohni «narx», «sifat», «xizmat» mavzulariga ajratish Kodlash qoidalarini (kodbook) belgilash, tasodifiy namunani qo‘lda kodlab, moslikni o‘lchash 
+ 5. Umumlashtirish va taqdim etish Xulosa qoralamasi, taqdimot rejasi, grafik uchun sarlavha variantlari Hisobotning «Asosiy natijalar» qismi qoralamasi Har bir raqamni jadval bilan solishtirish; SI’dan foydalanilganini oshkor qilish 
+Ochiq javoblarni kodlash: inson va SI bellashuvi
+Anketada «TTJ’da yashashdagi eng katta muammo nima?» degan ochiq savol bor. 300 ta javobni qo‘lda o‘qib toifalash — bir necha soat ish. SI buni daqiqalarda qiladi. Lekin qanchalik to‘g‘ri? Quyida 10 ta javob bor. Avval o‘zingiz toifalang, keyin «SI»ni ishga tushiring va natijalarni solishtiring. Bu «SI» oddiy kalit so‘z qoidalari bilan ishlaydi — eski usuldagi avtomatik kodlashning tipik xatolarini ko‘rsatish uchun.
+🏷 Kodlash bellashuvi: siz vs «SI»
+Toifalar: Internet · Issiqlik/suv · Shovqin/tartib · Ovqat/oshxona · Muammo yo‘q 
+ # Respondent javobi Sizning kodingiz «SI» kodi 
+ 🤖 «SI» kodlasin 
+ ⚖ Solishtirish 
+Avval o‘zingiz barcha 10 ta javobni toifalang.
+ Metodik maslahat 
+Ilmiy maqolalarda «SI bilan kodlandi» deyish yetarli emas. Odatda shunday yoziladi: qaysi vosita va qaysi sana/versiya ishlatilgani, qanday ko‘rsatma berilgani, nechta javob qo‘lda tekshirilgani va moslik darajasi (masalan, foiz yoki Koen kappa koeffitsiyenti). Bu — takrorlanuvchanlik (reproducibility) talabi.
+Tonallik va mavzu tahlili
+ Tonallik tahlili izohning umumiy munosabatini (ijobiy/salbiy/neytral) aniqlaydi. Mavzu modellashtirish (topic modeling) esa ko‘p matnlarda takrorlanadigan so‘z guruhlarini topib, «mavzular»ni ajratadi. Masalan, shahar transportiga oid 2000 ta Telegram izohida «avtobus — kutish — interval», «narx — karta — to‘lov», «haydovchi — muomala» kabi mavzular chiqishi mumkin. Sotsiolog bu mavzularni nomlaydi va ijtimoiy kontekstda talqin qiladi — buni SI o‘zi qila olmaydi.
+✓ SI kuchli bo‘lgan joylar
+katta hajmdagi matnni tez ko‘rib chiqish
+qoralama, reja, variantlar taklif qilish
+tarjima va transkripsiya
+formula, kod yozishda yordam
+bir xil qoidani minglab yozuvga qo‘llash
+✕ SI zaif bo‘lgan joylar
+kinoya, mahalliy sheva, aralash til (o‘zbek-rus «surjik»)
+aniq raqamlar va manbalar (gallyutsinatsiya)
+mahalliy ijtimoiy kontekst (mahalla, to‘y madaniyati, TTJ hayoti)
+tadqiqot dizayni va etik qarorlar
+yangi, o‘qitish ma’lumotlarida yo‘q voqealar
+Sun’iy intellektdan foydalanishning afzalliklari, cheklovlari va etik masalalari
+SI — kuchli asbob. Lekin bolg‘a mixni ham qoqadi, barmoqni ham. Sotsiolog uchun asosiy savol «SI ishlatish mumkinmi?» emas, balki « qayerda, qanday va qanday nazorat bilan ?».
+18.4-jadval. Afzalliklar va cheklovlar
+ Afzalliklar Cheklovlar va xavflar 
+ Tezlik: minglab matnni daqiqalarda ko‘rib chiqadi Gallyutsinatsiya: soxta fakt, raqam va manbalar 
+ Masshtab: katta hajmdagi ijtimoiy tarmoq ma’lumotlari bilan ishlash Tarafkashlik: o‘qitish ma’lumotlaridagi stereotiplar natijaga ko‘chadi 
+ Qulaylik: tarjima, transkripsiya, formula va kod yozish Maxfiylik: yuborilgan matn xizmat serverlarida saqlanishi va qayta ishlanishi mumkin 
+ Ijodiy yordam: g‘oya, savol va sarlavha variantlari Shaffoflik yo‘qligi: model nima uchun aynan shunday javob berganini tushuntirish qiyin («qora quti») 
+ Teng imkoniyat: ingliz tilidagi adabiyotni tushunishga yordam Takrorlanmaslik: bir xil prompt har safar biroz boshqacha javob beradi; model versiyalari o‘zgaradi 
+ Mehnatni yengillashtirish: zerikarli, mexanik ishlarni avtomatlashtirish Ko‘nikmaning so‘nishi: hamma narsani SI’ga topshirgan talaba tahlil qilishni o‘rganmaydi 
+Gallyutsinatsiya ovchisi
+Pastda tadqiqotchi kichik so‘rovnoma natijalarini SI’ga berib, xulosa yozdirgan. Chap tomonda — asl ma’lumot , o‘ng tomonda — SI matni . SI matnidagi gaplarni bosib, shubhali (asl ma’lumotga zid yoki tekshirib bo‘lmaydigan) deb belgilang. Keyin «Tekshirish»ni bosing.
+🕵️ Gallyutsinatsiya ovchisi
+ Asl ma’lumot So‘rovnoma: «Talabalar va ijtimoiy tarmoqlar», ADU, 2026-yil oktabr, n = 120 (tasavvuriy ma’lumot) 
+ Ko‘rsatkich Natija 
+ Kuniga 3 soatdan ko‘p tarmoqda 46 kishi (38%) 
+ Eng ko‘p ishlatiladigan Telegram — 71% 
+ Ikkinchi o‘rin Instagram — 58% 
+ Yangiliklarni tarmoqdan oladi 64% 
+ Tarmoq o‘qishga xalaqit beradi deb hisoblaydi 41% 
+ Erkak / ayol 52 / 68 
+ SI yozgan xulosa (gaplarni bosing) 
+ 🔎 Tekshirish ↺ Qaytadan 
+Etik masalalar: sotsiolog nimaga javobgar?
+🔐 Maxfiylik
+Respondentlarning ismlari, telefonlari, intervyu yozuvlarini ommaviy chatbotga yuklash — ularni uchinchi tomonga uzatish demakdir. Xabardor rozilikda bunday uzatish ko‘zda tutilmagan bo‘lsa, bu — etika (va, shaxsga doir ma’lumotlar bo‘lsa, qonun) buzilishi. Yechim: avval anonimlashtirish (16-ma’ruza), tashkilot ruxsat bergan vositalardan foydalanish.
+⚖ Tarafkashlik
+Model asosan ingliz tilidagi va ayrim mintaqalardan olingan matnlarda o‘qitilgan bo‘lishi mumkin. Natijada o‘zbek jamiyati, qishloq hayoti yoki ayrim guruhlar haqida stereotipik xulosa chiqishi mumkin. Sotsiolog bunday tarafkashlikni sezishi va tanqidiy baholashi kerak.
+✍️ Akademik halollik
+SI yozgan matnni o‘z matningiz sifatida topshirish — plagiatning bir ko‘rinishi. Ko‘pgina universitetlar va jurnallar SI’dan foydalanishni oshkor qilishni talab qiladi: qaysi vosita, nima uchun ishlatilgan. SI muallif bo‘la olmaydi — javobgarlik insonda qoladi.
+🧭 Shaffoflik va javobgarlik
+Hisobotda SI qaysi bosqichda ishlatilganini yozing, asosiy ko‘rsatmalarni saqlang, natijalarni qo‘lda tekshirganingizni ko‘rsating. Xato chiqsa, «SI shunday dedi» degan bahona qabul qilinmaydi.
+ Bilasizmi? 
+UNESCO 2021-yilda sun’iy intellekt etikasi bo‘yicha tavsiyanoma qabul qilgan; Yevropa Ittifoqi esa xavf darajasiga qarab SI tizimlarini tartibga soluvchi qonun (EU AI Act) qabul qildi. Davlatlar va universitetlar SI’dan foydalanish qoidalarini faol ishlab chiqmoqda — o‘z OTMingizdagi talablarni ham kuzatib boring.
+Svetofor: bu vaziyatda SI ishlatsa bo‘ladimi?
+🚦 SI svetofori 
+ 🟢 Mumkin 
+ 🟡 Ehtiyot bilan 
+ 🔴 Mumkin emas 
+Vaziyatni o‘qing va rangni tanlang.
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘ri yo‘l 
+ SI javobini «tayyor fakt» deb qabul qilish Hisobotga soxta raqam va manbalar kiradi Har bir faktni asl manba yoki jadval bilan solishtirish 
+ Adabiyotlar ro‘yxatini SI’dan olish Mavjud bo‘lmagan maqolalar — ilmiy obro‘ga zarba Manbani kutubxona, Google Scholar, jurnal saytida topish 
+ Shaxsiy ma’lumotli faylni chatbotga yuklash Respondent maxfiyligi buziladi Anonimlashtirish; faqat zarur ustunlarni yuborish 
+ «SI hisobladi» deb arifmetikaga ishonish Foiz va o‘rtachalarda xato Hisobni Excel yoki Python’da bajarish 
+ Noaniq prompt: «tahlil qilib ber» Umumiy, foydasiz javob Rol, kontekst, vazifa, format va cheklovlarni yozish (17-amaliy) 
+ SI xulosasini kichik namunadan butun jamiyatga umumlashtirish Noto‘g‘ri ilmiy xulosa Namuna hajmi va tanlov usulini doimo ko‘rsatish 
+ SI’dan foydalanishni yashirish Akademik halollik buzilishi Metodika bo‘limida oshkor qilish 
+Mustahkamlash
+// 1 DAQIQADA ESLAB QOLING
+SI ⊃ mashinali o‘qitish ⊃ chuqur o‘qitish ⊃ generativ SI (LLM).
+LLM keyingi tokenni ehtimollik bo‘yicha bashorat qiladi — «to‘g‘ri»sini emas.
+Sotsiologiyada: izlash, transkripsiya, kodlash, tonallik, mavzu tahlili, umumlashtirish.
+Har doim: tasodifiy namunani qo‘lda tekshirish + moslik darajasi.
+Xavflar: gallyutsinatsiya, tarafkashlik, maxfiylik, akademik halollik.
+Qoida: anonimlashtir → aniq so‘ra → tekshir → oshkor qil.
+ 💬 Telegram kanal izohlari Shahar transporti bo‘yicha minglab izohni SI mavzularga ajratadi — sotsiolog ularni talqin qiladi.
+ 🎙 Intervyu Mahalla faollari bilan suhbat audiosi SI yordamida matnga aylantiriladi, keyin tekshiriladi.
+ 📊 Excel SI to‘g‘ri formulani taklif qiladi, hisobni esa Excel bajaradi.
+Yakuniy test
+Nazorat savollari
+Sun’iy intellekt deganda nimani tushunasiz?
+Odatda inson aqlini talab qiladigan vazifalarni — tanish, tilni tushunish, bashorat, qaror qabul qilish, kontent yaratish — bajaruvchi kompyuter tizimlari va bu tizimlarni yaratish sohasi.
+SI, mashinali o‘qitish, chuqur o‘qitish va generativ SI qanday bog‘liq?
+Ular ichma-ich joylashgan: mashinali o‘qitish — SI’ning bir yo‘nalishi; chuqur o‘qitish — neyron tarmoqlarga asoslangan mashinali o‘qitish; generativ SI (LLM’lar) chuqur o‘qitish asosida yangi kontent yaratadi.
+Tor SI va umumiy SI (AGI) farqi nimada?
+Tor SI cheklangan vazifalarni bajaradi va bugun mavjud barcha tizimlar shunday; AGI istalgan intellektual vazifani inson kabi o‘rganadigan gipotetik tizim.
+Katta til modeli qanday ishlaydi?
+Ulkan matnlar to‘plamida o‘qitilgan neyron tarmoq berilgan matndan keyin qaysi token kelishi ehtimolini hisoblaydi va tokenlarni birma-bir tanlab javob tuzadi.
+SI sotsiologik tadqiqotning qaysi bosqichlarida yordam beradi?
+Izlash (kalit so‘zlar, adabiyot), yig‘ish (anketa qoralamasi, transkripsiya, tarjima), qayta ishlash (tozalash, formula/kod), tahlil (kodlash, tonallik, mavzular), umumlashtirish (xulosa qoralamasi, taqdimot).
+SI kodlashi sifatini qanday tekshirish mumkin?
+Tasodifiy namunani inson qo‘lda kodlaydi va SI natijasi bilan moslik darajasi (foiz, Koen kappa) hisoblanadi; moslik past bo‘lsa ko‘rsatma aniqlashtiriladi.
+Gallyutsinatsiya nima va undan qanday himoyalanish kerak?
+SI’ning to‘qib chiqarilgan fakt, raqam yoki manba berishi. Himoya: har bir faktni asl manba, jadval yoki ishonchli bazada tekshirish; hisobni dasturda bajarish.
+SI tarafkashligi sotsiologik natijalarga qanday ta’sir qiladi?
+O‘qitish ma’lumotlaridagi stereotiplar guruhlar, gender, mintaqa haqida noto‘g‘ri xulosalarga olib kelishi mumkin; mahalliy kontekst yetarli hisobga olinmaydi.
+SI ishlatishda respondentlar maxfiyligini qanday saqlaysiz?
+Shaxsiy va bilvosita identifikatorlarni olib tashlash yoki umumlashtirish, faqat zarur ma’lumotni yuborish, xizmatning maxfiylik shartlarini o‘rganish, roziliksiz uzatmaslik.
+SI’dan foydalanishni hisobotda qanday oshkor qilish kerak?
+Metodika bo‘limida vosita nomi va sanasi, qaysi vazifada ishlatilgani, asosiy ko‘rsatmalar va natijalar qanday tekshirilgani yoziladi.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Sun’iy intellekt va sotsiologik tadqiqotlarning istiqbolli yo‘nalishlari» (12 soat).
+Variantingizdagi mavzu bo‘yicha bitta SI vositasini tanlang (ChatGPT, Gemini, Claude, Copilot yoki boshqa). Unga kamida 3 xil prompt bering va javoblarni saqlang (ekran rasmlari).
+SI javobidagi kamida 5 ta fakt, raqam yoki manbani mustaqil tekshiring va «Tekshiruv jadvali» tuzing: da’vo — manba — tasdiqlandi / rad etildi / tekshirib bo‘lmadi .
+1–2 sahifalik esse yozing: bu yo‘nalishda SI sotsiologga qanday yordam beradi, qanday xavf tug‘diradi, qanday etik qoidalar kerak. Oxirida SI’dan qanday foydalanganingizni oshkor qiling.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Promptlar va SI javoblari to‘liq hujjatlashtirilgan (ekran rasmlari, sana) 1 
+ Kamida 5 ta da’vo mustaqil tekshirilgan, tekshiruv jadvali to‘g‘ri 2 
+ Essedagi tahlil sotsiologik nuqtayi nazardan asoslangan (imkoniyat + xavf + etika) 1 
+ SI’dan foydalanish oshkor qilingan, matn mustaqil yozilgan 1 
+Xulosa
+ SI nima Inson aqlini talab qiladigan vazifalarni bajaruvchi tizimlar; bugun barchasi — tor SI.
+ Matryoshka SI ⊃ mashinali o‘qitish ⊃ chuqur o‘qitish ⊃ generativ SI.
+ LLM mexanizmi Keyingi tokenni ehtimollik bo‘yicha tanlaydi — shuning uchun silliq, lekin xato bo‘lishi mumkin.
+ Sotsiologiyada Izlash, transkripsiya, kodlash, tonallik, mavzu tahlili, umumlashtirish.
+ Nazorat Tasodifiy namunani qo‘lda tekshirish va moslik darajasini o‘lchash.
+ Gallyutsinatsiya Har bir raqam va manba — tekshirilmaguncha gumon.
+ Etika Maxfiylik, tarafkashlik, akademik halollik, shaffoflik.
+ Formula Anonimlashtir → aniq so‘ra → tekshir → oshkor qil.

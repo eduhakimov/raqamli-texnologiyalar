@@ -1,0 +1,236 @@
+ bulutli texnologiyalar tufayli. Bu darsda bulut nima ekanini, Google xizmatlari sotsiolog uchun qanday «raqamli laboratoriya» bo‘lishini va tadqiqot jamoasi masofadan turib qanday hamkorlik qilishini simulyatorlarda sinab ko‘rasiz.",
+ "goals": [
+ "bulutli texnologiya tushunchasini, uning 5 ta asosiy belgisini va IaaS, PaaS, SaaS modellarini misollar bilan tushuntira olasiz",
+ "Google xizmatlaridan (Drive, Docs, Sheets, Forms, Scholar, Trends, Meet) qaysi biri tadqiqotning qaysi bosqichiga mos kelishini aniqlay olasiz",
+ "Google Drive’da fayllarni yaratish, saqlash va kirish huquqlari (ko‘ruvchi, sharhlovchi, muharrir) bilan almashish tamoyillarini qo‘llay olasiz",
+ "versiyalar tarixi, izohlar va taklif rejimi yordamida hujjat ustida xavfsiz hamkorlik qila olasiz",
+ "sotsiologik tadqiqot jamoasi uchun masofaviy hamkorlik rejasini (rollar, papkalar, muloqot kanallari) tuza olasiz",
+ "bulutdan foydalanishning afzalliklari bilan birga xavf-xatarlarini (ma’lumot sizishi, internetga bog‘liqlik) baholay olasiz"
+ ],
+ "z": "Fayllar bulutda, jamoa onlaynda",
+ "pyto": "Bugungi qoida: muhim fayl bitta joyda bo‘lsa — u hali saqlanmagan . Simulyatorlarda tugmalarni bemalol bosing — hech narsa buzilmaydi, «↺» hammasini qaytaradi."
+}
+-->
+ Kursdoshingiz noutbukini metroda unutib qoldi. Unda 3 haftalik so‘rovnoma natijalari bor edi… 
+Bir holatda bu — fojia: 240 ta anketa, kodlangan jadval, yarim yozilgan hisobot — hammasi yo‘q. Boshqa holatda esa u yangi noutbukni yoqadi, Google hisobiga kiradi va 5 daqiqada ishni davom ettiradi. Farq qayerda? Birinchi talaba fayllarni o‘z kompyuterida , ikkinchisi bulutda saqlagan. Bugun shu «bulut»ning ichiga kiramiz va undan sotsiologik tadqiqotda qanday unumli foydalanishni o‘rganamiz.
+Tayanch iboralar
+Har bir atamaning ma’nosini avval o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.
+Bulutli texnologiyalar tushunchasi va Google xizmatlarining ta’limiy hamda tadqiqot faoliyatidagi imkoniyatlari
+Bir vaqtlar har bir fabrika o‘z elektr generatorini qurardi. Keyin umumiy elektr tarmog‘i paydo bo‘ldi: endi rozetkaga ulanasiz va qancha ishlatgan bo‘lsangiz, shuncha to‘laysiz. Bulutli texnologiyalar hisoblash uchun aynan shu ishni qildi: «o‘z serveringiz» o‘rniga — internetdagi «hisoblash rozetkasi».
+ Ta’rif 
+ Bulutli texnologiyalar (cloud computing) — umumiy hisoblash resurslariga (serverlar, xotira, dasturlar, xizmatlar) tarmoq orqali, istalgan joydan, talabga ko‘ra va minimal boshqaruv harakati bilan kirishni ta’minlovchi model. Foydalanuvchi uskunani emas, xizmatni oladi.
+AQShning Standartlar va texnologiyalar milliy instituti (NIST) 2011-yilda bulutning 5 ta asosiy belgisini ta’riflagan. Bu ta’rif hozir ham xalqaro miqyosda eng ko‘p tayaniladigan ta’riflardan biri:
+13.1-jadval. Bulutli xizmatning 5 ta belgisi va ularning sotsiolog hayotidagi ko‘rinishi
+ Belgi Ma’nosi Tadqiqotchi uchun misol 
+ Talabga ko‘ra o‘z-o‘ziga xizmat Resursni administratorsiz, o‘zingiz bir necha bosishda olasiz Yangi Google Forms anketasini 2 daqiqada yaratish 
+ Keng tarmoq orqali kirish Istalgan qurilmadan — kompyuter, planshet, smartfon Dala tadqiqotida telefondan jadvalga ma’lumot kiritish 
+ Resurslar puli (umumiy hovuz) Provayder serverlari ko‘p foydalanuvchiga taqsimlanadi Siz serverni ko‘rmaysiz, lekin u millionlab foydalanuvchiga xizmat qiladi 
+ Tezkor moslashuvchanlik Kerak bo‘lsa resurs ko‘payadi, kerak bo‘lmasa kamayadi Anketaga 10 emas, 10 000 kishi javob bersa ham tizim «yiqilmaydi» 
+ O‘lchanadigan xizmat Foydalanish hajmi hisoblanadi (GB, soat, foydalanuvchi) Drive’dagi «15 GB dan 4,2 GB band» ko‘rsatkichi 
+Xizmat modellari: «pitsa» o‘xshatmasi
+Bulut xizmatlari provayder sizning o‘rningizga qancha ishni bajarishiga qarab uch modelga bo‘linadi. Tushunish oson bo‘lishi uchun pitsa bilan solishtiramiz.
+I
+IaaS — infratuzilma
+«Oshxona ijarasi»: pech va xona sizga beriladi, pitsani o‘zingiz pishirasiz. Virtual server, xotira. Misol: Amazon EC2, Google Compute Engine.
+P
+PaaS — platforma
+«Xamir va masalliq tayyor»: siz faqat o‘z retseptingizni (dasturingizni) qo‘shasiz. Misol: Google App Engine, Heroku.
+S
+SaaS — dastur
+«Pitsa uyga yetkazildi»: hamma narsa tayyor, faqat foydalanasiz. Misol: Google Docs, Gmail, Zoom, Telegram.
+ Sotsiolog uchun 
+Sotsiologiya talabasi deyarli har doim SaaS darajasida ishlaydi: Forms, Sheets, Docs, Slides, Meet. Lekin katta ijtimoiy tarmoq ma’lumotlarini qayta ishlovchi hisoblash sotsiologiyasi (computational sociology) laboratoriyalari IaaS/PaaS’dan ham foydalanadi.
+Joylashtirish modellari
+13.2-jadval. Bulut kimga tegishli?
+ Model Kimniki Misol 
+ Ommaviy bulut (public) Provayder, xizmatdan hamma foydalanadi Google Drive, Dropbox, OneDrive 
+ Xususiy bulut (private) Bitta tashkilot uchun Universitetning ichki serveridagi fayl ombori 
+ Gibrid bulut (hybrid) Ikkalasining birikmasi Maxfiy ma’lumot — ichki serverda, ommaviy materiallar — Google Drive’da 
+Simulyator: «Noutbuk yo‘qoldi!»
+Har bir faylingiz uchun saqlash joyini tanlang, keyin falokatni «ishga tushiring». Qaysi fayllar omon qolishini ko‘ring. Bir nechta falokatni sinab, eng ishonchli strategiyani toping.
+💻☁️ Fayllar qayerda saqlanadi?
+Falokatni tanlang:
+ 🚇 Noutbuk metroda qoldi 
+ 🔌 Fleshka yo‘qoldi 
+ 📵 Qishloqda internet yo‘q 
+ 🗑 Fayl tasodifan o‘chirildi 
+ 🔓 Parol o‘g‘irlandi 
+ ↺ 
+Avval har bir fayl uchun joy tanlang, so‘ng falokatlardan birini bosing.
+ Xulosa simulyatordan 
+Ideal strategiya yo‘q — «3-2-1» qoidasi bor: ma’lumotning kamida 3 nusxasi, 2 xil vositada, ulardan 1 tasi boshqa joyda (masalan, bulutda). Bulut esa faqat kuchli parol va ikki bosqichli himoya bilan ishonchli.
+Google xizmatlari — sotsiologning raqamli laboratoriyasi
+Bitta Google hisobi bilan tadqiqotning deyarli har bir bosqichi uchun bepul vosita olasiz. Quyidagi jadval — sizning «asboblar qutingiz».
+13.3-jadval. Google xizmatlari va ularning tadqiqotdagi o‘rni
+ Xizmat Nima qiladi Sotsiologik tadqiqotdagi vazifasi 
+ Google Scholar Ilmiy maqolalar, kitoblar, dissertatsiyalar qidiruvi Adabiyotlar sharhi, iqtiboslar sonini ko‘rish 
+ Google Trends Qidiruv so‘rovlariga qiziqish dinamikasi (0–100 nisbiy shkala) Jamiyat qiziqishini kuzatish: «kontrakt», «grant», «ish» so‘zlari qachon ko‘p qidiriladi? 
+ Google Forms Onlayn anketa va testlar Ma’lumot yig‘ish (2-ma’ruza va 2-amaliyotda o‘rgandingiz) 
+ Google Sheets Bulutli elektron jadval Javoblarni saqlash, kodlash, hisoblash, diagramma 
+ Google Docs Bulutli matn muharriri Tadqiqot dasturi, anketa matni, hisobotni birgalikda yozish 
+ Google Slides Taqdimotlar Natijalarni himoya qilish va taqdim etish 
+ Google Drive Fayl ombori Barcha materiallarni bir joyda tartibli saqlash 
+ Google Meet Videoqo‘ng‘iroqlar Onlayn intervyu va fokus-guruhlar (respondent roziligi bilan!) 
+ Google Calendar Taqvim va eslatmalar Dala ishlari jadvali, jamoa uchrashuvlari 
+ Google Classroom Virtual sinfxona O‘qituvchi topshiriq beradi, talaba topshiradi 
+ Google Maps / My Maps Xaritalar Respondentlar hududlarini, mahallalarni xaritada belgilash 
+ Bilasizmi? 
+Google Trends mutlaq qidiruvlar sonini emas, nisbiy qiziqish ni ko‘rsatadi: 100 — tanlangan davr ichidagi eng yuqori nuqta. Shuning uchun «50» degani «50 ta qidiruv» emas, balki «eng yuqori cho‘qqining yarmi». Bu — sotsiolog uchun muhim talqin qoidasi.
+Google Drive, Google Docs, Google Sheets va boshqa xizmatlar orqali ma’lumotlarni yaratish, saqlash va almashish tamoyillari
+Google’ning ofis xizmatlari bitta g‘oyaga quriladi: fayl bitta, u bulutda, odamlar esa unga keladi . Siz «hisobot_final_final2.docx» ni Telegram orqali 5 marta yubormaysiz — bitta havolani ulashasiz, hamma bir faylda ishlaydi.
+1. Yaratish: hammasi Drive’dan boshlanadi
+Hisobga kirish
+ drive.google.com ga Google hisobingiz (Gmail) bilan kiring. Telefon uchun — Google Drive ilovasi.
+«+ Yangi» (New) tugmasi
+Papka, Google Docs, Sheets, Slides, Forms yaratish yoki kompyuterdan fayl/papka yuklash (upload).
+Avtomatik saqlash
+Docs va Sheets’da «Saqlash» tugmasi yo‘q: har bir o‘zgarish bir necha soniyada bulutga yoziladi («Barcha o‘zgarishlar Drive’da saqlandi»).
+Format moslashuvi
+Word (.docx) va Excel (.xlsx) fayllarini Drive’da ochish va tahrirlash mumkin; teskarisi — «Fayl → Yuklab olish» orqali .docx, .xlsx, .pdf, .csv formatlarida saqlash.
+2. Saqlash: 15 GB qanchaga yetadi?
+Bepul Google hisobiga 15 GB joy beriladi va u Gmail, Google Drive va Google Photos o‘rtasida umumiy . Telefoningiz rasmlari avtomatik Photos’ga yuklansa, anketa uchun joy qolmasligi mumkin. Kalkulyatorda sinab ko‘ring (hajmlar taxminiy, o‘rtacha qiymatlar).
+🗄 15 GB kalkulyatori
+ 📷 Telefondagi rasmlar 0 
+ 🎬 Video (daqiqa) 0 
+ ✉️ Gmail xatlari (ming) 0 
+ 🎙 Intervyu audiolari (soat) 0 
+ Rasmlar Video Pochta Audio 
+Taxminiy hajmlar: rasm ≈ 3 MB, 1 daqiqa Full HD video ≈ 100 MB, 1000 ta xat ≈ 50 MB, 1 soat MP3 audio ≈ 60 MB. Google Docs, Sheets, Slides, Forms fayllari esa juda kam joy egallaydi.
+3. Almashish: havola emas, huquq ulashiladi
+Faylni ulashganda siz unga kim va nima qila olishini belgilaysiz. Bu — tadqiqot ma’lumotlarini himoyalashning birinchi qatlami.
+13.4-jadval. Google Drive’dagi kirish huquqlari
+ Rol Ko‘radi Izoh qoldiradi Tahrirlaydi Qachon beriladi 
+ Ko‘ruvchi (Viewer) ✅ ❌ ❌ Yakuniy hisobotni o‘qituvchiga yoki tashkilotga yuborishda 
+ Sharhlovchi (Commenter) ✅ ✅ ❌ Ilmiy rahbar anketa savollariga fikr bildirishi uchun 
+ Muharrir (Editor) ✅ ✅ ✅ Jamoadagi hammualliflarga 
+ Egasi (Owner) hamma huquq + o‘chirish va egalikni o‘tkazish Faylni yaratgan kishi (bitta) 
+🔒 Cheklangan (Restricted)
+Faylni faqat siz nomma-nom qo‘shgan odamlar ochadi. Respondentlar ma’lumotlari uchun yagona to‘g‘ri tanlov .
+🌐 Havolasi bor har kim (Anyone with the link)
+Havola qayerga borsa — fayl ham o‘sha yerga boradi. Ochiq e’lon yoki taqdimot uchun mos, xom ma’lumot uchun — xavfli.
+Simulyator: hamkorlikdagi hujjat
+Uch talaba — Aziz, Malika va Javohir — «Talabalarning bo‘sh vaqti» mavzusidagi hisobotni Google Docs’da birga yozmoqda. Hodisalarni tartib bilan ishga tushiring va o‘ngdagi versiyalar tarixi ni kuzating. Diqqat: kimdir xato qiladi — uni tiklay olasizmi?
+ 📄 Hisobot: Talabalarning bo‘sh vaqti A M J 🔒 Cheklangan 
+ 🕘 Versiyalar tarixi 
+Versiyani bosing — ko‘rasiz; «Shu versiyani tiklash» — qaytarasiz.
+ ⟲ Shu versiyani tiklash 
+1-hodisadan boshlang.
+ Diqqat 
+Simulyatorda natijalarni tiklagach, 7-hodisani bosing — jamoa tiklangan versiya ustida ishni davom ettiradi. Haqiqiy Google Docs’da versiyani tiklash «Fayl → Versiyalar tarixi → Versiyalar tarixini ko‘rish» (Ctrl+Alt+Shift+H) orqali bajariladi. Muhim bosqichlarga nom bering: «Rahbarga yuborilgan variant».
+Boshqa foydali imkoniyatlar
+📝 Google Docs
+Ovozli yozish (Voice typing) — intervyu konspekti uchun
+Izohlarda @ism — hamkasbga vazifa biriktirish
+Mundarija va sarlavha uslublari (5-ma’ruzadagi Word tamoyillari kabi)
+Offlayn rejim — internet yo‘q joyda ham yozish
+📊 Google Sheets
+Forms javoblari avtomatik yangi qatorga tushadi
+ =COUNTIF , =AVERAGE , =QUERY kabi funksiyalar
+Kim qaysi katakni o‘zgartirganini ko‘rish (katak tarixi)
+Varaq yoki diapazonni himoyalash (Protect range)
+Sotsiologik tadqiqot jarayonida jamoaviy va masofaviy hamkorlikni tashkil etish imkoniyatlari
+Zamonaviy sotsiologik tadqiqot kamdan-kam hollarda bir kishining ishi. Anketani biri tuzadi, dala ishini uch-to‘rt kishi olib boradi, ma’lumotni boshqasi kodlaydi, hisobotni hamma yozadi. Ular turli shaharlarda bo‘lishi ham mumkin. Bulut bu jamoani bitta «raqamli auditoriya» ga yig‘adi.
+Bulutdagi tadqiqot konveyeri
+ [svg]
+ 13.1-rasm. Onlayn sotsiologik tadqiqotning bulutli ish oqimi
+Jamoa rollari va kirish huquqlari
+13.5-jadval. Talabalar tadqiqot guruhining namunaviy tuzilmasi
+ Rol Vazifasi Asosiy vosita Huquq 
+ Loyiha rahbari (koordinator) Rejalashtirish, muddatlar, yakuniy tahrir Calendar, Docs Papka egasi 
+ Anketa muallifi Savollarni tuzish, sinov so‘rovi Forms Muharrir 
+ Dala xodimlari (intervyuerlar) Respondentlarni topish, intervyu Forms (telefondan), Meet Faqat anketani to‘ldirish havolasi 
+ Ma’lumot tahlilchisi Tozalash, kodlash, hisob-kitob Sheets Muharrir (javoblar jadvali) 
+ Ilmiy rahbar Metodik nazorat va maslahat Docs izohlari Sharhlovchi 
+Papka va fayl nomlash odobi
+Bulutda tartib bo‘lmasa, «bulut» tezda «tuman»ga aylanadi. Oddiy qoidalar jamoani soatlab qidiruvdan qutqaradi:
+ namunaviy tuzilma 📁 2026_Bosh_vaqt_tadqiqoti
+ 📁 01_Reja_va_dastur
+ 📁 02_Anketa → anketa_v3_2026-11-20.docx
+ 📁 03_Xom_malumotlar → javoblar_2026-11-28.xlsx # 🔒 faqat tahlilchi va rahbar 
+ 📁 04_Tahlil
+ 📁 05_Hisobot_va_taqdimot
+✓ Shunday qiling
+Papkalarni raqam bilan tartiblang (01_, 02_…)
+Sanani YYYY-MM-DD ko‘rinishida yozing — fayllar o‘zi tartiblanadi
+Bitta «haqiqat manbai»: bitta asosiy jadval
+Muhim versiyalarga nom bering
+✕ Bunday qilmang
+«yangi_papka(2)», «final_FINAL_oxirgi.docx»
+Xom ma’lumotni «havolasi bor har kim»ga ochish
+Bir faylning 5 nusxasini Telegram’da aylantirish
+Shaxsiy Gmail’da jamoa fayllarini «egasiz» qoldirish
+Masofaviy hamkorlikning sotsiologik jihati
+Bulutli hamkorlik — faqat texnik qulaylik emas, u ijtimoiy jarayon hamdir. Sotsiolog sifatida quyidagilarga e’tibor bering:
+⚖️
+Raqamli tengsizlik
+Jamoa a’zolarining hammasida ham barqaror internet va kompyuter bo‘lmasligi mumkin. Vazifalarni taqsimlashda buni hisobga oling (offlayn rejim, telefon ilovalari).
+👁
+Hissa shaffofligi
+Versiyalar tarixi kim qancha ishlaganini ko‘rsatadi. Bu adolatli baholashga yordam beradi, lekin «kuzatuv»dek tuyulishi ham mumkin — jamoa qoidalarini oldindan kelishing.
+🕒
+Sinxron va asinxron ish
+Meet — bir vaqtda (sinxron), Docs izohlari — har kim o‘z vaqtida (asinxron). Yaxshi jamoa ikkalasini muvozanatlaydi.
+🔐
+Mas’uliyat
+Respondent ma’lumotlari bulutda bo‘lsa, ularni himoyalash butun jamoaning burchi (15–16-ma’ruzalar).
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘ri yo‘l 
+ «Havolasi bor har kim — muharrir» bilan ulashish Havola guruhdan tashqariga chiqsa, begona odam ma’lumotni o‘zgartiradi yoki o‘chiradi Nomma-nom ulashish, minimal zarur rol 
+ Faylni faqat bulutda saqlash va offlayn rejimni yoqmaslik Internet yo‘q dala sharoitida ish to‘xtaydi Offlayn rejim + davriy yuklab olingan zaxira 
+ Bitta faylning ko‘p nusxasini almashish Qaysi nusxa oxirgisi ekani noma’lum, ma’lumot yo‘qoladi Bitta bulutli fayl va havola 
+ Hisobda ikki bosqichli himoya yo‘q Parol o‘g‘irlansa, butun tadqiqot arxivi ochiladi 2FA ni yoqish, kuchli parol 
+ Rasmlar avtomatik Photos’ga yuklanib, 15 GB to‘lishi Yangi anketa javoblari va xatlar saqlanmaydi Xotirani muntazam nazorat qilish 
+ Jamoa fayllari talabaning shaxsiy hisobida «egasiz» qolishi U kursni tugatib ketsa, papka yo‘qoladi Egalikni loyiha rahbariga o‘tkazish yoki umumiy disk 
+Mustahkamlash
+// 1 DAQIQADA ESLAB QOLING
+Bulut — internet orqali, talabga ko‘ra beriladigan hisoblash resurslari; 5 belgi: o‘z-o‘ziga xizmat, keng kirish, resurslar puli, moslashuvchanlik, o‘lchanadigan xizmat.
+IaaS → PaaS → SaaS: provayder bajaradigan ish ko‘payib boradi. Google Docs — SaaS.
+Bepul hisob: 15 GB, Gmail + Drive + Photos uchun umumiy.
+Rollar: ko‘ruvchi, sharhlovchi, muharrir, egasi. Shaxsiy ma’lumot — faqat «Cheklangan».
+Versiyalar tarixi va taklif rejimi — xavfsiz hamkorlik vositalari.
+«3-2-1»: 3 nusxa, 2 xil vosita, 1 tasi boshqa joyda.
+ 🎓 HEMIS va Classroom Universitetdagi topshiriqlar, baholar va materiallar ham bulutli tizimlarda saqlanadi.
+ 📱 Telegram «Saqlangan xabarlar» Ko‘pchilik undan «bulut» sifatida foydalanadi — lekin u tadqiqot arxivi uchun tartibli joy emas.
+ 🏛 my.gov.uz Davlat xizmatlari ham bulut tamoyilida: hujjat sizda emas, tizimda — siz unga kirasiz.
+Yakuniy test
+Nazorat savollari
+Bulutli texnologiyalar deganda nimani tushunasiz?
+Serverlar, xotira, dasturlar kabi hisoblash resurslarini internet orqali, istalgan joydan va talabga ko‘ra xizmat sifatida olish modeli. Resurslar provayderning ma’lumotlar markazida joylashadi.
+Bulutning 5 ta asosiy belgisini sanang.
+Talabga ko‘ra o‘z-o‘ziga xizmat; keng tarmoq orqali kirish; resurslar puli; tezkor moslashuvchanlik; o‘lchanadigan xizmat (NIST, 2011).
+IaaS, PaaS va SaaS modellari bir-biridan nima bilan farq qiladi?
+Provayder bajaradigan ish hajmi bilan: IaaS — faqat infratuzilma (virtual server), PaaS — dastur ishlab chiqish platformasi, SaaS — to‘liq tayyor dastur (Google Docs, Gmail).
+Google xizmatlaridan qaysilari sotsiologik tadqiqotning qaysi bosqichida qo‘llanadi?
+Adabiyot: Scholar; ma’lumot yig‘ish: Forms, Meet; saqlash va tahlil: Sheets, Drive; hisobot: Docs; taqdimot: Slides; rejalashtirish: Calendar; jamoatchilik qiziqishi: Trends.
+Google Drive’dagi kirish huquqlarini tushuntiring.
+Ko‘ruvchi — faqat o‘qiydi; sharhlovchi — izoh qoldiradi; muharrir — tahrirlaydi; egasi — barcha huquqlar, o‘chirish va egalikni o‘tkazish.
+«Cheklangan» va «Havolasi bor har kim» rejimlarining farqi nimada?
+Birinchisida faqat nomma-nom qo‘shilganlar kiradi; ikkinchisida havolani olgan har kim kiradi. Shaxsiy ma’lumotlar uchun faqat cheklangan rejim.
+Versiyalar tarixi tadqiqot jamoasiga qanday foyda beradi?
+Tasodifiy o‘chirish yoki xatoni tiklash, kim qanday hissa qo‘shganini ko‘rish, muhim bosqichlarni (masalan, rahbarga yuborilgan variant) nom bilan saqlash.
+Masofaviy hamkorlikda qanday ijtimoiy muammolar paydo bo‘lishi mumkin?
+Raqamli tengsizlik (internet, qurilma), mas’uliyatning noaniqligi, nazorat hissi, muloqotdagi uzilishlar; shuningdek, ma’lumot xavfsizligi bo‘yicha jamoaviy mas’uliyat.
+«3-2-1» qoidasini misol bilan tushuntiring.
+Anketa javoblarining 3 nusxasi: noutbukda, tashqi diskda (2-vosita) va Google Drive’da (boshqa joy). Bitta falokat hammasini yo‘q qila olmaydi.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Raqamli sotsiologik tadqiqot metodlari va onlayn ma’lumot yig‘ish» (12 soat). Bu darsga bog‘liq qismi — tadqiqot uchun bulutli ish muhitini tashkil etish.
+Google Drive’da variantingiz mavzusi bo‘yicha tadqiqot papkasini 13.3-mavzudagi tuzilma asosida yarating (kamida 5 ta ichki papka, nomlash qoidasiga rioya qiling).
+Google Docs’da 1 sahifalik tadqiqot rejasi (muammo, maqsad, 3 ta vazifa, ma’lumot yig‘ish usuli) yozing; uni kursdoshingizga sharhlovchi sifatida ulashing va kamida 2 ta izoh oling, ularga javob bering.
+Google Trends’da mavzuga oid 2 ta kalit so‘zni O‘zbekiston bo‘yicha so‘nggi 12 oyga solishtiring, grafik skrinshotini oling va 3–4 gapda sotsiologik talqin yozing (nisbiy shkalani unutmang).
+Versiyalar tarixidan skrinshot va ulashish oynasining skrinshotini hisobotga qo‘shing.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Drive papka tuzilmasi mantiqiy, nomlash qoidalariga mos 1 
+ Tadqiqot rejasi to‘liq, izohlarga javob berilgan (hamkorlik izi bor) 1 
+ Kirish huquqlari to‘g‘ri sozlangan (skrinshot bilan) 1 
+ Google Trends tahlili to‘g‘ri talqin qilingan 1 
+ Hisobot savodli, o‘z vaqtida topshirilgan 1 
+Xulosa
+ Bulut Resurslar internet orqali, talabga ko‘ra, xizmat sifatida; ortida real ma’lumotlar markazlari.
+ IaaS · PaaS · SaaS Sotsiolog asosan SaaS bilan ishlaydi: Forms, Sheets, Docs, Slides.
+ Google — laboratoriya Scholar, Trends, Forms, Sheets, Docs, Meet — tadqiqotning har bosqichi uchun vosita.
+ 15 GB Gmail, Drive va Photos uchun umumiy — xotirani nazorat qiling.
+ Huquqlar Ko‘ruvchi, sharhlovchi, muharrir; shaxsiy ma’lumot — faqat «Cheklangan».
+ Versiyalar tarixi Hech narsa yo‘qolmaydi — tiklash ham yangi versiya.
+ Jamoa Rollar, papka tuzilmasi va nomlash odobi — masofaviy hamkorlikning asosi.
+ Xavfsizlik Bulut kuchli parol, 2FA va «3-2-1» zaxira bilan ishonchli.

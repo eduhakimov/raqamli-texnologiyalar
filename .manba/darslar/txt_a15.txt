@@ -1,0 +1,178 @@
+ etik qoidalar asosida yig‘asiz , kontent-tahlil usulida kodlaysiz (mazmun, takrorlanish, munosabat), natijani mutaxassis kodlari bilan solishtirib, ishonchlilik koeffitsiyentini hisoblaysiz va jamoatchilik fikri haqida asosli xulosa chiqarasiz.",
+ "goals": [
+ "ijtimoiy tarmoq ma’lumotlarini sotsiologik tahlil qilishning maqsadi, imkoniyatlari va cheklovlarini tushuntira olasiz",
+ "post va izohlarni yig‘ish protokolini tuzib, qaysi ma’lumotlar kerakligi va qaysilari etik jihatdan yig‘ilmasligini aniqlay olasiz",
+ "kodlash kitobi asosida izohlarni mazmun (tema) va munosabat (ijobiy, salbiy, neytral) bo‘yicha guruhlay olasiz",
+ "takrorlanish darajasini sonlar va layklar bo‘yicha hisoblab, natijalar farqini izohlay olasiz",
+ "kodlovchilar o‘rtasidagi kelishuvni (Koen kappasi) baholay olasiz",
+ "natijalarni jamoatchilik fikri, «sukut spirali» va reprezentativlik nuqtayi nazaridan tanqidiy talqin qila olasiz"
+ ],
+ "z": "Izohlar ham ma’lumot",
+ "pyto": "Bugungi asosiy savol: «Kim gapiryapti va kim jim?» . Ijtimoiy tarmoqda baland ovoz har doim ham ko‘pchilik ovozi emas — buni raqamlarda o‘zingiz ko‘rasiz."
+}
+-->
+ 250 ta izohdan 180 tasi salbiy. Demak, shahar aholisi yangi avtobuslarga qarshimi? 
+Shoshilmang. Izoh yozganlar kimlar? Ular aholining qancha qismi? Ijobiy fikrdagilar nega jim? Bitta faol foydalanuvchi 15 ta izoh yozmaganmi? Eng ko‘p layk olgan izoh nima haqida? Sotsiolog ijtimoiy tarmoq ma’lumotiga «matn to‘plami» sifatida emas, ijtimoiy jarayonning izi sifatida qaraydi. Bugun shu izni o‘qishni o‘rganamiz.
+Tayanch iboralar
+Nazariy eslatma
+Ijtimoiy tarmoq ma’lumotlari sotsiologiya uchun ikki xil ahamiyatga ega: ular tabiiy (tadqiqotchi savol bermasdan paydo bo‘lgan) va katta hajmli . Lekin ular tasodifiy tanlanma emas va algoritm ta’sirida shakllanadi (14-ma’ruza).
+✓ Imkoniyatlar
+Tezkor: reaksiya bir necha soatda ko‘rinadi
+Respondent «so‘rovnoma ta’siri»siz o‘z tilida gapiradi
+Vaqt bo‘yicha dinamikani kuzatish mumkin
+Yashirin mavzular, argumentlar va ramkalar ochiladi
+✕ Cheklovlar
+Reprezentativ emas: kim internetda va kim yozadi?
+Botlar, soxta akkauntlar, uyushtirilgan izohlar
+Moderatsiya: o‘chirilgan izohlarni ko‘rmaymiz
+Kontekst, kinoya va hazilni tushunish qiyin
+Ijtimoiy tarmoqlardagi ma’lumotlarni sotsiologik nuqtayi nazardan tahlil qilish
+Jurnalist «odamlar nima deyapti?» deb so‘raydi. Sotsiolog esa yana uchta savolni qo‘shadi: kimlar gapiryapti, qanday ramkada (qaysi nuqtayi nazardan) gapiryapti va bu qaysi ijtimoiy jarayon ning belgisi?
+15.1-jadval. Ijtimoiy tarmoq materiallarini tahlil qilishning asosiy yondashuvlari
+ Yondashuv Savol Usul Bugungi darsda 
+ Miqdoriy kontent-tahlil Qaysi mavzu va munosabat qanchalik ko‘p? Kodlash va sanash ✅ asosiy usul 
+ Sifat (tematik) tahlil Qanday dalillar, his-tuyg‘ular, ramkalar bor? Iqtiboslar, tipik misollar ✅ talqin bosqichida 
+ Tarmoq tahlili Kim kim bilan bog‘langan, kim ta’sirli? Graf, markaziylik — (14-ma’ruza simulyatori) 
+ Hisoblash usullari Minglab izohlarda qanday so‘zlar va temalar? So‘z chastotasi, lug‘at asosida kodlash, mashinali o‘qitish ✅ Python mashqlari 
+Namunaviy topshiriq. Tadqiqot savolini aniqlash
+Hodisa
+Andijon shahrida elektr avtobuslar qatnovi yo‘lga qo‘yildi (o‘quv ssenariy). Hokimlikning rasmiy Telegram kanalidagi e’longa 20 ta izoh tanlab olindi.
+Tadqiqot savoli
+«Onlayn muhokama ishtirokchilari yangi transport xizmatining qaysi jihatlarini ko‘proq muhokama qilmoqda va ularga munosabati qanday?»
+Cheklovni oldindan yozing
+Savolda «aholi» emas, «onlayn muhokama ishtirokchilari» deyilganiga e’tibor bering — bu reprezentativlik chegarasini halol belgilaydi.
+Ijtimoiy tarmoqdagi tanlangan mavzu yoki hodisaga oid postlar, izohlar va boshqa raqamli materiallarni yig‘ish
+Yig‘ish — «hammasini nusxalash» emas. Oldindan yozilgan protokol bo‘yicha: qaysi manba, qaysi davr, qancha material, qaysi maydonlar va qanday anonimlashtirish.
+15.2-jadval. Yig‘ish usullari
+ Usul Qanday Qachon mos E’tibor bering 
+ Qo‘lda yig‘ish Izohlarni Google Sheets jadvaliga ko‘chirish Kichik hajm (50–300 birlik), o‘quv loyihalari Vaqt talab qiladi, lekin har bir izohni «tushunasiz» 
+ Platformaning eksport vositasi Masalan, Telegram Desktop’da kanal/chat tarixini eksport qilish (HTML yoki JSON) O‘zingiz a’zo bo‘lgan ochiq kanallar Eksport faylida ism va ID lar bor — darhol anonimlashtiring 
+ Rasmiy API va tadqiqot vositalari Platforma ruxsat bergan dasturiy interfeys Katta hajm, hisoblash sotsiologiyasi Platforma qoidalari, ruxsatlar, ilmiy rahbar bilan kelishuv 
+ Skrinshot Ekran rasmini olish Vizual kontekst, o‘chib ketishi mumkin bo‘lgan postlar Ism va rasmlarni bo‘yab yashiring 
+ Etik qoidalar 
+1) Faqat ochiq materiallar. 2) Foydalanuvchi ismi, rasmi, profil havolasi yig‘ilmaydi — o‘rniga kod (U01, U02…). 3) Iqtibos keltirganda matnni biroz qayta ifodalash (parafraz) — aniq iqtibos qidiruv orqali muallifni topishga yordam berishi mumkin. 4) Voyaga yetmaganlar va sezgir mavzularda alohida ehtiyotkorlik (15–16-ma’ruzalar).
+1-topshiriq. Yig‘ish protokolining maydonlarini tanlang
+Jadvalingizda qaysi ustunlar bo‘lishi kerak? Keraklilarini belgilang va tekshiring.
+ ✔ Tekshirish 
+Tanlanma: qancha va qaysi izohlar?
+📅
+Davr
+Masalan, e’londan keyingi 7 kun. Davr oldindan belgilanadi — «qiziq» izohlarni tanlab olish xavfini kamaytiradi.
+🎲
+Tanlash qoidasi
+Hammasi (kichik hajmda) yoki tizimli tanlash: har 5-izoh. «Eng mashhur» izohlarni olish — siljish manbai.
+📐
+Hajm
+O‘quv loyihasi uchun 50–200 izoh yetarli; bugungi mashqda 20 ta — usulni o‘rganish uchun.
+Ularni mazmuni, takrorlanish darajasi va foydalanuvchilar munosabati bo‘yicha guruhlash
+Guruhlashning kaliti — kodlash kitobi . Unda har bir kategoriyaning aniq ta’rifi va qoidasi bo‘lmasa, ikki talaba bir izohni turlicha kodlaydi va natijaga ishonib bo‘lmaydi.
+15.3-jadval. Kodlash kitobi: «Elektr avtobuslar» muhokamasi
+ Kod Ta’rif Misol 
+ Narx va to‘lov Yo‘l haqi, imtiyozlar, to‘lov usullari (karta, naqd) «Yo‘l haqi qimmat», «Nafaqaxo‘rlarga imtiyoz bormi?» 
+ Qulaylik va sifat Salon, tozalik, haydovchi, texnik holat, foydalanish qulayligi «Salon toza», «Bir oydan keyin buziladi» 
+ Marshrut va jadval Yo‘nalishlar, bekatlar, interval, ish vaqti «Mahallamizga kelmaydi», «40 daqiqa kutdim» 
+ Ekologiya Havo tozaligi, shovqin emas — atrof-muhitga ta’sir, shaxsiy avtomobildan voz kechish «Havo toza bo‘ladi» 
+ Boshqa Yuqoridagilarga kirmaydigan savol va umumiy fikrlar «Zaryadlash stansiyasi qayerda?» 
+ Qoidalar 
+ 1. Har bir izohga bitta — asosiy tema beriladi (izohning asosiy g‘oyasi). 2. Munosabat obyektga (avtobus xizmatiga) nisbatan baholanadi: maqtov — ijobiy, shikoyat yoki tanqid — salbiy, savol yoki aralash fikr — neytral. 3. «Hammasi zo‘r, faqat…» kabi izohlarda asosiy urg‘u «faqat»dan keyingi qismga tushadi.
+2-topshiriq. 20 ta izohni kodlang
+Har bir izoh uchun tema va munosabatni tanlang. So‘ng «📊 Natijalar»ni bosing — takrorlanish jadvali va diagrammalar paydo bo‘ladi. Oxirida «🧑‍🏫 Mutaxassis bilan solishtirish» — kelishuv foizi va Koen kappasi hisoblanadi. Maqsad: κ ≥ 0,6 .
+ 📊 Natijalar layklar bilan tortish 🧑‍🏫 Mutaxassis bilan solishtirish Kodlangan: 0 / 20 
+ Tajriba: «layklar bilan tortish» 
+Natijalarni avval oddiy sanash bilan, keyin «layklar bilan tortish» belgilangan holda chiqaring. Munosabat taqsimoti qanday o‘zgardi? Izohlar soni bo‘yicha ijobiy fikrlar ko‘proq ko‘rinishi mumkin, lekin layklar bo‘yicha salbiy izohlar auditoriyada kuchliroq aks-sado bergan bo‘lishi mumkin. Ikkalasi ham «haqiqat» — ular turli savollarga javob beradi.
+3–4-topshiriqlar. Hisoblash usullari (Python)
+Minglab izohni qo‘lda kodlab bo‘lmaydi. Hisoblash sotsiologiyasida birinchi qadam — so‘z chastotasi va lug‘at asosida kodlash . Ikkalasini kichik namunada sinab ko‘ring.
+ Cheklov 
+Lug‘at usuli tez, lekin «sodda»: «narx arzon emas» izohini u «Narx» temasiga to‘g‘ri qo‘yadi, ammo munosabatni anglay olmaydi; kinoya va hazilni umuman tushunmaydi. Shuning uchun avtomatik kodlash natijasi har doim qo‘lda kodlangan namuna bilan tekshiriladi — xuddi 2-topshiriqdagi kappa kabi.
+Olingan natijalarni ijtimoiy jarayonlar va jamoatchilik fikri nuqtayi nazaridan tahlil qilish
+Raqamlar tayyor. Endi eng muhim — ularni ma’noga aylantirish . Yaxshi talqin uch qavatdan iborat: nima topildi → bu qaysi ijtimoiy jarayonni aks ettiradi → bu xulosa qanchalik umumlashtirilishi mumkin.
+15.4-jadval. Mutaxassis kodlari bo‘yicha natijalar (20 ta izoh)
+ Munosabat Izohlar soni Ulush (soni bo‘yicha) Layklar Ulush (layklar bo‘yicha) 
+ Ijobiy 8 40% 461 30,6% 
+ Salbiy 7 35% 880 58,4% 
+ Neytral 5 25% 165 11,0% 
+ Jami 20 100% 1506 100% 
+Namunaviy talqin
+Nima topildi?
+Izohlar soni bo‘yicha ijobiy va salbiy fikrlar deyarli teng (40% va 35%), lekin salbiy izohlar ikki baravar ko‘proq layk to‘plagan (58,4%). Eng ko‘p layk olgan salbiy izohlar narx va marshrut/jadval haqida; ijobiy izohlar asosan qulaylik va sifat hamda ekologiya haqida.
+Qaysi ijtimoiy jarayon?
+Yangi xizmat sifat jihatidan qabul qilingan, ammo kirish imkoniyati (narx, talabalar va keksalar uchun to‘lov, chekka mahallalar marshruti) bo‘yicha ijtimoiy tengsizlik xavotiri bor. Bu — infratuzilma yangilanishida ijtimoiy guruhlar manfaatlari turlicha ekanining belgisi.
+Qanchalik umumlashtirish mumkin?
+Faqat «rasmiy kanaldagi onlayn muhokama ishtirokchilari» haqida. Ijobiy fikrdagilar jimroq bo‘lishi (sukut spirali yoki shunchaki shikoyat qilishga ehtiyoj yo‘qligi) mumkin. Xulosani yo‘lovchilar orasida so‘rovnoma bilan triangulyatsiya qilish tavsiya etiladi.
+✓ To‘g‘ri talqin
+«Muhokama ishtirokchilari orasida narx eng ko‘p tanqid qilingan tema bo‘ldi»
+«Salbiy izohlar auditoriyadan kuchliroq qo‘llab-quvvatlash olgan»
+«Natijalarni so‘rovnoma bilan tekshirish zarur»
+✕ Noto‘g‘ri talqin
+«Andijon aholisining 58% i avtobuslarga qarshi»
+«Ijobiy fikrlar ko‘p, demak muammo yo‘q»
+«Eng ko‘p layk olgan izoh — xalq fikri»
+Jamoatchilik fikri va onlayn muhokama: asosiy tushunchalar
+🤐
+Sukut spirali
+O‘z fikri ozchilikda deb hisoblaganlar jim turadi; natijada onlayn «ko‘rinadigan» fikr haqiqiy taqsimotdan farq qiladi.
+📢
+Faol ozchilik
+Ko‘pincha kuchli norozilik yoki kuchli qo‘llab-quvvatlashga ega odamlar yozadi; «o‘rtacha» fikrdagilar kamroq ko‘rinadi.
+🖼
+Ramka (framing)
+Bir hodisa turli «ramka»da muhokama qilinadi: iqtisodiy (narx), ijtimoiy adolat (imtiyozlar), ekologik, siyosiy.
+🔺
+Triangulyatsiya
+Onlayn kontent-tahlil + so‘rovnoma + intervyu = ishonchliroq xulosa.
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘ri yo‘l 
+ Faqat «eng qiziq» izohlarni tanlab olish Tanlanma siljiydi, xulosa oldindan «tayyor» bo‘ladi Davr va tanlash qoidasini oldindan belgilash 
+ Kodlash kitobisiz kodlash Bir xil izoh turlicha kodlanadi, natija ishonchsiz Ta’rif, misol va qoidalar yozilgan kodlash kitobi 
+ Bitta izohga bir nechta asosiy tema berish Foizlar yig‘indisi 100% dan oshib, chalkashlik Asosiy tema qoidasi yoki ko‘p tanlovli kodlashni aniq ko‘rsatish 
+ Foydalanuvchi ismlari bilan jadval tuzish Etika va shaxsiy ma’lumot himoyasi buziladi U01, U02… kodlari 
+ Onlayn natijani «aholi fikri» deb e’lon qilish Reprezentativlik xatosi «Muhokama ishtirokchilari orasida…» va triangulyatsiya 
+ Kinoya va hazilni so‘zma-so‘z kodlash «Rahmat, endi 1 soat kutamiz 👏» ijobiy deb kodlanadi Kontekstni o‘qish, shubhali holatlarni muhokama qilish 
+Boss level
+Boss level: «Ikki xil haqiqat» hisoboti
+20 ta izohning munosabat kodlari va layklari ro‘yxat ko‘rinishida berilgan. Dastur munosabatlar ulushini izohlar soni bo‘yicha va layklar bo‘yicha hisoblasin hamda 15.4-jadvaldagi raqamlarni takrorlasin. Natija aynan shu ko‘rinishda bo‘lsin (bir xona aniqlikda):
+Soni bo‘yicha: Ijobiy 40.0%, Salbiy 35.0%, Neytral 25.0%
+Layklar bo‘yicha: Ijobiy 30.6%, Salbiy 58.4%, Neytral 11.0%
+Keyin hisobotingizga 3–4 gapdan iborat talqin yozing: farq nima uchun paydo bo‘ldi va u jamoatchilik fikri haqida nimani aytadi? +50 XP 
+Dastur testdan o‘tdi (ikki qator aynan namunadagidek)
+Talqinda «onlayn muhokama ishtirokchilari» chegarasi aniq ko‘rsatilgan
+Sukut spirali yoki faol ozchilik tushunchasidan foydalanilgan
+Mustahkamlash
+Nazorat savollari
+Ijtimoiy tarmoq ma’lumotlarining sotsiologik tadqiqot uchun imkoniyatlari va cheklovlarini ayting.
+Imkoniyatlar: tabiiylik, tezkorlik, katta hajm, dinamikani kuzatish. Cheklovlar: reprezentativ emaslik, botlar, moderatsiya, kontekst va kinoyani tushunish qiyinligi.
+Kontent-tahlil nima? Uning asosiy bosqichlarini sanang.
+Kommunikatsiya mazmunini tizimli va miqdoriy tavsiflash usuli. Bosqichlar: savol, tanlanma, yig‘ish, kodlash kitobi, kodlash va ishonchlilik, hisoblash, talqin.
+Yig‘ish protokolida qaysi maydonlar bo‘lishi kerak va qaysilari bo‘lmasligi kerak?
+Kerak: matn, sana, layklar, javoblar soni, havola, platforma, foydalanuvchi kodi. Kerak emas: ism, profil surati, telefon kabi shaxsiy ma’lumotlar.
+Kodlash kitobi nima uchun kerak?
+Kategoriyalar ta’rifi, misollari va qoidalarini belgilab, turli kodlovchilarning bir xil qaror qabul qilishini ta’minlaydi — natijalarning ishonchliligi shunga bog‘liq.
+Takrorlanishni izohlar soni va layklar bo‘yicha hisoblash qanday farq qiladi?
+Soni — qancha odam/izoh shu fikrni bildirganini; layklar — auditoriya qaysi fikrni ko‘proq qo‘llab-quvvatlaganini ko‘rsatadi. Natijalar keskin farq qilishi mumkin.
+Koen kappasi qanday talqin qilinadi?
+0,61–0,80 — sezilarli, 0,81 dan yuqori — deyarli to‘liq kelishuv; 0,4 dan past — kodlash kitobini qayta ko‘rib chiqish kerak (Landis va Kox shkalasi).
+«Sukut spirali» onlayn muhokama tahliliga qanday ta’sir qiladi?
+Ozchilikda deb o‘ylagan odamlar jim turadi; ko‘rinadigan fikrlar taqsimoti haqiqiy jamoatchilik fikridan farq qilishi mumkin.
+Triangulyatsiya nima va u bu tadqiqotda qanday qo‘llanadi?
+Xulosani turli manba va usullar bilan tekshirish: izohlar tahlili natijasini yo‘lovchilar so‘rovnomasi va intervyular bilan solishtirish.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Raqamli ma’lumotlarni qayta ishlash, Big Data va hisoblash sotsiologiyasi» (12 soat).
+Variantingizdagi mavzu bo‘yicha ochiq ijtimoiy tarmoq manbasidan (Telegram kanal izohlari, YouTube izohlari va h.k.) belgilangan davr ichida kamida 50 ta izohni protokol asosida Google Sheets’ga yig‘ing (ismlarsiz, U01… kodlar bilan).
+4–6 kategoriyali kodlash kitobi tuzing va barcha izohlarni tema va munosabat bo‘yicha kodlang.
+Kursdoshingiz 20 ta izohni mustaqil kodlasin; kelishuv foizi va Koen kappasini hisoblang.
+Takrorlanish jadvallari va 2 ta diagramma tuzing (soni va layklar bo‘yicha), 1 sahifalik talqin yozing: ijtimoiy jarayon, jamoatchilik fikri, cheklovlar.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Protokol asosida 50+ izoh yig‘ilgan, etik talablar bajarilgan 1 
+ Kodlash kitobi aniq (ta’rif, misol, qoida) 1 
+ Kodlovchilararo ishonchlilik hisoblangan va izohlangan 1 
+ Jadval va diagrammalar to‘g‘ri, soni va layklar bo‘yicha solishtirilgan 1 
+ Talqin tanqidiy: reprezentativlik, sukut spirali, triangulyatsiya 1 
+Xulosa
+ Raqamli iz Izohlar — ijtimoiy jarayonning tabiiy izi, lekin reprezentativ namuna emas.
+ Protokol Davr, tanlash qoidasi, maydonlar; ismlar o‘rniga kodlar.
+ Kodlash kitobi Ta’rif + misol + qoida = bir xil qaror.
+ Ikki o‘lchov Izohlar soni va layklar turli savollarga javob beradi.
+ Ishonchlilik Koen kappasi tasodifiy kelishuvni chiqarib tashlaydi; maqsad κ ≥ 0,6.
+ Hisoblash usullari So‘z chastotasi va lug‘at kodlash — tez, lekin qo‘lda tekshiriladi.
+ Talqin Nima topildi → qaysi jarayon → qanchalik umumlashtirish mumkin; triangulyatsiya.

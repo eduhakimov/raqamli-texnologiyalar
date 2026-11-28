@@ -1,0 +1,192 @@
+ to‘g‘ri tuzilgan jadval va to‘g‘ri tanlangan diagramma ni ko‘rsatib javob berasiz. Bu darsda sotsiologik ma’lumotlarni jadvalda umumlashtirish, ma’lumot turiga mos diagramma tanlash va grafikdagi tendensiyani «o‘qish»ni simulyatorlarda mashq qilasiz.",
+ "goals": [
+ "statistik jadvalning elementlarini (sarlavha, ega, kesim, birlik, manba, jami) ajrata va jadvalni qoidalarga mos tuza olasiz",
+ "xom anketa javoblaridan chastota jadvali va kross-jadval (ikki belgili jadval) tuza olasiz",
+ "ma’lumot turi va tadqiqot savoliga qarab ustunli, chiziqli, doiraviy, gistogramma va nuqtali diagrammalardan mosini tanlay olasiz",
+ "Excel yoki Google Sheets’da diagramma yaratish bosqichlarini to‘g‘ri tartibda bajara olasiz",
+ "grafikdagi tendensiya, mavsumiylik, keskin o‘zgarish va guruhlararo farqni aniqlab, ularni sotsiologik tilda izohlay olasiz",
+ "korrelyatsiyani sababiy bog‘liqlik deb talqin qilish kabi tipik xatolardan qochasiz"
+ ],
+ "z": "Raqamlar gapira boshlaydi",
+ "pyto": "Men 📱 — sizning raqamli yordamchingiz. Bugungi qoida: avval savol, keyin diagramma . «Qaysi diagramma chiroyli?» emas, «Mening savolimga qaysi diagramma javob beradi?» deb so‘rang."
+}
+-->
+ Bitta jadval qanday qilib butun shaharni qutqargan? 
+1854-yilda London’da vabo tarqaldi. Shifokor Jon Snou kasallanganlar yashagan uylarni xaritaga nuqta qilib belgiladi va ko‘rdiki, nuqtalar bitta suv nasosi atrofida to‘planib qolgan. Nasos dastagi olib tashlandi — yangi kasallanishlar keskin kamaydi. Snou yangi ma’lumot yig‘magan edi: u bor ma’lumotni to‘g‘ri ko‘rinishga keltirdi, xolos. Sotsiolog ham shunday ishlaydi: anketalardagi minglab javoblar jadval va diagrammaga aylanganda, jamiyatdagi qonuniyat ko‘zga tashlanadi.
+Tayanch iboralar
+Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.
+Sotsiologik ma’lumotlarni jadval ko‘rinishida tizimlashtirish va umumlashtirish tamoyillari
+So‘rovnoma tugagach, qo‘lingizda xom ma’lumot (raw data) bo‘ladi: har bir respondent — bitta qator, har bir savol — bitta ustun. Uni o‘qib, xulosa chiqarib bo‘lmaydi. Birinchi qadam — xom ma’lumotni umumlashtiruvchi jadvalga aylantirish.
+ Ta’rif 
+ Tizimlashtirish — ma’lumotlarni ma’lum belgi bo‘yicha guruhlash va tartibga solish. Umumlashtirish — har bir guruh uchun yakuniy ko‘rsatkichlarni (soni, foizi, o‘rtachasi) hisoblash. Natijada 400 qatorli massiv 5–6 qatorli, o‘qish oson jadvalga aylanadi.
+Xom ma’lumotdan jadvalgacha
+📥 Xom ma’lumot (birinchi 6 qator)
+ № Jins Hudud Asosiy yangilik manbai 
+ 1 Ayol Shahar Telegram 
+ 2 Erkak Qishloq Televizor 
+ 3 Erkak Shahar YouTube 
+ 4 Ayol Qishloq Telegram 
+ 5 Ayol Shahar Instagram 
+ 6 Erkak Qishloq Telegram 
+…va yana 394 qator. Hech narsa ko‘rinmaydi.
+📊 Chastota jadvali
+ Yangilik manbai Soni Ulushi, % 
+ Telegram 172 43,0 
+ Instagram 84 21,0 
+ YouTube 68 17,0 
+ Televizor 56 14,0 
+ Boshqa 20 5,0 
+ Jami 400 100,0 
+Manba: o‘quv so‘rovnomasi (shartli ma’lumot), n = 400.
+Statistik jadvalning anatomiyasi
+Har qanday ilmiy jadval bir xil «skelet»ga ega. Uni bilsangiz, hisobot, kurs ishi yoki maqolada jadvalingiz professional ko‘rinadi.
+ [svg]
+ 10.1-rasm. Statistik jadvalning olti elementi
+10.1-jadval. Jadval tuzishning asosiy tamoyillari
+ Tamoyil Nimani anglatadi Xato misol → to‘g‘ri misol 
+ Ixchamlik Jadval bitta savolga javob beradi; ortiqcha ustunlar boshqa jadvalga 12 ustunli «hamma narsa» jadvali → 3 ta kichik jadval 
+ Aniq sarlavha Nima, kim haqida, qayerda, qachon, qaysi birlikda «Natijalar» → «Andijon talabalarining yangilik manbai, 2026, %» 
+ Birlik ko‘rsatilgan %, kishi, so‘m, soat — sarlavhada yoki ustunda «43» → «43,0 %» 
+ Mantiqiy tartib Nominal belgilar — kamayish tartibida; tartibli belgilar — tabiiy tartibda Yosh guruhlari 25–34, 18–24, 55+ → 18–24, 25–34, …, 55+ 
+ Bir xil aniqlik Foizlar bir xil kasr xonasi bilan 43 | 21,25 | 17,0 → 43,0 | 21,3 | 17,0 
+ Jami va n Yakun qatori va tanlanma hajmi (n) ko‘rsatiladi Foizlar bor, lekin necha kishidan — noma’lum → «n = 400» 
+ Manba Ma’lumot kimdan, qachon olingani Manbasiz jadval → «Manba: muallif so‘rovnomasi, 2026» 
+Jadval turlari: oddiy, guruhli, kombinatsion
+1
+Oddiy jadval
+Egasi shunchaki ro‘yxat: viloyatlar, yillar, javob variantlari. Guruhlash yo‘q.
+2
+Guruhli jadval
+Ega bitta belgi bo‘yicha guruhlangan: yosh guruhlari, daromad oraliqlari. Chastota jadvali shunday.
+3
+Kombinatsion jadval
+Ega ikki va undan ko‘p belgi bo‘yicha: «hudud × jins». Sotsiologiyada bu — kross-jadval .
+Kross-jadval: foizni qaysi tomonga hisoblash kerak?
+Kross-jadvalda bir xil sonlardan uch xil foiz chiqarish mumkin. Qoida oddiy: foiz mustaqil belgi (sabab, guruh) bo‘yicha hisoblanadi . «Shahar va qishloq yoshlari yangilikni qayerdan oladi?» degan savolda guruh — hudud, demak, har bir hudud qatori 100 % bo‘lishi kerak. Pastdagi quruvchida 40 nafar respondent javobidan o‘zingiz kross-jadval tuzing.
+🧮 Kross-jadval quruvchi
+ Qatorlar (guruh): Hudud Jins Kurs 
+ Ustunlar: Yangilik manbai Kunlik onlayn vaqt 
+ Ko‘rsatkich: Soni Qator bo‘yicha % Ustun bo‘yicha % 
+Chastota jadvalini kompyuter qanday hisoblaydi?
+Excel’da bu ish COUNTIF yoki «Svodnaya tablitsa» (PivotTable) bilan, statistik dasturlarda «Frequencies» buyrug‘i bilan bajariladi. Mantiqni tushunish uchun uni Python’da ham ko‘rib chiqamiz — kod qisqa, uni o‘zgartirib ko‘rishdan qo‘rqmang.
+Diagramma va grafik turlarini ma’lumotlarning xususiyatiga muvofiq tanlash hamda yaratish usullari
+Diagramma — bu savolga javob. Avval o‘zingizdan so‘rang: men taqqoslayapmanmi , tarkibni ko‘rsatyapmanmi, vaqt bo‘yicha o‘zgarishni , taqsimotni yoki bog‘liqlikni ? Javobga qarab diagramma turi deyarli o‘z-o‘zidan tanlanadi.
+ [svg]
+ 10.2-rasm. Tadqiqot savoli → diagramma turi: beshta asosiy vazifa
+Ma’lumot turi ham hal qiladi
+10.3-jadval. O‘zgaruvchi o‘lchov shkalasi va mos diagrammalar
+ Shkala Misol (anketa savoli) Mos diagramma Mos emas 
+ Nominal (nomlar, tartibsiz) Yangilik manbai, millat, kasb, viloyat Gorizontal ustunli (kamayish tartibida), doiraviy (≤ 5–6 bo‘lak) Chiziqli grafik — nuqtalarni chiziq bilan bog‘lash ma’nosiz 
+ Tartibli (ordinal) Ta’lim darajasi, «umuman qoniqmayman … to‘liq qoniqaman» Ustunli (tabiiy tartibda), 100 % li yig‘ma ustun Kamayish bo‘yicha saralash — tartib buziladi 
+ Miqdoriy (interval, nisbiy) Yosh, daromad, kunlik onlayn soat Gistogramma, «quti-mo‘ylov» (box plot), nuqtali Har bir qiymat uchun alohida doira bo‘lagi 
+ Vaqt qatori Yillar bo‘yicha ishsizlik, oylar bo‘yicha murojaatlar Chiziqli grafik, ustunli (kam nuqta bo‘lsa) Doiraviy — vaqtni bo‘laklarga bo‘lib bo‘lmaydi 
+ Doiraviy diagramma qoidasi 
+Doiraviy diagramma faqat bir butunning qismlari uchun (yig‘indi 100 %) va bo‘laklar soni kam bo‘lganda (5–6 tagacha) ishlaydi. Agar savolda bir nechta javob belgilash mumkin bo‘lgan bo‘lsa, foizlar yig‘indisi 100 dan oshadi — bunday ma’lumotni doiraga solish xato . Uni gorizontal ustunli diagrammada bering.
+Simulyator: diagramma ustaxonasi
+To‘rtta sotsiologik ma’lumot to‘plami va to‘rtta diagramma turi bor. Har bir to‘plam uchun eng mos turni toping — ustaxona har bir tanlovga baho beradi va sababini aytadi. Barcha to‘rttasida «⭐ Eng mos» bahosini oling.
+🛠 Diagramma ustaxonasi
+ Kamayish bo‘yicha saralash Qiymat yorliqlari 
+Elektron jadvalda diagramma yaratish bosqichlari
+Microsoft Excel va Google Sheets’da jarayon deyarli bir xil. Amaliy mashg‘ulotda uni o‘z qo‘lingiz bilan bajarasiz, hozir esa ketma-ketlikni eslab qoling.
+Ma’lumotni tayyorlang
+Birinchi ustunda toifalar (yoki yillar), ikkinchisida qiymatlar. Birinchi qator — sarlavhalar. Bo‘sh qator va birlashtirilgan katakchalar (merge) bo‘lmasin.
+Diapazonni belgilang
+Sarlavhalar bilan birga: masalan, A1:B7 . «Jami» qatorini belgilamang — aks holda u ham ustunga aylanadi.
+Diagramma qo‘shing
+Excel: Вставка / Insert → Диаграммы / Charts . Google Sheets: Insert → Chart , o‘ng panelda «Chart type».
+Elementlarni sozlang
+Sarlavha (nima, kim, qachon, birlik), o‘q nomlari, qiymat yorliqlari (data labels), legenda (bitta qator ma’lumotda keraksiz bo‘lsa olib tashlang).
+Tekshiring va izohlang
+O‘q 0 dan boshlanganmi? Ranglar ma’noliymi? Diagramma tagiga raqam, manba va n ni yozing; matnda asosiy xulosani bir gap bilan ayting.
+Vizual tasvirlar orqali ijtimoiy hodisa va jarayonlarning asosiy tendensiyalarini ifodalash
+Diagramma chizish — ishning yarmi. Qolgan yarmi — undagi hikoyani o‘qish : nima o‘smoqda, nima kamaymoqda, qayerda sakrash bor va bu jamiyat uchun nimani anglatadi.
+10.4-jadval. Grafikda ko‘rinadigan asosiy «naqshlar» (patterns)
+ Naqsh Grafikda qanday ko‘rinadi Sotsiologik misol 
+ Tendensiya (trend) Uzoq muddatli umumiy yo‘nalish: chiziq yuqoriga yoki pastga Onlayn xarid qiluvchilar ulushining yildan-yilga o‘sishi 
+ Mavsumiylik Har yili bir xil vaqtda takrorlanadigan ko‘tarilish-tushish Yozda to‘ylar soni, avgustda o‘quv qurollariga talab 
+ Keskin o‘zgarish (sakrash, uzilish) Bir nuqtada chiziq birdan siniq 2020-yil karantinida masofaviy ta’lim platformalariga murojaatlar 
+ To‘yinish O‘sish davom etadi, lekin sekinlashadi (egri chiziq tekislanadi) Smartfon egalari ulushi 90 % ga yaqinlashganda 
+ Guruhlar farqi (gap) Ikki chiziq yoki ustunlar orasidagi masofa Shahar va qishloqda internet ulanishi farqi 
+ Yaqinlashish / uzoqlashish Chiziqlar orasidagi farq qisqaradi yoki kengayadi Erkak va ayollar oliy ta’lim qamrovi farqining qisqarishi 
+Simulyator: tendensiya «o‘quvchisi»
+Quyida mahalla Telegram guruhidagi faol a’zolar soni 24 oy davomida ko‘rsatilgan (shartli ma’lumot). Xom chiziq «shovqinli» — har oy u yoq-bu yoqqa sakraydi. Sirg‘aluvchi o‘rtacha (moving average) oynasini kattalashtiring va trend chizig‘i ni yoqing: tasodifiy tebranishlar ortida yashiringan yo‘nalish va mavsumiy pasayish ko‘rinadi.
+📈 Tendensiya o‘quvchisi
+ Sirg‘aluvchi o‘rtacha oynasi: 1 oy 
+ Trend chizig‘i 
+ Yoz oylarini belgilash 
+Grafikni qanday «so‘zlab berish» kerak?
+Hisobotda diagramma ostidan albatta 2–3 gaplik talqin keladi. Yaxshi talqin to‘rt savolga javob beradi:
+✕ Kuchsiz talqin
+«10.3-rasmda yangilik manbalari ko‘rsatilgan. Telegram 43 %, Instagram 21 %, YouTube 17 %, televizor 14 %.»
+Bu — raqamlarni qayta o‘qish, talqin emas.
+✓ Kuchli talqin
+«Talabalarning deyarli yarmi (43 %) yangiliklarni asosan Telegram’dan oladi — bu televizordan uch baravar ko‘p. Qishloqda esa televizor ulushi shahardagidan ikki baravar yuqori (37 % ga 17 %). Demak, axborot kampaniyalari qishloq yoshlari uchun televizorni hali ham hisobga olishi kerak.»
+ Nima? — asosiy naqsh (eng katta, eng kichik, o‘sish, farq).
+ Qancha? — 1–2 ta aniq raqam yoki nisbat («uch baravar», «har beshinchi»).
+ Kimda / qachon? — qaysi guruh, qaysi davr.
+ Nima uchun muhim? — sotsiologik ma’no, ehtiyotkor taxmin yoki tavsiya.
+ Klassik tuzoq: korrelyatsiya ≠ sabab 
+Grafikda ikki chiziq birga o‘ssa, bu biri ikkinchisiga sabab degani emas. Yozda muzqaymoq savdosi ham, suvga cho‘kish hodisalari ham ko‘payadi — lekin muzqaymoq cho‘kishga sabab emas, ikkalasining ortida uchinchi omil — issiq havo turibdi. Sotsiologiyada ham: «smartfonda ko‘p vaqt o‘tkazadigan talabalarning bahosi past» degan bog‘liqlik ortida uyqu, ish, oilaviy sharoit kabi omillar bo‘lishi mumkin. Shuning uchun «ta’sir qiladi» o‘rniga «bog‘liqlik kuzatiladi» deb yozing.
+ Bilasizmi? 
+Shved shifokori va statistik Hans Rosling (1948–2017) o‘zining Gapminder loyihasida jahon mamlakatlarining daromad va umr davomiyligini «jonli» pufakchali diagrammada ko‘rsatib, millionlab odamlarga dunyo haqidagi eskirgan tasavvurlarini o‘zgartirishga yordam bergan. Uning ma’ruzalari ma’lumot vizualizatsiyasi qanchalik ta’sirchan bo‘lishining yorqin namunasi.
+Ko‘p uchraydigan xatolar
+ Xato Nima uchun yomon To‘g‘risi 
+ Bir nechta javobli savol natijasini doiraga solish Foizlar yig‘indisi 100 dan oshadi, doira ma’nosini yo‘qotadi Gorizontal ustunli diagramma + «bir nechta javob mumkin edi» izohi 
+ Kross-jadvalda mutlaq sonlarni solishtirish Guruhlar hajmi har xil (220 va 180) — xulosa buziladi Guruh bo‘yicha foiz (qator % yoki ustun %) 
+ Yillarni chiziq o‘rniga doirada ko‘rsatish Vaqt — bo‘lak emas, dinamika yo‘qoladi Chiziqli grafik 
+ Tartibli shkalani kamayish bo‘yicha saralash «Qoniqaman» «umuman qoniqmayman» yoniga tushib qoladi Shkalaning tabiiy tartibi 
+ Sarlavhasiz, birliksiz, manbasiz diagramma O‘quvchi nimaga qarayotganini bilmaydi «Nima, kim, qachon, birlik» + manba + n 
+ «Smartfon bahoni pasaytiradi» deb yozish Bog‘liqlik sabab emas «Bog‘liqlik kuzatiladi; sabablarni aniqlash uchun qo‘shimcha tadqiqot kerak» 
+Mustahkamlash
+// 1 DAQIQADA ESLAB QOLING
+Jadval = raqam + sarlavha (nima, kim, qachon, birlik) + ega + kesim + jami + manba va n.
+Kross-jadvalda foiz guruh bo‘yicha hisoblanadi; mutlaq sonlar bilan guruhlarni solishtirmang.
+Savol → tur: taqqoslash — ustun, tarkib — doira, dinamika — chiziq, taqsimot — gistogramma, bog‘liqlik — nuqtali.
+Doira faqat 100 % li bir butun va 5–6 tagacha bo‘lak uchun.
+Grafikdagi naqshlar: tendensiya, mavsumiylik, sakrash, to‘yinish, farq; korrelyatsiya ≠ sabab.
+ 🏛 Davlat statistikasi Statistika agentligi (stat.uz) aholi, bandlik, narxlar bo‘yicha ma’lumotlarni jadval va interaktiv diagrammalarda e’lon qiladi.
+ 📰 Yangiliklar Kun.uz, Gazeta.uz kabi nashrlar so‘rov natijalarini infografikada beradi — endi ularni tanqidiy o‘qiy olasiz.
+ 🎓 Kurs ishingiz Har bir jadval va rasmga raqam, sarlavha, manba — ilmiy rahbar birinchi shu narsaga qaraydi.
+Yakuniy test
+Nazorat savollari
+Ma’lumotlarni tizimlashtirish va umumlashtirish nima?
+Tizimlashtirish — ma’lumotlarni belgi bo‘yicha guruhlash va tartibga solish; umumlashtirish — har bir guruh uchun yakuniy ko‘rsatkichlar (soni, foizi, o‘rtachasi) hisoblash.
+Statistik jadvalning asosiy elementlarini sanang.
+Raqam va sarlavha (birlik bilan), ega (guruhlar), kesim (ko‘rsatkichlar), katakchalardagi qiymatlar, jami qatori, manba va izoh (n).
+Oddiy, guruhli va kombinatsion jadvallar qanday farqlanadi?
+Oddiyda ega shunchaki ro‘yxat; guruhlida bitta belgi bo‘yicha guruhlangan; kombinatsionda ikki va undan ko‘p belgi bo‘yicha (kross-jadval).
+Kross-jadvalda foiz qaysi yo‘nalishda hisoblanadi va nima uchun?
+Mustaqil belgi (guruh) bo‘yicha: guruhlar hajmi har xil bo‘lgani uchun faqat ichki tuzilmani foizda solishtirish to‘g‘ri xulosa beradi.
+Beshta asosiy tadqiqot vazifasi va ularga mos diagrammalarni ayting.
+Taqqoslash — ustunli; tarkib — doiraviy yoki 100 % li ustun; dinamika — chiziqli; taqsimot — gistogramma; bog‘liqlik — nuqtali.
+Qaysi hollarda doiraviy diagramma ishlatilmaydi?
+Yig‘indi 100 % bo‘lmasa (bir nechta javobli savol), bo‘laklar ko‘p bo‘lsa, vaqt qatori bo‘lsa yoki qiymatlar juda yaqin bo‘lib, aniq solishtirish kerak bo‘lsa.
+Excel yoki Google Sheets’da diagramma yaratish bosqichlari qanday?
+Ma’lumotni tayyorlash → diapazonni sarlavha bilan belgilash → Insert → Chart → turini tanlash → sarlavha, o‘q nomlari, yorliqlarni sozlash → manba va talqin.
+Tendensiya va mavsumiylik qanday farqlanadi?
+Tendensiya — uzoq muddatli umumiy yo‘nalish; mavsumiylik — har yili bir xil vaqtda takrorlanadigan qisqa muddatli tebranish.
+Grafikni talqin qilishda qaysi to‘rt savolga javob beriladi?
+Nima (asosiy naqsh)? Qancha (aniq raqam)? Kimda/qachon (guruh, davr)? Nima uchun muhim (sotsiologik ma’no)?
+Nima uchun korrelyatsiyani sabab deb talqin qilish xato?
+Ikki ko‘rsatkich uchinchi omil ta’sirida birga o‘zgarishi mumkin; sababiyatni isbotlash uchun maxsus dizayn (tajriba, nazorat guruhi) kerak.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Raqamli ma’lumotlarni qayta ishlash, Big Data va hisoblash sotsiologiyasi» (12 soat). Bu darsga oid qismi — kichik ma’lumot massivini qayta ishlab, jadval va diagrammalar orqali umumlashtirish.
+Variantingiz bo‘yicha guruhdoshlaringiz orasida kamida 20 kishidan qisqa so‘rov o‘tkazing (Google Forms yoki qog‘oz) yoki ochiq manbadan (stat.uz, data.egov.uz) mos ma’lumot oling.
+Chastota jadvalini va kamida bitta kross-jadvalni (foizlari to‘g‘ri yo‘nalishda) tuzing.
+Kamida ikkita turli diagramma yarating va nima uchun aynan shu turni tanlaganingizni bir gap bilan asoslang.
+Har bir diagramma ostiga «Nima? Qancha? Kimda? Nima uchun muhim?» sxemasida 3–4 gaplik talqin yozing.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Chastota jadvali va kross-jadval to‘g‘ri tuzilgan, foizlar to‘g‘ri yo‘nalishda 2 
+ Diagramma turi ma’lumot va savolga mos, tanlov asoslangan 1 
+ Jadval va diagrammalarda raqam, sarlavha, birlik, manba, n bor 1 
+ Talqin «Nima? Qancha? Kimda? Nima uchun muhim?» sxemasida, korrelyatsiya-sabab xatosisiz 1 
+Xulosa
+ Xomdan jadvalgacha Tizimlashtirish (guruhlash) + umumlashtirish (soni, %, o‘rtacha).
+ Jadval skeleti Raqam, sarlavha, birlik, ega, kesim, jami, manba va n.
+ Kross-jadval Ikki belgi birga; foiz guruh bo‘yicha hisoblanadi.
+ Avval savol Taqqoslash, tarkib, dinamika, taqsimot, bog‘liqlik — har biriga o‘z diagrammasi.
+ Shkala muhim Nominal — saralash mumkin; tartibli — tabiiy tartib; miqdoriy — gistogramma.
+ Doira ehtiyot Faqat 100 % li bir butun va kam bo‘lak.
+ Naqshlarni o‘qing Tendensiya, mavsumiylik, sakrash, to‘yinish, farq.
+ Talqin Nima? Qancha? Kimda? Nima uchun muhim? Korrelyatsiya ≠ sabab.

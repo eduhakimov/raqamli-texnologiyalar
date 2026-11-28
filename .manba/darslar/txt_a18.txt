@@ -1,0 +1,213 @@
+ kichik sotsiologik tadqiqot loyihasiga yig‘iladi. Muammodan boshlab, ma’lumot yig‘ish, tozalash, tahlil va vizuallashtirishdan o‘tib, 1 sahifalik elektron hisobot va qisqa taqdimot bilan yakunlaysiz.",
+ "goals": [
+ "kichik sotsiologik tadqiqotning muammosi, maqsadi, vazifalari, ob’ekti va predmetini mantiqan bog‘langan holda shakllantira olasiz",
+ "tadqiqot savoliga mos ma’lumot yig‘ish usulini (onlayn so‘rovnoma, intervyu, kontent-tahlil, kuzatuv) va tanlanmani asoslab tanlay olasiz",
+ "raqamli vositalar zanjirini (Forms → Sheets → Drive → tahlil → grafik) tashkil etib, ma’lumotlarni xavfsiz saqlay olasiz",
+ "xom ma’lumotlarni tozalash (takror, bo‘sh, noto‘g‘ri, sinov javoblari) va chastota tahlilini bajara olasiz",
+ "natijalarni xulosali sarlavhalar, cheklovlar va tavsiyalar bilan qisqa elektron hisobot yoki taqdimotga aylantira olasiz"
+ ],
+ "z": "Muammodan — xulosagacha",
+ "pyto": "Loyiha qoidasi: hamma narsa bitta tadqiqot savoliga xizmat qilsin . Har bir anketa savoli, har bir grafik va har bir slayd uchun so‘rang: «Bu mening savolimga javob berishga yordam beradimi?» Yo‘q bo‘lsa — olib tashlang."
+}
+-->
+ Bir haftada haqiqiy tadqiqot qilsa bo‘ladimi? 
+Ha — agar u kichik va aniq bo‘lsa. «Yoshlar muammolari» — bu dissertatsiya mavzusi. «ADU 1-kurs talabalari darsdan tashqari vaqtini nimaga sarflaydi?» — bu bir haftalik loyiha: 15 savollik Google Forms, Telegram guruhlarda tarqatish, 60–100 ta javob, Sheets’da tozalash, 3 ta grafik, 1 sahifalik hisobot. Professional sotsiologlar ham katta tadqiqotdan oldin aynan shunday pilot (sinov) tadqiqot o‘tkazadi.
+Tayanch iboralar
+Nazariy eslatma
+Loyiha kursning barcha qismlarini birlashtiradi. Quyidagi jadval — sizning «xaritangiz»: qaysi bosqichda qaysi darsga qaytib qarash kerak.
+18.1-jadval. Loyiha bosqichlari va kurs darslari
+ Bosqich Raqamli vosita Qaysi darslar 
+ Mavzu va adabiyot izlash Google, Google Scholar, ZiyoNET, elektron kutubxonalar 1-amaliy, 17-ma’ruza (manba ishonchliligi) 
+ Anketa tuzish va yig‘ish Google Forms, Telegram 2-ma’ruza, 2–3-amaliy 
+ Saqlash va hamkorlik Google Drive, Google Sheets 13-ma’ruza, 14-amaliy 
+ Tozalash va hisoblash Excel / Sheets, Python 6–8-ma’ruza, 5–9-amaliy 
+ Vizuallashtirish Excel, Looker Studio, Canva 10–11-ma’ruza, 10–12, 16-amaliy 
+ Etika va maxfiylik Rozilik matni, anonimlashtirish 15–16-ma’ruza 
+ SI yordami (ixtiyoriy) Chatbotlar — ehtiyotkor va oshkor 18-ma’ruza, 17-amaliy 
+ Hisobot va taqdimot Word / Docs, PowerPoint / Slides 4–5-ma’ruza, 4-amaliy, 16-amaliy 
+Raqamli vositalar yordamida kichik sotsiologik tadqiqot loyihasini ishlab chiqish
+Bugungi mashg‘ulot — loyihaning «yo‘l xaritasi». Siz uni 2–3 kishilik jamoada bajarasiz: bitta loyiha, umumiy Drive papkasi, aniq taqsimlangan rollar.
+🎯 Ish maqsadi
+Raqamli vositalar yordamida kichik sotsiologik tadqiqotni rejalashtirish, ma’lumotlarni yig‘ish, saqlash, qayta ishlash va vizuallashtirish jarayonini tashkil etish hamda natijalarni qisqa elektron hisobot yoki taqdimot shaklida rasmiylashtirish.
+🧰 Vositalar
+Google Forms (yoki Microsoft Forms) — anketa
+Google Sheets / Excel — ma’lumotlar va hisob
+Google Drive — saqlash va jamoaviy ish
+Looker Studio, Canva — vizuallashtirish
+Google Docs / Word, Slides / PowerPoint — hisobot va taqdimot
+Telegram — anketani tarqatish (rozilik bilan)
+18.2-jadval. Bir haftalik loyiha rejasi
+ Kun Ish Natija (artefakt) 
+ 1 Muammo, maqsad, vazifalar, usul, tanlanma Loyiha kartasi (1 sahifa) 
+ 2 Anketa (10–15 savol) + rozilik matni; pilot 5–10 kishida Forms havolasi, tuzatilgan savollar 
+ 3–4 Ma’lumot yig‘ish; Drive papkalarini tartiblash Sheets’dagi xom javoblar (60+) 
+ 5 Tozalash, chastota va kross-jadvallar «toza» varaq, jadvallar 
+ 6 3–4 grafik, dashboard Grafiklar, xulosali sarlavhalar 
+ 7 Hisobot va taqdimot 1–2 sahifalik hisobot, 5 slayd 
+🧭
+Loyiha rahbari
+Reja, muddatlar, loyiha kartasi, yakuniy hisobot.
+📋
+Ma’lumotlar mas’uli
+Anketa, yig‘ish, Drive tartibi, tozalash, maxfiylik.
+📊
+Tahlilchi-dizayner
+Jadvallar, grafiklar, dashboard, taqdimot.
+Hisobot shakli
+Loyiha kartasi: muammo, maqsad, 3–5 vazifa, ob’ekt/predmet, usul, tanlanma
+Anketa havolasi va rozilik matni (ilovada savollar ro‘yxati)
+Drive papka tuzilmasi va «toza» ma’lumotlar varag‘i (tozalash qadamlari yozilgan)
+Kamida 3 ta xulosali sarlavhali grafik va 1 ta jadval
+1–2 sahifalik hisobot (annotatsiya, natijalar, xulosa, cheklovlar) yoki 5 slaydlik taqdimot
+Kichik sotsiologik tadqiqotning muammosi, maqsadi, vazifalari va ma’lumot yig‘ish usulini belgilash
+Tadqiqot dasturi — «uyning poydevori». Muammo noaniq bo‘lsa, anketa ham, grafik ham, xulosa ham noaniq bo‘ladi. Eng ko‘p vaqtni aynan shu bosqichga sarflang.
+18.3-jadval. Tadqiqot dasturi elementlari (namuna)
+ Element Yomon Yaxshi 
+ Mavzu Yoshlar va internet ADU 1-kurs talabalarining bo‘sh vaqti va ijtimoiy tarmoqlar 
+ Muammo Yoshlar ko‘p telefon o‘ynaydi Talabalarning bo‘sh vaqti tarmoqlarga ko‘proq sarflanmoqda, lekin bu vaqt qaysi faoliyatlar hisobiga «olinayotgani» noma’lum 
+ Maqsad Internetni o‘rganish 1-kurs talabalarining bo‘sh vaqt tuzilmasida ijtimoiy tarmoqlarning o‘rnini aniqlash 
+ Vazifalar So‘rovnoma qilish 1) kunlik tarmoq vaqtini aniqlash; 2) asosiy platformalarni aniqlash; 3) tarmoq vaqti va kitob o‘qish/sport o‘rtasidagi bog‘liqlikni solishtirish; 4) tavsiyalar ishlab chiqish 
+ Ob’ekt / predmet Hamma Ob’ekt: ADU 1-kurs talabalari; predmet: bo‘sh vaqt tuzilmasi va tarmoq faolligi 
+ Usul va tanlanma Do‘stlardan so‘rash Onlayn anketa (Google Forms, 14 savol), fakultet Telegram guruhlari orqali; maqsad n ≥ 80; qulaylik tanlanmasi — cheklov sifatida qayd etiladi 
+18.4-jadval. Ma’lumot yig‘ish usulini tanlash
+ Usul Qachon Raqamli vosita Ehtiyot 
+ Onlayn so‘rovnoma (miqdoriy) «Qancha?», «qanchalik?», «nechta foiz?» savollari Google/Microsoft Forms Tanlanma siljishi, bot va takroriy javoblar 
+ Chuqur intervyu (sifat) «Nima uchun?», «qanday his qiladi?» Diktofon, Zoom/Meet, transkripsiya Audio yozish uchun rozilik, anonimlashtirish 
+ Kontent-tahlil Postlar, izohlar, e’lonlar, yangiliklar mazmuni Ijtimoiy tarmoqlar, Sheets, kodbook Ochiq ma’lumot ham etik cheklovga ega (16-ma’ruza) 
+ Kuzatuv Xatti-harakatni bevosita ko‘rish (kutubxona, avtobus bekati) Kuzatuv varag‘i (Forms yoki Sheets) Kuzatuvchi ta’siri, shaxsiy hayotga hurmat 
+Namunaviy topshiriq: loyiha kartasi
+Kuzatuvdan boshlang
+«Kutubxonada bo‘sh joy yo‘q, lekin TTJ’dagilar kutubxonaga bormaydi» — ziddiyat → muammo.
+Savolni toraytiring
+Kim? (TTJ’da yashovchi 1–2-kurs) Qayerda? (ADU) Nima? (kutubxonadan foydalanish va to‘siqlar).
+Maqsadni bitta gapda yozing
+«TTJ’da yashovchi talabalarning universitet kutubxonasidan foydalanish darajasi va to‘siqlarini aniqlash».
+3–5 vazifa
+Har biri fe’l bilan va o‘lchanadigan: «haftalik tashriflar sonini aniqlash», «to‘siqlarni (vaqt, masofa, Wi-Fi) baholash»…
+Usul va tanlanma
+«Qancha?» → so‘rovnoma; «nima uchun?» → 5 ta qisqa intervyu. Aralash usul (mixed methods).
+Etika
+Rozilik matni, anonimlik, ma’lumotlarni saqlash muddati.
+Loyiha konstruktori
+ Topshiriq 1: O‘z loyihangiz kartasini yig‘ing. Konstruktor elementlar o‘zaro mosligini tekshiradi va tayyor kartani chiqaradi (uni nusxalab, hisobotga qo‘yishingiz mumkin). +30 XP 
+🧱 Loyiha konstruktori
+ 📄 Namuna bilan to‘ldirish 
+ Mavzu 
+ Muammo (ziddiyat yoki bilim bo‘shlig‘i) 
+ Maqsad (bitta gap, fe’l bilan) 
+ Vazifalar (har biri yangi qatorda) 
+ Ma’lumot yig‘ish usuli 
+ — tanlang — Onlayn so‘rovnoma Chuqur intervyu Kontent-tahlil Kuzatuv Aralash (so‘rovnoma + intervyu) 
+ Rejalashtirilgan hajm (n) 
+ Tanlash usuli 
+ — tanlang — Qulaylik (Telegram guruhlar orqali) Kvota (kurslar bo‘yicha teng) Tasodifiy (ro‘yxatdan) Qor ko‘chkisi (tanishlar orqali) 
+ Etika va saqlash 
+ Xabardor rozilik matni bor 
+ Anonimlik (ism, telefon so‘ralmaydi) 
+ Ma’lumotlar yopiq Drive papkasida, faqat jamoaga ochiq 
+ Moslik bahosi: 0 / 100
+ 🪪 Loyiha kartasini yaratish 
+Raqamli vositalar yordamida ma’lumotlarni yig‘ish, saqlash, qayta ishlash va vizuallashtirish jarayonini tashkil etish
+Ma’lumot — loyihaning qoni. U toza bo‘lishi, xavfsiz saqlanishi va bir manzildan ikkinchisiga yo‘qotishsiz «oqishi» kerak. Buni ma’lumot quvuri (data pipeline) deyishadi.
+ [svg]
+ 18.1-rasm. Kichik tadqiqotning ma’lumot quvuri
+📁 Drive papka tuzilmasi
+Loyiha_TTJ_2026/
+├── 01_Reja/ loyiha kartasi, anketa matni
+├── 02_Xom/ Forms javoblari (faqat o‘qish!)
+├── 03_Toza/ tozalangan varaq + tozalash jurnali
+├── 04_Tahlil/ jadvallar, grafiklar
+└── 05_Hisobot/ hisobot, taqdimot
+🔐 Xavfsiz saqlash qoidalari
+Papka faqat jamoa a’zolariga ochiq (havola orqali «hamma» emas)
+Xom ma’lumot alohida, uning nusxasi bilan ishlang
+Fayl nomi: 2026-11-28_toza_v2 — sana va versiya
+Shaxsiy ma’lumot so‘ralmaydi; so‘ralgan bo‘lsa — alohida faylda, tahlildan oldin olib tashlanadi
+Loyiha tugagach, kelishilgan muddatda xom ma’lumot o‘chiriladi
+Mini tadqiqot simulyatori
+ Topshiriq 5: Pastda «Google Forms»dan kelgan 30 ta xom javob bor (savol: «Bo‘sh vaqtingizni asosan nimaga sarflaysiz?» ). Ularda muammolar yashiringan. Tozalash qoidalarini birma-bir yoqing, jadval va natija qanday o‘zgarishini kuzating. +30 XP 
+ # Vaqt belgisi ID Kurs Javob 
+ Tozalash qoidalari 
+ Bir xil ID dan takroriy javoblar (faqat birinchisini qoldirish) 
+ Asosiy savolga javob bo‘sh 
+ Kurs 1–4 oralig‘ida emas (masalan, 7 yoki 0) 
+ Sinov javoblari («test», «asdf», pilotdagi TEST ID) 
+ 30 xom
+ 30 toza
+ 0 chiqarildi
+ E’tibor bering 
+R116 uch marta javob bergan, uchinchi marta esa boshqa javob bilan («Sport»). Qaysi birini qoldirish kerak? Qoidani oldindan belgilang (masalan, «birinchi javob») va uni tozalash jurnaliga yozing. Muhimi — qoidani natijaga qarab tanlamaslik: bu «ma’lumotni moslashtirish» bo‘lib qoladi.
+Python bilan tozalash
+Olingan natijalarni umumlashtirish va qisqa elektron hisobot yoki taqdimot shaklida rasmiylashtirish
+Tadqiqot hisobot yozilmaguncha tugamagan hisoblanadi. Qisqa elektron hisobot — 1–2 sahifa, lekin unda sotsiologik ishning barcha elementlari bor.
+18.5-jadval. Qisqa elektron hisobot tuzilmasi
+ Bo‘lim Hajmi Nima yoziladi 
+ Sarlavha va mualliflar 2 qator Mavzu, jamoa, guruh, sana 
+ Annotatsiya 80–150 so‘z Maqsad, usul va n, asosiy natija (raqam bilan), xulosa 
+ Kirish 1 abzas Muammo va dolzarblik, maqsad va vazifalar 
+ Metodika 1 abzas Usul, vosita, sana, tanlanma, tozalash qoidalari, etika, SI’dan foydalanish (bo‘lsa) 
+ Natijalar 2–4 grafik/jadval Xulosali sarlavhalar, har grafikka 1–2 gap izoh 
+ Xulosa va tavsiyalar 3–5 band Vazifalarga mos javoblar, amaliy takliflar 
+ Cheklovlar 2–3 gap Tanlanma, onlayn usul, o‘z-o‘ziga hisobot berish 
+ Ilova — Anketa, to‘liq jadvallar, tozalash jurnali 
+Annotatsiya tekshirgichi
+ Topshiriq 8: O‘z loyihangiz (yoki namunaviy TTJ tadqiqoti) bo‘yicha 80–150 so‘zlik annotatsiya yozing. Tekshirgich 6 ta majburiy elementni qidiradi. +25 XP 
+📝 Annotatsiya tekshirgichi 
+ 📄 Namunani ko‘rish 
+ Himoya uchun maslahat 
+3 daqiqalik nutqni telefonda yozib, o‘zingiz tinglang. Agar «e-e-e» ko‘p bo‘lsa yoki 3 daqiqadan oshsa — matnni qisqartiring. Hay’at savollariga tayyorlaning: «Tanlanmangiz qanchalik ishonchli?», «Nega aynan bu usul?», «Qaysi natija sizni hayron qoldirdi?»
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘risi 
+ Juda keng mavzu Bir haftada hech narsa aniq chiqmaydi Kim? Qayerda? Nima? — toraytirish 
+ Maqsad va anketa savollari bog‘lanmagan Javoblar vazifalarga javob bermaydi Har bir savolni vazifaga «bog‘lash» jadvali 
+ Pilotsiz anketa Kesishuvchi variantlar, tushunarsiz savollar 5–10 kishida sinov 
+ Xom ma’lumot ustida bevosita ishlash Asl javoblar yo‘qoladi, xatoni qaytarib bo‘lmaydi Xom varaq qulflanadi, nusxa bilan ishlanadi 
+ Tozalash qoidasini natijaga qarab tanlash Ma’lumotni moslashtirish — akademik qoidabuzarlik Qoidalar oldindan, tozalash jurnali bilan 
+ Cheklovlar yozilmagan Ortiqcha umumlashtirish Tanlanma va usul cheklovlari alohida bo‘limda 
+ Drive papka «havolasi bor hammaga» ochiq Respondent ma’lumotlari oshkor bo‘lishi mumkin Faqat jamoa a’zolariga ruxsat 
+Boss level
+Boss level: xom javobdan xulosagacha — bitta dasturda
+Forms’dan eksport qilingan xom javoblarni tozalab, chastota jadvalini chiqaradigan va hisobot uchun bitta xulosa jumlasini yozadigan dastur tuzing. +60 XP 
+ Kiritish: n, keyin n qator id;kurs;javob . 
+ Tozalash qoidalari (shu tartibda tekshiriladi): javob bo‘sh — chiqariladi; kurs 1–4 oralig‘idagi butun son emas — chiqariladi; ID oldin qabul qilingan — chiqariladi (birinchisi qoladi). 
+ Chiqarish: Toza javoblar: k/n ; so‘ng har bir javob uchun javob: c (p%) — soni kamayish, teng bo‘lsa alifbo tartibida, p 1 xona; oxirida Xulosa: eng ko‘p tanlangan javob — X (p%) .
+Mustahkamlash
+Nazorat savollari
+Tadqiqot muammosi qanday shakllantiriladi?
+Kuzatilgan ziddiyat yoki bilim bo‘shlig‘i sifatida: «…, lekin … noma’lum». U aniq guruh, joy va jihat bilan toraytiriladi.
+Maqsad va vazifalarning farqi nimada?
+Maqsad — yakuniy natija (bitta gap); vazifalar — unga olib boruvchi 3–5 ta aniq, o‘lchanadigan qadam.
+Ob’ekt va predmetga misol keltiring.
+Ob’ekt — ADU 1-kurs talabalari; predmet — ularning bo‘sh vaqt tuzilmasi va ijtimoiy tarmoq faolligi.
+Ma’lumot yig‘ish usulini qanday tanlaysiz?
+Savol turiga qarab: «qancha?» — so‘rovnoma; «nima uchun?» — intervyu; matnlar mazmuni — kontent-tahlil; xatti-harakat — kuzatuv; ikkalasi kerak bo‘lsa — aralash usul.
+Pilot tadqiqot nima uchun kerak?
+Anketadagi noaniq, yo‘naltiruvchi yoki kesishuvchi variantli savollarni, to‘ldirish vaqtini va texnik muammolarni asosiy yig‘ishdan oldin aniqlash uchun.
+Ma’lumot quvuri bosqichlarini ayting.
+Forms (yig‘ish) → Sheets (xom varaq) → tozalash (toza varaq) → tahlil (jadvallar) → grafik/dashboard → hisobot/taqdimot.
+Ma’lumotlarni tozalashning asosiy qoidalari qaysilar?
+Takroriy, bo‘sh, mantiqan noto‘g‘ri (diapazondan tashqari) va sinov javoblarini chiqarish; qoidalarni oldindan belgilash va tozalash jurnalini yuritish.
+Tadqiqot ma’lumotlarini xavfsiz saqlash uchun nima qilinadi?
+Yopiq Drive papka, faqat jamoaga ruxsat, xom va toza fayllarni ajratish, shaxsiy ma’lumot so‘ramaslik yoki alohida saqlash, kelishilgan muddatda o‘chirish.
+Qisqa elektron hisobot qanday bo‘limlardan iborat?
+Sarlavha, annotatsiya, kirish, metodika, natijalar, xulosa va tavsiyalar, cheklovlar, ilova.
+Cheklovlar bo‘limiga nimalar yoziladi?
+Tanlanma turi va hajmi, onlayn usul ta’siri, o‘z-o‘ziga hisobot berish (respondent aytgani har doim ham haqiqat emas), vaqt va hudud chegaralari.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Raqamli sotsiologik tadqiqot metodlari va onlayn ma’lumot yig‘ish» (12 soat). Variantingiz bo‘yicha 2–3 kishilik jamoada to‘liq mini-loyihani bajaring: loyiha kartasi → anketa va pilot → kamida 40 ta javob → tozalash jurnali → 3 grafik → 1–2 sahifalik hisobot va 5 slaydlik taqdimot. Natijani Discord’dagi dars postiga yuboring.
+Baholash mezonlari (loyiha)
+ Mezon Ball 
+ Loyiha kartasi: muammo, maqsad, vazifalar, ob’ekt/predmet, usul, tanlanma mantiqan bog‘langan 1 
+ Anketa sifati (pilot, neytral savollar, rozilik), ma’lumotlar xavfsiz saqlangan 1 
+ Tozalash jurnali, to‘g‘ri chastota/kross-jadvallar va xulosali grafiklar 1 
+ Hisobot: annotatsiya, natijalar, xulosa, tavsiyalar va cheklovlar 1 
+ Taqdimot va himoya: 3–5 daqiqa, savollarga asosli javob, jamoaviy ish 1 
+Xulosa
+ Kichik va aniq Kim? Qayerda? Nima? — bir haftalik loyiha uchun torroq mavzu.
+ Dastur — poydevor Muammo → maqsad → 3–5 vazifa → ob’ekt/predmet → usul → tanlanma.
+ Usul savoldan Qancha — so‘rovnoma; nima uchun — intervyu; matn — kontent-tahlil.
+ Pilot 5–10 kishida sinov anketani qutqaradi.
+ Ma’lumot quvuri Forms → Sheets → tozalash → tahlil → grafik → hisobot, hammasi yopiq Drive’da.
+ Tozalash jurnali Qoidalar oldindan; xom varaq o‘zgarmaydi; yakuniy n ko‘rsatiladi.
+ Hisobot Annotatsiya, metodika, natijalar, xulosa, tavsiya, cheklov.
+ Kurs yakuni Raqamli vositalar — sotsiologning qo‘lidagi asbob; savol, etika va talqin — sizniki.

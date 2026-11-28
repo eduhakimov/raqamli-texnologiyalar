@@ -1,0 +1,134 @@
+ «Talabalar va ijtimoiy tarmoqlar» so‘rovnomasining 12 ta anketasi bor. Siz uni sahifadagi Excel-simulyatorda hisoblab chiqasiz: haftalik va foizli ko‘rsatkichlar, o‘rtacha, mediana, guruhlar bo‘yicha sanash, «xavf guruhi»ni IF bilan ajratish va nihoyat — nazorat yig‘indilari bilan tekshirilgan xulosa jadvali. Har bir topshiriq avtomatik tekshiriladi .",
+ "goals": [
+ "sotsiologik ma’lumotlar bo‘yicha qo‘shish, ko‘paytirish, ulush va foiz formulalarini yozib, ularni barcha respondentlarga to‘ldira olasiz",
+ "SUM, AVERAGE, MEDIAN, MIN, MAX, COUNTIF, COUNTIFS, AVERAGEIF funksiyalari bilan umumiy va guruhlar bo‘yicha ko‘rsatkichlarni aniqlay olasiz",
+ "IF va AND yordamida respondentlarni toifalarga ajrata olasiz",
+ "foiz hisoblashda mutlaq havoladan to‘g‘ri foydalana olasiz",
+ "nazorat yig‘indisi va tekshiruv formulalari bilan natijalarning to‘g‘riligini isbotlay olasiz",
+ "hisob-kitob natijalarini ayol/erkak/jami kesimidagi umumlashtiruvchi jadvalga yig‘a olasiz"
+ ],
+ "z": "Hisobla, tekshir, umumlashtir",
+ "pyto": "Amaliyot qoidasi: har bir formulani yozgandan keyin uni bitta respondent uchun qo‘lda tekshirib ko‘ring. Masalan, 1-respondent kuniga 4 soat o‘tiradi — haftasiga 28 soat chiqishi kerak. Mos kelsa — pastga to‘ldiring."
+}
+-->
+ Kim haq: «yoshlar telefondan bosh ko‘tarmaydi» yoki «bu mubolag‘a»? 
+Har kuni bu haqda bahs eshitamiz. Sotsiolog esa bahslashmaydi — hisoblaydi . Talabalar kuniga o‘rtacha necha soat ijtimoiy tarmoqda? Ayollar va erkaklar o‘rtasida farq bormi? Ko‘p vaqt o‘tkazadiganlar hayotidan kamroq qoniqadimi? Bugun 12 ta anketa asosida shu savollarga Excel formulalari bilan javob topamiz. Formula to‘g‘ri bo‘lsa, ertaga 1200 ta anketaga ham xuddi shu formulalar ishlaydi.
+Tayanch iboralar
+Nazariy eslatma
+7.1-jadval. Bugungi amaliyotda kerak bo‘ladigan formulalar
+ Vazifa Formula namunasi Eslatma 
+ Ko‘paytirish (haftalik qiymat) =E2*7 nisbiy havola — pastga to‘ldiriladi 
+ Ulush/foiz =E2/24*100 sutkaning necha foizi 
+ Yig‘indi, o‘rtacha =SUM(E2:E13) , =AVERAGE(E2:E13) bo‘sh kataklar hisobga olinmaydi 
+ Mediana, oraliq =MEDIAN(F2:F13) , =MAX(C2:C13)-MIN(C2:C13) tartibli shkalalar uchun mediana qulay 
+ Guruh bo‘yicha sanash =COUNTIF(B2:B13;"Ayol") matn shart qo‘shtirnoqda 
+ Ikki shart =COUNTIFS(B2:B13;"Ayol";F2:F13;">=4") diapazonlar bir xil o‘lchamda 
+ Guruh o‘rtachasi =AVERAGEIF(D2:D13;"Shahar";E2:E13) shart ustuni ≠ o‘rtacha ustuni 
+ Toifaga ajratish =IF(AND(E2>=5;F2<=3);"Xavf";"") "" — bo‘sh matn 
+ Simulyator bilan ishlash qoidalari 
+Katakni bosing → yuqoridagi fx satriga formula yozing → Enter . Formula yozayotganda boshqa katakni bossangiz, uning manzili formulaga qo‘shiladi (Shift + bosish — diapazon). «⬇ Pastga to‘ldirish» tanlangan katakdagi formulani 13-qatorgacha nusxalaydi. Kul rang kataklar — xom ma’lumot, ularni o‘zgartirib bo‘lmaydi. Argumentlar orasiga ; yoki , , kasrga nuqta qo‘ying. Ruscha nomlar ham ishlaydi: СУММ , СРЗНАЧ , СЧЁТЕСЛИ , ЕСЛИ . Ishingiz shu brauzerda saqlanadi.
+Excel formulalari va funksiyalari yordamida sotsiologik hisob-kitoblarni bajarish
+Bugungi ish — kichik, lekin to‘liq tadqiqot sikli: xom ma’lumot → hosilaviy o‘zgaruvchilar → statistik ko‘rsatkichlar → toifalash → tekshirish → xulosa jadvali . Har bir bosqich keyingisiga «ma’lumot uzatadi».
+ [svg]
+ 7.1-rasm. Amaliyotning bosqichlari
+Ma’lumotlar to‘plami: «Talabalar va ijtimoiy tarmoqlar»
+Andijon shahridagi oliygohlardan birining 1-kurs talabalari orasida o‘tkazilgan shartli (o‘quv) so‘rovnoma. Har bir satr — bitta talaba.
+7.2-jadval. O‘zgaruvchilar (kodlash kitobi)
+ Ustun O‘zgaruvchi Qiymatlari Turi 
+ A № (respondent identifikatori) 1–12 identifikator 
+ B Jinsi Ayol / Erkak nominal 
+ C Yoshi to‘liq yillar miqdoriy 
+ D Hudud (doimiy yashash joyi) Shahar / Qishloq nominal 
+ E Ijtimoiy tarmoqlarda kunlik vaqt soat miqdoriy 
+ F Talabalik hayotidan qoniqish 1 — umuman qoniqmayman … 5 — to‘liq qoniqaman tartibli (ordinal) 
+Namunaviy topshiriq: bitta formulani to‘g‘ri «tug‘dirish»
+Savolni aniq yozing
+«Har bir talaba haftasiga necha soat ijtimoiy tarmoqda?» — natija har bir respondent uchun kerak → yangi ustun (G).
+Bitta qator uchun formula
+G2 ga =E2*7 . 1-talaba kuniga 4 soat → 28. Qo‘lda tekshirdingiz — to‘g‘ri.
+Havola turini o‘ylang
+Formula pastga ko‘chganda E2 → E3, E4… bo‘lishi kerak — demak nisbiy havola to‘g‘ri, $ kerak emas.
+Pastga to‘ldiring
+To‘ldirish markerini ikki marta bosing (simulyatorda — «⬇ Pastga to‘ldirish»).
+Oxirgi qatorni tekshiring
+G13 ni bosing: formula =E13*7 bo‘lishi kerak. Ko‘chishda havola «adashmaganini» shunday bilasiz.
+Excel formulalari yordamida sotsiologik ma’lumotlar bo‘yicha oddiy matematik hisob-kitoblarni bajarish
+Birinchi simulyatorda 4 ta topshiriq bor. Ular faqat arifmetik operatorlar ( + - * / ) va SUM bilan bajariladi. Bajarilgan topshiriq yashil rangga kiradi.
+📊 1-varaq: matematik amallar
+Statistik va mantiqiy funksiyalar orqali umumiy qiymat, o‘rtacha ko‘rsatkich va boshqa natijalarni aniqlash
+Ikkinchi varaqda ma’lumot o‘sha, topshiriqlar esa jiddiyroq: o‘rtacha, oraliq, mediana, guruhlar bo‘yicha sanash va o‘rtacha, IF bilan toifalash. Jami 8 ta topshiriq. Sariq kataklar — natija yoziladigan joylar.
+ Yo‘l-yo‘riq 
+Har bir natijani sotsiologik jumla bilan ham ayta olishingiz kerak. Masalan, B15 = 7 → «So‘ralgan 12 talabadan 7 nafari ayollar». F15 = 4 → «Talabalarning kamida yarmi hayotidan qoniqish bahosini 4 va undan yuqori deb belgilagan».
+📊 2-varaq: statistik va mantiqiy funksiyalar
+Hisob-kitob natijalarining to‘g‘riligini tekshirish va ularni jadvalda umumlashtirish
+Hisobotga kiradigan har bir son isbotlangan bo‘lishi kerak. Buning uchun uchta usul bor: (1) qo‘lda bitta-ikkita qatorni tekshirish, (2) boshqa yo‘l bilan qayta hisoblash (masalan, SUM/COUNT va AVERAGE natijasi bir xilmi), (3) nazorat yig‘indilari. So‘ng natijalar umumlashtiruvchi jadval ga yig‘iladi.
+1
+Qo‘lda namunaviy tekshiruv
+1-talaba uchun haftalik soat 4×7=28 — G2 bilan solishtiring. Bir qator to‘g‘ri bo‘lsa, formula mantig‘i to‘g‘ri.
+2
+Ikki yo‘l bilan hisoblash
+ =AVERAGE(E2:E13) va =SUM(E2:E13)/COUNT(E2:E13) teng chiqishi kerak.
+3
+Nazorat yig‘indisi
+Ayollar + erkaklar = jami; foizlar yig‘indisi = 100. Teng bo‘lmasa — xato yozilgan javob bor.
+Uchinchi varaqda H–L ustunlarida xulosa jadvalining «skeleti» tayyor. Uni formulalar bilan to‘ldiring: I — ayollar, J — erkaklar, K — jami. 5-qatorda foiz: =I2/$K$2*100 (mutlaq havola bilan, keyin o‘ngga ham nusxalaydigan qilib). L2 ga nazorat formulasini yozing: ayollar + erkaklar soni anketalar soniga tengmi?
+📊 3-varaq: xulosa jadvali va nazorat
+7.3-jadval. Tayyor xulosa jadvalining hisobotdagi ko‘rinishi (o‘zingiz hisoblagan qiymatlar bilan solishtiring)
+ Ko‘rsatkich Ayollar Erkaklar Jami 
+ Respondentlar soni, kishi ? ? 12 
+ Ijtimoiy tarmoqda o‘rtacha vaqt, soat/kun ? ? 4,3 
+ O‘rtacha qoniqish (1–5) ? ? 3,4 
+ Ulushi, % ? ? 100 
+ Hisobotda yaxlitlash 
+Hisob-kitobda yaxlitlamang — faqat hisobotdagi ko‘rinishda 1 xonagacha yaxlitlang (Excel’da «Decrease Decimal» tugmasi yoki ROUND ). Aks holda yaxlitlash xatolari yig‘ilib, foizlar yig‘indisi 99,9 yoki 100,1 bo‘lib qoladi.
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘risi 
+ =E2+E3+E4/3 faqat E4 bo‘linadi, o‘rtacha noto‘g‘ri =AVERAGE(E2:E4) yoki =(E2+E3+E4)/3 
+ =I2/K2*100 o‘ngga nusxalandi J5 da =J2/L2*100 → #DIV/0! =I2/$K$2*100 
+ =COUNTIF(B2:B13;Ayol) #NAME? "Ayol" qo‘shtirnoqda 
+ =AVERAGEIF(E2:E13;"Shahar";D2:D13) shart noto‘g‘ri ustunga qo‘yilgan → #DIV/0! =AVERAGEIF(D2:D13;"Shahar";E2:E13) 
+ Natija yozilgan katak diapazon ichida: E13 da =SUM(E2:E13) aylanma havola natijani ma’lumot ostiga, alohida qatorga yozing 
+ «Shahar » (oxirida bo‘sh joy) COUNTIF uni sanamaydi, nazorat yig‘indisi buziladi ma’lumotni tozalash: TRIM , Find & Replace 
+Boss level
+Boss level: «iflos» ma’lumotlar ovchisi
+Hamkasbingiz yangi 10 ta anketani kiritdi, lekin shoshilib xato qildi: kimdir 190 yosh, kimdir qoniqishni 7 yoki 0 deb kiritilgan, bitta talabaning soati umuman kiritilmagan. Bunday ma’lumot bilan hisob qilsangiz, o‘rtacha yosh 35 dan oshib ketadi! Vazifangiz — xatolarni formulalar bilan avtomatik topish va «toza» qatorlar bo‘yicha natija chiqarish. +60 XP 
+ Maslahat: to‘g‘ri qiymatlar: yosh 14–100, qoniqish 1–5. OR ichida to‘rtta shart yozing.
+Mustahkamlash
+Nazorat savollari
+Hosilaviy o‘zgaruvchi nima? Bugungi amaliyotdan misol keltiring.
+Xom ma’lumotdan formula bilan hisoblangan yangi ustun: haftalik soat ( =E2*7 ), sutkadan ulush ( =E2/24*100 ), faollik toifasi ( =IF(E2>=5;…) ).
+Nima uchun xom ma’lumot ustidan formula yozilmaydi?
+Asl javoblar yo‘qoladi, xatoni tekshirib bo‘lmaydi. Hosilaviy ko‘rsatkichlar har doim yangi ustunga yoziladi.
+AVERAGE va SUM/12 qachon har xil natija beradi?
+Diapazonda bo‘sh yoki matnli katak bo‘lsa: AVERAGE ularni sanamaydi, /12 esa hamma 12 qatorni hisobga oladi.
+COUNTIF va COUNTIFS farqi nimada?
+COUNTIF — bitta shart, COUNTIFS — bir nechta shart (barchasi bir vaqtda bajarilishi kerak) va har bir shartning o‘z diapazoni bor.
+AVERAGEIF’ning uchta argumentini tushuntiring.
+1) shart tekshiriladigan diapazon (D2:D13), 2) shart ("Shahar"), 3) o‘rtachasi olinadigan diapazon (E2:E13).
+Foiz formulasida nega $ kerak?
+Formula boshqa kataklarga nusxalanganda maxraj (jami son) surilib ketmasligi uchun.
+Nazorat yig‘indisi nimani ko‘rsatadi?
+Guruhlar bo‘yicha sonlar yig‘indisi jamiga, foizlar yig‘indisi 100 ga teng bo‘lishi — ma’lumot to‘liq va bir xil kodlanganini ko‘rsatadi.
+«Iflos» ma’lumot nima va uni qanday topasiz?
+Mantiqan mumkin bo‘lmagan (190 yosh), shkaladan tashqaridagi (qoniqish 7) yoki tushib qolgan qiymatlar. Validatsiya formulasi (IF + OR), COUNTBLANK, MIN/MAX bilan topiladi.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Raqamli ma’lumotlarni qayta ishlash, Big Data va hisoblash sotsiologiyasi» (12 soat). Bugungi amaliyot bu mavzuning «kichik modeli»: 12 ta anketa o‘rniga million yozuv bo‘lsa ham, qayta ishlash mantig‘i (hosilaviy o‘zgaruvchi → agregat → tekshiruv → xulosa) o‘zgarmaydi.
+Variantingiz bo‘yicha Excel (yoki Google Sheets) faylida quyidagilarni bajaring va faylni hamda 5–7 gapli sotsiologik talqinni topshiring:
+Kamida 15 qatorli jadval va 2 ta hosilaviy ustun (matematik formula bilan).
+Kamida 6 ta statistik ko‘rsatkich (SUM, AVERAGE, MEDIAN, MIN/MAX, COUNTIF, AVERAGEIF).
+IF (yoki IF+AND/OR) bilan toifalash ustuni.
+Guruhlar kesimidagi xulosa jadvali: soni, o‘rtacha, foiz (mutlaq havola bilan) va nazorat formulasi.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Hosilaviy ustunlar va toifalash formulalari to‘g‘ri, barcha qatorlarga to‘ldirilgan 1 
+ Statistik ko‘rsatkichlar xatosiz, mos funksiyalar tanlangan 2 
+ Xulosa jadvali: mutlaq havola, nazorat formulasi «OK» 1 
+ Sotsiologik talqin: sonlar ma’noli jumlalar bilan izohlangan 1 
+Xulosa
+ Bitta qator → hamma qator Formulani bir respondentda tekshirib, keyin pastga to‘ldiring.
+ Hosilaviy ustunlar Haftalik soat, ulush, toifa — xom ma’lumot yonida, uning o‘rnida emas.
+ Statistika SUM, AVERAGE, MEDIAN, MAX−MIN — umumiy manzara.
+ Guruhlar COUNTIF(S), AVERAGEIF — ayol/erkak, shahar/qishloq farqlari.
+ Mantiq IF + AND/OR — «xavf guruhi», validatsiya.
+ $ — foiz kaliti =I2/$K$2*100 o‘ngga ham, pastga ham to‘g‘ri nusxalanadi.
+ Isbot Ikki usulda hisoblash va nazorat yig‘indisi — hisobotdagi har bir son tekshirilgan.

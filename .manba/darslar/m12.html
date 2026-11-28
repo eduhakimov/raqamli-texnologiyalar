@@ -1,0 +1,478 @@
+<!--meta
+{
+  "lead": "Har kuni Telegram kanallarida minglab izohlar, Instagram’da sharhlar, YouTube’da muhokamalar paydo bo‘ladi. Bu — jamoatchilik fikrining «tirik arxivi»: hech kim anketa tarqatmagan, odamlar o‘z fikrini o‘zi yozgan. Lekin bu arxivdan to‘g‘ri xulosa chiqarish uchun uni <b>to‘g‘ri yig‘ish</b>, <b>tozalash</b> va <b>cheklovlarini bilish</b> kerak. Bu darsda raqamli iz, onlayn ma’lumot yig‘ish usullari, reprezentativlik va etika masalalarini simulyatorlarda o‘rganasiz.",
+  "goals": [
+    "internet va ijtimoiy tarmoqlarning sotsiologik axborot manbai sifatidagi xususiyatlarini (raqamli iz, «topilgan» ma’lumot, tezlik, hajm) tushuntira olasiz",
+    "onlayn ma’lumot turlarini (kontent, o‘zaro ta’sir, tarmoq, metama’lumot, qidiruv statistikasi) ajrata olasiz",
+    "tadqiqot savoliga mos ravishda postlar va izohlarni izlash, tanlash va kodlash varag‘iga yig‘ish bosqichlarini bajara olasiz",
+    "yig‘ilgan ma’lumotni dastlabki baholash: reklama, takror, bot va spamni ajrata olasiz",
+    "ijtimoiy tarmoq ma’lumotlarining reprezentativlik muammosini va uning natijaga ta’sirini baholay olasiz",
+    "ochiq ma’lumotdan foydalanishdagi etik talablarni (anonimlashtirish, rozilik, zararsizlik) qo‘llay olasiz"
+  ],
+  "z": "Ochiq — hali ruxsat emas",
+  "pyto": "Ijtimoiy tarmoq — jamiyatning <b>ko‘zgusi emas, egri ko‘zgusi</b>. Unda kim ko‘p yozsa, o‘sha ko‘rinadi. Har bir onlayn xulosa oldidan so‘rang: «Bu yerda kim yo‘q?»"
+}
+-->
+<div class="hook"><b class="q">Telegram izohlari asosida «xalq fikri»ni bilsa bo‘ladimi?</b><p>Tasavvur qiling: shaharda yangi avtobus yo‘nalishlari ochildi. Mahalliy kanaldagi postga 300 ta izoh tushdi, ularning 80 foizi norozilik. Jurnalist ertasiga «Aholining 80 foizi yangi tizimdan norozi» deb yozdi. To‘g‘rimi? Izoh yozganlar kim edi? Avtobusdan mamnun bo‘lganlar izoh yozishga vaqt topdimi? Ba’zi izohlar bitta odamning bir nechta akkauntidan emasmidi? Sotsiolog uchun internet — ulkan imkoniyat, lekin faqat to‘g‘ri savollar berilsa.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Raqamli iz (digital footprint)","d":"Inson internetdagi faoliyati davomida qoldiradigan ma’lumotlar: postlar, izohlar, «layk»lar, qidiruvlar, joylashuv, to‘lovlar."},
+   {"t":"«Topilgan» ma’lumot (found data)","d":"Tadqiqot uchun maxsus yaratilmagan, tabiiy holda paydo bo‘lgan ma’lumot (izohlar, postlar). Anketa esa — «loyihalangan» ma’lumot."},
+   {"t":"Kontent-tahlil","d":"Matn, rasm, video mazmunini oldindan belgilangan toifalar (kodlar) bo‘yicha tizimli tahlil qilish usuli."},
+   {"t":"Netnografiya","d":"Onlayn hamjamiyatlarni kuzatish orqali o‘rganadigan etnografik usul (R. Kozinets taklif qilgan atama)."},
+   {"t":"API (Application Programming Interface)","d":"Platformaning dasturlar uchun ochiq «eshigi»: ruxsat bilan ma’lumotni tartibli formatda (JSON) olish imkonini beradi."},
+   {"t":"Veb-skreyping (web scraping)","d":"Veb-sahifalardagi ma’lumotni dastur yordamida avtomatik yig‘ish. Sayt qoidalari va qonunga rioya qilinishi shart."},
+   {"t":"Reprezentativlik","d":"Tanlanmaning bosh to‘plam (masalan, butun aholi) tuzilishini to‘g‘ri aks ettirishi."},
+   {"t":"Bot","d":"Avtomatik tarzda post, izoh yoki reaksiya qoldiradigan dastur-akkaunt. Ommaviy fikrni sun’iy ko‘rsatish uchun ishlatilishi mumkin."},
+   {"t":"Filtr pufagi (filter bubble)","d":"Algoritm foydalanuvchiga faqat uning qarashlariga mos kontentni ko‘rsatishi natijasida yuzaga keladigan axborot «qobig‘i» (E. Parayzer, 2011)."},
+   {"t":"Anonimlashtirish","d":"Ma’lumotdan shaxsni aniqlashga imkon beruvchi belgilarni (ism, akkaunt, aniq iqtibos) olib tashlash yoki o‘zgartirish."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Axborot manbai sifatida" data-sub="12.1-mavzu">
+  <h2>Internet va ijtimoiy tarmoqlarning sotsiologik axborot manbai sifatidagi xususiyatlari</h2>
+  <p class="lead-p">An’anaviy sotsiologiyada tadqiqotchi savol beradi, respondent javob beradi. Internetda esa odamlar <b>so‘ralmasdan</b> gapiradi: muhokama qiladi, baholaydi, bahslashadi. Tadqiqotchi bu tabiiy oqimga «quloq soladi».</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Onlayn sotsiologik ma’lumot</strong> — internet va ijtimoiy tarmoqlarda insonlarning faoliyati, munosabati va o‘zaro aloqasi natijasida paydo bo‘ladigan hamda ijtimoiy hodisalarni o‘rganish uchun yig‘ilishi mumkin bo‘lgan matn, tasvir, son va tarmoq ma’lumotlari.</p></div>
+
+  <h3>Anketa va ijtimoiy tarmoq: ikki xil ma’lumot</h3>
+  <div class="table-wrap"><div class="cap">12.1-jadval. «Loyihalangan» va «topilgan» ma’lumotlar</div>
+  <table><thead><tr><th>Belgi</th><th>So‘rovnoma (anketa)</th><th>Ijtimoiy tarmoq ma’lumoti</th></tr></thead><tbody>
+    <tr><td>Kim yaratadi</td><td>Tadqiqotchi savolni tuzadi</td><td>Foydalanuvchilar o‘zi yozadi</td></tr>
+    <tr><td>Hajm</td><td>Yuzlab – minglab javob</td><td>Minglab – millionlab birlik</td></tr>
+    <tr><td>Tezlik</td><td>Haftalar, oylar</td><td>Real vaqt rejimida</td></tr>
+    <tr><td>Tabiiylik</td><td>Respondent «to‘g‘ri» javob berishga intilishi mumkin</td><td>Tabiiy nutq, lekin o‘zini ko‘rsatish (self-presentation) bor</td></tr>
+    <tr><td>Tuzilma</td><td>Tayyor ustunlar, kodlangan javoblar</td><td>Tartibsiz matn, emoji, rasm — avval tozalash va kodlash kerak</td></tr>
+    <tr><td>Reprezentativlik</td><td>Tanlanma loyihalanadi</td><td>Faqat faol foydalanuvchilar — jiddiy siljish</td></tr>
+    <tr><td>Ijtimoiy-demografik belgilar</td><td>So‘raladi (yosh, jins, hudud)</td><td>Ko‘pincha noma’lum</td></tr>
+  </tbody></table></div>
+
+  <h3>Onlayn ma’lumotlar turlari</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">📝</div><h4>Kontent</h4><p>Postlar, izohlar, sharhlar, video va rasmlar. Nima haqida va qanday ohangda gapirilmoqda?</p></div>
+    <div class="feature"><div class="ic">❤️</div><h4>O‘zaro ta’sir</h4><p>Ko‘rishlar, reaksiyalar, ulashishlar. Qaysi mavzu ko‘proq e’tibor tortmoqda?</p></div>
+    <div class="feature"><div class="ic">🕸</div><h4>Tarmoq</h4><p>Kim kimga obuna, kim kimni tilga oladi. Fikr yetakchilari va guruhlar.</p></div>
+    <div class="feature"><div class="ic">🕒</div><h4>Metama’lumot</h4><p>Vaqt, til, joylashuv (agar ochiq bo‘lsa). Muhokama qachon va qayerda avj oldi?</p></div>
+    <div class="feature"><div class="ic">🔎</div><h4>Qidiruv statistikasi</h4><p>Google Trends kabi xizmatlar: odamlar nimani qidirmoqda (agregatsiyalangan, anonim).</p></div>
+    <div class="feature"><div class="ic">🌐</div><h4>Ochiq ma’lumotlar</h4><p>Davlat portallari (masalan, data.egov.uz), statistika saytlari — rasmiy jadvallar.</p></div>
+  </div>
+
+  <h3>O‘zbekiston raqamli muhitining o‘ziga xosligi</h3>
+  <p>O‘zbekistonda <b>Telegram</b> eng ommabop messenjer va yangilik platformalaridan biri: rasmiy idoralar, hokimliklar, OTMlar, nashrlar va mahalla guruhlari kanal va chatlar yuritadi. Instagram va TikTok yoshlar orasida, YouTube — keng auditoriyada mashhur, Facebook’da esa ko‘proq kattaroq yoshdagi va kasbiy auditoriya faol. Bu sotsiolog uchun muhim: <b>qaysi platformani tanlasangiz, shu platformaning auditoriyasini o‘rganasiz.</b></p>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>«90–9–1 qoidasi» (Ya. Nilsen ta’riflagan «ishtirokdagi notenglik»): ko‘plab onlayn hamjamiyatlarda foydalanuvchilarning taxminan 90 foizi faqat o‘qiydi, 9 foizi vaqti-vaqti bilan yozadi, 1 foizi esa kontentning asosiy qismini yaratadi. Demak, izohlar — bu «jim ko‘pchilik»ning emas, faol ozchilikning ovozi.</p></div>
+
+  <h3>Simulyator: mening raqamli izim</h3>
+  <p>Bir kunlik odatiy faoliyatingizni belgilang. Simulyator har bir harakat qanday iz qoldirishini va bu iz tadqiqotchi uchun <b>ochiq</b>, <b>faqat agregat (umumlashgan)</b> yoki <b>yopiq</b> ekanini ko‘rsatadi.</p>
+  <div class="card" id="m12-iz">
+    <style>
+      #m12-iz .m12-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin:8px 0}
+      #m12-iz .m12-l label{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:var(--surface-2);cursor:pointer}
+      #m12-iz table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+      #m12-iz th,#m12-iz td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+      #m12-iz .m12-o{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.82rem;font-weight:700}
+      #m12-iz .m12-sum{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+      #m12-iz .m12-sum span{padding:6px 12px;border-radius:12px;background:var(--surface-2);font-weight:700}
+    </style>
+    <h4 style="margin-top:0">👣 Raqamli iz xaritasi</h4>
+    <div class="m12-l"></div>
+    <div class="m12-sum"></div>
+    <div class="m12-t"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m12-iz'); if(!w) return;
+    var A=[
+      ['Ochiq Telegram kanaldagi postga izoh yozdim','Izoh matni, vaqti, akkaunt nomi','Kanal a’zolari va har kim','ochiq'],
+      ['Instagram’da ochiq profilda rasm joyladim','Rasm, izoh, xeshteglar, ba’zan joylashuv','Barcha foydalanuvchilar','ochiq'],
+      ['Uzum’da mahsulotga sharh qoldirdim','Sharh matni, baho (yulduz), sana','Barcha xaridorlar','ochiq'],
+      ['Google’da «stipendiya qachon» deb qidirdim','Qidiruv so‘rovi, vaqt, qurilma','Google; tadqiqotchiga faqat Trends orqali umumlashgan holda','agregat'],
+      ['YouTube’da video ko‘rdim','Ko‘rish tarixi, davomiyligi','Platforma; ochiq faqat umumiy ko‘rishlar soni','agregat'],
+      ['Click/Payme orqali to‘lov qildim','Summa, vaqt, qabul qiluvchi','Bank va to‘lov tizimi (tijorat siri)','yopiq'],
+      ['Yandex Go’da taksi chaqirdim','Marshrut, geolokatsiya, vaqt','Kompaniya; ochiq emas','yopiq'],
+      ['Do‘stimga shaxsiy chatda yozdim','Xabar matni','Faqat ikkingiz (va platforma)','yopiq'],
+      ['my.gov.uz orqali ariza topshirdim','Shaxsiy ma’lumotlar, ariza mazmuni','Davlat organi; qonun bilan himoyalangan','yopiq'],
+      ['Mahalla guruhidagi so‘rovnomada (poll) ovoz berdim','Ovoz (anonim yoki ochiq — sozlamaga bog‘liq)','Guruh a’zolari; natija ko‘pincha ochiq','agregat']
+    ];
+    var C={ochiq:['#9ADBC5','Ochiq'],agregat:['#FFD27F','Agregat'],yopiq:['#FF8A80','Yopiq']};
+    var l=w.querySelector('.m12-l');
+    A.forEach(function(a,i){ var lb=document.createElement('label'); lb.innerHTML='<input type="checkbox" data-i="'+i+'"'+(i<5?' checked':'')+'> <span>'+a[0]+'</span>'; l.appendChild(lb); });
+    function draw(){
+      var on=[].slice.call(l.querySelectorAll('input')).filter(function(x){return x.checked;}).map(function(x){return A[+x.dataset.i];});
+      var n={ochiq:0,agregat:0,yopiq:0}; on.forEach(function(a){n[a[3]]++;});
+      w.querySelector('.m12-sum').innerHTML='<span>Izlar: '+on.length+'</span><span style="color:#2E9E7E">Ochiq: '+n.ochiq+'</span><span style="color:#B7791F">Agregat: '+n.agregat+'</span><span style="color:#DC2626">Yopiq: '+n.yopiq+'</span>';
+      if(!on.length){ w.querySelector('.m12-t').innerHTML='<p>Hech narsa belgilanmagan — siz «raqamli ko‘rinmas» odamsiz 🙂</p>'; return; }
+      var h='<div class="table-wrap"><table><thead><tr><th>Harakat</th><th>Qanday iz qoladi</th><th>Kim ko‘radi</th><th>Tadqiqotchi uchun</th></tr></thead><tbody>';
+      on.forEach(function(a){ h+='<tr><td>'+a[0]+'</td><td>'+a[1]+'</td><td>'+a[2]+'</td><td><span class="m12-o" style="background:'+C[a[3]][0]+';color:#1A2233">'+C[a[3]][1]+'</span></td></tr>'; });
+      h+='</tbody></table></div><p style="margin:8px 0 0;color:var(--text-2)">💡 «Ochiq» — ko‘rish mumkin, lekin bu avtomatik ravishda «istalgancha foydalanish mumkin» degani emas (12.3-mavzuga qarang). «Yopiq» iz faqat egasining roziligi yoki qonuniy asos bilan tadqiqotga kirishi mumkin.</p>';
+      w.querySelector('.m12-t').innerHTML=h;
+    }
+    l.addEventListener('change',draw); draw();
+  })();
+  </script>
+
+  <div class="w-match" data-title="Ma’lumot turini aniqlang"><script type="application/json">
+  [["Postga yozilgan 250 ta izoh matni","Kontent"],["Videoning 120 ming ko‘rishi va 3 ming ulashishi","O‘zaro ta’sir"],["Kim kimga obuna ekani haqidagi ma’lumot","Tarmoq"],["Izohlar qoldirilgan vaqt va til","Metama’lumot"],["«Ish topish» so‘rovining oylar bo‘yicha qiziqish indeksi","Qidiruv statistikasi"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Izlash va yig‘ish usullari" data-sub="12.2-mavzu">
+  <h2>Raqamli muhitdan ma’lumotlarni izlash, tanlash, yig‘ish va dastlabki baholash usullari</h2>
+  <p class="lead-p">Onlayn ma’lumot yig‘ish — «hamma narsani ko‘chirib olish» emas. Bu ham anketa kabi <b>rejalashtiriladigan</b> jarayon: savol → manba → tanlash qoidasi → yig‘ish → tozalash → kodlash.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 700 120" role="img" aria-label="Onlayn ma’lumot yig‘ish bosqichlari" style="color:var(--text)">
+      <g font-family="Nunito, sans-serif" font-size="12.5" fill="currentColor" text-anchor="middle">
+        <g><rect x="5" y="25" width="100" height="70" rx="14" fill="#7CB9E8" fill-opacity=".25" stroke="#7CB9E8"/><text x="55" y="55" font-weight="800">1. Savol</text><text x="55" y="74">nimani bilmoq-</text><text x="55" y="88">chimiz?</text></g>
+        <g><rect x="120" y="25" width="100" height="70" rx="14" fill="#9ADBC5" fill-opacity=".3" stroke="#2E9E7E"/><text x="170" y="55" font-weight="800">2. Manba</text><text x="170" y="74">platforma,</text><text x="170" y="88">kanal, davr</text></g>
+        <g><rect x="235" y="25" width="100" height="70" rx="14" fill="#FFD27F" fill-opacity=".3" stroke="#E0A93A"/><text x="285" y="55" font-weight="800">3. Tanlash</text><text x="285" y="74">kalit so‘z,</text><text x="285" y="88">xeshteg, sana</text></g>
+        <g><rect x="350" y="25" width="100" height="70" rx="14" fill="#C3A6F0" fill-opacity=".3" stroke="#9B7BD8"/><text x="400" y="55" font-weight="800">4. Yig‘ish</text><text x="400" y="74">qo‘lda, eksport,</text><text x="400" y="88">API</text></g>
+        <g><rect x="465" y="25" width="100" height="70" rx="14" fill="#FF8A80" fill-opacity=".25" stroke="#FF8A80"/><text x="515" y="55" font-weight="800">5. Tozalash</text><text x="515" y="74">reklama, takror,</text><text x="515" y="88">bot, spam</text></g>
+        <g><rect x="580" y="25" width="110" height="70" rx="14" fill="#8FD3F4" fill-opacity=".3" stroke="#2B8CC4"/><text x="635" y="55" font-weight="800">6. Kodlash</text><text x="635" y="74">mavzu, ohang,</text><text x="635" y="88">jadvalga</text></g>
+        <g stroke="currentColor" stroke-opacity=".5" stroke-width="2"><line x1="105" y1="60" x2="120" y2="60"/><line x1="220" y1="60" x2="235" y2="60"/><line x1="335" y1="60" x2="350" y2="60"/><line x1="450" y1="60" x2="465" y2="60"/><line x1="565" y1="60" x2="580" y2="60"/></g>
+      </g>
+    </svg>
+    <figcaption><b>12.1-rasm.</b> Onlayn ma’lumot yig‘ishning olti bosqichi</figcaption>
+  </figure>
+
+  <h3>Yig‘ish usullari</h3>
+  <div class="table-wrap"><div class="cap">12.2-jadval. Onlayn ma’lumot yig‘ish usullari</div>
+  <table><thead><tr><th>Usul</th><th>Qanday</th><th>Afzalligi</th><th>Cheklovi</th></tr></thead><tbody>
+    <tr><td><b>Qo‘lda yig‘ish</b></td><td>Postlar va izohlarni kodlash varag‘iga (Excel/Sheets) ko‘chirish, skrinshot</td><td>Hech qanday dastur kerak emas, kontekstni yaxshi tushunasiz</td><td>Sekin, katta hajmga yaramaydi</td></tr>
+    <tr><td><b>Platforma eksporti</b></td><td>Masalan, Telegram Desktop’da «Export chat history» (HTML yoki JSON)</td><td>To‘liq, tartibli, sanalari bilan</td><td>Faqat siz a’zo bo‘lgan kanal/guruh; etik ruxsat masalasi</td></tr>
+    <tr><td><b>API</b></td><td>Platformaning rasmiy interfeysi (masalan, YouTube Data API) orqali dastur bilan olish</td><td>Katta hajm, tuzilgan format</td><td>Ro‘yxatdan o‘tish, kalit, limitlar, platforma qoidalari</td></tr>
+    <tr><td><b>Veb-skreyping</b></td><td>Sahifalardan ma’lumotni dastur bilan avtomatik ajratish</td><td>API bo‘lmasa ham ishlaydi</td><td>Sayt qoidalari (robots.txt, foydalanish shartlari), huquqiy xavf</td></tr>
+    <tr><td><b>Qidiruv statistikasi</b></td><td>Google Trends: mavzuga qiziqishning vaqt va hudud bo‘yicha indeksi</td><td>Bepul, anonim, dinamikani ko‘rsatadi</td><td>Mutlaq son emas, nisbiy indeks (0–100)</td></tr>
+    <tr><td><b>Onlayn kuzatuv (netnografiya)</b></td><td>Hamjamiyatda uzoq muddat kuzatib, kundalik yozish</td><td>Chuqur, sifatiy tushuncha</td><td>Subyektivlik, ko‘p vaqt</td></tr>
+    <tr><td><b>Onlayn so‘rov va intervyu</b></td><td>Google Forms, video-intervyu, onlayn fokus-guruh</td><td>Demografik belgilarni so‘rash mumkin</td><td>Faqat internetdagi respondentlar</td></tr>
+  </tbody></table></div>
+
+  <h3>Tanlash qoidalari: nima kiradi, nima kirmaydi?</h3>
+  <p>Tadqiqot boshlanishidan oldin <b>kiritish mezonlari</b> yoziladi, aks holda tadqiqotchi o‘ziga «yoqqan» postlarni tanlab qo‘yadi. Misol:</p>
+  <pre class="code"><span class="code-cap">tanlash protokoli</span>Savol:      Andijon aholisi yangi avtobus yo‘nalishlarini qanday baholaydi?
+Manba:      3 ta ochiq shahar Telegram kanali (obunachilar soni ko‘rsatiladi)
+Davr:       2026-yil 1-mart — 30-aprel
+Kalit so‘z: «avtobus», «yo‘nalish», «bekat», «transport»
+Kiritiladi: shu mavzudagi postlar va ularning barcha izohlari
+Chiqariladi: reklama, takroriy (repost) postlar, bot/spam izohlar
+Birlik:     bitta post (yoki bitta izoh) = bitta qator</pre>
+
+  <h3>Simulyator: Telegram lentasi tahlilchisi</h3>
+  <p>Quyida shartli shahar kanalining 12 ta posti. 1) Kalit so‘z va davrni tanlang; 2) tozalash filtrlarini yoqing; 3) tanlanmaga tushgan har bir postning ohangini <b>kodlang</b> (ijobiy / salbiy / neytral). Oxirida kodlashingiz «tajribali tadqiqotchi» kodlashi bilan solishtiriladi — bu <b>kodlovchilar orasidagi kelishuv</b> deyiladi.</p>
+
+  <div class="card" id="m12-lenta">
+    <style>
+      #m12-lenta .m12-f{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+      #m12-lenta input[type=text],#m12-lenta select{font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text)}
+      #m12-lenta .m12-p{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:var(--surface)}
+      #m12-lenta .m12-p.ad{border-style:dashed}
+      #m12-lenta .m12-meta{font:600 .8rem var(--f-mono);color:var(--text-2)}
+      #m12-lenta .m12-cm{font-size:.88rem;color:var(--text-2);margin:4px 0 0 10px}
+      #m12-lenta .m12-cm.bot{text-decoration:line-through;opacity:.6}
+      #m12-lenta .m12-tone{display:flex;gap:6px;margin-top:6px}
+      #m12-lenta .m12-tone button{font:inherit;font-size:.85rem;cursor:pointer;padding:3px 10px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text)}
+      #m12-lenta .m12-tone button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+      #m12-lenta .m12-res{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+      #m12-lenta .m12-tag{display:inline-block;font-size:.75rem;font-weight:800;padding:1px 8px;border-radius:999px;background:#FF8A80;color:#1A2233;margin-left:6px}
+    </style>
+    <h4 style="margin-top:0">📰 Telegram lentasi tahlilchisi</h4>
+    <div class="m12-f">
+      <label>Kalit so‘z: <input type="text" class="m12-k" value="avtobus" size="12"></label>
+      <label>Davr: <select class="m12-d"><option value="3">Faqat mart</option><option value="34" selected>Mart–aprel</option><option value="all">Hammasi (fevral–may)</option></select></label>
+    </div>
+    <div class="m12-f">
+      <label><input type="checkbox" class="m12-ad"> Reklamani chiqarish</label>
+      <label><input type="checkbox" class="m12-dup"> Takror postlarni chiqarish</label>
+      <label><input type="checkbox" class="m12-bot"> Bot izohlarini chiqarish</label>
+    </div>
+    <div class="m12-feed"></div>
+    <div class="row"><button class="btn sm primary m12-chk" type="button">📊 Natijani hisoblash</button></div>
+    <div class="m12-res">Postlarni kodlang, keyin «Natijani hisoblash»ni bosing.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m12-lenta'); if(!w) return;
+    var P=[
+      {id:1,m:2,d:'18-fevral',t:'Hokimlik: martdan boshlab shaharda 6 ta yangi avtobus yo‘nalishi ishga tushadi.',v:'14,2 ming',e:'neu',c:['Nihoyat!','Qaysi ko‘chalardan o‘tadi?']},
+      {id:2,m:3,d:'2-mart',t:'Yangi avtobus yo‘nalishlari bugundan ishlay boshladi. Xarita ilovada.',v:'21,5 ming',e:'neu',c:['Xarita juda tushunarli, rahmat','Bizning mahallaga hali yetib kelmadi']},
+      {id:3,m:3,d:'6-mart',t:'Aholi shikoyati: 12-avtobus ertalab 40 daqiqalab kelmayapti, bekatda odam ko‘p.',v:'18,1 ming',e:'neg',c:['Ha, men ham kechikdim darsga','Haydovchilar yetishmaydi shekilli',{t:'Avtobus juda yaxshi, hammasi zo‘r 👍👍👍',b:1}]},
+      {id:4,m:3,d:'9-mart',t:'🔥 CHEGIRMA! Avtobus bekati yonidagi «Mega Telefon» do‘konida smartfonlar 30 % arzon!',v:'9,0 ming',e:'neu',ad:1,c:[]},
+      {id:5,m:3,d:'14-mart',t:'Talabalar: yangi avtobus yo‘nalishi universitetgacha yo‘lni 20 daqiqaga qisqartirdi.',v:'16,7 ming',e:'pos',c:['Rostdan qulay bo‘ldi','Kechqurun ham qatnasa yaxshi bo‘lardi']},
+      {id:6,m:3,d:'15-mart',t:'Talabalar: yangi avtobus yo‘nalishi universitetgacha yo‘lni 20 daqiqaga qisqartirdi.',v:'3,2 ming',e:'pos',dup:5,c:['Rostdan qulay bo‘ldi']},
+      {id:7,m:3,d:'20-mart',t:'Shahar bog‘ida Navro‘z sayli o‘tkaziladi. Dastur ilova qilindi.',v:'25,3 ming',e:'pos',c:['Bayram muborak!']},
+      {id:8,m:4,d:'3-aprel',t:'Avtobuslarda kartadan to‘lov tizimi ishlamay qoldi, yo‘lovchilar naqd pul izlab qolmoqda.',v:'19,8 ming',e:'neg',c:['Bugun ham ishlamadi','Naqd pulim yo‘q edi, piyoda yurdim',{t:'Avtobus juda yaxshi, hammasi zo‘r 👍👍👍',b:1},{t:'Avtobus juda yaxshi, hammasi zo‘r 👍👍👍',b:1}]},
+      {id:9,m:4,d:'11-aprel',t:'Transport boshqarmasi: avtobus to‘lov tizimi tiklandi, kechikish uchun uzr so‘raymiz.',v:'12,4 ming',e:'neu',c:['Yaxshi, tezda tuzatildi']},
+      {id:10,m:4,d:'22-aprel',t:'So‘rovnoma: yangi avtobus yo‘nalishlaridan qoniqasizmi? Ovoz bering 👇',v:'15,0 ming',e:'neu',c:['Qoniqaman, lekin interval katta','Ha, ancha yaxshilandi']},
+      {id:11,m:4,d:'28-aprel',t:'Ekologlar: yangi elektr avtobuslar shahar havosini tozalashga yordam beradi.',v:'10,9 ming',e:'pos',c:['Ajoyib tashabbus']},
+      {id:12,m:5,d:'7-may',t:'Yozgi jadval: avtobuslar endi soat 23:00 gacha qatnaydi.',v:'17,6 ming',e:'pos',c:['Zo‘r yangilik!']}
+    ];
+    var code={};
+    function sel(){
+      var k=w.querySelector('.m12-k').value.trim().toLowerCase(),d=w.querySelector('.m12-d').value;
+      var ad=w.querySelector('.m12-ad').checked,dup=w.querySelector('.m12-dup').checked;
+      return P.filter(function(p){
+        if(k&&p.t.toLowerCase().indexOf(k)<0) return false;
+        if(d==='3'&&p.m!==3) return false; if(d==='34'&&(p.m<3||p.m>4)) return false;
+        if(ad&&p.ad) return false; if(dup&&p.dup) return false; return true; });
+    }
+    function draw(){
+      var S=sel(),bot=w.querySelector('.m12-bot').checked,h='';
+      if(!S.length) h='<p>Tanlanma bo‘sh. Kalit so‘z yoki davrni o‘zgartiring.</p>';
+      S.forEach(function(p){
+        h+='<div class="m12-p'+(p.ad?' ad':'')+'"><div class="m12-meta">@shahar_yangiliklari · '+p.d+' · 👁 '+p.v+(p.ad?'<span class="m12-tag">REKLAMA?</span>':'')+(p.dup?'<span class="m12-tag">TAKROR?</span>':'')+'</div><div>'+p.t+'</div>';
+        p.c.forEach(function(c){ var o=typeof c==='object'; h+='<div class="m12-cm'+(o&&bot?' bot':'')+'">💬 '+(o?'user'+(83000+p.id*7)+': '+c.t:c)+'</div>'; });
+        h+='<div class="m12-tone" data-id="'+p.id+'">'+[['pos','🙂 Ijobiy'],['neg','🙁 Salbiy'],['neu','😐 Neytral']].map(function(t){return '<button type="button" data-v="'+t[0]+'"'+(code[p.id]===t[0]?' class="on"':'')+'>'+t[1]+'</button>';}).join('')+'</div></div>';
+      });
+      w.querySelector('.m12-feed').innerHTML=h;
+    }
+    w.querySelector('.m12-feed').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; var id=+b.parentNode.dataset.id; code[id]=b.dataset.v; draw(); });
+    w.querySelectorAll('input,select').forEach(function(x){x.addEventListener('input',draw);x.addEventListener('change',draw);});
+    w.querySelector('.m12-chk').onclick=function(){
+      var S=sel(),bot=w.querySelector('.m12-bot').checked,msg=[],ok=0,cd=0,cm=0,tn={pos:0,neg:0,neu:0};
+      S.forEach(function(p){ p.c.forEach(function(c){ if(!(typeof c==='object'&&bot)) cm++; }); if(code[p.id]){ cd++; tn[code[p.id]]++; if(code[p.id]===p.e) ok++; } });
+      var r='<b>Tanlanma:</b> '+S.length+' ta post, '+cm+' ta izoh. Kodlangan: '+cd+' / '+S.length+'.';
+      if(cd) r+='<br><b>Ohang taqsimoti (siz kodlagan):</b> ijobiy '+tn.pos+', salbiy '+tn.neg+', neytral '+tn.neu+'.<br><b>Tajribali kodlovchi bilan kelishuv:</b> '+Math.round(100*ok/cd)+' %'+(ok/cd>=0.8?' ✅ (80 % dan yuqori — yaxshi kelishuv)':' — kodlash qo‘llanmasini aniqroq qilish kerak (masalan: «rasmiy e’lon — neytral»)');
+      if(S.some(function(p){return p.ad;})) msg.push('⚠ Tanlanmada reklama bor: u «avtobus» so‘zini o‘z ichiga olgani uchun tushib qolgan. Kalit so‘z bo‘yicha qidiruv shovqin ham olib keladi.');
+      if(S.some(function(p){return p.dup;})) msg.push('⚠ Takror post bor: bitta fikr ikki marta hisoblanadi.');
+      if(!bot&&S.some(function(p){return p.c.some(function(c){return typeof c==='object';});})) msg.push('⚠ Bir xil matnli «👍👍👍» izohlar bir nechta postda turli akkauntlardan takrorlanmoqda — bu bot yoki uyushtirilgan izohlar belgisi.');
+      if(w.querySelector('.m12-d').value==='all') msg.push('ℹ Davr protokoldagi (mart–aprel) chegaradan keng — natijalarni boshqa tadqiqotlar bilan solishtirish qiyinlashadi.');
+      if(w.querySelector('.m12-k').value.trim().toLowerCase()==='avtobus') msg.push('💡 Faqat «avtobus» so‘zi bilan qidirganda «transport», «bekat», «yo‘nalish» haqidagi boshqa postlar tushib qolishi mumkin — protokolda bir nechta kalit so‘z bor edi.');
+      if(!msg.some(function(m){return m.charAt(0)==='⚠';})&&cd===S.length&&S.length) msg.push('🎉 Toza tanlanma va to‘liq kodlash! Endi bu jadvalni Excel’ga ko‘chirib, ohang taqsimotini diagrammada ko‘rsatish mumkin.');
+      w.querySelector('.m12-res').innerHTML=r+(msg.length?'<br>'+msg.join('<br>'):'');
+    };
+    draw();
+  })();
+  </script>
+
+  <h3>Dastlabki baholash: nimani tekshirish kerak?</h3>
+  <ul class="checklist">
+    <li data-pts="1"><b>Mosligi:</b> post haqiqatan tadqiqot mavzusigami (kalit so‘z tasodifan uchramaganmi)?</li>
+    <li data-pts="1"><b>To‘liqligi:</b> davr to‘liq qamralganmi, o‘chirilgan postlar bormi?</li>
+    <li data-pts="1"><b>Takrorlar:</b> repost, nusxa postlar bir marta hisoblanganmi?</li>
+    <li data-pts="1"><b>Bot va spam:</b> bir xil matnli izohlar, yangi ochilgan nomsiz akkauntlar ajratilganmi?</li>
+    <li data-pts="1"><b>Kontekst:</b> kinoya, hazil, emoji to‘g‘ri tushunilganmi?</li>
+    <li data-pts="1"><b>Hujjatlashtirish:</b> manba, sana va yig‘ish usuli yozib qo‘yilganmi?</li>
+  </ul>
+
+  <h3>Kichik avtomatlashtirish: izohlarda kalit so‘zni sanash</h3>
+  <p>Yuzlab izohni qo‘lda o‘qib sanash charchatadi. Oddiy dastur buni soniyalarda qiladi. Pastdagi dastur birinchi qatorda kalit so‘zni, ikkinchisida izohlar sonini, keyin izohlarning o‘zini o‘qiydi va kalit so‘z <b>necha izohda</b> uchraganini (katta-kichik harfdan qat’i nazar) hisoblaydi. Kodni to‘ldiring va 🧪 Tekshirish tugmasini bosing <span class="xp">+20 XP</span></p>
+  <div class="w-py" data-title="Kalit so‘z hisoblagichi" data-stdin="narx\n4\nNarx juda qimmat\nAvtobus kech keldi\nNARX oshib ketdi\nRahmat" data-desc="Natija «Topildi: K ta izoh (P%)» ko‘rinishida bo‘lsin; P — butun songa yaxlitlangan foiz.">
+  <script type="text/plain" class="kod">
+soz = input().lower()
+n = int(input())
+topildi = 0
+for i in range(n):
+    izoh = input()
+    # izoh ichida soz bormi? (katta-kichik harfni hisobga olmang)
+
+# natijani chiqaring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"narx\n4\nNarx juda qimmat\nAvtobus kech keldi\nNARX oshib ketdi\nRahmat","out":"Topildi: 2 ta izoh (50%)","nom":"narx, 4 izoh"},{"in":"avtobus\n3\nAvtobus yaxshi\navtobus yomon\nbekat iflos","out":"Topildi: 2 ta izoh (67%)","nom":"yaxlitlash 66.7 → 67"},{"in":"metro\n2\nAvtobus kech\nTaksi qimmat","out":"Topildi: 0 ta izoh (0%)","nom":"hech biri"}]</script>
+  <script type="text/plain" class="yechim">
+soz = input().lower()
+n = int(input())
+topildi = 0
+for i in range(n):
+    izoh = input()
+    if soz in izoh.lower():
+        topildi += 1
+print(f"Topildi: {topildi} ta izoh ({round(topildi / n * 100)}%)")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ishonchlilik va etika" data-sub="12.3-mavzu">
+  <h2>Internet ma’lumotlarining ishonchliligi, reprezentativligi va ulardan foydalanishdagi etik masalalar</h2>
+  <p class="lead-p">Onlayn ma’lumotning uchta «zaif nuqtasi» bor: u <b>kimdir tomonidan buzilgan</b> bo‘lishi mumkin (ishonchlilik), <b>hammani aks ettirmaydi</b> (reprezentativlik) va <b>real odamlarga tegishli</b> (etika).</p>
+
+  <h3>Ishonchlilik: ma’lumotni nima buzadi?</h3>
+  <div class="table-wrap"><div class="cap">12.3-jadval. Onlayn ma’lumot ishonchliligiga tahdidlar</div>
+  <table><thead><tr><th>Tahdid</th><th>Mohiyati</th><th>Belgilari</th></tr></thead><tbody>
+    <tr><td>Botlar va soxta akkauntlar</td><td>Avtomatik yoki pullik izohlar</td><td>Bir xil matn, nomsiz profil, yangi akkaunt, g‘ayritabiiy faollik</td></tr>
+    <tr><td>Uyushtirilgan kampaniya (astroturfing)</td><td>Tashkilot o‘z fikrini «oddiy xalq fikri» qilib ko‘rsatadi</td><td>Bir vaqtda ko‘p o‘xshash postlar, bir xil xeshteg</td></tr>
+    <tr><td>O‘zini ko‘rsatish (self-presentation)</td><td>Odamlar o‘zini yaxshiroq ko‘rsatishga intiladi</td><td>Faqat yutuqlar, «ideal» hayot suratlari</td></tr>
+    <tr><td>Algoritmik saralash</td><td>Platforma ba’zi postlarni ko‘proq ko‘rsatadi</td><td>Ko‘rishlar soni mazmunga emas, algoritmga bog‘liq</td></tr>
+    <tr><td>Filtr pufagi va «aks-sado xonasi»</td><td>Bir xil fikrlilar bir-birini kuchaytiradi</td><td>Guruhda qarama-qarshi fikr deyarli yo‘q</td></tr>
+    <tr><td>O‘chirish va tahrirlash</td><td>Post yoki izohlar keyin o‘chiriladi</td><td>Arxiv va sanani darhol saqlab qo‘ying</td></tr>
+  </tbody></table></div>
+
+  <h3>Reprezentativlik: kim gapiryapti, kim jim?</h3>
+  <p>Har bir platformaning auditoriyasi o‘ziga xos: yoshi, jinsi, hududi, ta’limi farq qiladi. Agar yoshlar ko‘proq bo‘lgan platformada «aholi masofaviy ishlashni afzal ko‘radimi?» deb o‘rgansangiz, natija aholining emas, <b>platforma auditoriyasining</b> fikrini ko‘rsatadi. Simulyatorda buni o‘zingiz tekshiring.</p>
+
+  <div class="card" id="m12-rep">
+    <style>
+      #m12-rep .m12-pl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+      #m12-rep .m12-pl label{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:999px;background:var(--surface-2);cursor:pointer}
+      #m12-rep .m12-big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+      @media (max-width:640px){#m12-rep .m12-big{grid-template-columns:1fr}}
+      #m12-rep .m12-big div{padding:10px 12px;border-radius:14px;background:var(--surface-2);text-align:center}
+      #m12-rep .m12-big b{display:block;font:800 1.5rem var(--f-mono)}
+      #m12-rep .m12-n{margin-top:10px;padding:10px 14px;border-radius:12px;border:1px solid var(--line-2)}
+    </style>
+    <h4 style="margin-top:0">⚖️ Reprezentativlik simulyatori</h4>
+    <p style="margin:0;color:var(--text-2)">Savol: «Imkon bo‘lsa, masofaviy (uydan) ishlashni afzal ko‘rasizmi?» Barcha raqamlar — o‘quv maqsadidagi <b>shartli ma’lumot</b>.</p>
+    <div class="m12-pl"></div>
+    <label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" class="m12-wt"> Yosh bo‘yicha tortish (weighting) qo‘llash</label>
+    <div class="m12-ch"></div>
+    <div class="m12-big"><div>Aholidagi haqiqiy ulush<b class="m12-tr"></b></div><div>Tanlanmadan baho<b class="m12-es"></b></div><div>Xato (siljish)<b class="m12-bi"></b></div></div>
+    <div class="m12-n"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m12-rep'); if(!w) return;
+    var G=['18–24','25–34','35–44','45–54','55+'],POP=[16,24,21,17,22],OP=[62,55,41,30,18];
+    var PL={TikTok:[45,33,13,6,3],Instagram:[32,36,18,9,5],Telegram:[22,30,22,15,11],Facebook:[8,22,28,24,18],'Uyma-uy so‘rov':[16,24,21,17,22]};
+    var pl=w.querySelector('.m12-pl');
+    Object.keys(PL).forEach(function(k,i){ var l=document.createElement('label'); l.innerHTML='<input type="checkbox" value="'+k+'"'+(i===1?' checked':'')+'> '+k; pl.appendChild(l); });
+    function f(v){ return v.toFixed(1).replace('.',','); }
+    function draw(){
+      var on=[].slice.call(pl.querySelectorAll('input:checked')).map(function(x){return x.value;}),wt=w.querySelector('.m12-wt').checked;
+      var S=[0,0,0,0,0]; on.forEach(function(k){ PL[k].forEach(function(v,i){S[i]+=v/on.length;}); });
+      var truth=0,est=0; for(var i=0;i<5;i++){ truth+=POP[i]*OP[i]/100; est+=(on.length?(wt?POP[i]:S[i]):0)*OP[i]/100; }
+      var W=600,H=220,X0=60,s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;color:var(--text)"><g font-family="Nunito, sans-serif" font-size="12" fill="currentColor">';
+      s+='<rect x="'+(W-210)+'" y="6" width="12" height="12" fill="#9DB4D6"/><text x="'+(W-193)+'" y="16">Aholi</text><rect x="'+(W-140)+'" y="6" width="12" height="12" fill="#FF8A80"/><text x="'+(W-123)+'" y="16">Tanlanma</text>';
+      G.forEach(function(g,i){ var x=X0+i*105,h1=POP[i]*3.4,h2=(on.length?S[i]:0)*3.4;
+        s+='<rect x="'+x+'" y="'+(190-h1)+'" width="36" height="'+h1+'" fill="#9DB4D6"/><rect x="'+(x+40)+'" y="'+(190-h2)+'" width="36" height="'+h2+'" fill="#FF8A80"/>';
+        s+='<text x="'+(x+18)+'" y="'+(185-h1)+'" text-anchor="middle" font-size="11">'+POP[i]+'</text><text x="'+(x+58)+'" y="'+(185-h2)+'" text-anchor="middle" font-size="11">'+Math.round(S[i])+'</text>';
+        s+='<text x="'+(x+38)+'" y="207" text-anchor="middle">'+g+'</text>'; });
+      s+='<text x="10" y="16" font-weight="700">Yosh tuzilmasi, %</text><line x1="'+(X0-10)+'" x2="'+(W-10)+'" y1="190" y2="190" stroke="currentColor" stroke-opacity=".5"/>';
+      w.querySelector('.m12-ch').innerHTML=s+'</g></svg>';
+      w.querySelector('.m12-tr').textContent=f(truth)+' %';
+      w.querySelector('.m12-es').textContent=on.length?f(est)+' %':'—';
+      var b=est-truth; w.querySelector('.m12-bi').textContent=on.length?(b>0?'+':'')+f(b)+' p.p.':'—';
+      w.querySelector('.m12-bi').style.color=!on.length?'':Math.abs(b)<2?'var(--ok)':Math.abs(b)<6?'var(--warn)':'var(--bad)';
+      var n='';
+      if(!on.length) n='Kamida bitta manba tanlang.';
+      else if(wt) n='⚖️ Tortish qo‘llandi: har bir yosh guruhi javobi aholidagi ulushiga moslab «og‘irlik» oldi. Siljish yo‘qoldi — lekin faqat yosh bo‘yicha. Platforma foydalanuvchilari ta’lim, daromad va qarashlari bo‘yicha ham aholidan farq qilishi mumkin; bularni tortish to‘liq tuzatolmaydi. Bundan tashqari, kam vakillik qilingan guruhning (masalan, 55+) har bir javobi juda katta og‘irlik oladi — tasodifiy xato ortadi.';
+      else if(Math.abs(b)<2) n='✅ Tanlanma tuzilmasi aholiga yaqin — baho deyarli to‘g‘ri. Ehtimollik asosidagi (uyma-uy, tasodifiy) so‘rov aynan shuning uchun «oltin standart» hisoblanadi.';
+      else n='❌ Tanlanma yoshlarga (yoki boshqa guruhga) siljigan, natijada baho '+(b>0?'oshirib':'kamaytirib')+' ko‘rsatilmoqda. Platforma ma’lumoti «aholi fikri» emas, «'+on.join(' + ')+' foydalanuvchilari fikri».';
+      w.querySelector('.m12-n').textContent=n;
+    }
+    w.addEventListener('change',draw); draw();
+  })();
+  </script>
+
+  <h3>Etika: ochiq ma’lumot — hali ruxsat emas</h3>
+  <p>Post ochiq bo‘lishi uni yozgan odam sizning tadqiqotingizda iqtibos keltirilishiga, jadvalga kiritilishiga yoki tahlil qilinishiga <b>rozilik bergani</b>ni anglatmaydi. Ko‘plab xalqaro tadqiqotchilar assotsiatsiyalari (masalan, Internet tadqiqotchilari assotsiatsiyasi — AoIR) tavsiyalari va O‘zbekistonning «Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonuni (2019) shaxsiy ma’lumotlarga ehtiyotkorlik bilan munosabatni talab qiladi.</p>
+  <div class="table-wrap"><div class="cap">12.4-jadval. Onlayn tadqiqotning asosiy etik tamoyillari</div>
+  <table><thead><tr><th>Tamoyil</th><th>Amalda</th></tr></thead><tbody>
+    <tr><td><b>Zarar yetkazmaslik</b></td><td>Natijalar e’lon qilinganda hech kim tahqirlanmasligi, ta’qib qilinmasligi kerak.</td></tr>
+    <tr><td><b>Anonimlashtirish</b></td><td>Ism va akkaunt nomini olib tashlang; iqtibosni biroz qayta ifodalang — aks holda uni qidiruvda topib, muallifni aniqlash mumkin.</td></tr>
+    <tr><td><b>Kutilgan maxfiylik</b></td><td>Yopiq guruh yoki chat a’zolari o‘z yozishmalari tadqiq qilinishini kutmaydi — ruxsat va rozilik so‘rang.</td></tr>
+    <tr><td><b>Zaif guruhlar</b></td><td>Voyaga yetmaganlar, kasallik, din, siyosiy qarash kabi sezgir mavzularda alohida ehtiyotkorlik.</td></tr>
+    <tr><td><b>Platforma qoidalari</b></td><td>Foydalanish shartlari va robots.txt ga rioya; API limitlarini chetlab o‘tmang.</td></tr>
+    <tr><td><b>Ma’lumot xavfsizligi</b></td><td>Yig‘ilgan fayllarni parol bilan himoyalangan joyda saqlang, keraksiz bo‘lsa o‘chiring.</td></tr>
+    <tr><td><b>Shaffoflik</b></td><td>Hisobotda qanday, qachon, qayerdan va qancha ma’lumot yig‘ilganini aniq yozing.</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Shaxsiy ma’lumotlar himoyasi va tadqiqot etikasi alohida 15- va 16-ma’ruzalarda batafsil ko‘riladi, manbalar ishonchliligini baholash esa — 17-ma’ruzada. Bu yerda asosiy qoidani eslab qoling: <b>«Mumkinmi?» emas, «To‘g‘rimi?» deb so‘rang.</b></p></div>
+
+  <div class="w-quiz" data-title="Etik dilemmalar"><script type="application/json">
+  [{"q":"Siz ochiq Instagram profilidagi talabaning ruhiy tushkunlik haqidagi postini maqolangizda so‘zma-so‘z keltirmoqchisiz. Eng to‘g‘ri yo‘l?","o":["Muallif roziligini so‘rash yoki iqtibosni qayta ifodalab, aniqlab bo‘lmaydigan qilish","Post ochiq — hech narsa so‘ramasdan, akkaunt nomi bilan keltirish","Skrinshotni qo‘yish, faqat ismni yashirish","Bunday postlarni umuman o‘qimaslik"],"a":0,"e":"Sezgir mavzu: so‘zma-so‘z iqtibos qidiruv orqali muallifni oshkor qilishi mumkin."},
+   {"q":"Mahalla yopiq Telegram guruhidagi yozishmalarni tahlil qilish uchun nima kerak?","o":["Guruh administratori va a’zolarining xabardor roziligi","Hech narsa — siz guruh a’zosisiz","Faqat administratorga aytmaslik","Yozishmalarni eksport qilib, kanalga joylash"],"a":0,"e":"Yopiq guruhda maxfiylik kutiladi — rozilik zarur."},
+   {"q":"Saytning foydalanish shartlarida avtomatik yig‘ish taqiqlangan. Siz-chi?","o":["Skreyping qilmayman; ruxsat so‘rayman yoki boshqa usul (API, qo‘lda, ochiq ma’lumot) tanlayman","Baribir yig‘aman, chunki ilmiy maqsad","Boshqa IP manzildan yig‘aman","Faqat kechasi yig‘aman"],"a":0,"e":"Platforma qoidalari va qonunga rioya — etik talab."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«Izohlarning 80 % i — aholining 80 % i» deb yozish</td><td>Faol ozchilik fikri butun aholiga tarqatiladi</td><td>«Izoh qoldirgan foydalanuvchilarning 80 % i…»</td></tr>
+    <tr><td>Tanlash qoidasini oldindan yozmaslik</td><td>Tadqiqotchi o‘ziga yoqqan postlarni tanlaydi</td><td>Protokol: manba, davr, kalit so‘zlar, kiritish/chiqarish mezonlari</td></tr>
+    <tr><td>Reklama, takror va botlarni tozalamaslik</td><td>Natija sun’iy ravishda buziladi</td><td>Tozalash bosqichi va uni hisobotda qayd etish</td></tr>
+    <tr><td>Faqat bitta kalit so‘z bilan qidirish</td><td>Sinonimlar va boshqa shakllar tushib qoladi</td><td>Kalit so‘zlar ro‘yxati, sinonimlar, imlo variantlari</td></tr>
+    <tr><td>Ochiq post muallifini nomi bilan keltirish</td><td>Shaxsga zarar, etik qoidabuzarlik</td><td>Anonimlashtirish, qayta ifodalash</td></tr>
+    <tr><td>Kodlashni bitta odam «ko‘z bilan» qilishi</td><td>Subyektivlik</td><td>Kodlash qo‘llanmasi + ikkinchi kodlovchi, kelishuv %</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Ijtimoiy tarmoq ma’lumoti — «topilgan» ma’lumot: katta, tez, tabiiy, lekin tartibsiz va siljigan.</li>
+    <li>Ma’lumot turlari: kontent, o‘zaro ta’sir, tarmoq, metama’lumot, qidiruv statistikasi.</li>
+    <li>Bosqichlar: savol → manba → tanlash → yig‘ish → tozalash → kodlash.</li>
+    <li>Ishonchlilik tahdidlari: botlar, uyushtirilgan kampaniya, algoritm, o‘zini ko‘rsatish.</li>
+    <li>Platforma auditoriyasi ≠ aholi; ochiq ma’lumot ≠ rozilik.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">🚌</span><b>Shahar xizmatlari</b>Hokimliklar va xizmatlar ijtimoiy tarmoqdagi shikoyatlarni kuzatib, muammoli joylarni tezroq aniqlaydi.</div>
+    <div><span class="e">🛒</span><b>Biznes</b>Uzum yoki do‘kon sharhlarini tahlil qilish — mijoz fikrini bilishning arzon usuli.</div>
+    <div><span class="e">📊</span><b>Google Trends</b>«Ish qidirish», «grant», «viza» kabi so‘rovlar dinamikasi — ijtimoiy kayfiyat indikatori.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Ijtimoiy tarmoq izohlari odatda butun aholining fikrini reprezentativ aks ettiradi.","a":false,"e":"Izohlarni faol ozchilik yozadi, platforma auditoriyasi ham aholidan farq qiladi."},
+   {"s":"Google Trends qidiruvlarning mutlaq sonini emas, nisbiy qiziqish indeksini ko‘rsatadi.","a":true,"e":"Indeks 0 dan 100 gacha, tanlangan davr va hududdagi eng yuqori nuqtaga nisbatan."},
+   {"s":"Agar post ochiq bo‘lsa, muallifini istalgan shaklda keltirish etik jihatdan har doim to‘g‘ri.","a":false,"e":"Ochiqlik rozilik emas; anonimlashtirish va zararsizlik talab qilinadi."},
+   {"s":"Bir xil matnli izohlarning turli akkauntlardan ommaviy takrorlanishi bot faoliyati belgisi bo‘lishi mumkin.","a":true,"e":"Bunday izohlar tozalash bosqichida ajratiladi."},
+   {"s":"Tortish (weighting) platforma ma’lumotidagi barcha siljishlarni to‘liq yo‘q qiladi.","a":false,"e":"Faqat hisobga olingan belgilar bo‘yicha (masalan, yosh) tuzatadi; boshqa farqlar qoladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="12-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"«Raqamli iz» nima?","o":["Insonning internetdagi faoliyati natijasida qoladigan ma’lumotlar","Kompyuterning seriya raqami","Faqat parol va loginlar","Sayt manzili"],"a":0,"e":"Postlar, izohlar, qidiruvlar, to‘lovlar, joylashuv va h.k."},
+   {"q":"Anketa ma’lumotidan farqli ravishda ijtimoiy tarmoq ma’lumoti qanday ataladi?","o":["«Topilgan» ma’lumot","«Loyihalangan» ma’lumot","Eksperimental ma’lumot","Rasmiy statistika"],"a":0,"e":"U tadqiqot uchun maxsus yaratilmagan."},
+   {"q":"Videoning ko‘rishlar va ulashishlar soni qaysi ma’lumot turiga kiradi?","o":["O‘zaro ta’sir","Kontent","Tarmoq","Qidiruv statistikasi"],"a":0,"e":"Foydalanuvchilarning kontentga reaksiyasi."},
+   {"q":"Telegram Desktop’dagi «Export chat history» funksiyasi qaysi yig‘ish usuliga misol?","o":["Platforma eksporti","Veb-skreyping","Onlayn intervyu","Netnografiya"],"a":0,"e":"Platformaning o‘zi beradigan eksport vositasi."},
+   {"q":"Onlayn ma’lumot yig‘ishda tanlash protokoli nima uchun kerak?","o":["Tadqiqotchi postlarni o‘z xohishiga ko‘ra tanlab qo‘ymasligi uchun","Ko‘proq reklama yig‘ish uchun","Ma’lumotni tezroq o‘chirish uchun","Botlarni ko‘paytirish uchun"],"a":0,"e":"Oldindan yozilgan mezonlar xolislikni ta’minlaydi."},
+   {"q":"«90–9–1 qoidasi» nimani bildiradi?","o":["Kontentni foydalanuvchilarning kichik qismi yaratadi, ko‘pchilik faqat o‘qiydi","90 % post — reklama","Har 9 ta izohdan 1 tasi bot","90 kun ichida ma’lumot o‘chiriladi"],"a":0,"e":"Ishtirokdagi notenglik — izohlar faol ozchilik ovozi."},
+   {"q":"Asosan yoshlar foydalanadigan platformada o‘tkazilgan so‘rov natijasi qanday muammoga ega?","o":["Reprezentativlik — yosh tuzilmasi aholidan farq qiladi","Ishonchlilik har doim 100 %","Etik muammo yo‘q","Natija avtomatik to‘g‘ri"],"a":0,"e":"Tanlanma siljigan — baho buziladi."},
+   {"q":"Astroturfing nima?","o":["Tashkilot tomonidan uyushtirilgan, «oddiy odamlar fikri» qiyofasidagi kampaniya","Sun’iy maysazor ekish","Platforma algoritmi","Ma’lumotni anonimlashtirish"],"a":0,"e":"Soxta ommaviy qo‘llab-quvvatlash."},
+   {"q":"Ochiq postdan iqtibos keltirishda etik jihatdan eng to‘g‘ri yo‘l?","o":["Anonimlashtirish va kerak bo‘lsa iqtibosni qayta ifodalash","Akkaunt nomi bilan skrinshot qo‘yish","Muallifni teglab qo‘yish","Post manzilini to‘liq berib, ismni yozish"],"a":0,"e":"Muallifni aniqlash imkoniyati minimal bo‘lishi kerak."},
+   {"q":"Kodlovchilar orasidagi kelishuv nima uchun hisoblanadi?","o":["Kodlashning subyektiv emas, izchil ekanini tekshirish uchun","Ma’lumotni ko‘paytirish uchun","Botlarni topish uchun","Reklamani olib tashlash uchun"],"a":0,"e":"Ikki kodlovchi bir xil natija bersa, kodlash qo‘llanmasi aniq."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Internet va ijtimoiy tarmoqlar sotsiologik axborot manbai sifatida qanday xususiyatlarga ega?</summary><p>Katta hajm, real vaqt, tabiiy nutq («topilgan» ma’lumot), raqamli iz, multimodallik (matn, rasm, video), tarmoq tuzilmasi; ammo tartibsizlik, demografik belgilarning yo‘qligi va siljigan auditoriya.</p></details>
+    <details class="qa"><summary>«Loyihalangan» va «topilgan» ma’lumot qanday farqlanadi?</summary><p>Loyihalangan — tadqiqotchi savoli bilan yaratiladi (anketa); topilgan — foydalanuvchilar o‘z ixtiyori bilan yaratgan va tadqiqotchi keyin yig‘adigan ma’lumot.</p></details>
+    <details class="qa"><summary>Onlayn ma’lumotlarning qanday turlarini bilasiz?</summary><p>Kontent, o‘zaro ta’sir (reaksiyalar), tarmoq (obunalar, aloqalar), metama’lumot (vaqt, til, joy), qidiruv statistikasi, ochiq davlat ma’lumotlari.</p></details>
+    <details class="qa"><summary>Onlayn ma’lumot yig‘ish bosqichlarini sanang.</summary><p>Savolni aniqlash → manba tanlash → tanlash qoidalari (davr, kalit so‘z) → yig‘ish → tozalash → kodlash.</p></details>
+    <details class="qa"><summary>Qanday yig‘ish usullari bor va ularning cheklovlari qanday?</summary><p>Qo‘lda (sekin), platforma eksporti (faqat a’zolik bilan), API (ro‘yxatdan o‘tish, limit), skreyping (sayt qoidalari), Google Trends (nisbiy indeks), netnografiya (subyektivlik), onlayn so‘rov (faqat internet foydalanuvchilari).</p></details>
+    <details class="qa"><summary>Yig‘ilgan ma’lumot dastlab qanday baholanadi?</summary><p>Mosligi, to‘liqligi, takrorlar, bot va spam, kontekst (kinoya, emoji), hujjatlashtirilganligi tekshiriladi.</p></details>
+    <details class="qa"><summary>Ijtimoiy tarmoq ma’lumotlari nima uchun reprezentativ emas?</summary><p>Platforma auditoriyasi yosh, ta’lim, hudud bo‘yicha aholidan farq qiladi; kontentni faol ozchilik yaratadi; algoritmlar ko‘rinishni o‘zgartiradi.</p></details>
+    <details class="qa"><summary>Tortish (weighting) nima va uning cheklovi qanday?</summary><p>Tanlanmadagi guruhlar javobiga bosh to‘plamdagi ulushiga mos og‘irlik berish; faqat hisobga olingan belgilar bo‘yicha tuzatadi va kichik guruhlarda tasodifiy xatoni oshiradi.</p></details>
+    <details class="qa"><summary>Onlayn tadqiqotning asosiy etik tamoyillari qaysilar?</summary><p>Zarar yetkazmaslik, anonimlashtirish, kutilgan maxfiylikni hurmat qilish, zaif guruhlarga ehtiyotkorlik, platforma qoidalariga rioya, ma’lumot xavfsizligi, shaffoflik.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Raqamli sotsiologik tadqiqot metodlari va onlayn ma’lumot yig‘ish»</b> (12 soat).</p>
+  <ol class="num-list">
+    <li>Variantingiz bo‘yicha tanlash protokolini yozing: savol, manba (kamida 2 ta ochiq kanal yoki sahifa), davr, kalit so‘zlar, kiritish/chiqarish mezonlari.</li>
+    <li>Kamida 20 ta post (yoki 50 ta izoh) yig‘ib, Google Sheets’da kodlash varag‘i tuzing: sana, manba, matn (anonimlashtirilgan), mavzu, ohang, reaksiyalar soni.</li>
+    <li>Tozalash natijasini yozing: nechta reklama, takror, bot/spam olib tashlandi.</li>
+    <li>Ohang taqsimotini diagrammada ko‘rsating va reprezentativlik cheklovlari haqida 3–4 gap yozing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Shahar jamoat transporti haqidagi muhokamalar.","Talabalarning stipendiya va TTJ (yotoqxona) haqidagi fikrlari.","Bozor narxlari va oziq-ovqat qimmatchiligi muhokamasi.","Kommunal xizmatlar (gaz, elektr) bo‘yicha shikoyatlar.","Mahalla obodonchiligi va ko‘kalamzorlashtirish.","Yoshlar bandligi va ish qidirish haqidagi postlar.","Onlayn ta’lim va masofaviy kurslar haqidagi sharhlar.","Uzum yoki boshqa marketpleys xizmatlari haqidagi sharhlar.","Sog‘liqni saqlash muassasalari xizmatidan qoniqish.","To‘y xarajatlari va an’analar haqidagi muhokamalar.","Ekologiya: havo sifati va daraxt kesish masalalari.","Sport tadbirlari va futbol muxlislari kayfiyati."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Tanlash protokoli aniq va to‘liq</td><td>1</td></tr>
+    <tr><td>Kodlash varag‘i to‘g‘ri tuzilgan, ma’lumot anonimlashtirilgan</td><td>2</td></tr>
+    <tr><td>Tozalash bosqichi hujjatlashtirilgan, diagramma to‘g‘ri</td><td>1</td></tr>
+    <tr><td>Reprezentativlik va etik cheklovlar asosli muhokama qilingan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Tirik arxiv</b>Ijtimoiy tarmoqlar — jamoatchilik fikrining real vaqtdagi «topilgan» ma’lumoti.</div>
+    <div><b>Raqamli iz</b>Ochiq, agregat va yopiq izlar; tadqiqotchiga faqat bir qismi ochiq.</div>
+    <div><b>Besh tur</b>Kontent, o‘zaro ta’sir, tarmoq, metama’lumot, qidiruv statistikasi.</div>
+    <div><b>Protokol</b>Savol, manba, davr, kalit so‘zlar, kiritish/chiqarish mezonlari oldindan.</div>
+    <div><b>Tozalash</b>Reklama, takror, bot va spam ajratiladi va hujjatlashtiriladi.</div>
+    <div><b>Kodlash</b>Qo‘llanma + kelishuv: xolislik kafolati.</div>
+    <div><b>Reprezentativlik</b>Platforma auditoriyasi ≠ aholi; «kim jim?» deb so‘rang.</div>
+    <div><b>Etika</b>Ochiq — rozilik emas; anonimlashtiring, zarar yetkazmang.</div>
+  </div>
+</section>

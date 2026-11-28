@@ -1,0 +1,218 @@
+ jonli elektron jadvalda sinab ko‘rasiz.",
+ "goals": [
+ "formula va funksiyaning tuzilishini (=, operatorlar, havolalar, argumentlar) tushuntirib, to‘g‘ri yoza olasiz",
+ "nisbiy, mutlaq va aralash havolalarni farqlab, formulani nusxalashda $ belgisidan o‘rinli foydalana olasiz",
+ "SUM, AVERAGE, MIN, MAX, COUNT, COUNTA, MEDIAN funksiyalari bilan respondentlar ma’lumotlarini hisoblay olasiz",
+ "COUNTIF, COUNTIFS, AVERAGEIF va SUMIF yordamida guruhlar bo‘yicha hisob-kitob qila olasiz",
+ "IF, AND, OR, IFERROR bilan ma’lumotlarni qayta kodlash va tekshirish formulalarini tuza olasiz",
+ "avtoto‘ldirish, «aqlli jadval» va umumlashtiruvchi jadval orqali natijalarni avtomatik yig‘a olasiz",
+ "#DIV/0!, #NAME?, #VALUE! kabi xatolarning sababini topib tuzata olasiz"
+ ],
+ "z": "Bir formula — ming hisob",
+ "pyto": "Bugun jadvaldagi har bir katak sizning «kalkulyatoringiz». Formula satriga yozing, Enter bosing — natija darhol chiqadi. Xato chiqsa qo‘rqmang: men uning sababini pastda aytib beraman."
+}
+-->
+ Nega sotsiolog kalkulyatordan voz kechdi? 
+Tasavvur qiling: «Yoshlarning bo‘sh vaqti» so‘rovnomasiga 500 kishi javob berdi. Har bir anketa — 20 ta savol. Jami 10 000 ta javob . Kalkulyatorda o‘rtacha yoshni hisoblash uchun 500 ta sonni qo‘lda terish kerak, bitta xato bosilsa — hammasi qaytadan. Excel’da esa bitta =AVERAGE(C2:C501) yetadi. Ertaga yana 100 ta anketa kelsa? Formula o‘zi qayta hisoblaydi. Formulalar — sotsiologning eng sodiq yordamchisi: ular charchamaydi, adashmaydi va yuz marta takrorlansa ham bir xil natija beradi.
+Tayanch iboralar
+Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.
+Excel formulalari va funksiyalarining tuzilishi hamda ulardan hisob-kitoblarda foydalanish tamoyillari
+6-ma’ruzada so‘rovnoma natijalarini jadvalga to‘g‘ri joylashni o‘rgandik: har bir satr — bitta respondent, har bir ustun — bitta o‘zgaruvchi . Endi shu jadval «gapirishi» kerak. Buning kaliti — formula.
+ Ta’rif 
+ Formula — katakka yoziladigan, = belgisi bilan boshlanadigan va qiymatlar, katak havolalari, operatorlar hamda funksiyalardan tashkil topgan hisoblash ifodasi. Funksiya — oldindan dasturlangan formula bo‘lib, u nom va qavs ichidagi argumentlardan iborat: =NOM(argument1; argument2; …) .
+ [svg]
+ 7.1-rasm. Formula anatomiyasi: «respondentlarning ijtimoiy tarmoqdagi o‘rtacha kunlik vaqtini 1 xonagacha yaxlitlab ko‘rsat»
+Operatorlar va ularning bajarilish tartibi
+Formulada amallar matematikadagi kabi ustuvorlik tartibida bajariladi. Shubha bo‘lsa — qavs qo‘ying: qavs ichidagi amal har doim birinchi.
+7.1-jadval. Excel operatorlari (ustuvorlik bo‘yicha yuqoridan pastga)
+ Operator Ma’nosi Sotsiologik misol 
+ : ; diapazon va argumentlarni ajratish =SUM(E2:E13) 
+ - (unar) manfiy ishora =-C2 
+ % foiz (100 ga bo‘lish) =500*12% → 60 respondent 
+ ^ darajaga ko‘tarish =(E2-E15)^2 — o‘rtachadan chetlanish kvadrati 
+ * / ko‘paytirish, bo‘lish =B18/B20 — ulush 
+ + - qo‘shish, ayirish =C3-C2 — ikki yil farqi 
+ & matnlarni ulash =B2&", "&C2&" yosh" → «Ayol, 19 yosh» 
+ = <> < > <= >= taqqoslash (TRUE/FALSE) =E2>=4 → «faol foydalanuvchimi?» 
+ Diqqat: ; yoki , 
+Kompyuterning mintaqaviy sozlamasi o‘zbek yoki rus tilida bo‘lsa, Excel argumentlarni nuqtali vergul bilan ajratadi va kasrni vergul bilan yozadi: =ROUND(4,35;1) . Ingliz sozlamasida — =ROUND(4.35,1) . Bu darslikdagi simulyator ikkala ajratuvchini ham qabul qiladi, kasrni esa nuqta bilan yozing.
+Havolalar: formula nusxalanganda nima bo‘ladi?
+Formulaning kuchi shundaki, uni bir marta yozib, yuzlab qatorga nusxalash mumkin. Bunda Excel havolalarni avtomatik surib boradi. Bu xususiyat nisbiy havola deyiladi. Ba’zan esa havola joyida «qotib» turishi kerak — masalan, har bir guruh sonini jami respondentlar soniga bo‘lganda. Buning uchun $ belgisi ishlatiladi.
+7.2-jadval. Havola turlari (formula B2 dan C3 ga, ya’ni 1 qator pastga va 1 ustun o‘ngga ko‘chirilganda)
+ Turi Yozilishi Ko‘chirilgandan keyin Qachon kerak? 
+ Nisbiy =A1 =B2 har bir respondent uchun bir xil hisob (qatorma-qator) 
+ Mutlaq =$A$1 =$A$1 jami son, o‘rtacha, kurs — bitta «tayanch» katak 
+ Aralash (ustun qotgan) =$A1 =$A2 ustun doim bir xil, qator o‘zgaradi 
+ Aralash (qator qotgan) =A$1 =B$1 sarlavha qatoriga murojaat (kesishma jadvallarda) 
+Quyidagi «havola laboratoriyasi»da formula B2 katakda yozilgan va A1 ga murojaat qiladi. Havola turini tanlang, so‘ng to‘rdagi istalgan katakni bosing: formula o‘sha katakka nusxalansa qanday ko‘rinishga kelishini va qaysi katakka «qarashini» ko‘rasiz.
+🔗 Havola laboratoriyasi
+ =A1 (nisbiy) 
+ =$A$1 (mutlaq) 
+ =$A1 (aralash) 
+ =A$1 (aralash) 
+Ko‘k katak — asl formula (B2). To‘rdagi istalgan katakni bosing.
+ Maslahat: F4 tugmasi 
+Formula satrida havola ustida turib F4 ni bossangiz, Excel uni navbat bilan o‘zgartiradi: A1 → $A$1 → A$1 → $A1 → A1 . Dollarni qo‘lda terishdan ko‘ra tezroq va xatosiz.
+Funksiyalar: nom, qavs, argumentlar
+Excel’da 400 dan ortiq funksiya bor, lekin sotsiolog kundalik ishda 15–20 tasidan foydalanadi. Ular toifalarga bo‘linadi: matematik (SUM, ROUND), statistik (AVERAGE, MEDIAN, COUNT, COUNTIF), mantiqiy (IF, AND, OR), matn (LEN, CONCAT), qidiruv (VLOOKUP, XLOOKUP). Excel interfeysi rus tilida bo‘lsa, funksiya nomlari ham ruscha bo‘ladi — buni bilish kutubxonadagi ruscha qo‘llanmalarni o‘qishda ham asqotadi.
+7.3-jadval. Eng ko‘p ishlatiladigan funksiyalar: inglizcha va ruscha nomlari
+ Inglizcha Ruscha Nima qiladi 
+ SUM СУММ yig‘indi 
+ AVERAGE СРЗНАЧ o‘rtacha arifmetik 
+ MIN / MAX МИН / МАКС eng kichik / eng katta qiymat 
+ COUNT / COUNTA СЧЁТ / СЧЁТЗ sonli kataklar / bo‘sh bo‘lmagan kataklar soni 
+ COUNTIF СЧЁТЕСЛИ shartga mos kataklar soni 
+ AVERAGEIF СРЗНАЧЕСЛИ shartga mos qatorlar o‘rtachasi 
+ IF ЕСЛИ shartga ko‘ra ikki natijadan birini tanlash 
+ ROUND ОКРУГЛ yaxlitlash 
+Jonli elektron jadval: o‘zingiz sinab ko‘ring
+Quyida — haqiqiy Excel kabi ishlaydigan mini-jadval. Unda «Mahalla yoshlarining bo‘sh vaqti» so‘rovnomasidan 8 ta respondent javobi bor: jinsi, yoshi, hududi, oyiga o‘qigan kitoblari soni, ijtimoiy tarmoqdagi kunlik soati va ishlash-ishlamasligi. Katakni bosing, formula satriga yozing va Enter bosing. Formula yozayotganda katakni bossangiz, uning manzili formulaga qo‘shiladi (Shift + bosish — diapazon). Kul rang kataklar — xom ma’lumot, ular himoyalangan.
+📊 Excel-simulyator: «Mahalla yoshlarining bo‘sh vaqti»
+Sotsiologik ma’lumotlar ustida matematik, statistik va mantiqiy amallarni bajarish usullari
+Sotsiologik ma’lumotlar bilan uch turdagi amal bajariladi: matematik (qo‘shish, ulush, foiz, o‘zgarish), statistik (o‘rtacha, mediana, eng katta-kichik, sanash) va mantiqiy (shartga ko‘ra ajratish, qayta kodlash, tekshirish). Har biri uchun Excel’da tayyor vositalar bor.
+Matematik amallar: ulush, foiz va o‘zgarish
+Sotsiologiyada «xom» sonlardan ko‘ra nisbiy ko‘rsatkichlar muhimroq. «120 kishi rozi» — ko‘p yoki ozligini bilmaymiz. «So‘ralganlarning 60 foizi rozi» — darhol tushunarli. Shuning uchun eng ko‘p ishlatiladigan formulalar — ulush va foiz.
+7.4-jadval. Sotsiologiyadagi asosiy matematik formulalar
+ Ko‘rsatkich Formula (Excel) Misol 
+ Ulush =qism/jami 120/200 = 0,6 
+ Foiz =qism/jami*100 yoki ulush + «%» format 120/200*100 = 60% 
+ Mutlaq o‘zgarish =yangi-eski 2025-yil 48%, 2026-yil 55% → +7 foiz punkti 
+ Nisbiy o‘zgarish (o‘sish sur’ati) =(yangi-eski)/eski*100 (55−48)/48*100 ≈ 14,6% ga oshdi 
+ Haftalik/yillik qiymat =E2*7 kuniga 3 soat → haftasiga 21 soat 
+ Foiz punkti va foiz 
+Ko‘rsatkich 48% dan 55% ga o‘tsa, u 7 foiz punktga oshgan, lekin 14,6 foizga oshgan. Jurnalistlar ham, talabalar ham bu ikkisini ko‘p chalkashtiradi. Hisobotda qaysi birini nazarda tutayotganingizni aniq yozing.
+Statistik funksiyalar
+Bu funksiyalar diapazondagi sonlarni bitta ko‘rsatkichga «siqadi». Muhim jihat: SUM , AVERAGE , COUNT diapazondagi matn va bo‘sh kataklarni hisobga olmaydi . Shuning uchun respondent javob bermagan bo‘lsa, katakni bo‘sh qoldiring — 0 yozmang, aks holda o‘rtacha pasayib ketadi.
+7.5-jadval. Statistik funksiyalar va ular javob beradigan savollar
+ Funksiya Sotsiolog savoli Formula 
+ AVERAGE Respondentlar o‘rtacha necha yoshda? =AVERAGE(C2:C501) 
+ MEDIAN Daromadning «o‘rtadagi» qiymati qancha? (o‘ta boylar ta’sirisiz) =MEDIAN(H2:H501) 
+ MODE.SNGL Qaysi baho eng ko‘p tanlangan? =MODE.SNGL(F2:F501) 
+ MIN , MAX Eng yosh va eng keksa respondent? =MAX(C2:C501)-MIN(C2:C501) — yosh oralig‘i 
+ COUNT Nechta respondent yoshini ko‘rsatgan? =COUNT(C2:C501) 
+ COUNTA Jami nechta anketa bor? =COUNTA(A2:A501) 
+ COUNTBLANK Nechta savol javobsiz qolgan? =COUNTBLANK(F2:F501) 
+ STDEV.S Javoblar o‘rtacha atrofida qanchalik tarqoq? =STDEV.S(E2:E501) 
+Shartli statistik funksiyalar — sotsiologning «guruhlash quroli»
+Sotsiologiyani eng ko‘p qiziqtiradigan savol — guruhlar o‘rtasidagi farq : erkak va ayollar, shahar va qishloq, talaba va ishlovchilar. Buning uchun shartli funksiyalar bor:
+Sanash
+ =COUNTIF(B2:B501;"Ayol") — nechta ayol? =COUNTIF(E2:E501;">=4") — nechtasi kuniga 4 soat va undan ko‘p? =COUNTIFS(B2:B501;"Ayol";D2:D501;"Qishloq") — qishloqdagi ayollar soni (ikki shart birga).
+O‘rtacha va yig‘indi
+ =AVERAGEIF(D2:D501;"Shahar";E2:E501) — shahar yoshlarining o‘rtacha soati. =SUMIF(G2:G501;"Ha";E2:E501) — ishlaydiganlarning jami soati. =AVERAGEIFS(E2:E501;B2:B501;"Ayol";D2:D501;"Shahar") — bir nechta shart.
+7.6-jadval. Shart (kriteriy) yozish qoidalari
+ Shart Ma’nosi 
+ "Ayol" aynan «Ayol» (katta-kichik harf farqlanmaydi) 
+ ">=18" 18 va undan katta 
+ "<>Ha" «Ha» dan boshqa hammasi 
+ "Tosh*" «Tosh» bilan boshlanadigan: Toshkent, Toshloq… 
+ ">="&J2 J2 katakdagi qiymatdan katta yoki teng (shart katakdan olinadi) 
+Mantiqiy funksiyalar: IF, AND, OR, IFERROR
+ IF — Excel’ning «agar» so‘zi: =IF(shart; rost_bo‘lsa; yolg‘on_bo‘lsa) . Sotsiologiyada u asosan qayta kodlash uchun ishlatiladi: sonli yoshni yosh guruhiga, 1–5 baholarni «qoniqadi/qoniqmaydi» toifasiga aylantirish. Bir nechta guruh bo‘lsa, IF ichiga yana IF yoziladi (ichma-ich IF). Slayderni suring va formula qaysi tarmoq bo‘yicha ishlayotganini kuzating.
+🧭 Ichma-ich IF: yosh guruhiga qayta kodlash
+C2 (yosh) = 22 
+«Yoshlar» guruhi O‘zbekiston qonunchiligidagi ta’rifga mos: 14 yoshga to‘lgan va 30 yoshdan oshmagan shaxslar.
+E’tibor bering: Excel shartlarni chapdan o‘ngga tekshiradi va birinchi rost shartda to‘xtaydi. Shuning uchun C2<=30 shartida «14 dan katta» deb yozish shart emas — 14 dan kichiklar oldingi shartda «ushlanib» qolgan. Excel 2019 va 365 da ichma-ich IF o‘rniga IFS funksiyasi ham bor: =IFS(C2<14;"Bola";C2<=30;"Yoshlar";C2<60;"O‘rta yosh";TRUE;"Keksa") .
+7.7-jadval. Mantiqiy funksiyalarning sotsiologik qo‘llanishi
+ Vazifa Formula 
+ Qoniqish bahosini ikki toifaga ajratish =IF(F2>=4;"Qoniqadi";"Qoniqmaydi") 
+ Maqsadli guruhni belgilash (ikki shart ham) =IF(AND(C2>=14;C2<=30;D2="Qishloq");"Ha";"Yo‘q") 
+ Kamida bitta shart: «xavf guruhi» =IF(OR(E2>=6;G2="Yo‘q");"E’tibor";"") 
+ Ma’lumot sifatini tekshirish (1–5 shkala) =IF(OR(F2<1;F2>5);"XATO";"OK") 
+ Nolga bo‘lish xatosini yashirish =IFERROR(B5/B10;"—") 
+Formulalar yordamida ma’lumotlarni avtomatik qayta ishlash va natijalarni umumlashtirish imkoniyatlari
+Formulalarning eng katta afzalligi — avtomatlashtirish . Bir marta to‘g‘ri tuzilgan hisob-kitob tizimi yangi anketalar qo‘shilsa, xato tuzatilsa yoki butunlay yangi so‘rovnoma o‘tkazilsa ham qayta ishlatiladi. Sotsiolog uchun bu — tayyor «tahlil shabloni».
+⬇
+Avtoto‘ldirish
+Katakning pastki o‘ng burchagidagi kichik kvadratni (to‘ldirish markeri) pastga torting yoki ikki marta bosing — formula barcha respondentlarga nusxalanadi. Ctrl+D — yuqoridagi katakni pastga nusxalash.
+▦
+«Aqlli» jadval
+Ma’lumotni belgilab Ctrl+T bosing. Yangi qator qo‘shilsa, formulalar o‘zi kengayadi, ustunlarga nom bilan murojaat qilasiz: =AVERAGE(Jadval1[Yosh]) .
+∑
+Umumlashtiruvchi jadval
+Alohida varaqda COUNTIF va foiz formulalari bilan «xulosa jadvali» tuziladi; xom ma’lumot o‘zgarsa, xulosa ham o‘zgaradi.
+Qayta kodlash (recoding) — ustun qo‘shish orqali
+Anketada yosh son ko‘rinishida so‘raladi, hisobotda esa yosh guruhlari kerak. Xom ustunni o‘zgartirmasdan, yoniga yangi ustun qo‘shib, IF formulasini barcha qatorlarga to‘ldirasiz. Qoida: xom ma’lumot hech qachon o‘chirilmaydi va ustidan yozilmaydi — barcha hosilaviy ko‘rsatkichlar yangi ustunlarda.
+Umumlashtiruvchi (xulosa) jadval
+Tasavvur qiling, «Asosiy axborot manbangiz qaysi?» savoliga 500 ta javob bor. Xulosa jadvali quyidagicha tuziladi: birinchi ustunda variantlar, ikkinchida COUNTIF , uchinchida foiz. Foiz formulasida jami son mutlaq havola bilan yoziladi, aks holda nusxalashda «sirpanib» ketadi.
+7.8-jadval. Xulosa jadvali namunasi (manba ustuni — D)
+ J K (soni) L (foiz) 
+ 2 Telegram =COUNTIF($D$2:$D$501;J2) =K2/$K$6*100 
+ 3 Televizor =COUNTIF($D$2:$D$501;J3) =K3/$K$6*100 
+ 4 Instagram =COUNTIF($D$2:$D$501;J4) =K4/$K$6*100 
+ 5 Boshqa =COUNTIF($D$2:$D$501;J5) =K5/$K$6*100 
+ 6 Jami =SUM(K2:K5) =SUM(L2:L5) → 100 
+ O‘z-o‘zini tekshirish 
+Xulosa jadvalida doim «nazorat yig‘indisi» bo‘lsin: guruhlar soni yig‘indisi jami anketalar soniga, foizlar yig‘indisi 100 ga teng bo‘lishi kerak. Teng bo‘lmasa — qaysidir javob boshqacha yozilgan (masalan, «telegram» va «Telegram » oxirida bo‘sh joy bilan).
+Avtomatlashtirishning boshqa vositalari
+7.9-jadval. Ma’lumotni avtomatik qayta ishlash vositalari
+ Vosita Qayerda Sotsiologik foydasi 
+ Shartli formatlash Home → Conditional Formatting 4 soatdan ko‘p o‘tiradiganlarni qizil rangda ko‘rsatish; xato qiymatlarni topish 
+ Ma’lumotlarni tekshirish Data → Data Validation qoniqish ustuniga faqat 1–5 kiritilishiga ruxsat berish, ochiladigan ro‘yxat 
+ Nomlangan diapazon Formulas → Define Name =AVERAGE(Yosh) — formula o‘qilishi oson 
+ Svodka jadval (PivotTable) Insert → PivotTable jins × hudud kesimida sanash va o‘rtachalar — formulasiz, sichqoncha bilan (keyingi darslarda) 
+ Avtoto‘ldirish va Flash Fill Ctrl+D, Ctrl+E formulani nusxalash; «Familiya Ism» dan ismni ajratish 
+ Bilasizmi? 
+Google Sheets va LibreOffice Calc’da ham aynan shu funksiyalar ishlaydi: SUM , AVERAGE , COUNTIF , IF . Shuning uchun Excel’da o‘rgangan ko‘nikma 13-ma’ruzadagi Google Sheets’da ham, statistik dasturlarda ham (9-ma’ruza) asqotadi. Keyingi — 8-ma’ruzada bu funksiyalar yordamida sotsiologik statistik tahlil ning asosiy ko‘rsatkichlarini hisoblaymiz.
+Ko‘p uchraydigan xatolar
+ Katakda Sababi Tuzatish 
+ #DIV/0! nolga yoki bo‘sh katakka bo‘lish (jami hali hisoblanmagan) maxrajni tekshiring; =IFERROR(K2/K6;"—") 
+ #NAME? funksiya nomi xato ( AVARAGE ) yoki matn qo‘shtirnoqsiz ( =COUNTIF(B2:B9;Ayol) ) nomni tuzating, matnni "Ayol" deb yozing 
+ #VALUE! matn bilan arifmetik amal: ="Ayol"+1 sonli ustunda matn yo‘qligini tekshiring 
+ #REF! havola qilingan ustun/qator o‘chirilgan formulani qayta yozing yoki o‘chirishni bekor qiling (Ctrl+Z) 
+ ###### xato emas: ustun natijani sig‘dirmayapti ustunni kengaytiring 
+ Aylanma havola formula o‘zi turgan katakni ham yig‘yapti: E10 da =SUM(E2:E10) diapazonni E9 gacha qisqartiring 
+ Natija noto‘g‘ri, lekin xato yo‘q foizda $ unutilgan; sonlar matn sifatida saqlangan (chapga tekislangan) $ qo‘ying; matnni songa aylantiring 
+Mustahkamlash
+// 1 DAQIQADA ESLAB QOLING
+Formula doim = bilan boshlanadi; funksiya: =NOM(arg1; arg2) .
+Amallar tartibi: qavs → % → ^ → * / → + − → & → taqqoslash.
+ A1 — nisbiy (suriladi), $A$1 — mutlaq (qotadi), $A1 / A$1 — aralash; F4 — tez almashtirish.
+Statistik: AVERAGE, MEDIAN, MIN, MAX, COUNT (sonlar), COUNTA (bo‘sh emas).
+Guruhlar: COUNTIF(S), AVERAGEIF(S), SUMIF; mantiq: IF, AND, OR, IFERROR.
+Xom ma’lumot o‘zgartirilmaydi — hosilaviy ko‘rsatkichlar yangi ustunda.
+ 🏛 Hokimiyat so‘rovi «Yoshlar daftari»ga kiritilganlarning hududlar bo‘yicha soni — COUNTIF, ulushi — mutlaq havolali foiz formulasi.
+ 🎓 Dekanat Guruh bo‘yicha o‘rtacha GPA — AVERAGEIF, stipendiyaga loyiqlar — IF(AND(…)).
+ 🛒 Uzum, Click Mijozlar so‘rovidagi «5 yulduz» ulushi — COUNTIF/COUNTA; bu ko‘rsatkich kompaniya hisobotlarida har oy kuzatiladi.
+Yakuniy test
+Nazorat savollari
+Formula va funksiyaning farqi nimada?
+Formula — = bilan boshlanadigan har qanday hisoblash ifodasi ( =C2*7 ). Funksiya — Excel’ga o‘rnatilgan, nomi va argumentlari bor tayyor formula ( =AVERAGE(C2:C9) ). Funksiya formula ichida ishlatiladi.
+Excel’da amallar qanday tartibda bajariladi?
+Qavs ichidagi amallar; manfiy ishora; foiz; daraja; ko‘paytirish va bo‘lish; qo‘shish va ayirish; matn ulash (&); taqqoslash.
+Nisbiy, mutlaq va aralash havolalarni misol bilan tushuntiring.
+Nisbiy ( C2 ) nusxalanganda suriladi; mutlaq ( $C$2 ) o‘zgarmaydi; aralash ( $C2 yoki C$2 ) — faqat qator yoki faqat ustun o‘zgaradi. Foiz hisoblashda jami turgan katak mutlaq havola bilan yoziladi.
+COUNT, COUNTA va COUNTIF ning farqi nimada?
+COUNT — faqat sonli kataklar; COUNTA — bo‘sh bo‘lmagan barcha kataklar; COUNTIF — berilgan shartga mos kataklar soni.
+Nima uchun javob bermagan respondent uchun 0 yozib bo‘lmaydi?
+0 — haqiqiy qiymat sifatida AVERAGE, MIN kabi funksiyalarga kiradi va natijani buzadi. Bo‘sh katak esa hisobga olinmaydi (yoki maxsus kod bilan belgilanib, tahlilda chiqarib tashlanadi).
+Qayta kodlash nima va u IF bilan qanday bajariladi?
+Mavjud o‘zgaruvchi qiymatlarini yangi toifalarga aylantirish: =IF(C2<=30;"Yoshlar";"Katta") . U yangi ustunga yoziladi va barcha qatorlarga to‘ldiriladi.
+AND va OR funksiyalari qachon ishlatiladi?
+AND — barcha shartlar rost bo‘lishi kerak bo‘lganda (qishloqda yashovchi yoshlar), OR — kamida bittasi yetarli bo‘lganda (xato qiymat: 1 dan kichik yoki 5 dan katta).
+Xulosa jadvalidagi «nazorat yig‘indisi» nima uchun kerak?
+Guruhlar soni yig‘indisi jami anketalar soniga, foizlar yig‘indisi 100 ga tengligini tekshirish xato yozilgan yoki tushib qolgan javoblarni aniqlashga yordam beradi.
+#DIV/0! va #VALUE! xatolari qachon chiqadi?
+#DIV/0! — nolga yoki bo‘sh katakka bo‘lishda; #VALUE! — matnli qiymat bilan arifmetik amal bajarilganda.
+Formulalar sotsiologik tadqiqotni qanday avtomatlashtiradi?
+Bir marta tuzilgan formulalar tizimi yangi anketalar qo‘shilganda, xatolar tuzatilganda yoki keyingi to‘lqin so‘rovida natijalarni qo‘lda hisoblamasdan avtomatik qayta hisoblaydi; bu vaqtni tejaydi va inson xatosini kamaytiradi.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Raqamli ma’lumotlarni qayta ishlash, Big Data va hisoblash sotsiologiyasi» (12 soat). Bu darsga oid qismi — formulalar yordamida ma’lumotlarni avtomatik qayta ishlash. Katta ma’lumotlar (Big Data) bilan ishlash ham aynan shu tamoyilga tayanadi: qo‘lda emas, qoida (formula, algoritm) bilan hisoblash.
+Variantingiz bo‘yicha kamida 15 respondent va 5 ta o‘zgaruvchi dan iborat jadval tuzing (ma’lumotni guruhdoshlaringizdan so‘rab yig‘ing yoki o‘zingiz shartli ravishda to‘ldiring).
+Kamida 8 xil funksiya ishlating: SUM, AVERAGE, MEDIAN, MIN/MAX, COUNTIF, COUNTIFS, AVERAGEIF, IF (yoki IFS).
+Bitta o‘zgaruvchini IF bilan qayta kodlang va mutlaq havolali foizlar bilan xulosa jadvali tuzing (nazorat yig‘indisi bilan).
+«Big Data va hisoblash sotsiologiyasi» mavzusida 1 sahifalik esse yozing: formulalar bilan avtomatlashtirish va katta ma’lumotlarni algoritmik tahlil qilish o‘rtasidagi o‘xshashlik nimada?
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Jadval to‘g‘ri tuzilgan (satr — respondent, ustun — o‘zgaruvchi), kamida 15×5 1 
+ Kamida 8 xil funksiya to‘g‘ri ishlatilgan, natijalar xatosiz 2 
+ Qayta kodlash (IF) va mutlaq havolali xulosa jadvali, nazorat yig‘indisi bor 1 
+ Esse: mavzu ochilgan, o‘z misollari bilan 1 
+Xulosa
+ = bilan boshlang Formula: qiymatlar, havolalar, operatorlar va funksiyalar; natija avtomatik qayta hisoblanadi.
+ Amallar tartibi Qavs → % → ^ → * / → + − → & → taqqoslash.
+ $ — qotirish Nisbiy havola suriladi, mutlaq qotadi; foizda jami doim $K$6.
+ Statistik funksiyalar AVERAGE, MEDIAN, MIN, MAX, COUNT, COUNTA — bo‘sh va matnli kataklar hisobga olinmaydi.
+ Guruhlar COUNTIF(S), AVERAGEIF(S), SUMIF — erkak/ayol, shahar/qishloq kesimida tahlil.
+ Mantiq IF bilan qayta kodlash, AND/OR bilan murakkab shart, IFERROR bilan xatoni yashirish.
+ Avtomatlashtirish Avtoto‘ldirish, Ctrl+T, xulosa jadvali — bir marta tuzib, ko‘p marta foydalaning.
+ Xatolar — maslahatchi #DIV/0!, #NAME?, #VALUE! sababini ko‘rsatadi; nazorat yig‘indisi yashirin xatoni ushlaydi.

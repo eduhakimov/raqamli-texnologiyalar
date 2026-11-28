@@ -1,0 +1,210 @@
+ SI’ga aniq topshiriq (prompt) yozish , uning natijasini asl ma’lumot bilan solishtirib xatolarini ushlash va respondent maxfiyligini saqlagan holda ishlash. Prompt-trenajor, tekshiruv stoli, maxfiylik filtri va Python’dagi moslik kalkulyatori sizni kutmoqda.",
+ "goals": [
+ "sotsiologik matn yoki jadvalni tahlil qilish uchun rol, kontekst, vazifa, ma’lumot, format va cheklovlarni o‘z ichiga olgan aniq prompt tuza olasiz",
+ "SI natijasidagi raqam, foiz va xulosalarni dastlabki ma’lumot bilan solishtirib, xato va cheklovlarni aniqlay olasiz",
+ "SI kodlashi va inson kodlashi o‘rtasidagi moslik darajasini hisoblay olasiz",
+ "matndan shaxsiy va bilvosita identifikatorlarni olib tashlab, ma’lumotni SI’ga yuborishga tayyorlay olasiz",
+ "SI’dan foydalanishni hisobotda akademik halollik talablariga mos ravishda oshkor qila olasiz"
+ ],
+ "z": "So‘ra aniq — tekshir qattiq",
+ "pyto": "Amaliyot qoidasi: SI’ga xuddi yangi stajyorga topshiriq bergandek yozing . U sizning tadqiqotingizni, toifalaringizni va «tayyor natija» qanday ko‘rinishini bilmaydi — hammasini aytib bering. Keyin esa stajyor ishini tekshirgandek tekshiring."
+}
+-->
+ Nega bir xil SI ikki talabaga butunlay har xil sifatdagi javob berdi? 
+Malika ChatGPT’ga shunday yozdi: «Mana izohlar, tahlil qil.» — va umumiy, suvga to‘la ikki abzas oldi. Sardor esa: «Sen sotsiologsan. Quyida TTJ talabalarining 40 ta anonim javobi bor. Ularni 5 ta toifaga ajrat, har toifa sonini va foizini jadvalda ber, javobda yo‘q narsani qo‘shma» — va tayyor jadval oldi. Ammo Sardorning jadvalida ham bitta foiz noto‘g‘ri chiqdi… Bugun siz ham Sardor kabi so‘rashni, ham uning xatosini ushlashni o‘rganasiz.
+Tayanch iboralar
+Nazariy eslatma
+17.1-jadval. SI bilan ishlashning to‘rt qoidasi (18-ma’ruzadan)
+ Qoida Nima uchun Amalda 
+ 1. Anonimlashtir Respondent maxfiyligi — etik va huquqiy talab Ism, telefon, manzil, guruh raqamini olib tashlash 
+ 2. Aniq so‘ra Noaniq prompt → umumiy, foydasiz javob Rol, kontekst, vazifa, format, cheklov 
+ 3. Tekshir Gallyutsinatsiya va hisob xatolari Har bir raqamni jadval bilan solishtirish, namunani qo‘lda kodlash 
+ 4. Oshkor qil Akademik halollik va takrorlanuvchanlik Metodikada vosita, sana, vazifa, tekshiruv usuli 
+Sun’iy intellekt vositalaridan sotsiologik ma’lumotlarni tahlil qilishda foydalanish
+Bugungi mashg‘ulotning yagona «hikoyasi» bor: fakultet talabalar kengashi TTJ (talabalar turar joyi) bo‘yicha onlayn so‘rovnoma o‘tkazdi. Ochiq savol: «TTJ’da yashashdagi eng katta muammo nima?» Siz javoblarni SI yordamida tahlil qilasiz — lekin «sotsiolog» sifatida, ya’ni nazorat bilan.
+🎯 Ish maqsadi
+SI vositasiga sotsiologik ma’lumotni tahlil qilish uchun aniq topshiriq berish, natijani dastlabki ma’lumot bilan solishtirib baholash va butun jarayonda maxfiylik hamda akademik halollik talablariga rioya qilish.
+🧰 Jihozlar va dasturlar
+Internetga ulangan kompyuter yoki smartfon
+Istalgan SI chatbot (ChatGPT, Gemini, Claude, Copilot va h.k.) — ixtiyoriy; bu sahifadagi simulyatorlar ham yetarli
+Excel yoki Google Sheets (natijani tekshirish uchun)
+Shu sahifadagi Python muharriri
+Bajarish tartibi
+Ma’lumotni tayyorlash
+Javoblarni bitta jadvalga yig‘ing, shaxsiy ma’lumotlarni olib tashlang (17.4-mavzu).
+Kodbook tuzish
+Toifalar ro‘yxati va har birining qisqa ta’rifi: Internet , Issiqlik/suv , Shovqin/tartib , Ovqat/oshxona , Boshqa .
+Prompt yozish
+Rol, kontekst, vazifa, ma’lumot, format, cheklov (17.2-mavzu).
+Natijani olish va tekshirish
+SI jadvalini asl ma’lumot bilan solishtirish, 10–20% javobni qo‘lda kodlash, moslikni hisoblash (17.3-mavzu).
+Takomillashtirish
+Moslik past bo‘lsa — ko‘rsatmani aniqlashtirib, qayta so‘rash.
+Hisobot
+Natijalar + metodika + SI’dan foydalanish qaydi.
+Ma’lumotlar to‘plami: «TTJ muammolari» (tasavvuriy, anonimlashtirilgan)
+17.2-jadval. 12 ta ochiq javob va ekspert kodi
+ № Javob Ekspert kodi 
+ 1 Kechqurun Wi-Fi umuman ishlamaydi Internet 
+ 2 Qishda xona sovuq, batareya iliq ham emas Issiqlik/suv 
+ 3 Internet bor, lekin oshxona soat 18:00 da yopiladi Ovqat/oshxona 
+ 4 Koridorda tunda shovqin, uxlab bo‘lmaydi Shovqin/tartib 
+ 5 Dushda issiq suv faqat ertalab bo‘ladi Issiqlik/suv 
+ 6 Internet tezligi dars ko‘rishga yetmaydi Internet 
+ 7 Oshxonada ovqat qimmat Ovqat/oshxona 
+ 8 Xonada 4 kishimiz, o‘qishga joy yo‘q Boshqa 
+ 9 Wi-Fi paroli tez-tez o‘zgaradi, hech kim aytmaydi Internet 
+ 10 Qo‘shnilar kechasi baland gaplashadi Shovqin/tartib 
+ 11 Kir yuvish mashinasi buzilgan Boshqa 
+ 12 Signal yo‘q, mobil internet ham ishlamaydi Internet 
+Ekspert bo‘yicha taqsimot: Internet — 4 (33,3%), Issiqlik/suv — 2 (16,7%), Ovqat/oshxona — 2 (16,7%), Shovqin/tartib — 2 (16,7%), Boshqa — 2 (16,7%). Bu jadval bugun bir necha marta kerak bo‘ladi.
+Hisobot shakli
+Anonimlashtirilgan ma’lumotlar jadvali va kodbook (toifalar ta’rifi bilan)
+Birinchi (oddiy) va yakuniy (takomillashtirilgan) prompt matnlari
+SI natijasi (ekran rasmi yoki matn) va uning tekshiruv jadvali
+Inson va SI kodlashi o‘rtasidagi moslik hisobi (Python yoki Excel)
+Aniqlangan xatolar, cheklovlar va SI’dan foydalanish qaydi (disclosure)
+Sun’iy intellekt vositalariga sotsiologik ma’lumot yoki matnni tahlil qilish uchun aniq topshiriqlar shakllantirish
+SI fikringizni o‘qiy olmaydi. U faqat siz yozgan matnni ko‘radi. Shuning uchun yaxshi prompt — yaxshi texnik topshiriq: kim bo‘lib, nima haqida, nimani, qaysi ma’lumot asosida, qanday shaklda va qanday cheklovlar bilan bajarish kerak.
+17.3-jadval. Prompt formulasi: 6 ta komponent
+ Komponent Savol Misol (TTJ tadqiqoti) 
+ Rol SI kim sifatida ishlasin? «Sen sifat tadqiqotlari bo‘yicha tajribali sotsiologsan.» 
+ Kontekst Tadqiqot nima haqida, kim uchun? «Talabalar kengashi TTJ sharoitini yaxshilash uchun so‘rovnoma o‘tkazdi.» 
+ Vazifa Aniq nima qilish kerak? (fe’l bilan) «Har bir javobni quyidagi 5 toifadan biriga ajrat va sonini hisobla.» 
+ Ma’lumot Nimaga asoslanib? «Javoblar (anonim, 12 ta): 1) …» 
+ Format Natija qanday ko‘rinishda? «Jadval: № | javob | toifa. Oxirida: toifa | soni | foiz.» 
+ Cheklovlar Nima qilmaslik kerak? «Faqat berilgan javoblarga tayan, yangi toifa yaratma, ishonching komil bo‘lmasa “Aniq emas” deb belgila.» 
+Namunaviy topshiriq: yomon promptdan yaxshi promptgacha
+Boshlang‘ich prompt
+ Izohlarni tahlil qil. — rol, toifalar, format yo‘q. SI o‘z toifalarini o‘ylab topadi, foizlar bermaydi yoki taxminiy beradi.
+Vazifani fe’l bilan aniqlashtiring
+«tahlil qil» → « toifalarga ajrat, sana va foizini hisobla ».
+Kodbookni qo‘shing
+5 toifa va har birining ta’rifi: «Internet — Wi-Fi, mobil aloqa, tezlik; Issiqlik/suv — isitish, issiq suv…»
+Formatni belgilang
+Jadval ustunlari va yakuniy taqsimot. Natijani Excel’ga ko‘chirish oson bo‘ladi.
+Cheklov qo‘ying
+«Javobda yo‘q narsani qo‘shma», «Bir nechta muammo bo‘lsa — asosiysini tanla va izohla».
+Sinab ko‘ring va takomillashtiring
+Natija noto‘g‘ri chiqqan javoblarni ko‘rib, kodbookka chegaraviy holat qoidasini qo‘shing: «“Internet bor, lekin…” — lekin’dan keyingi muammo asosiy».
+Prompt-trenajor
+Har bir maydonni to‘ldiring. O‘ng tomonda yig‘ilgan prompt va uning sifat bahosi jonli yangilanadi. 80 va undan yuqori ball to‘plasangiz, SI qanday «javob» berishini ko‘rasiz. Topshiriq 1: kamida 85 ball to‘plang +20 XP 
+🧪 Prompt-trenajor
+ 😴 Yomon misol 🧹 Tozalash 
+ 1. Rol 
+ 2. Kontekst 
+ 3. Vazifa 
+ 4. Ma’lumot 
+ 5. Format 
+ 6. Cheklovlar 
+ Yig‘ilgan prompt 
+ Sifat bahosi: 0 / 100
+SI javobi shu yerda ko‘rinadi.
+Sinov ishlari: avval bashorat qiling
+Mustaqil topshiriqlar (17.2)
+Olingan natijalarni dastlabki ma’lumotlar bilan solishtirish, xatoliklar va cheklovlarni aniqlash
+SI javob berdi — ish endi boshlanadi. Sotsiolog SI natijasiga «ikkinchi kodlovchi»ning ishi kabi qaraydi: uni dastlabki ma’lumot bilan solishtiradi, xatolarni sanaydi va natijadan qanday cheklovlar bilan foydalanish mumkinligini yozadi.
+17.4-jadval. SI natijasini tekshirishning 5 savoli
+ Savol Qanday tekshiriladi 
+ 1. Sonlar yig‘indisi to‘g‘rimi? Toifalar soni jami javoblar soniga teng bo‘lishi kerak (12 = 4+2+2+2+2) 
+ 2. Foizlar to‘g‘ri hisoblanganmi? soni / jami × 100; yig‘indi ≈ 100% (yaxlitlash tufayli 99,9–100,1%) 
+ 3. Har bir javob to‘g‘ri kodlanganmi? Tasodifiy namunani (yoki hammasini, agar oz bo‘lsa) ekspert kodi bilan solishtirish 
+ 4. Xulosalar ma’lumotdan kelib chiqadimi? «ko‘pchilik», «asosiy sabab», «barcha talabalar» kabi so‘zlarni raqamlar bilan tekshirish 
+ 5. Ma’lumotda yo‘q narsa qo‘shilganmi? Yangi raqam, manba, sabab yoki «tendensiya» paydo bo‘lgan-bo‘lmaganini qidirish 
+Namunaviy topshiriq: SI jadvalini tekshirish
+SI natijasini jadvalga ko‘chiring
+Har bir javobning SI kodi alohida ustunga: № | ekspert kodi | SI kodi .
+Moslik ustunini qo‘shing
+Excel’da: =IF(B2=C2;1;0) , keyin =AVERAGE(D2:D13) — moslik ulushi.
+Farqlarni o‘qing
+Mos kelmagan har bir javobni ko‘rib, sababini yozing: «lekin», kinoya, ikki muammo, sheva…
+Qaror qabul qiling
+Moslik yuqori (masalan, 80–90% dan ortiq) — natijadan cheklov bilan foydalanish mumkin; past bo‘lsa — kodbook/promptni aniqlashtirib, qayta ishlatish.
+Tekshiruv stoli
+ Topshiriq 4: Quyida SI 17.2-jadvaldagi 12 ta javob bo‘yicha yozgan hisobot bor. Har bir da’voni asl ma’lumot bilan solishtiring va ✓ (to‘g‘ri) yoki ✗ (xato / asossiz) deb belgilang. +25 XP 
+🔍 SI hisobotidagi 8 ta da’vo
+ Tekshirish ↺ Qaytadan 
+ Xatolar turlari 
+SI natijalarida uch turdagi muammo uchraydi: 1) kodlash xatosi (javob noto‘g‘ri toifaga tushgan), 2) hisob xatosi (son, foiz, yig‘indi), 3) talqin xatosi — ma’lumotdan kelib chiqmaydigan xulosa, ortiqcha umumlashtirish, qo‘shib yozilgan «tendensiya». Uchinchisi eng xavflisi: u raqam ko‘rinishida emas, ishonchli jumla ko‘rinishida keladi.
+Python bilan tekshirish
+Hisobni qo‘lda qilish o‘rniga kichik dastur yozamiz. U SI bergan kodlar ro‘yxatini oladi va har bir toifaning soni va foizini chiqaradi — natijani SI jadvali bilan solishtirasiz.
+Sun’iy intellekt natijalaridan foydalanishda maxfiylik, akademik halollik va tadqiqot etikasi talablarini hisobga olish
+Ommaviy chatbotga yuborilgan har bir matn — sizning kompyuteringizdan chiqib ketgan ma’lumot. Xizmat uni saqlashi, xodimlari ko‘rishi yoki (sozlamalarga qarab) modelni yaxshilashda ishlatishi mumkin. Shuning uchun respondent javobini SI’ga yuborishdan oldin uni xuddi e’lon qilinadigan matndek tozalang.
+17.5-jadval. Nimani olib tashlash yoki almashtirish kerak
+ Turi Misol Almashtirish 
+ To‘g‘ridan-to‘g‘ri identifikatorlar ism-familiya, telefon, e-mail, @username, pasport/JSHSHIR, aniq manzil [ISM], [TELEFON], [MANZIL] 
+ Bilvosita identifikatorlar guruh raqami, xona raqami, aniq tug‘ilgan sana, kichik qishloq nomi, noyob lavozim umumlashtirish: «2-kurs», «18–20 yosh», «tuman markazi» 
+ Uchinchi shaxslar respondent tilga olgan boshqa odamlar: «komendant Karimova» [XODIM], [QO‘SHNI] 
+ Nozik mavzular sog‘liq, din, siyosiy qarash, oilaviy nizolar faqat zarur bo‘lsa, umumlashtirilgan holda; ba’zan umuman yubormaslik 
+Maxfiylik filtri
+ Topshiriq 8: Quyida fokus-guruh intervyusidan parcha bor. Uni SI’ga yuborishdan oldin shaxsiy va bilvosita identifikatorlarni bosib «qora bo‘yoq» bilan yoping. Ortiqcha so‘zlarni yopmang — tahlil uchun mazmun qolishi kerak. +25 XP 
+🖍 Maxfiylik filtri (so‘zni bosing — yopiladi, yana bosing — ochiladi) 
+ 📤 SI’ga yuborish (tekshirish) ↺ Qaytadan 
+Akademik halollik: SI’dan foydalanishni oshkor qilish
+SI yordamida bajarilgan ish — sizning ishingiz bo‘lib qolishi uchun, uning hissasi ochiq yozilishi kerak. Quyidagi namuna hisobotning «Metodika» bo‘limiga qo‘shiladi:
+ Namuna: SI’dan foydalanish qaydi 
+«Ochiq savolga berilgan 12 ta javob anonimlashtirilgandan so‘ng [vosita nomi] (foydalanilgan sana: [sana]) yordamida oldindan belgilangan 5 toifali kodbook asosida dastlabki kodlandi. Prompt matni 1-ilovada keltirilgan. Barcha javoblar muallif tomonidan qo‘lda qayta kodlandi; moslik darajasi 92% ni tashkil etdi, farqli holatlar muallif qarori bilan hal qilindi. Hisob-kitoblar Python’da bajarildi. Matnning tahliliy qismi muallif tomonidan yozilgan.»
+✓ Ruxsat etilgan (odatda)
+g‘oya va reja qoralamasi
+atamalarni tushuntirish, tarjima
+formula, kod yozishda yordam
+anonim ma’lumotni dastlabki kodlash (tekshirish bilan)
+matn grammatikasini tekshirish
+✕ Ruxsat etilmagan
+SI matnini o‘z matni sifatida topshirish
+tekshirilmagan manbalarni adabiyotga qo‘shish
+respondent ma’lumotini roziliksiz yuborish
+ma’lumot «to‘qish» yoki natijani «chiroyli» qilish uchun o‘zgartirish
+SI’dan foydalanishni yashirish
+ Diqqat 
+Qoidalar universitet, fakultet va hatto o‘qituvchiga qarab farq qilishi mumkin. Topshiriqni bajarishdan oldin SI’dan foydalanish ruxsat etilgan-etilmaganini aniqlang. Shubha bo‘lsa — so‘rang va oshkor qiling.
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘risi 
+ «Tahlil qil» kabi bir so‘zli prompt Umumiy, tekshirib bo‘lmaydigan javob 6 komponentli prompt 
+ Toifalar ro‘yxati berilmagan SI o‘z toifalarini o‘ylab topadi Kodbook: nom + ta’rif + misol 
+ Foiz va sonlarni tekshirmaslik Hisobotda xato raqamlar Python/Excel bilan qayta hisoblash 
+ SI xulosasini so‘zma-so‘z ko‘chirish Asossiz «tendensiya» va umumlashtirishlar Har bir xulosani raqam bilan asoslash 
+ Faqat ismni o‘chirish Bilvosita identifikatorlar orqali oshkor bo‘lish Guruh, xona, sana, joy nomlarini ham umumlashtirish 
+ SI’dan foydalanishni yozmaslik Akademik halollik buzilishi Metodikada qayd 
+Boss level
+Boss level: inson va SI kodlashi — moslik kalkulyatori
+Sotsiolog 17.2-jadvaldagi kabi javoblarni o‘zi kodladi, SI ham kodladi. Dastur ikkalasini solishtirib, qaror chiqarsin. +50 XP 
+ Kiritish: 1-qatorda n, keyingi n qatorda inson_kodi;si_kodi (nuqtali vergul bilan). 
+ Chiqarish: 1) Moslik: k/n (p%) — p 1 xona aniqlikda; 2) har bir mos kelmagan javob uchun: Farq: i-javob: inson=X, SI=Y (i — 1 dan boshlanadi); 3) oxirgi qator: p ≥ 80 bo‘lsa Qaror: natijadan foydalanish mumkin , aks holda Qaror: promptni aniqlashtiring .
+Mustahkamlash
+Nazorat savollari
+Yaxshi promptning 6 ta komponentini ayting.
+Rol, kontekst, vazifa, ma’lumot, format, cheklovlar.
+Nima uchun promptga kodbook qo‘shiladi?
+SI o‘z toifalarini o‘ylab topmasligi, natija takrorlanadigan va inson kodlashi bilan solishtiriladigan bo‘lishi uchun.
+Iterativ prompt nima?
+Birinchi natijadagi xatolarga qarab ko‘rsatmani aniqlashtirib (chegaraviy holat qoidasi, format talabi) qayta so‘rash.
+SI natijasini tekshirishning 5 savolini ayting.
+Sonlar yig‘indisi to‘g‘rimi; foizlar to‘g‘rimi; javoblar to‘g‘ri kodlanganmi; xulosalar ma’lumotdan kelib chiqadimi; yo‘q narsa qo‘shilganmi.
+Kodlash, hisob va talqin xatolarining farqi nimada?
+Kodlash — javob noto‘g‘ri toifaga tushishi; hisob — son/foiz xatosi; talqin — ma’lumotdan kelib chiqmaydigan yoki ortiqcha umumlashtirilgan xulosa.
+Moslik darajasi qanday hisoblanadi va nima uchun kerak?
+Bir xil kodlangan javoblar soni / jami × 100. U SI kodlashi qanchalik ishonchli ekanini va promptni aniqlashtirish kerak-kerakmasligini ko‘rsatadi.
+SI’ga yuborishdan oldin matndan nimalar olib tashlanadi?
+To‘g‘ridan-to‘g‘ri identifikatorlar (ism, telefon, @username, manzil), bilvosita identifikatorlar (guruh, xona, aniq sana, kichik joy nomi) va uchinchi shaxslar haqidagi ma’lumotlar.
+SI’dan foydalanish qaydiga nimalar yoziladi?
+Vosita nomi va sanasi, qaysi vazifada ishlatilgani, asosiy prompt (ilovada), natija qanday tekshirilgani va moslik darajasi, muallif hissasi.
+Qaysi holatlarda SI’dan foydalanish akademik halollikni buzadi?
+SI matnini o‘z ishi sifatida topshirish, tekshirilmagan manbalar, ma’lumotni to‘qish yoki o‘zgartirish, foydalanishni yashirish.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Sun’iy intellekt va sotsiologik tadqiqotlarning istiqbolli yo‘nalishlari» (12 soat). Variantingizdagi mavzu bo‘yicha 15–20 ta ochiq javob yoki izoh to‘plang (yoki o‘qituvchi bergan to‘plamdan foydalaning), ularni anonimlashtiring, kodbook tuzing, SI bilan kodlang, o‘zingiz ham kodlang va moslik darajasini hisoblang.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Ma’lumot to‘g‘ri anonimlashtirilgan, kodbook aniq (ta’rif va misollar bilan) 1 
+ Prompt 6 komponentli, iteratsiya (1-va yakuniy prompt) ko‘rsatilgan 1 
+ SI natijasi tekshirilgan: moslik darajasi hisoblangan, farqlar tahlil qilingan 2 
+ Xulosa ma’lumotga asoslangan, SI’dan foydalanish oshkor qilingan 1 
+Xulosa
+ Prompt formulasi Rol + kontekst + vazifa + ma’lumot + format + cheklov.
+ Kodbook Toifalar nomi, ta’rifi va chegaraviy holat qoidalari — SI’ga ham, insonga ham.
+ Iteratsiya Birinchi natijadan keyin promptni aniqlashtirish — normal jarayon.
+ 5 savollik tekshiruv Yig‘indi, foiz, kodlash, xulosa asosliligi, qo‘shilgan narsalar.
+ Moslik darajasi Inson va SI kodlari mosligi — natijaga ishonch mezoni.
+ Hisob — dasturda Foiz va sonlarni Python yoki Excel’da qayta hisoblang.
+ Maxfiylik To‘g‘ridan-to‘g‘ri va bilvosita identifikatorlarni yuborishdan oldin olib tashlang.
+ Oshkoralik SI’dan foydalanish metodikada qayd etiladi — javobgarlik sizda.

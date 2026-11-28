@@ -1,0 +1,531 @@
+<!--meta
+{
+  "lead": "Ma’ruzada SI nima ekanini va uning xavflarini ko‘rdingiz. Bugun — qo‘l bilan ishlash kuni: <b>SI’ga aniq topshiriq (prompt) yozish</b>, uning natijasini <b>asl ma’lumot bilan solishtirib xatolarini ushlash</b> va <b>respondent maxfiyligini</b> saqlagan holda ishlash. Prompt-trenajor, tekshiruv stoli, maxfiylik filtri va Python’dagi moslik kalkulyatori sizni kutmoqda.",
+  "goals": [
+    "sotsiologik matn yoki jadvalni tahlil qilish uchun rol, kontekst, vazifa, ma’lumot, format va cheklovlarni o‘z ichiga olgan aniq prompt tuza olasiz",
+    "SI natijasidagi raqam, foiz va xulosalarni dastlabki ma’lumot bilan solishtirib, xato va cheklovlarni aniqlay olasiz",
+    "SI kodlashi va inson kodlashi o‘rtasidagi moslik darajasini hisoblay olasiz",
+    "matndan shaxsiy va bilvosita identifikatorlarni olib tashlab, ma’lumotni SI’ga yuborishga tayyorlay olasiz",
+    "SI’dan foydalanishni hisobotda akademik halollik talablariga mos ravishda oshkor qila olasiz"
+  ],
+  "z": "So‘ra aniq — tekshir qattiq",
+  "pyto": "Amaliyot qoidasi: <b>SI’ga xuddi yangi stajyorga topshiriq bergandek yozing</b>. U sizning tadqiqotingizni, toifalaringizni va «tayyor natija» qanday ko‘rinishini bilmaydi — hammasini aytib bering. Keyin esa stajyor ishini tekshirgandek tekshiring."
+}
+-->
+<div class="hook"><b class="q">Nega bir xil SI ikki talabaga butunlay har xil sifatdagi javob berdi?</b><p>Malika ChatGPT’ga shunday yozdi: <i>«Mana izohlar, tahlil qil.»</i> — va umumiy, suvga to‘la ikki abzas oldi. Sardor esa: <i>«Sen sotsiologsan. Quyida TTJ talabalarining 40 ta anonim javobi bor. Ularni 5 ta toifaga ajrat, har toifa sonini va foizini jadvalda ber, javobda yo‘q narsani qo‘shma»</i> — va tayyor jadval oldi. Ammo Sardorning jadvalida ham bitta foiz noto‘g‘ri chiqdi… Bugun siz ham Sardor kabi so‘rashni, ham uning xatosini ushlashni o‘rganasiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Prompt (ko‘rsatma)","d":"SI’ga beriladigan topshiriq matni. Yaxshi prompt: rol + kontekst + vazifa + ma’lumot + format + cheklovlar."},
+   {"t":"Prompt muhandisligi (prompt engineering)","d":"SI’dan sifatli natija olish uchun ko‘rsatmalarni tizimli tuzish va bosqichma-bosqich takomillashtirish ko‘nikmasi."},
+   {"t":"Kodbook (codebook)","d":"Kodlash qo‘llanmasi: har bir toifa nomi, ta’rifi, misollari va chegaraviy holatlar qoidasi. SI’ga ham, insonga ham bir xil beriladi."},
+   {"t":"Moslik darajasi (agreement)","d":"Ikki kodlovchi (inson–inson yoki inson–SI) bir xil kod qo‘ygan javoblar ulushi. Masalan, 46 / 50 = 92%."},
+   {"t":"Verifikatsiya","d":"SI natijasini asl ma’lumot, hisob-kitob yoki ishonchli manba bilan solishtirib tekshirish."},
+   {"t":"Redaksiya (redaction)","d":"Matndan shaxsiy ma’lumotlarni (ism, telefon, manzil) olib tashlash yoki [ISM] kabi belgilar bilan almashtirish."},
+   {"t":"Iterativ prompt","d":"Birinchi natijaga qarab ko‘rsatmani aniqlashtirib, qayta so‘rash: «faqat 5 toifadan foydalan», «foizni 1 xona aniqlikda ber»."},
+   {"t":"SI’dan foydalanishni oshkor qilish (AI disclosure)","d":"Hisobotda qaysi SI vositasi, qaysi vazifada, qanday ko‘rsatma bilan ishlatilgani va natija qanday tekshirilgani haqidagi qayd."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">17.1-jadval. SI bilan ishlashning to‘rt qoidasi (18-ma’ruzadan)</div>
+  <table><thead><tr><th>Qoida</th><th>Nima uchun</th><th>Amalda</th></tr></thead><tbody>
+    <tr><td><b>1. Anonimlashtir</b></td><td>Respondent maxfiyligi — etik va huquqiy talab</td><td>Ism, telefon, manzil, guruh raqamini olib tashlash</td></tr>
+    <tr><td><b>2. Aniq so‘ra</b></td><td>Noaniq prompt → umumiy, foydasiz javob</td><td>Rol, kontekst, vazifa, format, cheklov</td></tr>
+    <tr><td><b>3. Tekshir</b></td><td>Gallyutsinatsiya va hisob xatolari</td><td>Har bir raqamni jadval bilan solishtirish, namunani qo‘lda kodlash</td></tr>
+    <tr><td><b>4. Oshkor qil</b></td><td>Akademik halollik va takrorlanuvchanlik</td><td>Metodikada vosita, sana, vazifa, tekshiruv usuli</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"SI ma’lumotlarni sanab, foizlarni har doim xatosiz hisoblaydi.","a":false,"e":"Til modeli raqamlarni ham matn sifatida bashorat qiladi — hisobni Excel yoki Python’da tekshiring."},
+   {"s":"Promptda «javobda yo‘q narsani qo‘shma» deb yozish gallyutsinatsiya xavfini kamaytiradi.","a":true,"e":"To‘liq yo‘qotmaydi, lekin cheklov ko‘rsatmasi modelni berilgan ma’lumotga tayanishga undaydi."},
+   {"s":"Respondentning ismini olib tashlasak, matn to‘liq anonim bo‘ladi.","a":false,"e":"Guruh raqami, tuman, yosh, noyob voqea kabi bilvosita identifikatorlar ham odamni oshkor qilishi mumkin."},
+   {"s":"Inson va SI kodlashi orasidagi moslik 60% bo‘lsa, natijani hisobotda bemalol ishlatish mumkin.","a":false,"e":"Bunday past moslik ko‘rsatma yoki toifalar noaniq ekanini bildiradi — avval promptni aniqlashtirish kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish tartibi" data-sub="17.1-mavzu">
+  <h2>Sun’iy intellekt vositalaridan sotsiologik ma’lumotlarni tahlil qilishda foydalanish</h2>
+  <p class="lead-p">Bugungi mashg‘ulotning yagona «hikoyasi» bor: fakultet talabalar kengashi TTJ (talabalar turar joyi) bo‘yicha onlayn so‘rovnoma o‘tkazdi. Ochiq savol: <i>«TTJ’da yashashdagi eng katta muammo nima?»</i> Siz javoblarni SI yordamida tahlil qilasiz — lekin «sotsiolog» sifatida, ya’ni nazorat bilan.</p>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">🎯 Ish maqsadi</h4><p>SI vositasiga sotsiologik ma’lumotni tahlil qilish uchun aniq topshiriq berish, natijani dastlabki ma’lumot bilan solishtirib baholash va butun jarayonda maxfiylik hamda akademik halollik talablariga rioya qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">🧰 Jihozlar va dasturlar</h4><ul><li>Internetga ulangan kompyuter yoki smartfon</li><li>Istalgan SI chatbot (ChatGPT, Gemini, Claude, Copilot va h.k.) — ixtiyoriy; bu sahifadagi simulyatorlar ham yetarli</li><li>Excel yoki Google Sheets (natijani tekshirish uchun)</li><li>Shu sahifadagi Python muharriri</li></ul></div>
+  </div>
+
+  <h3>Bajarish tartibi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Ma’lumotni tayyorlash</div><p>Javoblarni bitta jadvalga yig‘ing, shaxsiy ma’lumotlarni olib tashlang (17.4-mavzu).</p></li>
+    <li><div class="st-title">Kodbook tuzish</div><p>Toifalar ro‘yxati va har birining qisqa ta’rifi: <i>Internet</i>, <i>Issiqlik/suv</i>, <i>Shovqin/tartib</i>, <i>Ovqat/oshxona</i>, <i>Boshqa</i>.</p></li>
+    <li><div class="st-title">Prompt yozish</div><p>Rol, kontekst, vazifa, ma’lumot, format, cheklov (17.2-mavzu).</p></li>
+    <li><div class="st-title">Natijani olish va tekshirish</div><p>SI jadvalini asl ma’lumot bilan solishtirish, 10–20% javobni qo‘lda kodlash, moslikni hisoblash (17.3-mavzu).</p></li>
+    <li><div class="st-title">Takomillashtirish</div><p>Moslik past bo‘lsa — ko‘rsatmani aniqlashtirib, qayta so‘rash.</p></li>
+    <li><div class="st-title">Hisobot</div><p>Natijalar + metodika + SI’dan foydalanish qaydi.</p></li>
+  </ol>
+
+  <h3>Ma’lumotlar to‘plami: «TTJ muammolari» (tasavvuriy, anonimlashtirilgan)</h3>
+  <div class="table-wrap"><div class="cap">17.2-jadval. 12 ta ochiq javob va ekspert kodi</div>
+  <table><thead><tr><th>№</th><th>Javob</th><th>Ekspert kodi</th></tr></thead><tbody>
+    <tr><td>1</td><td>Kechqurun Wi-Fi umuman ishlamaydi</td><td>Internet</td></tr>
+    <tr><td>2</td><td>Qishda xona sovuq, batareya iliq ham emas</td><td>Issiqlik/suv</td></tr>
+    <tr><td>3</td><td>Internet bor, lekin oshxona soat 18:00 da yopiladi</td><td>Ovqat/oshxona</td></tr>
+    <tr><td>4</td><td>Koridorda tunda shovqin, uxlab bo‘lmaydi</td><td>Shovqin/tartib</td></tr>
+    <tr><td>5</td><td>Dushda issiq suv faqat ertalab bo‘ladi</td><td>Issiqlik/suv</td></tr>
+    <tr><td>6</td><td>Internet tezligi dars ko‘rishga yetmaydi</td><td>Internet</td></tr>
+    <tr><td>7</td><td>Oshxonada ovqat qimmat</td><td>Ovqat/oshxona</td></tr>
+    <tr><td>8</td><td>Xonada 4 kishimiz, o‘qishga joy yo‘q</td><td>Boshqa</td></tr>
+    <tr><td>9</td><td>Wi-Fi paroli tez-tez o‘zgaradi, hech kim aytmaydi</td><td>Internet</td></tr>
+    <tr><td>10</td><td>Qo‘shnilar kechasi baland gaplashadi</td><td>Shovqin/tartib</td></tr>
+    <tr><td>11</td><td>Kir yuvish mashinasi buzilgan</td><td>Boshqa</td></tr>
+    <tr><td>12</td><td>Signal yo‘q, mobil internet ham ishlamaydi</td><td>Internet</td></tr>
+  </tbody></table></div>
+  <p>Ekspert bo‘yicha taqsimot: <b>Internet — 4</b> (33,3%), <b>Issiqlik/suv — 2</b> (16,7%), <b>Ovqat/oshxona — 2</b> (16,7%), <b>Shovqin/tartib — 2</b> (16,7%), <b>Boshqa — 2</b> (16,7%). Bu jadval bugun bir necha marta kerak bo‘ladi.</p>
+
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Anonimlashtirilgan ma’lumotlar jadvali va kodbook (toifalar ta’rifi bilan)</li>
+    <li data-pts="1">Birinchi (oddiy) va yakuniy (takomillashtirilgan) prompt matnlari</li>
+    <li data-pts="1">SI natijasi (ekran rasmi yoki matn) va uning tekshiruv jadvali</li>
+    <li data-pts="1">Inson va SI kodlashi o‘rtasidagi moslik hisobi (Python yoki Excel)</li>
+    <li data-pts="1">Aniqlangan xatolar, cheklovlar va SI’dan foydalanish qaydi (disclosure)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Aniq prompt yozish" data-sub="17.2-mavzu">
+  <h2>Sun’iy intellekt vositalariga sotsiologik ma’lumot yoki matnni tahlil qilish uchun aniq topshiriqlar shakllantirish</h2>
+  <p class="lead-p">SI fikringizni o‘qiy olmaydi. U faqat siz yozgan matnni ko‘radi. Shuning uchun yaxshi prompt — yaxshi texnik topshiriq: kim bo‘lib, nima haqida, nimani, qaysi ma’lumot asosida, qanday shaklda va qanday cheklovlar bilan bajarish kerak.</p>
+
+  <div class="table-wrap"><div class="cap">17.3-jadval. Prompt formulasi: 6 ta komponent</div>
+  <table><thead><tr><th>Komponent</th><th>Savol</th><th>Misol (TTJ tadqiqoti)</th></tr></thead><tbody>
+    <tr><td><b>Rol</b></td><td>SI kim sifatida ishlasin?</td><td>«Sen sifat tadqiqotlari bo‘yicha tajribali sotsiologsan.»</td></tr>
+    <tr><td><b>Kontekst</b></td><td>Tadqiqot nima haqida, kim uchun?</td><td>«Talabalar kengashi TTJ sharoitini yaxshilash uchun so‘rovnoma o‘tkazdi.»</td></tr>
+    <tr><td><b>Vazifa</b></td><td>Aniq nima qilish kerak? (fe’l bilan)</td><td>«Har bir javobni quyidagi 5 toifadan biriga ajrat va sonini hisobla.»</td></tr>
+    <tr><td><b>Ma’lumot</b></td><td>Nimaga asoslanib?</td><td>«Javoblar (anonim, 12 ta): 1) …»</td></tr>
+    <tr><td><b>Format</b></td><td>Natija qanday ko‘rinishda?</td><td>«Jadval: № | javob | toifa. Oxirida: toifa | soni | foiz.»</td></tr>
+    <tr><td><b>Cheklovlar</b></td><td>Nima qilmaslik kerak?</td><td>«Faqat berilgan javoblarga tayan, yangi toifa yaratma, ishonching komil bo‘lmasa “Aniq emas” deb belgila.»</td></tr>
+  </tbody></table></div>
+
+  <h3>Namunaviy topshiriq: yomon promptdan yaxshi promptgacha</h3>
+  <ol class="steps">
+    <li><div class="st-title">Boshlang‘ich prompt</div><p><code>Izohlarni tahlil qil.</code> — rol, toifalar, format yo‘q. SI o‘z toifalarini o‘ylab topadi, foizlar bermaydi yoki taxminiy beradi.</p></li>
+    <li><div class="st-title">Vazifani fe’l bilan aniqlashtiring</div><p>«tahlil qil» → «<b>toifalarga ajrat, sana va foizini hisobla</b>».</p></li>
+    <li><div class="st-title">Kodbookni qo‘shing</div><p>5 toifa va har birining ta’rifi: «Internet — Wi-Fi, mobil aloqa, tezlik; Issiqlik/suv — isitish, issiq suv…»</p></li>
+    <li><div class="st-title">Formatni belgilang</div><p>Jadval ustunlari va yakuniy taqsimot. Natijani Excel’ga ko‘chirish oson bo‘ladi.</p></li>
+    <li><div class="st-title">Cheklov qo‘ying</div><p>«Javobda yo‘q narsani qo‘shma», «Bir nechta muammo bo‘lsa — asosiysini tanla va izohla».</p></li>
+    <li><div class="st-title">Sinab ko‘ring va takomillashtiring</div><p>Natija noto‘g‘ri chiqqan javoblarni ko‘rib, kodbookka chegaraviy holat qoidasini qo‘shing: «“Internet bor, lekin…” — lekin’dan keyingi muammo asosiy».</p></li>
+  </ol>
+
+  <h3>Prompt-trenajor</h3>
+  <p>Har bir maydonni to‘ldiring. O‘ng tomonda yig‘ilgan prompt va uning sifat bahosi jonli yangilanadi. 80 va undan yuqori ball to‘plasangiz, SI qanday «javob» berishini ko‘rasiz. <b>Topshiriq 1:</b> kamida 85 ball to‘plang <span class="xp">+20 XP</span></p>
+
+  <div class="card" id="a17-pt">
+    <style>
+      #a17-pt .a17-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      @media (max-width:760px){#a17-pt .a17-g{grid-template-columns:1fr}}
+      #a17-pt label{display:block;font-weight:700;font-size:.9rem;margin:8px 0 3px}
+      #a17-pt textarea{width:100%;box-sizing:border-box;min-height:52px;padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.9rem;resize:vertical}
+      #a17-pt .a17-pv{white-space:pre-wrap;font:.85rem/1.5 var(--f-mono);padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);min-height:120px;max-height:260px;overflow:auto}
+      #a17-pt .a17-meter{height:14px;border-radius:7px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;margin:8px 0}
+      #a17-pt .a17-meter div{height:100%;width:0;background:var(--bad);transition:width .3s,background .3s}
+      #a17-pt .a17-sc{font:800 1.4rem var(--f-mono)}
+      #a17-pt ul.a17-fb{margin:6px 0 0;padding-left:18px;font-size:.88rem}
+      #a17-pt ul.a17-fb li.ok{color:var(--ok)}
+      #a17-pt ul.a17-fb li.no{color:var(--text-2)}
+      #a17-pt ul.a17-fb li.wr{color:var(--bad);font-weight:700}
+      #a17-pt .a17-out{margin-top:12px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line-2);font-size:.9rem}
+      #a17-pt .a17-out table{border-collapse:collapse;margin-top:6px}
+      #a17-pt .a17-out td,#a17-pt .a17-out th{border:1px solid var(--line);padding:3px 8px}
+    </style>
+    <h4 style="margin-top:0">🧪 Prompt-trenajor</h4>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm a17-bad" type="button">😴 Yomon misol</button><button class="btn sm a17-clr" type="button">🧹 Tozalash</button></div>
+    <div class="a17-g">
+      <div>
+        <label for="a17-f0">1. Rol</label><textarea id="a17-f0" data-k="rol" placeholder="Sen … sifatida ishlaysan"></textarea>
+        <label for="a17-f1">2. Kontekst</label><textarea id="a17-f1" data-k="kon" placeholder="Tadqiqot nima haqida, kim uchun?"></textarea>
+        <label for="a17-f2">3. Vazifa</label><textarea id="a17-f2" data-k="vaz" placeholder="Aniq fe’l bilan: ajrat, hisobla, solishtir…"></textarea>
+        <label for="a17-f3">4. Ma’lumot</label><textarea id="a17-f3" data-k="mal" placeholder="Javoblar (anonimlashtirilgan): …"></textarea>
+        <label for="a17-f4">5. Format</label><textarea id="a17-f4" data-k="fmt" placeholder="Jadval, ustunlar, foiz aniqligi…"></textarea>
+        <label for="a17-f5">6. Cheklovlar</label><textarea id="a17-f5" data-k="chk" placeholder="Nima qilmasin?"></textarea>
+      </div>
+      <div>
+        <b>Yig‘ilgan prompt</b>
+        <div class="a17-pv"></div>
+        <div style="margin-top:10px"><b>Sifat bahosi:</b> <span class="a17-sc">0</span> / 100</div>
+        <div class="a17-meter"><div></div></div>
+        <ul class="a17-fb"></ul>
+      </div>
+    </div>
+    <div class="a17-out">SI javobi shu yerda ko‘rinadi.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a17-pt'); if(!w) return;
+    var F={}; w.querySelectorAll('textarea').forEach(function(t){F[t.dataset.k]=t;});
+    var pv=w.querySelector('.a17-pv'), sc=w.querySelector('.a17-sc'), mb=w.querySelector('.a17-meter div'), fb=w.querySelector('.a17-fb'), out=w.querySelector('.a17-out');
+    function v(k){return (F[k].value||'').trim();}
+    function l(k){return v(k).toLowerCase();}
+    function has(s,arr){for(var i=0;i<arr.length;i++){if(s.indexOf(arr[i])>=0) return true;} return false;}
+    var M=[
+      {n:'Rol berilgan (kim sifatida ishlashi)',p:12,f:function(){return v('rol').length>=10;}},
+      {n:'Rol mavzuga mos (sotsiolog, tadqiqotchi, tahlilchi)',p:6,f:function(){return has(l('rol'),['sotsiolog','tadqiqot','tahlil','ekspert','mutaxassis']);}},
+      {n:'Kontekst: tadqiqot mavzusi va maqsadi',p:12,f:function(){return v('kon').length>=25;}},
+      {n:'Vazifa aniq fe’l bilan (ajrat, toifala, hisobla, solishtir, aniqla, umumlashtir)',p:16,f:function(){return has(l('vaz'),['ajrat','toifala','hisobla','sana','solishtir','aniqla','umumlashtir','kodla','guruhla']);}},
+      {n:'Toifalar (kodbook) ko‘rsatilgan',p:10,f:function(){var s=l('vaz')+' '+l('kon')+' '+l('chk'); return has(s,['toifa','kategoriya','internet','issiqlik','shovqin','oshxona']);}},
+      {n:'Ma’lumot berilgan',p:12,f:function(){return v('mal').length>=20;}},
+      {n:'Format: jadval/ro‘yxat/ustunlar',p:14,f:function(){return has(l('fmt'),['jadval','ro‘yxat','royxat','ustun','json','csv','foiz']);}},
+      {n:'Cheklov: faqat berilgan ma’lumotga tayanish, to‘qimaslik',p:18,f:function(){return has(l('chk'),['faqat','qo‘shma','qoshma','to‘qima','toqima','o‘ylab topma','bilmasang','aniq emas','yo‘q narsa']);}}
+    ];
+    var PII=/(\+?998[\s-]?\d{2}|\b\d{2}[\s-]\d{3}[\s-]\d{2}[\s-]\d{2}\b|@[a-z0-9_]{4,}|pasport|AA\d{7}|AB\d{7})/i;
+    function upd(){
+      var parts=[['Rol',v('rol')],['Kontekst',v('kon')],['Vazifa',v('vaz')],['Ma’lumot',v('mal')],['Format',v('fmt')],['Cheklovlar',v('chk')]].filter(function(p){return p[1];});
+      pv.textContent=parts.length?parts.map(function(p){return p[1];}).join('\n\n'):'(hali bo‘sh)';
+      var s=0,li=[]; M.forEach(function(m){var ok=m.f(); if(ok) s+=m.p; li.push('<li class="'+(ok?'ok':'no')+'">'+(ok?'✓ ':'○ ')+m.n+' ('+m.p+')</li>');});
+      var pii=PII.test(v('mal')+' '+v('kon'));
+      if(pii){s=Math.max(0,s-40); li.unshift('<li class="wr">⚠ Ma’lumotda telefon, @username yoki pasport kabi shaxsiy ma’lumot bor! −40 ball. Avval anonimlashtiring.</li>');}
+      if(v('vaz').length && v('vaz').length<12){li.push('<li class="wr">Vazifa juda qisqa — «tahlil qil» yetarli emas.</li>');}
+      sc.textContent=s; mb.style.width=s+'%'; mb.style.background=s>=80?'var(--ok)':s>=50?'var(--warn)':'var(--bad)'; fb.innerHTML=li.join('');
+      if(s>=80) out.innerHTML='<b>🤖 SI javobi (simulyatsiya):</b> Berilgan 12 ta javob 5 toifaga ajratildi.<table><tr><th>Toifa</th><th>Soni</th><th>Foiz</th></tr><tr><td>Internet</td><td>4</td><td>33,3%</td></tr><tr><td>Issiqlik/suv</td><td>2</td><td>16,7%</td></tr><tr><td>Ovqat/oshxona</td><td>2</td><td>16,7%</td></tr><tr><td>Shovqin/tartib</td><td>2</td><td>16,7%</td></tr><tr><td>Boshqa</td><td>2</td><td>16,7%</td></tr></table><small>«Aniq emas» deb belgilangan javoblar: yo‘q. ✅ Aniq prompt — tekshirish oson natija. Lekin baribir 17.3 dagi kabi tekshiring!</small>';
+      else if(s>=50) out.innerHTML='<b>🤖 SI javobi (simulyatsiya):</b> Talabalar asosan internet va maishiy sharoitdan norozi. Internet bilan bog‘liq muammolar taxminan 40–50% ni tashkil etadi, shuningdek shovqin va ovqat masalalari ham uchraydi… <br><small>⚠ Foizlar «taxminan», toifalar aniq emas — bunday natijani tekshirish qiyin.</small>';
+      else out.innerHTML='<b>🤖 SI javobi (simulyatsiya):</b> TTJ — talabalar hayotining muhim qismi. Yaxshi sharoit o‘qish samaradorligini oshiradi. Muammolarni hal qilish uchun ma’muriyat va talabalar hamkorlik qilishi zarur… <br><small>😴 Umumiy gaplar, raqam yo‘q, ma’lumotga tayanmagan.</small>';
+    }
+    w.querySelectorAll('textarea').forEach(function(t){t.addEventListener('input',upd);});
+    w.querySelector('.a17-bad').addEventListener('click',function(){F.rol.value='';F.kon.value='';F.vaz.value='Tahlil qil';F.mal.value='Izohlar: Wi-Fi ishlamaydi (Aziz, +998 90 123 45 67), xona sovuq…';F.fmt.value='';F.chk.value='';upd();});
+    w.querySelector('.a17-clr').addEventListener('click',function(){Object.keys(F).forEach(function(k){F[k].value='';});upd();});
+    upd();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat qiling</h3>
+  <div class="w-trials" data-title="Prompt o‘zgarsa, natija qanday o‘zgaradi?"><script type="application/json">
+  [{"t":"Toifalarsiz so‘rov","task":"<p>Prompt: <i>«Bu 12 ta javobni toifalarga ajrat.»</i> (toifalar ro‘yxati berilmagan). Agar chatbotingiz bo‘lsa, 17.2-jadvaldagi javoblar bilan sinab ko‘ring.</p>","predict":{"q":"Nima bo‘ladi?","o":["Aynan bizning 5 toifamiz chiqadi","SI o‘z toifalarini o‘ylab topadi, har safar boshqacha bo‘lishi mumkin","SI rad etadi","Faqat bitta toifa chiqadi"],"a":1},"result":"SI «Infratuzilma», «Maishiy sharoit», «Texnik muammolar» kabi o‘z toifalarini yaratadi.","why":"Kodbook berilmasa, toifalar modelning «tasavvuri»ga qoladi va boshqa tadqiqotlar bilan solishtirib bo‘lmaydi.","more":"Yechim: toifalar ro‘yxati va ta’rifini promptga qo‘shing."},
+   {"t":"«Lekin» bilan boshlangan javob","task":"<p>Javob №3: <i>«Internet bor, lekin oshxona soat 18:00 da yopiladi»</i>. Promptda chegaraviy holat qoidasi yo‘q.</p>","predict":{"q":"Eng ehtimolli xato qaysi?","o":["Toifa «Internet» deb belgilanishi","Javob o‘chirib tashlanishi","Ikkita yangi toifa yaratilishi","Xato bo‘lmaydi"],"a":0},"result":"Ba’zan «Internet» deb kodlanadi.","why":"«Internet» so‘zi birinchi uchraydi. Zamonaviy modellar ko‘pincha to‘g‘ri tushunadi, lekin kafolat yo‘q.","more":"Kodbookka qo‘shing: «Agar javobda “lekin” bo‘lsa, asosiy muammo — undan keyingi qism»."},
+   {"t":"Foiz so‘rash","task":"<p>Prompt: <i>«Har bir toifaning foizini hisobla»</i>, lekin jami javoblar soni aytilmagan va javoblar ikki xabarga bo‘lib yuborilgan.</p>","predict":{"q":"Qanday xavf bor?","o":["Foizlar noto‘g‘ri asosdan (masalan, faqat ikkinchi xabardagi javoblardan) hisoblanishi","Foizlar har doim to‘g‘ri bo‘ladi","SI foizni hisoblay olmaydi","Foiz o‘rniga grafik chiqadi"],"a":0},"result":"Foizlar noto‘g‘ri maxrajga bo‘linishi mumkin.","why":"Model kontekstdagi barcha ma’lumotni bir xil «eslab qolmasligi» yoki noto‘g‘ri sanashi mumkin.","more":"Promptda «Jami: 12 ta javob» deb yozing va hisobni Python/Excel’da tekshiring."}]
+  </script></div>
+
+  <h3>Mustaqil topshiriqlar (17.2)</h3>
+  <div class="w-quiz" data-title="Topshiriq 2. Eng yaxshi promptni tanlang"><script type="application/json">
+  [{"q":"Maqsad: 200 ta izohning tonalligini aniqlash. Qaysi prompt eng yaxshi?","o":["«Sen sotsiologsan. Quyidagi 200 ta anonim izohning har birini “ijobiy”, “salbiy” yoki “neytral” deb belgila; kinoya bo‘lsa, ma’nosiga qarab baholab, yoniga (kinoya) deb yoz. Natija: jadval № | tonallik | izoh. Ishonching komil bo‘lmasa “aniq emas” deb yoz.»","«Izohlar yaxshimi yomonmi?»","«Sentiment analysis qil.»","«Izohlarni o‘qib, nima deb o‘ylaysan?»"],"a":0,"e":"Rol, vazifa, toifalar, chegaraviy holat qoidasi, format va cheklov — barchasi bor."},
+   {"q":"Qaysi biri <b>cheklov</b> komponentiga misol?","o":["«Faqat berilgan matnga tayan, yangi faktlar qo‘shma.»","«Sen tajribali sotsiologsan.»","«Natijani jadvalda ber.»","«Tadqiqot TTJ sharoiti haqida.»"],"a":0,"e":"Cheklov — nima qilmaslik kerakligini aytadi."},
+   {"q":"Prompt: «Javoblarni guruhla». Uni yaxshilashning eng muhim qadami qaysi?","o":["Toifalar ro‘yxati va ta’riflarini qo‘shish","«Iltimos» so‘zini qo‘shish","Promptni ingliz tiliga tarjima qilish","Undov belgisi qo‘yish"],"a":0,"e":"Kodbook natijani solishtiriladigan va tekshiriladigan qiladi."},
+   {"q":"SI natijasi Excel’ga oson ko‘chirilishi uchun qaysi format qulay?","o":["Ustunlari aniq belgilangan jadval (yoki CSV)","Uzun esse","She’r","Bitta abzas"],"a":0,"e":"Jadval/CSV formatini so‘rang."}]
+  </script></div>
+
+  <div class="w-order" data-title="Topshiriq 3. Promptni yig‘ing" data-desc="Prompt bo‘laklarini mantiqiy tartibda joylashtiring: rol → kontekst → vazifa → ma’lumot → format → cheklov."><script type="application/json">
+  ["Sen yoshlar muammolarini o‘rganuvchi sotsiologsan.","Talabalar kengashi TTJ sharoitini yaxshilash uchun anonim so‘rovnoma o‘tkazdi.","Har bir javobni 5 toifadan biriga ajrat: Internet, Issiqlik/suv, Shovqin/tartib, Ovqat/oshxona, Boshqa.","Javoblar (jami 12 ta): 1) Kechqurun Wi-Fi ishlamaydi; 2) …","Natijani jadvalda ber: № | toifa; oxirida toifa | soni | foiz (1 xona aniqlikda).","Faqat berilgan javoblarga tayan; ishonching komil bo‘lmasa “Aniq emas” deb yoz."]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Natijani tekshirish" data-sub="17.3-mavzu">
+  <h2>Olingan natijalarni dastlabki ma’lumotlar bilan solishtirish, xatoliklar va cheklovlarni aniqlash</h2>
+  <p class="lead-p">SI javob berdi — ish endi boshlanadi. Sotsiolog SI natijasiga «ikkinchi kodlovchi»ning ishi kabi qaraydi: uni dastlabki ma’lumot bilan solishtiradi, xatolarni sanaydi va natijadan qanday cheklovlar bilan foydalanish mumkinligini yozadi.</p>
+
+  <div class="table-wrap"><div class="cap">17.4-jadval. SI natijasini tekshirishning 5 savoli</div>
+  <table><thead><tr><th>Savol</th><th>Qanday tekshiriladi</th></tr></thead><tbody>
+    <tr><td>1. Sonlar yig‘indisi to‘g‘rimi?</td><td>Toifalar soni jami javoblar soniga teng bo‘lishi kerak (12 = 4+2+2+2+2)</td></tr>
+    <tr><td>2. Foizlar to‘g‘ri hisoblanganmi?</td><td>soni / jami × 100; yig‘indi ≈ 100% (yaxlitlash tufayli 99,9–100,1%)</td></tr>
+    <tr><td>3. Har bir javob to‘g‘ri kodlanganmi?</td><td>Tasodifiy namunani (yoki hammasini, agar oz bo‘lsa) ekspert kodi bilan solishtirish</td></tr>
+    <tr><td>4. Xulosalar ma’lumotdan kelib chiqadimi?</td><td>«ko‘pchilik», «asosiy sabab», «barcha talabalar» kabi so‘zlarni raqamlar bilan tekshirish</td></tr>
+    <tr><td>5. Ma’lumotda yo‘q narsa qo‘shilganmi?</td><td>Yangi raqam, manba, sabab yoki «tendensiya» paydo bo‘lgan-bo‘lmaganini qidirish</td></tr>
+  </tbody></table></div>
+
+  <h3>Namunaviy topshiriq: SI jadvalini tekshirish</h3>
+  <ol class="steps">
+    <li><div class="st-title">SI natijasini jadvalga ko‘chiring</div><p>Har bir javobning SI kodi alohida ustunga: <code>№ | ekspert kodi | SI kodi</code>.</p></li>
+    <li><div class="st-title">Moslik ustunini qo‘shing</div><p>Excel’da: <code>=IF(B2=C2;1;0)</code>, keyin <code>=AVERAGE(D2:D13)</code> — moslik ulushi.</p></li>
+    <li><div class="st-title">Farqlarni o‘qing</div><p>Mos kelmagan har bir javobni ko‘rib, sababini yozing: «lekin», kinoya, ikki muammo, sheva…</p></li>
+    <li><div class="st-title">Qaror qabul qiling</div><p>Moslik yuqori (masalan, 80–90% dan ortiq) — natijadan cheklov bilan foydalanish mumkin; past bo‘lsa — kodbook/promptni aniqlashtirib, qayta ishlatish.</p></li>
+  </ol>
+
+  <h3>Tekshiruv stoli</h3>
+  <p><b>Topshiriq 4:</b> Quyida SI 17.2-jadvaldagi 12 ta javob bo‘yicha yozgan hisobot bor. Har bir da’voni asl ma’lumot bilan solishtiring va ✓ (to‘g‘ri) yoki ✗ (xato / asossiz) deb belgilang. <span class="xp">+25 XP</span></p>
+  <div class="card" id="a17-ts">
+    <style>
+      #a17-ts .a17-r{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px;margin:6px 0;background:var(--surface)}
+      #a17-ts .a17-r.ok{border-color:var(--ok);background:rgba(52,211,153,.10)}
+      #a17-ts .a17-r.no{border-color:var(--bad);background:rgba(251,113,133,.10)}
+      #a17-ts .a17-b button{min-width:42px}
+      #a17-ts .a17-b button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+      #a17-ts .a17-e{grid-column:1/-1;font-size:.86rem;color:var(--text-2);display:none}
+      #a17-ts .a17-r.ok .a17-e,#a17-ts .a17-r.no .a17-e{display:block}
+      #a17-ts .a17-sum{margin-top:10px;font-weight:700}
+    </style>
+    <h4 style="margin-top:0">🔍 SI hisobotidagi 8 ta da’vo</h4>
+    <div class="a17-list"></div>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn sm primary a17-chk" type="button">Tekshirish</button><button class="btn sm a17-rs" type="button">↺ Qaytadan</button></div>
+    <div class="a17-sum"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a17-ts'); if(!w) return;
+    var C=[
+      ["Jami 12 ta javob tahlil qilindi.",1,"To‘g‘ri: jadvalda 12 ta javob."],
+      ["Eng ko‘p uchragan muammo — internet (5 ta javob, 41,7%).",0,"Xato: ekspert bo‘yicha Internet — 4 ta (33,3%). SI №3 javobni («Internet bor, lekin oshxona…») internetga qo‘shib yuborgan."],
+      ["Issiqlik va issiq suv bilan bog‘liq muammolar 2 ta javobda uchraydi.",1,"To‘g‘ri: №2 va №5."],
+      ["Ovqat/oshxona muammosi faqat 1 ta javobda (8,3%) uchraydi.",0,"Xato: ekspert bo‘yicha 2 ta (№3, №7). №3 noto‘g‘ri kodlangani uchun bu ham noto‘g‘ri chiqdi — bitta xato ikki joyga ta’sir qiladi."],
+      ["Shovqin muammosi 2 ta javobda (16,7%) qayd etildi.",1,"To‘g‘ri: №4 va №10; 2/12 = 16,7%."],
+      ["Talabalarning ko‘pchiligi TTJ sharoitidan umuman norozi.",0,"Asossiz: savol «eng katta muammo» haqida edi; umumiy qoniqish darajasi so‘ralmagan. Bu xulosa ma’lumotdan kelib chiqmaydi."],
+      ["Muammolar asosan qish oylarida kuchayadi.",0,"Ma’lumotda yo‘q: faqat bitta javobda «qishda» deyilgan; mavsumiylik haqida so‘ralmagan. Bu — SI qo‘shgan «tendensiya»."],
+      ["«Boshqa» toifasiga xonadagi zichlik va maishiy texnika nosozligi kirdi.",1,"To‘g‘ri: №8 va №11."]
+    ];
+    var L=w.querySelector('.a17-list'), sum=w.querySelector('.a17-sum'), ans={};
+    function chiz(){ans={}; sum.textContent=''; L.innerHTML=C.map(function(c,i){return '<div class="a17-r" data-i="'+i+'"><span>'+(i+1)+'. '+c[0]+'</span><span class="a17-b"><button class="btn sm" type="button" data-v="1" aria-label="to‘g‘ri">✓</button> <button class="btn sm" type="button" data-v="0" aria-label="xato">✗</button></span><div class="a17-e">'+c[2]+'</div></div>';}).join('');
+      L.querySelectorAll('.a17-r').forEach(function(r){r.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){r.querySelectorAll('button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); ans[r.dataset.i]=+b.dataset.v;});});});}
+    w.querySelector('.a17-chk').addEventListener('click',function(){
+      if(Object.keys(ans).length<C.length){sum.textContent='Yana '+(C.length-Object.keys(ans).length)+' ta da’vo baholanmagan.';return;}
+      var s=0; L.querySelectorAll('.a17-r').forEach(function(r){var i=+r.dataset.i, ok=ans[i]===C[i][1]; if(ok) s++; r.classList.remove('ok','no'); r.classList.add(ok?'ok':'no');});
+      sum.textContent='Natija: '+s+' / '+C.length+'. '+(s===C.length?'🏆 A’lo! SI hisobotidagi 4 ta muammoni topdingiz: 2 ta hisob xatosi va 2 ta asossiz xulosa.':'Qizil kartochkalardagi izohlarni o‘qing: SI xatolari ko‘pincha bitta noto‘g‘ri kodlashdan boshlanadi va bir necha raqamga «yuqadi».');
+    });
+    w.querySelector('.a17-rs').addEventListener('click',chiz);
+    chiz();
+  })();
+  </script>
+
+  <div class="callout info"><span class="ct">Xatolar turlari</span><p>SI natijalarida uch turdagi muammo uchraydi: <b>1) kodlash xatosi</b> (javob noto‘g‘ri toifaga tushgan), <b>2) hisob xatosi</b> (son, foiz, yig‘indi), <b>3) talqin xatosi</b> — ma’lumotdan kelib chiqmaydigan xulosa, ortiqcha umumlashtirish, qo‘shib yozilgan «tendensiya». Uchinchisi eng xavflisi: u raqam ko‘rinishida emas, ishonchli jumla ko‘rinishida keladi.</p></div>
+
+  <h3>Python bilan tekshirish</h3>
+  <p>Hisobni qo‘lda qilish o‘rniga kichik dastur yozamiz. U SI bergan kodlar ro‘yxatini oladi va har bir toifaning soni va foizini chiqaradi — natijani SI jadvali bilan solishtirasiz.</p>
+  <div class="w-py" data-title="Namuna: toifalar chastotasi" data-desc="Kodlar ro‘yxatini o‘zgartirib ko‘ring. Counter — sanash uchun tayyor vosita.">
+  <script type="text/plain" class="kod">
+from collections import Counter
+si_kodlari = ["Internet", "Issiqlik/suv", "Internet", "Shovqin/tartib",
+              "Issiqlik/suv", "Internet", "Ovqat/oshxona", "Boshqa",
+              "Internet", "Shovqin/tartib", "Boshqa", "Internet"]
+jami = len(si_kodlari)
+sanoq = Counter(si_kodlari)
+for toifa, soni in sanoq.most_common():
+    print(f"{toifa}: {soni} ta ({soni / jami * 100:.1f}%)")
+print("Jami:", jami)
+  </script></div>
+
+  <div class="w-py" data-title="Topshiriq 5. Chastota jadvali" data-desc="Birinchi qatorda javoblar soni n, keyingi n qatorda — har bir javobning toifasi kiritiladi. Har bir toifa uchun «Toifa: soni (foiz%)» ni chiqaring: avval soni ko‘p bo‘lgani, soni teng bo‘lsa — alifbo tartibida. Foiz 1 xona aniqlikda." data-stdin="5\nInternet\nShovqin\nInternet\nOshxona\nShovqin">
+  <script type="text/plain" class="kod">
+n = int(input())
+kodlar = []
+for i in range(n):
+    kodlar.append(input())
+# shu yerdan davom ettiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"5\nInternet\nShovqin\nInternet\nOshxona\nShovqin","out":"Internet: 2 (40.0%)\nShovqin: 2 (40.0%)\nOshxona: 1 (20.0%)","nom":"5 ta javob"},{"in":"3\nSuv\nSuv\nSuv","out":"Suv: 3 (100.0%)","nom":"bitta toifa"},{"in":"6\nB\nA\nC\nA\nB\nA","out":"A: 3 (50.0%)\nB: 2 (33.3%)\nC: 1 (16.7%)","nom":"saralash"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+kodlar = []
+for i in range(n):
+    kodlar.append(input())
+sanoq = {}
+for k in kodlar:
+    sanoq[k] = sanoq.get(k, 0) + 1
+for toifa, soni in sorted(sanoq.items(), key=lambda x: (-x[1], x[0])):
+    print(f"{toifa}: {soni} ({soni / n * 100:.1f}%)")
+  </script></div>
+
+  <div class="w-py" data-title="Topshiriq 6. SI da’vosini tekshirish" data-desc="1-qator: n; keyingi n qator — ekspert kodlari; so‘ng SI da’vosi: toifa nomi va foiz (masalan, 41.7). Haqiqiy foiz da’vodan 1 foiz punktdan ko‘p farq qilmasa «Tasdiqlandi: X%», aks holda «Rad etildi: haqiqiy X%, SI Y%». X — 1 xona aniqlikda." data-stdin="4\nInternet\nSuv\nInternet\nShovqin\nInternet\n50">
+  <script type="text/plain" class="kod">
+n = int(input())
+kodlar = [input() for i in range(n)]
+toifa = input()
+dav = float(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nInternet\nSuv\nInternet\nShovqin\nInternet\n50","out":"Tasdiqlandi: 50.0%","nom":"to‘g‘ri da’vo"},{"in":"12\nInternet\nSuv\nOshxona\nShovqin\nSuv\nInternet\nOshxona\nBoshqa\nInternet\nShovqin\nBoshqa\nInternet\nInternet\n41.7","out":"Rad etildi: haqiqiy 33.3%, SI 41.7%","nom":"TTJ: SI xatosi"},{"in":"3\nA\nB\nC\nA\n33","out":"Tasdiqlandi: 33.3%","nom":"yaxlitlash ichida"},{"in":"5\nA\nA\nB\nB\nB\nC\n10","out":"Rad etildi: haqiqiy 0.0%, SI 10.0%","nom":"toifa yo‘q"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+kodlar = [input() for i in range(n)]
+toifa = input()
+dav = float(input())
+haq = kodlar.count(toifa) / n * 100
+if abs(haq - dav) <= 1:
+    print(f"Tasdiqlandi: {haq:.1f}%")
+else:
+    print(f"Rad etildi: haqiqiy {haq:.1f}%, SI {dav:.1f}%")
+  </script></div>
+
+  <div class="w-match" data-title="Topshiriq 7. Xato ↔ turi"><script type="application/json">
+  [["SI 12 ta javobdan 13 tasini sanagan","Hisob xatosi"],["«Internet bor, lekin oshxona yopiq» — «Internet» deb kodlangan","Kodlash xatosi"],["«Barcha talabalar TTJ’dan norozi» degan xulosa","Talqin xatosi (ortiqcha umumlashtirish)"],["Ma’lumotda yo‘q «mavsumiy tendensiya» qo‘shilgan","Gallyutsinatsiya"],["Foizlar yig‘indisi 112%","Hisob xatosi"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Maxfiylik va etika" data-sub="17.4-mavzu">
+  <h2>Sun’iy intellekt natijalaridan foydalanishda maxfiylik, akademik halollik va tadqiqot etikasi talablarini hisobga olish</h2>
+  <p class="lead-p">Ommaviy chatbotga yuborilgan har bir matn — sizning kompyuteringizdan chiqib ketgan ma’lumot. Xizmat uni saqlashi, xodimlari ko‘rishi yoki (sozlamalarga qarab) modelni yaxshilashda ishlatishi mumkin. Shuning uchun respondent javobini SI’ga yuborishdan oldin uni <b>xuddi e’lon qilinadigan matndek</b> tozalang.</p>
+
+  <div class="table-wrap"><div class="cap">17.5-jadval. Nimani olib tashlash yoki almashtirish kerak</div>
+  <table><thead><tr><th>Turi</th><th>Misol</th><th>Almashtirish</th></tr></thead><tbody>
+    <tr><td>To‘g‘ridan-to‘g‘ri identifikatorlar</td><td>ism-familiya, telefon, e-mail, @username, pasport/JSHSHIR, aniq manzil</td><td>[ISM], [TELEFON], [MANZIL]</td></tr>
+    <tr><td>Bilvosita identifikatorlar</td><td>guruh raqami, xona raqami, aniq tug‘ilgan sana, kichik qishloq nomi, noyob lavozim</td><td>umumlashtirish: «2-kurs», «18–20 yosh», «tuman markazi»</td></tr>
+    <tr><td>Uchinchi shaxslar</td><td>respondent tilga olgan boshqa odamlar: «komendant Karimova»</td><td>[XODIM], [QO‘SHNI]</td></tr>
+    <tr><td>Nozik mavzular</td><td>sog‘liq, din, siyosiy qarash, oilaviy nizolar</td><td>faqat zarur bo‘lsa, umumlashtirilgan holda; ba’zan umuman yubormaslik</td></tr>
+  </tbody></table></div>
+
+  <h3>Maxfiylik filtri</h3>
+  <p><b>Topshiriq 8:</b> Quyida fokus-guruh intervyusidan parcha bor. Uni SI’ga yuborishdan oldin shaxsiy va bilvosita identifikatorlarni bosib «qora bo‘yoq» bilan yoping. Ortiqcha so‘zlarni yopmang — tahlil uchun mazmun qolishi kerak. <span class="xp">+25 XP</span></p>
+  <div class="card" id="a17-mf">
+    <style>
+      #a17-mf .a17-tx{line-height:2.1;padding:12px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:.98rem}
+      #a17-mf .a17-w{cursor:pointer;border-radius:4px;padding:1px 1px}
+      #a17-mf .a17-w:hover{background:rgba(var(--accent-rgb),.15)}
+      #a17-mf .a17-w.red{background:var(--text);color:var(--text);border-radius:3px}
+      #a17-mf .a17-w.miss{outline:2px solid var(--bad);background:rgba(251,113,133,.2)}
+      #a17-mf .a17-w.over{outline:2px dashed var(--warn)}
+      #a17-mf .a17-w.good{background:var(--ok);color:var(--ok)}
+      #a17-mf .a17-res{margin-top:10px;white-space:pre-line}
+      #a17-mf .a17-snd{margin-top:10px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line-2);font:.88rem/1.5 var(--f-mono);display:none;white-space:pre-wrap}
+    </style>
+    <h4 style="margin-top:0">🖍 Maxfiylik filtri <small style="font-weight:400;color:var(--text-2)">(so‘zni bosing — yopiladi, yana bosing — ochiladi)</small></h4>
+    <div class="a17-tx"></div>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sm primary a17-go" type="button">📤 SI’ga yuborish (tekshirish)</button><button class="btn sm a17-rs" type="button">↺ Qaytadan</button></div>
+    <div class="a17-res"></div>
+    <div class="a17-snd"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a17-mf'); if(!w) return;
+    var T="Moderator: Iltimos, o‘zingizni tanishtiring. | Respondent: Men *Dilnoza* *Yusupova*, *SOC-24-07* guruhdanman, TTJ’ning *312-xonasida* turaman. Telefonim *+998* *91* *234* *56* *78*, Telegram’da *@dilnoza_y02*. Eng katta muammo — kechqurun internet yo‘qligi. Komendant *Rahimova* opa «tez orada tuzatamiz» deydi, lekin bir oydan beri o‘zgarish yo‘q. Men *2006-yil* *14-martda* tug‘ilganman, *Baliqchi* tumanidagi *Qo‘rg‘ontepa* qishlog‘idanman, uyga borsam ham internet sust. Kutubxonada o‘tirib dars tayyorlaymiz.";
+    var tx=w.querySelector('.a17-tx'), res=w.querySelector('.a17-res'), snd=w.querySelector('.a17-snd');
+    function chiz(){
+      res.textContent=''; snd.style.display='none';
+      var parts=T.split(' '), h=[];
+      parts.forEach(function(p,i){
+        if(p==='|'){h.push('<br>');return;}
+        var pii=/^\*/.test(p), clean=p.replace(/\*/g,'');
+        h.push('<span class="a17-w" data-p="'+(pii?1:0)+'" data-i="'+i+'">'+clean+'</span>');
+      });
+      tx.innerHTML=h.join(' ');
+      tx.querySelectorAll('.a17-w').forEach(function(s){s.addEventListener('click',function(){if(s.dataset.done) return; s.classList.toggle('red');});});
+    }
+    w.querySelector('.a17-go').addEventListener('click',function(){
+      var jami=0,top=0,ort=0,miss=0;
+      tx.querySelectorAll('.a17-w').forEach(function(s){var p=s.dataset.p==='1',r=s.classList.contains('red'); s.dataset.done=1;
+        if(p){jami++; if(r){top++;s.classList.add('good');} else {miss++;s.classList.add('miss');}} else if(r){ort++;s.classList.add('over');}});
+      var ok=miss===0;
+      res.textContent=(ok?'✅ Barcha '+jami+' ta identifikator yopildi.':'❌ '+miss+' ta identifikator ochiq qoldi (qizil ramkada) — bu matn SI’ga yuborilmaydi!')+(ort?'\n⚠ '+ort+' ta oddiy so‘z ortiqcha yopildi (sariq ramka) — tahlil uchun mazmun yo‘qolishi mumkin.':'')+'\nYopilishi kerak edi: ism-familiya, guruh, xona, telefon, Telegram, uchinchi shaxs (komendant), aniq tug‘ilgan sana, tuman va qishloq nomi.';
+      if(ok){
+        var out=[]; tx.querySelectorAll('.a17-w').forEach(function(s){out.push(s.dataset.p==='1'?'█'+((s.textContent.match(/[,.]$/)||[''])[0]):s.textContent);});
+        snd.style.display='block'; snd.textContent='SI’ga yuborilgan matn:\n'+out.join(' ').replace(/█(?: █)+/g,'█').replace(/█/g,'[YASHIRILDI]');
+      }
+    });
+    w.querySelector('.a17-rs').addEventListener('click',chiz);
+    chiz();
+  })();
+  </script>
+
+  <h3>Akademik halollik: SI’dan foydalanishni oshkor qilish</h3>
+  <p>SI yordamida bajarilgan ish — sizning ishingiz bo‘lib qolishi uchun, uning hissasi ochiq yozilishi kerak. Quyidagi namuna hisobotning «Metodika» bo‘limiga qo‘shiladi:</p>
+  <div class="callout note"><span class="ct">Namuna: SI’dan foydalanish qaydi</span><p>«Ochiq savolga berilgan 12 ta javob anonimlashtirilgandan so‘ng [vosita nomi] (foydalanilgan sana: [sana]) yordamida oldindan belgilangan 5 toifali kodbook asosida dastlabki kodlandi. Prompt matni 1-ilovada keltirilgan. Barcha javoblar muallif tomonidan qo‘lda qayta kodlandi; moslik darajasi 92% ni tashkil etdi, farqli holatlar muallif qarori bilan hal qilindi. Hisob-kitoblar Python’da bajarildi. Matnning tahliliy qismi muallif tomonidan yozilgan.»</p></div>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Ruxsat etilgan (odatda)</h4><ul><li>g‘oya va reja qoralamasi</li><li>atamalarni tushuntirish, tarjima</li><li>formula, kod yozishda yordam</li><li>anonim ma’lumotni dastlabki kodlash (tekshirish bilan)</li><li>matn grammatikasini tekshirish</li></ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Ruxsat etilmagan</h4><ul><li>SI matnini o‘z matni sifatida topshirish</li><li>tekshirilmagan manbalarni adabiyotga qo‘shish</li><li>respondent ma’lumotini roziliksiz yuborish</li><li>ma’lumot «to‘qish» yoki natijani «chiroyli» qilish uchun o‘zgartirish</li><li>SI’dan foydalanishni yashirish</li></ul></div>
+  </div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Qoidalar universitet, fakultet va hatto o‘qituvchiga qarab farq qilishi mumkin. Topshiriqni bajarishdan oldin SI’dan foydalanish ruxsat etilgan-etilmaganini aniqlang. Shubha bo‘lsa — so‘rang va oshkor qiling.</p></div>
+
+  <div class="w-tf" data-title="Topshiriq 9. Etik vaziyatlar"><script type="application/json">
+  [{"s":"Respondent ismini o‘chirib, guruh raqamini qoldirsangiz — matn anonim.","a":false,"e":"Guruh raqami kichik jamoani bildiradi; boshqa belgilar bilan birga odamni oson tanitadi."},
+   {"s":"SI bergan kodlarni qo‘lda tekshirganingizni hisobotda yozish shart emas.","a":false,"e":"Tekshiruv usuli va moslik darajasi — natijaning ishonchliligini ko‘rsatadi; metodikada yoziladi."},
+   {"s":"SI yordamida tozalangan grammatikani oshkor qilish ko‘p hollarda tavsiya etiladi.","a":true,"e":"Ko‘pgina OTM va jurnallar kichik yordamni ham qayd etishni so‘raydi; aniq talabni o‘z OTMingizdan bilib oling."},
+   {"s":"Natija «chiroyliroq» chiqishi uchun SI’dan bir nechta javobni o‘zgartirib yozishni so‘rash mumkin.","a":false,"e":"Bu — ma’lumotlarni soxtalashtirish (fabrikatsiya), eng og‘ir akademik qoidabuzarliklardan biri."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«Tahlil qil» kabi bir so‘zli prompt</td><td>Umumiy, tekshirib bo‘lmaydigan javob</td><td>6 komponentli prompt</td></tr>
+    <tr><td>Toifalar ro‘yxati berilmagan</td><td>SI o‘z toifalarini o‘ylab topadi</td><td>Kodbook: nom + ta’rif + misol</td></tr>
+    <tr><td>Foiz va sonlarni tekshirmaslik</td><td>Hisobotda xato raqamlar</td><td>Python/Excel bilan qayta hisoblash</td></tr>
+    <tr><td>SI xulosasini so‘zma-so‘z ko‘chirish</td><td>Asossiz «tendensiya» va umumlashtirishlar</td><td>Har bir xulosani raqam bilan asoslash</td></tr>
+    <tr><td>Faqat ismni o‘chirish</td><td>Bilvosita identifikatorlar orqali oshkor bo‘lish</td><td>Guruh, xona, sana, joy nomlarini ham umumlashtirish</td></tr>
+    <tr><td>SI’dan foydalanishni yozmaslik</td><td>Akademik halollik buzilishi</td><td>Metodikada qayd</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: inson va SI kodlashi — moslik kalkulyatori</h3>
+    <p>Sotsiolog 17.2-jadvaldagi kabi javoblarni o‘zi kodladi, SI ham kodladi. Dastur ikkalasini solishtirib, qaror chiqarsin. <span class="xp">+50 XP</span></p>
+    <p><b>Kiritish:</b> 1-qatorda n, keyingi n qatorda <code>inson_kodi;si_kodi</code> (nuqtali vergul bilan).<br>
+    <b>Chiqarish:</b><br>1) <code>Moslik: k/n (p%)</code> — p 1 xona aniqlikda;<br>2) har bir mos kelmagan javob uchun: <code>Farq: i-javob: inson=X, SI=Y</code> (i — 1 dan boshlanadi);<br>3) oxirgi qator: p ≥ 80 bo‘lsa <code>Qaror: natijadan foydalanish mumkin</code>, aks holda <code>Qaror: promptni aniqlashtiring</code>.</p>
+    <div class="w-py" data-title="Moslik kalkulyatori" data-stdin="5\nInternet;Internet\nOshxona;Internet\nSuv;Suv\nShovqin;Shovqin\nBoshqa;Boshqa" data-rows="14">
+    <script type="text/plain" class="kod">
+n = int(input())
+# har bir qatorni ';' bo‘yicha ajrating: inson, si = input().split(';')
+    </script>
+    <script type="application/json" class="testlar">[{"in":"5\nInternet;Internet\nOshxona;Internet\nSuv;Suv\nShovqin;Shovqin\nBoshqa;Boshqa","out":"Moslik: 4/5 (80.0%)\nFarq: 2-javob: inson=Oshxona, SI=Internet\nQaror: natijadan foydalanish mumkin","nom":"chegara 80%"},{"in":"4\nA;B\nA;A\nC;B\nD;D","out":"Moslik: 2/4 (50.0%)\nFarq: 1-javob: inson=A, SI=B\nFarq: 3-javob: inson=C, SI=B\nQaror: promptni aniqlashtiring","nom":"past moslik"},{"in":"3\nX;X\nY;Y\nZ;Z","out":"Moslik: 3/3 (100.0%)\nQaror: natijadan foydalanish mumkin","nom":"to‘liq moslik"},{"in":"6\nInternet;Internet\nSuv;Suv\nOshxona;Internet\nShovqin;Shovqin\nBoshqa;Suv\nInternet;Internet","out":"Moslik: 4/6 (66.7%)\nFarq: 3-javob: inson=Oshxona, SI=Internet\nFarq: 5-javob: inson=Boshqa, SI=Suv\nQaror: promptni aniqlashtiring","nom":"66.7%"}]</script>
+    <script type="text/plain" class="yechim">
+n = int(input())
+mos = 0
+farqlar = []
+for i in range(1, n + 1):
+    inson, si = input().split(';')
+    if inson == si:
+        mos += 1
+    else:
+        farqlar.append(f"Farq: {i}-javob: inson={inson}, SI={si}")
+p = mos / n * 100
+print(f"Moslik: {mos}/{n} ({p:.1f}%)")
+for f in farqlar:
+    print(f)
+if p >= 80:
+    print("Qaror: natijadan foydalanish mumkin")
+else:
+    print("Qaror: promptni aniqlashtiring")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Prompt formulasining qaysi komponenti SI’ni «to‘qib chiqarish»dan ko‘proq tiyadi?","o":["Cheklovlar","Rol","Kontekst","Format"],"a":0,"e":"«Faqat berilgan ma’lumotga tayan» kabi cheklovlar."},
+   {"q":"12 ta javobdan 4 tasi «Internet». SI «41,7%» deb yozdi. Qanday baholaysiz?","o":["Xato: 4/12 = 33,3%","To‘g‘ri","Yaxlitlash farqi, muhim emas","Tekshirib bo‘lmaydi"],"a":0,"e":"8 foiz punkt farq — hisob yoki kodlash xatosi."},
+   {"q":"Inson va SI 50 ta javobdan 44 tasida bir xil kod qo‘ydi. Moslik?","o":["88%","44%","94%","6%"],"a":0,"e":"44 / 50 × 100 = 88%."},
+   {"q":"Qaysi biri bilvosita identifikator?","o":["TTJ xona raqami","«internet sekin» degan fikr","javob uzunligi","so‘rovnoma sanasi"],"a":0,"e":"Xona raqami kichik guruhga, hatto bitta odamga ishora qiladi."},
+   {"q":"Hisobotda SI’dan foydalanish qaydida nima bo‘lishi shart emas?","o":["SI’ga bergan barcha salomlashuv xabarlaringiz","vosita nomi va sanasi","qaysi vazifada ishlatilgani","natija qanday tekshirilgani"],"a":0,"e":"Asosiy ko‘rsatmalar ilovada beriladi; ortiqcha yozishmalar shart emas."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Yaxshi promptning 6 ta komponentini ayting.</summary><p>Rol, kontekst, vazifa, ma’lumot, format, cheklovlar.</p></details>
+    <details class="qa"><summary>Nima uchun promptga kodbook qo‘shiladi?</summary><p>SI o‘z toifalarini o‘ylab topmasligi, natija takrorlanadigan va inson kodlashi bilan solishtiriladigan bo‘lishi uchun.</p></details>
+    <details class="qa"><summary>Iterativ prompt nima?</summary><p>Birinchi natijadagi xatolarga qarab ko‘rsatmani aniqlashtirib (chegaraviy holat qoidasi, format talabi) qayta so‘rash.</p></details>
+    <details class="qa"><summary>SI natijasini tekshirishning 5 savolini ayting.</summary><p>Sonlar yig‘indisi to‘g‘rimi; foizlar to‘g‘rimi; javoblar to‘g‘ri kodlanganmi; xulosalar ma’lumotdan kelib chiqadimi; yo‘q narsa qo‘shilganmi.</p></details>
+    <details class="qa"><summary>Kodlash, hisob va talqin xatolarining farqi nimada?</summary><p>Kodlash — javob noto‘g‘ri toifaga tushishi; hisob — son/foiz xatosi; talqin — ma’lumotdan kelib chiqmaydigan yoki ortiqcha umumlashtirilgan xulosa.</p></details>
+    <details class="qa"><summary>Moslik darajasi qanday hisoblanadi va nima uchun kerak?</summary><p>Bir xil kodlangan javoblar soni / jami × 100. U SI kodlashi qanchalik ishonchli ekanini va promptni aniqlashtirish kerak-kerakmasligini ko‘rsatadi.</p></details>
+    <details class="qa"><summary>SI’ga yuborishdan oldin matndan nimalar olib tashlanadi?</summary><p>To‘g‘ridan-to‘g‘ri identifikatorlar (ism, telefon, @username, manzil), bilvosita identifikatorlar (guruh, xona, aniq sana, kichik joy nomi) va uchinchi shaxslar haqidagi ma’lumotlar.</p></details>
+    <details class="qa"><summary>SI’dan foydalanish qaydiga nimalar yoziladi?</summary><p>Vosita nomi va sanasi, qaysi vazifada ishlatilgani, asosiy prompt (ilovada), natija qanday tekshirilgani va moslik darajasi, muallif hissasi.</p></details>
+    <details class="qa"><summary>Qaysi holatlarda SI’dan foydalanish akademik halollikni buzadi?</summary><p>SI matnini o‘z ishi sifatida topshirish, tekshirilmagan manbalar, ma’lumotni to‘qish yoki o‘zgartirish, foydalanishni yashirish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Sun’iy intellekt va sotsiologik tadqiqotlarning istiqbolli yo‘nalishlari»</b> (12 soat). Variantingizdagi mavzu bo‘yicha 15–20 ta ochiq javob yoki izoh to‘plang (yoki o‘qituvchi bergan to‘plamdan foydalaning), ularni anonimlashtiring, kodbook tuzing, SI bilan kodlang, o‘zingiz ham kodlang va moslik darajasini hisoblang.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Talabalarning stipendiya miqdori haqidagi fikrlari: 4–5 toifali kodbook.","Shahar avtobuslari haqida Telegram izohlari: tonallik (ijobiy/salbiy/neytral) va mavzular.","Onlayn ta’lim tajribasi haqidagi ochiq javoblar: afzallik va muammolar toifalari.","Mahalladagi yoshlar bo‘sh vaqti: nima bilan shug‘ullanishlari bo‘yicha toifalash.","Ijtimoiy tarmoqlarda yangilik o‘qish odatlari: manba turlari bo‘yicha kodlash.","Universitet oshxonasi haqidagi fikrlar: narx, sifat, xizmat, gigiyena toifalari.","Talabalarning yarim kunlik ishga munosabati: sabablar va to‘siqlar bo‘yicha kodlash.","Kutubxona xizmatlari haqidagi takliflar: toifalar va ustuvorlik.","Yoshlar va kitobxonlik: o‘qimaslik sabablari bo‘yicha ochiq javoblar.","Sport inshootlari va sog‘lom turmush tarzi: mahalla yoshlari fikrlari.","Raqamli davlat xizmatlari (my.gov.uz) tajribasi: qulaylik va muammolar toifalari.","SI’dan o‘qishda foydalanish: talabalar qanday maqsadlarda ishlatishi bo‘yicha toifalash."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Ma’lumot to‘g‘ri anonimlashtirilgan, kodbook aniq (ta’rif va misollar bilan)</td><td>1</td></tr>
+    <tr><td>Prompt 6 komponentli, iteratsiya (1-va yakuniy prompt) ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>SI natijasi tekshirilgan: moslik darajasi hisoblangan, farqlar tahlil qilingan</td><td>2</td></tr>
+    <tr><td>Xulosa ma’lumotga asoslangan, SI’dan foydalanish oshkor qilingan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Prompt formulasi</b>Rol + kontekst + vazifa + ma’lumot + format + cheklov.</div>
+    <div><b>Kodbook</b>Toifalar nomi, ta’rifi va chegaraviy holat qoidalari — SI’ga ham, insonga ham.</div>
+    <div><b>Iteratsiya</b>Birinchi natijadan keyin promptni aniqlashtirish — normal jarayon.</div>
+    <div><b>5 savollik tekshiruv</b>Yig‘indi, foiz, kodlash, xulosa asosliligi, qo‘shilgan narsalar.</div>
+    <div><b>Moslik darajasi</b>Inson va SI kodlari mosligi — natijaga ishonch mezoni.</div>
+    <div><b>Hisob — dasturda</b>Foiz va sonlarni Python yoki Excel’da qayta hisoblang.</div>
+    <div><b>Maxfiylik</b>To‘g‘ridan-to‘g‘ri va bilvosita identifikatorlarni yuborishdan oldin olib tashlang.</div>
+    <div><b>Oshkoralik</b>SI’dan foydalanish metodikada qayd etiladi — javobgarlik sizda.</div>
+  </div>
+</section>

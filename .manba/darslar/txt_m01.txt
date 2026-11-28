@@ -1,0 +1,181 @@
+ raqamli ma’lumot . Sotsiolog uchun bu — yangi «mikroskop». Bu darsda raqamli axborot texnologiyalari nima ekanini, ular qanday rivojlanganini va sotsiolog ularni ma’lumot yig‘ish, qayta ishlash va taqdim etishda qanday ishlatishini o‘rganasiz.",
+ "goals": [
+ "axborot, ma’lumot, raqamli texnologiya, AKT va raqamlashtirish tushunchalarini farqlay olasiz",
+ "axborot texnologiyalarining rivojlanish bosqichlarini (axborot inqiloblarini) misollar bilan tushuntira olasiz",
+ "raqamli texnologiyalarning zamonaviy jamiyatdagi o‘rnini O‘zbekiston hayotidan misollar bilan asoslay olasiz",
+ "sotsiologik faoliyatda raqamli texnologiyalardan foydalanishning asosiy yo‘nalishlarini sanab bera olasiz",
+ "tadqiqotning har bir bosqichi (yig‘ish, saqlash, qayta ishlash, tahlil, taqdim) uchun mos raqamli vositani tanlay olasiz",
+ "raqamli ma’lumotlarning imkoniyatlari bilan birga cheklovlari va xavflarini ham ko‘ra olasiz"
+ ],
+ "z": "Jamiyatni raqamlar orqali ko‘ring",
+ "pyto": "Salom! Men sizning raqamli yo‘ldoshingizman 📱. Bu fanda dasturchi bo‘lish shart emas — vazifamiz raqamli vositalarni sotsiologning qo‘lidagi asbob ga aylantirish. Har bir simulyatorni bosib, sinab ko‘ring: xato qilishdan qo‘rqmang, hammasi shu sahifaning ichida."
+}
+-->
+ Bir kunda siz o‘zingiz haqingizda nechta «ma’lumot» qoldirasiz? 
+Telefon soat 7:00 da budilnik chalindi (vaqt), siz Instagram’ni ochdingiz (qiziqishlar), avtobusga ATTO kartasi bilan to‘ladingiz (harakat yo‘nalishi), Uzum’dan quloqchin buyurtma qildingiz (iste’mol), guruh chatiga «bugun dars bormi?» deb yozdingiz (ijtimoiy aloqa). Bularning har biri biror serverda yozuv bo‘lib qoladi. Million kishining shunday yozuvlari jamlansa — jamiyatning «rentgen surati» paydo bo‘ladi. XX asr sotsiologi bunday ma’lumotni yillab yig‘ardi; bugun u bir necha daqiqada mavjud. Lekin u to‘g‘rimi , to‘liqmi va undan foydalanish odobga to‘g‘ri keladimi ? Butun fan shu savollar atrofida quriladi.
+Tayanch iboralar
+Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.
+Raqamli axborot texnologiyalarining asosiy tushunchalari, rivojlanish bosqichlari va zamonaviy jamiyatdagi o‘rni
+«Axborot» va «ma’lumot» so‘zlarini kundalik hayotda bir ma’noda ishlatamiz. Ammo sotsiolog uchun farq juda muhim: tadqiqotchi ma’lumot yig‘adi, lekin jamiyatga axborot va bilim taqdim etadi.
+ Ta’rif 
+ Raqamli axborot texnologiyalari — axborotni raqamli (ikkilik, 0 va 1) shaklda yig‘ish, saqlash, qayta ishlash, uzatish va taqdim etish uchun qo‘llaniladigan apparat vositalari (kompyuter, smartfon, server), dasturiy vositalar (ofis dasturlari, statistik paketlar, ilovalar) va tarmoqlar (internet, bulutli xizmatlar) majmui.
+Ma’lumotdan donolikka: DIKW piramidasi
+Axborot fanida mashhur model bor — DIKW (Data – Information – Knowledge – Wisdom). Uni sotsiologik so‘rov misolida ko‘raylik.
+ [svg]
+ 1.1-rasm. DIKW piramidasi: xom ma’lumot → ma’noli axborot → bog‘lanishlarni tushunish (bilim) → to‘g‘ri qaror (donolik)
+📊 Analog axborot
+Uzluksiz shaklda: qog‘ozdagi anketa, magnitofon tasmasidagi intervyu, devordagi e’lon. Nusxalash sifatni pasaytiradi, qidirish qiyin.
+💾 Raqamli axborot
+Bitlar (0/1) ketma-ketligi. Nusxasi asl nusxadan farq qilmaydi, soniyada uzatiladi, bir zumda qidiriladi va kompyuter tomonidan hisoblanadi.
+ Bilasizmi? 
+1 bayt = 8 bit. Lotin harfidagi bitta belgi odatda 1 bayt, «o‘» kabi maxsus belgilar UTF-8 kodlashda 2–3 bayt oladi. 1000 respondentli, 30 savolli so‘rovnoma natijalari jadvali bor-yo‘g‘i bir necha yuz kilobayt — bitta selfi rasmidan ham kichik!
+Rivojlanish bosqichlari: axborot inqiloblari
+Insoniyat tarixida axborot bilan ishlash usuli tubdan o‘zgargan bir necha davr bor. Ularni ko‘pincha axborot inqiloblari deb atashadi. Har bir inqilob nafaqat texnikani, balki jamiyat tuzilishini ham o‘zgartirgan — bu sotsiolog uchun eng qiziq jihat. Quyidagi vaqt chizig‘ida bosqichni tanlang.
+🕰 Axborot inqiloblari vaqt chizig‘i
+1.1-jadval. Raqamli texnologiyalarning asosiy tarkibiy qismlari
+ Qism Nima kiradi Talaba hayotidan misol 
+ Apparat ta’minoti (hardware) kompyuter, smartfon, server, printer, skaner noutbuk, telefon, universitet kompyuter sinfi 
+ Dasturiy ta’minot (software) operatsion tizim, ofis dasturlari, ilovalar Windows/Android, Word, Excel, Telegram 
+ Tarmoq va aloqa internet, Wi-Fi, mobil aloqa (4G/5G) yotoqxona Wi-Fi’si, mobil internet paketi 
+ Ma’lumotlar matn, son, rasm, audio, video, joylashuv anketalar, fotosuratlar, ovozli xabarlar 
+ Xizmatlar va platformalar bulut, davlat portallari, marketpleyslar Google Drive, my.gov.uz, Uzum, HEMIS 
+ Inson foydalanuvchi, tadqiqotchi, administrator siz — eng muhim «komponent»! 
+Zamonaviy jamiyatdagi o‘rni
+Bugun raqamli texnologiyalar «qo‘shimcha qulaylik» emas, balki jamiyatning infratuzilmasi — xuddi yo‘l, suv yoki elektr kabi. O‘zbekistonda ham hayotning ko‘p sohasi raqamlashgan:
+ 🏛 Davlat xizmatlari my.gov.uz portali orqali ma’lumotnoma olish, ariza berish — navbatsiz va qog‘ozsiz.
+ 💳 Moliya Click, Payme, Uzum Bank — kommunal to‘lovdan tortib do‘stga pul o‘tkazishgacha.
+ 🎓 Ta’lim HEMIS’da baholar va dars jadvali, ZiyoNET elektron kutubxonasi, onlayn kurslar.
+ 🛒 Savdo Uzum Market, OLX — bozor endi smartfon ichida.
+ 🚕 Transport Yandex Go, ATTO kartasi, metro va avtobus harakati ilovalari.
+ 💬 Muloqot Telegram guruhlari — mahalla, kurs, ota-onalar chatlari: yangi ijtimoiy tuzilma.
+ Sotsiolog nigohi 
+Texnologiya neytral emas. Telegram mahalla chatlari qo‘shnichilik munosabatlarini o‘zgartiradi, Uzum bozor madaniyatini o‘zgartiradi, my.gov.uz fuqaro va davlat o‘rtasidagi masofani qisqartiradi. Raqamli texnologiyalar ham sotsiologiyaning vositasi (tadqiqot quroli), ham predmeti (o‘rganish obyekti) — shu ikki tomonni doim ajrating.
+Sotsiologik faoliyatda raqamli texnologiyalardan foydalanish yo‘nalishlari hamda ularning tadqiqot jarayoniga ta’siri
+Sotsiolog bugun ikki xil ish qiladi: an’anaviy usullarni raqamli vositalar bilan tezlashtiradi va butunlay yangi — faqat raqamli dunyoda mumkin bo‘lgan — usullarni qo‘llaydi.
+📝
+Onlayn so‘rovlar
+Google Forms, Microsoft Forms, KoboToolbox: anketani minglab respondentga bir zumda yetkazish (keyingi ma’ruza mavzusi).
+🗄
+Ma’lumotlar bazalari
+Respondentlar, intervyular, statistik ko‘rsatkichlarni tizimli saqlash va qidirish (3-ma’ruza).
+📈
+Statistik tahlil
+Excel, Google Sheets, SPSS, PSPP, R, Jamovi: foiz, o‘rtacha, bog‘liqlik, farqlarni hisoblash.
+💬
+Ijtimoiy tarmoq tahlili
+Postlar, izohlar, reaksiyalar orqali jamoatchilik fikri va guruhlar o‘rtasidagi aloqalarni o‘rganish.
+🔎
+Raqamli kontent-tahlil
+Matnlarni (yangiliklar, murojaatlar, forumlar) avtomatik saralash, kalit so‘zlarni sanash, mavzularni aniqlash.
+🗺
+GIS va xaritalar
+Ijtimoiy hodisalarni hududlar bo‘yicha xaritada ko‘rish: ishsizlik, maktablar, migratsiya oqimlari.
+🎥
+Raqamli etnografiya
+Onlayn hamjamiyatlarni (Telegram kanallar, geymerlar, fan-klublar) ichidan kuzatish.
+🎙
+Onlayn intervyu va fokus-guruh
+Zoom, Google Meet, Telegram video-qo‘ng‘iroq: turli shahardagi ishtirokchilar bir «xonada».
+🤖
+Big Data va sun’iy intellekt
+Millionlab yozuvlardan qonuniyat topish, matnlarni avtomatik tasniflash (18-ma’ruza).
+Tadqiqot jarayoni qanday o‘zgardi?
+1.2-jadval. An’anaviy va raqamli tadqiqotni solishtirish
+ Jihat An’anaviy (qog‘oz) usul Raqamli usul 
+ Ma’lumot yig‘ish tezligi haftalar, oylar (anketachilar uyma-uy yuradi) soatlar, kunlar (havola tarqatiladi) 
+ Narxi chop etish, yo‘l, anketachilar mehnati ko‘p xizmatlar bepul yoki arzon 
+ Ma’lumot kiritish qo‘lda, xatolar ehtimoli yuqori avtomatik, javob darhol jadvalga tushadi 
+ Qamrov bir hudud, cheklangan respondentlar butun mamlakat va xorij 
+ Kim qamrab olinadi? tanlanma rejasiga ko‘ra ⚠ faqat internetdan foydalanuvchilar — raqamli tafovut! 
+ Ma’lumot turi asosan respondent aytgani aytilgani + xatti-harakat izlari (bosishlar, vaqt, joylashuv) 
+ Etika imzo bilan rozilik, qog‘oz arxiv shaxsiy ma’lumot sizib chiqishi, kuzatuv xavfi — yangi qoidalar kerak 
+ Ibratli voqea 
+2008-yilda Google kompaniyasi «Google Flu Trends» loyihasini ishga tushirdi: odamlar qidiruvda grippga oid so‘zlarni qanchalik ko‘p yozayotganiga qarab epidemiyani bashorat qilmoqchi bo‘ldi. Dastlab natijalar hayratlanarli edi, lekin 2012–2013-yillar mavsumida loyiha kasallanishni sezilarli darajada oshirib ko‘rsatdi va keyinroq yopildi. Saboq: katta hajmdagi raqamli ma’lumot ham nazariya va tekshiruvsiz noto‘g‘ri xulosaga olib kelishi mumkin. Tadqiqotchilar buni «Big Data takabburligi» deb atashgan.
+Mashq: raqamli izingiz qanchalik katta?
+Raqamli iz — raqamli sotsiologiyaning asosiy xomashyosi. Bugun nima qilganingizni belgilang va siz haqingizda qancha yozuv paydo bo‘lganini ko‘ring. Raqamlar taxminiy , o‘quv maqsadida berilgan.
+👣 Raqamli iz hisoblagichi
+ 0 yozuv bugun
+ 0 yozuv bir yilda
+ 0 ma’lumot turi
+Belgilang — sotsiolog bu ma’lumotlardan nimani o‘rganishi mumkinligi shu yerda chiqadi.
+Raqamli vositalarning sotsiologik ma’lumotlarni yig‘ish, qayta ishlash va taqdim etishdagi imkoniyatlari
+Har qanday empirik sotsiologik tadqiqot zanjir kabi: yig‘ish → saqlash → qayta ishlash → tahlil → taqdim etish . Raqamli vositalar zanjirning har bir halqasini tezlashtiradi, lekin halqalarni bir-biriga to‘g‘ri ulash — tadqiqotchining ishi.
+ [svg]
+ 1.2-rasm. Sotsiologik ma’lumotlarning hayot sikli
+ Imkoniyatlar: onlayn anketa (Google Forms, Microsoft Forms, SurveyMonkey), dala sharoitida planshet orqali so‘rov (KoboToolbox — internet bo‘lmasa ham ishlaydi), Telegram so‘rovnoma va botlar, onlayn intervyu yozuvlari, ochiq ma’lumotlar portallari (masalan, data.egov.uz), rasmiy statistika (stat.uz), ijtimoiy tarmoqlardagi ochiq postlar.
+ Afzallik: javob kelishi bilan avtomatik jadvalga tushadi, qo‘lda kiritish xatosi yo‘q. Xavf: faqat internetdagi odamlar qamrab olinadi.
+ Imkoniyatlar: bulutli disklar (Google Drive, OneDrive), ma’lumotlar bazalari (Access, SQLite, PostgreSQL), versiyalar tarixi, zaxira nusxa (backup).
+ Qoida: «3-2-1» — 3 nusxa, 2 xil qurilmada, 1 tasi boshqa joyda (masalan, bulutda). Respondentlar shaxsiy ma’lumoti alohida, himoyalangan joyda.
+ Imkoniyatlar: Excel/Google Sheets’da saralash, filtrlash, takrorlarni o‘chirish, javoblarni kodlash («ha» → 1, «yo‘q» → 0), formulalar bilan avtomatik hisob.
+1000 ta anketani qo‘lda sanash bir necha kun oladi; formulalar uni soniyada bajaradi — va charchamaydi.
+ Imkoniyatlar: tavsifiy statistika (foiz, o‘rtacha, mediana), guruhlarni solishtirish (erkaklar va ayollar, shahar va qishloq), kesishma jadvallar, korrelyatsiya. Vositalar: Excel, SPSS, PSPP (bepul), Jamovi, R, Python.
+ Imkoniyatlar: diagramma va grafiklar, infografika (Canva), taqdimot (PowerPoint, Google Slides), interaktiv dashbordlar (Looker Studio, Power BI), xaritalar.
+Yaxshi diagramma 10 sahifalik jadvaldan ko‘ra tezroq «gapiradi» — 10–11-ma’ruzalarda buni chuqur o‘rganamiz.
+Kichik mo‘jiza: 30 ta javobni bir soniyada sanash
+Fanimiz dasturlash emas, lekin raqamli qayta ishlash qanchalik tez ekanini his qilish uchun bitta misol. Pastdagi blokda 30 talaba «Yangiliklarni asosan qayerdan olasiz?» savoliga bergan javoblari bor. ▶ tugmasini bosing — kompyuter ularni sanab, foizini hisoblaydi. Ro‘yxatga yangi javob qo‘shib, qayta ishga tushiring.
+Simulyator: tadqiqot konveyerini yig‘ing
+Sizga «Andijon talabalarining bo‘sh vaqti» mavzusida kichik tadqiqot topshirildi. Har bir bosqich uchun eng mos raqamli vositani tanlang va «Tekshirish»ni bosing.
+🧩 Tadqiqot konveyeri
+ ✔ Tekshirish ↺ Qaytadan 
+ Maslahat 
+Vosita tanlashda uchta savol bering: 1) ma’lumot qanchalik ko‘p? (50 ta javobga Excel yetadi, 5 million postga — maxsus dastur kerak); 2) u shaxsiy ma’lumotmi? (ha bo‘lsa — himoyalangan saqlash); 3) natijani kim o‘qiydi? (ilmiy kengashga — jadval va statistika, mahalla yig‘iniga — sodda diagramma).
+Ko‘p uchraydigan xatolar
+ Noto‘g‘ri tasavvur Nega xato To‘g‘risi 
+ «Internetdagi fikr — jamiyat fikri» Internetdan hamma bir xil foydalanmaydi; faol yozuvchilar ozchilik bo‘lishi mumkin Kim qamrab olinmaganini doim so‘rang (raqamli tafovut) 
+ «Ma’lumot qancha ko‘p bo‘lsa, xulosa shuncha to‘g‘ri» Noto‘g‘ri tanlangan 1 million yozuv to‘g‘ri tanlangan 1000 tadan yomonroq bo‘lishi mumkin Hajmdan oldin sifat va reprezentativlik 
+ «Raqamli ma’lumot — obyektiv» Algoritmlar, platforma qoidalari va savol matni natijaga ta’sir qiladi Ma’lumot qanday paydo bo‘lganini tahlil qiling 
+ «Ma’lumot» = «axborot» Xom faktlar hali ma’no bermaydi Ma’lumot → qayta ishlash → axborot 
+ Raqamlashtirish = raqamli transformatsiya PDF qilingan qog‘oz anketa hali ham qo‘lda sanaladi Transformatsiya — jarayonni qayta qurish 
+ «Ochiq postni xohlagancha ishlatsa bo‘ladi» Ochiq bo‘lishi rozilik bergan degani emas Anonimlashtirish va etik me’yorlar (16-ma’ruza) 
+Mustahkamlash
+// 1 DAQIQADA ESLAB QOLING
+Ma’lumot — xom fakt; axborot — ma’noli natija; DIKW: ma’lumot → axborot → bilim → donolik.
+Raqamli AT = apparat + dastur + tarmoq + ma’lumot + inson.
+Axborot inqiloblari: yozuv → kitob bosish → elektr aloqasi → EHM → internet/mobil → Big Data va SI.
+Raqamli texnologiya sotsiologiyaning ham vositasi, ham predmeti.
+Tadqiqot zanjiri: yig‘ish → saqlash → qayta ishlash → tahlil → taqdim; har bosqichga mos vosita.
+Raqamli ma’lumotning soyasi: raqamli tafovut, xatolik, maxfiylik.
+ 🏙 Hokimiyat my.gov.uz murojaatlari statistikasi qaysi mahallada qanday muammo ko‘pligini ko‘rsatadi.
+ 🎓 Universitet Talabalar orasida onlayn so‘rov — yotoqxona, oshxona, dars jadvali haqida tez fikr olish.
+ 📺 Media Telegram kanal statistikasi auditoriya qachon va nimani o‘qishini ko‘rsatadi.
+Yakuniy test
+Nazorat savollari
+Ma’lumot va axborot o‘rtasidagi farqni sotsiologik misol bilan tushuntiring.
+Ma’lumot — xom faktlar (anketadagi «ha», «22», «Namangan»). Axborot — ularni qayta ishlab olingan ma’noli natija («respondentlarning 58 foizi…»).
+DIKW piramidasining to‘rt pog‘onasini ayting.
+Ma’lumot (data) → axborot (information) → bilim (knowledge) → donolik (wisdom).
+Raqamli axborot texnologiyalarining tarkibiy qismlari qaysilar?
+Apparat ta’minoti, dasturiy ta’minot, tarmoq va aloqa, ma’lumotlar, xizmatlar/platformalar va inson (foydalanuvchi).
+Axborot inqiloblarini tartib bilan sanang.
+Yozuv; kitob bosish; elektr aloqasi (telegraf, telefon, radio); EHM va mikroprotsessor; internet va mobil aloqa; hozirgi bosqich — Big Data va sun’iy intellekt.
+Raqamlashtirish va raqamli transformatsiya qanday farqlanadi?
+Raqamlashtirish — analog axborotni raqamli shaklga o‘tkazish; transformatsiya — jarayonning o‘zini raqamli asosda qayta qurish.
+Sotsiologiyada raqamli texnologiyalardan foydalanishning kamida 5 ta yo‘nalishini ayting.
+Onlayn so‘rovlar, ma’lumotlar bazalari, statistik tahlil, ijtimoiy tarmoq tahlili, kontent-tahlil, GIS, raqamli etnografiya, onlayn intervyu, Big Data va SI.
+Raqamli usul tadqiqot jarayonini qanday o‘zgartirdi? Ikki ijobiy va ikki salbiy jihat.
+Ijobiy: tezlik, arzonlik, avtomatik kiritish, keng qamrov. Salbiy: raqamli tafovut (reprezentativlik), maxfiylik va etika muammolari.
+Raqamli tafovut nima va u tadqiqotga qanday ta’sir qiladi?
+Guruhlar o‘rtasidagi raqamli imkoniyatlar farqi. Onlayn tadqiqot internetdan kam foydalanadigan guruhlarni (masalan, keksalar, chekka hududlar) qamrab olmasligi mumkin.
+Ma’lumotlar hayot siklining har bir bosqichi uchun bittadan vosita ayting.
+Yig‘ish — Google Forms; saqlash — Google Drive; qayta ishlash — Excel/Sheets; tahlil — SPSS/PSPP; taqdim — PowerPoint/Slides.
+Nima uchun «ma’lumot qancha ko‘p bo‘lsa, shuncha yaxshi» degan fikr xato?
+Agar tanlanma noto‘g‘ri bo‘lsa, hajm xatoni yo‘qotmaydi, balki uni «ishonchli» ko‘rsatadi. Sifat va reprezentativlik muhimroq.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Raqamli jamiyat, raqamli savodxonlik va ijtimoiy transformatsiyalar» (12 soat).
+O‘z «raqamli kun»ingizni kuzating: bir kun davomida qaysi raqamli xizmatlardan foydalanganingizni jadvalga yozing (xizmat, vaqt, qanday ma’lumot qoldirdingiz).
+Variantingizdagi sohada raqamli texnologiyalar 10–15 yil ichida nimani o‘zgartirganini 1–1,5 sahifada tahlil qiling: texnologiya → ijtimoiy o‘zgarish → kimlar yutdi, kimlar chetda qoldi .
+Shu soha bo‘yicha sotsiolog o‘tkazishi mumkin bo‘lgan bitta kichik tadqiqot g‘oyasini yozing: savol, ma’lumot manbai, raqamli vositalar (yig‘ish → taqdim).
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Raqamli kun jadvali to‘liq va aniq (kamida 8 ta xizmat) 1 
+ Tahlilda texnologiya va ijtimoiy o‘zgarish o‘rtasidagi bog‘liqlik asoslangan 2 
+ Raqamli tafovut yoki etik xavf hisobga olingan 1 
+ Tadqiqot g‘oyasi aniq: savol, manba, har bosqich uchun vosita 1 
+Xulosa
+ Ma’lumot ≠ axborot Xom faktlar qayta ishlangach ma’no beradi: DIKW piramidasi.
+ Raqamli AT Apparat, dastur, tarmoq, ma’lumot, xizmat va inson birgalikda ishlaydi.
+ Axborot inqiloblari Yozuvdan sun’iy intellektgacha — har biri jamiyat tuzilishini o‘zgartirgan.
+ Jamiyat infratuzilmasi my.gov.uz, Click, HEMIS, Uzum — raqamli texnologiya kundalik hayot asosi.
+ Vosita va predmet Sotsiolog raqamli texnologiyadan foydalanadi va uning ta’sirini o‘rganadi.
+ Tadqiqot zanjiri Yig‘ish → saqlash → qayta ishlash → tahlil → taqdim; har bosqichga o‘z vositasi.
+ Ehtiyot bo‘ling Raqamli tafovut, «Big Data takabburligi» va maxfiylik — raqamli tadqiqotning uch xavfi.

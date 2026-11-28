@@ -1,0 +1,182 @@
+ Google Forms dagi elektron anketa. Avval shu sahifadagi Forms simulyatori da anketa quramiz, savol turlarini tanlaymiz, sozlamalarni anonim so‘rovga moslaymiz, «telefonda» o‘zimiz to‘ldirib ko‘ramiz va javoblar qanday yig‘ilishini kuzatamiz. Keyin xuddi shu ishni haqiqiy Google Forms’da bajarasiz.",
+ "goals": [
+ "Google Forms’da yangi shakl yaratib, sarlavha, tavsif va bo‘limlarni rasmiylashtira olasiz",
+ "tadqiqot maqsadidan indikator va savollarga o‘tib, maqsadga mos elektron anketa tuza olasiz",
+ "savol turlarini (qisqa javob, variantli, katakcha, ro‘yxat, shkala, jadval, sana) to‘g‘ri tanlab, javob variantlarini shakllantira olasiz",
+ "majburiy savol, javob validatsiyasi va so‘rovnoma sozlamalarini (email, 1 ta javob, progress chizig‘i) tadqiqot etikasiga mos sozlay olasiz",
+ "anketani havola, QR kod yoki ichki kod orqali tarqatib, javoblar yig‘ilishini nazorat qila olasiz"
+ ],
+ "z": "Anketa — bu vosita",
+ "pyto": "Simulyatorda 8 ta talab bor — ular siz ishlagan sari avtomatik ✅ bo‘ladi. Hammasi yashil bo‘lgach, xuddi shu anketani haqiqiy Google Forms’da yarating: bu sizning «Boss level»ingiz."
+}
+-->
+ 10 daqiqada 100 ta javob olish mumkinmi? 
+Ha — agar anketa to‘g‘ri tuzilgan bo‘lsa. Google Forms bepul, Google hisobi bo‘lgan har kim undan foydalana oladi, javoblar esa avtomatik ravishda jadvalga tushadi. Lekin noto‘g‘ri sozlangan bitta katakcha — masalan, yoqilib qolgan «email to‘plash» — butun so‘rovning anonimligini buzadi, respondentlarning yarmi esa uzun va majburiy savollardan charchab, anketani tashlab ketadi. Bugungi mashg‘ulot — «tugmalarni bosish» emas, balki tadqiqotchi qarorlari haqida.
+Tayanch iboralar
+Nazariy eslatma
+2.1-jadval. Google Forms muharriri xaritasi
+ Joy Nima bor Nima uchun 
+ Yuqori yorliqlar Savollar (Questions) · Javoblar (Responses) · Sozlamalar (Settings) tuzish · natijalar · parametrlar 
+ Yon panel (o‘ngda) ➕ savol qo‘shish, savollarni import, sarlavha va tavsif, rasm, video, bo‘lim qo‘shish anketa tuzilishi 
+ Yuqori o‘ng burchak 🎨 mavzu (rang, shrift), 👁 oldindan ko‘rish (Preview), yuborish/nashr qilish tugmasi, ⋮ qo‘shimcha dizayn, sinov, tarqatish 
+ Savol kartasi savol matni, tur tanlash, variantlar, «Majburiy» tugmasi, ⋮ (tavsif, validatsiya, variantlarni aralashtirish, bo‘limga o‘tish) har bir savolni sozlash 
+ Eslatma 
+Google o‘z xizmatlarining interfeysini vaqti-vaqti bilan yangilaydi: tugmalar nomi yoki joyi biroz o‘zgarishi mumkin (masalan, tarqatish tugmasi ba’zi versiyalarda «Send», yangilarida «Publish»). Mantiq esa o‘zgarmaydi: tuzish → sozlash → sinash → tarqatish → kuzatish .
+Google Forms yordamida onlayn sotsiologik so‘rovnoma tashkil etish
+Avval butun jarayonni qushdek yuqoridan ko‘ramiz: Google Forms’da so‘rovnoma tashkil etish 7 qadamdan iborat. Namunaviy mavzu: «Talabalarning kitob o‘qish odatlari» .
+Shakl yarating
+ forms.google.com → «Bo‘sh shakl» (Blank) yoki Google Drive → «Yaratish» → Google Forms. Fayl avtomatik Drive’ga saqlanadi — alohida «Saqlash» tugmasi yo‘q.
+Sarlavha va tavsif
+Sarlavha: «Talabalarning kitob o‘qish odatlari». Tavsif (murojaat): kim so‘rayapti, maqsad, ~5 daqiqa, anonim, ixtiyoriy, natija qanday ishlatiladi.
+Savollarni qo‘shing
+Filtr → asosiy blok → demografiya. Har savol uchun mos tur.
+Sozlamalarni tekshiring
+Email to‘plash o‘chiq (anonimlik), progress chizig‘i yoqilgan, tasdiqlash xabari yozilgan.
+Sinab ko‘ring
+👁 Preview orqali o‘zingiz to‘ldiring, 2–3 kursdoshga sinov uchun yuboring. Sinov javoblarini keyin o‘chiring.
+Tarqating
+Havola (qisqartirilgan), QR kod, Telegram guruh — tarqatish rejasiga ko‘ra.
+Kuzating va yoping
+Javoblar sonini kuzating, eslatma yuboring, yetarli bo‘lgach «Javob qabul qilish»ni o‘chiring.
+Google Forms muhitida sotsiologik tadqiqot maqsadiga mos elektron anketa yaratish
+Anketa savollari «xayolga kelganicha» emas, tadqiqot maqsadidan kelib chiqadi. Sotsiologiyada buni operatsionallashtirish deyishadi: mavhum tushunchani o‘lchanadigan belgilarga (indikatorlarga) aylantirish.
+2.2-jadval. Maqsad → indikator → savol → tur
+ Vazifa Indikator Savol Google Forms turi 
+ O‘qish faolligini aniqlash oxirgi oyda o‘qilgan kitoblar soni «Oxirgi 30 kunda nechta kitob o‘qib tugatdingiz?» Bir nechta variantdan biri (0 / 1 / 2–3 / 4+) 
+ O‘qish formatini aniqlash qog‘oz, elektron, audio «Qaysi formatlarda o‘qiysiz?» Belgilash katakchalari 
+ Munosabatni o‘lchash o‘qishga qiziqish darajasi «Kitob o‘qish sizga qanchalik yoqadi?» Chiziqli shkala 1–5 
+ To‘siqlarni aniqlash vaqt, narx, qiziqish yo‘qligi «Ko‘proq o‘qishingizga nima xalaqit beradi?» Paragraf (ochiq savol) 
+ Guruhlarni solishtirish kurs, jins «Kursingiz?» Ochiluvchi ro‘yxat 
+Simulyator: Forms muharriri
+Quyidagi muharrir Google Forms’ning soddalashtirilgan nusxasi. O‘z variantingiz yoki «kitob o‘qish» mavzusida anketa tuzing. O‘ngdagi talablar siz ishlagan sari avtomatik tekshiriladi. «👁 Ko‘rish» yorlig‘ida anketani telefondagidek to‘ldiring, «📊 Javoblar»da natijani ko‘ring.
+ ✏ Savollar ⚙ Sozlamalar 👁 Ko‘rish 📊 Javoblar 0 📤 Yuborish 
+ 📋 Talablar (avtomatik tekshiruv) 
+ 0 / 8 
+Turli savol turlaridan foydalanish, javob variantlarini shakllantirish va so‘rovnoma parametrlarini sozlash
+Google Forms’da 10 dan ortiq savol turi bor. To‘g‘ri tur — keyinchalik toza va hisoblash oson ma’lumot demak.
+2.3-jadval. Google Forms savol turlari
+ Tur (inglizcha nomi) Qachon Natija jadvalda 
+ Qisqa javob (Short answer) yosh, shahar nomi, bitta so‘z matn yoki son 
+ Paragraf (Paragraph) fikr, taklif, sabab — ochiq savol uzun matn (keyin kodlash kerak) 
+ Bir nechta variantdan biri (Multiple choice) jins, kurs, «ha/yo‘q» bitta qiymat 
+ Belgilash katakchalari (Checkboxes) «qaysi tarmoqlardan foydalanasiz?» vergul bilan ajratilgan bir nechta qiymat 
+ Ochiluvchi ro‘yxat (Dropdown) uzun ro‘yxat: viloyat, fakultet bitta qiymat 
+ Chiziqli shkala (Linear scale) qoniqish, rozilik 1–5 yoki 0–10 son 
+ Jadval (Multiple choice grid / Checkbox grid) bir nechta xizmatni bitta shkala bilan baholash har qator — alohida ustun 
+ Sana, Vaqt (Date, Time) tadbir sanasi, uyg‘onish vaqti sana/vaqt formatida 
+ Fayl yuklash (File upload) rasm, hujjat — respondent Google hisobiga kirishi shart Drive’dagi faylga havola 
+Javob variantlarini shakllantirish
+✅ Yaxshi amaliyot
+variantlar to‘liq va kesishmaydi
+«Boshqa» (Other) varianti — kutilmagan javoblar uchun
+«Bilmayman / javob berishni xohlamayman» — nozik savollarda
+tartibsiz variantlarni aralashtirish (Shuffle option order) — birinchi variantni tanlash odatini kamaytiradi
+shkala chetlariga yorliq: 1 — «umuman qoniqmayman», 5 — «to‘liq qoniqaman»
+⛔ Xato
+shkala variantlarini aralashtirish (1, 4, 2, 5, 3 — chalkashlik!)
+bir xil ma’noli variantlar: «Telegram», «telegram», «TG»
+«Ha» / «Yo‘q» savoliga katakchalar — ikkalasini belgilash mumkin bo‘lib qoladi
+yoshni ochiluvchi ro‘yxatda 16 dan 99 gacha sanash — qisqa javob + validatsiya qulayroq
+Javob validatsiyasi va mantiqiy o‘tish
+Savol kartasidagi ⋮ menyusida «Javob validatsiyasi» bor. Masalan, yosh uchun: Son → Oraliqda → 16 va 99 , xato matni: «Yoshingizni 16 dan 99 gacha son bilan kiriting». Variantli savolda esa «Javobga qarab bo‘limga o‘tish» : «Ishlaysizmi?» — «Ha» → «Ish» bo‘limi, «Yo‘q» → «Demografiya» bo‘limi.
+ [svg]
+ 2.1-rasm. «Javobga qarab bo‘limga o‘tish» sxemasi
+So‘rovnoma parametrlari (Sozlamalar)
+2.4-jadval. Asosiy sozlamalar va tadqiqotchi qarori
+ Sozlama Nima qiladi Anonim talabalar so‘rovida 
+ Email manzillarni to‘plash respondent emailini yozib qoladi ❌ o‘chiq — anonimlik buziladi 
+ 1 ta javob bilan cheklash takrorlashni to‘xtatadi, lekin Google hisobiga kirishni talab qiladi odatda ❌ — hisobsiz respondentlar chetda qoladi 
+ Javobni tahrirlashga ruxsat yuborilgandan keyin o‘zgartirish ixtiyoriy 
+ Progress chizig‘i qancha qolganini ko‘rsatadi ✅ yoqing — tashlab ketish kamayadi 
+ Savollar tartibini aralashtirish har respondentga boshqa tartib ⚠ ehtiyot bo‘ling: anketa mantig‘i (filtr → asosiy → demografiya) buziladi 
+ Natijalar xulosasini ko‘rsatish respondent boshqalarning javoblarini ko‘radi ❌ odatda o‘chiq — keyingi javoblarga ta’sir qiladi 
+ Tasdiqlash xabari yuborishdan keyingi matn ✅ minnatdorchilik + natijalar qayerda 
+Tayyor anketani respondentlarga tarqatish va javoblarni yig‘ish jarayonini tashkil etish
+Anketa tayyor — endi u respondentga yetib borishi va javoblar nazorat ostida yig‘ilishi kerak. Simulyatordagi «📤 Yuborish» va «📊 Javoblar» yorliqlarini qayta ko‘ring.
+🔗
+Havola
+«Havolani qisqartirish» bilan forms.gle/… ko‘rinishi — Telegram va SMS uchun qulay.
+✉
+Email
+Aniq ro‘yxatga yuborish — javob berish darajasini hisoblash imkonini beradi.
+</>
+Embed
+Kafedra saytiga yoki blogga iframe kodi bilan joylash.
+▦
+QR kod
+Auditoriya, yotoqxona, oshxona e’lonlarida — oflayn joydan onlayn anketaga.
+💬
+Messenjer
+Guruh va kanallarda havola + qisqa murojaat matni + muddat.
+👥
+Jamoa
+Hammualliflar shaklni birga tahrirlaydi; havolani esa faqat respondentlar oladi.
+Yig‘ish jarayonini boshqarish
+Muddat va maqsadli son
+Masalan, «7 kun, kamida 100 javob». Tarqatish xabarida muddatni yozing.
+Kuzatish
+Javoblar yorlig‘i: Xulosa (diagrammalar), Savol bo‘yicha, Alohida (har bir respondent). ⋮ menyusida yangi javob haqida email-bildirishnoma yoqiladi.
+Eslatma
+2–3 kundan keyin bitta muloyim eslatma. Ko‘p eslatma — spam.
+Tarkibni tekshirish
+Kurslar, jinslar ulushi kutilganga mosmi? Biror guruh kam bo‘lsa — o‘sha guruhga qo‘shimcha tarqating.
+Yopish
+«Javob qabul qilinmoqda» tugmasini o‘chiring, yopilish xabarini yozing. Keyin — eksport (3-amaliyot).
+Mustaqil topshiriqlar
+ 1–8-topshiriqlar — Forms simulyatoridagi 8 ta talab (2.2-bo‘lim): ular avtomatik tekshiriladi. Quyidagi 9–10-topshiriqlar esa vaziyatli testlar.
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘risi 
+ Sarlavha «Nomsiz shakl» qolgan, tavsif yo‘q ishonchsizlik, past javob berish darajasi aniq sarlavha + murojaat matni 
+ Email yig‘ish yoqilgan «anonim» so‘rov anonimlik va’dasi buziladi — etik xato Sozlamalar → Email → «To‘planmasin» 
+ Sinov javoblari o‘chirilmagan natijalarda soxta javoblar tarqatishdan oldin barcha javoblarni o‘chiring 
+ Hamma savollar majburiy tashlab ketish, «tasodifiy» javoblar faqat tahlil uchun zarurlarini majburiy qiling 
+ Tahrirlash havolasini respondentlarga yuborish istalgan kishi savollarni o‘zgartira oladi! respondentga faqat «Yuborish» oynasidagi havola 
+ Yoshga «Paragraf» turi «o‘n to‘qqiz», «19 yosh», «19» — tozalash azobi qisqa javob + son validatsiyasi 
+Boss level
+Boss level: haqiqiy Google Forms so‘rovnomasi
+Simulyatorda tuzgan anketangizni haqiqiy Google Forms ’da yarating (variantingiz mavzusida, «Mustaqil ish» bo‘limiga qarang), kamida 10 ta haqiqiy javob yig‘ing va Javoblar yorlig‘ining skrinshotini Discord’dagi dars postiga yuboring. Bajarilgan bandlarni belgilang. +50 XP 
+Sarlavha va murojaat matni: maqsad, vaqt, anonimlik, ixtiyoriylik
+8–12 savol, kamida 5 xil tur, kamida bitta jadval (grid) yoki shkala
+Kamida bitta javob validatsiyasi (masalan, yosh 16–99)
+Kamida bitta «javobga qarab bo‘limga o‘tish» (branching)
+Sozlamalar anonim so‘rovga mos, progress chizig‘i va tasdiqlash xabari bor
+Sinov javoblari o‘chirilgan, havola qisqartirilgan
+Kamida 10 ta haqiqiy javob yig‘ilgan
+Mustahkamlash
+Nazorat savollari
+Google Forms’da yangi shakl qanday yaratiladi?
+forms.google.com → bo‘sh shakl, yoki Google Drive → Yaratish → Google Forms. Shakl Drive’da avtomatik saqlanadi.
+Operatsionallashtirish nima va anketa tuzishda qanday qo‘llanadi?
+Mavhum tushunchani o‘lchanadigan indikatorlarga aylantirish: «o‘qish faolligi» → «oxirgi 30 kunda o‘qilgan kitoblar soni».
+Google Forms’dagi asosiy savol turlarini sanang.
+Qisqa javob, paragraf, bir nechta variantdan biri, katakchalar, ochiluvchi ro‘yxat, fayl yuklash, chiziqli shkala, jadvallar, sana, vaqt.
+«Boshqa» varianti va variantlarni aralashtirish qachon ishlatiladi?
+«Boshqa» — barcha variantlarni oldindan bilmaganda; aralashtirish — tartibsiz (nominal) variantlarda, shkalalarda emas.
+Javob validatsiyasiga ikki misol keltiring.
+Yosh: son, 16 dan 99 gacha; email: matn → email manzil formati; javob uzunligi: kamida 20 belgi.
+Anonim so‘rovda qaysi sozlamalar o‘chiq bo‘lishi kerak va nega?
+Email to‘plash (shaxsni aniqlaydi), odatda «1 ta javob» (hisobga kirishni talab qiladi), natijalar xulosasini ko‘rsatish (boshqalar javobiga ta’sir qiladi).
+Anketani tarqatishning kamida 4 usulini ayting.
+Havola (qisqartirilgan), email, embed kodi, QR kod, messenjer guruhlari.
+Javoblarni yig‘ish jarayonini qanday boshqarasiz?
+Muddat va maqsadli son belgilanadi, javoblar kuzatiladi, eslatma yuboriladi, tarkib tekshiriladi, yetarli bo‘lgach qabul to‘xtatiladi.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Raqamli sotsiologik tadqiqot metodlari va onlayn ma’lumot yig‘ish» (12 soat).
+Variantingiz mavzusida «maqsad → indikator → savol → tur» jadvalini tuzing (kamida 8 qator).
+Shu jadval asosida haqiqiy Google Forms anketasini yarating (Boss level talablari bilan).
+Tarqatish rejasini yozing va kamida 10 ta javob yig‘ing.
+Qisqa hisobot (1 sahifa): nechta taklif, nechta javob, javob berish darajasi; qaysi savollar respondentlarga qiyin bo‘ldi; keyingi safar nimani o‘zgartirasiz.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Maqsad → indikator → savol jadvali mantiqiy 1 
+ Anketa Boss level talablariga to‘liq mos 2 
+ Kamida 10 ta haqiqiy javob, tarqatish rejasi bor 1 
+ Hisobot: javob berish darajasi va xulosalar 1 
+Xulosa
+ Jarayon Reja → shakl → savollar → sozlamalar → sinov → tarqatish → kuzatish.
+ Maqsaddan savolga Tushuncha → indikator → savol → Google Forms turi.
+ To‘g‘ri tur Yosh — qisqa javob + validatsiya; tarmoqlar — katakchalar; qoniqish — shkala.
+ Variantlar To‘liq, kesishmaydigan; «Boshqa», «Bilmayman»; shkalani aralashtirmang.
+ Sozlamalar = etika Anonim so‘rovda email yig‘ilmaydi, progress chizig‘i yoqiladi.
+ Tarqatish Havola, email, embed, QR, messenjer — kanal tanlanmani belgilaydi.
+ Nazorat Sinov javoblarini o‘chiring, javoblarni kuzating, vaqtida yoping.

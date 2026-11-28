@@ -1,0 +1,436 @@
+<!--meta
+{
+  "lead": "So‘rovnoma yopildi — 237 ta javob! Endi eng muhim, lekin ko‘pincha unutiladigan bosqich: javoblarni <b>ko‘rish, tekshirish, eksport qilish va tozalash</b>. Takroriy javoblar, «150 yoshli» respondent, diqqat savolidan o‘tolmaganlar, «andijon», «Andijon sh.», «ANDIJON» kabi bir hududning uch xil yozilishi… Bugun shu «chiqindilar»ni topib, ma’lumotni statistik tahlilga tayyor holga keltirasiz.",
+  "goals": [
+    "Google Forms javoblarini xulosa, savol va alohida ko‘rinishlarda ko‘rib, dastlabki nazoratdan o‘tkaza olasiz",
+    "takroriy, diapazondan tashqari, ziddiyatli va diqqat savolidan o‘tmagan javoblarni aniqlay olasiz",
+    "javoblarni Google Sheets’ga bog‘lab, CSV yoki XLSX formatida eksport qila olasiz va kodlash (UTF-8) muammolarini hal qila olasiz",
+    "jadval tuzilishini «bir qator — bir respondent, bir ustun — bir o‘zgaruvchi» qoidasi va to‘liqlik bo‘yicha tekshira olasiz",
+    "javoblarni kodlab (Likert → 1–5, katakchalar → 0/1 ustunlar), kodlash kitobi va anonim «toza» faylni tayyorlay olasiz"
+  ],
+  "z": "Toza ma’lumot — to‘g‘ri xulosa",
+  "pyto": "Ma’lumot tahlilchilari orasida mashhur gap bor: ishning katta qismi — tozalash, tahlil esa undan keyingi kichik qism. Bugun bir nechta kichik Python topshirig‘i ham bor — ularda kodning deyarli hammasi tayyor, siz faqat bir-ikki qatorni to‘ldirasiz. Qo‘rqmang!"
+}
+-->
+<div class="hook"><b class="q">«Garbage in — garbage out»: chiqindi kirsa, chiqindi chiqadi</b><p>Tasavvur qiling: so‘rov natijasida «talabalarning o‘rtacha yoshi — 27» chiqdi. Hayron bo‘lasiz va jadvalni ochasiz: bitta respondent yoshiga «150» yozgan, ikkitasi anketani ikki marta yuborgan, uchtasi diqqat savolida «5» ni tanlagan (vaholanki «3 ni tanlang» deyilgan edi). Bu xatolar tuzatilgach, o‘rtacha yosh 19,6 bo‘ldi. Ma’lumotni tekshirmasdan hisoblangan har qanday foiz va o‘rtacha — <b>chiroyli, lekin yolg‘on</b> raqam.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Eksport (export)","d":"Ma’lumotni bir dasturdan boshqasida ochiladigan faylga chiqarish: Google Forms → CSV yoki Google Sheets → XLSX."},
+   {"t":"CSV","d":"Comma-Separated Values — vergul (yoki nuqtali vergul) bilan ajratilgan oddiy matnli jadval fayli. Deyarli har qanday dastur o‘qiy oladi."},
+   {"t":"Vaqt belgisi (Timestamp)","d":"Google Forms javob yuborilgan sana va vaqtni avtomatik yozadigan birinchi ustun."},
+   {"t":"Toza ma’lumot (tidy data)","d":"Har qator — bitta kuzatuv (respondent), har ustun — bitta o‘zgaruvchi, har katak — bitta qiymat."},
+   {"t":"Tushib qolgan qiymat (missing)","d":"Javob berilmagan katak. Uni 0 bilan almashtirib bo‘lmaydi — u «javob yo‘q» degani."},
+   {"t":"Ma’lumotlarni tozalash","d":"Takrorlar, xatolar, diapazondan tashqari va sifatsiz javoblarni topib, tuzatish yoki chiqarib tashlash jarayoni."},
+   {"t":"Kodlash (coding)","d":"Javoblarni songa aylantirish: «Ha» → 1, «Yo‘q» → 0, «Qoniqaman» → 4. Statistik dasturlar sonlar bilan ishlaydi."},
+   {"t":"Anonimlashtirish","d":"Shaxsni aniqlashga imkon beruvchi ma’lumotlarni (email, ism, telefon) olib tashlash yoki kod bilan almashtirish."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 660 140" role="img" aria-label="Javoblardan toza faylgacha">
+      <defs><marker id="a03-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#465068"/></marker></defs>
+      <g font-family="Nunito, sans-serif" font-size="13" text-anchor="middle">
+        <rect x="6" y="40" width="112" height="62" rx="14" fill="#C4B5FD"/><text x="62" y="66" font-weight="700" fill="#1A2233">Javoblar</text><text x="62" y="86" fill="#1A2233">Forms</text>
+        <rect x="138" y="40" width="112" height="62" rx="14" fill="#FDE68A"/><text x="194" y="66" font-weight="700" fill="#1A2233">Nazorat</text><text x="194" y="86" fill="#1A2233">ko‘rish, belgilash</text>
+        <rect x="270" y="40" width="112" height="62" rx="14" fill="#93C5FD"/><text x="326" y="66" font-weight="700" fill="#1A2233">Eksport</text><text x="326" y="86" fill="#1A2233">Sheets, CSV, XLSX</text>
+        <rect x="402" y="40" width="112" height="62" rx="14" fill="#99F6E4"/><text x="458" y="66" font-weight="700" fill="#1A2233">Tekshirish</text><text x="458" y="86" fill="#1A2233">tuzilish, to‘liqlik</text>
+        <rect x="534" y="40" width="120" height="62" rx="14" fill="#FBCFE8"/><text x="594" y="66" font-weight="700" fill="#1A2233">Tayyorlash</text><text x="594" y="86" fill="#1A2233">kodlash, anonim</text>
+        <g stroke="#465068" stroke-width="2" marker-end="url(#a03-ar)"><line x1="118" y1="71" x2="136" y2="71"/><line x1="250" y1="71" x2="268" y2="71"/><line x1="382" y1="71" x2="400" y2="71"/><line x1="514" y1="71" x2="532" y2="71"/></g>
+        <text x="330" y="128" fill="#465068" font-size="12">asl (xom) fayl o‘zgarmaydi — hamma ish nusxada bajariladi</text>
+      </g>
+    </svg>
+    <figcaption><b>3.1-rasm.</b> Javoblardan statistik tahlilga tayyor faylgacha</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">3.1-jadval. Eksport formatlari</div>
+  <table><thead><tr><th>Format</th><th>Afzalligi</th><th>E’tibor bering</th></tr></thead><tbody>
+    <tr><td>Google Sheets (bog‘langan jadval)</td><td>javoblar real vaqtda qo‘shiladi, jamoa bilan ishlash</td><td>asl varaqqa tegmang — nusxa varaqda tozalang</td></tr>
+    <tr><td>CSV</td><td>universal: Excel, SPSS, PSPP, R, Python o‘qiydi</td><td>faqat bitta varaq, formatlash saqlanmaydi; kodlash (UTF-8) va ajratuvchi (vergul/nuqtali vergul)</td></tr>
+    <tr><td>XLSX</td><td>Excel formati, bir nechta varaq, formatlash</td><td>ba’zi statistik dasturlar import paytida sozlash talab qiladi</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Google Forms javoblar jadvalida birinchi ustun — vaqt belgisi (Timestamp).","a":true,"e":"Har bir javob yuborilgan sana va vaqt."},
+   {"s":"Bo‘sh kataklarni 0 bilan to‘ldirish — tozalashning to‘g‘ri usuli.","a":false,"e":"0 — haqiqiy qiymat; bo‘sh — «javob yo‘q». Ular aralashsa, o‘rtacha buziladi."},
+   {"s":"Tozalashni asl javoblar varag‘ida bajarish eng qulay.","a":false,"e":"Asl (xom) fayl o‘zgarmasligi kerak — nusxada ishlang."},
+   {"s":"Katakchali savol javoblari jadvalda bitta katakda vergul bilan ajratilib keladi.","a":true,"e":"Masalan: «Telegram, Instagram». Tahlil uchun ularni alohida 0/1 ustunlarga ajratish kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yig‘ish va eksport" data-sub="3.1-mavzu">
+  <h2>Onlayn so‘rovnoma natijalarini yig‘ish va eksport qilish</h2>
+  <p class="lead-p">Avval butun yo‘lni bir marta qadamma-qadam bosib o‘tamiz: Google Forms javoblaridan kompyuteringizdagi Excel fayligacha.</p>
+  <h3>Namunaviy topshiriq. «Kitob o‘qish odatlari» javoblarini eksport qilish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Javoblar yorlig‘ini oching</div><p>Google Forms → <b>Javoblar</b> (Responses). Yuqorida javoblar soni. «Javob qabul qilinmoqda» tugmasini o‘chiring — endi ma’lumot «muzlatildi».</p></li>
+    <li><div class="st-title">Sheets’ga bog‘lang</div><p><b>«Sheets’ga bog‘lash»</b> (Link to Sheets) → «Yangi jadval yaratish». Google Sheets’da jadval ochiladi: 1-ustun — vaqt belgisi, keyingilari — savollar (sarlavha = savol matni).</p></li>
+    <li><div class="st-title">Asl varaqni himoyalang</div><p>Varaq nomini «Javoblar_xom» qiling va unga tegmang. Ustiga o‘ng tugma → «Nusxa olish» → nusxani «Toza» deb nomlang. Barcha tozalash shu yerda.</p></li>
+    <li><div class="st-title">Yuklab oling</div><p>Sheets: <b>Fayl → Yuklab olish → Microsoft Excel (.xlsx)</b> yoki <b>Vergul bilan ajratilgan qiymatlar (.csv)</b>. Forms’ning o‘zidan ham: Javoblar → ⋮ → «Javoblarni yuklab olish (.csv)».</p></li>
+    <li><div class="st-title">Excel’da to‘g‘ri oching</div><p>CSV’ni ikki marta bosib ochganda «o‘», «g‘» harflari buzilsa (masalan, «oâ€˜»), Excel’da: <b>Ma’lumotlar → Matn/CSV dan</b> (Data → From Text/CSV) → kodlash: <b>65001: Unicode (UTF-8)</b>, ajratuvchi: vergul.</p></li>
+    <li><div class="st-title">Fayllarni nomlang va saqlang</div><p><code>2025-10_kitob_sorov_XOM.csv</code> va <code>2025-10_kitob_sorov_TOZA.xlsx</code>. Ikkalasi bitta tadqiqot papkasida, zaxira nusxa bilan.</p></li>
+  </ol>
+  <div class="w-order" data-title="Eksport qadamlarini tartiblang"><script type="application/json">
+  ["«Javob qabul qilinmoqda»ni o‘chirish","Javoblarni Google Sheets’ga bog‘lash","Asl varaqning nusxasini yaratish","Nusxani XLSX yoki CSV qilib yuklab olish","Excel’da UTF-8 kodlash bilan ochish va tekshirish"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Dastlabki nazorat" data-sub="3.2-mavzu">
+  <h2>Onlayn so‘rovnoma orqali kelib tushgan javoblarni ko‘rish va dastlabki nazoratdan o‘tkazish</h2>
+  <p class="lead-p">Google Forms javoblarni uch xil ko‘rsatadi: <b>Xulosa</b> (diagrammalar — umumiy rasm), <b>Savol</b> (bitta savolga barcha javoblar — g‘alati qiymatlarni topish uchun qulay), <b>Alohida</b> (har bir respondent anketasi — shubhali javobni to‘liq ko‘rish).</p>
+  <div class="table-wrap"><div class="cap">3.2-jadval. Dastlabki nazorat ro‘yxati</div>
+  <table><thead><tr><th>Muammo</th><th>Qanday ko‘rinadi</th><th>Nima qilinadi</th></tr></thead><tbody>
+    <tr><td>🔁 Takroriy javob</td><td>bir xil vaqt (yoki bir necha soniya farq) va bir xil javoblar</td><td>bittasini qoldirib, qolganini olib tashlash</td></tr>
+    <tr><td>📏 Diapazondan tashqari</td><td>yosh 150, −5; kuniga 30 soat</td><td>xato qiymatni bo‘sh (missing) qilish yoki qatorni chiqarish</td></tr>
+    <tr><td>👀 Diqqat savoli</td><td>«3 ni tanlang» savoliga boshqa javob</td><td>e’tiborsiz to‘ldirilgan — qatorni chiqarish</td></tr>
+    <tr><td>⚖ Ziddiyatli javob</td><td>17 yosh, lekin 4-kurs; «ishlamayman», lekin ish soati 40</td><td>mantiqan tekshirish, kerak bo‘lsa chiqarish</td></tr>
+    <tr><td>⬜ Asosiy javob yo‘q</td><td>tadqiqotning markaziy savoli bo‘sh</td><td>tahlilda «missing» sifatida hisobga olish</td></tr>
+    <tr><td>🔤 Yozuv farqi</td><td>«andijon», «Andijon sh.», «ANDIJON»</td><td>chiqarmaslik, balki birxillashtirish (3.4)</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Muhim</span><p>Har bir chiqarib tashlangan qator uchun <b>sabab</b>ni alohida ustunga yozing («takror», «diqqat»). Hisobotda: «237 ta javobdan 9 tasi chiqarildi: 3 takror, 4 diqqat savoli, 2 diapazon xatosi» — bu tadqiqotingiz ishonchliligini oshiradi.</p></div>
+
+  <h3>Simulyator: javoblar nazoratchisi</h3>
+  <p>Bu — eksport qilingan jadvalning bir qismi. Diqqat savoli: «Iltimos, bu yerda 3 ni tanlang». Har bir qator uchun tashxis tanlang va «Tekshirish»ni bosing.</p>
+  <div class="card" id="a03-tz">
+    <style>
+      #a03-tz table{width:100%;border-collapse:collapse;font-size:.86rem}
+      #a03-tz th,#a03-tz td{border:1px solid var(--line);padding:6px 7px;text-align:left;white-space:nowrap}
+      #a03-tz th{background:rgba(52,168,83,.16);font-weight:700}
+      #a03-tz td:first-child{color:var(--muted);font-family:var(--f-mono)}
+      #a03-tz select{padding:5px 6px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;font-size:.84rem}
+      #a03-tz tr.ok td{background:rgba(52,211,153,.12)}
+      #a03-tz tr.no td{background:rgba(251,113,133,.12)}
+      #a03-tz .a03-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);display:none}
+    </style>
+    <h4 style="margin-top:0">🧹 Javoblar nazoratchisi <small style="color:var(--muted)">(Google Sheets ko‘rinishi)</small></h4>
+    <div class="table-wrap" style="margin:0"><table><thead><tr><th>№</th><th>Vaqt belgisi</th><th>Yosh</th><th>Kurs</th><th>Hudud</th><th>Diqqat (3)</th><th>Qoniqish 1–5</th><th>Izoh</th><th>Tashxis</th></tr></thead><tbody></tbody></table></div>
+    <div class="row" style="margin-top:10px"><button class="btn primary sm a03-chk" type="button">✔ Tekshirish</button></div>
+    <div class="a03-fb"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a03-tz'); if(!w) return;
+    var O=[['ok','✅ Toza'],['dup','🔁 Takror'],['range','📏 Diapazondan tashqari'],['attn','👀 Diqqat savoli xato'],['contra','⚖ Ziddiyatli'],['empty','⬜ Asosiy javob yo‘q']];
+    var R=[
+      ['02.10.2025 09:14:05','19','1','Andijon','3','4','Kutubxona yaxshi','ok',''],
+      ['02.10.2025 09:15:40','20','2','Asaka','3','2','Wi-Fi sust','ok',''],
+      ['02.10.2025 09:15:40','20','2','Asaka','3','2','Wi-Fi sust','dup','2-qator bilan vaqti ham, javoblari ham bir xil — ikki marta yuborilgan.'],
+      ['02.10.2025 09:21:11','150','3','Xonobod','3','5','','range','150 yosh — mumkin emas. Validatsiya qo‘yilmagani uchun kirib qolgan.'],
+      ['02.10.2025 09:25:02','18','1','Andijon','5','1','asdfgh','attn','Diqqat savolida 5 tanlangan, izoh ma’nosiz — e’tiborsiz to‘ldirilgan.'],
+      ['02.10.2025 09:31:47','17','4','Shahrixon','3','4','','contra','17 yoshda 4-kurs — mantiqan juda shubhali, tekshirish kerak.'],
+      ['02.10.2025 09:40:12','21','3','Andijon','3','','','empty','Asosiy savol (qoniqish) javobsiz qolgan.'],
+      ['02.10.2025 09:44:30','22','4','Asaka','3','3','O‘rtacha','ok',''],
+      ['02.10.2025 10:02:15','19','1','andijon sh.','3','4','','ok','Bu qator toza! Hudud yozuvi boshqacha, lekin bu chiqarish sababi emas — keyin birxillashtiriladi.'],
+      ['02.10.2025 10:05:51','20','2','Xonobod','1','5','zo‘r','attn','Diqqat savolida 1 tanlangan.'],
+      ['02.10.2025 10:09:03','19','2','Asaka','3','4','Oshxona qimmat','ok',''],
+      ['02.10.2025 10:11:28','-5','1','Andijon','3','3','','range','Manfiy yosh — kiritish xatosi.']
+    ];
+    var tb=w.querySelector('tbody');
+    R.forEach(function(r,i){ var t=document.createElement('tr'); t.innerHTML='<td>'+(i+2)+'</td>'+r.slice(0,7).map(function(v){return '<td>'+(v||'<span style="color:var(--muted)">—</span>')+'</td>';}).join('')+'<td><select aria-label="tashxis"><option value="">— tanlang —</option>'+O.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join('')+'</select></td>'; tb.appendChild(t); });
+    w.querySelector('.a03-chk').addEventListener('click',function(){
+      var got=0, msg=[];
+      [].forEach.call(tb.rows,function(t,i){ var v=t.querySelector('select').value, ok=v===R[i][7]; if(ok) got++; t.className=v?(ok?'ok':'no'):''; if(v && !ok) msg.push('<b>'+(i+2)+'-qator:</b> to‘g‘ri tashxis — '+O.filter(function(o){return o[0]===R[i][7];})[0][1]+(R[i][8]?'. '+R[i][8]:'.')); });
+      var fb=w.querySelector('.a03-fb'); fb.style.display='block';
+      fb.innerHTML='<b>Natija: '+got+' / '+R.length+'</b>'+(got===R.length?' 🎉 Siz haqiqiy ma’lumot tahlilchisisiz! Hisobotga yozing: 12 ta javobdan 6 tasi chiqarildi (1 takror, 2 diapazon, 2 diqqat, 1 ziddiyatli), 1 tasida asosiy javob yo‘q.':'')+(msg.length?'<br>'+msg.join('<br>'):'');
+      if(window.KG&&window.KG.setScore) window.KG.setScore('a03-tz',got,R.length,'Javoblar nazoratchisi');
+    });
+  })();
+  </script>
+</section>
+
+<section class="sec" data-toc="Eksport va tekshirish" data-sub="3.3-mavzu">
+  <h2>Natijalarni elektron jadvalga eksport qilish hamda ma’lumotlarning tuzilishi va to‘liqligini tekshirish</h2>
+  <p class="lead-p">Eksport qilingan jadval «to‘g‘ri shaklda»mi? Statistik dastur uni tushunadimi? Buni uchta savol bilan tekshiramiz: <b>tuzilish</b>, <b>turlar</b>, <b>to‘liqlik</b>.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">▦</div><h4>Tuzilish</h4><p>1 qator — 1 respondent; 1 ustun — 1 o‘zgaruvchi; birlashtirilgan (merge) kataklar, bo‘sh qatorlar, «Jami» qatori yo‘q.</p></div>
+    <div class="feature"><div class="ic">🔢</div><h4>Turlar</h4><p>Yosh ustunida faqat sonlar; sana — sana formatida; «19 yosh», «o‘n to‘qqiz» kabi matnlar yo‘q.</p></div>
+    <div class="feature"><div class="ic">📋</div><h4>To‘liqlik</h4><p>Qator soni = javoblar soni; har ustunda nechta bo‘sh katak; asosiy savollarda bo‘shliq ulushi.</p></div>
+  </div>
+  <div class="table-wrap"><div class="cap">3.3-jadval. Tekshirish uchun foydali vositalar (Google Sheets / Excel)</div>
+  <table><thead><tr><th>Vazifa</th><th>Vosita yoki formula</th></tr></thead><tbody>
+    <tr><td>Qatorlar soni</td><td><code>=COUNTA(A2:A)</code> — vaqt belgisi ustunidagi to‘ldirilgan kataklar</td></tr>
+    <tr><td>Bo‘sh kataklar soni</td><td><code>=COUNTBLANK(F2:F238)</code></td></tr>
+    <tr><td>Diapazondan tashqari yosh</td><td><code>=COUNTIF(B2:B238;"&gt;99")</code>, filtr: «son 16 dan kichik yoki 99 dan katta»</td></tr>
+    <tr><td>Takrorlarni o‘chirish</td><td>Sheets: Ma’lumotlar → Ma’lumotlarni tozalash → Takrorlarni o‘chirish; Excel: Data → Remove Duplicates</td></tr>
+    <tr><td>Ortiqcha bo‘sh joylar</td><td><code>=TRIM(D2)</code>; Sheets: Ma’lumotlarni tozalash → Bo‘sh joylarni qirqish</td></tr>
+    <tr><td>Katakchali javoblarni ajratish</td><td>Ma’lumotlar → Matnni ustunlarga ajratish (ajratuvchi: vergul)</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Formulalarda ajratuvchi</span><p>Formula argumentlari orasidagi belgi tilga va hudud sozlamalariga bog‘liq: ba’zi kompyuterlarda vergul (<code>,</code>), boshqalarida nuqtali vergul (<code>;</code>). Xato chiqsa — boshqasini sinang. Formulalar 7-ma’ruza va amaliyotda batafsil o‘rganiladi.</p></div>
+
+  <h3>Python bilan tez tekshiruv</h3>
+  <p>Katta jadvallarda tekshiruvni avtomatlashtirish qulay. Quyidagi kichik topshiriqlarda kodning deyarli hammasi tayyor — faqat izohdagi qatorni yozing va <b>🧪 Tekshirish</b>ni bosing. Kiritish formati: birinchi qatorda javoblar soni, keyin har bir javob alohida qatorda.</p>
+  <div class="w-py" data-title="1. Bo‘sh javoblarni sanash" data-desc="Yosh ustunidagi javoblar beriladi; bo‘sh qator — javob yo‘q. Bo‘shlar sonini sanang. Chiqish uch qator: Jami, Bo‘sh, To‘liq." data-stdin="5\n19\n\n20\n\n21">
+  <script type="text/plain" class="kod">
+n = int(input())
+bosh = 0
+for i in range(n):
+    javob = input().strip()
+    # javob bo‘sh satr bo‘lsa, bosh ni 1 ga oshiring:
+
+print("Jami:", n)
+print("Bo‘sh:", bosh)
+print("To‘liq:", n - bosh)
+  </script>
+  <script type="application/json" class="testlar">[{"in":"5\n19\n\n20\n\n21","out":"Jami: 5\nBo‘sh: 2\nTo‘liq: 3","nom":"2 ta bo‘sh"},{"in":"3\n18\n19\n20","out":"Jami: 3\nBo‘sh: 0\nTo‘liq: 3","nom":"bo‘sh yo‘q"},{"in":"4\n\n\n\n22","out":"Jami: 4\nBo‘sh: 3\nTo‘liq: 1","nom":"ko‘p bo‘sh"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+bosh = 0
+for i in range(n):
+    javob = input().strip()
+    if javob == "":
+        bosh += 1
+print("Jami:", n)
+print("Bo‘sh:", bosh)
+print("To‘liq:", n - bosh)
+  </script></div>
+
+  <div class="w-trials" data-title="Eksport sinovlari: avval bashorat"><script type="application/json">
+  [{"t":"CSV va o‘zbek harflari","task":"<p>«O‘g‘il bolalar» yozilgan CSV faylni Excel’da ikki marta bosib ochdingiz.</p>","predict":{"q":"Nima ko‘rinishi mumkin?","o":["«Oâ€˜gâ€˜il» kabi buzilgan belgilar","Hammasi to‘g‘ri, har doim","Fayl ochilmaydi","Faqat raqamlar ko‘rinadi"],"a":0},"result":"Belgilar buzilishi mumkin.","why":"Excel CSV’ni ba’zan UTF-8 emas, boshqa kodlashda o‘qiydi.","more":"Yechim: Ma’lumotlar → Matn/CSV dan → 65001: Unicode (UTF-8)."},
+   {"t":"Katakchali savol","task":"<p>«Qaysi tarmoqlardan foydalanasiz?» (katakchalar). Respondent Telegram va YouTube’ni belgiladi.</p>","predict":{"q":"Jadvalda qanday ko‘rinadi?","o":["Bitta katakda: «Telegram, YouTube»","Ikki qatorda","Ikki alohida ustunda avtomatik","Faqat birinchisi saqlanadi"],"a":0},"result":"Bitta katakda vergul bilan.","why":"Tahlil uchun har bir tarmoq — alohida 0/1 ustun (3.4-bo‘lim)."},
+   {"t":"Shkala yorliqlari","task":"<p>Chiziqli shkala 1–5, chetlarida «umuman qoniqmayman» va «to‘liq qoniqaman» yorliqlari.</p>","predict":{"q":"Eksportda nima bo‘ladi?","o":["Faqat raqam (1–5)","Yorliq matni","Raqam va yorliq birga","Bo‘sh"],"a":0},"result":"Raqam.","why":"Shkala sonli o‘zgaruvchi bo‘lib keladi — kodlash shart emas. «Bir nechta variantdan biri» turidagi matnli shkala esa kodlanishi kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Statistikaga tayyorlash" data-sub="3.4-mavzu">
+  <h2>Olingan ma’lumotlarni keyingi statistik qayta ishlash uchun tayyorlash</h2>
+  <p class="lead-p">Statistik dastur (Excel formulalari, SPSS, PSPP, Jamovi) «Qoniqaman» so‘zini o‘rtachaga qo‘sha olmaydi. Ma’lumot <b>sonlar, qisqa ustun nomlari va kodlash kitobi</b> ko‘rinishida bo‘lishi kerak.</p>
+  <ol class="steps">
+    <li><div class="st-title">Ustun nomlarini qisqartiring</div><p>«Universitet kutubxonasi xizmatlaridan qanchalik qoniqasiz?» → <code>q5_kutubxona</code>. Lotin harflari, bo‘sh joysiz, raqam bilan boshlanmasin. To‘liq savol matni kodlash kitobida qoladi.</p></li>
+    <li><div class="st-title">Matnli javoblarni kodlang</div><p>Jins: erkak = 1, ayol = 2. Ha = 1, Yo‘q = 0. Likert: «umuman qoniqmayman» = 1 … «to‘liq qoniqaman» = 5. «Bilmayman» — alohida kod (masalan, 9) va tahlilda missing.</p></li>
+    <li><div class="st-title">Katakchalarni 0/1 ustunlarga ajrating</div><p>«Telegram, YouTube» → <code>tg = 1</code>, <code>ig = 0</code>, <code>yt = 1</code>…</p></li>
+    <li><div class="st-title">Matnlarni birxillashtiring</div><p>«andijon», «Andijon sh.» → «Andijon». Ochiq javoblarni keyinchalik mavzular bo‘yicha kodlash mumkin.</p></li>
+    <li><div class="st-title">Anonimlashtiring</div><p>Email, ism, telefon ustunlarini olib tashlang yoki <code>R001</code> kabi kod bilan almashtiring. Kalit (kod ↔ shaxs) bo‘lsa — alohida, parol bilan himoyalangan faylda.</p></li>
+    <li><div class="st-title">Kodlash kitobini yozing</div><p>Har bir ustun: nomi, savol matni, qiymatlar va kodlari, missing kodi, qanday o‘zgartirilgan.</p></li>
+  </ol>
+
+  <h3>Simulyator: katakchalarni 0/1 ustunlarga ajratish</h3>
+  <p>Chap tomonda — eksportdagi katakchali savol javoblari (har qator — bitta respondent). Ularni o‘zgartiring yoki yangisini qo‘shing — o‘ngdagi «tahlilga tayyor» jadval avtomatik qayta quriladi.</p>
+  <div class="card" id="a03-dm">
+    <style>
+      #a03-dm .a03-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px}
+      @media (max-width:760px){#a03-dm .a03-g{grid-template-columns:1fr}}
+      #a03-dm textarea{width:100%;box-sizing:border-box;min-height:190px;padding:10px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:13px/1.6 var(--f-mono)}
+      #a03-dm table{width:100%;border-collapse:collapse;font-size:.86rem;font-family:var(--f-mono)}
+      #a03-dm th,#a03-dm td{border:1px solid var(--line);padding:5px 7px;text-align:center}
+      #a03-dm th{background:rgba(147,197,253,.25)}
+      #a03-dm td.one{background:rgba(52,211,153,.2);font-weight:700}
+      #a03-dm tfoot td{font-weight:700;background:var(--surface-2)}
+    </style>
+    <h4 style="margin-top:0">🔀 Dummy ustunlar yasagich</h4>
+    <div class="a03-g">
+      <div><small style="color:var(--text-2)">«Qaysi tarmoqlardan foydalanasiz?» (eksport)</small><textarea aria-label="javoblar">Telegram, Instagram
+Telegram, YouTube
+Instagram, TikTok, YouTube
+Telegram
+YouTube, Telegram, Instagram
+TikTok
+telegram,  instagram
+Telegram, Boshqa: Facebook</textarea></div>
+      <div><small style="color:var(--text-2)">Tahlilga tayyor jadval (1 — tanlangan, 0 — yo‘q)</small><div class="table-wrap" style="margin:0"><table><thead></thead><tbody></tbody><tfoot></tfoot></table></div></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a03-dm'); if(!w) return;
+    var ta=w.querySelector('textarea');
+    var KAN={telegram:'Telegram',instagram:'Instagram',youtube:'YouTube',tiktok:'TikTok',facebook:'Facebook'};
+    function cap(s){ var l=s.toLowerCase(); return KAN[l] || (s.charAt(0).toUpperCase()+l.slice(1)); }
+    function build(){
+      var L=ta.value.split('\n').filter(function(s){return s.trim();}), rows=[], cols=[];
+      L.forEach(function(l){ var set={}; l.split(',').forEach(function(p){ var x=p.trim(); if(!x) return; x= /^boshqa/i.test(x)?'Boshqa':cap(x); set[x]=1; if(cols.indexOf(x)<0) cols.push(x); }); rows.push(set); });
+      cols.sort(function(a,b){ return (a==='Boshqa')-(b==='Boshqa') || a.localeCompare(b); });
+      w.querySelector('thead').innerHTML='<tr><th>id</th>'+cols.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr>';
+      w.querySelector('tbody').innerHTML=rows.map(function(r,i){ return '<tr><td>R'+String(i+1).padStart(3,'0')+'</td>'+cols.map(function(c){ return r[c]?'<td class="one">1</td>':'<td>0</td>'; }).join('')+'</tr>'; }).join('');
+      w.querySelector('tfoot').innerHTML='<tr><td>%</td>'+cols.map(function(c){ var n=rows.filter(function(r){return r[c];}).length; return '<td>'+(rows.length?Math.round(n/rows.length*100):0)+'%</td>'; }).join('')+'</tr>';
+    }
+    ta.addEventListener('input',build); build();
+  })();
+  </script>
+  <p>E’tibor bering: 7-qatordagi «telegram,  instagram» (kichik harf, ortiqcha bo‘sh joy) avtomatik «Telegram» va «Instagram»ga birxillashtirildi, «Boshqa: Facebook» esa «Boshqa» ustuniga tushdi. Pastki qatordagi foizlar — keyingi darslardagi tahlilning birinchi natijasi! Foizlar yig‘indisi 100% dan oshadi — chunki bir kishi bir nechta tarmoqni tanlagan.</p>
+
+  <div class="w-py" data-title="2. Hudud nomlarini birxillashtirish" data-desc="Hudud nomlari turlicha yozilgan. Ularni bir ko‘rinishga keltirib, har bir hudud nechta ekanini alifbo tartibida chiqaring. To‘ldiriladigan joy — izohli qator." data-stdin="6\nAndijon\n andijon\nANDIJON\nAndijon sh.\nAsaka\nasaka shahri">
+  <script type="text/plain" class="kod">
+n = int(input())
+sanoq = {}
+for i in range(n):
+    h = input()
+    h = h.strip().lower()
+    # « sh.» va « shahri» qo‘shimchalarini olib tashlang (replace):
+
+    h = h.capitalize()
+    sanoq[h] = sanoq.get(h, 0) + 1
+for nom in sorted(sanoq):
+    print(nom, sanoq[nom])
+  </script>
+  <script type="application/json" class="testlar">[{"in":"6\nAndijon\n andijon\nANDIJON\nAndijon sh.\nAsaka\nasaka shahri","out":"Andijon 4\nAsaka 2","nom":"Andijon/Asaka"},{"in":"3\nXonobod\nxonobod sh.\nShahrixon","out":"Shahrixon 1\nXonobod 2","nom":"Xonobod/Shahrixon"},{"in":"2\nASAKA SHAHRI\nasaka","out":"Asaka 2","nom":"katta harflar"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+sanoq = {}
+for i in range(n):
+    h = input()
+    h = h.strip().lower()
+    h = h.replace(" sh.", "").replace(" shahri", "")
+    h = h.capitalize()
+    sanoq[h] = sanoq.get(h, 0) + 1
+for nom in sorted(sanoq):
+    print(nom, sanoq[nom])
+  </script></div>
+
+  <div class="w-py" data-title="3. Likert javoblarini kodlash" data-desc="Matnli javoblarni lug‘at (kod) yordamida 1–5 ga aylantiring va o‘rtacha bahoni 2 xonagacha yaxlitlab chiqaring." data-stdin="4\nQoniqaman\nbetaraf\nTo‘liq qoniqaman\nqoniqmayman">
+  <script type="text/plain" class="kod">
+kod = {"umuman qoniqmayman": 1, "qoniqmayman": 2, "betaraf": 3,
+       "qoniqaman": 4, "to‘liq qoniqaman": 5}
+n = int(input())
+yigindi = 0
+for i in range(n):
+    javob = input().strip().lower()
+    # javobning kodini yigindi ga qo‘shing:
+
+print("O‘rtacha baho:", round(yigindi / n, 2))
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nQoniqaman\nbetaraf\nTo‘liq qoniqaman\nqoniqmayman","out":"O‘rtacha baho: 3.5"},{"in":"3\nqoniqaman\nqoniqaman\numuman qoniqmayman","out":"O‘rtacha baho: 3.0"},{"in":"3\nbetaraf\nqoniqaman\nqoniqaman","out":"O‘rtacha baho: 3.67"}]</script>
+  <script type="text/plain" class="yechim">
+kod = {"umuman qoniqmayman": 1, "qoniqmayman": 2, "betaraf": 3,
+       "qoniqaman": 4, "to‘liq qoniqaman": 5}
+n = int(input())
+yigindi = 0
+for i in range(n):
+    javob = input().strip().lower()
+    yigindi += kod[javob]
+print("O‘rtacha baho:", round(yigindi / n, 2))
+  </script></div>
+
+  <div class="w-match" data-title="Kodlash kitobi: qiymat va kod"><script type="application/json">
+  [["jins = «ayol»","2"],["q3_ishlaydi = «Ha»","1"],["q3_ishlaydi = «Yo‘q»","0"],["q5_kutubxona = «to‘liq qoniqaman»","5"],["q5_kutubxona = «Bilmayman»","9 (missing)"],["email ustuni","olib tashlanadi (anonimlik)"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Avtomatik tekshiriladigan topshiriqlar: <b>1</b> — javoblar nazoratchisi (3.2), <b>2–4</b> — Python topshiriqlari (3.3–3.4), <b>5</b> — kodlash kitobi (3.4), <b>6–7</b> — quyidagilar, <b>8</b> — Boss level.</p>
+  <div class="w-order" data-title="6. Tozalash ketma-ketligi" data-desc="Eng xavfsiz va mantiqiy tartibni tiklang."><script type="application/json">
+  ["Asl (xom) faylning nusxasini yaratish","Takroriy javoblarni olib tashlash","Diqqat savolidan o‘tmagan va diapazondan tashqari javoblarni belgilash","Matnli qiymatlarni birxillashtirish","Javoblarni sonli kodlarga aylantirish","Email va shaxsiy ma’lumotlarni olib tashlash","Kodlash kitobini yozish va toza faylni saqlash"]
+  </script></div>
+  <div class="w-quiz" data-title="7. Vaziyatli savollar"><script type="application/json">
+  [{"q":"237 ta javobdan 15 tasida «oylik xarajat» savoli bo‘sh. Nima qilasiz?","o":["Bo‘sh qoldiraman (missing) va hisobotda «15 kishi javob bermagan» deb yozaman","0 bilan to‘ldiraman","O‘rtacha qiymat bilan to‘ldiraman va hech kimga aytmayman","Butun so‘rovni bekor qilaman"],"a":0,"e":"Shaffoflik — asosiy qoida. Missing’ni yashirish ham, 0 qilish ham noto‘g‘ri."},
+   {"q":"Ikki javobning vaqt belgisi 09:15:40 va 09:15:43, barcha javoblar bir xil. Bu nima?","o":["Ehtimoliy takror — bittasini qoldirish kerak","Ikki xil respondent, albatta","Diqqat savoli xatosi","Diapazon xatosi"],"a":0,"e":"Bir necha soniya ichida bir xil anketa — tugma ikki marta bosilgan bo‘lishi mumkin."},
+   {"q":"Toza faylni hamkasbingizga yubormoqchisiz. Qaysi ustunlar albatta olib tashlanadi?","o":["Email va telefon","Yosh va kurs","Qoniqish baholari","Vaqt belgisi"],"a":0,"e":"Shaxsni aniqlovchi ma’lumotlar. Vaqt belgisi odatda qoldiriladi yoki kunigacha qisqartiriladi."},
+   {"q":"SPSS/PSPP uchun ustun nomi sifatida qaysi biri yaxshi?","o":["q5_kutubxona","5-savol kutubxona?","Kutubxona xizmatlaridan qanchalik qoniqasiz","q 5"],"a":0,"e":"Qisqa, lotin harflarida, bo‘sh joysiz, harf bilan boshlanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Asl javoblar varag‘ida tozalash</td><td>xato qilsangiz, qaytarib bo‘lmaydi</td><td>«xom» va «toza» — alohida varaq/fayl</td></tr>
+    <tr><td>Bo‘sh kataklarni 0 qilish</td><td>o‘rtacha va foizlar noto‘g‘ri</td><td>bo‘sh yoki maxsus missing kodi</td></tr>
+    <tr><td>Sababini yozmasdan qator o‘chirish</td><td>natijani tekshirib bo‘lmaydi</td><td>«chiqarish sababi» ustuni va hisobotda statistika</td></tr>
+    <tr><td>CSV’ni noto‘g‘ri kodlashda ochish</td><td>«o‘», «g‘» buziladi, saqlansa — buzilgan holda qoladi</td><td>UTF-8 bilan import</td></tr>
+    <tr><td>Katakchali javoblarni bitta ustunda qoldirish</td><td>har bir variant ulushini hisoblab bo‘lmaydi</td><td>har bir variant — 0/1 ustun</td></tr>
+    <tr><td>Email ustuni bilan faylni ulashish</td><td>respondentlar maxfiyligi buziladi</td><td>avval anonimlashtirish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: mini tozalash konveyeri</h3>
+    <p>Har bir javob <code>yosh;hudud;baho</code> ko‘rinishida keladi (baho — 1 dan 5 gacha). Dastur: <b>1)</b> aynan takrorlangan qatorlarni tashlab ketsin; <b>2)</b> yoshi son bo‘lmagan yoki 16–99 oralig‘idan tashqaridagi qatorlarni tashlab ketsin; <b>3)</b> qolgan toza qatorlar soni va o‘rtacha bahoni (2 xonagacha) chiqarsin. <span class="xp">+50 XP</span></p>
+    <p style="color:var(--text-2)"><b>Maslahat:</b> ko‘rilgan qatorlarni <code>set()</code> ga yig‘ing; <code>qator.split(";")</code> uchta qismga bo‘ladi; <code>yosh.isdigit()</code> — faqat raqamlardan iboratmi.</p>
+    <div class="w-py" data-title="Tozalash konveyeri" data-stdin="6\n19;Andijon;4\n19;Andijon;4\n150;Asaka;5\n20;Asaka;3\n;Xonobod;2\n21;andijon;5" data-rows="16">
+    <script type="text/plain" class="kod">
+n = int(input())
+korilgan = set()
+baholar = []
+for i in range(n):
+    qator = input().strip()
+    # 1) takror bo‘lsa — continue; aks holda korilgan ga qo‘shing
+    # 2) yosh, hudud, baho = qator.split(";")
+    # 3) yosh noto‘g‘ri bo‘lsa — continue
+    # 4) baholar ro‘yxatiga int(baho) ni qo‘shing
+
+print("Toza qatorlar:", len(baholar))
+print("O‘rtacha baho:", round(sum(baholar) / len(baholar), 2))
+    </script>
+    <script type="application/json" class="testlar">[{"in":"6\n19;Andijon;4\n19;Andijon;4\n150;Asaka;5\n20;Asaka;3\n;Xonobod;2\n21;andijon;5","out":"Toza qatorlar: 3\nO‘rtacha baho: 4.0","nom":"takror, 150, bo‘sh yosh"},{"in":"4\n18;Asaka;2\n18;Asaka;2\n17;Asaka;5\n200;Asaka;1","out":"Toza qatorlar: 2\nO‘rtacha baho: 3.5","nom":"takror va 200"},{"in":"3\n25;Asaka;1\n30;Asaka;2\n40;Asaka;4","out":"Toza qatorlar: 3\nO‘rtacha baho: 2.33","nom":"hammasi toza"},{"in":"4\n15;Asaka;5\n16;Asaka;3\n99;Asaka;4\n100;Asaka;1","out":"Toza qatorlar: 2\nO‘rtacha baho: 3.5","nom":"chegaralar 15/16/99/100"}]</script>
+    <script type="text/plain" class="yechim">
+n = int(input())
+korilgan = set()
+baholar = []
+for i in range(n):
+    qator = input().strip()
+    if qator in korilgan:
+        continue
+    korilgan.add(qator)
+    yosh, hudud, baho = qator.split(";")
+    if not yosh.isdigit() or not (16 <= int(yosh) <= 99):
+        continue
+    baholar.append(int(baho))
+print("Toza qatorlar:", len(baholar))
+print("O‘rtacha baho:", round(sum(baholar) / len(baholar), 2))
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Google Forms javoblarini Google Sheets’ga qanday o‘tkaziladi?","o":["Javoblar yorlig‘i → «Sheets’ga bog‘lash»","Sozlamalar → Email","Preview → Yuborish","Mavzu → Rang"],"a":0,"e":"Yangi yoki mavjud jadvalga bog‘lanadi."},
+   {"q":"«Toza ma’lumot» (tidy data) qoidasi qaysi?","o":["1 qator — 1 respondent, 1 ustun — 1 o‘zgaruvchi","1 qator — 1 savol","Har katakda bir nechta qiymat","Jadval oxirida «Jami» qatori"],"a":0,"e":"Statistik dasturlar shu ko‘rinishni kutadi."},
+   {"q":"Diqqat savolidan o‘tmagan javob bilan nima qilinadi?","o":["Tahlildan chiqariladi, sababi yoziladi","Eng yuqori ball beriladi","Diqqat savoli o‘chiriladi","Hech narsa"],"a":0,"e":"E’tiborsiz to‘ldirilgan anketa natijani buzadi."},
+   {"q":"Katakchali savolni tahlilga tayyorlash usuli?","o":["Har bir variant uchun alohida 0/1 ustun","Bitta ustunda qoldirish","Faqat birinchi variantni olish","O‘chirib tashlash"],"a":0,"e":"Shunda har variantning ulushi oson hisoblanadi."},
+   {"q":"CSV fayl Excel’da «Oâ€˜» kabi ko‘rinsa, sabab?","o":["Kodlash noto‘g‘ri tanlangan (UTF-8 emas)","Fayl virusli","Savol noto‘g‘ri yozilgan","Internet sekin"],"a":0,"e":"Import paytida 65001: Unicode (UTF-8) ni tanlang."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Google Forms javoblarini ko‘rishning uchta usuli qaysi?</summary><p>Xulosa (diagrammalar), Savol (bitta savolga barcha javoblar), Alohida (har bir respondent anketasi).</p></details>
+    <details class="qa"><summary>Dastlabki nazoratda qanday muammolar qidiriladi?</summary><p>Takrorlar, diapazondan tashqari qiymatlar, diqqat savoli xatosi, ziddiyatli javoblar, asosiy savolning bo‘sh qolishi, yozuv farqlari.</p></details>
+    <details class="qa"><summary>CSV va XLSX formatlarining farqi?</summary><p>CSV — oddiy matnli, universal, bitta varaq, formatlashsiz; XLSX — Excel formati, ko‘p varaq va formatlash saqlanadi.</p></details>
+    <details class="qa"><summary>CSV’ni Excel’da o‘zbek harflari buzilmasdan qanday ochasiz?</summary><p>Ma’lumotlar → Matn/CSV dan → kodlash 65001: Unicode (UTF-8), to‘g‘ri ajratuvchi.</p></details>
+    <details class="qa"><summary>Jadval tuzilishini tekshirishda nimalarga qaraladi?</summary><p>1 qator — 1 respondent, 1 ustun — 1 o‘zgaruvchi; birlashtirilgan kataklar, bo‘sh qatorlar, jami qatorlari yo‘q; ustunlarda to‘g‘ri tur.</p></details>
+    <details class="qa"><summary>To‘liqlikni qanday tekshirasiz?</summary><p>Qatorlar soni = javoblar soni; har ustunda bo‘sh kataklar soni (COUNTBLANK); asosiy savollarda bo‘shliq ulushi.</p></details>
+    <details class="qa"><summary>Kodlash nima va unga misol keltiring.</summary><p>Matnli javoblarni sonlarga aylantirish: Ha = 1, Yo‘q = 0; Likert 1–5; «Bilmayman» = 9 (missing).</p></details>
+    <details class="qa"><summary>Kodlash kitobida nimalar yoziladi?</summary><p>Ustun nomi, to‘liq savol matni, qiymatlar va kodlari, missing kodi, o‘zgartirishlar tarixi.</p></details>
+    <details class="qa"><summary>Nega toza faylni ulashishdan oldin anonimlashtirish kerak?</summary><p>Email, ism, telefon respondentni aniqlaydi; ularni oshkor qilish maxfiylik va qonun talablarini buzadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Raqamli xavfsizlik, shaxsiy ma’lumotlar va raqamli gigiyena»</b> (12 soat).</p>
+  <ol class="num-list">
+    <li>2-amaliyotda yig‘gan (yoki o‘qituvchi bergan namunaviy) javoblaringizni Google Sheets’ga bog‘lang, «xom» va «toza» varaqlarni yarating.</li>
+    <li>Dastlabki nazoratni o‘tkazing: har bir chiqarilgan qator uchun sabab ustuni; hisobotda statistika («N tadan M tasi chiqarildi: …»).</li>
+    <li>Toza varaqni kodlang, katakchali savolni 0/1 ustunlarga ajrating, kodlash kitobini yozing.</li>
+    <li>Variantingizdagi raqamli gigiyena masalasi bo‘yicha qisqa yo‘riqnoma (0,5–1 sahifa) yozing: sizning so‘rov fayllaringiz qanday himoyalanadi?</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq (raqamli gigiyena)"><script type="application/json">
+  ["Email ustunini anonim kod bilan almashtirish va kalit faylni himoyalash","Google Sheets faylining kirish huquqlarini sozlash (ko‘rish / tahrirlash)","So‘rov fayllari uchun 3-2-1 zaxira nusxa rejasi","Kuchli parol va ikki bosqichli autentifikatsiya: Google hisobini himoyalash","Ochiq javoblarda uchragan ism va telefonlarni yashirish","Toza faylni Telegram orqali yuborish xavflari va xavfsiz muqobil","Sinov javoblari va shaxsiy ma’lumotlarni o‘chirish tartibi","Tadqiqot tugagach xom ma’lumotlarni saqlash muddati va yo‘q qilish","Umumiy kompyuterda (kompyuter sinfi) ishlaganda hisobdan chiqish qoidalari","Respondentga beriladigan maxfiylik va’dasini anketa matnida yozish","Fayl nomlarida shaxsiy ma’lumot qoldirmaslik","Ma’lumotni hamkasb bilan ulashishdan oldingi tekshiruv ro‘yxati"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Xom va toza varaqlar ajratilgan, chiqarish sabablari yozilgan</td><td>1</td></tr>
+    <tr><td>Kodlash to‘g‘ri, katakchali savol 0/1 ustunlarga ajratilgan</td><td>2</td></tr>
+    <tr><td>Kodlash kitobi to‘liq</td><td>1</td></tr>
+    <tr><td>Raqamli gigiyena yo‘riqnomasi aniq va amaliy</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Muzlating</b>So‘rov tugagach javob qabulini o‘chiring, keyin eksport.</div>
+    <div><b>Xom ≠ toza</b>Asl fayl o‘zgarmaydi, hamma ish nusxada.</div>
+    <div><b>Nazorat</b>Takror, diapazon, diqqat savoli, ziddiyat, bo‘shliq — sababi bilan belgilang.</div>
+    <div><b>Eksport</b>Sheets, CSV (UTF-8!), XLSX — maqsadga qarab.</div>
+    <div><b>Tuzilish</b>1 qator — 1 respondent, 1 ustun — 1 o‘zgaruvchi, to‘g‘ri turlar.</div>
+    <div><b>Kodlash</b>Matn → son, katakchalar → 0/1 ustunlar, kodlash kitobi.</div>
+    <div><b>Anonimlik</b>Email va shaxsiy ma’lumotlarsiz «toza» fayl.</div>
+  </div>
+</section>

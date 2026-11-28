@@ -1,0 +1,159 @@
+ ko‘rish, tekshirish, eksport qilish va tozalash . Takroriy javoblar, «150 yoshli» respondent, diqqat savolidan o‘tolmaganlar, «andijon», «Andijon sh.», «ANDIJON» kabi bir hududning uch xil yozilishi… Bugun shu «chiqindilar»ni topib, ma’lumotni statistik tahlilga tayyor holga keltirasiz.",
+ "goals": [
+ "Google Forms javoblarini xulosa, savol va alohida ko‘rinishlarda ko‘rib, dastlabki nazoratdan o‘tkaza olasiz",
+ "takroriy, diapazondan tashqari, ziddiyatli va diqqat savolidan o‘tmagan javoblarni aniqlay olasiz",
+ "javoblarni Google Sheets’ga bog‘lab, CSV yoki XLSX formatida eksport qila olasiz va kodlash (UTF-8) muammolarini hal qila olasiz",
+ "jadval tuzilishini «bir qator — bir respondent, bir ustun — bir o‘zgaruvchi» qoidasi va to‘liqlik bo‘yicha tekshira olasiz",
+ "javoblarni kodlab (Likert → 1–5, katakchalar → 0/1 ustunlar), kodlash kitobi va anonim «toza» faylni tayyorlay olasiz"
+ ],
+ "z": "Toza ma’lumot — to‘g‘ri xulosa",
+ "pyto": "Ma’lumot tahlilchilari orasida mashhur gap bor: ishning katta qismi — tozalash, tahlil esa undan keyingi kichik qism. Bugun bir nechta kichik Python topshirig‘i ham bor — ularda kodning deyarli hammasi tayyor, siz faqat bir-ikki qatorni to‘ldirasiz. Qo‘rqmang!"
+}
+-->
+ «Garbage in — garbage out»: chiqindi kirsa, chiqindi chiqadi 
+Tasavvur qiling: so‘rov natijasida «talabalarning o‘rtacha yoshi — 27» chiqdi. Hayron bo‘lasiz va jadvalni ochasiz: bitta respondent yoshiga «150» yozgan, ikkitasi anketani ikki marta yuborgan, uchtasi diqqat savolida «5» ni tanlagan (vaholanki «3 ni tanlang» deyilgan edi). Bu xatolar tuzatilgach, o‘rtacha yosh 19,6 bo‘ldi. Ma’lumotni tekshirmasdan hisoblangan har qanday foiz va o‘rtacha — chiroyli, lekin yolg‘on raqam.
+Tayanch iboralar
+Nazariy eslatma
+ [svg]
+ 3.1-rasm. Javoblardan statistik tahlilga tayyor faylgacha
+3.1-jadval. Eksport formatlari
+ Format Afzalligi E’tibor bering 
+ Google Sheets (bog‘langan jadval) javoblar real vaqtda qo‘shiladi, jamoa bilan ishlash asl varaqqa tegmang — nusxa varaqda tozalang 
+ CSV universal: Excel, SPSS, PSPP, R, Python o‘qiydi faqat bitta varaq, formatlash saqlanmaydi; kodlash (UTF-8) va ajratuvchi (vergul/nuqtali vergul) 
+ XLSX Excel formati, bir nechta varaq, formatlash ba’zi statistik dasturlar import paytida sozlash talab qiladi 
+Onlayn so‘rovnoma natijalarini yig‘ish va eksport qilish
+Avval butun yo‘lni bir marta qadamma-qadam bosib o‘tamiz: Google Forms javoblaridan kompyuteringizdagi Excel fayligacha.
+Namunaviy topshiriq. «Kitob o‘qish odatlari» javoblarini eksport qilish
+Javoblar yorlig‘ini oching
+Google Forms → Javoblar (Responses). Yuqorida javoblar soni. «Javob qabul qilinmoqda» tugmasini o‘chiring — endi ma’lumot «muzlatildi».
+Sheets’ga bog‘lang
+ «Sheets’ga bog‘lash» (Link to Sheets) → «Yangi jadval yaratish». Google Sheets’da jadval ochiladi: 1-ustun — vaqt belgisi, keyingilari — savollar (sarlavha = savol matni).
+Asl varaqni himoyalang
+Varaq nomini «Javoblar_xom» qiling va unga tegmang. Ustiga o‘ng tugma → «Nusxa olish» → nusxani «Toza» deb nomlang. Barcha tozalash shu yerda.
+Yuklab oling
+Sheets: Fayl → Yuklab olish → Microsoft Excel (.xlsx) yoki Vergul bilan ajratilgan qiymatlar (.csv) . Forms’ning o‘zidan ham: Javoblar → ⋮ → «Javoblarni yuklab olish (.csv)».
+Excel’da to‘g‘ri oching
+CSV’ni ikki marta bosib ochganda «o‘», «g‘» harflari buzilsa (masalan, «oâ€˜»), Excel’da: Ma’lumotlar → Matn/CSV dan (Data → From Text/CSV) → kodlash: 65001: Unicode (UTF-8) , ajratuvchi: vergul.
+Fayllarni nomlang va saqlang
+ 2025-10_kitob_sorov_XOM.csv va 2025-10_kitob_sorov_TOZA.xlsx . Ikkalasi bitta tadqiqot papkasida, zaxira nusxa bilan.
+Onlayn so‘rovnoma orqali kelib tushgan javoblarni ko‘rish va dastlabki nazoratdan o‘tkazish
+Google Forms javoblarni uch xil ko‘rsatadi: Xulosa (diagrammalar — umumiy rasm), Savol (bitta savolga barcha javoblar — g‘alati qiymatlarni topish uchun qulay), Alohida (har bir respondent anketasi — shubhali javobni to‘liq ko‘rish).
+3.2-jadval. Dastlabki nazorat ro‘yxati
+ Muammo Qanday ko‘rinadi Nima qilinadi 
+ 🔁 Takroriy javob bir xil vaqt (yoki bir necha soniya farq) va bir xil javoblar bittasini qoldirib, qolganini olib tashlash 
+ 📏 Diapazondan tashqari yosh 150, −5; kuniga 30 soat xato qiymatni bo‘sh (missing) qilish yoki qatorni chiqarish 
+ 👀 Diqqat savoli «3 ni tanlang» savoliga boshqa javob e’tiborsiz to‘ldirilgan — qatorni chiqarish 
+ ⚖ Ziddiyatli javob 17 yosh, lekin 4-kurs; «ishlamayman», lekin ish soati 40 mantiqan tekshirish, kerak bo‘lsa chiqarish 
+ ⬜ Asosiy javob yo‘q tadqiqotning markaziy savoli bo‘sh tahlilda «missing» sifatida hisobga olish 
+ 🔤 Yozuv farqi «andijon», «Andijon sh.», «ANDIJON» chiqarmaslik, balki birxillashtirish (3.4) 
+ Muhim 
+Har bir chiqarib tashlangan qator uchun sabab ni alohida ustunga yozing («takror», «diqqat»). Hisobotda: «237 ta javobdan 9 tasi chiqarildi: 3 takror, 4 diqqat savoli, 2 diapazon xatosi» — bu tadqiqotingiz ishonchliligini oshiradi.
+Simulyator: javoblar nazoratchisi
+Bu — eksport qilingan jadvalning bir qismi. Diqqat savoli: «Iltimos, bu yerda 3 ni tanlang». Har bir qator uchun tashxis tanlang va «Tekshirish»ni bosing.
+🧹 Javoblar nazoratchisi (Google Sheets ko‘rinishi) 
+ № Vaqt belgisi Yosh Kurs Hudud Diqqat (3) Qoniqish 1–5 Izoh Tashxis 
+ ✔ Tekshirish 
+Natijalarni elektron jadvalga eksport qilish hamda ma’lumotlarning tuzilishi va to‘liqligini tekshirish
+Eksport qilingan jadval «to‘g‘ri shaklda»mi? Statistik dastur uni tushunadimi? Buni uchta savol bilan tekshiramiz: tuzilish , turlar , to‘liqlik .
+▦
+Tuzilish
+1 qator — 1 respondent; 1 ustun — 1 o‘zgaruvchi; birlashtirilgan (merge) kataklar, bo‘sh qatorlar, «Jami» qatori yo‘q.
+🔢
+Turlar
+Yosh ustunida faqat sonlar; sana — sana formatida; «19 yosh», «o‘n to‘qqiz» kabi matnlar yo‘q.
+📋
+To‘liqlik
+Qator soni = javoblar soni; har ustunda nechta bo‘sh katak; asosiy savollarda bo‘shliq ulushi.
+3.3-jadval. Tekshirish uchun foydali vositalar (Google Sheets / Excel)
+ Vazifa Vosita yoki formula 
+ Qatorlar soni =COUNTA(A2:A) — vaqt belgisi ustunidagi to‘ldirilgan kataklar 
+ Bo‘sh kataklar soni =COUNTBLANK(F2:F238) 
+ Diapazondan tashqari yosh =COUNTIF(B2:B238;">99") , filtr: «son 16 dan kichik yoki 99 dan katta» 
+ Takrorlarni o‘chirish Sheets: Ma’lumotlar → Ma’lumotlarni tozalash → Takrorlarni o‘chirish; Excel: Data → Remove Duplicates 
+ Ortiqcha bo‘sh joylar =TRIM(D2) ; Sheets: Ma’lumotlarni tozalash → Bo‘sh joylarni qirqish 
+ Katakchali javoblarni ajratish Ma’lumotlar → Matnni ustunlarga ajratish (ajratuvchi: vergul) 
+ Formulalarda ajratuvchi 
+Formula argumentlari orasidagi belgi tilga va hudud sozlamalariga bog‘liq: ba’zi kompyuterlarda vergul ( , ), boshqalarida nuqtali vergul ( ; ). Xato chiqsa — boshqasini sinang. Formulalar 7-ma’ruza va amaliyotda batafsil o‘rganiladi.
+Python bilan tez tekshiruv
+Katta jadvallarda tekshiruvni avtomatlashtirish qulay. Quyidagi kichik topshiriqlarda kodning deyarli hammasi tayyor — faqat izohdagi qatorni yozing va 🧪 Tekshirish ni bosing. Kiritish formati: birinchi qatorda javoblar soni, keyin har bir javob alohida qatorda.
+Olingan ma’lumotlarni keyingi statistik qayta ishlash uchun tayyorlash
+Statistik dastur (Excel formulalari, SPSS, PSPP, Jamovi) «Qoniqaman» so‘zini o‘rtachaga qo‘sha olmaydi. Ma’lumot sonlar, qisqa ustun nomlari va kodlash kitobi ko‘rinishida bo‘lishi kerak.
+Ustun nomlarini qisqartiring
+«Universitet kutubxonasi xizmatlaridan qanchalik qoniqasiz?» → q5_kutubxona . Lotin harflari, bo‘sh joysiz, raqam bilan boshlanmasin. To‘liq savol matni kodlash kitobida qoladi.
+Matnli javoblarni kodlang
+Jins: erkak = 1, ayol = 2. Ha = 1, Yo‘q = 0. Likert: «umuman qoniqmayman» = 1 … «to‘liq qoniqaman» = 5. «Bilmayman» — alohida kod (masalan, 9) va tahlilda missing.
+Katakchalarni 0/1 ustunlarga ajrating
+«Telegram, YouTube» → tg = 1 , ig = 0 , yt = 1 …
+Matnlarni birxillashtiring
+«andijon», «Andijon sh.» → «Andijon». Ochiq javoblarni keyinchalik mavzular bo‘yicha kodlash mumkin.
+Anonimlashtiring
+Email, ism, telefon ustunlarini olib tashlang yoki R001 kabi kod bilan almashtiring. Kalit (kod ↔ shaxs) bo‘lsa — alohida, parol bilan himoyalangan faylda.
+Kodlash kitobini yozing
+Har bir ustun: nomi, savol matni, qiymatlar va kodlari, missing kodi, qanday o‘zgartirilgan.
+Simulyator: katakchalarni 0/1 ustunlarga ajratish
+Chap tomonda — eksportdagi katakchali savol javoblari (har qator — bitta respondent). Ularni o‘zgartiring yoki yangisini qo‘shing — o‘ngdagi «tahlilga tayyor» jadval avtomatik qayta quriladi.
+🔀 Dummy ustunlar yasagich
+ «Qaysi tarmoqlardan foydalanasiz?» (eksport) Telegram, Instagram
+Telegram, YouTube
+Instagram, TikTok, YouTube
+Telegram
+YouTube, Telegram, Instagram
+TikTok
+telegram, instagram
+Telegram, Boshqa: Facebook 
+ Tahlilga tayyor jadval (1 — tanlangan, 0 — yo‘q) 
+E’tibor bering: 7-qatordagi «telegram, instagram» (kichik harf, ortiqcha bo‘sh joy) avtomatik «Telegram» va «Instagram»ga birxillashtirildi, «Boshqa: Facebook» esa «Boshqa» ustuniga tushdi. Pastki qatordagi foizlar — keyingi darslardagi tahlilning birinchi natijasi! Foizlar yig‘indisi 100% dan oshadi — chunki bir kishi bir nechta tarmoqni tanlagan.
+Mustaqil topshiriqlar
+Avtomatik tekshiriladigan topshiriqlar: 1 — javoblar nazoratchisi (3.2), 2–4 — Python topshiriqlari (3.3–3.4), 5 — kodlash kitobi (3.4), 6–7 — quyidagilar, 8 — Boss level.
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘risi 
+ Asl javoblar varag‘ida tozalash xato qilsangiz, qaytarib bo‘lmaydi «xom» va «toza» — alohida varaq/fayl 
+ Bo‘sh kataklarni 0 qilish o‘rtacha va foizlar noto‘g‘ri bo‘sh yoki maxsus missing kodi 
+ Sababini yozmasdan qator o‘chirish natijani tekshirib bo‘lmaydi «chiqarish sababi» ustuni va hisobotda statistika 
+ CSV’ni noto‘g‘ri kodlashda ochish «o‘», «g‘» buziladi, saqlansa — buzilgan holda qoladi UTF-8 bilan import 
+ Katakchali javoblarni bitta ustunda qoldirish har bir variant ulushini hisoblab bo‘lmaydi har bir variant — 0/1 ustun 
+ Email ustuni bilan faylni ulashish respondentlar maxfiyligi buziladi avval anonimlashtirish 
+Boss level
+Boss level: mini tozalash konveyeri
+Har bir javob yosh;hudud;baho ko‘rinishida keladi (baho — 1 dan 5 gacha). Dastur: 1) aynan takrorlangan qatorlarni tashlab ketsin; 2) yoshi son bo‘lmagan yoki 16–99 oralig‘idan tashqaridagi qatorlarni tashlab ketsin; 3) qolgan toza qatorlar soni va o‘rtacha bahoni (2 xonagacha) chiqarsin. +50 XP 
+ Maslahat: ko‘rilgan qatorlarni set() ga yig‘ing; qator.split(";") uchta qismga bo‘ladi; yosh.isdigit() — faqat raqamlardan iboratmi.
+Mustahkamlash
+Nazorat savollari
+Google Forms javoblarini ko‘rishning uchta usuli qaysi?
+Xulosa (diagrammalar), Savol (bitta savolga barcha javoblar), Alohida (har bir respondent anketasi).
+Dastlabki nazoratda qanday muammolar qidiriladi?
+Takrorlar, diapazondan tashqari qiymatlar, diqqat savoli xatosi, ziddiyatli javoblar, asosiy savolning bo‘sh qolishi, yozuv farqlari.
+CSV va XLSX formatlarining farqi?
+CSV — oddiy matnli, universal, bitta varaq, formatlashsiz; XLSX — Excel formati, ko‘p varaq va formatlash saqlanadi.
+CSV’ni Excel’da o‘zbek harflari buzilmasdan qanday ochasiz?
+Ma’lumotlar → Matn/CSV dan → kodlash 65001: Unicode (UTF-8), to‘g‘ri ajratuvchi.
+Jadval tuzilishini tekshirishda nimalarga qaraladi?
+1 qator — 1 respondent, 1 ustun — 1 o‘zgaruvchi; birlashtirilgan kataklar, bo‘sh qatorlar, jami qatorlari yo‘q; ustunlarda to‘g‘ri tur.
+To‘liqlikni qanday tekshirasiz?
+Qatorlar soni = javoblar soni; har ustunda bo‘sh kataklar soni (COUNTBLANK); asosiy savollarda bo‘shliq ulushi.
+Kodlash nima va unga misol keltiring.
+Matnli javoblarni sonlarga aylantirish: Ha = 1, Yo‘q = 0; Likert 1–5; «Bilmayman» = 9 (missing).
+Kodlash kitobida nimalar yoziladi?
+Ustun nomi, to‘liq savol matni, qiymatlar va kodlari, missing kodi, o‘zgartirishlar tarixi.
+Nega toza faylni ulashishdan oldin anonimlashtirish kerak?
+Email, ism, telefon respondentni aniqlaydi; ularni oshkor qilish maxfiylik va qonun talablarini buzadi.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Raqamli xavfsizlik, shaxsiy ma’lumotlar va raqamli gigiyena» (12 soat).
+2-amaliyotda yig‘gan (yoki o‘qituvchi bergan namunaviy) javoblaringizni Google Sheets’ga bog‘lang, «xom» va «toza» varaqlarni yarating.
+Dastlabki nazoratni o‘tkazing: har bir chiqarilgan qator uchun sabab ustuni; hisobotda statistika («N tadan M tasi chiqarildi: …»).
+Toza varaqni kodlang, katakchali savolni 0/1 ustunlarga ajrating, kodlash kitobini yozing.
+Variantingizdagi raqamli gigiyena masalasi bo‘yicha qisqa yo‘riqnoma (0,5–1 sahifa) yozing: sizning so‘rov fayllaringiz qanday himoyalanadi?
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Xom va toza varaqlar ajratilgan, chiqarish sabablari yozilgan 1 
+ Kodlash to‘g‘ri, katakchali savol 0/1 ustunlarga ajratilgan 2 
+ Kodlash kitobi to‘liq 1 
+ Raqamli gigiyena yo‘riqnomasi aniq va amaliy 1 
+Xulosa
+ Muzlating So‘rov tugagach javob qabulini o‘chiring, keyin eksport.
+ Xom ≠ toza Asl fayl o‘zgarmaydi, hamma ish nusxada.
+ Nazorat Takror, diapazon, diqqat savoli, ziddiyat, bo‘shliq — sababi bilan belgilang.
+ Eksport Sheets, CSV (UTF-8!), XLSX — maqsadga qarab.
+ Tuzilish 1 qator — 1 respondent, 1 ustun — 1 o‘zgaruvchi, to‘g‘ri turlar.
+ Kodlash Matn → son, katakchalar → 0/1 ustunlar, kodlash kitobi.
+ Anonimlik Email va shaxsiy ma’lumotlarsiz «toza» fayl.

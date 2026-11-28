@@ -1,0 +1,159 @@
+ professional qidiruv o‘tkazasiz, topilganlarni «ishonchlilik filtri»dan o‘tkazasiz va tadqiqotga tayyor manbalar reyestri ni tuzasiz. O‘quv qidiruv tizimida 8 ta topshiriq sizni kutmoqda.",
+ "goals": [
+ "sotsiologik muammoni kalit so‘zlar va sinonimlarga aylantirib, qidiruv rejasini tuza olasiz",
+ "qidiruv operatorlaridan (\"…\", -, OR, site:, filetype:, after:) birgalikda foydalanib, kerakli manbalarni aniq topa olasiz",
+ "rasmiy statistika, ochiq ma’lumotlar, ilmiy maqolalar va ijtimoiy tarmoq postlarini farqlab, ularning tadqiqotdagi o‘rnini aniqlay olasiz",
+ "manbaning muallifi, dolzarbligi va ishonchliligini CRAAP mezonlari asosida baholay olasiz",
+ "topilgan raqamli axborotni manbalar reyestriga (jadvalga) tizimlashtira olasiz"
+ ],
+ "z": "Qidirma — top!",
+ "pyto": "Amaliyot qoidasi: har bir qidiruvdan oldin o‘zingizga savol bering — «Menga aynan qanday hujjat kerak: raqammi, fikrmi, qonunmi?» . Javob operatorni o‘zi tanlab beradi."
+}
+-->
+ Google’ga «yoshlar ishsizligi» deb yozsangiz, 2 million natija chiqadi. Qaysi biri sizga kerak? 
+Birinchi sahifada — yangilik, blog, referat, reklama va bitta rasmiy jadval aralash. Ko‘pchilik talaba birinchi 3 ta havolani oladi va «manbalar topildi» deydi. Professional sotsiolog esa 5 daqiqada aynan kerakli rasmiy statistika ni, so‘nggi ilmiy maqola ni va jamoatchilik fikrini aks ettiruvchi ijtimoiy tarmoq muhokamalari ni ajratib oladi. Farq — qidiruv texnikasi va tanqidiy baholashda. Bugun aynan shuni mashq qilamiz.
+Tayanch iboralar
+Nazariy eslatma
+13.1-jadval. Sotsiolog uchun asosiy raqamli manbalar xaritasi
+ Manba turi Qayerdan izlanadi Nima beradi Cheklovi 
+ Rasmiy statistika stat.uz (rasmiy statistika portali) Aholi, bandlik, migratsiya, daromad bo‘yicha raqamlar Ba’zi ko‘rsatkichlar kechikib e’lon qilinadi 
+ Ochiq ma’lumotlar data.egov.uz Excel/CSV to‘plamlar — o‘zingiz tahlil qilasiz Tavsif va metodologiya ba’zan qisqa 
+ Qonunchilik lex.uz Normativ-huquqiy hujjatlarning amaldagi matni Ijtimoiy amaliyotni emas, me’yorni ko‘rsatadi 
+ Ilmiy adabiyot Google Scholar, ZiyoNET, CyberLeninka, universitet repozitoriylari Nazariya, metodika, avvalgi tadqiqotlar Ba’zi maqolalar pullik yoki eskirgan 
+ OAV va yangiliklar Yangilik saytlari Hodisalar, ekspert fikrlari Ikkilamchi; sarlavhalar bo‘rttirilgan bo‘lishi mumkin 
+ Ijtimoiy tarmoqlar Telegram kanallari va izohlar, Instagram, YouTube izohlari, Facebook guruhlari Jonli jamoatchilik fikri, raqamli izlar, til va kayfiyat Reprezentativ emas; botlar, reklama, anonim mualliflar 
+13.2-jadval. Qidiruv operatorlari (Google va ko‘p qidiruv tizimlarida)
+ Operator Misol Nima qiladi 
+ "…" "yoshlar ishsizligi" Aynan shu iborani izlaydi 
+ - kontrakt -reklama So‘zni natijalardan chiqaradi 
+ OR migratsiya OR migrant Ikkisidan biri bo‘lsa yetarli (katta harflarda yoziladi) 
+ site: site:stat.uz ishsizlik Faqat ko‘rsatilgan sayt (domen) ichida 
+ filetype: filetype:pdf hisobot Faqat ko‘rsatilgan fayl turi (pdf, xlsx, docx…) 
+ after: / before: migratsiya after:2023 Ko‘rsatilgan sanadan keyin/oldin e’lon qilinganlar 
+Internet va ijtimoiy tarmoqlardan sotsiologik ma’lumotlarni izlash
+Yaxshi qidiruv klaviaturadan emas, qog‘ozdan boshlanadi. Avval muammoni bo‘laklarga ajratasiz, keyin har bir bo‘lak uchun kalit so‘zlar va manba turini tanlaysiz.
+Namunaviy topshiriq. Muammodan qidiruv rejasigacha
+ Muammo: «Andijon viloyati yoshlari orasida tashqi mehnat migratsiyasining sabablari».
+Muammoni tushunchalarga ajrating
+Kim? — yoshlar . Qayerda? — Andijon viloyati . Nima? — tashqi mehnat migratsiyasi . Nimani bilmoqchimiz? — sabablar .
+Har tushunchaga sinonim va shakllar toping
+migratsiya / migrant / xorijga ishga ketish / mehnat muhojirlari; yoshlar / 18–30 yosh / talabalar; sabab / omil / motivatsiya. Rus va ingliz muqobillari: трудовая миграция , labor migration .
+Har tushuncha uchun manba turini belgilang
+Raqamlar — rasmiy statistika va ochiq ma’lumotlar; sabablar nazariyasi — ilmiy maqolalar; migrantlarning o‘z ovozi — Telegram kanallari va izohlar.
+So‘rovlarni yozing
+ site:stat.uz migratsiya , "mehnat migratsiyasi" sabablari filetype:pdf , site:t.me migrant Andijon .
+Natijalarni yozib boring
+Har bir foydali manbani darhol reyestrga (13.4-band) kiriting — keyin qidirib topish qiyin bo‘ladi.
+Ijtimoiy tarmoqlarda qidiruvning o‘ziga xosligi
+✈️ Telegram
+Ilova ichidagi global qidiruv — ochiq kanal va guruhlar nomi bo‘yicha
+Kanal ichida 🔍 — postlar matni bo‘yicha
+Veb-qidiruvda site:t.me — ochiq kanallar sahifalari
+Izohlar (comments) — jamoatchilik reaksiyasining eng boy manbai
+📸 Instagram, TikTok, YouTube
+Heshteglar: #migrant , #talabahayoti 
+Joylashuv (geoteg) bo‘yicha postlar
+YouTube: video ostidagi izohlar va «Saralash: eng yangi»
+Ko‘rishlar soni ≠ fikrlar soni: kim izoh yozganiga e’tibor bering
+ Etik chegara 
+Faqat ochiq (hamma ko‘ra oladigan) materiallar bilan ishlang. Yopiq guruhlar va shaxsiy yozishmalarga «yashirincha» kirib ma’lumot yig‘ish mumkin emas. Postlardan iqtibos keltirganda foydalanuvchi ismi va rasmini ko‘rsatmang (15–16-ma’ruzalar).
+Belgilangan sotsiologik muammo bo‘yicha internet va ijtimoiy tarmoqlardan tegishli ma’lumotlarni qidirish
+Endi qo‘lga olamiz. Quyida o‘quv qidiruv tizimi — 18 ta manbadan iborat kichik «internet». Har bir topshiriqni tanlang, so‘rov yozing, natijalarni ko‘ring va ✔ Tekshirish ni bosing. Natija aynan kerakli manbalar to‘plamiga teng bo‘lishi va topshiriqda so‘ralgan operator ishlatilishi kerak.
+ Eslatma 
+O‘quv tizimidagi sarlavha va matnlar to‘qima , ular faqat mashq uchun tuzilgan. Domen nomlari esa haqiqiy manbalar qayerda joylashishini o‘rgatish uchun real ko‘rinishda berilgan.
+ 🔎 O‘quv qidiruv tizimi 0 / 7 
+ 🔍 Izlash ✔ Tekshirish 
+Topilgan manbalarning muallifi, dolzarbligi va ishonchliligini baholash
+Topish — ishning yarmi. Endi har bir manbaga «ishonchlilik pasporti» beramiz. Buning uchun kutubxonachilar orasida keng tarqalgan CRAAP testi dan foydalanamiz (AQShdagi Kaliforniya shtat universiteti, Chiko kutubxonasida ishlab chiqilgan).
+13.3-jadval. CRAAP mezonlari va sotsiolog uchun savollar
+ Mezon Asosiy savol Sotsiologik misol 
+ C — Dolzarblik (Currency) Qachon e’lon qilingan, yangilanganmi? 2016-yilgi ishsizlik darajasi bugungi holatni ko‘rsatmaydi 
+ R — Aloqadorlik (Relevance) Mening muammomga, hududimga, guruhimga tegishlimi? Toshkent bo‘yicha ma’lumot Andijon qishloqlari uchun to‘g‘ri kelmasligi mumkin 
+ A — Muallif (Authority) Kim yozgan? Malakasi, tashkiloti bormi? Rasmiy statistika idorasi ↔ anonim kanal admini 
+ A — Aniqlik (Accuracy) Dalil, metodologiya, manbalar bormi? Boshqa manbalar tasdiqlaydimi? «Talabalarning 90 foizi…» — necha kishi so‘ralgan? Qanday tanlangan? 
+ P — Maqsad (Purpose) Xabar berishmi, ishontirishmi, sotishmi? SMM kursi reklamasi «ijtimoiy tarmoqda pul ishlash oson» deydi — chunki kurs sotmoqda 
+Namunaviy topshiriq. Telegram postini baholash
+Kim?
+Kanal: «Andijon yoshlari». Admini noma’lum, kanalning tavsifida tashkilot ko‘rsatilmagan → muallif obro‘si past.
+Qachon?
+2025-yil sentabr — dolzarb.
+Qanday dalil?
+Kanal obunachilari orasida 40 kishilik so‘rov. Tanlanma tasodifiy emas: so‘rovga faqat faol obunachilar javob bergan → reprezentativ emas.
+Nima maqsadda?
+Muhokama ochish, auditoriyani faollashtirish.
+Xulosa
+ Ehtiyotkorlik bilan: «barcha talabalar fikri» sifatida emas, balki «onlayn muhokamada uchraydigan dalillar va kayfiyatlar» misoli sifatida ishlatish mumkin.
+Mashq: 6 ta manbaga «ishonchlilik pasporti»
+Har bir manba uchun bajarilgan mezonlarni belgilang (✓), so‘ng hukm chiqaring. Hukmingiz mutaxassis bahosi bilan solishtiriladi.
+Natija: 0 / 6
+ Lateral o‘qish 
+Professional fakt-tekshiruvchilar manbani faqat o‘zi orqali baholamaydi — ular yangi oynada muallif yoki tashkilot haqida boshqa manbalar nima deyishini tekshiradi. Bu usul «lateral (yonlama) o‘qish» deb ataladi va 17-ma’ruzada batafsil ko‘riladi.
+Tadqiqot uchun foydali raqamli axborotlarni tanlash va tizimlashtirish
+20 ta ochiq brauzer oynasi — tizim emas. Tadqiqotchi topilgan har bir manbani manbalar reyestri ga yozadi. Bu jadval keyin adabiyotlar ro‘yxati, tahlil va hisobot uchun «xom ashyo» bo‘ladi.
+13.4-jadval. Manbalar reyestri namunasi (Google Sheets yoki Excel’da)
+ № Muallif / tashkilot Sarlavha Yil Turi Havola Kirilgan sana CRAAP (0–5) Asosiy g‘oya / raqam 
+ 1 Rasmiy statistika idorasi Yoshlar ishsizligi darajasi… 2025 statistika stat.uz/… 2026-11-28 5 Hududlar bo‘yicha ishsizlik farqi 
+ 2 «Andijon yoshlari» kanali Kontrakt to‘lovi yana oshdimi? 2025 ijtimoiy tarmoq t.me/… 2026-11-28 2 Onlayn muhokamadagi asosiy dalillar 
+ 3 Ilmiy jurnal mualliflari Ijtimoiy tarmoqlarning talabalar… 2021 ilmiy maqola cyberleninka.ru/… 2026-11-28 4 350 respondent: bog‘liqlik kuchsiz 
+ Nega «kirilgan sana»? 
+Internet sahifalari o‘zgaradi va o‘chadi. Havolali manbani keltirganda unga qachon kirganingizni ko‘rsatish — ilmiy odob. Muhim sahifalarning nusxasini (PDF yoki skrinshot) saqlab qo‘ying.
+Google Sheets’da «Manbalar reyestri» jadvalini 13.4-jadval ustunlari bilan yaratdim
+Ustun sarlavhalarini qotirdim (Ko‘rinish → Qotirish → 1 qator)
+«Turi» ustuni uchun ochiluvchi ro‘yxat (Ma’lumotlar → Ma’lumotlarni tekshirish) qo‘shdim
+Kamida 5 ta manbani 13.2-banddagi so‘rovlar asosida kiritdim
+Har biriga CRAAP bahosini qo‘ydim va jadvalni shu ustun bo‘yicha saraladim
+Bonus: reyestrni Python bilan qayta ishlash
+Manbalar ko‘payganda jadvalni dastur yordamida filtrlash qulay. Quyidagi ikki mashqda reyestr Python ro‘yxati ko‘rinishida berilgan. Kod yozish shart emas, lekin bir-ikki qatorni o‘zgartirib ko‘rishga arziydi — 🧪 Tekshirish natijani avtomatik baholaydi.
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘ri yo‘l 
+ Faqat birinchi sahifadagi 3 ta natijani olish Reklama va mashhur, lekin sifatsiz manbalar ustunlik qiladi Operatorlar bilan so‘rovni aniqlashtirish, turli manba turlarini qidirish 
+ Yangilikdagi raqamni asl manbasiz keltirish Raqam buzilgan yoki kontekstdan uzilgan bo‘lishi mumkin Raqamni birlamchi manbadan (stat.uz, hisobot) tekshirish 
+ Telegram so‘rovini «jamiyat fikri» deb talqin qilish Reprezentativlik muammosi, noto‘g‘ri xulosa «Onlayn muhokama ishtirokchilari orasida» deb aniq yozish 
+ Faqat bitta tilda izlash Ko‘p ilmiy manbalar o‘tkazib yuboriladi O‘zbek, rus va ingliz kalit so‘zlari bilan izlash 
+ Manbani yozib qo‘ymaslik Hisobot paytida topib bo‘lmaydi, plagiat xavfi Darhol reyestrga kiritish, kirilgan sanani yozish 
+ Postdan foydalanuvchi ismi bilan iqtibos olish Shaxsiy ma’lumotni oshkor qilish, etika buzilishi Anonimlashtirish: «foydalanuvchilardan biri yozganidek…» 
+Boss level
+Boss level: ochiq ma’lumotlar ovchisi
+Ilmiy rahbaringiz so‘radi: «Menga Ochiq ma’lumotlar portali dan (data.egov.uz) ishsizlik bo‘yicha faqat Excel (xlsx) jadvallarini, 2024-yil va undan keyin e’lon qilinganlarini topib bering». Bitta so‘rovda kamida uchta operatorni birlashtiring. +50 XP 
+ 🔎 O‘quv qidiruv tizimi 0 / 1 
+ 🔍 Izlash ✔ Tekshirish 
+ Ikkinchi bosqich (real internetda): xuddi shunday so‘rovni haqiqiy Google’da sinab ko‘ring va topilgan birinchi mos to‘plamni reyestringizga qo‘shing.
+Mustahkamlash
+Nazorat savollari
+Sotsiologik muammodan qidiruv rejasini tuzish bosqichlarini ayting.
+Muammoni tushunchalarga ajratish (kim, qayerda, nima), har biriga sinonim va boshqa tildagi muqobillarni topish, manba turini belgilash, operatorlar bilan so‘rov yozish, natijani reyestrga kiritish.
+Birlamchi va ikkilamchi manbalarning farqi nimada? Misol keltiring.
+Birlamchi — ma’lumot birinchi e’lon qilingan joy (stat.uz jadvali, qonun matni, respondent posti); ikkilamchi — uni qayta hikoya qiluvchi (yangilik, referat, sharh).
+site:, filetype: va after: operatorlari qanday vazifani bajaradi?
+site: — qidiruvni sayt yoki domen bilan cheklaydi; filetype: — fayl turini (pdf, xlsx); after: — sanadan keyin e’lon qilinganlarni qoldiradi.
+Ijtimoiy tarmoqlardan ma’lumot izlashning o‘ziga xosliklari va etik chegaralari qanday?
+Heshteglar, kanal ichida qidiruv, site:t.me, izohlar tahlili; faqat ochiq materiallar bilan ishlash, foydalanuvchi ismini oshkor qilmaslik, yopiq guruhlarga yashirincha kirmaslik.
+CRAAP testining besh mezonini tushuntiring.
+Dolzarblik, aloqadorlik, muallif obro‘si, aniqlik (dalil va metodologiya), maqsad (xabar berish/ishontirish/sotish).
+Nima uchun ijtimoiy tarmoq so‘rovlari reprezentativ emas?
+Ularda faqat platforma foydalanuvchilari, aniqrog‘i, faol obunachilar ishtirok etadi; tanlanma tasodifiy emas, botlar va takroriy ovozlar bo‘lishi mumkin.
+Manbalar reyestrida qaysi ustunlar bo‘lishi kerak?
+№, muallif/tashkilot, sarlavha, yil, turi, havola, kirilgan sana, ishonchlilik bahosi, asosiy g‘oya yoki raqam.
+«Lateral o‘qish» nima?
+Manbani baholash uchun boshqa oynalarda muallif yoki tashkilot haqida mustaqil manbalar nima deyishini tekshirish usuli.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Ilmiy axborot, akademik halollik va raqamli media savodxonligi» (12 soat).
+Variantingizdagi muammo uchun qidiruv rejasini tuzing: tushunchalar, sinonimlar (o‘zbek, rus, ingliz), manba turlari va kamida 6 ta operatorli so‘rov.
+Kamida 10 ta manba toping: 2 ta rasmiy statistika yoki ochiq ma’lumot, 2 ta ilmiy maqola, 2 ta OAV materiali, 3 ta ijtimoiy tarmoq posti/muhokamasi, 1 ta normativ hujjat.
+Har bir manbani CRAAP bo‘yicha baholab, Google Sheets’da manbalar reyestrini tuzing.
+1 sahifalik xulosa yozing: qaysi manbalar tadqiqot uchun asos, qaysilari faqat «jamoatchilik kayfiyati» misoli, qaysilari umuman yaroqsiz — va nima uchun.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Qidiruv rejasi va operatorli so‘rovlar to‘g‘ri tuzilgan 1 
+ 10 ta manba talab qilingan turlar bo‘yicha topilgan 1 
+ CRAAP baholari asoslangan, reyestr to‘liq va tartibli 1,5 
+ Xulosa tanqidiy va mantiqiy 1 
+ Etik talablarga rioya qilingan (shaxsiy ma’lumot yo‘q) 0,5 
+Xulosa
+ Avval reja Muammo → tushunchalar → sinonimlar → manba turi → so‘rov.
+ Operatorlar "…", -, OR, site:, filetype:, after: — birgalikda eng kuchli.
+ Manbalar xaritasi Statistika, ochiq ma’lumot, qonun, ilmiy maqola, OAV, ijtimoiy tarmoq — har birining o‘z o‘rni.
+ Ijtimoiy tarmoq Jonli raqamli iz, lekin reprezentativ emas; faqat ochiq materiallar, ismlarsiz.
+ CRAAP Dolzarblik, aloqadorlik, muallif, aniqlik, maqsad.
+ Birlamchi manba Yangilikdagi raqamni asl manbadan tekshiring.
+ Reyestr Har bir manba darhol jadvalga: havola va kirilgan sana bilan.

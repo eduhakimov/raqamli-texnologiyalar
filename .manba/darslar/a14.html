@@ -1,0 +1,415 @@
+<!--meta
+{
+  "lead": "13-ma’ruzada bulut va Google xizmatlarini nazariy jihatdan o‘rgandingiz. Bugun qo‘llaringiz ishlaydi: tadqiqot uchun <b>Drive papkalari tuzilmasini</b> quring, <b>Google Sheets</b>da so‘rovnoma ma’lumotlarini formulalar bilan qayta ishlang (hammuallif jadvalni shu paytda tuzatib turadi!) va har bir faylga <b>to‘g‘ri kirish huquqini</b> bering. Uchta simulyator va 14 ta avtomatik tekshiriladigan topshiriq.",
+  "goals": [
+    "Google Drive’da tadqiqot loyihasi uchun mantiqiy papka tuzilmasini yaratib, fayllarni nomlash qoidalariga muvofiq joylashtira olasiz",
+    "Google Sheets’da sotsiologik ma’lumotlar jadvalini yaratib, AVERAGE, COUNTIF, AVERAGEIF, MAX kabi funksiyalar bilan hisob-kitob qila olasiz",
+    "jadvalni jamoa bilan birga tahrirlash, izoh qoldirish, versiyalar va katak tarixidan foydalanish tartibini qo‘llay olasiz",
+    "har bir fayl va ishtirokchi uchun minimal zarur kirish huquqini (ko‘ruvchi, sharhlovchi, muharrir) tanlay olasiz",
+    "«Cheklangan» va «Havolasi bor har kim» rejimlarini ma’lumot turiga qarab to‘g‘ri qo‘llay olasiz"
+  ],
+  "z": "Tartibli disk — xotirjam jamoa",
+  "pyto": "Simulyatordagi jadval haqiqiy Google Sheets kabi ishlaydi: katakni bosing, yuqoridagi <b>fx</b> qatoriga formula yozing va Enter bosing. Formula har doim <code>=</code> belgisi bilan boshlanadi!"
+}
+-->
+<div class="hook"><b class="q">«Jadvalni kim o‘zgartirdi?!» — har bir jamoaviy loyihaning eng mashhur savoli</b><p>To‘rt kishilik guruh 120 ta anketa yig‘di. Javoblar kimningdir telefonida, kimningdir fleshkasida, uchta «final» varianti esa Telegram’da. Taqdimotdan bir kun oldin raqamlar bir-biriga to‘g‘ri kelmaydi va hech kim qaysi fayl to‘g‘riligini bilmaydi. Bugungi mashg‘ulotdan keyin sizning jamoangizda bunday savol tug‘ilmaydi: <b>bitta disk, bitta jadval, aniq huquqlar</b>.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Mening diskim (My Drive)","d":"Google Drive’dagi shaxsiy maydoningiz: siz yaratgan va yuklagan fayllar shu yerda saqlanadi."},
+   {"t":"Men bilan ulashilganlar (Shared with me)","d":"Boshqalar sizga ulashgan fayllar ro‘yxati. Ular sizning diskingiz joyini egallamaydi."},
+   {"t":"Formula","d":"Jadvalda <code>=</code> bilan boshlanadigan hisoblash ifodasi: <code>=AVERAGE(C2:C9)</code>."},
+   {"t":"Diapazon (range)","d":"Kataklar bloki: <code>C2:C9</code> — C ustunining 2-dan 9-gacha qatorlari."},
+   {"t":"COUNTIF / AVERAGEIF","d":"Shartga mos kataklarni sanash / ularning o‘rtachasini hisoblash: <code>=COUNTIF(B2:B9;\"Ayol\")</code>."},
+   {"t":"Katak tarixi (cell history)","d":"Google Sheets’da katakni o‘ng tugma bilan bosib, kim, qachon, qanday qiymat yozganini ko‘rish imkoniyati."},
+   {"t":"Himoyalangan diapazon","d":"Faqat belgilangan foydalanuvchilar tahrirlay oladigan varaq yoki kataklar bloki (Ma’lumotlar → Varaq va diapazonlarni himoyalash)."},
+   {"t":"Minimal huquq tamoyili","d":"Har bir ishtirokchiga faqat o‘z vazifasi uchun zarur bo‘lgan eng kichik kirish huquqini berish."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">🗂 Google Drive</h4><ul class="clean"><li><b>+ Yangi</b> → Papka / Google Sheets / Fayl yuklash</li><li>Faylni papkaga sudrab tashlash yoki <b>Ko‘chirish</b> (Move)</li><li>Rangli papkalar va <b>yulduzcha</b> (muhim fayllar)</li><li>Qidiruv paneli: tur, egasi, sana bo‘yicha filtr</li><li>Savat (Trash) — 30 kun ichida tiklash</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">📊 Google Sheets</h4><ul class="clean"><li>Formula <code>=</code> bilan boshlanadi; argumentlar <code>,</code> yoki <code>;</code> bilan ajratiladi (til sozlamasiga qarab)</li><li>Ulashish va izoh (<code>Ctrl+Alt+M</code>)</li><li><b>Fayl → Versiyalar tarixi</b>, katak tarixi</li><li>Forms javoblari avtomatik yangi qatorga</li><li>Yuklab olish: .xlsx, .csv, .pdf</li></ul></div>
+  </div>
+  <div class="table-wrap"><div class="cap">14.1-jadval. Bugun ishlatadigan funksiyalar</div>
+  <table><thead><tr><th>Funksiya</th><th>Vazifasi</th><th>Sotsiologik misol</th></tr></thead><tbody>
+    <tr><td><code>AVERAGE(diapazon)</code></td><td>O‘rtacha qiymat</td><td>Respondentlarning o‘rtacha yoshi</td></tr>
+    <tr><td><code>COUNT(diapazon)</code></td><td>Sonli kataklar soni</td><td>Yoshini ko‘rsatgan respondentlar soni</td></tr>
+    <tr><td><code>COUNTIF(diapazon; shart)</code></td><td>Shartga mos kataklar soni</td><td>Nechta ayol? Nechta kishi 4 soatdan ko‘p?</td></tr>
+    <tr><td><code>AVERAGEIF(diapazon; shart; o‘rtacha_diapazon)</code></td><td>Shartli o‘rtacha</td><td>Ayollarning o‘rtacha qoniqish bali</td></tr>
+    <tr><td><code>MAX</code> / <code>MIN</code></td><td>Eng katta / eng kichik</td><td>Eng ko‘p soat</td></tr>
+    <tr><td><code>ROUND(son; n)</code></td><td>n xonagacha yaxlitlash</td><td>Foizni 1 xonagacha</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Saqlash va almashish" data-sub="14.1-band">
+  <h2>Google Drive va Google Sheets yordamida tadqiqot ma’lumotlarini saqlash va almashish</h2>
+  <p class="lead-p">Bugungi «ish oqimi»: Forms orqali yig‘ilgan javoblar → Sheets jadvali → Drive’dagi tartibli papka → huquqlar bilan ulashish. Avval butun yo‘lni namunada ko‘rib chiqamiz.</p>
+  <h3>Namunaviy topshiriq. Tadqiqot «bazasini» tayyorlash</h3>
+  <ol class="steps">
+    <li><div class="st-title">Loyiha papkasi</div><p><code>drive.google.com</code> → <b>+ Yangi → Papka</b> → nomi: <code>2026_Ijtimoiy_tarmoq_va_talabalar</code>. Papkaga rang bering (o‘ng tugma → Rangni o‘zgartirish).</p></li>
+    <li><div class="st-title">Ichki tuzilma</div><p>Ichida 6 ta papka: <code>01_Reja</code>, <code>02_Vositalar</code>, <code>03_Xom_malumot</code>, <code>04_Tahlil</code>, <code>05_Hisobot</code>, <code>06_Manbalar</code>.</p></li>
+    <li><div class="st-title">Javoblar jadvali</div><p>Google Forms → <b>Javoblar</b> → yashil Sheets belgisi → «Yangi jadval yaratish». Jadvalni <code>03_Xom_malumot</code> papkasiga ko‘chiring.</p></li>
+    <li><div class="st-title">Tahlil nusxasi</div><p>Xom jadvaldan <b>Fayl → Nusxa yaratish</b> → <code>04_Tahlil</code> ga. Shaxsiy ustunlarni (ism, telefon) nusxadan o‘chiring — tahlil faqat shu nusxada.</p></li>
+    <li><div class="st-title">Ulashish</div><p>Har bir papka va faylga 14.4-banddagi qoidalar asosida huquq bering.</p></li>
+  </ol>
+  <div class="w-trials" data-title="Sinov ishlari: bashorat qiling"><script type="application/json">
+  [{"t":"Ulashilgan fayl va joy","task":"<p>Malika sizga 2 GB hajmdagi video faylni ulashdi va u «Men bilan ulashilganlar»da paydo bo‘ldi.</p>","predict":{"q":"Sizning 15 GB joyingizdan qancha band bo‘ladi?","o":["0 GB — joy fayl egasidan hisoblanadi","2 GB","1 GB — teng bo‘linadi","Fayl ochilganda 2 GB"],"a":0},"result":"Joy fayl egasining hisobidan olinadi.","why":"Ulashilgan fayl nusxa emas — u egasining diskida turadi, siz unga «kirish» huquqini olasiz. Lekin «Nusxa yaratish» bossangiz, nusxa sizning joyingizni egallaydi."},
+   {"t":"Egasi o‘chirsa","task":"<p>Fayl egasi (sobiq guruhdoshingiz) o‘zining diskidan jamoa jadvalini o‘chirib yubordi.</p>","predict":{"q":"Jamoa a’zolari uchun nima bo‘ladi?","o":["Fayl ularda ham yo‘qoladi","Fayl ularda qoladi","Faqat muharrirlarda qoladi","Fayl avtomatik sizga o‘tadi"],"a":0},"result":"Fayl hamma uchun ochilmay qoladi (egasi Savatdan tiklamaguncha).","why":"Shuning uchun muhim jamoa fayllarining egaligi loyiha rahbarida bo‘lishi yoki egalik o‘z vaqtida o‘tkazilishi kerak."},
+   {"t":"Excel’ni Drive’ga yuklash","task":"<p>Kompyuterdagi <code>javoblar.xlsx</code> faylini Drive’ga yuklab, ikki marta bosdingiz.</p>","predict":{"q":"Fayl qanday ochiladi?","o":["Google Sheets’da, Excel formati saqlangan holda tahrirlash mumkin","Faqat yuklab olish mumkin","Xato beradi","Avtomatik o‘chiriladi"],"a":0},"result":"Sheets’da ochiladi; xohlasangiz «Fayl → Google Sheets sifatida saqlash».","why":"Drive Office formatlarini qo‘llab-quvvatlaydi; to‘liq hamkorlik imkoniyatlari uchun Google formatiga o‘tkazish qulay."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Papkalar tuzilmasi" data-sub="14.2-band">
+  <h2>Google Drive muhitida sotsiologik tadqiqot materiallari uchun papkalar va fayllarni tashkil etish</h2>
+  <p class="lead-p">Yaxshi papka tuzilmasi tadqiqot bosqichlarini takrorlaydi: <b>reja → vositalar → xom ma’lumot → tahlil → hisobot</b>, yonida esa manbalar. Fayl nomi esa «nima, qaysi versiya, qachon» savollariga javob beradi.</p>
+  <div class="table-wrap"><div class="cap">14.2-jadval. Fayl nomlash qoidalari</div>
+  <table><thead><tr><th>Qoida</th><th>Yaxshi ✓</th><th>Yomon ✕</th></tr></thead><tbody>
+    <tr><td>Mazmunni aytadi</td><td><code>anketa_bosh_vaqt</code></td><td><code>Yangi hujjat (3)</code></td></tr>
+    <tr><td>Versiya raqami</td><td><code>anketa_v3</code></td><td><code>anketa_final_final2</code></td></tr>
+    <tr><td>Sana YYYY-MM-DD</td><td><code>javoblar_2026-11-28</code></td><td><code>javoblar 28 noyabr</code></td></tr>
+    <tr><td>Bo‘sh joy o‘rniga _</td><td><code>intervyu_01_audio</code></td><td><code>intervyu 1 audio yozuv</code></td></tr>
+    <tr><td>Shaxsiy ma’lumotsiz</td><td><code>intervyu_R07</code></td><td><code>intervyu_Gulnora_Hasanova</code></td></tr>
+  </tbody></table></div>
+
+  <h3>Simulyator: «Mening diskim»ni tartibga keltiring</h3>
+  <p>Diskda 12 ta fayl tartibsiz yotibdi. Har birini mos papkaga joylang va <b>Tekshirish</b>ni bosing.</p>
+  <div class="card" id="a14-drive">
+    <style>
+      #a14-drive .a14d-f{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,190px);gap:8px;align-items:center;padding:7px 10px;border-radius:10px;border:1px solid var(--line);margin-bottom:5px;background:var(--surface)}
+      #a14-drive .a14d-f.ok{border-color:var(--ok);background:rgba(5,150,105,.07)}
+      #a14-drive .a14d-f.no{border-color:var(--bad);background:rgba(220,38,38,.06)}
+      #a14-drive .a14d-f select{width:100%;padding:5px 7px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .8rem var(--f-body)}
+      #a14-drive .a14d-f .nm{font:600 .86rem var(--f-mono);overflow-wrap:anywhere}
+      #a14-drive .a14d-f .e{grid-column:2/-1;font-size:.8rem;color:var(--text-2);display:none}
+      #a14-drive .a14d-f.no .e{display:block}
+      #a14-drive .a14d-tree{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+      #a14-drive .a14d-tree span{padding:6px 10px;border-radius:10px;background:var(--surface-2);font-size:.8rem}
+      #a14-drive .a14d-tree b{color:var(--accent)}
+      @media (max-width:560px){#a14-drive .a14d-f{grid-template-columns:28px 1fr}#a14-drive .a14d-f select{grid-column:2/3}}
+    </style>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>📁 2026_Ijtimoiy_tarmoq_va_talabalar</b><span style="flex:1"></span><button class="btn sm primary a14d-chk" type="button">✔ Tekshirish</button><button class="btn sm a14d-rs" type="button">↺</button></div>
+    <div class="a14d-tree"></div>
+    <div class="a14d-list"></div>
+    <div class="a14d-res" style="font-weight:700;margin-top:8px"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a14-drive'); if(!w) return;
+    var P=['01_Reja','02_Vositalar','03_Xom_malumot 🔒','04_Tahlil','05_Hisobot','06_Manbalar'];
+    var F=[['📝','tadqiqot_rejasi_v2.docx',0,'Muammo, maqsad, vazifalar — reja bosqichi.'],['📄','anketa_v3_2026-11-20.docx',1,'Anketa — ma’lumot yig‘ish vositasi.'],['📄','rozilik_shakli_namuna.pdf',1,'Xabardor rozilik shakli ham tadqiqot vositalari qatoriga kiradi (bo‘sh namuna).'],['📄','intervyu_savollari.docx',1,'Intervyu yo‘riqnomasi — vosita.'],['📊','Forms_javoblari (Sheets)',2,'Forms’dan kelgan xom javoblar — faqat cheklangan papkada.'],['🎙','intervyu_R07_audio.mp3',2,'Audio yozuv shaxsni aniqlaydi — xom ma’lumot, cheklangan kirish.'],['📊','kodlash_kitobi.xlsx',3,'Kodlash kitobi (javob kodlari ro‘yxati) — tahlil bosqichiga tegishli.'],['📊','tahlil_nusxa_anonim.xlsx',3,'Anonimlashtirilgan nusxa ustida tahlil qilinadi.'],['📝','hisobot_qoralama_v1.docx',4,'Hisobot matni.'],['📽','taqdimot_himoya.pptx',4,'Taqdimot — natijalarni taqdim etish.'],['📕','Granovetter_1973_weak_ties.pdf',5,'Ilmiy maqola — adabiyot/manba.'],['📊','stat_uz_yoshlar_2024.xlsx',5,'Rasmiy statistika — ikkilamchi ma’lumot manbai, o‘z xom ma’lumotingiz emas.']];
+    var list=w.querySelector('.a14d-list');
+    w.querySelector('.a14d-tree').innerHTML=P.map(function(p){return '<span>📁 <b>'+p+'</b></span>';}).join('');
+    F.forEach(function(f){ var d=document.createElement('div'); d.className='a14d-f';
+      d.innerHTML='<span>'+f[0]+'</span><span class="nm">'+f[1]+'</span><select aria-label="Papka"><option value="-1">— papkani tanlang —</option>'+P.map(function(p,i){return '<option value="'+i+'">'+p+'</option>';}).join('')+'</select><span class="e"></span>';
+      list.appendChild(d); });
+    var rows=list.querySelectorAll('.a14d-f');
+    w.querySelector('.a14d-chk').addEventListener('click',function(){
+      var ok=0;
+      rows.forEach(function(r,i){ var v=+r.querySelector('select').value, t=v===F[i][2]; if(t) ok++; r.className='a14d-f '+(t?'ok':'no'); r.querySelector('.e').textContent='→ '+P[F[i][2]]+': '+F[i][3]; });
+      var res=w.querySelector('.a14d-res'); res.textContent=(ok===F.length?'🏆 ':'')+ok+' / '+F.length+' to‘g‘ri'+(ok===F.length?' — disk namunali tartibda!':'. Qizil fayllar ostidagi izohni o‘qing.'); res.style.color=ok===F.length?'var(--ok)':'var(--warn)';
+    });
+    w.querySelector('.a14d-rs').addEventListener('click',function(){ rows.forEach(function(r){ r.className='a14d-f'; r.querySelector('select').value='-1'; }); w.querySelector('.a14d-res').textContent=''; });
+  })();
+  </script>
+
+  <div class="w-quiz" data-title="Qaysi fayl nomi eng yaxshi?"><script type="application/json">
+  [{"q":"Uchinchi tahrirdagi anketa, 2026-yil 20-noyabr:","o":["anketa_v3_2026-11-20","Anketa YANGI (3)","anketa_final_oxirgi","20 noyabr anketa uchinchi"],"a":0,"e":"Mazmun + versiya + ISO sana."},
+   {"q":"7-respondent bilan intervyu yozuvi:","o":["intervyu_R07_audio","intervyu_Gulnora_audio","audio_yangi","R7 intervyu Gulnora 19 yosh"],"a":0,"e":"Shaxs ismi fayl nomida bo‘lmaydi — kod ishlatiladi."},
+   {"q":"Tahlil uchun anonimlashtirilgan jadval:","o":["tahlil_anonim_2026-11-28","jadval","hamma_javoblar_ismlar_bilan","nusxa nusxasi"],"a":0,"e":"Nom fayl mazmunini va holatini aytadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Sheets: jamoaviy tahrir" data-sub="14.3-band">
+  <h2>Google Sheets yordamida ma’lumotlarni yaratish, saqlash va jamoaviy tahrirlash</h2>
+  <p class="lead-p">Quyida «Ijtimoiy tarmoq va o‘qish» so‘rovnomasining tahlil nusxasi (8 respondent, to‘qima ma’lumot): jinsi, yoshi, kursi, ijtimoiy tarmoqda kunlik soati va o‘qishdan qoniqish bali (1–5). H ustunidagi sariq kataklarga formulalar yozing.</p>
+  <h3>Namunaviy topshiriq. Birinchi formula</h3>
+  <ol class="steps">
+    <li><div class="st-title">Katakni tanlang</div><p>Simulyatorda <b>H2</b> katakni bosing — yuqoridagi nom maydonida <code>H2</code> paydo bo‘ladi.</p></li>
+    <li><div class="st-title">Formula yozing</div><p><b>fx</b> qatoriga <code>=AVERAGE(C2:C9)</code> yozing. <code>C2:C9</code> — barcha respondentlarning yoshi.</p></li>
+    <li><div class="st-title">Enter</div><p>Katakda natija ko‘rinadi (19.625). Formula qatorida esa formula saqlanib qoladi — bu Sheets’ning «sehri»: ma’lumot o‘zgarsa, natija o‘zi yangilanadi.</p></li>
+    <li><div class="st-title">Hammuallif harakati</div><p>«👩 Malika tuzatish kiritadi» tugmasini bosing: u 5-respondentning yoshini tuzatadi va sizning formulangiz natijasi darhol o‘zgaradi.</p></li>
+  </ol>
+
+  <div class="card a14-sh" id="a14-sheet">
+    <style>
+      .a14-sh .a14s-fx{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+      .a14-sh .a14s-nm{width:52px;text-align:center;font:700 .85rem var(--f-mono);padding:7px 4px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line)}
+      .a14-sh .a14s-fx input{flex:1;min-width:0;padding:7px 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .9rem var(--f-mono)}
+      .a14-sh .a14s-tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+      .a14-sh table{border-collapse:collapse;font:500 .8rem var(--f-mono);min-width:640px;width:100%;background:#fff;color:#1A2233}
+      .a14-sh th{background:#F1F5F9;color:#475569;font-weight:700;padding:4px;border:1px solid #E2E8F0;min-width:28px}
+      .a14-sh td{border:1px solid #E2E8F0;padding:5px 7px;cursor:cell;white-space:nowrap;position:relative;height:18px}
+      .a14-sh tr:first-child+tr td{font-weight:800;background:#F8FAFC}
+      .a14-sh td.ans{background:#FEF9C3}
+      .a14-sh td.lbl{color:#475569;font-family:var(--f-body)}
+      .a14-sh td.sel{outline:2px solid #2563EB;outline-offset:-2px}
+      .a14-sh td.ok{background:#DCFCE7}
+      .a14-sh td.no{background:#FEE2E2}
+      .a14-sh td.err{color:#DC2626}
+      .a14-sh td .who{position:absolute;top:-9px;right:0;font:700 .6rem var(--f-body);background:#DB2777;color:#fff;padding:0 4px;border-radius:4px}
+      .a14-sh .a14s-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+      .a14-sh .a14s-tasks{margin:10px 0 0;padding:0;list-style:none;font-size:.88rem}
+      .a14-sh .a14s-tasks li{padding:6px 10px;border-radius:9px;margin-bottom:4px;background:var(--surface-2)}
+      .a14-sh .a14s-tasks li.ok{background:rgba(5,150,105,.12)}
+      .a14-sh .a14s-tasks li.no{background:rgba(220,38,38,.08)}
+    </style>
+    <div class="a14s-fx"><span class="a14s-nm">H2</span><b style="font-style:italic;color:var(--muted)">fx</b><input type="text" spellcheck="false" aria-label="Formula qatori" placeholder="=AVERAGE(C2:C9)"></div>
+    <div class="a14s-tw"><table></table></div>
+    <div class="a14s-btns"><button class="btn sm primary a14s-chk" type="button">✔ Tekshirish</button><button class="btn sm a14s-mal" type="button">👩 Malika tuzatish kiritadi</button><button class="btn sm a14s-rs" type="button">↺ Asl holat</button></div>
+    <ul class="a14s-tasks"></ul>
+  </div>
+  <script>
+  (function(){
+    var COLS='ABCDEFGH'.split('');
+    var HEAD=['Kod','Jins','Yosh','Kurs','Soat','Qoniqish'];
+    var DATA=[['R01','Erkak',18,1,3,4],['R02','Ayol',19,1,5,3],['R03','Ayol',18,1,2,5],['R04','Erkak',20,2,4,3],['R05','Ayol',21,3,6,2],['R06','Erkak',19,2,1,5],['R07','Ayol',20,2,3,4],['R08','Erkak',22,4,2,4]];
+    window.a14Sheet=function(id,TASKS){
+      var w=document.getElementById(id); if(!w) return;
+      var raw, who, sel='H2', marks={}, inp=w.querySelector('.a14s-fx input'), tbl=w.querySelector('table');
+      function init(){ raw={}; who={}; marks={};
+        HEAD.forEach(function(h,i){ raw[COLS[i]+'1']=h; });
+        DATA.forEach(function(r,ri){ r.forEach(function(v,ci){ raw[COLS[ci]+(ri+2)]=String(v); }); });
+        raw.G1='Ko‘rsatkich'; raw.H1='Natija';
+        TASKS.forEach(function(t,i){ raw['G'+(i+2)]=t.lbl; }); }
+      /* ---- formula engine ---- */
+      function tokens(s){
+        var re=/\s*(?:("[^"]*")|([A-Za-z]+)(?=\s*\()|([A-Ha-h][1-9][0-9]*(?::[A-Ha-h][1-9][0-9]*)?)|(\d+(?:\.\d+)?)|(<=|>=|<>|[-+*\/(),;&<>=^]))/g, m, out=[], last=0;
+        while((m=re.exec(s))){ if(m.index!==last && s.slice(last,m.index).trim()) throw 'belgi'; last=re.lastIndex;
+          if(m[1]!==undefined) out.push({t:'s',v:m[1].slice(1,-1)}); else if(m[2]!==undefined) out.push({t:'f',v:m[2].toUpperCase()}); else if(m[3]!==undefined) out.push({t:'r',v:m[3].toUpperCase()}); else if(m[4]!==undefined) out.push({t:'n',v:parseFloat(m[4])}); else out.push({t:'o',v:m[5]}); }
+        if(s.slice(last).trim()) throw 'belgi'; return out; }
+      function expand(r){ if(r.indexOf(':')<0) return [r]; var a=r.split(':'), c1=COLS.indexOf(a[0][0]), c2=COLS.indexOf(a[1][0]), r1=+a[0].slice(1), r2=+a[1].slice(1), o=[];
+        for(var c=Math.min(c1,c2);c<=Math.max(c1,c2);c++) for(var q=Math.min(r1,r2);q<=Math.max(r1,r2);q++) o.push(COLS[c]+q); return o; }
+      function val(ref,d){ var r=raw[ref]; if(r===undefined||r==='') return ''; if(r.charAt(0)==='='){ if(d>25) throw 'sikl'; return calc(r.slice(1),d+1); } var n=Number(r); return (r.trim()!==''&&!isNaN(n))?n:r; }
+      function nums(a){ return a.filter(function(x){return typeof x==='number';}); }
+      function crit(c){ c=String(c); var m=c.match(/^(<=|>=|<>|<|>|=)?(.*)$/), op=m[1]||'=', v=m[2], n=Number(v), isn=v.trim()!==''&&!isNaN(n);
+        return function(x){ if(isn&&typeof x==='number'){ return op==='='?x===n:op==='<>'?x!==n:op==='>'?x>n:op==='<'?x<n:op==='>='?x>=n:x<=n; }
+          var s=String(x).toLowerCase(), t=v.toLowerCase(); return op==='<>'?s!==t:(op==='='?s===t:false); }; }
+      var FN={
+        SUM:function(a){ return nums(a.flat()).reduce(function(s,x){return s+x;},0); },
+        AVERAGE:function(a){ var n=nums(a.flat()); if(!n.length) throw 'DIV/0'; return FN.SUM([n])/n.length; },
+        COUNT:function(a){ return nums(a.flat()).length; },
+        COUNTA:function(a){ return a.flat().filter(function(x){return x!=='';}).length; },
+        MAX:function(a){ return Math.max.apply(null,nums(a.flat())); },
+        MIN:function(a){ return Math.min.apply(null,nums(a.flat())); },
+        MEDIAN:function(a){ var n=nums(a.flat()).sort(function(x,y){return x-y;}), k=n.length; return k%2?n[(k-1)/2]:(n[k/2-1]+n[k/2])/2; },
+        ROUND:function(a){ var p=Math.pow(10,a[1]===undefined?0:Number(a[1])); return Math.round(Number(a[0])*p)/p; },
+        COUNTIF:function(a){ var f=crit(a[1]); return [].concat(a[0]).filter(f).length; },
+        SUMIF:function(a){ var f=crit(a[1]), r=[].concat(a[0]), s=a[2]?[].concat(a[2]):r, t=0; r.forEach(function(x,i){ if(f(x)&&typeof s[i]==='number') t+=s[i]; }); return t; },
+        AVERAGEIF:function(a){ var f=crit(a[1]), r=[].concat(a[0]), s=a[2]?[].concat(a[2]):r, t=0, k=0; r.forEach(function(x,i){ if(f(x)&&typeof s[i]==='number'){ t+=s[i]; k++; } }); if(!k) throw 'DIV/0'; return t/k; }
+      };
+      function calc(s,d){
+        var T=tokens(s), p=0;
+        function peek(){ return T[p]; } function eat(v){ var t=T[p]; if(!t||(v&&t.v!==v)) throw 'sintaksis'; p++; return t; }
+        function expr(){ var x=term(); while(peek()&&(peek().v==='+'||peek().v==='-')){ var o=eat().v, y=term(); x=o==='+'?num(x)+num(y):num(x)-num(y); } return x; }
+        function term(){ var x=fac(); while(peek()&&(peek().v==='*'||peek().v==='/')){ var o=eat().v, y=fac(); if(o==='/'&&num(y)===0) throw 'DIV/0'; x=o==='*'?num(x)*num(y):num(x)/num(y); } return x; }
+        function num(x){ if(Array.isArray(x)) throw 'diapazon'; if(x==='') return 0; if(typeof x!=='number') throw 'matn'; return x; }
+        function fac(){ var t=peek(); if(!t) throw 'sintaksis';
+          if(t.v==='-'&&t.t==='o'){ eat(); return -num(fac()); }
+          if(t.v==='('){ eat('('); var x=expr(); eat(')'); return x; }
+          if(t.t==='n'||t.t==='s'){ eat(); return t.v; }
+          if(t.t==='r'){ eat(); var refs=expand(t.v); if(refs.length===1) return val(refs[0],d); return refs.map(function(r){return val(r,d);}); }
+          if(t.t==='f'){ eat(); if(!FN[t.v]) throw 'noma’lum funksiya '+t.v; eat('('); var args=[]; if(peek()&&peek().v!==')'){ args.push(expr()); while(peek()&&(peek().v===','||peek().v===';')){ eat(); args.push(expr()); } } eat(')'); return FN[t.v](args); }
+          throw 'sintaksis'; }
+        var r=expr(); if(p<T.length) throw 'sintaksis'; if(Array.isArray(r)) throw 'diapazon'; return r;
+      }
+      function show(ref){ try{ var v=val(ref,0); return typeof v==='number'?String(Math.round(v*1000)/1000):String(v); }catch(e){ return '#XATO'; } }
+      function draw(){
+        var h='<tr><th></th>'+COLS.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr>';
+        for(var r=1;r<=9;r++){ h+='<tr><th>'+r+'</th>'; COLS.forEach(function(c){ var ref=c+r, cls=[]; if(c==='H'&&r>=2&&r<=TASKS.length+1) cls.push('ans'); if(c==='G') cls.push('lbl'); if(ref===sel) cls.push('sel'); if(marks[ref]) cls.push(marks[ref]); var s=show(ref); if(s==='#XATO') cls.push('err');
+          h+='<td data-r="'+ref+'" class="'+cls.join(' ')+'">'+s.replace(/</g,'&lt;')+(who[ref]?'<span class="who">'+who[ref]+'</span>':'')+'</td>'; }); h+='</tr>'; }
+        tbl.innerHTML=h; w.querySelector('.a14s-nm').textContent=sel; inp.value=raw[sel]||'';
+      }
+      tbl.addEventListener('click',function(e){ var td=e.target.closest('td'); if(!td) return; sel=td.getAttribute('data-r'); draw(); inp.focus(); });
+      function commit(){ raw[sel]=inp.value.trim(); delete marks[sel]; var m=sel.match(/([A-H])(\d+)/); if(+m[2]<9) sel=m[1]+(+m[2]+1); draw(); }
+      inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); commit(); } });
+      var tl=w.querySelector('.a14s-tasks');
+      function listTasks(st){ tl.innerHTML=TASKS.map(function(t,i){ var s=st?st[i]:null; return '<li class="'+(s===true?'ok':s===false?'no':'')+'"><b>H'+(i+2)+'</b> — '+t.d+(s===true?' ✅':s===false?' ❌ <span style="color:var(--text-2)">'+t.h+'</span>':'')+'</li>'; }).join(''); }
+      w.querySelector('.a14s-chk').addEventListener('click',function(){
+        var st=TASKS.map(function(t,i){ var ref='H'+(i+2), r=raw[ref]||'', ok=false;
+          try{ var exp=calc(t.f.slice(1),0), got=val(ref,0); ok=r.charAt(0)==='='&&/[A-Ha-h][1-9]/.test(r)&&typeof got==='number'&&Math.abs(got-exp)<0.011; }catch(e){ ok=false; }
+          marks[ref]=ok?'ok':'no'; return ok; });
+        draw(); listTasks(st);
+      });
+      w.querySelector('.a14s-mal').addEventListener('click',function(){ raw.C6='23'; who.C6='Malika'; draw(); });
+      w.querySelector('.a14s-rs').addEventListener('click',function(){ init(); sel='H2'; draw(); listTasks(null); });
+      init(); draw(); listTasks(null);
+    };
+    window.a14Sheet('a14-sheet',[
+      {lbl:'O‘rtacha yosh',d:'Respondentlarning o‘rtacha yoshi.',f:'=AVERAGE(C2:C9)',h:'=AVERAGE(C2:C9)'},
+      {lbl:'Ayollar soni',d:'Nechta respondent ayol?',f:'=COUNTIF(B2:B9,"Ayol")',h:'COUNTIF(diapazon; "Ayol") — shart qo‘shtirnoqda.'},
+      {lbl:'Ayollar ulushi, %',d:'Ayollar ulushi foizda (barcha respondentlarga nisbatan).',f:'=COUNTIF(B2:B9,"Ayol")/COUNT(C2:C9)*100',h:'Ayollar sonini (H3) respondentlar soniga bo‘lib, 100 ga ko‘paytiring: =H3/COUNT(C2:C9)*100.'},
+      {lbl:'Eng ko‘p soat',d:'Ijtimoiy tarmoqda eng ko‘p vaqt o‘tkazgan respondentning kunlik soati.',f:'=MAX(E2:E9)',h:'MAX funksiyasi.'},
+      {lbl:'Ayollar qoniqishi (o‘rt.)',d:'Ayollarning o‘qishdan qoniqish bo‘yicha o‘rtacha bali.',f:'=AVERAGEIF(B2:B9,"Ayol",F2:F9)',h:'AVERAGEIF(shart_diapazoni; "Ayol"; o‘rtacha_diapazon).'},
+      {lbl:'4+ soat (kishi)',d:'Kuniga 4 soat va undan ko‘p vaqt o‘tkazadiganlar soni.',f:'=COUNTIF(E2:E9,">=4")',h:'Sonli shartni ham qo‘shtirnoqqa oling: ">=4".'}
+    ]);
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Kuzating</span><p>«Malika tuzatish kiritadi» tugmasidan so‘ng <b>C6</b> katagida pushti yorliq paydo bo‘ladi — haqiqiy Sheets’da ham hammuallif kursori va ismi shunday ko‘rinadi. Sizning formulalaringiz o‘zi qayta hisoblandi: <b>bitta jadval — bitta haqiqat</b>. Agar ikki kishi har xil nusxada ishlaganida edi, natijalar mos kelmay qolardi.</p></div>
+
+  <h3>Jamoaviy tahrirlash odobi</h3>
+  <div class="table-wrap"><div class="cap">14.3-jadval. Sheets’da hamkorlik vositalari</div>
+  <table><thead><tr><th>Vosita</th><th>Qayerda</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
+    <tr><td>Izoh va <code>@ism</code></td><td>O‘ng tugma → Izoh</td><td>«@Malika, R05 yoshi anketada 23 emasmi?» — vazifa biriktiriladi</td></tr>
+    <tr><td>Katak tarixi</td><td>O‘ng tugma → Tahrirlash tarixini ko‘rsatish</td><td>Qiymatni kim va qachon o‘zgartirganini aniqlash</td></tr>
+    <tr><td>Versiyalar tarixi</td><td>Fayl → Versiyalar tarixi</td><td>Oldingi holatni tiklash, muhim versiyaga nom berish</td></tr>
+    <tr><td>Himoyalangan diapazon</td><td>Ma’lumotlar → Varaq va diapazonlarni himoyalash</td><td>Xom ma’lumot ustunlarini tasodifiy o‘zgarishdan saqlash</td></tr>
+    <tr><td>Filtr ko‘rinishi</td><td>Ma’lumotlar → Filtr ko‘rinishini yaratish</td><td>Har kim boshqalarga xalaqit bermay o‘z filtrida ishlaydi</td></tr>
+  </tbody></table></div>
+  <div class="w-order" data-title="Xatoni jamoada tuzatish tartibi" data-desc="Jadvalda shubhali qiymat topdingiz. To‘g‘ri harakatlar ketma-ketligini tiklang."><script type="application/json">
+  ["Katak tarixini ochib, qiymatni kim va qachon kiritganini ko‘rish","Asl manbani (Forms javobi yoki qog‘oz anketa) tekshirish","Katakka @ism bilan izoh qoldirib, mas’ul kishiga xabar berish","Kelishilgandan so‘ng qiymatni tuzatish","Izohni «hal qilindi» deb belgilash"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Kirish huquqlari" data-sub="14.4-band">
+  <h2>Fayllarga kirish huquqlarini boshqarish va tadqiqot ishtirokchilari o‘rtasida xavfsiz almashish</h2>
+  <p class="lead-p">Huquq berishning oltin qoidasi — <b>minimal huquq</b>: har kim faqat o‘z ishi uchun zarur bo‘lgan narsani ko‘radi va o‘zgartiradi. Quyidagi ulashish oynasi simulyatorida to‘rtta real vaziyatni hal qiling.</p>
+  <div class="table-wrap"><div class="cap">14.4-jadval. Tadqiqot jamoasi va vazifalar</div>
+  <table><thead><tr><th>Ishtirokchi</th><th>Vazifasi</th></tr></thead><tbody>
+    <tr><td>👨‍🏫 Ilmiy rahbar</td><td>Metodik nazorat, fikr bildiradi, o‘zi matn yozmaydi</td></tr>
+    <tr><td>👩 Malika (hammuallif, tahlilchi)</td><td>Jadval bilan ishlaydi, hisobotni birga yozadi</td></tr>
+    <tr><td>🧑 Javohir (intervyuer)</td><td>Respondentlarni topadi, anketani Forms havolasi orqali to‘ldiradi; anketa matniga fikr beradi</td></tr>
+    <tr><td>🙋 Sardor (boshqa guruh talabasi)</td><td>Loyiha a’zosi emas, «qiziqib» so‘radi</td></tr>
+  </tbody></table></div>
+  <div class="card" id="a14-share">
+    <style>
+      #a14-share .a14h-sc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;background:var(--surface)}
+      #a14-share .a14h-sc.ok{border-color:var(--ok)}
+      #a14-share .a14h-sc.no{border-color:var(--bad)}
+      #a14-share .a14h-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,170px);gap:6px 10px;align-items:center;margin:8px 0}
+      #a14-share select{width:100%;padding:6px 8px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .82rem var(--f-body)}
+      #a14-share .a14h-fn{font:700 .9rem var(--f-mono)}
+      #a14-share .a14h-ds{font-size:.86rem;color:var(--text-2)}
+      #a14-share .a14h-fb{font-size:.86rem;margin-top:8px}
+      #a14-share .a14h-tot{font:700 1rem var(--f-display)}
+    </style>
+    <div class="a14h-list"></div>
+    <div class="a14h-tot">Natija: 0 / 4</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a14-share'); if(!w) return;
+    var R=[['none','Kirish yo‘q'],['view','Ko‘ruvchi'],['comment','Sharhlovchi'],['edit','Muharrir']];
+    var G=[['restricted','🔒 Cheklangan'],['link_view','🌐 Havolasi bor har kim — ko‘ruvchi'],['link_edit','🌐 Havolasi bor har kim — muharrir']];
+    var PPL=['👨‍🏫 Ilmiy rahbar','👩 Malika','🧑 Javohir','🙋 Sardor'];
+    var S=[
+      {f:'03_Xom_malumot/javoblar_ism_telefon.xlsx',d:'Forms’dan kelgan xom javoblar: respondentlarning ismi va telefoni bor.',p:[['view','comment'],['edit'],['none'],['none']],g:['restricted'],e:['Rahbarga ko‘rish yoki sharh yetarli.','Tahlilchi bilan ishlaydi — muharrir.','Intervyuer anketani Forms havolasi orqali to‘ldiradi; shaxsiy ma’lumotlar jadvaliga kirishi shart emas.','Loyiha a’zosi emas — kirish yo‘q.'],ge:'Shaxsiy ma’lumot — faqat «Cheklangan».'},
+      {f:'02_Vositalar/anketa_v3.docx',d:'Anketa qoralamasi: rahbar va intervyuer fikr bildirishi kerak, matnni siz va Malika yozasiz.',p:[['comment'],['edit'],['comment'],['none']],g:['restricted'],e:['Fikr bildiradi, o‘zi yozmaydi — sharhlovchi.','Hammuallif — muharrir.','Dala tajribasidan fikr beradi — sharhlovchi.','Loyiha a’zosi emas.'],ge:'Qoralama hali ommaga ochilmaydi.'},
+      {f:'05_Hisobot/taqdimot_natijalar_anonim.pptx',d:'Yakuniy taqdimot (faqat anonim, agregatlangan natijalar). Konferensiya ishtirokchilari havola orqali ko‘ra olishi kerak.',p:[['view','comment','edit'],['edit'],['view','comment'],['none','view']],g:['link_view'],e:['Rahbar har qanday rolda bo‘lishi mumkin.','Hammuallif — muharrir.','Ko‘rish yoki sharh yetarli.','Havola ochiq bo‘lgani uchun alohida qo‘shish shart emas.'],ge:'Anonim natijalar — havola orqali faqat ko‘rish uchun ochish mumkin; tahrirlash huquqi ommaga berilmaydi.'},
+      {f:'03_Xom_malumot/kalit_kod_ism.xlsx',d:'Kalit-fayl: R01 → respondent ismi. Bu jadval faqat loyiha rahbarida (sizda, fayl egasi) bo‘lishi kerak.',p:[['none'],['none'],['none'],['none']],g:['restricted'],e:['Kalit-faylga hech kim kirmaydi.','Tahlilchi psevdonimli jadval bilan ishlaydi — kalit kerak emas.','Kerak emas.','Kerak emas.'],ge:'Eng maxfiy fayl — faqat egasi.'}
+    ];
+    var list=w.querySelector('.a14h-list'), sc={};
+    S.forEach(function(s,i){
+      var c=document.createElement('div'); c.className='a14h-sc';
+      var h='<div class="a14h-fn">📄 '+s.f+'</div><div class="a14h-ds">'+s.d+'</div><div class="a14h-g">';
+      PPL.forEach(function(p,j){ h+='<span>'+p+'</span><select data-p="'+j+'" aria-label="'+p+' huquqi">'+R.map(function(r){return '<option value="'+r[0]+'">'+r[1]+'</option>';}).join('')+'</select>'; });
+      h+='<span><b>Umumiy kirish</b></span><select data-g="1" aria-label="Umumiy kirish">'+G.map(function(g){return '<option value="'+g[0]+'">'+g[1]+'</option>';}).join('')+'</select></div><button class="btn sm primary" type="button">✔ Saqlash va tekshirish</button><div class="a14h-fb"></div>';
+      c.innerHTML=h; list.appendChild(c);
+      c.querySelector('button').addEventListener('click',function(){
+        var xato=[];
+        PPL.forEach(function(p,j){ var v=c.querySelector('[data-p="'+j+'"]').value; if(s.p[j].indexOf(v)<0) xato.push('<b>'+p+'</b>: '+s.e[j]); });
+        var g=c.querySelector('[data-g]').value; if(s.g.indexOf(g)<0) xato.push('<b>Umumiy kirish</b>: '+s.ge);
+        var ok=!xato.length; sc[i]=ok?1:0; c.className='a14h-sc '+(ok?'ok':'no');
+        c.querySelector('.a14h-fb').innerHTML=ok?'✅ To‘g‘ri! Minimal huquq tamoyiliga to‘liq mos. '+s.ge:'❌ Tuzatish kerak:<br>'+xato.join('<br>');
+        var n=0; for(var k in sc) n+=sc[k]; w.querySelector('.a14h-tot').textContent='Natija: '+n+' / '+S.length;
+      });
+    });
+  })();
+  </script>
+  <div class="callout warn"><span class="ct">Qo‘shimcha himoya sozlamalari</span><p>Ulashish oynasidagi ⚙️ belgisi orqali: <b>«Muharrirlar ruxsatlarni o‘zgartira va ulasha oladi»</b> bandini o‘chiring (aks holda muharrir faylni boshqalarga ham ochib yuborishi mumkin) va <b>«Ko‘ruvchi va sharhlovchilar yuklab olish, chop etish va nusxa ko‘chirish imkoniyatini ko‘radi»</b> bandini maxfiy fayllar uchun o‘chiring. Vaqtinchalik kirish uchun muddat (expiration) belgilash imkoniyati ham bor — u ba’zi hisob turlarida (masalan, tashkiliy Google Workspace hisoblarida) mavjud.</p></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Formulani <code>=</code> siz yozish: <code>AVERAGE(C2:C9)</code></td><td>Sheets uni oddiy matn deb qabul qiladi</td><td><code>=AVERAGE(C2:C9)</code></td></tr>
+    <tr><td>Natijani qo‘lda hisoblab yozish: <code>19.6</code></td><td>Ma’lumot o‘zgarsa, natija eskirib qoladi</td><td>Har doim formula bilan</td></tr>
+    <tr><td><code>=COUNTIF(B2:B9,Ayol)</code> — qo‘shtirnoqsiz</td><td>Xato: Ayol — matn, qo‘shtirnoq kerak</td><td><code>=COUNTIF(B2:B9,"Ayol")</code></td></tr>
+    <tr><td>Jadvalda «ayol», «Ayol », «AYOL» aralash</td><td>Shartli funksiyalar noto‘g‘ri sanashi mumkin (ortiqcha bo‘sh joy)</td><td>Forms’da tayyor variantlar, ma’lumotni tozalash</td></tr>
+    <tr><td>Hammaga «muharrir» berish</td><td>Tasodifiy o‘chirish, nazoratsiz ulashish</td><td>Minimal huquq: ko‘ruvchi/sharhlovchi yetarli bo‘lsa — shuni bering</td></tr>
+    <tr><td>Xom ma’lumot va tahlil bitta faylda</td><td>Tahlilchi shaxsiy ma’lumotlarni ko‘radi; xom ma’lumot buziladi</td><td>Xom — cheklangan papkada; tahlil — anonim nusxada</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: gender farqi bitta formulada</h3>
+    <p>Ilmiy rahbar so‘radi: «Ayollar ijtimoiy tarmoqda erkaklarga qaraganda kuniga o‘rtacha <b>qancha ko‘p (yoki kam)</b> soat o‘tkazadi? Javob bitta katakda, <b>bitta formula</b> bilan bo‘lsin». <b>H2</b> ga yozing: ayollar o‘rtachasi minus erkaklar o‘rtachasi. Keyin natijani sotsiologik jihatdan 2 gapda talqin qiling (8 kishilik namuna haqida nima deya olasiz?). <span class="xp">+50 XP</span></p>
+    <div class="card a14-sh" id="a14-boss">
+      <div class="a14s-fx"><span class="a14s-nm">H2</span><b style="font-style:italic;color:var(--muted)">fx</b><input type="text" spellcheck="false" aria-label="Formula qatori"></div>
+      <div class="a14s-tw"><table></table></div>
+      <div class="a14s-btns"><button class="btn sm primary a14s-chk" type="button">✔ Tekshirish</button><button class="btn sm a14s-mal" type="button">👩 Malika tuzatish kiritadi</button><button class="btn sm a14s-rs" type="button">↺ Asl holat</button></div>
+      <ul class="a14s-tasks"></ul>
+    </div>
+    <script>
+    (function(){ if(window.a14Sheet) window.a14Sheet('a14-boss',[{lbl:'Soat farqi (A − E)',d:'Ayollar va erkaklarning o‘rtacha kunlik soati farqi (bitta formula).',f:'=AVERAGEIF(B2:B9,"Ayol",E2:E9)-AVERAGEIF(B2:B9,"Erkak",E2:E9)',h:'Ikkita AVERAGEIF ni minus bilan bog‘lang.'}]); })();
+    </script>
+    <p style="margin-top:12px;font-size:.92rem;color:var(--text-2)"><b>Talqin uchun ishora:</b> farq 1,5 soat chiqsa ham, 8 kishilik namunadan «barcha ayollar ko‘proq vaqt o‘tkazadi» degan xulosa chiqarib bo‘lmaydi — bu faqat shu guruhga tegishli dastlabki kuzatuv (8–9-ma’ruzalar).</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Erkak respondentlarning o‘rtacha qoniqish balini hisoblovchi formula qaysi?","o":["=AVERAGEIF(B2:B9,\"Erkak\",F2:F9)","=AVERAGE(\"Erkak\")","=COUNTIF(F2:F9,\"Erkak\")","=AVERAGEIF(F2:F9,\"Erkak\",B2:B9)"],"a":0,"e":"Avval shart diapazoni (jins), keyin shart, keyin o‘rtacha olinadigan diapazon."},
+   {"q":"Malika jadvalni faqat ko‘rishi va izoh qoldirishi kerak. Qaysi rol?","o":["Sharhlovchi","Muharrir","Ko‘ruvchi","Egasi"],"a":0,"e":"Sharhlovchi izoh qoldiradi, tahrirlamaydi."},
+   {"q":"Respondentlar ismi bor jadvalni qaysi papkada saqlaysiz?","o":["03_Xom_malumot (cheklangan)","05_Hisobot","06_Manbalar","Mening diskim ildizida, hammaga ochiq"],"a":0,"e":"Xom ma’lumot alohida va cheklangan papkada."},
+   {"q":"Jadvaldagi qiymatni kim o‘zgartirganini bilish uchun nima qilasiz?","o":["Katak tarixini ko‘raman","Hammaga Telegram’da yozaman","Faylni o‘chirib qayta yarataman","Formula yozaman"],"a":0,"e":"O‘ng tugma → Tahrirlash tarixini ko‘rsatish."},
+   {"q":"«Muharrirlar ruxsatlarni o‘zgartira va ulasha oladi» bandini maxfiy fayl uchun nima qilish kerak?","o":["O‘chirish","Yoqib qo‘yish","Farqi yo‘q","Faylni ommaviy qilish"],"a":0,"e":"Aks holda muharrir faylni boshqalarga ham ulashishi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Tadqiqot loyihasi uchun Drive papka tuzilmasi qanday tamoyilga asoslanadi?</summary><p>Tadqiqot bosqichlariga: reja, vositalar, xom ma’lumot (cheklangan), tahlil, hisobot, manbalar. Raqamli prefikslar (01_, 02_…) tartibni saqlaydi.</p></details>
+    <details class="qa"><summary>Yaxshi fayl nomi qanday elementlardan iborat?</summary><p>Mazmun, versiya raqami, ISO formatidagi sana; bo‘sh joy o‘rniga pastki chiziq; shaxsiy ismlar o‘rniga kodlar.</p></details>
+    <details class="qa"><summary>Ulashilgan fayl kimning diskidan joy egallaydi? Egasi uni o‘chirsa nima bo‘ladi?</summary><p>Egasining diskidan. Egasi o‘chirsa, fayl boshqalar uchun ham ochilmaydi — shu sababli egalikni loyiha rahbarida saqlash kerak.</p></details>
+    <details class="qa"><summary>COUNTIF va AVERAGEIF funksiyalarining argumentlarini tushuntiring.</summary><p>COUNTIF(diapazon; shart) — shartga mos kataklar soni. AVERAGEIF(shart_diapazoni; shart; o‘rtacha_diapazon) — shart bajarilgan qatorlardagi qiymatlar o‘rtachasi.</p></details>
+    <details class="qa"><summary>Nima uchun natijani qo‘lda emas, formula bilan hisoblash kerak?</summary><p>Ma’lumot tuzatilganda yoki yangi javob qo‘shilganda formula natijasi avtomatik yangilanadi; qo‘lda yozilgan raqam eskirib qoladi va xatoga olib keladi.</p></details>
+    <details class="qa"><summary>Sheets’dagi jamoaviy ish vositalarini sanang.</summary><p>Izoh va @eslatma, katak tarixi, versiyalar tarixi, himoyalangan diapazonlar, filtr ko‘rinishlari, real vaqtda birga tahrirlash.</p></details>
+    <details class="qa"><summary>Minimal huquq tamoyili nima? Misol keltiring.</summary><p>Har kimga faqat vazifasi uchun zarur huquq beriladi: ilmiy rahbar — sharhlovchi, tahlilchi — muharrir, loyihadan tashqari talaba — kirishsiz.</p></details>
+    <details class="qa"><summary>Qaysi fayllarni «Havolasi bor har kim — ko‘ruvchi» rejimida ulashish mumkin?</summary><p>Faqat shaxsiy ma’lumotsiz, ommaga mo‘ljallangan materiallar: anonim natijalar taqdimoti, e’lonlar, ochiq hisobot.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Raqamli sotsiologik tadqiqot metodlari va onlayn ma’lumot yig‘ish»</b> (12 soat).</p>
+  <ol class="num-list">
+    <li>Variantingiz mavzusida Google Drive’da 6 papkali loyiha tuzilmasini yarating va kamida 6 ta faylni nomlash qoidalariga mos joylashtiring.</li>
+    <li>Google Sheets’da kamida <b>15 respondent</b> va 5 ta o‘zgaruvchidan iborat jadval tuzing (kursdoshlaringiz orasida qisqa so‘rov yoki o‘quv ma’lumotlari). Kamida 6 ta formula bilan ko‘rsatkichlar blokini yarating: COUNT, COUNTIF, AVERAGE, AVERAGEIF, MAX/MIN, foiz.</li>
+    <li>Jadvalni kursdoshingizga <b>sharhlovchi</b> sifatida ulashing: u kamida 2 ta izoh qoldirsin, siz javob bering va tuzating.</li>
+    <li>Hisobotga: papka tuzilmasi, formulalar ko‘rinishi (Ko‘rinish → Formulalarni ko‘rsatish) va ulashish oynasining skrinshotlarini qo‘shing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: so‘rovnoma mavzusi"><script type="application/json">
+  ["Talabalarning kundalik uyqu davomiyligi va o‘zlashtirishi","Jamoat transportidan foydalanish chastotasi va qoniqish","Talabalarning oylik xarajatlari tarkibi","Kitob o‘qishga sarflanadigan vaqt (haftasiga)","Sport bilan shug‘ullanish va kayfiyat","Onlayn xaridlar soni va to‘lov usuli","Yarim kunlik ish va dars qoldirish","Ijtimoiy tarmoqlarda kunlik vaqt va uyqu","Yotoqxona sharoitidan qoniqish","Kasb tanlashda ota-ona ta’siri (1–5 shkala)","Ovqatlanish odatlari: uyda va tashqarida","Volontyorlik faoliyatida ishtirok va motivatsiya"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Drive tuzilmasi va fayl nomlari qoidalarga mos</td><td>1</td></tr>
+    <tr><td>Jadval to‘g‘ri tuzilgan (1 qator = 1 respondent, 1 ustun = 1 o‘zgaruvchi)</td><td>1</td></tr>
+    <tr><td>6 ta formula to‘g‘ri, natijalar talqin qilingan</td><td>1,5</td></tr>
+    <tr><td>Hamkorlik izi (izohlar, katak tarixi) va to‘g‘ri huquqlar</td><td>1</td></tr>
+    <tr><td>Hisobot rasmiylashtirilgan, skrinshotlar bor</td><td>0,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Ish oqimi</b>Forms → Sheets → tartibli Drive papkasi → huquqlar bilan ulashish.</div>
+    <div><b>Papkalar</b>Tadqiqot bosqichlari bo‘yicha: 01_Reja … 06_Manbalar; xom ma’lumot — 🔒.</div>
+    <div><b>Fayl nomi</b>Mazmun + versiya + YYYY-MM-DD; ism emas, kod.</div>
+    <div><b>Formulalar</b>= bilan boshlanadi; AVERAGE, COUNTIF, AVERAGEIF, MAX — sotsiologning kundalik vositasi.</div>
+    <div><b>Bitta jadval</b>Hammuallif tuzatsa, natijalar o‘zi yangilanadi.</div>
+    <div><b>Hamkorlik</b>Izoh va @ism, katak tarixi, versiyalar, himoyalangan diapazon.</div>
+    <div><b>Huquqlar</b>Minimal huquq; shaxsiy ma’lumot — faqat «Cheklangan»; kalit-fayl — faqat egasida.</div>
+  </div>
+</section>

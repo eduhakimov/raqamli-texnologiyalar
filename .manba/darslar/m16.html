@@ -1,0 +1,598 @@
+<!--meta
+{
+  "lead": "Siz Telegram’da «2 daqiqalik so‘rovnoma» havolasini ko‘rasiz va bosasiz. Javoblaringiz kimga boradi? Ismingiz chiqib qolmaydimi? Sotsiolog uchun respondent — <b>«ma’lumot manbai» emas, ishonch bildirgan inson</b>. Bu darsda raqamli tadqiqotning etik qoidalarini, xabardor rozilikni, respondent maxfiyligini ta’minlash usullarini hamda akademik halollik va mualliflik huquqini simulyatorlar orqali o‘rganasiz.",
+  "goals": [
+    "raqamli sotsiologik tadqiqotning asosiy etik tamoyillarini (hurmat, zarar yetkazmaslik, adolat) misollar bilan tushuntira olasiz",
+    "xabardor rozilik (informed consent) shaklining majburiy elementlarini bilib, onlayn so‘rovnoma uchun to‘g‘ri rozilik matnini tuza olasiz",
+    "anonimlik va konfidensiallik, anonimlashtirish va psevdonimlashtirish farqini ajrata olasiz",
+    "respondentni bilvosita tanib olish xavfini (kvazi-identifikatorlar, k-anonimlik) baholab, ma’lumotni umumlashtirish orqali kamaytira olasiz",
+    "plagiat turlarini, iqtibos va havola qoidalarini, Creative Commons litsenziyalarini farqlay olasiz",
+    "ijtimoiy tarmoqlardagi «ochiq» ma’lumotlardan foydalanishning etik cheklovlarini asoslab bera olasiz"
+  ],
+  "z": "Ishonch — eng qimmat ma’lumot",
+  "pyto": "Bugungi qoidam oddiy: <b>respondent o‘rniga o‘zingizni qo‘ying</b>. «Mening javobim shunday ishlatilsa, rozi bo‘larmidim?» degan savolga «yo‘q» deb javob bersangiz — demak, etik muammo bor."
+}
+-->
+<div class="hook"><b class="q">«So‘rovnoma anonim» degan yozuvga ishonsa bo‘ladimi?</b><p>Tasavvur qiling: fakultetda «Talabalar va ijara uy narxlari» bo‘yicha anonim so‘rovnoma o‘tkazildi. Hisobotda shunday jadval chiqdi: <i>«Psixologiya, 3-kurs, Xo‘jaobod tumanidan, 24 yosh — oilasida jiddiy moliyaviy qiyinchilik bor»</i>. Ism yozilmagan. Lekin guruhda bunday talaba bitta! Butun kurs kim haqida gap ketayotganini darhol tushunadi. Ism yo‘qligi hali <b>anonimlik</b> degani emas. Bugun respondentni qanday qilib haqiqatan himoya qilishni — va o‘zingizni ham etik xatolardan qanday saqlashni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Tadqiqot etikasi (research ethics)","d":"Tadqiqotni rejalash, o‘tkazish va natijalarini e’lon qilishda ishtirokchilar huquqlari, jamiyat manfaati va ilmiy halollikni ta’minlovchi axloqiy me’yorlar tizimi."},
+   {"t":"Respondent","d":"So‘rovnoma, intervyu yoki boshqa tadqiqotda javob beruvchi, ma’lumot taqdim etuvchi shaxs (ruscha — респондент)."},
+   {"t":"Xabardor rozilik (informed consent)","d":"Ishtirokchi tadqiqot maqsadi, jarayoni, xavf va huquqlari haqida tushunarli ma’lumot olgandan keyin <b>ixtiyoriy</b> ravishda bergan roziligi."},
+   {"t":"Anonimlik (anonymity)","d":"Tadqiqotchi ham respondent kimligini bilmaydigan holat: ma’lumotni hech kim aniq shaxs bilan bog‘lay olmaydi."},
+   {"t":"Konfidensiallik (confidentiality)","d":"Tadqiqotchi respondent kimligini biladi, lekin bu ma’lumotni oshkor qilmaslik va himoyalash majburiyatini oladi."},
+   {"t":"Psevdonimlashtirish (pseudonymisation)","d":"Ism va boshqa bevosita identifikatorlarni kod (R01, R02…) bilan almashtirish. Kalit jadval saqlangani uchun ma’lumot hali ham shaxsga oid hisoblanadi."},
+   {"t":"Kvazi-identifikator","d":"Yolg‘iz o‘zi shaxsni aniqlamaydigan, lekin birgalikda aniqlab qo‘yishi mumkin bo‘lgan belgilar: yosh, jins, tuman, fakultet, kasb."},
+   {"t":"k-anonimlik","d":"Har bir respondent kvazi-identifikatorlar bo‘yicha kamida yana (k−1) kishi bilan bir xil ko‘rinadigan holat. k qancha katta bo‘lsa, tanib olish xavfi shuncha kam."},
+   {"t":"Plagiat (plagiarism)","d":"Boshqa muallifning matni, g‘oyasi, ma’lumoti yoki rasmini manbasini ko‘rsatmasdan o‘ziniki qilib taqdim etish."},
+   {"t":"Creative Commons (CC)","d":"Muallif o‘z asaridan qanday shartlarda foydalanish mumkinligini oldindan belgilaydigan ochiq litsenziyalar oilasi: BY, SA, NC, ND."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Etik me’yorlar va rozilik" data-sub="16.1-mavzu">
+  <h2>Raqamli sotsiologik tadqiqotlarda etik me’yorlar, xabardor rozilik va tadqiqotchining mas’uliyati</h2>
+  <p class="lead-p">Sotsiolog odamlar hayotiga «kirib boradi»: ularning fikri, daromadi, oilasi, diniy qarashlari, sog‘lig‘i haqida so‘raydi. Raqamli muhitda bu ma’lumotlar bir zumda nusxalanadi, tarqaladi va abadiy saqlanib qolishi mumkin. Shuning uchun etika — ixtiyoriy «chiroyli qo‘shimcha» emas, balki tadqiqotning <b>poydevori</b>.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Raqamli tadqiqot etikasi</strong> — onlayn so‘rovnomalar, ijtimoiy tarmoq ma’lumotlari, raqamli intervyular va katta ma’lumotlar bilan ishlashda inson huquqlari, sha’ni va xavfsizligini ta’minlovchi, shuningdek, tadqiqot natijalarining halol va ishonchli bo‘lishini kafolatlovchi qoidalar majmui.</p></div>
+
+  <h3>Nega aynan raqamli tadqiqotda etika keskinlashadi?</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">📋</div><h4>Nusxa ko‘chirish oson</h4><p>Google Sheets jadvali bitta «Ulashish» tugmasi bilan butun guruhga ochilib qolishi mumkin. Qog‘oz anketani yo‘qotish qiyin, faylni «tarqatib yuborish» — oson.</p></div>
+    <div class="feature"><div class="ic">🔗</div><h4>Ma’lumotlar bog‘lanadi</h4><p>Telefon raqami, Telegram nik, IP-manzil, yozilgan vaqt — alohida «zararsiz», lekin birgalikda shaxsni aniqlab qo‘yadi.</p></div>
+    <div class="feature"><div class="ic">♾️</div><h4>Internet unutmaydi</h4><p>Ijtimoiy tarmoqda iqtibos keltirilgan post qidiruv orqali topiladi va muallifi tanilib qoladi — hatto siz ismini yozmasangiz ham.</p></div>
+  </div>
+
+  <h3>Uchta asosiy tamoyil</h3>
+  <p>Zamonaviy tadqiqot etikasi asosida 1979-yilda AQShda e’lon qilingan <b>Belmont hisoboti</b>dagi uchta tamoyil yotadi. Ular keyinchalik ko‘plab mamlakatlar va universitetlarning etika kodekslariga asos bo‘lgan. Raqamli sotsiologiyada ular quyidagicha talqin qilinadi:</p>
+  <div class="table-wrap"><div class="cap">16.1-jadval. Etik tamoyillar va ularning raqamli tadqiqotdagi ko‘rinishi</div>
+  <table><thead><tr><th>Tamoyil</th><th>Mazmuni</th><th>Raqamli tadqiqotdagi amaliy talab</th></tr></thead><tbody>
+    <tr><td><b>Shaxsga hurmat</b> (respect for persons)</td><td>Inson o‘zi qaror qabul qiladi; zaif guruhlar alohida himoyalanadi</td><td>Xabardor rozilik, istalgan payt chiqish huquqi, voyaga yetmaganlar uchun ota-ona roziligi</td></tr>
+    <tr><td><b>Foyda va zarar yetkazmaslik</b> (beneficence)</td><td>Xavfni kamaytirish, foydani oshirish</td><td>Ortiqcha ma’lumot yig‘maslik, maxfiylik, travmatik savollarni ehtiyotkorlik bilan berish, psixologik yordam manzilini ko‘rsatish</td></tr>
+    <tr><td><b>Adolat</b> (justice)</td><td>Tadqiqot yuki va foydasi teng taqsimlanadi</td><td>Faqat «qulay» guruhni (masalan, faqat Instagram foydalanuvchilarini) jamiyat nomidan gapirtirmaslik; internetga kirishi yo‘q guruhlarni unutmaslik</td></tr>
+  </tbody></table></div>
+  <p>Bularga sotsiologik amaliyotda yana ikkita tamoyil qo‘shiladi: <b>halollik</b> (ma’lumotni soxtalashtirmaslik, «kerakli» natijani to‘qib chiqarmaslik) va <b>shaffoflik</b> (usul, tanlanma va cheklovlarni ochiq yozish).</p>
+
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Ko‘plab xorijiy universitetlarda odamlar ishtirokidagi har qanday tadqiqot oldin <b>etika qo‘mitasi</b> (IRB — Institutional Review Board, Yevropada — Ethics Committee) tomonidan ko‘rib chiqiladi. Talabaning kurs ishi uchun o‘tkaziladigan kichik so‘rovnoma ham ko‘pincha ilmiy rahbar tomonidan etika nuqtayi nazaridan tekshiriladi.</p></div>
+
+  <h3>Xabardor rozilik: «Roziman» tugmasidan ko‘proq narsa</h3>
+  <p>Xabardor rozilikning mohiyati uchta so‘zda: <b>xabardor</b> (nima bo‘lishini tushunadi), <b>ixtiyoriy</b> (bosim yo‘q), <b>layoqatli</b> (qaror qabul qila oladi — masalan, 18 yoshga to‘lgan yoki ota-onasi rozi). Onlayn so‘rovnomada rozilik odatda birinchi sahifadagi qisqa matn va «Roziman, davom etaman» / «Rozi emasman» tugmalari ko‘rinishida bo‘ladi.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Yomon misol</h4><p style="margin:0"><i>«Assalomu alaykum! Fakultet topshirig‘i bilan so‘rovnoma. Barcha talabalar to‘ldirishi SHART. Ism-familiya va guruhingizni yozing.»</i></p><p style="margin:.5rem 0 0;color:var(--text-2)">Maqsad noaniq, majburlash bor, ixtiyoriylik yo‘q, ortiqcha shaxsiy ma’lumot so‘ralmoqda, kim ko‘rishi aytilmagan.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Yaxshi misol</h4><p style="margin:0"><i>«Men — ADU Sotsiologiya yo‘nalishi talabasi. Talabalarning ijara uy xarajatlarini o‘rganyapman. So‘rovnoma 5 daqiqa oladi, ism so‘ralmaydi. Ishtirok ixtiyoriy, istalgan savolni o‘tkazib yuborishingiz yoki to‘xtatishingiz mumkin. Natijalar faqat umumlashtirilgan holda kurs ishida ishlatiladi va 2027-yil iyunida o‘chiriladi. Savollar: @tadqiqotchi_nik.»</i></p></div>
+  </div>
+
+  <p>Endi o‘zingiz rozilik shaklini yig‘ing. Quyidagi elementlardan keraklilarini yoqing — o‘ng tomonda respondent ko‘radigan matn paydo bo‘ladi. Diqqat: ba’zi elementlar <b>zararli</b>!</p>
+
+  <div class="card" id="m16-rz">
+    <style>
+      #m16-rz .m16-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      @media (max-width:720px){#m16-rz .m16-g{grid-template-columns:1fr}}
+      #m16-rz label{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border:1px solid var(--line);border-radius:12px;margin:0 0 6px;cursor:pointer;background:var(--surface);font-size:.94rem;line-height:1.35}
+      #m16-rz label:hover{border-color:var(--accent)}
+      #m16-rz label.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.08)}
+      #m16-rz input{margin-top:3px;accent-color:var(--accent)}
+      #m16-rz .m16-phone{border:2px solid var(--line-2);border-radius:26px;padding:16px 14px;background:var(--surface-2);min-height:280px}
+      #m16-rz .m16-phone h5{margin:0 0 8px;font-size:1rem}
+      #m16-rz .m16-phone p{margin:0 0 7px;font-size:.9rem}
+      #m16-rz .m16-phone p.bad{color:var(--bad)}
+      #m16-rz .m16-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+      #m16-rz .m16-btns span{padding:6px 12px;border-radius:999px;font-size:.85rem;border:1px solid var(--line-2)}
+      #m16-rz .m16-btns span.y{background:var(--accent);color:#fff;border-color:var(--accent)}
+      #m16-rz .m16-bar{height:12px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin:6px 0}
+      #m16-rz .m16-bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+      #m16-rz .m16-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.92rem;white-space:pre-line}
+    </style>
+    <h4 style="margin-top:0">🧩 Xabardor rozilik shakli konstruktori</h4>
+    <div class="m16-g">
+      <div class="m16-list"></div>
+      <div>
+        <div class="m16-phone"><h5>📱 So‘rovnoma: 1-sahifa</h5><div class="m16-prev"></div><div class="m16-btns"></div></div>
+        <div style="margin-top:10px"><b>Etik sifat: <span class="m16-sc">0</span>%</b><div class="m16-bar"><i></i></div></div>
+        <div class="row"><button class="btn sm primary m16-chk" type="button">🔍 Etika qo‘mitasiga topshirish</button></div>
+        <div class="m16-fb">Elementlarni tanlang va «Etika qo‘mitasiga topshirish» tugmasini bosing.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m16-rz'); if(!w) return;
+    var E=[
+      {k:'maq',g:1,t:'Tadqiqot maqsadi',p:'Ushbu so‘rovnoma talabalarning ijara uy xarajatlari va o‘qishga ta’sirini o‘rganadi.',f:'Maqsad yozilmagan — respondent nimaga rozilik berayotganini bilmaydi.'},
+      {k:'kim',g:1,t:'Tadqiqotchi kimligi va aloqa manzili',p:'Tadqiqotchi: ADU Sotsiologiya yo‘nalishi 1-kurs talabasi. Savollar uchun: @tadqiqotchi_nik.',f:'Kim tadqiqot o‘tkazayotgani va savol bo‘lsa kimga murojaat qilish kerakligi ko‘rsatilmagan.'},
+      {k:'vaq',g:1,t:'Qancha vaqt olishi',p:'So‘rovnoma taxminan 5 daqiqa oladi (12 ta savol).',f:'Vaqt ko‘rsatilmagan — odam yarmida charchab tashlab ketadi, bu ham etik, ham sifat muammosi.'},
+      {k:'ixt',g:1,t:'Ishtirok ixtiyoriyligi',p:'Ishtirok to‘liq ixtiyoriy. Qatnashmaslik sizga hech qanday salbiy oqibat keltirmaydi.',f:'Ixtiyoriylik aytilmagan — rozilikning asosiy sharti yo‘q.'},
+      {k:'chiq',g:1,t:'Istalgan payt chiqish va savolni o‘tkazib yuborish huquqi',p:'Istalgan savolni o‘tkazib yuborishingiz yoki so‘rovnomani to‘xtatishingiz mumkin.',f:'Chiqish huquqi ko‘rsatilmagan.'},
+      {k:'nim',g:1,t:'Qanday ma’lumot yig‘ilishi',p:'Ism, telefon va guruh so‘ralmaydi. Faqat yosh oralig‘i, kurs va xarajatlar haqida savollar bor.',f:'Qaysi ma’lumot yig‘ilishi noma’lum.'},
+      {k:'max',g:1,t:'Maxfiylik va natijalardan foydalanish',p:'Javoblar faqat umumlashtirilgan (foiz, diagramma) ko‘rinishida kurs ishida ishlatiladi. Alohida javoblar hech kimga ko‘rsatilmaydi.',f:'Natijalar qanday ishlatilishi va kim ko‘rishi aytilmagan.'},
+      {k:'saq',g:1,t:'Saqlash joyi va muddati',p:'Ma’lumotlar parol bilan himoyalangan hisobda saqlanadi va 2027-yil iyunida o‘chiriladi.',f:'Saqlash muddati va joyi ko‘rsatilmagan.'},
+      {k:'xav',g:1,t:'Ehtimoliy noqulaylik haqida ogohlantirish',p:'Ba’zi savollar oilaviy moliyaviy ahvolga tegishli; noqulay bo‘lsa, javob bermasligingiz mumkin.',f:'Nozik savollar borligi haqida ogohlantirish yo‘q.'},
+      {k:'maj',g:0,t:'«Barcha talabalar to‘ldirishi SHART»',p:'Barcha talabalar to‘ldirishi SHART!',f:'❌ Majburlash ixtiyoriylik tamoyilini buzadi.'},
+      {k:'sti',g:0,t:'«To‘ldirmaganlarning ro‘yxati dekanatga beriladi»',p:'To‘ldirmaganlar ro‘yxati dekanatga beriladi.',f:'❌ Tahdid va bosim — rozilik haqiqiy emas bo‘lib qoladi.'},
+      {k:'ism',g:0,t:'«Ism-familiya va telefon raqamingizni yozing»',p:'Ism-familiya va telefon raqamingizni kiriting.',f:'❌ Ma’lumotlarni minimallashtirish tamoyili buziladi: bu tadqiqot uchun ism va telefon kerak emas.'},
+      {k:'yur',g:0,t:'3 sahifalik yuridik matn (kichik shrift)',p:'[3 sahifa yuridik matn, 8-shrift…]',f:'❌ Tushunarsiz matn «xabardor» rozilik bermaydi: rozilik sodda tilda bo‘lishi kerak.'}
+    ];
+    var L=w.querySelector('.m16-list'), on={};
+    E.forEach(function(e){
+      var lb=document.createElement('label'); lb.innerHTML='<input type="checkbox"> <span>'+e.t+'</span>';
+      lb.querySelector('input').addEventListener('change',function(){ on[e.k]=this.checked; lb.className=this.checked?'on':''; upd(); });
+      L.appendChild(lb);
+    });
+    function sc(){ var g=0,b=0; E.forEach(function(e){ if(on[e.k]){ if(e.g) g++; else b++; } }); var s=Math.round(g/9*100)-b*20; return Math.max(0,Math.min(100,s)); }
+    function upd(){
+      var h=''; E.forEach(function(e){ if(on[e.k]) h+='<p class="'+(e.g?'':'bad')+'">'+e.p+'</p>'; });
+      w.querySelector('.m16-prev').innerHTML=h||'<p style="color:var(--muted)">(hali hech narsa yo‘q)</p>';
+      w.querySelector('.m16-btns').innerHTML=on.ixt?'<span class="y">✅ Roziman, davom etaman</span><span>Rozi emasman</span>':'<span class="y">Boshlash ▶</span>';
+      var s=sc(); w.querySelector('.m16-sc').textContent=s; var bar=w.querySelector('.m16-bar i'); bar.style.width=s+'%';
+      bar.style.background=s>=90?'var(--ok)':s>=50?'var(--warn)':'var(--bad)';
+    }
+    w.querySelector('.m16-chk').addEventListener('click',function(){
+      var m=[]; E.forEach(function(e){ if(e.g&&!on[e.k]) m.push('• '+e.f); if(!e.g&&on[e.k]) m.push(e.f); });
+      var fb=w.querySelector('.m16-fb');
+      fb.textContent = m.length? 'Etika qo‘mitasi xulosasi: qayta ishlash kerak ('+m.length+' ta izoh)\n'+m.join('\n') : '✅ Tasdiqlandi! Rozilik shakli to‘liq: maqsad, tadqiqotchi, vaqt, ixtiyoriylik, chiqish huquqi, yig‘iladigan ma’lumot, maxfiylik, saqlash muddati va ogohlantirish bor. Majburlash va ortiqcha ma’lumot yo‘q. +40 XP';
+    });
+    upd();
+  })();
+  </script>
+
+  <h3>Tadqiqotchining mas’uliyati: tadqiqotning butun «hayot sikli» bo‘yicha</h3>
+  <p>Etik mas’uliyat so‘rovnoma tarqatilganda tugamaydi. U g‘oya paydo bo‘lgan kundan boshlanib, ma’lumotlar o‘chirilgan kungacha davom etadi.</p>
+  <ol class="steps">
+    <li><div class="st-title">Rejalashtirish</div><p>Savollar zarurmi? Har bir savol uchun «Bu menga qaysi tadqiqot vazifasi uchun kerak?» deb so‘rang. Kerak bo‘lmaganini o‘chiring (<b>ma’lumotlarni minimallashtirish</b>).</p></li>
+    <li><div class="st-title">Rozilik</div><p>Tushunarli tilda xabardor rozilik oling. Voyaga yetmaganlar (masalan, maktab o‘quvchilari) uchun ota-ona yoki vasiy roziligi kerak.</p></li>
+    <li><div class="st-title">Yig‘ish</div><p>Ishonchli platforma (Google Forms, Microsoft Forms va h.k.) tanlang. «Email manzillarini yig‘ish» kabi sozlamalarni keraksiz bo‘lsa o‘chiring.</p></li>
+    <li><div class="st-title">Saqlash va qayta ishlash</div><p>Fayllarga kirishni cheklang, ikki bosqichli autentifikatsiya yoqing, psevdonim/kod ishlating, kalit jadvalni alohida saqlang.</p></li>
+    <li><div class="st-title">E’lon qilish</div><p>Natijani faqat umumlashtirilgan ko‘rinishda bering, kichik guruhlarni (3–5 kishidan kam) alohida ko‘rsatmang, iqtiboslarni tanib bo‘lmaydigan qiling.</p></li>
+    <li><div class="st-title">Yakunlash</div><p>Va’da qilingan muddatda xom ma’lumotlarni o‘chiring yoki anonimlashtirib arxivlang. Respondentlarga natijalar haqida qisqa xabar berish — yaxshi amaliyot.</p></li>
+  </ol>
+
+  <div class="w-order" data-title="Etik tadqiqot bosqichlarini tartiblang" data-desc="Talaba «Yotoqxona sharoitlari» bo‘yicha so‘rovnoma o‘tkazmoqchi. Qadamlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Tadqiqot maqsadi va kerakli savollarni aniqlash","Ortiqcha shaxsiy savollarni olib tashlash (minimallashtirish)","Xabardor rozilik matnini tayyorlash","Ilmiy rahbar bilan etik jihatlarni kelishish","So‘rovnomani tarqatish va javob yig‘ish","Ma’lumotlarni kodlab, himoyalangan joyda saqlash","Natijalarni umumlashtirilgan holda e’lon qilish","Va’da qilingan muddatda xom ma’lumotlarni o‘chirish"]
+  </script></div>
+
+  <div class="callout warn"><span class="ct">Diqqat: zaif guruhlar</span><p>Voyaga yetmaganlar, nogironligi bor shaxslar, kasal odamlar, mahkumlar, migrantlar, zo‘ravonlik qurbonlari bilan ishlashda talablar keskinroq. Masalan, maktab o‘quvchilari o‘rtasidagi so‘rovnoma uchun ota-ona roziligi va maktab ma’muriyati ruxsati kerak. «Tibbiy», «diniy», «siyosiy» va «jinsiy hayotga oid» savollar alohida ehtiyotkorlikni talab qiladi — ko‘pgina qonunchiliklarda (masalan, Yevropa Ittifoqining GDPR’ida) ular <b>alohida toifadagi</b> ma’lumotlar hisoblanadi.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 16.1-mavzu"><script type="application/json">
+  [{"s":"Agar so‘rovnoma ixtiyoriy bo‘lsa, rozilik matni yozish shart emas.","a":false,"e":"Ixtiyoriylik — rozilikning bir qismi, lekin respondent maqsad, vaqt, maxfiylik va huquqlarini ham bilishi kerak."},
+   {"s":"«To‘ldirmasangiz, stipendiyangizga ta’sir qiladi» degan jumla rozilikni haqiqiy bo‘lmagan holga keltiradi.","a":true,"e":"Bosim yoki tahdid ostida berilgan rozilik ixtiyoriy emas."},
+   {"s":"Belmont hisobotidagi «adolat» tamoyili tadqiqot yuki va foydasini teng taqsimlashni talab qiladi.","a":true,"e":"Bir guruhni doim «tajriba obyekti», boshqasini esa faqat «foyda oluvchi» qilib qo‘ymaslik kerak."},
+   {"s":"Tadqiqotchining mas’uliyati so‘rovnoma yopilishi bilan tugaydi.","a":false,"e":"Saqlash, e’lon qilish va o‘chirish bosqichlarida ham mas’uliyat davom etadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Maxfiylik tamoyillari" data-sub="16.2-mavzu">
+  <h2>Respondentlarning shaxsiy ma’lumotlari va maxfiyligini ta’minlash tamoyillari</h2>
+  <p class="lead-p">O‘tgan darsda shaxsiy ma’lumot turlari va ularni texnik himoyalash (parol, shifrlash, kirish huquqlari) haqida gaplashdik. Bugun boshqa savol: <b>tahlil va hisobot</b> paytida respondentni qanday qilib «ko‘rinmas» qilish mumkin — shunda ham ma’lumot ilmiy jihatdan foydali qolsinmi?</p>
+
+  <h3>Anonimlik va konfidensiallik — sinonim emas</h3>
+  <div class="table-wrap"><div class="cap">16.2-jadval. Respondentni himoyalashning ikki rejimi</div>
+  <table><thead><tr><th></th><th>Anonimlik</th><th>Konfidensiallik</th></tr></thead><tbody>
+    <tr><td>Tadqiqotchi kimligini biladimi?</td><td>Yo‘q — hech kim bilmaydi</td><td>Ha, lekin oshkor qilmaydi</td></tr>
+    <tr><td>Tipik holat</td><td>Ism so‘ralmaydigan onlayn so‘rovnoma (email yig‘ilmaydi)</td><td>Intervyu, fokus-guruh, takroriy (panel) so‘rov</td></tr>
+    <tr><td>Asosiy xavf</td><td>Kvazi-identifikatorlar orqali bilvosita tanib olish</td><td>Fayl sizib chiqishi, tadqiqotchining ehtiyotsizligi</td></tr>
+    <tr><td>Respondentga to‘g‘ri va’da</td><td>«Ismingiz so‘ralmaydi, javoblarni siz bilan bog‘lab bo‘lmaydi»</td><td>«Ismingiz faqat menda qoladi va hech qayerda ko‘rsatilmaydi»</td></tr>
+  </tbody></table></div>
+  <div class="callout bad"><span class="ct">Yolg‘on va’da</span><p>Fokus-guruh yoki Zoom-intervyuda «bu anonim» deyish — noto‘g‘ri: boshqa ishtirokchilar va tadqiqotchi sizni ko‘rib turibdi. To‘g‘ri so‘z — «konfidensial». Respondentga <b>bajara olmaydigan va’dani</b> bermang.</p></div>
+
+  <h3>Identifikatorlar zinapoyasi</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 680 210" role="img" aria-label="Identifikator turlari">
+      <g font-family="Nunito, sans-serif" font-size="14">
+        <rect x="10" y="20" width="200" height="170" rx="16" fill="rgba(220,38,38,.12)" stroke="#DC2626" stroke-width="2"/>
+        <text x="110" y="48" text-anchor="middle" font-weight="700" fill="#DC2626">Bevosita identifikator</text>
+        <text x="110" y="80" text-anchor="middle" fill="currentColor">ism-familiya</text>
+        <text x="110" y="104" text-anchor="middle" fill="currentColor">telefon, email</text>
+        <text x="110" y="128" text-anchor="middle" fill="currentColor">pasport/JShShIR</text>
+        <text x="110" y="152" text-anchor="middle" fill="currentColor">Telegram @nik, yuz rasmi</text>
+        <text x="110" y="178" text-anchor="middle" font-size="12" fill="#DC2626">→ olib tashlanadi yoki kodlanadi</text>
+        <rect x="240" y="20" width="200" height="170" rx="16" fill="rgba(180,83,9,.12)" stroke="#B45309" stroke-width="2"/>
+        <text x="340" y="48" text-anchor="middle" font-weight="700" fill="#B45309">Kvazi-identifikator</text>
+        <text x="340" y="80" text-anchor="middle" fill="currentColor">aniq yosh, jins</text>
+        <text x="340" y="104" text-anchor="middle" fill="currentColor">tuman, mahalla</text>
+        <text x="340" y="128" text-anchor="middle" fill="currentColor">fakultet, guruh, kasb</text>
+        <text x="340" y="152" text-anchor="middle" fill="currentColor">noyob voqea (sportchi)</text>
+        <text x="340" y="178" text-anchor="middle" font-size="12" fill="#B45309">→ umumlashtiriladi</text>
+        <rect x="470" y="20" width="200" height="170" rx="16" fill="rgba(5,150,105,.12)" stroke="#059669" stroke-width="2"/>
+        <text x="570" y="48" text-anchor="middle" font-weight="700" fill="#059669">Tadqiqot belgilari</text>
+        <text x="570" y="80" text-anchor="middle" fill="currentColor">fikr, baho, munosabat</text>
+        <text x="570" y="104" text-anchor="middle" fill="currentColor">xarajatlar, odatlar</text>
+        <text x="570" y="128" text-anchor="middle" fill="currentColor">nozik javoblar</text>
+        <text x="570" y="152" text-anchor="middle" fill="currentColor">(tahlil maqsadi)</text>
+        <text x="570" y="178" text-anchor="middle" font-size="12" fill="#059669">→ himoyalangan holda tahlil</text>
+      </g>
+    </svg>
+    <figcaption><b>16.1-rasm.</b> Ma’lumotlar tarkibidagi uch qatlam: bevosita identifikatorlar, kvazi-identifikatorlar va tadqiqot belgilari</figcaption>
+  </figure>
+  <p>Kvazi-identifikatorlar xavfi ilmiy tadqiqotlarda ham ko‘rsatilgan: AQShda informatika olimi Latanya Sweeney pochta indeksi, tug‘ilgan sana va jins birikmasi aholining katta qismini noyob tarzda aniqlab qo‘yishini ko‘rsatgan. Sotsiologik so‘rovnomada «tuman + yosh + fakultet» xuddi shunday ishlaydi — ayniqsa kichik guruhlarda.</p>
+
+  <h3>Maxfiylikni ta’minlashning 6 ta tamoyili</h3>
+  <div class="num-list-wrap">
+  <ol class="num-list">
+    <li><b>Minimallashtirish.</b> Faqat tadqiqot vazifasi uchun zarur ma’lumot yig‘iladi. Aniq tug‘ilgan sana o‘rniga — yosh oralig‘i.</li>
+    <li><b>Maqsadga bog‘liqlik.</b> Kurs ishi uchun yig‘ilgan ma’lumot keyin boshqa maqsadda (masalan, reklama yoki dekanatga hisobot uchun) ishlatilmaydi.</li>
+    <li><b>Psevdonimlashtirish.</b> Ismlar R01, R02… kodlari bilan almashtiriladi; «kod — ism» kalit jadvali alohida, parolli joyda saqlanadi.</li>
+    <li><b>Umumlashtirish (generalizatsiya).</b> 19 yosh → «18–22»; Xo‘jaobod tumani → «Andijon viloyati»; aniq daromad → daromad guruhi.</li>
+    <li><b>Kichik katakchalarni yashirish</b> (small cell suppression). Jadvalda 3 (ba’zi tashkilotlarda 5) dan kam kishi bo‘lgan katakchalar ko‘rsatilmaydi yoki birlashtiriladi.</li>
+    <li><b>Iqtiboslarni himoyalash.</b> Intervyudan iqtibos keltirilganda noyob tafsilotlar (ish joyi, mahalla nomi, voqea sanasi) olib tashlanadi; ism o‘rniga «Respondent 7, ayol, 20–25 yosh».</li>
+  </ol>
+  </div>
+
+  <div class="callout tip"><span class="ct">Qonun nima deydi?</span><p>O‘zbekistonda 2019-yilda qabul qilingan <b>«Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonun</b> shaxsga doir ma’lumotlarga ishlov berishni subyektning roziligi va qonunda belgilangan asoslar bilan bog‘laydi. Yevropa Ittifoqining <b>GDPR</b> reglamentida esa psevdonimlashtirilgan ma’lumot hali ham shaxsiy ma’lumot hisoblanadi, to‘liq anonimlashtirilgani esa — yo‘q. Aniq moddalarni <b>lex.uz</b> saytida tekshiring.</p></div>
+
+  <h3>Laboratoriya: respondentni «ko‘rinmas» qiling</h3>
+  <p>Quyida o‘nta talabaning so‘rovnoma javoblari. Oxirgi ustun — nozik savol: <i>«Oilangizda moliyaviy qiyinchilik bormi?»</i>. Har bir ustun uchun himoya usulini tanlang. Tizim jonli ravishda <b>k</b> qiymatini (eng kichik «egizaklar» guruhi hajmi) va ma’lumotning tahlil uchun <b>foydaliligini</b> hisoblaydi. Maqsad: <b>k ≥ 3</b> bo‘lsin, lekin foydalilik imkon qadar yuqori qolsin. Qizil qatorlar — noyob, ya’ni tanib olinishi mumkin bo‘lgan respondentlar.</p>
+
+  <div class="card" id="m16-an">
+    <style>
+      #m16-an .m16-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+      #m16-an .m16-ctl label{font-size:.82rem;color:var(--text-2);display:flex;flex-direction:column;gap:3px}
+      #m16-an select{padding:6px 8px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;font-size:.9rem}
+      #m16-an .m16-tw{overflow-x:auto}
+      #m16-an table{width:100%;border-collapse:collapse;font-size:.88rem}
+      #m16-an th,#m16-an td{border:1px solid var(--line);padding:5px 7px;text-align:left;white-space:nowrap}
+      #m16-an th{background:var(--surface-2)}
+      #m16-an tr.u td{background:rgba(220,38,38,.12)}
+      #m16-an tr.w td{background:rgba(217,119,6,.10)}
+      #m16-an .m16-m{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+      @media (max-width:600px){#m16-an .m16-m{grid-template-columns:1fr}}
+      #m16-an .m16-k{font:800 2rem var(--f-mono)}
+      #m16-an .m16-bar{height:12px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+      #m16-an .m16-bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+      #m16-an .m16-msg{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">🕶 Anonimlashtirish laboratoriyasi</h4>
+    <div class="m16-ctl"></div>
+    <div class="m16-tw"><table><thead><tr><th>#</th><th>Ism</th><th>Yosh</th><th>Jins</th><th>Hudud</th><th>Yo‘nalish</th><th>Moliyaviy qiyinchilik</th></tr></thead><tbody class="m16-tb"></tbody></table></div>
+    <div class="m16-m">
+      <div><div style="color:var(--text-2)">k-anonimlik (eng kichik guruh)</div><div class="m16-k">k = 1</div><div class="m16-risk"></div></div>
+      <div><div style="color:var(--text-2)">Tahlil uchun foydalilik</div><div class="m16-bar"><i style="width:100%"></i></div><div class="m16-ut" style="margin-top:4px;font-family:var(--f-mono)"></div></div>
+    </div>
+    <div class="m16-msg"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm m16-rs" type="button">↺ Boshidan</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m16-an'); if(!w) return;
+    var D=[
+      ['Dilnoza Karimova',19,'Ayol','Andijon sh.','Sotsiologiya','Yo‘q'],
+      ['Javohir Tursunov',18,'Erkak','Asaka tumani','Sotsiologiya','Yo‘q'],
+      ['Madina Yo‘ldosheva',20,'Ayol','Andijon sh.','Psixologiya','Ha'],
+      ['Sardor Aliyev',19,'Erkak','Andijon sh.','Sotsiologiya','Yo‘q'],
+      ['Nilufar Ergasheva',18,'Ayol','Xo‘jaobod tumani','Sotsiologiya','Ha'],
+      ['Bekzod Rahimov',21,'Erkak','Asaka tumani','Psixologiya','Yo‘q'],
+      ['Shahnoza Qodirova',19,'Ayol','Andijon sh.','Sotsiologiya','Yo‘q'],
+      ['Otabek Mirzayev',24,'Erkak','Xo‘jaobod tumani','Sotsiologiya','Ha'],
+      ['Gulnoza Hasanova',20,'Ayol','Asaka tumani','Psixologiya','Yo‘q'],
+      ['Jasur Nazarov',18,'Erkak','Andijon sh.','Psixologiya','Ha']
+    ];
+    var C=[
+      {n:'Ism',o:[['ochiq',3],['kod (R01…)',1],['o‘chirish',0]]},
+      {n:'Yosh',o:[['aniq',3],['5 yillik oraliq',2],['10 yillik oraliq',1],['o‘chirish',0]]},
+      {n:'Jins',o:[['ochiq',2],['o‘chirish',0]]},
+      {n:'Hudud',o:[['aniq tuman',2],['viloyat',1],['o‘chirish',0]]},
+      {n:'Yo‘nalish',o:[['ochiq',2],['o‘chirish',0]]}
+    ];
+    var ctl=w.querySelector('.m16-ctl'), sel=[];
+    C.forEach(function(c,i){
+      var lb=document.createElement('label'); lb.textContent=c.n;
+      var s=document.createElement('select'); c.o.forEach(function(o,j){ var op=document.createElement('option'); op.value=j; op.textContent=o[0]; s.appendChild(op); });
+      s.addEventListener('change',upd); lb.appendChild(s); ctl.appendChild(lb); sel.push(s);
+    });
+    function v(r,i){
+      var c=+sel[0].value, y=+sel[1].value, g=+sel[2].value, h=+sel[3].value, f=+sel[4].value;
+      if(i===0) return c===0?r[0]:c===1?'R'+(D.indexOf(r)+1<10?'0':'')+(D.indexOf(r)+1):'—';
+      if(i===1){ var a=r[1]; return y===0?String(a):y===1?(a<=22?'18–22':'23–27'):y===2?'18–27':'—'; }
+      if(i===2) return g===0?r[2]:'—';
+      if(i===3) return h===0?r[3]:h===1?'Andijon vil.':'—';
+      if(i===4) return f===0?r[4]:'—';
+    }
+    function upd(){
+      var keys=D.map(function(r){ return [1,2,3,4].map(function(i){ return v(r,i); }).join('|'); });
+      var cnt={}; keys.forEach(function(k){ cnt[k]=(cnt[k]||0)+1; });
+      var nameOpen=+sel[0].value===0;
+      var k=nameOpen?1:Math.min.apply(null,keys.map(function(x){return cnt[x];}));
+      var h=''; D.forEach(function(r,j){
+        var g=nameOpen?1:cnt[keys[j]];
+        h+='<tr class="'+(g===1?'u':g===2?'w':'')+'"><td>'+(j+1)+'</td>'+[0,1,2,3,4].map(function(i){return '<td>'+v(r,i)+'</td>';}).join('')+'<td>'+r[5]+'</td></tr>';
+      });
+      w.querySelector('.m16-tb').innerHTML=h;
+      var ut=0, mx=0; C.forEach(function(c,i){ if(i===0) return; ut+=c.o[+sel[i].value][1]; mx+=c.o[0][1]; });
+      var p=Math.round(ut/mx*100);
+      w.querySelector('.m16-k').textContent='k = '+k;
+      w.querySelector('.m16-k').style.color=k>=3?'var(--ok)':k===2?'var(--warn)':'var(--bad)';
+      w.querySelector('.m16-risk').textContent=k>=3?'Tanib olish xavfi past ✅':k===2?'O‘rtacha xavf: «ikkidan biri» ham ko‘p narsani oshkor qiladi':'Yuqori xavf: kamida bitta respondent noyob!';
+      w.querySelector('.m16-bar i').style.width=p+'%';
+      w.querySelector('.m16-ut').textContent=p+'% (ism hisobga olinmaydi — u tahlil uchun kerak emas)';
+      var m;
+      if(nameOpen) m='❌ Ism ochiq turibdi — bu bevosita identifikator. Hech qanday hisobotda bo‘lmasligi kerak.';
+      else if(k===1) m='⚠ Hali ham noyob qatorlar bor (qizil). Masalan, 24 yoshli Xo‘jaobodlik erkak — guruhda yagona. Yoshni oraliqqa yoki hududni viloyatga umumlashtirib ko‘ring.';
+      else if(k===2) m='🟡 Yaxshi, lekin «ikkita egizak» kam: bittasi o‘zini tanisa, ikkinchisini ham taxmin qiladi. k ≥ 3 ga erishing.';
+      else if(p>=50) m='🏆 Ajoyib! k = '+k+' va foydalilik '+p+'%. Siz maxfiylik va ilmiy qiymat o‘rtasidagi muvozanatni topdingiz. '+(+sel[0].value===1?'Kod (psevdonim) qoldirgan bo‘lsangiz, kalit jadvalni alohida qulflang. ':'')+'+50 XP';
+      else m='✅ Xavfsiz (k = '+k+'), lekin juda ko‘p ma’lumot yo‘qotildi ('+p+'%). Endi biror ustunni qaytarib, k ≥ 3 saqlanadimi — tekshirib ko‘ring.';
+      w.querySelector('.m16-msg').textContent=m;
+    }
+    w.querySelector('.m16-rs').addEventListener('click',function(){ sel.forEach(function(s){ s.value=0; }); upd(); });
+    upd();
+  })();
+  </script>
+  <div class="callout note"><span class="ct">Xulosa laboratoriyadan</span><p>Maxfiylik va foydalilik o‘rtasida doim <b>muvozanat</b> bor: hammasini o‘chirsangiz, xavf nolga tushadi, lekin tahlil qiladigan narsa qolmaydi. Yaxshi tadqiqotchi tadqiqot savoliga kerakli belgilarni saqlab, qolganini umumlashtiradi. Masalan, «yo‘nalishlar bo‘yicha farq» o‘rganilayotgan bo‘lsa, yo‘nalishni qoldirib, jins yoki hududni umumlashtirish mumkin.</p></div>
+
+  <h3>Kichik katakchalarni yashirish: amaliy misol</h3>
+  <p>Fakultet bo‘yicha hisobotda «Moliyaviy qiyinchilik bor» deganlar soni quyidagicha chiqdi. Qaysi katak xavfli?</p>
+  <div class="table-wrap"><div class="cap">16.3-jadval. Kichik katakchalarni yashirishdan oldin va keyin</div>
+  <table><thead><tr><th>Yo‘nalish / kurs</th><th>Oldin</th><th>Keyin (qoida: 3 dan kam — yashiriladi)</th></tr></thead><tbody>
+    <tr><td>Sotsiologiya, 1-kurs</td><td>14</td><td>14</td></tr>
+    <tr><td>Sotsiologiya, 2-kurs</td><td>9</td><td>9</td></tr>
+    <tr><td>Psixologiya, 4-kurs (sirtqi)</td><td>1</td><td>&lt;3 (yoki «Boshqa guruhlar» bilan birlashtiriladi)</td></tr>
+    <tr><td>Ijtimoiy ish, 3-kurs</td><td>2</td><td>&lt;3</td></tr>
+  </tbody></table></div>
+  <p>«1» raqami ko‘rsatilsa, kursdoshlar o‘sha yagona talabani topishi qiyin emas. Ammo ehtiyot bo‘ling: agar jami son va boshqa kataklar berilgan bo‘lsa, yashirilgan qiymatni <b>ayirish yo‘li bilan</b> topish mumkin. Shuning uchun ba’zan ikkinchi katakni ham yashirish (ikkilamchi yashirish) kerak bo‘ladi.</p>
+
+  <div class="w-trials" data-title="Bashorat qiling: ma’lumot himoyalanganmi?"><script type="application/json">
+  [{"t":"Kodlangan jadval","task":"<p>Talaba ismlarni R01…R40 kodlari bilan almashtirdi va «kod — ism» jadvalini o‘sha papkadagi <code>kalit.xlsx</code> faylida qoldirdi. Papka butun guruhga ochiq.</p>","predict":{"q":"Respondentlar himoyalanganmi?","o":["Ha, endi ma’lumot anonim","Yo‘q — kalit bilan birga turgan psevdonim himoya bermaydi","Faqat Excel fayli bo‘lgani uchun xavfsiz"],"a":1},"result":"Himoyalanmagan","why":"Psevdonimlashtirish kalit jadval <b>alohida va cheklangan</b> joyda saqlansagina foyda beradi. Bu yerda papkaga kirgan har kim kodni ismga aylantira oladi."},
+   {"t":"Google Forms sozlamasi","task":"<p>So‘rovnoma matnida «anonim» deb yozilgan, lekin Google Forms’da «Email manzillarini yig‘ish» yoqilgan.</p>","predict":{"q":"Bu so‘rovnoma anonimmi?","o":["Ha, chunki matnda shunday yozilgan","Yo‘q — tizim email manzillarni yozib olmoqda","Faqat tadqiqotchi uchun anonim"],"a":1},"result":"Anonim emas","why":"Va’da bilan texnik sozlama mos bo‘lishi shart. Email yig‘ilayotgan bo‘lsa, respondentga «konfidensial» deyish va email nima uchun kerakligini tushuntirish lozim — yoki sozlamani o‘chirish."},
+   {"t":"Intervyudan iqtibos","task":"<p>Kurs ishida: «Respondent 5 (Andijon shahridagi yagona ayol taksi haydovchisi, 31 yosh): “Mijozlar meni masxara qilishadi”».</p>","predict":{"q":"Iqtibos etik jihatdan to‘g‘rimi?","o":["Ha, ism yozilmagan","Yo‘q — «yagona ayol taksi haydovchisi» uni aniqlab qo‘yadi","Ha, chunki shahar katta"],"a":1},"result":"Noto‘g‘ri","why":"Noyob tavsif — kuchli kvazi-identifikator. «Respondent 5, ayol, 30–35 yosh, transport sohasi xodimi» deb umumlashtirish kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Halollik va mualliflik" data-sub="16.3-mavzu">
+  <h2>Raqamli ma’lumotlardan foydalanishda akademik halollik, mualliflik huquqi va etik cheklovlarga rioya qilish masalalari</h2>
+  <p class="lead-p">Internetda hamma narsa «bir bosishda» nusxalanadi: maqola, diagramma, Telegram kanal posti, birovning so‘rovnoma natijalari. Ammo «topish oson» degani «olish mumkin» degani emas. Bu bo‘limda uch savolga javob beramiz: <b>boshqalarning ishidan qanday halol foydalanish</b>, <b>nimani qonun himoya qiladi</b> va <b>«ochiq» ma’lumotning ham chegarasi bor</b>.</p>
+
+  <h3>Akademik halollik: nima uning buzilishi hisoblanadi?</h3>
+  <div class="table-wrap"><div class="cap">16.4-jadval. Akademik halollikni buzishning asosiy turlari</div>
+  <table><thead><tr><th>Turi</th><th>Misol</th><th>Nega xavfli</th></tr></thead><tbody>
+    <tr><td><b>To‘g‘ridan-to‘g‘ri plagiat</b></td><td>ZiyoNET’dagi referatdan 3 sahifani o‘zgartirmasdan ko‘chirish</td><td>Boshqaning mehnatini o‘zlashtirish</td></tr>
+    <tr><td><b>Parafraz-plagiat</b> («mozaika»)</td><td>So‘zlarni sinonimga almashtirib, manbani ko‘rsatmaslik</td><td>G‘oya baribir boshqaniki</td></tr>
+    <tr><td><b>O‘z-o‘zini plagiat qilish</b></td><td>O‘tgan semestrdagi kurs ishini yangi topshiriq sifatida qayta topshirish</td><td>O‘qituvchini chalg‘itish, bir ish uchun ikki baho</td></tr>
+    <tr><td><b>Ma’lumotni to‘qish</b> (fabrication)</td><td>So‘rovnoma 23 kishi to‘ldirgan, hisobotda «150 respondent» deb yozish</td><td>Ilmiy firibgarlik — eng og‘ir buzilish</td></tr>
+    <tr><td><b>Ma’lumotni soxtalashtirish</b> (falsification)</td><td>«Noqulay» javoblarni o‘chirib, kerakli foizni chiqarish</td><td>Jamiyat noto‘g‘ri xulosaga keladi</td></tr>
+    <tr><td><b>Manbasiz SI matni</b></td><td>Sun’iy intellekt yozgan matnni o‘zingizniki sifatida topshirish</td><td>Muallifni yashirish; SI xatolari ham tekshirilmaydi</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Sotsiologga xos xavf</span><p>Sotsiologiyada eng og‘ir qoidabuzarlik — <b>respondentlarni o‘ylab topish</b>. Talaba «vaqtim yetmadi» deb 50 ta anketani o‘zi to‘ldirsa, bu shunchaki «baho uchun hiyla» emas: bunday «natija» kimningdir qaroriga (masalan, yotoqxona siyosatiga) asos bo‘lishi mumkin. To‘g‘ri yo‘l — haqiqiy respondentlar sonini halol yozish va cheklovni ko‘rsatish: «Tanlanma kichik (n = 23), natijalar dastlabki xarakterga ega».</p></div>
+
+  <h3>Iqtibos, havola va parafraz</h3>
+  <p>Boshqa muallif fikridan foydalanish — mutlaqo normal, ilm shunday rivojlanadi. Muhimi — <b>manbani ko‘rsatish</b>. Sotsiologiyada ko‘p qo‘llanadigan uslublardan biri — <b>APA</b> (American Psychological Association) uslubi: matn ichida (Muallif, yil), oxirida to‘liq ro‘yxat.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">Matn ichida</h4><p style="margin:0">Raqamli tengsizlik nafaqat internetga kirish, balki undan foydalanish ko‘nikmalari bilan ham bog‘liq (Sadikova, 2023).</p><p style="margin:.4rem 0 0;color:var(--text-2)">To‘g‘ridan-to‘g‘ri iqtibos bo‘lsa — qo‘shtirnoq va sahifa: (Sadikova, 2023, 45-b.).</p></div>
+    <div class="card"><h4 style="margin-top:0">Adabiyotlar ro‘yxatida</h4><p style="margin:0">Sadikova, F. S. (2023). <i>Raqamli axborot texnologiyalari: o‘quv qo‘llanma</i>. Buxoro: Sadriddin Salim Buxoriy.</p><p style="margin:.4rem 0 0;color:var(--text-2)">Veb-manba uchun: muallif/tashkilot, yil, sarlavha, URL va murojaat sanasi.</p></div>
+  </div>
+
+  <h3>Mualliflik huquqi: nima himoyalanadi?</h3>
+  <p>O‘zbekistonda bu sohani <b>«Mualliflik huquqi va turdosh huquqlar to‘g‘risida»gi Qonun</b> tartibga soladi. Umumiy qoida: asar (matn, rasm, foto, diagramma dizayni, video, musiqa, dastur kodi) yaratilgan paytdan boshlab himoyalanadi — ro‘yxatdan o‘tkazish shart emas. Shu bilan birga, <b>faktlar va g‘oyalar</b> o‘z-o‘zidan himoyalanmaydi, ularning <b>ifoda shakli</b> himoyalanadi. Ko‘plab mamlakatlar qonunchiligida ta’lim va ilmiy maqsadda manbasi ko‘rsatilgan holda, asoslangan hajmda iqtibos keltirishga ruxsat beriladi.</p>
+  <div class="table-wrap"><div class="cap">16.5-jadval. Sotsiolog uchun amaliy qo‘llanma</div>
+  <table><thead><tr><th>Nima qilmoqchisiz?</th><th>Mumkinmi?</th><th>Shart</th></tr></thead><tbody>
+    <tr><td>Statistika agentligining jadvalidagi raqamlardan foydalanish</td><td>✅ Ha</td><td>Manba va sana ko‘rsatiladi</td></tr>
+    <tr><td>Xorijiy maqoladan 2–3 gaplik iqtibos keltirish</td><td>✅ Ha</td><td>Qo‘shtirnoq + havola</td></tr>
+    <tr><td>Kitobning butun bobini taqdimotga ko‘chirish</td><td>❌ Yo‘q</td><td>Qisqa xulosa qilib, havola bering</td></tr>
+    <tr><td>Google’dan topilgan fotoni kurs ishi muqovasiga qo‘yish</td><td>⚠ Litsenziyaga bog‘liq</td><td>CC litsenziyali yoki o‘zingiz olgan rasm ishlating</td></tr>
+    <tr><td>Boshqa talabaning so‘rovnoma natijalarini o‘zingizniki deb ko‘rsatish</td><td>❌ Yo‘q</td><td>Ruxsat olib, «Manba: …» deb yozish mumkin</td></tr>
+  </tbody></table></div>
+
+  <h3>Creative Commons: litsenziya «konstruktori»</h3>
+  <p>Creative Commons — muallif «qaysi shartlarda foydalanish mumkin»ligini oldindan aytib qo‘yadigan ochiq litsenziyalar. Ular to‘rt «g‘isht»dan yig‘iladi:</p>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">BY</div><h4>Attribution — muallifni ko‘rsatish</h4><p>Barcha CC litsenziyalarida (CC0 dan tashqari) majburiy.</p></div>
+    <div class="feature"><div class="ic">SA</div><h4>ShareAlike — xuddi shunday tarqatish</h4><p>O‘zgartirilgan asar ham shu litsenziya bilan tarqatiladi.</p></div>
+    <div class="feature"><div class="ic">NC</div><h4>NonCommercial — notijorat</h4><p>Pul ishlash maqsadida foydalanish mumkin emas.</p></div>
+    <div class="feature"><div class="ic">ND</div><h4>NoDerivatives — o‘zgartirmaslik</h4><p>Faqat asl holida tarqatish mumkin (kesish, tarjima, qayta chizish — yo‘q).</p></div>
+  </div>
+  <p><b>CC0</b> — muallif barcha huquqlardan iloji boricha voz kechgan, «jamoat mulki»ga yaqin holat. Vikipediya matnlari asosan CC BY-SA litsenziyasida.</p>
+  <div class="w-match" data-title="Litsenziya va unga mos holat"><script type="application/json">
+  [["CC BY","Istalgan maqsadda o‘zgartirib ishlatish mumkin, faqat muallifni ko‘rsating"],["CC BY-SA","O‘zgartirilgan diagrammangiz ham shu litsenziyada tarqatilishi kerak"],["CC BY-NC","Kurs ishida mumkin, pullik kitobchada — yo‘q"],["CC BY-ND","Rasmni qirqish yoki ustiga yozish mumkin emas"],["CC0","Hech qanday shartsiz foydalanish mumkin (havola — odob uchun)"]]
+  </script></div>
+
+  <h3>«Ochiq» degani «hamma narsaga ruxsat» emas</h3>
+  <p>Ijtimoiy tarmoqlar sotsiolog uchun oltin kon: jamoatchilik fikri, munozaralar, til, qadriyatlar. Ammo ochiq profildagi post muallifi u <b>tadqiqot obyektiga aylanishini</b> kutmagan bo‘lishi mumkin. Shuning uchun etik cheklovlar:</p>
+  <ul class="checklist">
+    <li>Platforma qoidalari (foydalanish shartlari) ma’lumotni avtomatik yig‘ishga ruxsat beradimi — tekshiring.</li>
+    <li>Yopiq guruhlar, shaxsiy chatlar, «faqat do‘stlar uchun» postlar — ruxsatsiz tadqiqot materiali emas.</li>
+    <li>Iqtibos keltirilgan post qidiruvda topilmasligi uchun matnni biroz parafraz qiling (ayniqsa nozik mavzularda).</li>
+    <li>Nik, avatar, profil havolasini hisobotga qo‘ymang; kerak bo‘lsa — «Foydalanuvchi A».</li>
+    <li>Jamoat arboblari (deputat, rasmiy kanal) va oddiy fuqarolarga turlicha yondashing: oddiy odam maxfiyligi kuchliroq himoyalanadi.</li>
+    <li>Yig‘ilgan ma’lumotni faqat e’lon qilingan maqsadda ishlating va muddati tugagach o‘chiring.</li>
+  </ul>
+
+  <p>Endi bilimlaringizni haqiqiy vaziyatlarda sinab ko‘ring. Har bir vaziyatda uchta yo‘l bor — qaysi biri etik jihatdan eng to‘g‘ri?</p>
+
+  <div class="card" id="m16-dl">
+    <style>
+      #m16-dl .m16-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+      #m16-dl .m16-pr{font:600 .85rem var(--f-mono);color:var(--text-2)}
+      #m16-dl .m16-card{margin-top:10px;padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--surface-2)}
+      #m16-dl .m16-card h5{margin:0 0 6px;font-size:1.02rem}
+      #m16-dl .m16-ch{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+      #m16-dl .m16-ch button{text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;cursor:pointer}
+      #m16-dl .m16-ch button:hover:not(:disabled){border-color:var(--accent)}
+      #m16-dl .m16-ch button.g{border-color:var(--ok);background:rgba(5,150,105,.10)}
+      #m16-dl .m16-ch button.m{border-color:var(--warn);background:rgba(217,119,6,.10)}
+      #m16-dl .m16-ch button.b{border-color:var(--bad);background:rgba(220,38,38,.10)}
+      #m16-dl .m16-ex{margin-top:10px;font-size:.93rem}
+      #m16-dl .m16-meter{display:flex;gap:4px;margin-top:6px}
+      #m16-dl .m16-meter i{flex:1;height:8px;border-radius:4px;background:var(--surface-2);border:1px solid var(--line)}
+      #m16-dl .m16-meter i.g{background:var(--ok)}#m16-dl .m16-meter i.m{background:var(--warn)}#m16-dl .m16-meter i.b{background:var(--bad)}
+    </style>
+    <div class="m16-top"><h4 style="margin:0">⚖️ Etik dilemma: tadqiqotchi qarori</h4><span class="m16-pr"></span></div>
+    <div class="m16-meter"></div>
+    <div class="m16-card"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m16-nx" type="button" disabled>Keyingi vaziyat →</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m16-dl'); if(!w) return;
+    var S=[
+      {t:'Telegram guruhidagi skrinshotlar',d:'Siz «Talabalar va ijara» mavzusini o‘rganyapsiz. 2000 a’zoli yopiq Telegram guruhida ijarachilar uy egalaridan shikoyat qilishmoqda. Postlar juda qiziqarli.',
+       c:[['Skrinshotlarni nik va avatarlari bilan kurs ishiga qo‘yaman — baribir guruhda 2000 kishi bor.','b','Yopiq guruh — ommaviy maydon emas. Odamlar shikoyatlari ismlari bilan tadqiqotda chiqishini kutmagan; uy egasi bilan nizo kuchayishi mumkin.'],
+          ['Guruh adminidan ruxsat so‘rayman, a’zolarni xabardor qilaman, iqtiboslarni anonimlashtirib, parafraz qilaman.','g','To‘g‘ri: ruxsat, xabardorlik va anonimlashtirish — uchala talab bajarildi.'],
+          ['Faqat niklarni o‘chirib, matnni so‘zma-so‘z qoldiraman.','m','Yarim yechim: so‘zma-so‘z matn qidiruv orqali yoki guruh a’zolari tomonidan osongina taniladi, ruxsat ham olinmagan.']]},
+      {t:'Kam respondent',d:'Muddat ertaga. So‘rovnomani faqat 18 kishi to‘ldirdi, rahbar «kamida 50 ta bo‘lsin» degan edi.',
+       c:[['Qolgan 32 ta javobni o‘zim to‘ldiraman — natija baribir shunga o‘xshash chiqadi.','b','Bu — ma’lumotni to‘qish (fabrication), akademik halollikning eng og‘ir buzilishi.'],
+          ['18 ta javob bilan tahlil qilaman, cheklovni ochiq yozaman va rahbardan muddatni uzaytirishni so‘rayman.','g','Halol yo‘l: kichik tanlanma — xato emas, uni yashirish xato.'],
+          ['Do‘stlarimdan har biri 2–3 marta to‘ldirishini so‘rayman.','b','Takroriy javoblar natijani buzadi — bu ham soxtalashtirish.']]},
+      {t:'Dekanat so‘rovi',d:'Siz yotoqxona sharoitlari bo‘yicha konfidensial intervyular o‘tkazdingiz. TTJ mudiri «Kim shikoyat qildi? Ismlarini bering» deb so‘radi.',
+       c:[['Mudir — rahbar, ismlarni beraman.','b','Konfidensiallik va’dasi buziladi, respondentlar jazolanishi mumkin.'],
+          ['Ismlarni bermayman; muammolarni umumlashtirilgan, tanib bo‘lmaydigan holda hisobot qilib beraman.','g','Va’daga sodiqlik va muammoni hal qilishga yordam — ikkalasi ham saqlandi.'],
+          ['Ismlarni bermayman, lekin «3-qavatdagi 2 ta qiz» deb ishora qilaman.','b','Bu — bilvosita oshkor qilish: kvazi-identifikatorlar orqali shaxslar osongina aniqlanadi.']]},
+      {t:'Maktab o‘quvchilari',d:'Sizni o‘smirlarning ijtimoiy tarmoqlardan foydalanishi qiziqtiradi. 9-sinf o‘quvchilari o‘rtasida onlayn so‘rovnoma o‘tkazmoqchisiz.',
+       c:[['Havolani maktab chatiga tashlayman — o‘quvchilar o‘zlari to‘ldirishadi.','b','Voyaga yetmaganlar — zaif guruh: ota-ona roziligi va maktab ruxsatisiz o‘tkazib bo‘lmaydi.'],
+          ['Maktab ma’muriyati ruxsati, ota-onalar roziligi va o‘quvchilarning o‘z roziligini olaman, savollarni ilmiy rahbar bilan ko‘rib chiqaman.','g','To‘g‘ri: zaif guruh uchun kuchaytirilgan himoya.'],
+          ['Faqat sinf rahbarining og‘zaki ruxsatini olaman.','m','Yetarli emas: ota-ona roziligi va yozma kelishuv kerak.']]},
+      {t:'Chiroyli diagramma',d:'Taqdimot uchun xalqaro tashkilot saytidan zo‘r infografika topdingiz.',
+       c:[['Logotipini qirqib, o‘z slaydimga qo‘yaman.','b','Muallifni yashirish — plagiat, litsenziya ham buzilishi mumkin.'],
+          ['Litsenziyasini tekshiraman, ruxsat bo‘lsa manbasi bilan qo‘yaman; bo‘lmasa raqamlar asosida o‘z diagrammamni chizib, manbani ko‘rsataman.','g','Faktlar (raqamlar) himoyalanmaydi — o‘z diagrammangizni chizib, manbaga havola berish eng xavfsiz yo‘l.'],
+          ['Pastiga kichik qilib «internetdan» deb yozaman.','m','«Internetdan» — manba emas. Aniq tashkilot, sarlavha, yil va havola kerak.']]},
+      {t:'SI yordami',d:'Nazariy qismni yozishga vaqt yo‘q. Sun’iy intellekt chatbotidan 3 sahifalik matn so‘radingiz.',
+       c:[['Matnni o‘zimniki sifatida topshiraman.','b','Muallifni yashirish — akademik halollik buzilishi; bundan tashqari SI uydirma manbalar yozishi mumkin.'],
+          ['SI’dan reja va g‘oyalar uchun foydalanaman, matnni o‘zim yozaman, faktlarni manbalardan tekshiraman va SI’dan qanday foydalanganimni ko‘rsataman.','g','Shaffof va mas’uliyatli foydalanish. (Bu mavzu 18-ma’ruzada batafsil.)'],
+          ['Matnni sinonimlar bilan o‘zgartirib topshiraman.','b','Parafraz-plagiat: g‘oya va tuzilma baribir o‘zingizniki emas.']]}
+    ];
+    var i=0, res=[];
+    var card=w.querySelector('.m16-card'), nx=w.querySelector('.m16-nx'), mt=w.querySelector('.m16-meter');
+    function meter(){ var h=''; for(var j=0;j<S.length;j++) h+='<i class="'+(res[j]||'')+'"></i>'; mt.innerHTML=h; }
+    function show(){
+      meter(); w.querySelector('.m16-pr').textContent=(i+1)+' / '+S.length;
+      var s=S[i]; card.innerHTML='<h5>'+s.t+'</h5><p style="margin:0">'+s.d+'</p><div class="m16-ch"></div><div class="m16-ex"></div>';
+      var ch=card.querySelector('.m16-ch');
+      var ord=[0,1,2].sort(function(){return Math.random()-.5;});
+      ord.forEach(function(k){
+        var c=s.c[k], b=document.createElement('button'); b.type='button'; b.textContent=c[0];
+        b.addEventListener('click',function(){
+          card.querySelectorAll('.m16-ch button').forEach(function(x){ x.disabled=true; });
+          b.className=c[1]; res[i]=c[1]; meter();
+          card.querySelector('.m16-ex').innerHTML=(c[1]==='g'?'✅ <b>Etik qaror.</b> ':c[1]==='m'?'🟡 <b>Qisman to‘g‘ri.</b> ':'❌ <b>Etik xato.</b> ')+c[2];
+          nx.disabled=false; if(i===S.length-1) nx.textContent='Natijani ko‘rish';
+        });
+        ch.appendChild(b);
+      });
+      nx.disabled=true;
+    }
+    var done=false;
+    nx.addEventListener('click',function(){
+      if(done){ done=false; i=0; res=[]; nx.textContent='Keyingi vaziyat →'; show(); return; }
+      if(i<S.length-1){ i++; show(); return; }
+      var g=res.filter(function(x){return x==='g';}).length;
+      card.innerHTML='<h5>Yakun: '+g+' / '+S.length+' etik qaror</h5><p>'+(g===S.length?'🏆 Mukammal! Siz etika qo‘mitasiga a’zo bo‘lishga tayyorsiz. +50 XP':g>=4?'👍 Yaxshi natija. Xato qilgan vaziyatlaringizdagi izohlarni qayta o‘qing.':'📚 Respondentga hurmat, ixtiyoriylik va halollik tamoyillarini yana bir bor ko‘rib chiqing va qaytadan urinib ko‘ring.')+'</p>';
+      nx.textContent='↺ Qaytadan'; done=true; nx.disabled=false;
+    });
+    show();
+  })();
+  </script>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 16.3-mavzu"><script type="application/json">
+  [{"s":"Statistik raqamlar (faktlar) mualliflik huquqi bilan himoyalanmaydi, lekin manbasini ko‘rsatish akademik halollik talabi.","a":true,"e":"Faktlar himoyalanmaydi, ammo ularni kim, qachon to‘plaganini ko‘rsatish — ilmiy odob va tekshiriluvchanlik sharti."},
+   {"s":"Matnni sinonimlar bilan o‘zgartirsangiz, manbani ko‘rsatish shart emas.","a":false,"e":"Bu — parafraz-plagiat. G‘oya boshqaniki ekan, havola majburiy."},
+   {"s":"CC BY-ND litsenziyali rasmni qirqib, ustiga o‘z yozuvingizni qo‘shish mumkin.","a":false,"e":"ND — NoDerivatives: asarni o‘zgartirish taqiqlanadi."},
+   {"s":"Ochiq Instagram profilidagi postlarni tadqiqotda ishlatganda ham muallif maxfiyligini hisobga olish kerak.","a":true,"e":"«Ochiq» post muallifi tadqiqot obyekti bo‘lishni kutmagan bo‘lishi mumkin — anonimlashtirish va ehtiyotkorlik kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘ri yo‘l</th></tr></thead><tbody>
+    <tr><td>«Anonim» deb yozib, email yoki telefon yig‘ish</td><td>Respondentni aldash, ishonchni yo‘qotish</td><td>Sozlamalarni va’daga moslang yoki «konfidensial» deb yozing</td></tr>
+    <tr><td>Ism o‘chirildi — «demak, anonim»</td><td>Kvazi-identifikatorlar orqali tanib olish</td><td>Yosh, hudud, guruhni umumlashtiring; k ≥ 3 ni tekshiring</td></tr>
+    <tr><td>Kalit jadvalni ma’lumot bilan bir papkada saqlash</td><td>Psevdonimlashtirish ma’nosini yo‘qotadi</td><td>Kalitni alohida, parolli joyda saqlang</td></tr>
+    <tr><td>«Majburiy» yoki tahdidli so‘rovnoma</td><td>Rozilik haqiqiy emas, javoblar ham noxolis</td><td>Ixtiyoriylik va chiqish huquqini yozing</td></tr>
+    <tr><td>Hisobotda 1–2 kishilik kataklarni ko‘rsatish</td><td>Kichik guruh a’zolari oshkor bo‘ladi</td><td>Kichik katakchalarni yashiring yoki birlashtiring</td></tr>
+    <tr><td>«Manba: internet», «Google’dan olindi»</td><td>Tekshirib bo‘lmaydi, plagiatga yaqin</td><td>Muallif, yil, sarlavha, URL, murojaat sanasi</td></tr>
+    <tr><td>Respondentlarni «to‘ldirib qo‘yish»</td><td>Ilmiy firibgarlik</td><td>Haqiqiy n ni yozing, cheklovni ochiq ayting</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Etika tamoyillari: <b>shaxsga hurmat, zarar yetkazmaslik, adolat</b> + halollik va shaffoflik.</li>
+    <li>Xabardor rozilik: maqsad, kim, vaqt, ixtiyoriylik, chiqish huquqi, yig‘iladigan ma’lumot, maxfiylik, saqlash muddati.</li>
+    <li>Anonimlik — hech kim bilmaydi; konfidensiallik — tadqiqotchi biladi, lekin oshkor qilmaydi.</li>
+    <li>Psevdonim ≠ anonim: kalit jadval bor ekan, ma’lumot shaxsga oid.</li>
+    <li>Kvazi-identifikatorlarni umumlashtiring, k ≥ 3, kichik kataklarni yashiring.</li>
+    <li>Plagiat, to‘qish, soxtalashtirish — akademik halollikning asosiy buzilishlari; manba doim ko‘rsatiladi.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">🏛</span><b>my.gov.uz va OneID</b>Davlat xizmatlarida rozilik tugmasini bosganingizda ham xuddi shu tamoyil: qaysi ma’lumot, qaysi maqsadda ishlatilishini bilish huquqingiz bor.</div>
+    <div><span class="e">💳</span><b>Payme / Click</b>Ilova ruxsat so‘raganda (kontaktlar, joylashuv) — bu ham «rozilik». Keraksiz ruxsatni bermaslik — raqamli gigiyena.</div>
+    <div><span class="e">🎓</span><b>Kurs ishi</b>Antiplagiat tizimi faqat ko‘chirmani topadi; to‘qilgan respondentlarni esa faqat sizning vijdoningiz «tekshiradi».</div>
+  </div>
+  <div class="w-match" data-title="Holat va himoya usuli"><script type="application/json">
+  [["Hisobotda aniq yosh 19, 20, 24…","Yoshni oraliqlarga umumlashtirish"],["Intervyu yozuvidagi ism","Psevdonim (Respondent 7) bilan almashtirish"],["Jadvalda 1 kishilik katak","Kichik katakni yashirish yoki birlashtirish"],["Kod — ism jadvali","Alohida, parolli joyda saqlash"],["Keraksiz «tug‘ilgan sana» savoli","Ma’lumotlarni minimallashtirish — savolni o‘chirish"]]
+  </script></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Fokus-guruh ishtirokchilariga «bu suhbat to‘liq anonim» deb va’da berish to‘g‘ri.","a":false,"e":"Ishtirokchilar bir-birini ko‘radi — to‘g‘ri atama «konfidensial»."},
+   {"s":"k = 1 bo‘lsa, kamida bitta respondent noyob va tanib olinishi mumkin.","a":true,"e":"k — eng kichik «egizaklar» guruhining hajmi; 1 — yolg‘iz qator."},
+   {"s":"Xabardor rozilik matni qancha uzun va yuridik bo‘lsa, shuncha yaxshi.","a":false,"e":"Rozilik tushunarli bo‘lishi kerak; tushunilmagan matn «xabardor» rozilik bermaydi."},
+   {"s":"Kichik tanlanmani ochiq tan olish — ilmiy halollik belgisi.","a":true,"e":"Cheklovni yashirish emas, tushuntirish kerak."},
+   {"s":"Psevdonimlashtirilgan ma’lumot GDPR bo‘yicha hali ham shaxsiy ma’lumot hisoblanadi.","a":true,"e":"Kalit orqali shaxsga qaytarish mumkin bo‘lgani uchun."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="16-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Xabardor rozilikning uch asosiy sharti qaysi?","o":["Xabardorlik, ixtiyoriylik, layoqatlilik","Ism, familiya, imzo","Tezlik, qulaylik, bepullik","Anonimlik, shifrlash, zaxira nusxa"],"a":0,"e":"Respondent tushunadi, bosimsiz qaror qiladi va qaror qabul qilishga layoqatli."},
+   {"q":"Belmont hisobotidagi tamoyillar qaysilar?","o":["Shaxsga hurmat, foyda/zarar yetkazmaslik, adolat","Tezkorlik, aniqlik, tejamkorlik","Shaffoflik, raqobat, foyda","Maxfiylik, yaxlitlik, ochiqlik"],"a":0,"e":"1979-yilgi Belmont hisobotining uch tamoyili."},
+   {"q":"Tadqiqotchi respondent kimligini biladi, lekin hech kimga oshkor qilmaydi. Bu…","o":["Konfidensiallik","Anonimlik","Plagiat","Generalizatsiya"],"a":0,"e":"Anonimlikda tadqiqotchi ham bilmaydi."},
+   {"q":"Ismlarni R01, R02 kodlari bilan almashtirish qanday ataladi?","o":["Psevdonimlashtirish","To‘liq anonimlashtirish","Shifrlash","Minimallashtirish"],"a":0,"e":"Kalit jadval saqlanib qoladi — bu psevdonimlashtirish."},
+   {"q":"Quyidagilardan qaysi biri kvazi-identifikator?","o":["Tuman va aniq yosh","Telefon raqami","Pasport raqami","«Xizmat sifatini qanday baholaysiz?» savoliga javob"],"a":0,"e":"Yolg‘iz o‘zi emas, birgalikda aniqlab qo‘yadi."},
+   {"q":"k-anonimlikda k = 4 nimani bildiradi?","o":["Har bir respondent kamida yana 3 kishi bilan bir xil ko‘rinadi","Jadvalda 4 ta ustun bor","4 ta respondent tanib olingan","Ma’lumot 4 marta shifrlangan"],"a":0,"e":"Eng kichik guruh 4 kishidan iborat."},
+   {"q":"Talaba 20 ta haqiqiy javobga 30 ta o‘zi o‘ylab topgan anketani qo‘shdi. Bu…","o":["Ma’lumotni to‘qish (fabrication)","Parafraz","Iqtibos","Minimallashtirish"],"a":0,"e":"Mavjud bo‘lmagan ma’lumotni yaratish — eng og‘ir buzilish."},
+   {"q":"CC BY-NC litsenziyali rasmni qayerda ishlatish mumkin EMAS?","o":["Pullik reklama bukletida","Kurs ishi taqdimotida (muallif ko‘rsatilgan)","Bepul ilmiy blogda (muallif ko‘rsatilgan)","Seminar slaydida (muallif ko‘rsatilgan)"],"a":0,"e":"NC — notijorat foydalanish."},
+   {"q":"Hisobot jadvalida «Psixologiya, 4-kurs: 1 kishi» katagi bor. To‘g‘ri harakat?","o":["Katakni yashirish yoki boshqa guruh bilan birlashtirish","Ismini ham qo‘shib qo‘yish","Raqamni 5 ga o‘zgartirish","Jadvalni rangli qilish"],"a":0,"e":"Kichik katakchalarni yashirish — raqamni o‘zgartirish esa soxtalashtirish bo‘lardi."},
+   {"q":"Yopiq Telegram guruhidagi postlardan tadqiqotda foydalanish uchun eng to‘g‘ri yo‘l?","o":["Admin ruxsati, a’zolarni xabardor qilish va iqtiboslarni anonimlashtirish","Skrinshotlarni niklari bilan joylash","Postlarni o‘zimniki sifatida qayta yozish","Guruhga yashirincha qo‘shilib, hammasini yuklab olish"],"a":0,"e":"Ruxsat, xabardorlik, anonimlashtirish."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Raqamli tadqiqot etikasi nima va nega u an’anaviy tadqiqotdagidan ham muhimroq?</summary><p>Inson huquqlari va ilmiy halollikni ta’minlovchi me’yorlar. Raqamli ma’lumot oson nusxalanadi, boshqa ma’lumotlar bilan bog‘lanadi va uzoq saqlanadi — shuning uchun oshkor bo‘lish xavfi yuqori.</p></details>
+    <details class="qa"><summary>Belmont hisobotining uch tamoyilini sotsiologik misollar bilan tushuntiring.</summary><p>Shaxsga hurmat — rozilik va chiqish huquqi; zarar yetkazmaslik — nozik savollarni ehtiyotkorlik bilan berish, maxfiylik; adolat — faqat qulay guruhni emas, internetdan foydalanmaydiganlarni ham hisobga olish.</p></details>
+    <details class="qa"><summary>Onlayn so‘rovnomadagi rozilik matnida qaysi elementlar bo‘lishi shart?</summary><p>Maqsad, tadqiqotchi va aloqa, vaqt, ixtiyoriylik, chiqish va savolni o‘tkazish huquqi, yig‘iladigan ma’lumot, maxfiylik va foydalanish, saqlash joyi va muddati, nozik savollar haqida ogohlantirish, «Roziman/Rozi emasman» tanlovi.</p></details>
+    <details class="qa"><summary>Anonimlik va konfidensiallikning farqi nimada?</summary><p>Anonimlikda hech kim, hatto tadqiqotchi ham respondentni bilmaydi; konfidensiallikda tadqiqotchi biladi, lekin oshkor qilmaslik majburiyatini oladi.</p></details>
+    <details class="qa"><summary>Nega psevdonimlashtirilgan ma’lumot to‘liq anonim hisoblanmaydi?</summary><p>«Kod — ism» kalit jadvali mavjud ekan, ma’lumotni yana aniq shaxsga bog‘lash mumkin.</p></details>
+    <details class="qa"><summary>Kvazi-identifikatorlar va k-anonimlik qanday bog‘liq?</summary><p>k-anonimlik kvazi-identifikatorlar birikmasi bo‘yicha har bir respondent kamida k kishilik guruhda ekanini bildiradi. Umumlashtirish (yosh oraliqlari, viloyat) k ni oshiradi.</p></details>
+    <details class="qa"><summary>Kichik katakchalarni yashirish nima va unda qanday tuzoq bor?</summary><p>Kam sonli kishi bo‘lgan kataklarni ko‘rsatmaslik. Tuzoq: jami va boshqa kataklar orqali yashirilgan qiymatni ayirib topish mumkin — ikkilamchi yashirish kerak bo‘ladi.</p></details>
+    <details class="qa"><summary>Akademik halollikni buzishning qanday turlarini bilasiz?</summary><p>To‘g‘ridan-to‘g‘ri plagiat, parafraz-plagiat, o‘z-o‘zini plagiat qilish, ma’lumotni to‘qish, soxtalashtirish, SI matnini muallifni ko‘rsatmay topshirish.</p></details>
+    <details class="qa"><summary>Creative Commons litsenziyasining to‘rt elementini ayting.</summary><p>BY — muallifni ko‘rsatish, SA — shu litsenziyada tarqatish, NC — notijorat, ND — o‘zgartirmaslik. CC0 — huquqlardan voz kechish.</p></details>
+    <details class="qa"><summary>Ijtimoiy tarmoqdagi ochiq postlardan foydalanishda qanday etik cheklovlar bor?</summary><p>Platforma qoidalari, yopiq guruhlar uchun ruxsat, nik va avatarlarni ko‘rsatmaslik, nozik mavzularda iqtibosni parafraz qilish, oddiy fuqarolar maxfiyligini kuchliroq himoyalash, maqsadga bog‘liqlik.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Ilmiy axborot, akademik halollik va raqamli media savodxonligi»</b> (12 soat). Ushbu ma’ruza doirasida variantingiz bo‘yicha <b>etik paket</b> tayyorlang:</p>
+  <ol class="num-list">
+    <li>Variant mavzusida 8–10 savollik onlayn so‘rovnoma loyihasi (Google Forms yoki qog‘ozda) va unga <b>xabardor rozilik</b> matni.</li>
+    <li>Har bir savol nima uchun kerakligini ko‘rsatuvchi <b>minimallashtirish jadvali</b> («savol → tadqiqot vazifasi»); keraksiz savollarni o‘chirib, sababini yozing.</li>
+    <li><b>Maxfiylik rejasi</b>: anonimmi yoki konfidensialmi; qaysi kvazi-identifikatorlar qanday umumlashtiriladi; fayllar qayerda, qancha muddat saqlanadi.</li>
+    <li>Mavzu bo‘yicha 3 ta manbani APA uslubida rasmiylashtiring va bitta CC litsenziyali rasm toping (litsenziyasini ko‘rsating).</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Talabalarning ijara uy xarajatlari va o‘qish samaradorligi","Yotoqxona (TTJ) sharoitlaridan qoniqish darajasi","Talabalarning qo‘shimcha ish (part-time) bilan bandligi","Stipendiyaning talaba byudjetidagi o‘rni","Ijtimoiy tarmoqlarda o‘tkaziladigan vaqt va uyqu rejimi","Mahalladagi yoshlarning bo‘sh vaqtini o‘tkazish shakllari","Onlayn xaridlar (Uzum, Telegram do‘konlari) bo‘yicha yoshlar odatlari","Talabalar o‘rtasida kiberbulling holatlari (nozik mavzu!)","Oilada gender rollari haqidagi yoshlar qarashlari (nozik mavzu!)","Davlat interaktiv xizmatlari (my.gov.uz) dan foydalanish tajribasi","Jamoat transportidan foydalanish va qoniqish (Andijon shahri)","Yoshlarning mehnat migratsiyasiga munosabati"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Rozilik matni barcha majburiy elementlarni o‘z ichiga oladi, sodda tilda, bosimsiz</td><td>2</td></tr>
+    <tr><td>Minimallashtirish jadvali asoslangan, ortiqcha shaxsiy savollar yo‘q</td><td>1</td></tr>
+    <tr><td>Maxfiylik rejasi aniq (umumlashtirish, saqlash, muddat, kichik kataklar)</td><td>1</td></tr>
+    <tr><td>Manbalar APA uslubida to‘g‘ri, CC litsenziya to‘g‘ri ko‘rsatilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Etika — poydevor</b>Hurmat, zarar yetkazmaslik, adolat, halollik va shaffoflik har bir bosqichda.</div>
+    <div><b>Xabardor rozilik</b>Tushunarli, ixtiyoriy, chiqish huquqi bilan — «Majburiy!» so‘zi yo‘q.</div>
+    <div><b>Mas’uliyat zanjiri</b>Rejalash → rozilik → yig‘ish → saqlash → e’lon → o‘chirish.</div>
+    <div><b>Anonim ≠ konfidensial</b>Bajara oladigan va’dangizni bering, sozlamalarni va’daga moslang.</div>
+    <div><b>Ism o‘chirish yetmaydi</b>Kvazi-identifikatorlarni umumlashtiring, k ≥ 3, kichik kataklarni yashiring.</div>
+    <div><b>Psevdonim</b>Kalit jadval alohida qulf ostida — aks holda himoya yo‘q.</div>
+    <div><b>Akademik halollik</b>Manba doim ko‘rsatiladi; to‘qish va soxtalashtirish — ilmiy firibgarlik.</div>
+    <div><b>Mualliflik va CC</b>Faktlar erkin, ifoda himoyalangan; BY, SA, NC, ND shartlarini o‘qing.</div>
+  </div>
+</section>

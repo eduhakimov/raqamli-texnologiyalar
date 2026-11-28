@@ -1,0 +1,564 @@
+<!--meta
+{
+  "lead": "Ma’ruzada formulalar qanday tuzilishini ko‘rdingiz. Bugun — «qo‘l bilan ishlash» kuni. Qo‘lingizda <b>«Talabalar va ijtimoiy tarmoqlar»</b> so‘rovnomasining 12 ta anketasi bor. Siz uni sahifadagi Excel-simulyatorda hisoblab chiqasiz: haftalik va foizli ko‘rsatkichlar, o‘rtacha, mediana, guruhlar bo‘yicha sanash, «xavf guruhi»ni IF bilan ajratish va nihoyat — nazorat yig‘indilari bilan tekshirilgan xulosa jadvali. Har bir topshiriq <b>avtomatik tekshiriladi</b>.",
+  "goals": [
+    "sotsiologik ma’lumotlar bo‘yicha qo‘shish, ko‘paytirish, ulush va foiz formulalarini yozib, ularni barcha respondentlarga to‘ldira olasiz",
+    "SUM, AVERAGE, MEDIAN, MIN, MAX, COUNTIF, COUNTIFS, AVERAGEIF funksiyalari bilan umumiy va guruhlar bo‘yicha ko‘rsatkichlarni aniqlay olasiz",
+    "IF va AND yordamida respondentlarni toifalarga ajrata olasiz",
+    "foiz hisoblashda mutlaq havoladan to‘g‘ri foydalana olasiz",
+    "nazorat yig‘indisi va tekshiruv formulalari bilan natijalarning to‘g‘riligini isbotlay olasiz",
+    "hisob-kitob natijalarini ayol/erkak/jami kesimidagi umumlashtiruvchi jadvalga yig‘a olasiz"
+  ],
+  "z": "Hisobla, tekshir, umumlashtir",
+  "pyto": "Amaliyot qoidasi: har bir formulani yozgandan keyin uni <b>bitta respondent uchun qo‘lda</b> tekshirib ko‘ring. Masalan, 1-respondent kuniga 4 soat o‘tiradi — haftasiga 28 soat chiqishi kerak. Mos kelsa — pastga to‘ldiring."
+}
+-->
+<div class="hook"><b class="q">Kim haq: «yoshlar telefondan bosh ko‘tarmaydi» yoki «bu mubolag‘a»?</b><p>Har kuni bu haqda bahs eshitamiz. Sotsiolog esa bahslashmaydi — <b>hisoblaydi</b>. Talabalar kuniga o‘rtacha necha soat ijtimoiy tarmoqda? Ayollar va erkaklar o‘rtasida farq bormi? Ko‘p vaqt o‘tkazadiganlar hayotidan kamroq qoniqadimi? Bugun 12 ta anketa asosida shu savollarga Excel formulalari bilan javob topamiz. Formula to‘g‘ri bo‘lsa, ertaga 1200 ta anketaga ham xuddi shu formulalar ishlaydi.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"To‘ldirish markeri (fill handle)","d":"Tanlangan katakning pastki o‘ng burchagidagi kichik kvadrat. Uni pastga tortsangiz yoki ikki marta bossangiz, formula qolgan qatorlarga nusxalanadi."},
+   {"t":"Hosilaviy o‘zgaruvchi","d":"Xom ma’lumotdan formula bilan hisoblangan yangi ustun: haftalik soat (=E2*7), yosh guruhi (=IF(…))."},
+   {"t":"Ulush va foiz","d":"Ulush = qism / jami (0 dan 1 gacha). Foiz = ulush × 100. Excel’da ulushga «%» formatini berish ham mumkin."},
+   {"t":"Shartli funksiya","d":"Faqat shartga mos qatorlar bo‘yicha hisoblaydi: COUNTIF, COUNTIFS, AVERAGEIF, SUMIF."},
+   {"t":"Mutlaq havola ($)","d":"<code>$K$2</code> — nusxalanganda o‘zgarmaydigan havola. Foiz hisoblashda jami son shunday yoziladi."},
+   {"t":"Nazorat yig‘indisi","d":"Natija to‘g‘riligini tekshiruvchi hisob: guruhlar soni yig‘indisi = jami anketalar, foizlar yig‘indisi = 100."},
+   {"t":"Validatsiya formulasi","d":"Qiymat ruxsat etilgan oraliqda ekanini tekshiradi: <code>=IF(OR(F2&lt;1;F2&gt;5);\"XATO\";\"OK\")</code>."},
+   {"t":"Umumlashtiruvchi jadval","d":"Asosiy ko‘rsatkichlar guruhlar kesimida (ayol/erkak/jami) bir joyga yig‘ilgan kichik jadval — hisobotning «yuragi»."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">7.1-jadval. Bugungi amaliyotda kerak bo‘ladigan formulalar</div>
+  <table><thead><tr><th>Vazifa</th><th>Formula namunasi</th><th>Eslatma</th></tr></thead><tbody>
+    <tr><td>Ko‘paytirish (haftalik qiymat)</td><td><code>=E2*7</code></td><td>nisbiy havola — pastga to‘ldiriladi</td></tr>
+    <tr><td>Ulush/foiz</td><td><code>=E2/24*100</code></td><td>sutkaning necha foizi</td></tr>
+    <tr><td>Yig‘indi, o‘rtacha</td><td><code>=SUM(E2:E13)</code>, <code>=AVERAGE(E2:E13)</code></td><td>bo‘sh kataklar hisobga olinmaydi</td></tr>
+    <tr><td>Mediana, oraliq</td><td><code>=MEDIAN(F2:F13)</code>, <code>=MAX(C2:C13)-MIN(C2:C13)</code></td><td>tartibli shkalalar uchun mediana qulay</td></tr>
+    <tr><td>Guruh bo‘yicha sanash</td><td><code>=COUNTIF(B2:B13;"Ayol")</code></td><td>matn shart qo‘shtirnoqda</td></tr>
+    <tr><td>Ikki shart</td><td><code>=COUNTIFS(B2:B13;"Ayol";F2:F13;"&gt;=4")</code></td><td>diapazonlar bir xil o‘lchamda</td></tr>
+    <tr><td>Guruh o‘rtachasi</td><td><code>=AVERAGEIF(D2:D13;"Shahar";E2:E13)</code></td><td>shart ustuni ≠ o‘rtacha ustuni</td></tr>
+    <tr><td>Toifaga ajratish</td><td><code>=IF(AND(E2&gt;=5;F2&lt;=3);"Xavf";"")</code></td><td>"" — bo‘sh matn</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Simulyator bilan ishlash qoidalari</span><p>Katakni bosing → yuqoridagi <b>fx</b> satriga formula yozing → <b>Enter</b>. Formula yozayotganda boshqa katakni bossangiz, uning manzili formulaga qo‘shiladi (Shift + bosish — diapazon). «⬇ Pastga to‘ldirish» tanlangan katakdagi formulani 13-qatorgacha nusxalaydi. Kul rang kataklar — xom ma’lumot, ularni o‘zgartirib bo‘lmaydi. Argumentlar orasiga <code>;</code> yoki <code>,</code>, kasrga nuqta qo‘ying. Ruscha nomlar ham ishlaydi: <code>СУММ</code>, <code>СРЗНАЧ</code>, <code>СЧЁТЕСЛИ</code>, <code>ЕСЛИ</code>. Ishingiz shu brauzerda saqlanadi.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"<code>=AVERAGE(E2:E13)</code> va <code>=SUM(E2:E13)/12</code> 12 ta to‘liq javobda bir xil natija beradi.","a":true,"e":"O‘rtacha = yig‘indi / soni. Lekin bo‘sh katak bo‘lsa, AVERAGE uni hisobga olmaydi, /12 esa oladi — natija farq qiladi."},
+   {"s":"<code>=COUNTIF(B2:B13;\"ayol\")</code> «Ayol» deb yozilgan kataklarni ham sanaydi.","a":true,"e":"COUNTIF matnli shartda katta-kichik harfni farqlamaydi."},
+   {"s":"<code>=E2/E15</code> formulani pastga to‘ldirsangiz, maxraj har doim E15 bo‘lib qoladi.","a":false,"e":"Nisbiy havola suriladi: E16, E17… To‘g‘risi <code>=E2/$E$15</code>."},
+   {"s":"AVERAGEIF’da shart qo‘yilgan ustun va o‘rtachasi olinadigan ustun bir xil bo‘lishi shart.","a":false,"e":"Ular har xil bo‘lishi mumkin va odatda shunday: «Shahar» sharti D ustunda, o‘rtacha esa E ustundan."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish tartibi va ma’lumotlar" data-sub="7.1-mavzu">
+  <h2>Excel formulalari va funksiyalari yordamida sotsiologik hisob-kitoblarni bajarish</h2>
+  <p class="lead-p">Bugungi ish — kichik, lekin to‘liq tadqiqot sikli: <b>xom ma’lumot → hosilaviy o‘zgaruvchilar → statistik ko‘rsatkichlar → toifalash → tekshirish → xulosa jadvali</b>. Har bir bosqich keyingisiga «ma’lumot uzatadi».</p>
+  <figure class="fig">
+    <svg viewBox="0 0 700 120" role="img" aria-label="Amaliyot bosqichlari">
+      <g font-family="Nunito, sans-serif" font-size="13" text-anchor="middle">
+        <rect x="5" y="30" width="100" height="56" rx="12" fill="#E8F1FB" stroke="#2563EB"/><text x="55" y="54" fill="#1A2233" font-weight="700">Xom</text><text x="55" y="72" fill="#465068">12 anketa</text>
+        <rect x="125" y="30" width="100" height="56" rx="12" fill="#E7F6EE" stroke="#107C41"/><text x="175" y="54" fill="#1A2233" font-weight="700">Matematik</text><text x="175" y="72" fill="#465068">*, /, foiz</text>
+        <rect x="245" y="30" width="100" height="56" rx="12" fill="#F3E8FF" stroke="#9333EA"/><text x="295" y="54" fill="#1A2233" font-weight="700">Statistik</text><text x="295" y="72" fill="#465068">AVERAGE…</text>
+        <rect x="365" y="30" width="100" height="56" rx="12" fill="#FEF3C7" stroke="#B45309"/><text x="415" y="54" fill="#1A2233" font-weight="700">Mantiqiy</text><text x="415" y="72" fill="#465068">IF, AND</text>
+        <rect x="485" y="30" width="100" height="56" rx="12" fill="#FFE4E6" stroke="#E11D48"/><text x="535" y="54" fill="#1A2233" font-weight="700">Tekshirish</text><text x="535" y="72" fill="#465068">nazorat</text>
+        <rect x="605" y="30" width="90" height="56" rx="12" fill="#E0F2FE" stroke="#0891B2"/><text x="650" y="54" fill="#1A2233" font-weight="700">Xulosa</text><text x="650" y="72" fill="#465068">jadval</text>
+        <g stroke="#7A8296" stroke-width="2"><line x1="105" y1="58" x2="123" y2="58"/><line x1="225" y1="58" x2="243" y2="58"/><line x1="345" y1="58" x2="363" y2="58"/><line x1="465" y1="58" x2="483" y2="58"/><line x1="585" y1="58" x2="603" y2="58"/></g>
+        <text x="350" y="110" fill="#7A8296" font-size="12">7.2 → 7.3 → 7.4-bo‘limlar: har biri o‘z simulyatori va avtomatik tekshiruvi bilan</text>
+      </g>
+    </svg>
+    <figcaption><b>7.1-rasm.</b> Amaliyotning bosqichlari</figcaption>
+  </figure>
+  <h3>Ma’lumotlar to‘plami: «Talabalar va ijtimoiy tarmoqlar»</h3>
+  <p>Andijon shahridagi oliygohlardan birining 1-kurs talabalari orasida o‘tkazilgan shartli (o‘quv) so‘rovnoma. Har bir satr — bitta talaba.</p>
+  <div class="table-wrap"><div class="cap">7.2-jadval. O‘zgaruvchilar (kodlash kitobi)</div>
+  <table><thead><tr><th>Ustun</th><th>O‘zgaruvchi</th><th>Qiymatlari</th><th>Turi</th></tr></thead><tbody>
+    <tr><td>A</td><td>№ (respondent identifikatori)</td><td>1–12</td><td>identifikator</td></tr>
+    <tr><td>B</td><td>Jinsi</td><td>Ayol / Erkak</td><td>nominal</td></tr>
+    <tr><td>C</td><td>Yoshi</td><td>to‘liq yillar</td><td>miqdoriy</td></tr>
+    <tr><td>D</td><td>Hudud (doimiy yashash joyi)</td><td>Shahar / Qishloq</td><td>nominal</td></tr>
+    <tr><td>E</td><td>Ijtimoiy tarmoqlarda kunlik vaqt</td><td>soat</td><td>miqdoriy</td></tr>
+    <tr><td>F</td><td>Talabalik hayotidan qoniqish</td><td>1 — umuman qoniqmayman … 5 — to‘liq qoniqaman</td><td>tartibli (ordinal)</td></tr>
+  </tbody></table></div>
+  <h3>Namunaviy topshiriq: bitta formulani to‘g‘ri «tug‘dirish»</h3>
+  <ol class="steps">
+    <li><div class="st-title">Savolni aniq yozing</div><p>«Har bir talaba haftasiga necha soat ijtimoiy tarmoqda?» — natija har bir respondent uchun kerak → yangi ustun (G).</p></li>
+    <li><div class="st-title">Bitta qator uchun formula</div><p>G2 ga <code>=E2*7</code>. 1-talaba kuniga 4 soat → 28. Qo‘lda tekshirdingiz — to‘g‘ri.</p></li>
+    <li><div class="st-title">Havola turini o‘ylang</div><p>Formula pastga ko‘chganda E2 → E3, E4… bo‘lishi kerak — demak nisbiy havola to‘g‘ri, $ kerak emas.</p></li>
+    <li><div class="st-title">Pastga to‘ldiring</div><p>To‘ldirish markerini ikki marta bosing (simulyatorda — «⬇ Pastga to‘ldirish»).</p></li>
+    <li><div class="st-title">Oxirgi qatorni tekshiring</div><p>G13 ni bosing: formula <code>=E13*7</code> bo‘lishi kerak. Ko‘chishda havola «adashmaganini» shunday bilasiz.</p></li>
+  </ol>
+</section>
+
+<section class="sec" data-toc="Oddiy matematik hisoblar" data-sub="7.2-mavzu">
+  <h2>Excel formulalari yordamida sotsiologik ma’lumotlar bo‘yicha oddiy matematik hisob-kitoblarni bajarish</h2>
+  <p class="lead-p">Birinchi simulyatorda 4 ta topshiriq bor. Ular faqat arifmetik operatorlar (<code>+ - * /</code>) va SUM bilan bajariladi. Bajarilgan topshiriq yashil rangga kiradi.</p>
+  <div class="card" id="a07-s1">
+    <style>
+    .rts{margin:14px 0}
+    .rts-bar{display:flex;gap:6px;align-items:center;padding:6px;border:1px solid var(--line);border-radius:12px 12px 0 0;background:var(--surface)}
+    .rts-nb{min-width:52px;text-align:center;font:600 .85rem var(--f-mono);padding:6px 8px;border-radius:8px;background:var(--surface-2);color:#107C41}
+    .rts-fx{font:italic 700 .95rem var(--f-mono);color:var(--muted)}
+    .rts-in{flex:1;min-width:0;font:500 .95rem var(--f-mono);padding:7px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg);color:var(--text)}
+    .rts-in:focus{outline:2px solid #107C41;outline-offset:0}
+    .rts-tools{display:flex;flex-wrap:wrap;gap:6px;padding:6px;border-left:1px solid var(--line);border-right:1px solid var(--line);background:var(--surface-2)}
+    .rts-wrap{overflow:auto;max-height:480px;border:1px solid var(--line);border-radius:0 0 12px 12px;background:var(--surface)}
+    .rts-t{border-collapse:collapse;font:.84rem var(--f-mono);min-width:100%}
+    .rts-t th{position:sticky;top:0;z-index:2;background:var(--bg-2);color:var(--text-2);font-weight:600;padding:3px 6px;border:1px solid var(--line);min-width:30px}
+    .rts-t tbody th{position:sticky;left:0;z-index:1}
+    .rts-t td{border:1px solid var(--line);padding:4px 7px;min-width:72px;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:cell;height:27px;color:var(--text)}
+    .rts-t td.nu{text-align:right}
+    .rts-t td.lk{background:var(--surface-2)}
+    .rts-t td.fo{color:#107C41;font-weight:600}
+    [data-theme="dark"] .rts-t td.fo{color:#5EE29A}
+    .rts-t td.hl{background:rgba(251,191,36,.16)}
+    .rts-t td.er{color:var(--bad);font-weight:700}
+    .rts-t td.on{outline:2px solid #107C41;outline-offset:-2px;background:rgba(16,124,65,.10)}
+    .rts-msg{min-height:1.5em;font-size:.9rem;margin-top:6px;color:var(--text-2)}
+    .rts-msg.ok{color:var(--ok)}
+    .rts-msg.bad{color:var(--bad)}
+
+      .a07-ms{display:grid;gap:6px;margin-top:10px}
+      .a07-ms div{padding:8px 12px;border-radius:10px;background:var(--surface-2);border-left:4px solid var(--line-2);font-size:.92rem}
+      .a07-ms div.ok{border-left-color:var(--ok);background:rgba(5,150,105,.08)}
+      .a07-ms div.ok b:first-child:after{content:" ✓";color:var(--ok)}
+      .a07-sum{margin-top:8px;font-weight:700}
+    </style>
+    <h4 style="margin-top:0">📊 1-varaq: matematik amallar</h4>
+    <div class="a07-host"></div>
+    <div class="a07-ms"></div><div class="a07-sum"></div>
+  </div>
+  <div class="w-trials" data-title="Bashorat qiling, keyin 1-varaqda tekshiring" data-desc="Formulani 1-varaqning bo‘sh katagiga (masalan, I2) yozing. Avval natijani bashorat qiling, so‘ng tekshiring."><script type="application/json">
+  [{"t":"Qavssiz o‘rtacha","task":"<p>Yozing: <code>=E2+E3/2</code></p>","predict":{"q":"1- va 2-talabaning o‘rtacha soati chiqadimi?","o":["Ha, 3.5","Yo‘q, 5.5","Yo‘q, 3.5","#VALUE!"],"a":1},"result":"<code>5.5</code>","why":"Bo‘lish qo‘shishdan oldin bajariladi: 4 + 3/2 = 4 + 1,5 = 5,5.","more":"To‘g‘risi: <code>=(E2+E3)/2</code> → 3,5 yoki <code>=AVERAGE(E2:E3)</code>."},
+   {"t":"Foiz belgisi","task":"<p>Yozing: <code>=E2*50%</code></p>","predict":{"q":"Natija?","o":["200","2","0.5","#XATO!"],"a":1},"result":"<code>2</code>","why":"<code>50%</code> = 0,5. 4 × 0,5 = 2.","more":"Foiz belgisi raqamni 100 ga bo‘ladi: <code>=12%</code> → 0,12."},
+   {"t":"Matnga son qo‘shish","task":"<p>Yozing: <code>=B2+1</code></p>","predict":{"q":"Nima bo‘ladi?","o":["Ayol1","1","#VALUE!","#NAME?"],"a":2},"result":"<code>#VALUE!</code>","why":"B2 da «Ayol» matni bor, matnga son qo‘shib bo‘lmaydi.","more":"Matnlarni ulash uchun <code>&amp;</code>: <code>=B2&amp;\" (\"&amp;C2&amp;\")\"</code> → «Ayol (18)»."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Statistik va mantiqiy funksiyalar" data-sub="7.3-mavzu">
+  <h2>Statistik va mantiqiy funksiyalar orqali umumiy qiymat, o‘rtacha ko‘rsatkich va boshqa natijalarni aniqlash</h2>
+  <p class="lead-p">Ikkinchi varaqda ma’lumot o‘sha, topshiriqlar esa jiddiyroq: o‘rtacha, oraliq, mediana, guruhlar bo‘yicha sanash va o‘rtacha, IF bilan toifalash. Jami 8 ta topshiriq. Sariq kataklar — natija yoziladigan joylar.</p>
+  <div class="callout tip"><span class="ct">Yo‘l-yo‘riq</span><p>Har bir natijani <b>sotsiologik jumla</b> bilan ham ayta olishingiz kerak. Masalan, B15 = 7 → «So‘ralgan 12 talabadan 7 nafari ayollar». F15 = 4 → «Talabalarning kamida yarmi hayotidan qoniqish bahosini 4 va undan yuqori deb belgilagan».</p></div>
+  <div class="card" id="a07-s2">
+    <h4 style="margin-top:0">📊 2-varaq: statistik va mantiqiy funksiyalar</h4>
+    <div class="a07-host"></div>
+    <div class="a07-ms"></div><div class="a07-sum"></div>
+  </div>
+  <div class="w-match" data-title="Natija ↔ sotsiologik talqin"><script type="application/json">
+  [["C15 = 19,58","Respondentlarning o‘rtacha yoshi taxminan 19,6 yosh"],["C16 = 5","Eng yosh va eng katta respondent orasidagi farq 5 yil"],["F15 = 4","Qoniqish bahosining mediana qiymati — 4"],["B16 = 4","Hayotidan qoniqadigan (4–5 baho) ayollar soni — 4 nafar"],["E17 ≈ 4,71","Shaharlik talabalar kuniga o‘rtacha 4,7 soat ijtimoiy tarmoqda"]]
+  </script></div>
+  <div class="w-quiz" data-title="2-varaq bo‘yicha savollar"><script type="application/json">
+  [{"q":"Qoniqish (1–5) — tartibli shkala. Uning markaziy qiymatini ko‘rsatish uchun qaysi ko‘rsatkich eng to‘g‘ri?","o":["Mediana yoki moda","Yig‘indi","Oraliq","Standart chetlanish"],"a":0,"e":"Tartibli shkalada «5 va 3 ning o‘rtasi 4» degan arifmetik ma’no shartli; mediana va moda xavfsizroq. Amalda o‘rtacha ham ko‘p ishlatiladi, lekin izoh bilan."},
+   {"q":"<code>=IF(AND(E2&gt;=5;F2&lt;=3);\"Xavf\";\"\")</code> qaysi talabalarni belgilaydi?","o":["Kuniga 5+ soat o‘tiradigan VA qoniqishi 3 yoki undan past","Kuniga 5+ soat o‘tiradigan YOKI qoniqishi past","Faqat qoniqishi past","Hammasini"],"a":0,"e":"AND — ikkala shart bir vaqtda bajarilishi kerak."},
+   {"q":"COUNTIFS(B2:B13;\"Ayol\";F2:F13;\"&gt;=4\") da diapazonlar o‘lchami har xil bo‘lsa (masalan, F2:F12)?","o":["#VALUE! xatosi","Avtomatik to‘g‘rilanadi","Faqat birinchi shart ishlaydi","0 chiqadi"],"a":0,"e":"COUNTIFS’dagi barcha diapazonlar bir xil o‘lchamda bo‘lishi shart."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tekshirish va umumlashtirish" data-sub="7.4-mavzu">
+  <h2>Hisob-kitob natijalarining to‘g‘riligini tekshirish va ularni jadvalda umumlashtirish</h2>
+  <p class="lead-p">Hisobotga kiradigan har bir son <b>isbotlangan</b> bo‘lishi kerak. Buning uchun uchta usul bor: (1) qo‘lda bitta-ikkita qatorni tekshirish, (2) boshqa yo‘l bilan qayta hisoblash (masalan, SUM/COUNT va AVERAGE natijasi bir xilmi), (3) nazorat yig‘indilari. So‘ng natijalar <b>umumlashtiruvchi jadval</b>ga yig‘iladi.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>Qo‘lda namunaviy tekshiruv</h4><p>1-talaba uchun haftalik soat 4×7=28 — G2 bilan solishtiring. Bir qator to‘g‘ri bo‘lsa, formula mantig‘i to‘g‘ri.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Ikki yo‘l bilan hisoblash</h4><p><code>=AVERAGE(E2:E13)</code> va <code>=SUM(E2:E13)/COUNT(E2:E13)</code> teng chiqishi kerak.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Nazorat yig‘indisi</h4><p>Ayollar + erkaklar = jami; foizlar yig‘indisi = 100. Teng bo‘lmasa — xato yozilgan javob bor.</p></div>
+  </div>
+  <p>Uchinchi varaqda H–L ustunlarida xulosa jadvalining «skeleti» tayyor. Uni formulalar bilan to‘ldiring: <b>I</b> — ayollar, <b>J</b> — erkaklar, <b>K</b> — jami. 5-qatorda foiz: <code>=I2/$K$2*100</code> (mutlaq havola bilan, keyin o‘ngga ham nusxalaydigan qilib). L2 ga nazorat formulasini yozing: ayollar + erkaklar soni anketalar soniga tengmi?</p>
+  <div class="card" id="a07-s3">
+    <h4 style="margin-top:0">📊 3-varaq: xulosa jadvali va nazorat</h4>
+    <div class="a07-host"></div>
+    <div class="a07-ms"></div><div class="a07-sum"></div>
+  </div>
+  <div class="table-wrap"><div class="cap">7.3-jadval. Tayyor xulosa jadvalining hisobotdagi ko‘rinishi (o‘zingiz hisoblagan qiymatlar bilan solishtiring)</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Ayollar</th><th>Erkaklar</th><th>Jami</th></tr></thead><tbody>
+    <tr><td>Respondentlar soni, kishi</td><td>?</td><td>?</td><td>12</td></tr>
+    <tr><td>Ijtimoiy tarmoqda o‘rtacha vaqt, soat/kun</td><td>?</td><td>?</td><td>4,3</td></tr>
+    <tr><td>O‘rtacha qoniqish (1–5)</td><td>?</td><td>?</td><td>3,4</td></tr>
+    <tr><td>Ulushi, %</td><td>?</td><td>?</td><td>100</td></tr>
+  </tbody></table></div>
+  <div class="callout note"><span class="ct">Hisobotda yaxlitlash</span><p>Hisob-kitobda yaxlitlamang — faqat hisobotdagi ko‘rinishda 1 xonagacha yaxlitlang (Excel’da «Decrease Decimal» tugmasi yoki <code>ROUND</code>). Aks holda yaxlitlash xatolari yig‘ilib, foizlar yig‘indisi 99,9 yoki 100,1 bo‘lib qoladi.</p></div>
+  <div class="w-order" data-title="Natijani tekshirish algoritmi" data-desc="Hisob-kitobni tekshirish bosqichlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Formulani bitta respondent uchun qo‘lda tekshirish","Formulani barcha qatorlarga to‘ldirib, oxirgi qatordagi havolani ko‘rish","Ko‘rsatkichni ikkinchi usulda qayta hisoblash","Guruhlar yig‘indisini jami bilan solishtirish (nazorat yig‘indisi)","Natijalarni xulosa jadvaliga yig‘ib, sotsiologik talqin yozish"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td><code>=E2+E3+E4/3</code></td><td>faqat E4 bo‘linadi, o‘rtacha noto‘g‘ri</td><td><code>=AVERAGE(E2:E4)</code> yoki <code>=(E2+E3+E4)/3</code></td></tr>
+    <tr><td><code>=I2/K2*100</code> o‘ngga nusxalandi</td><td>J5 da <code>=J2/L2*100</code> → #DIV/0!</td><td><code>=I2/$K$2*100</code></td></tr>
+    <tr><td><code>=COUNTIF(B2:B13;Ayol)</code></td><td>#NAME?</td><td><code>"Ayol"</code> qo‘shtirnoqda</td></tr>
+    <tr><td><code>=AVERAGEIF(E2:E13;"Shahar";D2:D13)</code></td><td>shart noto‘g‘ri ustunga qo‘yilgan → #DIV/0!</td><td><code>=AVERAGEIF(D2:D13;"Shahar";E2:E13)</code></td></tr>
+    <tr><td>Natija yozilgan katak diapazon ichida: E13 da <code>=SUM(E2:E13)</code></td><td>aylanma havola</td><td>natijani ma’lumot ostiga, alohida qatorga yozing</td></tr>
+    <tr><td>«Shahar » (oxirida bo‘sh joy)</td><td>COUNTIF uni sanamaydi, nazorat yig‘indisi buziladi</td><td>ma’lumotni tozalash: <code>TRIM</code>, Find &amp; Replace</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «iflos» ma’lumotlar ovchisi</h3>
+    <p>Hamkasbingiz yangi 10 ta anketani kiritdi, lekin shoshilib xato qildi: kimdir 190 yosh, kimdir qoniqishni 7 yoki 0 deb kiritilgan, bitta talabaning soati umuman kiritilmagan. Bunday ma’lumot bilan hisob qilsangiz, o‘rtacha yosh 35 dan oshib ketadi! Vazifangiz — xatolarni formulalar bilan <b>avtomatik</b> topish va «toza» qatorlar bo‘yicha natija chiqarish. <span class="xp">+60 XP</span></p>
+    <p><b>Maslahat:</b> to‘g‘ri qiymatlar: yosh 14–100, qoniqish 1–5. <code>OR</code> ichida to‘rtta shart yozing.</p>
+    <div class="card" id="a07-boss">
+      <div class="a07-host"></div>
+      <div class="a07-ms"></div><div class="a07-sum"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Ayollar ulushini foizda hisoblash uchun to‘g‘ri formula (I2 — ayollar soni, K2 — jami)?","o":["<code>=I2/$K$2*100</code>","<code>=I2*$K$2/100</code>","<code>=$I$2/K2</code>","<code>=COUNT(I2)/K2</code>"],"a":0,"e":"Qism / jami × 100; jami mutlaq havola bilan."},
+   {"q":"12 respondentdan 7 tasi ayol. Ayollar ulushi necha foiz (1 xonagacha)?","o":["58,3%","7%","41,7%","70%"],"a":0,"e":"7/12 = 0,5833… → 58,3%."},
+   {"q":"Bir talabaning soati kiritilmagan (bo‘sh). <code>=AVERAGE(E2:E11)</code> o‘rtachani nechta qiymat bo‘yicha hisoblaydi?","o":["9","10","11","0"],"a":0,"e":"Bo‘sh katak AVERAGE’da hisobga olinmaydi: 10 − 1 = 9."},
+   {"q":"Shahar talabalarining o‘rtacha qoniqishi qaysi formula bilan topiladi?","o":["<code>=AVERAGEIF(D2:D13;\"Shahar\";F2:F13)</code>","<code>=COUNTIF(D2:D13;\"Shahar\")</code>","<code>=AVERAGE(F2:F13;\"Shahar\")</code>","<code>=SUMIF(F2:F13;\"Shahar\")</code>"],"a":0,"e":"AVERAGEIF(shart diapazoni; shart; o‘rtacha diapazoni)."},
+   {"q":"Nazorat formulasi <code>=IF(I2+J2=COUNTA(A2:A13);\"OK\";\"XATO\")</code> «XATO» berdi. Eng ehtimolli sabab?","o":["Jins ustunida «Ayol»/«Erkak» dan boshqacha yozilgan javob bor","Formula noto‘g‘ri — IF ichida + ishlatib bo‘lmaydi","COUNTA matnni sanamaydi","Excel xatosi"],"a":0,"e":"Masalan, «ayol » yoki «A» deb yozilgan qator COUNTIF’ga tushmaydi, lekin COUNTA uni sanaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Hosilaviy o‘zgaruvchi nima? Bugungi amaliyotdan misol keltiring.</summary><p>Xom ma’lumotdan formula bilan hisoblangan yangi ustun: haftalik soat (<code>=E2*7</code>), sutkadan ulush (<code>=E2/24*100</code>), faollik toifasi (<code>=IF(E2&gt;=5;…)</code>).</p></details>
+    <details class="qa"><summary>Nima uchun xom ma’lumot ustidan formula yozilmaydi?</summary><p>Asl javoblar yo‘qoladi, xatoni tekshirib bo‘lmaydi. Hosilaviy ko‘rsatkichlar har doim yangi ustunga yoziladi.</p></details>
+    <details class="qa"><summary>AVERAGE va SUM/12 qachon har xil natija beradi?</summary><p>Diapazonda bo‘sh yoki matnli katak bo‘lsa: AVERAGE ularni sanamaydi, /12 esa hamma 12 qatorni hisobga oladi.</p></details>
+    <details class="qa"><summary>COUNTIF va COUNTIFS farqi nimada?</summary><p>COUNTIF — bitta shart, COUNTIFS — bir nechta shart (barchasi bir vaqtda bajarilishi kerak) va har bir shartning o‘z diapazoni bor.</p></details>
+    <details class="qa"><summary>AVERAGEIF’ning uchta argumentini tushuntiring.</summary><p>1) shart tekshiriladigan diapazon (D2:D13), 2) shart ("Shahar"), 3) o‘rtachasi olinadigan diapazon (E2:E13).</p></details>
+    <details class="qa"><summary>Foiz formulasida nega $ kerak?</summary><p>Formula boshqa kataklarga nusxalanganda maxraj (jami son) surilib ketmasligi uchun.</p></details>
+    <details class="qa"><summary>Nazorat yig‘indisi nimani ko‘rsatadi?</summary><p>Guruhlar bo‘yicha sonlar yig‘indisi jamiga, foizlar yig‘indisi 100 ga teng bo‘lishi — ma’lumot to‘liq va bir xil kodlanganini ko‘rsatadi.</p></details>
+    <details class="qa"><summary>«Iflos» ma’lumot nima va uni qanday topasiz?</summary><p>Mantiqan mumkin bo‘lmagan (190 yosh), shkaladan tashqaridagi (qoniqish 7) yoki tushib qolgan qiymatlar. Validatsiya formulasi (IF + OR), COUNTBLANK, MIN/MAX bilan topiladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Raqamli ma’lumotlarni qayta ishlash, Big Data va hisoblash sotsiologiyasi»</b> (12 soat). Bugungi amaliyot bu mavzuning «kichik modeli»: 12 ta anketa o‘rniga million yozuv bo‘lsa ham, qayta ishlash mantig‘i (hosilaviy o‘zgaruvchi → agregat → tekshiruv → xulosa) o‘zgarmaydi.</p>
+  <p>Variantingiz bo‘yicha Excel (yoki Google Sheets) faylida quyidagilarni bajaring va faylni hamda 5–7 gapli sotsiologik talqinni topshiring:</p>
+  <ol class="num-list">
+    <li>Kamida 15 qatorli jadval va 2 ta hosilaviy ustun (matematik formula bilan).</li>
+    <li>Kamida 6 ta statistik ko‘rsatkich (SUM, AVERAGE, MEDIAN, MIN/MAX, COUNTIF, AVERAGEIF).</li>
+    <li>IF (yoki IF+AND/OR) bilan toifalash ustuni.</li>
+    <li>Guruhlar kesimidagi xulosa jadvali: soni, o‘rtacha, foiz (mutlaq havola bilan) va nazorat formulasi.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Talabalarning oylik xarajatlari: jins, yashash joyi (TTJ/ijara/uy), ovqat, transport, aloqa xarajatlari. Hosilaviy: jami xarajat, ovqat ulushi (%).","Kitobxonlik: jins, kurs, oyiga o‘qilgan kitoblar, kuniga o‘qish daqiqalari. Hosilaviy: yillik kitob, haftalik soat.","Uyqu rejimi: jins, kurs, uxlash va uyg‘onish soati, kunlik uyqu. Toifa: 7 soatdan kam — «Yetarli emas».","Sport faolligi: jins, yosh, haftalik mashg‘ulotlar, bir mashg‘ulot davomiyligi. Hosilaviy: haftalik daqiqa; toifa: 150 daqiqadan ko‘p — «Faol».","Mobil internet sarfi: jins, hudud, oylik GB, tarif narxi. Hosilaviy: 1 GB narxi; toifa: 20 GB dan ko‘p — «Faol foydalanuvchi».","Ish va o‘qish: jins, kurs, haftalik ish soati, oylik daromad. Hosilaviy: 1 soatlik daromad; toifa: 20 soatdan ko‘p — «To‘liq band».","Onlayn xaridlar: jins, yosh, oyiga buyurtmalar, o‘rtacha chek. Hosilaviy: oylik xarid summasi; toifa: «Faol xaridor».","Davlat xizmatlari: yosh, hudud, my.gov.uz orqali olingan xizmatlar, qoniqish (1–5). Toifa: qoniqish ≤ 2 — «Muammo».","Volontyorlik: jins, kurs, yil davomida tadbirlar soni, sarflangan soat. Hosilaviy: tadbirga o‘rtacha soat.","Transport: hudud, masofa (km), yo‘l vaqti (daqiqa), kunlik xarajat. Hosilaviy: o‘rtacha tezlik (km/soat), oylik xarajat.","Til o‘rganish: jins, til soni, haftalik soat, sertifikat bali. Toifa: sertifikat bali bo‘yicha darajalar (ichma-ich IF).","Kino va seriallar: jins, yosh, haftalik ko‘rish soati, obuna xizmatlari soni. Hosilaviy: oylik soat; toifa: «Ko‘p tomosha qiluvchi»."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Hosilaviy ustunlar va toifalash formulalari to‘g‘ri, barcha qatorlarga to‘ldirilgan</td><td>1</td></tr>
+    <tr><td>Statistik ko‘rsatkichlar xatosiz, mos funksiyalar tanlangan</td><td>2</td></tr>
+    <tr><td>Xulosa jadvali: mutlaq havola, nazorat formulasi «OK»</td><td>1</td></tr>
+    <tr><td>Sotsiologik talqin: sonlar ma’noli jumlalar bilan izohlangan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Bitta qator → hamma qator</b>Formulani bir respondentda tekshirib, keyin pastga to‘ldiring.</div>
+    <div><b>Hosilaviy ustunlar</b>Haftalik soat, ulush, toifa — xom ma’lumot yonida, uning o‘rnida emas.</div>
+    <div><b>Statistika</b>SUM, AVERAGE, MEDIAN, MAX−MIN — umumiy manzara.</div>
+    <div><b>Guruhlar</b>COUNTIF(S), AVERAGEIF — ayol/erkak, shahar/qishloq farqlari.</div>
+    <div><b>Mantiq</b>IF + AND/OR — «xavf guruhi», validatsiya.</div>
+    <div><b>$ — foiz kaliti</b>=I2/$K$2*100 o‘ngga ham, pastga ham to‘g‘ri nusxalanadi.</div>
+    <div><b>Isbot</b>Ikki usulda hisoblash va nazorat yig‘indisi — hisobotdagi har bir son tekshirilgan.</div>
+  </div>
+</section>
+
+<script>
+(function(){
+  /* ---- Mini elektron jadval: formula dvigateli (sof JS) ---- */
+  function rtSheet(root,cfg){
+    var NC=cfg.cols, NR=cfg.rows, init=cfg.data||{}, edits={}, cells={}, sel='A1', showF=false, cache={}, vis={};
+    var KEY='rt26:'+cfg.key;
+    function E(c){return {err:c};}
+    function isE(v){return v!==null&&typeof v==='object'&&!!v.err;}
+    function colName(i){var s='';i++;while(i>0){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;}
+    function colIdx(s){var n=0;for(var i=0;i<s.length;i++)n=n*26+(s.charCodeAt(i)-64);return n-1;}
+    function merge(){cells={};var k;for(k in init)cells[k]=init[k];for(k in edits)cells[k]=edits[k];}
+    try{var sv=localStorage.getItem(KEY);if(sv)edits=JSON.parse(sv)||{};}catch(e){}
+    merge();
+    function save(){try{localStorage.setItem(KEY,JSON.stringify(edits));}catch(e){}}
+    var L='A-Za-zЀ-ӿ';
+    function tokenize(s){
+      var t=[],i=0,m,rest,re1=new RegExp('^\\$?([A-Za-z]{1,2})\\$?(\\d+)(?::\\$?([A-Za-z]{1,2})\\$?(\\d+))?(?![0-9'+L+'_(])'),re2=new RegExp('^['+L+'][0-9'+L+'_.]*');
+      while(i<s.length){
+        if(s[i]===' '){i++;continue;}
+        rest=s.slice(i);
+        if((m=/^"((?:[^"]|"")*)"/.exec(rest))){t.push({k:'str',v:m[1].replace(/""/g,'"')});i+=m[0].length;continue;}
+        if((m=/^\d+(\.\d+)?/.exec(rest))){t.push({k:'num',v:parseFloat(m[0])});i+=m[0].length;continue;}
+        if((m=re1.exec(rest))){
+          var c1=colIdx(m[1].toUpperCase()),r1=parseInt(m[2],10)-1;
+          if(m[3]){var c2=colIdx(m[3].toUpperCase()),r2=parseInt(m[4],10)-1;t.push({k:'ref',node:{t:'rng',c1:Math.min(c1,c2),r1:Math.min(r1,r2),c2:Math.max(c1,c2),r2:Math.max(r1,r2)}});}
+          else t.push({k:'ref',node:{t:'ref',c:c1,r:r1}});
+          i+=m[0].length;continue;}
+        if((m=re2.exec(rest))){t.push({k:'name',v:m[0].toUpperCase().replace(/Ё/g,'Е')});i+=m[0].length;continue;}
+        if((m=/^(<=|>=|<>|[-+*\/^&=<>(),;%])/.exec(rest))){t.push({k:'op',v:m[0]});i+=m[0].length;continue;}
+        throw E('#XATO!');
+      }
+      return t;
+    }
+    function parse(tk){
+      var p=0;
+      function isOp(v){var x=tk[p];return !!x&&x.k==='op'&&x.v===v;}
+      function cmp(){var a=cat();for(;;){var x=tk[p];if(x&&x.k==='op'&&/^(=|<>|<|>|<=|>=)$/.test(x.v)){p++;a={t:'bin',op:x.v,a:a,b:cat()};}else return a;}}
+      function cat(){var a=add();while(isOp('&')){p++;a={t:'bin',op:'&',a:a,b:add()};}return a;}
+      function add(){var a=mul();while(isOp('+')||isOp('-')){var o=tk[p++].v;a={t:'bin',op:o,a:a,b:mul()};}return a;}
+      function mul(){var a=pw();while(isOp('*')||isOp('/')){var o=tk[p++].v;a={t:'bin',op:o,a:a,b:pw()};}return a;}
+      function pw(){var a=un();while(isOp('^')){p++;a={t:'bin',op:'^',a:a,b:un()};}return a;}
+      function un(){if(isOp('-')){p++;return {t:'neg',a:un()};}if(isOp('+')){p++;return un();}return pf();}
+      function pf(){var a=prim();while(isOp('%')){p++;a={t:'pct',a:a};}return a;}
+      function prim(){
+        var x=tk[p++];if(!x)throw E('#XATO!');
+        if(x.k==='num')return {t:'n',v:x.v};
+        if(x.k==='str')return {t:'s',v:x.v};
+        if(x.k==='ref')return x.node;
+        if(x.k==='name'){
+          if(isOp('(')){p++;var args=[];if(!isOp(')')){do{args.push(cmp());}while((isOp(';')||isOp(','))&&++p);}
+            if(!isOp(')'))throw E('#XATO!');p++;return {t:'fn',n:x.v,args:args};}
+          if(x.v==='TRUE'||x.v==='ИСТИНА')return {t:'b',v:true};
+          if(x.v==='FALSE'||x.v==='ЛОЖЬ')return {t:'b',v:false};
+          return {t:'name',v:x.v};
+        }
+        if(x.k==='op'&&x.v==='('){var e=cmp();if(!isOp(')'))throw E('#XATO!');p++;return e;}
+        throw E('#XATO!');
+      }
+      var r=cmp();if(p<tk.length)throw E('#XATO!');return r;
+    }
+    function scalar(v){if(v&&v.rng){return v.rng.length===1?v.rng[0]:E('#VALUE!');}return v;}
+    function num(v){v=scalar(v);if(isE(v))return v;if(v===null||v==='')return 0;if(typeof v==='boolean')return v?1:0;if(typeof v==='number')return v;
+      var s=String(v).trim();if(s!==''&&!isNaN(s))return parseFloat(s);return E('#VALUE!');}
+    function str(v){if(v===null)return '';if(typeof v==='boolean')return v?'TRUE':'FALSE';if(typeof v==='number')return String(+v.toFixed(10));return String(v);}
+    function cmpOp(op,a,b){switch(op){case '=':return a===b;case '<>':return a!==b;case '<':return a<b;case '>':return a>b;case '<=':return a<=b;case '>=':return a>=b;}return false;}
+    function bin(n){
+      var a=scalar(ev(n.a)),b=scalar(ev(n.b));
+      if(isE(a))return a;if(isE(b))return b;
+      if(n.op==='&')return str(a)+str(b);
+      if(/^(=|<>|<|>|<=|>=)$/.test(n.op)){
+        if(a===null)a=(typeof b==='string')?'':0;if(b===null)b=(typeof a==='string')?'':0;
+        if(typeof a==='boolean')a=a?1:0;if(typeof b==='boolean')b=b?1:0;
+        if(typeof a==='string'&&typeof b==='string')return cmpOp(n.op,a.toLowerCase(),b.toLowerCase());
+        if(typeof a==='number'&&typeof b==='number')return cmpOp(n.op,a,b);
+        var an=typeof a==='number'?0:1,bn=typeof b==='number'?0:1;return cmpOp(n.op,an,bn);
+      }
+      var x=num(a),y=num(b);if(isE(x))return x;if(isE(y))return y;
+      switch(n.op){case '+':return x+y;case '-':return x-y;case '*':return x*y;case '/':return y===0?E('#DIV/0!'):x/y;case '^':return Math.pow(x,y);}
+      return E('#XATO!');
+    }
+    function rangeVals(n){var out=[];for(var r=n.r1;r<=n.r2;r++)for(var c=n.c1;c<=n.c2;c++)out.push(evalCell(colName(c)+(r+1)));return out;}
+    function ev(n){
+      switch(n.t){
+        case 'n':case 's':case 'b':return n.v;
+        case 'ref':return evalCell(colName(n.c)+(n.r+1));
+        case 'rng':return {rng:rangeVals(n)};
+        case 'name':return E('#NAME?');
+        case 'neg':var v=num(ev(n.a));return isE(v)?v:-v;
+        case 'pct':var w=num(ev(n.a));return isE(w)?w:w/100;
+        case 'bin':return bin(n);
+        case 'fn':return fn(n);
+      }
+      return E('#XATO!');
+    }
+    function nums(args){
+      var out=[];
+      for(var i=0;i<args.length;i++){
+        var v=ev(args[i]);
+        if(v&&v.rng){for(var j=0;j<v.rng.length;j++){var x=v.rng[j];if(isE(x))return x;if(typeof x==='number')out.push(x);}}
+        else{var y=num(v);if(isE(y))return y;out.push(y);}
+      }
+      return out;
+    }
+    function crit(c){
+      if(typeof c==='number')return function(v){return typeof v==='number'&&v===c;};
+      if(typeof c==='boolean')return function(v){return v===c;};
+      c=str(c);var m=/^(<=|>=|<>|<|>|=)?([\s\S]*)$/.exec(c),op=m[1]||'=',val=m[2];
+      if(val!==''&&!isNaN(val)){var nv=parseFloat(val);return function(v){if(typeof v!=='number')return op==='<>';return cmpOp(op,v,nv);};}
+      var re=new RegExp('^'+val.replace(/[.+^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*').replace(/\?/g,'.')+'$','i');
+      if(op==='=')return function(v){if(val==='')return v===null||v==='';return v!==null&&re.test(str(v));};
+      if(op==='<>')return function(v){return !(v!==null&&re.test(str(v)));};
+      return function(v){return typeof v==='string'&&cmpOp(op,v.toLowerCase(),val.toLowerCase());};
+    }
+    function rng(a){var v=ev(a);return v&&v.rng?v.rng:null;}
+    var AL={'СУММ':'SUM','СРЗНАЧ':'AVERAGE','МИН':'MIN','МАКС':'MAX','СЧЕТ':'COUNT','СЧЕТЗ':'COUNTA','СЧИТАТЬПУСТОТЫ':'COUNTBLANK','МЕДИАНА':'MEDIAN','МОДА':'MODE','MODE.SNGL':'MODE','МОДА.ОДН':'MODE','СТАНДОТКЛОН':'STDEV','STDEV.S':'STDEV','СТАНДОТКЛОН.В':'STDEV','ОКРУГЛ':'ROUND','КОРЕНЬ':'SQRT','ЕСЛИ':'IF','И':'AND','ИЛИ':'OR','НЕ':'NOT','ЕСЛИОШИБКА':'IFERROR','СЧЕТЕСЛИ':'COUNTIF','СЧЕТЕСЛИМН':'COUNTIFS','СУММЕСЛИ':'SUMIF','СРЗНАЧЕСЛИ':'AVERAGEIF','ДЛСТР':'LEN','ABS':'ABS'};
+    function fn(n){
+      var f=AL[n.n]||n.n,a=n.args,v,i,s,c,r,p,k;
+      switch(f){
+        case 'SUM':v=nums(a);if(isE(v))return v;s=0;for(i=0;i<v.length;i++)s+=v[i];return s;
+        case 'AVERAGE':v=nums(a);if(isE(v))return v;if(!v.length)return E('#DIV/0!');s=0;for(i=0;i<v.length;i++)s+=v[i];return s/v.length;
+        case 'MIN':v=nums(a);if(isE(v))return v;return v.length?Math.min.apply(null,v):0;
+        case 'MAX':v=nums(a);if(isE(v))return v;return v.length?Math.max.apply(null,v):0;
+        case 'COUNT':c=0;for(i=0;i<a.length;i++){v=ev(a[i]);if(v&&v.rng){for(k=0;k<v.rng.length;k++)if(typeof v.rng[k]==='number')c++;}else if(typeof scalar(v)==='number')c++;}return c;
+        case 'COUNTA':c=0;for(i=0;i<a.length;i++){v=ev(a[i]);if(v&&v.rng){for(k=0;k<v.rng.length;k++)if(v.rng[k]!==null&&v.rng[k]!=='')c++;}else c++;}return c;
+        case 'COUNTBLANK':r=rng(a[0]);if(!r)return E('#VALUE!');c=0;for(k=0;k<r.length;k++)if(r[k]===null||r[k]==='')c++;return c;
+        case 'MEDIAN':v=nums(a);if(isE(v))return v;if(!v.length)return E('#NUM!');v=v.slice().sort(function(x,y){return x-y;});k=v.length>>1;return v.length%2?v[k]:(v[k-1]+v[k])/2;
+        case 'MODE':v=nums(a);if(isE(v))return v;var cnt={},best=null,bc=1;for(i=0;i<v.length;i++){cnt[v[i]]=(cnt[v[i]]||0)+1;if(cnt[v[i]]>bc){bc=cnt[v[i]];best=v[i];}}return best===null?E('#N/A'):best;
+        case 'STDEV':v=nums(a);if(isE(v))return v;if(v.length<2)return E('#DIV/0!');s=0;for(i=0;i<v.length;i++)s+=v[i];var mu=s/v.length,q=0;for(i=0;i<v.length;i++)q+=(v[i]-mu)*(v[i]-mu);return Math.sqrt(q/(v.length-1));
+        case 'ROUND':v=num(ev(a[0]));if(isE(v))return v;p=a[1]?num(ev(a[1])):0;if(isE(p))return p;var f10=Math.pow(10,p);return Math.round(v*f10+(v>=0?1e-9:-1e-9))/f10;
+        case 'ABS':v=num(ev(a[0]));return isE(v)?v:Math.abs(v);
+        case 'SQRT':v=num(ev(a[0]));if(isE(v))return v;return v<0?E('#NUM!'):Math.sqrt(v);
+        case 'LEN':v=scalar(ev(a[0]));return isE(v)?v:str(v).length;
+        case 'IF':if(a.length<2)return E('#XATO!');c=scalar(ev(a[0]));if(isE(c))return c;if(typeof c==='string')return E('#VALUE!');
+          if(c)return scalar(ev(a[1]));return a.length>2?scalar(ev(a[2])):false;
+        case 'AND':case 'OR':var res=(f==='AND');for(i=0;i<a.length;i++){v=ev(a[i]);var arr=v&&v.rng?v.rng:[scalar(v)];for(k=0;k<arr.length;k++){var b=arr[k];if(isE(b))return b;if(b===null||typeof b==='string')continue;b=!!b;if(f==='AND'&&!b)res=false;if(f==='OR'&&b)res=true;}}return res;
+        case 'NOT':v=scalar(ev(a[0]));if(isE(v))return v;return !v;
+        case 'IFERROR':v=scalar(ev(a[0]));return isE(v)?scalar(ev(a[1])):v;
+        case 'COUNTIF':r=rng(a[0]);if(!r)return E('#VALUE!');c=scalar(ev(a[1]));if(isE(c))return c;p=crit(c);k=0;for(i=0;i<r.length;i++)if(p(r[i]))k++;return k;
+        case 'COUNTIFS':if(a.length%2)return E('#XATO!');var rs=[],ps=[];for(i=0;i<a.length;i+=2){r=rng(a[i]);if(!r)return E('#VALUE!');c=scalar(ev(a[i+1]));if(isE(c))return c;rs.push(r);ps.push(crit(c));}
+          for(i=1;i<rs.length;i++)if(rs[i].length!==rs[0].length)return E('#VALUE!');k=0;for(i=0;i<rs[0].length;i++){var ok=true;for(var j=0;j<rs.length;j++)if(!ps[j](rs[j][i])){ok=false;break;}if(ok)k++;}return k;
+        case 'SUMIF':case 'AVERAGEIF':r=rng(a[0]);if(!r)return E('#VALUE!');c=scalar(ev(a[1]));if(isE(c))return c;p=crit(c);var sr=a[2]?rng(a[2]):r;if(!sr||sr.length!==r.length)return E('#VALUE!');
+          s=0;k=0;for(i=0;i<r.length;i++)if(p(r[i])&&typeof sr[i]==='number'){s+=sr[i];k++;}if(f==='SUMIF')return s;return k?s/k:E('#DIV/0!');
+      }
+      return E('#NAME?');
+    }
+    function evalCell(addr){
+      if(cache.hasOwnProperty(addr))return cache[addr];
+      if(vis[addr])return E('#SIKL!');
+      var raw=cells[addr],v;
+      if(raw===undefined||raw===null||raw==='')v=null;
+      else if(String(raw).charAt(0)==='='){vis[addr]=1;try{v=scalar(ev(parse(tokenize(String(raw).slice(1)))));}catch(e){v=isE(e)?e:E('#XATO!');}if(v&&v.rng)v=E('#VALUE!');delete vis[addr];}
+      else if(String(raw).charAt(0)==="'")v=String(raw).slice(1);
+      else{var t=String(raw).trim();v=(t!==''&&!isNaN(t))?parseFloat(t):String(raw);}
+      cache[addr]=v;return v;
+    }
+    function fmt(v){if(v===null)return '';if(isE(v))return v.err;if(typeof v==='boolean')return v?'TRUE':'FALSE';if(typeof v==='number'){if(Math.abs(v)>=1e11)return v.toExponential(3);return String(+v.toFixed(3));}return String(v);}
+    function shift(raw,dr,dc){
+      if(String(raw).charAt(0)!=='=')return raw;
+      var parts=String(raw).split('"');
+      for(var i=0;i<parts.length;i+=2){
+        parts[i]=parts[i].replace(new RegExp('(^|[^'+L+'$0-9_])(\\$?)([A-Za-z]{1,2})(\\$?)(\\d+)(?![0-9'+L+'_(])','g'),function(m0,pre,d1,col,d2,row){
+          var c=colIdx(col.toUpperCase()),r=parseInt(row,10);
+          if(!d1)c+=dc;if(!d2)r+=dr;if(c<0||r<1)return pre+'#REF!';
+          return pre+d1+colName(c)+d2+r;});
+      }
+      return parts.join('"');
+    }
+    /* --- UI --- */
+    root.classList.add('rts');
+    var html='<div class="rts-bar"><span class="rts-nb">A1</span><span class="rts-fx">fx</span><input class="rts-in" spellcheck="false" autocomplete="off" aria-label="Formula satri"><button type="button" class="btn sm primary rts-ok">✓</button></div>'+
+      '<div class="rts-tools"><button type="button" class="btn sm rts-fill">⬇ Pastga to‘ldirish</button><button type="button" class="btn sm rts-sf">ƒx Formulalarni ko‘rsatish</button><button type="button" class="btn sm rts-rs">↺ Asl holat</button></div>'+
+      '<div class="rts-wrap"><table class="rts-t"><thead><tr><th></th>';
+    for(var ci=0;ci<NC;ci++)html+='<th>'+colName(ci)+'</th>';
+    html+='</tr></thead><tbody>';
+    for(var ri=0;ri<NR;ri++){html+='<tr><th>'+(ri+1)+'</th>';for(ci=0;ci<NC;ci++)html+='<td data-a="'+colName(ci)+(ri+1)+'"></td>';html+='</tr>';}
+    html+='</tbody></table></div><div class="rts-msg"></div>';
+    var box=document.createElement('div');box.innerHTML=html;root.appendChild(box);
+    var inp=box.querySelector('.rts-in'),nb=box.querySelector('.rts-nb'),msg=box.querySelector('.rts-msg'),tds=box.querySelectorAll('td');
+    function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+    function say(t,cls){msg.className='rts-msg'+(cls?' '+cls:'');msg.innerHTML=t||'';}
+    function render(){
+      cache={};vis={};
+      for(var i=0;i<tds.length;i++){
+        var td=tds[i],a=td.getAttribute('data-a'),raw=cells[a],v=evalCell(a);
+        var isF=raw!=null&&String(raw).charAt(0)==='=';
+        td.textContent=(showF&&isF)?raw:fmt(v);
+        td.className=(a===sel?'on ':'')+(isE(v)?'er ':'')+(typeof v==='number'&&!(showF&&isF)?'nu ':'')+(isF?'fo ':'')+(cfg.locked&&cfg.locked(a)?'lk ':'')+(cfg.hl&&cfg.hl(a)?'hl':'');
+        td.title=isF?raw:'';
+      }
+      if(cfg.onChange)cfg.onChange(api);
+    }
+    function select(a){sel=a;nb.textContent=a;var raw=cells[a];inp.value=raw==null?'':raw;render();}
+    function commit(){
+      var raw=inp.value;
+      if(cfg.locked&&cfg.locked(sel)&&raw!==(cells[sel]==null?'':String(cells[sel]))){say('🔒 '+sel+' — xom ma’lumot katagi. Uni o‘zgartirmang: formulani bo‘sh katakka yozing.','bad');inp.value=cells[sel]==null?'':cells[sel];return false;}
+      if(raw===''){delete edits[sel];if(init[sel]!==undefined)edits[sel]='';}else edits[sel]=raw;
+      merge();save();cache={};vis={};
+      var v=evalCell(sel);
+      if(isE(v))say('<b>'+sel+'</b> = <b>'+v.err+'</b> — '+(EXP[v.err]||''),'bad');
+      else if(String(raw).charAt(0)==='=')say('<b>'+sel+'</b> '+esc(raw)+' → <b>'+esc(fmt(v))+'</b>','ok');
+      else say('');
+      render();return true;
+    }
+    var EXP={'#DIV/0!':'nolga bo‘lish (maxraj bo‘sh yoki 0).','#NAME?':'Excel bu nomni tanimadi: funksiya nomi xato yozilgan yoki matn qo‘shtirnoqsiz yozilgan.','#VALUE!':'amal noto‘g‘ri turdagi qiymatga qo‘llandi (masalan, matnga son qo‘shildi).','#XATO!':'formula sintaksisi buzilgan: qavslar, ; yoki qo‘shtirnoqni tekshiring (Excel buni ogohlantirish oynasi bilan bildiradi).','#SIKL!':'aylanma havola: formula o‘zini o‘zi hisoblashga urinyapti (Excel «Circular reference» ogohlantirishini beradi).','#REF!':'havola jadval chegarasidan chiqib ketdi.','#N/A':'mos qiymat topilmadi.','#NUM!':'son noto‘g‘ri (masalan, manfiy sondan ildiz).'};
+    for(var i=0;i<tds.length;i++){
+      tds[i].addEventListener('mousedown',function(e){
+        var a=this.getAttribute('data-a');
+        if(document.activeElement===inp&&/^=/.test(inp.value)){
+          if(/[=+\-*\/(;,&<>^]$/.test(inp.value)){e.preventDefault();inp.value+=a;return;}
+          if(e.shiftKey&&/\$?[A-Z]+\$?\d+$/.test(inp.value)){e.preventDefault();inp.value+=':'+a;return;}
+        }
+        if(document.activeElement===inp&&inp.value!==(cells[sel]==null?'':String(cells[sel])))commit();
+        select(a);
+      });
+    }
+    box.querySelector('.rts-ok').addEventListener('click',function(){commit();});
+    inp.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){e.preventDefault();if(commit()){var m=/^([A-Z]+)(\d+)$/.exec(sel);var nr=Math.min(NR,parseInt(m[2],10)+1);select(m[1]+nr);inp.focus();}}
+      else if(e.key==='Escape'){inp.value=cells[sel]==null?'':cells[sel];}
+    });
+    box.querySelector('.rts-fill').addEventListener('click',function(){
+      var raw=cells[sel];if(raw==null||raw===''){say('Avval formulali katakni tanlang.','bad');return;}
+      var m=/^([A-Z]+)(\d+)$/.exec(sel),r0=parseInt(m[2],10),to=cfg.fillTo||NR,n=0;
+      if(r0>=to){say('Pastga to‘ldirish '+to+'-qatorgacha ishlaydi: yuqoriroqdagi katakni tanlang.','bad');return;}
+      for(var r=r0+1;r<=to;r++){var a=m[1]+r;if(cfg.locked&&cfg.locked(a))continue;edits[a]=shift(raw,r-r0,0);n++;}
+      merge();save();render();say('⬇ '+sel+' dagi formula '+n+' ta katakka nusxalandi. Havolalar qanday o‘zgarganini ko‘rish uchun pastdagi katakni bosing.','ok');
+    });
+    box.querySelector('.rts-sf').addEventListener('click',function(){showF=!showF;this.textContent=showF?'123 Qiymatlarni ko‘rsatish':'ƒx Formulalarni ko‘rsatish';render();});
+    box.querySelector('.rts-rs').addEventListener('click',function(){if(!confirm('Jadvaldagi barcha o‘zgarishlaringiz o‘chiriladi. Davom etasizmi?'))return;edits={};merge();save();say('Jadval asl holatiga qaytarildi.');select('A1');});
+    var api={val:function(a){cache={};vis={};return evalCell(a);},raw:function(a){return cells[a]==null?'':String(cells[a]);},isE:isE,fmt:fmt,
+      set:function(a,v){edits[a]=v;merge();save();select(a);},goto:function(a){select(a);inp.focus();}};
+    select(cfg.start||'A1');
+    return api;
+  }
+
+  function near(v,x,t){return typeof v==='number'&&Math.abs(v-x)<(t||0.01);}
+  function uses(a,c,re){return /^=/.test(a.raw(c))&&re.test(a.raw(c));}
+  var H={A1:'№',B1:'Jinsi',C1:'Yoshi',D1:'Hudud',E1:'Soat (kuniga)',F1:'Qoniqish (1–5)'};
+  var R=[['Ayol',18,'Shahar',4,4],['Erkak',19,'Qishloq',3,3],['Ayol',20,'Shahar',6,2],['Erkak',18,'Shahar',5,4],['Ayol',21,'Qishloq',2,5],['Erkak',22,'Qishloq',7,2],['Ayol',19,'Shahar',3,4],['Ayol',18,'Qishloq',5,3],['Erkak',20,'Shahar',4,5],['Ayol',23,'Shahar',8,1],['Erkak',19,'Qishloq',2,4],['Ayol',18,'Shahar',3,4]];
+  function base(extra,rows){var D={},k,i,j;for(k in H)D[k]=H[k];rows=rows||R;for(i=0;i<rows.length;i++){D['A'+(i+2)]=String(i+1);for(j=0;j<5;j++)if(rows[i][j]!==null)D['BCDEF'[j]+(i+2)]=String(rows[i][j]);}for(k in extra)D[k]=extra[k];return D;}
+  var E=R.map(function(r){return r[3];}), F=R.map(function(r){return r[4];});
+  function col(a,c,r1,r2,fn){for(var r=r1;r<=r2;r++){if(!fn(a.val(c+r),r-r1))return false;}return /^=/.test(a.raw(c+r2));}
+  function mk(id,cfg,T,label){
+    var w=document.getElementById(id); if(!w) return;
+    var ms=w.querySelector('.a07-ms'), sm=w.querySelector('.a07-sum'), last=-1;
+    cfg.onChange=function(a){var h='',n=0;for(var i=0;i<T.length;i++){var ok=false;try{ok=T[i].ok(a);}catch(e){}if(ok)n++;h+='<div class="'+(ok?'ok':'')+'">'+T[i].t+'</div>';}
+      ms.innerHTML=h; sm.textContent='Bajarildi: '+n+' / '+T.length+(n===T.length?' — barakalla! 🎉':'');
+      if(n!==last){last=n;if(window.KG&&window.KG.setScore&&n>0)window.KG.setScore(id,n,T.length,label);}};
+    cfg.key='A07:'+id; rtSheet(w.querySelector('.a07-host'),cfg);
+  }
+  function lockData(a){var m=/^([A-Z]+)(\d+)$/.exec(a);return (+m[2]<=13&&'ABCDEF'.indexOf(m[1])>=0)||(+m[2]===1);}
+  /* 1-varaq */
+  mk('a07-s1',{cols:9,rows:17,fillTo:13,start:'G2',data:base({G1:'Haftalik soat',H1:'Sutkadan %',A15:'Jami:',A16:'O‘rtacha:'}),locked:lockData,
+    hl:function(a){return /^G([2-9]|1[0-3])$/.test(a)||/^H([2-9]|1[0-3])$/.test(a)||a==='E15'||a==='E16';}},[
+    {t:'<b>1.</b> G ustunida haftalik soat: G2 ga <code>=E2*7</code>, so‘ng G13 gacha to‘ldiring.',ok:function(a){return col(a,'G',2,13,function(v,i){return near(v,E[i]*7);});}},
+    {t:'<b>2.</b> H ustunida kunlik vaqt sutkaning necha foizi: <code>=E2/24*100</code>, H13 gacha.',ok:function(a){return col(a,'H',2,13,function(v,i){return near(v,E[i]/24*100);});}},
+    {t:'<b>3.</b> E15 da barcha talabalarning jami kunlik soati (SUM).',ok:function(a){return near(a.val('E15'),52)&&/^=/.test(a.raw('E15'));}},
+    {t:'<b>4.</b> E16 da bir talabaga to‘g‘ri keladigan o‘rtacha soat — AVERAGE’siz: jami / talabalar soni (<code>=E15/12</code> yoki <code>=E15/COUNT(E2:E13)</code>).',ok:function(a){return near(a.val('E16'),52/12)&&/^=/.test(a.raw('E16'))&&!/AVERAGE|СРЗНАЧ/i.test(a.raw('E16'));}}
+  ],'7.2: matematik amallar (1-varaq)');
+  /* 2-varaq */
+  mk('a07-s2',{cols:9,rows:18,fillTo:13,start:'C15',data:base({G1:'Faollik',H1:'Xavf guruhi',A15:'Natijalar →'}),locked:lockData,
+    hl:function(a){return ['C15','C16','F15','B15','B16','E17'].indexOf(a)>=0;}},[
+    {t:'<b>5.</b> C15 — o‘rtacha yosh (AVERAGE).',ok:function(a){return near(a.val('C15'),235/12)&&uses(a,'C15',/AVERAGE|СРЗНАЧ/i);}},
+    {t:'<b>6.</b> C16 — yosh oralig‘i: eng katta yosh minus eng kichik yosh (MAX va MIN).',ok:function(a){return a.val('C16')===5&&uses(a,'C16',/MAX|МАКС/i)&&uses(a,'C16',/MIN|МИН/i);}},
+    {t:'<b>7.</b> F15 — qoniqish bahosining medianasi (MEDIAN).',ok:function(a){return a.val('F15')===4&&uses(a,'F15',/MEDIAN|МЕДИАНА/i);}},
+    {t:'<b>8.</b> B15 — ayollar soni (COUNTIF).',ok:function(a){return a.val('B15')===7&&uses(a,'B15',/COUNTIF|СЧ[ЁЕ]ТЕСЛИ/i);}},
+    {t:'<b>9.</b> B16 — qoniqishi 4 va undan yuqori bo‘lgan ayollar soni (COUNTIFS, ikki shart).',ok:function(a){return a.val('B16')===4&&uses(a,'B16',/COUNTIFS|СЧ[ЁЕ]ТЕСЛИМН/i);}},
+    {t:'<b>10.</b> E17 — shaharlik talabalarning o‘rtacha kunlik soati (AVERAGEIF).',ok:function(a){return near(a.val('E17'),33/7)&&uses(a,'E17',/AVERAGEIF|СРЗНАЧЕСЛИ/i);}},
+    {t:'<b>11.</b> G ustuni: kuniga 5 soat va undan ko‘p bo‘lsa «Yuqori», aks holda «Oddiy» (IF), G13 gacha.',ok:function(a){return col(a,'G',2,13,function(v,i){return String(v).toLowerCase()===(E[i]>=5?'yuqori':'oddiy');})&&uses(a,'G2',/IF|ЕСЛИ/i);}},
+    {t:'<b>12.</b> H ustuni: kuniga 5+ soat <i>va</i> qoniqish 3 yoki past bo‘lsa «Xavf», aks holda bo‘sh matn "" (IF + AND), H13 gacha.',ok:function(a){return col(a,'H',2,13,function(v,i){var w=(E[i]>=5&&F[i]<=3);return w?String(v).toLowerCase()==='xavf':(v===''||v===null);})&&uses(a,'H2',/AND|И\(/i);}}
+  ],'7.3: statistik va mantiqiy funksiyalar (2-varaq)');
+  /* 3-varaq */
+  var lab={H1:'Ko‘rsatkich',I1:'Ayol',J1:'Erkak',K1:'Jami',L1:'Nazorat',H2:'Soni',H3:'O‘rtacha soat',H4:'O‘rtacha qoniqish',H5:'Ulushi, %'};
+  mk('a07-s3',{cols:12,rows:14,fillTo:13,start:'I2',data:base(lab),
+    locked:function(a){return lockData(a)||/^H[1-5]$/.test(a);},hl:function(a){return /^[IJK][2-5]$/.test(a)||a==='L2';}},[
+    {t:'<b>13.</b> 2-qator: I2 — ayollar, J2 — erkaklar soni (COUNTIF), K2 — jami (COUNTA yoki I2+J2).',ok:function(a){return a.val('I2')===7&&a.val('J2')===5&&a.val('K2')===12&&/^=/.test(a.raw('I2'))&&/^=/.test(a.raw('J2'))&&/^=/.test(a.raw('K2'));}},
+    {t:'<b>14.</b> 3-qator: ayollar, erkaklar va barcha talabalarning o‘rtacha kunlik soati (AVERAGEIF / AVERAGE).',ok:function(a){return near(a.val('I3'),31/7)&&near(a.val('J3'),21/5)&&near(a.val('K3'),52/12)&&/^=/.test(a.raw('I3'));}},
+    {t:'<b>15.</b> 4-qator: ayollar, erkaklar va barcha talabalarning o‘rtacha qoniqishi.',ok:function(a){return near(a.val('I4'),23/7)&&near(a.val('J4'),18/5)&&near(a.val('K4'),41/12)&&/^=/.test(a.raw('I4'));}},
+    {t:'<b>16.</b> 5-qator: ulushi foizda — I5 ga <code>=I2/$K$2*100</code>, keyin J5 va K5 (K5 = 100 chiqishi kerak). Mutlaq havola shart!',ok:function(a){return near(a.val('I5'),700/12)&&near(a.val('J5'),500/12)&&near(a.val('K5'),100)&&/\$K\$2/i.test(a.raw('I5'))&&/\$K\$2/i.test(a.raw('J5'));}},
+    {t:'<b>17.</b> L2 — nazorat: ayollar + erkaklar = anketalar soni (COUNTA(A2:A13)) bo‘lsa «OK», aks holda «XATO».',ok:function(a){return String(a.val('L2')).toUpperCase()==='OK'&&uses(a,'L2',/IF|ЕСЛИ/i)&&/I2/i.test(a.raw('L2'));}}
+  ],'7.4: xulosa jadvali va nazorat (3-varaq)');
+  /* Boss */
+  var BR=[['Ayol',19,'Shahar',4,4],['Erkak',20,'Qishloq',3,7],['Ayol',190,'Shahar',5,3],['Erkak',18,'Shahar',null,4],['Ayol',21,'Qishloq',6,2],['Erkak',22,'Shahar',2,0],['Ayol',18,'Qishloq',5,5],['Erkak',19,'Shahar',3,4],['Ayol',20,'Qishloq',7,3],['Erkak',23,'Shahar',4,5]];
+  var bad=BR.map(function(r){return r[1]<14||r[1]>100||r[4]<1||r[4]>5;});
+  mk('a07-boss',{cols:8,rows:15,fillTo:11,start:'G2',data:base({G1:'Tekshiruv',A13:'Natijalar →'},BR),
+    locked:function(a){var m=/^([A-Z]+)(\d+)$/.exec(a);return (+m[2]<=11&&'ABCDEF'.indexOf(m[1])>=0)||(+m[2]===1);},
+    hl:function(a){return /^G([2-9]|1[01])$/.test(a)||['G13','E13','E14'].indexOf(a)>=0;}},[
+    {t:'<b>B1.</b> G ustuni: yosh 14 dan kichik yoki 100 dan katta, <i>yoki</i> qoniqish 1 dan kichik yoki 5 dan katta bo‘lsa «XATO», aks holda «OK» (IF + OR), G11 gacha.',ok:function(a){var ok=col(a,'G',2,11,function(v,i){return String(v).toUpperCase()===(bad[i]?'XATO':'OK');});return ok&&uses(a,'G2',/OR|ИЛИ/i);}},
+    {t:'<b>B2.</b> G13 — nechta anketa xato (COUNTIF).',ok:function(a){return a.val('G13')===3&&uses(a,'G13',/COUNTIF|СЧ[ЁЕ]ТЕСЛИ/i);}},
+    {t:'<b>B3.</b> E13 — faqat «OK» anketalar bo‘yicha o‘rtacha kunlik soat (AVERAGEIF G ustuni bo‘yicha).',ok:function(a){return near(a.val('E13'),29/6)&&uses(a,'E13',/AVERAGEIF|СРЗНАЧЕСЛИ/i);}},
+    {t:'<b>B4.</b> E14 — soati kiritilmagan anketalar soni (COUNTBLANK).',ok:function(a){return a.val('E14')===1&&uses(a,'E14',/COUNTBLANK|СЧИТАТЬПУСТОТЫ/i);}}
+  ],'Boss: iflos ma’lumotlar ovchisi');
+})();
+</script>

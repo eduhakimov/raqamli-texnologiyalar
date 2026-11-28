@@ -1,0 +1,468 @@
+<!--meta
+{
+  "lead": "Kurs ishi mavzusi: «Yoshlar mehnat migratsiyasi». Google’ga yozasiz — 2 million natija: bloglar, yangiliklar, forum janjallari, reklama… Ilmiy maqola qayerda? Bugun siz <b>raqamli detektiv</b> bo‘lasiz: kalit so‘zlar va qidiruv operatorlari bilan kerakli manbani bir necha soniyada topasiz, elektron kutubxonadan adabiyot tanlaysiz, manba ishonchliligini baholaysiz va topilganlarni tartibli manbalar ro‘yxatiga aylantirasiz.",
+  "goals": [
+    "sotsiologik mavzuni tadqiqot savoli va kalit so‘zlar to‘plamiga (o‘zbek, rus, ingliz tillarida) aylantira olasiz",
+    "qidiruv tizimi, ilmiy qidiruv (Google Scholar), elektron kutubxona, rasmiy statistika va huquqiy bazalarni maqsadga qarab tanlay olasiz",
+    "qidiruv operatorlaridan (\"…\", -, OR, site:, filetype:, intitle:, after:) foydalanib natijalarni toraytira olasiz",
+    "manbalarni CRAAP mezonlari (dolzarblik, moslik, muallif, aniqlik, maqsad) bo‘yicha baholay olasiz",
+    "topilgan manbalarni jadvalga tizimlashtirib, bibliografik tavsifini to‘g‘ri yoza olasiz"
+  ],
+  "z": "Raqamli detektiv",
+  "pyto": "Amaliyot qoidasi: <b>avval o‘ylang, keyin qidiring</b>. Qidiruv satriga yozishdan oldin 30 soniya sarflab kalit so‘zlar ro‘yxatini tuzing — bu sizga 30 daqiqa tejaydi. Simulyatordagi manbalar o‘quv maqsadida to‘qilgan, lekin operatorlar haqiqiy qidiruv tizimlaridagidek ishlaydi."
+}
+-->
+<div class="hook"><b class="q">Nega ikki talaba bitta mavzuda turli sifatdagi kurs ishi yozadi?</b><p>Aziz Google’ga «yoshlar migratsiya» deb yozdi va birinchi sahifadagi 5 ta saytdan (ulardan 3 tasi blog) parcha ko‘chirdi. Malika esa <code>"mehnat migratsiyasi" yoshlar filetype:pdf after:2020</code> deb qidirdi, Google Scholar va elektron kutubxonani tekshirdi, rasmiy statistikadan jadval topdi va har bir manbani baholadi. Ikkalasi bir soat ishladi. Farq — <b>qidiruv madaniyatida</b>. Bugun shu madaniyatni amalda o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Kalit so‘z (keyword)","d":"Mavzuning mazmunini ifodalovchi va qidiruvda ishlatiladigan so‘z yoki ibora: «mehnat migratsiyasi», «labor migration»."},
+   {"t":"Qidiruv operatori","d":"Qidiruvni aniqlashtiruvchi maxsus belgi yoki buyruq: qo‘shtirnoq, minus, OR, site:, filetype:."},
+   {"t":"Elektron kutubxona","d":"Kitob, darslik va maqolalarning raqamli to‘plami va katalogi: ZiyoNET kutubxonasi, CyberLeninka, Open Textbook Library."},
+   {"t":"Ilmiy (taqrizlangan) maqola","d":"Nashrdan oldin mutaxassislar tomonidan tekshirilgan (peer review) ilmiy jurnaldagi maqola."},
+   {"t":"Birlamchi manba","d":"Bevosita ma’lumot: so‘rov natijalari, statistik jadval, qonun matni, intervyu yozuvi."},
+   {"t":"Ikkilamchi manba","d":"Birlamchi manbalarni tahlil qilgan yoki qayta hikoya qilgan matn: sharh, darslik, yangilik maqolasi."},
+   {"t":"CRAAP testi","d":"Manba ishonchliligini baholash mezonlari: Currency (dolzarblik), Relevance (moslik), Authority (muallif), Accuracy (aniqlik), Purpose (maqsad)."},
+   {"t":"Bibliografik tavsif","d":"Manbani topish uchun yetarli ma’lumotlar: muallif, yil, sarlavha, nashriyot yoki jurnal, sahifa, havola (DOI/URL)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">1.1-jadval. Qidiruv operatorlari (Google va boshqa ko‘p tizimlarda)</div>
+  <table><thead><tr><th>Operator</th><th>Misol</th><th>Ma’nosi</th></tr></thead><tbody>
+    <tr><td><code>"…"</code></td><td><code>"yoshlar bandligi"</code></td><td>aynan shu ibora, so‘zlar shu tartibda</td></tr>
+    <tr><td><code>-</code></td><td><code>migratsiya -futbol</code></td><td>bu so‘z bor sahifalarni chiqarib tashlash</td></tr>
+    <tr><td><code>OR</code></td><td><code>ajrim OR nikoh</code></td><td>so‘zlardan biri bo‘lsa yetarli (katta harflar bilan!)</td></tr>
+    <tr><td><code>site:</code></td><td><code>site:stat.uz</code>, <code>site:uz</code></td><td>faqat ko‘rsatilgan sayt yoki domen ichida</td></tr>
+    <tr><td><code>filetype:</code></td><td><code>filetype:pdf</code></td><td>faqat shu turdagi fayllar (pdf, docx, xlsx, pptx)</td></tr>
+    <tr><td><code>intitle:</code></td><td><code>intitle:sotsiologiya</code></td><td>so‘z sahifa sarlavhasida bo‘lsin</td></tr>
+    <tr><td><code>after:</code> / <code>before:</code></td><td><code>after:2020</code></td><td>ko‘rsatilgan sanadan keyin / oldin e’lon qilinganlar</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Esda tuting</span><p>Qidiruv tizimlari vaqti-vaqti bilan operatorlarni o‘zgartiradi: ba’zilari ishlamay qolishi, yangilari qo‘shilishi mumkin. Har bir tizimning «Kengaytirilgan qidiruv» (Advanced search) sahifasi xuddi shu imkoniyatlarni tugma va maydonlar orqali beradi.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"<code>\"raqamli tafovut\"</code> qidiruvi faqat bu ikki so‘z yonma-yon va shu tartibda kelgan sahifalarni beradi.","a":true,"e":"Qo‘shtirnoq — aynan ibora."},
+   {"s":"<code>migratsiya -oila</code> natijalarida «oila» so‘zi bo‘lishi mumkin.","a":false,"e":"Minus belgisi bu so‘z bor sahifalarni chiqarib tashlaydi."},
+   {"s":"<code>site:uz</code> faqat .uz domenidagi saytlarni ko‘rsatadi.","a":true,"e":"site: butun domen zonasi uchun ham ishlaydi."},
+   {"s":"Blog va forum fikrlari kurs ishida ilmiy manba sifatida ishlatilishi mumkin.","a":false,"e":"Ular odamlar fikrini o‘rganish uchun «ma’lumot» bo‘lishi mumkin, lekin dalil sifatidagi ilmiy manba emas."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Izlash va yig‘ish" data-sub="1.1-mavzu">
+  <h2>Sotsiologik tadqiqot uchun raqamli axborotlarni izlash va yig‘ish</h2>
+  <p class="lead-p">Qidiruv — tasodifiy «Google’lash» emas, balki rejali jarayon. Namunaviy topshiriqni qadamma-qadam bajaramiz. «Bajardim» tugmalarini bosib boring.</p>
+
+  <h3>Namunaviy topshiriq. «Yoshlar mehnat migratsiyasi» bo‘yicha qidiruv rejasi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Mavzuni savolga aylantiring</div><p>«Yoshlar mehnat migratsiyasi» — juda keng. Tadqiqot savoli: <b>«Andijon viloyati yoshlarini xorijga mehnat migratsiyasiga undayotgan asosiy omillar qaysilar?»</b> Endi nimani qidirish aniq: omillar, yoshlar, mehnat migratsiyasi, hudud.</p></li>
+    <li><div class="st-title">Kalit so‘zlar xaritasini tuzing</div><p>Har bir tushuncha uchun sinonim va boshqa tillardagi muqobili: <i>mehnat migratsiyasi</i> — «трудовая миграция» — «labor migration»; <i>yoshlar</i> — «молодёжь» — «youth»; <i>omillar</i> — «sabablar», «факторы», «drivers». Ilmiy adabiyotning katta qismi rus va ingliz tillarida — uch tilda qidiring.</p></li>
+    <li><div class="st-title">Manba turlarini rejalashtiring</div><p>Nazariya — darslik va monografiyalar (elektron kutubxona); empirik natijalar — ilmiy maqolalar (Google Scholar, CyberLeninka); raqamlar — rasmiy statistika (stat.uz); huquqiy asos — qonunchilik bazasi (lex.uz); jamoatchilik kayfiyati — yangiliklar va ijtimoiy tarmoqlar (faqat ehtiyotkorlik bilan).</p></li>
+    <li><div class="st-title">Qidiring va toraytiring</div><p>Avval keng so‘rov, keyin operatorlar bilan toraytirish: <code>"mehnat migratsiyasi" yoshlar</code> → <code>… filetype:pdf after:2019</code> → <code>… site:uz</code>.</p></li>
+    <li><div class="st-title">Baholang va saqlang</div><p>Har bir manbani CRAAP bo‘yicha tez baholang. Yaroqlilarini jadvalga yozing: muallif, yil, sarlavha, havola, asosiy fikr, qaysi bo‘limda ishlatiladi. Faylni tartibli nom bilan saqlang.</p></li>
+  </ol>
+
+  <div class="w-order" data-title="Qidiruv bosqichlarini tartiblang" data-desc="Mavzu: «Talabalar va ijtimoiy tarmoqlarga qaramlik». To‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Tadqiqot savolini aniqlash","Kalit so‘zlar va sinonimlarni uch tilda yozish","Manba turlarini tanlash (kutubxona, Scholar, statistika)","Operatorlar bilan qidirish va natijani toraytirish","Manbalarni CRAAP bo‘yicha baholash","Manbalar jadvalini to‘ldirish va fayllarni saqlash"]
+  </script></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <p>Bashoratingizni belgilang, keyin pastdagi «Qidiruv kvesti» simulyatorida (1.3-bo‘lim) so‘rovni yozib tekshiring.</p>
+  <div class="w-trials" data-title="Qidiruv natijasini oldindan ayting"><script type="application/json">
+  [{"t":"Ibora va oddiy so‘zlar","task":"<p>Ikki so‘rov: <code>yoshlar bandligi</code> va <code>\"yoshlar bandligi\"</code>.</p>","predict":{"q":"Qaysi biri kamroq natija beradi?","o":["Qo‘shtirnoqlisi","Qo‘shtirnoqsizi","Bir xil","Qo‘shtirnoqlisi hech narsa topmaydi"],"a":0},"result":"Qo‘shtirnoqli so‘rov kamroq, lekin aniqroq natija beradi.","why":"Qo‘shtirnoqsiz so‘rov ikki so‘z sahifaning istalgan joyida (masalan, «yoshlarning … bandligini») bo‘lsa ham topadi.","more":"Simulyatorda: qonun matni faqat qo‘shtirnoqsiz so‘rovda chiqadi."},
+   {"t":"Minus operatori","task":"<p><code>migratsiya -oila</code></p>","predict":{"q":"«Mehnat migratsiyasi va oila» maqolasi natijada chiqadimi?","o":["Yo‘q","Ha, birinchi o‘rinda","Ha, oxirida","Faqat PDF bo‘lsa"],"a":0},"result":"Chiqmaydi.","why":"Minus — «bu so‘z bo‘lgan hamma narsani olib tashla». Ehtiyot bo‘ling: kerakli manbani ham yo‘qotib qo‘yishingiz mumkin."},
+   {"t":"OR katta harfda","task":"<p><code>ajrim OR nikoh</code> va <code>ajrim or nikoh</code></p>","predict":{"q":"Natijalar bir xilmi?","o":["Yo‘q: kichik «or» oddiy so‘z deb qabul qilinadi","Ha, har doim bir xil","Ikkalasi ham xato beradi","Kichik «or» kuchliroq"],"a":0},"result":"Farq qiladi.","why":"Operator OR katta harflar bilan yoziladi; kichik «or» oddiy qidiruv so‘zi bo‘lib qoladi.","more":"OR o‘rniga | belgisi ham ishlatiladi."},
+   {"t":"Fayl turi","task":"<p><code>\"raqamli tafovut\" filetype:xlsx</code></p>","predict":{"q":"Nima topiladi?","o":["Excel jadvallari (masalan, statistik ma’lumot)","Faqat ilmiy maqolalar","Videolar","Hech narsa — bunday operator yo‘q"],"a":0},"result":"Excel formatidagi jadvallar.","why":"filetype:xlsx — tayyor raqamli ma’lumot topishning tez yo‘li: statistik to‘plamlar ko‘pincha xlsx yoki csv shaklida."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Raqamli manbalar" data-sub="1.2-mavzu">
+  <h2>Internet, elektron kutubxona va boshqa raqamli manbalardan sotsiologik mavzuga oid axborotlarni izlash</h2>
+  <p class="lead-p">Har bir manba turining o‘z «qurollari» bor. Hammasini bitta qidiruv tizimidan kutish — bitta kalit bilan barcha eshiklarni ochishga urinish.</p>
+
+  <div class="table-wrap"><div class="cap">1.2-jadval. Sotsiolog uchun raqamli manbalar xaritasi</div>
+  <table><thead><tr><th>Manba</th><th>Nima uchun</th><th>Qidiruv maslahati</th></tr></thead><tbody>
+    <tr><td>Umumiy qidiruv (Google, Yandex, Bing)</td><td>tezkor umumiy tasavvur, rasmiy sahifalar, hisobotlar</td><td>operatorlar: <code>site:</code>, <code>filetype:pdf</code></td></tr>
+    <tr><td>Google Scholar (scholar.google.com)</td><td>ilmiy maqola, dissertatsiya, kitoblar</td><td>«Iqtiboslar soni» (Cited by), yil filtri, «O‘xshash maqolalar»</td></tr>
+    <tr><td>ZiyoNET elektron kutubxonasi (library.ziyonet.uz)</td><td>o‘zbek tilidagi darslik, qo‘llanma, referatlar</td><td>muallif va mavzu bo‘yicha katalog</td></tr>
+    <tr><td>CyberLeninka, DOAJ</td><td>ochiq kirishli ilmiy jurnallar (rus va ingliz)</td><td>rus tilidagi kalit so‘zlar bilan</td></tr>
+    <tr><td>Open Textbook Library, BCcampus</td><td>ingliz tilidagi bepul ochiq darsliklar</td><td>fan bo‘limi bo‘yicha ko‘rish</td></tr>
+    <tr><td>Rasmiy statistika (stat.uz), ochiq ma’lumotlar (data.egov.uz)</td><td>aholi, bandlik, migratsiya raqamlari</td><td>yil va hudud bo‘yicha; xlsx/csv yuklab olish</td></tr>
+    <tr><td>LEX.UZ</td><td>qonun va qarorlarning rasmiy matni</td><td>hujjat nomi yoki raqami bo‘yicha</td></tr>
+    <tr><td>Ijtimoiy tarmoqlar, forumlar</td><td>jamoatchilik kayfiyati, tajribalar (o‘rganish obyekti sifatida)</td><td>dalil emas — ma’lumot sifatida; 13, 15-amaliyotlarda batafsil</td></tr>
+  </tbody></table></div>
+
+  <h3>Simulyator: elektron kutubxona katalogi</h3>
+  <p>Bu katalogda fan dasturimizdagi haqiqiy adabiyotlar bor. Filtrlardan (til, tur, yil, mavzu) foydalanib topshiriqdagi manbani toping va <b>«✔ Shu manba»</b> tugmasini bosing.</p>
+  <div class="card" id="a01-kat">
+    <style>
+      #a01-kat .a01-ms{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+      #a01-kat .a01-ms button{border:1px solid var(--line-2);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 12px;font:600 .86rem var(--f-body);cursor:pointer}
+      #a01-kat .a01-ms button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+      #a01-kat .a01-ms button.done:after{content:" ✅"}
+      #a01-kat .a01-task{padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(253,230,138,.35),rgba(251,207,232,.25));margin-bottom:10px}
+      #a01-kat .a01-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px}
+      #a01-kat label{font-size:.8rem;color:var(--text-2);display:flex;flex-direction:column;gap:3px}
+      #a01-kat input,#a01-kat select{padding:7px 8px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;min-width:0}
+      #a01-kat .a01-r{display:grid;gap:8px;max-height:420px;overflow:auto;padding-right:4px}
+      #a01-kat .a01-it{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--surface-2)}
+      #a01-kat .a01-cv{flex:none;width:42px;height:56px;border-radius:6px;display:grid;place-items:center;font-size:1.3rem}
+      #a01-kat .a01-it b{display:block}
+      #a01-kat .a01-it small{color:var(--text-2)}
+      #a01-kat .a01-it button{margin-left:auto;flex:none}
+      #a01-kat .a01-fb{margin-top:10px;min-height:1.4em}
+    </style>
+    <h4 style="margin-top:0">📚 Elektron katalog</h4>
+    <div class="a01-ms"></div>
+    <div class="a01-task"></div>
+    <div class="a01-f">
+      <label>Sarlavha / muallif<input class="k-q" type="text" placeholder="so‘z yozing…"></label>
+      <label>Til<select class="k-t"><option value="">hammasi</option><option>o‘zbek</option><option>rus</option><option>ingliz</option></select></label>
+      <label>Tur<select class="k-y"><option value="">hammasi</option><option>darslik</option><option>o‘quv qo‘llanma</option><option>ochiq darslik</option></select></label>
+      <label>Yildan<select class="k-a"><option value="0">istalgan</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option></select></label>
+      <label>Mavzu<select class="k-m"><option value="">hammasi</option><option>axborot texnologiyalari</option><option>ma’lumotlar bazasi</option><option>tarmoqlar</option><option>axborot xavfsizligi</option><option>sun’iy intellekt</option><option>ofis dasturlari</option><option>iqtisodiyotda AKT</option><option>dasturlash</option><option>operatsion tizimlar</option><option>robototexnika</option></select></label>
+    </div>
+    <div style="font-size:.88rem;color:var(--text-2)" class="k-n"></div>
+    <div class="a01-r"></div>
+    <div class="a01-fb"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a01-kat'); if(!w) return;
+    var B=[
+      [1,'Sadikova F.S.','Raqamli axborot texnologiyalari','o‘zbek','o‘quv qo‘llanma',2023,'axborot texnologiyalari','Buxoro: «Sadriddin Salim Buxoriy», 288 b.'],
+      [2,'Badalxodjayev T.I.','Axborot texnologiyalari','o‘zbek','darslik',2024,'axborot texnologiyalari','Andijon'],
+      [3,'Arabbayev A.X.','Texnik tizimlarda axborot texnologiyalari','o‘zbek','o‘quv qo‘llanma',2025,'axborot texnologiyalari','T.: «Universitet», 199 b.'],
+      [4,'Murodova G.B.','Ma’lumotlar bazasini boshqarish tizimlari','o‘zbek','o‘quv qo‘llanma',2024,'ma’lumotlar bazasi','Buxoro, 148 b.'],
+      [5,'Narzullayeva F.S.','Iqtisodiyotda axborot-kommunikatsion texnologiyalar va tizimlar','o‘zbek','o‘quv qo‘llanma',2023,'iqtisodiyotda AKT','Buxoro: «Durdona»'],
+      [6,'Imomova Sh.M.','Iqtisodiyotda axborot-kommunikatsion texnologiyalar va tizimlar','o‘zbek','o‘quv qo‘llanma',2022,'iqtisodiyotda AKT','Buxoro: «Durdona»'],
+      [7,'Nechitaylo A.A. va boshq.','Информация и информационная культура','rus','o‘quv qo‘llanma',2024,'axborot texnologiyalari','Samara universiteti, 68 b.'],
+      [8,'Vostokin S.V.','Архитектура операционных систем','rus','o‘quv qo‘llanma',2023,'operatsion tizimlar','Samara universiteti, 84 b.'],
+      [9,'Agafonov A.A., Belov A.M.','Основы технологий баз данных','rus','o‘quv qo‘llanma',2023,'ma’lumotlar bazasi','Samara universiteti, 304 b.'],
+      [10,'Xaritonov A., Djamankulov A.','Компьютерные сети и протоколы передачи данных','rus','o‘quv qo‘llanma',2023,'tarmoqlar','ITMO universiteti, 136 b.'],
+      [11,'Roy S., Daniel C., Agrawal M.','Fundamentals of Information Technology','ingliz','ochiq darslik',2023,'axborot texnologiyalari','University of South Florida'],
+      [12,'Bolling T. va boshq.','Workplace Software and Skills','ingliz','ochiq darslik',2023,'ofis dasturlari','Houston: OpenStax'],
+      [13,'Bentley D.','Current & Emerging Computing Technology','ingliz','ochiq darslik',2022,'axborot texnologiyalari','BCcampus'],
+      [14,'Bobojonova M.A.','Python dasturlash tili','o‘zbek','o‘quv qo‘llanma',2023,'dasturlash','Buxoro, 108 b.'],
+      [15,'Bo‘ronova G.Yo.','Virtual robototexnika asoslari','o‘zbek','o‘quv qo‘llanma',2023,'robototexnika','Buxoro, 140 b.'],
+      [16,'Jmurov D.B., Jukov S.V.','Программно-аппаратные средства защиты информации','rus','o‘quv qo‘llanma',2022,'axborot xavfsizligi','Samara universiteti, 80 b.'],
+      [17,'Frické M.','Artificial Intelligence and Librarianship: Notes for Teaching','ingliz','o‘quv qo‘llanma',2024,'sun’iy intellekt','SoftOption, 3-nashr']
+    ];
+    var M=[
+      {n:'1-topshiriq',t:'Ma’lumotlar bazalari mavzusidagi <b>o‘zbek tilidagi</b> o‘quv qo‘llanmani toping (3-ma’ruzaga tayyorgarlik uchun).',id:4},
+      {n:'2-topshiriq',t:'<b>Ingliz tilidagi</b> ochiq darsliklardan ofis dasturlari (Word, Excel) bo‘yicha qo‘llanmani toping.',id:12},
+      {n:'3-topshiriq',t:'Sun’iy intellektning kutubxona ishidagi o‘rni haqidagi <b>eng yangi</b> manbani toping (18-ma’ruza uchun).',id:17},
+      {n:'4-topshiriq',t:'<b>Rus tilidagi</b>, axborotni himoyalash vositalariga oid qo‘llanmani toping (15-ma’ruza uchun).',id:16}
+    ];
+    var cur=0, done={}, COL={'o‘zbek':'#99F6E4','rus':'#C4B5FD','ingliz':'#FDE68A'};
+    var ms=w.querySelector('.a01-ms'), task=w.querySelector('.a01-task'), res=w.querySelector('.a01-r'), fb=w.querySelector('.a01-fb');
+    M.forEach(function(m,i){ var b=document.createElement('button'); b.type='button'; b.textContent=m.n; b.addEventListener('click',function(){ cur=i; ui(); }); ms.appendChild(b); });
+    function ui(){ [].forEach.call(ms.children,function(b,i){ b.className=(i===cur?'on':'')+(done[i]?' done':''); }); task.innerHTML='🎯 '+M[cur].t; fb.textContent=''; }
+    function v(s){ return w.querySelector(s).value; }
+    function norm(s){ return s.toLowerCase().replace(/[‘’ʻʼ`']/g,"'"); }
+    function render(){
+      var q=norm(v('.k-q').trim()), t=v('.k-t'), y=v('.k-y'), a=+v('.k-a'), m=v('.k-m');
+      var R=B.filter(function(b){ return (!q || norm(b[1]+' '+b[2]).indexOf(q)>=0) && (!t||b[3]===t) && (!y||b[4]===y) && (!a||b[5]>=a) && (!m||b[6]===m); });
+      res.innerHTML='';
+      R.forEach(function(b){ var d=document.createElement('div'); d.className='a01-it'; d.innerHTML='<span class="a01-cv" style="background:'+COL[b[3]]+'">📘</span><span><b>'+b[2]+'</b><small>'+b[1]+' · '+b[5]+' · '+b[4]+' · '+b[3]+' tili · '+b[7]+'</small></span><button class="btn sm" type="button">✔ Shu manba</button>'; d.querySelector('button').addEventListener('click',function(){ pick(b); }); res.appendChild(d); });
+      w.querySelector('.k-n').textContent='Katalogda topildi: '+R.length+' ta';
+    }
+    function pick(b){
+      if(b[0]===M[cur].id){ done[cur]=1; fb.innerHTML='✅ <b>To‘g‘ri!</b> Bibliografik tavsif: '+b[1]+' '+b[2]+'. – '+b[7]+', '+b[5]+'.'; var n=Object.keys(done).length; if(window.KG&&window.KG.setScore) window.KG.setScore('a01-kat',n,M.length,'Elektron katalog'); ui(); fb.innerHTML='✅ <b>To‘g‘ri!</b> Bibliografik tavsif: '+b[1]+' '+b[2]+'. – '+b[7]+', '+b[5]+'.'; }
+      else fb.innerHTML='❌ Bu manba topshiriq shartiga mos emas. Shartni qayta o‘qing: til, tur, yil va mavzu filtrlarini tekshiring.';
+    }
+    ['.k-q','.k-t','.k-y','.k-a','.k-m'].forEach(function(s){ w.querySelector(s).addEventListener('input',render); w.querySelector(s).addEventListener('change',render); });
+    ui(); render();
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">Maslahat</span><p>Yaxshi kitob yoki maqola topsangiz, uning <b>adabiyotlar ro‘yxatini</b> ko‘zdan kechiring — bu tayyor «qidiruv natijasi». Google Scholar’da esa teskarisi: «Cited by» (Iqtibos keltirganlar) havolasi shu maqoladan keyin yozilgan yangiroq ishlarni ko‘rsatadi.</p></div>
+</section>
+
+<section class="sec" data-toc="Operatorlar va baholash" data-sub="1.3-mavzu">
+  <h2>Kalit so‘zlar va qidiruv operatorlari yordamida kerakli manbalarni tanlash hamda ularning ishonchliligini baholash</h2>
+  <p class="lead-p">Endi asosiy mashg‘ulot: qidiruv tizimi simulyatori. 24 ta hujjatdan iborat «mini-internet»da operatorlar xuddi haqiqiy qidiruvdagidek ishlaydi. Har bir topshiriq siz yozgan so‘rov natijasiga qarab <b>avtomatik tekshiriladi</b>.</p>
+
+  <div class="card" id="a01-qk"></div>
+  <script>
+  (function(){
+    var D=[
+      [1,'Yoshlar mehnat migratsiyasining ijtimoiy omillari','Farg‘ona vodiysi yoshlari orasida o‘tkazilgan so‘rov natijalari; migratsiya sabablari, iqtisodiy omillar.','ilmiyjurnal.namuna.uz',2022,'pdf','ilmiy maqola'],
+      [2,'Yoshlar migratsiyasi: chet elga ketayotganlar haqida','Mutaxassislar fikri asosida qisqa xabar, aniq raqamlar keltirilmagan.','yangiliklar.namuna.uz',2023,'html','yangilik'],
+      [3,'Nega men Koreyaga ishlashga ketdim — shaxsiy tajriba','Migratsiya, yoshlar, shaxsiy hikoya va maslahatlar.','blog.namuna.uz',2021,'html','blog'],
+      [4,'Aholi bandligi va mehnat migratsiyasi: statistik to‘plam','Yoshlar bandligi ko‘rsatkichlari, hududlar kesimida jadvallar.','statistika.namuna.uz',2023,'pdf','rasmiy hisobot'],
+      [5,'Aholi bandligi: 2018-yil yakunlari','Yoshlar bandligi, ishsizlik darajasi, hududlar bo‘yicha taqqoslash.','statistika.namuna.uz',2019,'pdf','rasmiy hisobot'],
+      [6,'Ijtimoiy tarmoqlar va yoshlarning siyosiy faolligi','Ijtimoiy tarmoqlar ta’siri bo‘yicha so‘rovnoma, 600 respondent, statistik tahlil.','ilmiyjurnal.namuna.uz',2020,'pdf','ilmiy maqola'],
+      [7,'Ijtimoiy tarmoqlarda tarmoq tuzilmasi: nazariy sharh','Ijtimoiy tarmoq tahlili, graf, aloqalar zichligi.','ilmiyjurnal.namuna.uz',2018,'pdf','ilmiy maqola'],
+      [8,'Instagram’da qanday mashhur bo‘lish mumkin','Ijtimoiy tarmoqlar, layklar va obunachilar uchun 10 maslahat.','blog.namuna.uz',2024,'html','blog'],
+      [9,'Ijtimoiy tarmoqlardan foydalanish vaqti oshdi','So‘rov ma’lumotlariga ko‘ra yoshlar kuniga ko‘p soat… (manba ko‘rsatilmagan).','yangiliklar.namuna.uz',2024,'html','yangilik'],
+      [10,'Sotsiologiya asoslari: o‘quv qo‘llanma','Ijtimoiy institutlar: oila, ta’lim, migratsiya mavzulari.','kutubxona.namuna.uz',2021,'pdf','kitob'],
+      [11,'Raqamli sotsiologiya: o‘quv qo‘llanma','Ijtimoiy tarmoqlar, raqamli iz, onlayn so‘rov usullari.','kutubxona.namuna.uz',2023,'pdf','kitob'],
+      [12,'Shaxsga doir ma’lumotlar to‘g‘risida qonun','Shaxsga doir ma’lumotlarni yig‘ish, qayta ishlash va himoya qilish tartibi.','qonun.namuna.uz',2019,'html','qonun'],
+      [13,'Yoshlarga oid davlat siyosati to‘g‘risida qonun','Yoshlarning ta’lim olishi va bandligini ta’minlash kafolatlari.','qonun.namuna.uz',2016,'html','qonun'],
+      [14,'Migratsiyaga ketish kerakmi? Forum muhokamasi','Foydalanuvchilar fikrlari: yoshlar, migratsiya, ish haqi.','forum.namuna.uz',2022,'html','forum'],
+      [15,'Talabalar orasida raqamli tafovut: Andijon misolida','Kurs ishi: 120 talaba orasida so‘rov, raqamli tafovut omillari.','univer.namuna.uz',2023,'docx','talaba ishi'],
+      [16,'Raqamli tafovut va qishloq yoshlari ta’limi','Internetdan foydalanish imkoniyati va ta’lim natijalari, raqamli tafovut ko‘rsatkichlari.','ilmiyjurnal.namuna.uz',2024,'pdf','ilmiy maqola'],
+      [17,'Hududlar bo‘yicha internet foydalanuvchilari','Jadval: hududlar kesimida raqamli tafovut ko‘rsatkichlari.','statistika.namuna.uz',2022,'xlsx','rasmiy jadval'],
+      [18,'Ajrimlar soni oshdimi? Mutaxassislar fikri','Oila, ajrimlar, sotsiolog izohi.','yangiliklar.namuna.uz',2023,'html','yangilik'],
+      [19,'Yosh oilalarda ajrim sabablari: sotsiologik tahlil','Chuqur intervyu, 40 juftlik, ajrim omillari.','ilmiyjurnal.namuna.uz',2021,'pdf','ilmiy maqola'],
+      [20,'Oila sotsiologiyasi','Oila instituti, nikoh, ajrim, asosiy nazariyalar.','kutubxona.namuna.uz',2019,'pdf','kitob'],
+      [21,'Ajrimning 5 sababi — psixolog maslahati','Oila, ajrim, munosabatlar bo‘yicha maslahat.','blog.namuna.uz',2023,'html','blog'],
+      [22,'Mehnat migratsiyasi va oila: uyda qolganlar','Migratsiya, oila, ayollar va bolalar hayotidagi o‘zgarishlar.','ilmiyjurnal.namuna.uz',2019,'pdf','ilmiy maqola'],
+      [23,'Demografik vaziyat: 2023-yil','Tug‘ilish, nikohlar va ajrimlar soni, ichki migratsiya.','statistika.namuna.uz',2024,'pdf','rasmiy hisobot'],
+      [24,'Yoshlar bandligi dasturi e’lon qilindi','Yoshlar bandligi, yangi ish o‘rinlari haqida xabar.','yangiliklar.namuna.uz',2022,'html','yangilik']
+    ];
+    function norm(s){ return String(s).toLowerCase().replace(/[‘’ʻʼ`']/g,"'"); }
+    function parse(q){
+      var toks=q.replace(/[()]/g,' ').match(/-?"[^"]*"|\S+/g)||[], G=[], N=[], or=false, P={phrase:0,neg:0,site:0,filetype:0,after:0,before:0,intitle:0,or:0};
+      toks.forEach(function(t){
+        if(t==='OR'||t==='|'){ or=true; return; }
+        var neg=false; if(t.charAt(0)==='-'&&t.length>1){ neg=true; t=t.slice(1); }
+        var m=/^(site|filetype|intitle|after|before):(.+)$/i.exec(t), term;
+        if(m) term={k:m[1].toLowerCase(),v:norm(m[2].replace(/"/g,''))};
+        else if(t.charAt(0)==='"') term={k:'phrase',v:norm(t.replace(/"/g,'').trim())};
+        else term={k:'word',v:norm(t)};
+        if(!term.v) return;
+        P[term.k]=1; if(neg){ P.neg=1; N.push(term); or=false; return; }
+        if(or && G.length){ G[G.length-1].push(term); P.or=1; } else G.push([term]);
+        or=false;
+      });
+      return {G:G,N:N,P:P};
+    }
+    function hit(d,t){
+      var tx=norm(d[1]+' '+d[2]);
+      switch(t.k){
+        case 'word': case 'phrase': return tx.indexOf(t.v)>=0;
+        case 'site': return d[3].indexOf(t.v.replace(/^www\./,''))>=0;
+        case 'filetype': return d[5]===t.v.replace(/^\./,'');
+        case 'intitle': return norm(d[1]).indexOf(t.v)>=0;
+        case 'after': return d[4]>=parseInt(t.v,10);
+        case 'before': return d[4]<parseInt(t.v,10);
+      }
+      return false;
+    }
+    function search(q){
+      var p=parse(q); if(!p.G.length && !p.N.length) return {r:[],p:p};
+      var r=D.filter(function(d){ return p.G.every(function(g){ return g.some(function(t){ return hit(d,t); }); }) && !p.N.some(function(t){ return hit(d,t); }); });
+      function sc(d){ var s=0; p.G.forEach(function(g){ g.forEach(function(t){ if(t.k==='word'||t.k==='phrase'){ if(norm(d[1]).indexOf(t.v)>=0) s+=2; if(norm(d[2]).indexOf(t.v)>=0) s+=1; } }); }); return s; }
+      r.sort(function(a,b){ return sc(b)-sc(a) || b[4]-a[4]; });
+      return {r:r,p:p};
+    }
+    function ids(r){ return r.map(function(d){return d[0];}); }
+    function has(a,xs){ return xs.every(function(x){ return a.indexOf(x)>=0; }); }
+    function eq(a,xs){ return a.length===xs.length && has(a,xs); }
+    window.a01Engine=function(rootId,missions,scoreId,label){
+      var w=document.getElementById(rootId); if(!w) return;
+      w.innerHTML='<style>'+
+      '#'+rootId+' .qk-bar{display:flex;gap:8px;align-items:center;padding:8px 8px 8px 16px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);box-shadow:0 4px 18px rgba(0,0,0,.06)}'+
+      '#'+rootId+' .qk-bar input{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font:1rem var(--f-mono);outline:none}'+
+      '#'+rootId+' .qk-ops{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}'+
+      '#'+rootId+' .qk-ops button{border:1px dashed var(--line-2);background:var(--surface-2);color:var(--text);border-radius:8px;padding:4px 9px;font:600 .82rem var(--f-mono);cursor:pointer}'+
+      '#'+rootId+' .qk-ms{display:grid;gap:6px;margin:10px 0 14px}'+
+      '#'+rootId+' .qk-ms div{padding:9px 12px;border-radius:12px;background:var(--surface-2);font-size:.92rem}'+
+      '#'+rootId+' .qk-ms div.ok{background:rgba(52,211,153,.18)}'+
+      '#'+rootId+' .qk-n{font-size:.85rem;color:var(--muted);margin:6px 0}'+
+      '#'+rootId+' .qk-r{display:grid;gap:12px}'+
+      '#'+rootId+' .qk-r .it{padding:10px 14px;border-radius:14px;background:var(--surface)}'+
+      '#'+rootId+' .qk-r .u{font-size:.82rem;color:#0F9D58}'+
+      '#'+rootId+' .qk-r .t{font-size:1.05rem;color:#1A56DB;font-weight:700}'+
+      '[data-theme=dark] #'+rootId+' .qk-r .t{color:#93C5FD}'+
+      '#'+rootId+' .qk-r .s{font-size:.9rem;color:var(--text-2)}'+
+      '#'+rootId+' .qk-r .b{display:inline-block;margin:4px 6px 0 0;padding:2px 8px;border-radius:999px;font-size:.75rem;background:var(--surface-2)}'+
+      '#'+rootId+' .qk-fb{margin-top:10px;padding:10px 14px;border-radius:12px;display:none}'+
+      '</style>'+
+      '<h4 style="margin-top:0">🔎 '+(label||'Qidiruv kvesti')+'</h4>'+
+      '<div class="qk-ms"></div>'+
+      '<div class="qk-bar"><span>🔍</span><input type="text" placeholder="so‘rovni yozing, masalan: raqamli tafovut" aria-label="qidiruv so‘rovi"><button class="btn primary sm" type="button">Qidirish</button></div>'+
+      '<div class="qk-ops"><span style="font-size:.82rem;color:var(--muted);align-self:center">qo‘shish:</span><button type="button">"…"</button><button type="button">-</button><button type="button">OR</button><button type="button">site:</button><button type="button">filetype:pdf</button><button type="button">intitle:</button><button type="button">after:2020</button><button type="button">before:2020</button><button type="button">⌫ tozalash</button></div>'+
+      '<div class="qk-fb"></div><div class="qk-n"></div><div class="qk-r"></div>';
+      var inp=w.querySelector('input'), msEl=w.querySelector('.qk-ms'), done={}, fb=w.querySelector('.qk-fb');
+      missions.forEach(function(m,i){ var d=document.createElement('div'); d.innerHTML='⬜ <b>'+m.n+'.</b> '+m.t; msEl.appendChild(d); });
+      [].forEach.call(w.querySelectorAll('.qk-ops button'),function(b){ b.addEventListener('click',function(){ var t=b.textContent; if(t.indexOf('tozalash')>=0){ inp.value=''; } else if(t==='"…"'){ inp.value=(inp.value+' ""').trim(); } else { inp.value=(inp.value+' '+t).replace(/^ /,''); } inp.focus(); }); });
+      function go(){
+        var q=inp.value.trim(), s=search(q), r=s.r, a=ids(r), R=w.querySelector('.qk-r');
+        R.innerHTML=''; w.querySelector('.qk-n').textContent= q ? ('Taxminan '+r.length+' ta natija · so‘rov: '+q) : '';
+        if(q && !r.length){ R.innerHTML='<div class="it">😕 Hech narsa topilmadi. So‘zlarni kamaytiring yoki operatorlarni tekshiring (OR katta harflar bilan, site: dan keyin bo‘sh joy yo‘q).</div>'; }
+        r.forEach(function(d){ var e=document.createElement('div'); e.className='it'; e.innerHTML='<div class="u">'+d[3]+' › '+d[4]+'</div><div class="t">'+d[1]+'</div><div class="s">'+d[2]+'</div><span class="b">#'+d[0]+'</span><span class="b">'+d[6]+'</span><span class="b">'+d[5].toUpperCase()+'</span><span class="b">'+d[4]+'</span>'; R.appendChild(e); });
+        var yangi=[];
+        missions.forEach(function(m,i){ if(!done[i] && q && m.ok(a,s.p.P)){ done[i]=1; yangi.push(m.n); var el=msEl.children[i]; el.className='ok'; el.innerHTML=el.innerHTML.replace('⬜','✅'); } });
+        var n=Object.keys(done).length;
+        if(yangi.length){ fb.style.display='block'; fb.style.background='rgba(52,211,153,.16)'; fb.innerHTML='🎉 <b>'+yangi.join(', ')+'</b> bajarildi! ('+n+' / '+missions.length+')'; }
+        else if(q){ fb.style.display='block'; fb.style.background='var(--surface-2)'; fb.innerHTML='Natijalarni o‘qing: topshiriq shartiga mosmi? Hali hech bir yangi topshiriq bajarilmadi ('+n+' / '+missions.length+').'; }
+        if(window.KG && window.KG.setScore) window.KG.setScore(scoreId,n,missions.length,label||'Qidiruv kvesti');
+      }
+      w.querySelector('.qk-bar button').addEventListener('click',go);
+      inp.addEventListener('keydown',function(e){ if(e.key==='Enter') go(); });
+    };
+    window.a01Engine.has=has; window.a01Engine.eq=eq;
+    window.a01Engine('a01-qk',[
+      {n:'1-topshiriq (kalit so‘z)',t:'«Raqamli tafovut» mavzusidagi barcha manbalarni toping — natijada ortiqcha hujjat 1 tadan oshmasin.',ok:function(a){ return has(a,[15,16,17]) && a.length<=4; }},
+      {n:'2-topshiriq (aynan ibora)',t:'Aynan «yoshlar bandligi» iborasi bor manbalar. Qonun matni (yoshlarning … bandligini) natijada <b>chiqmasin</b>.',ok:function(a,P){ return P.phrase && eq(a,[4,5,24]); }},
+      {n:'3-topshiriq (minus)',t:'Migratsiya haqidagi manbalar, lekin «oila» so‘zi qatnashganlari chiqarib tashlansin.',ok:function(a,P){ return P.neg && has(a,[1,4]) && a.indexOf(22)<0 && a.indexOf(10)<0; }},
+      {n:'4-topshiriq (site:)',t:'Faqat statistika saytidagi (<code>statistika.namuna.uz</code>) yoshlar bandligi ma’lumotlari — ikkala yilgi hisobot ham chiqsin.',ok:function(a,P){ return P.site && eq(a,[4,5]); }},
+      {n:'5-topshiriq (filetype: + after:)',t:'Ijtimoiy tarmoqlar haqida <b>2020-yildan boshlab</b> e’lon qilingan <b>PDF</b> manbalar (2018-yilgi nazariy sharh chiqmasin).',ok:function(a,P){ return P.filetype && P.after && eq(a,[6,11]); }},
+      {n:'6-topshiriq (OR + site:)',t:'Ilmiy jurnal saytidan (<code>ilmiyjurnal.namuna.uz</code>) migratsiya <b>yoki</b> ajrim mavzusidagi barcha maqolalar.',ok:function(a,P){ return P.or && P.site && eq(a,[1,19,22]); }}
+    ],'a01-qk','Qidiruv kvesti: 6 topshiriq');
+  })();
+  </script>
+
+  <h3>Manba ishonchliligini baholash: CRAAP testi</h3>
+  <p>Topilgan manbani ishlatishdan oldin besh savol bering. Bu test AQShdagi Kaliforniya shtat universiteti (Chico) kutubxonachilari tomonidan taklif qilingan va butun dunyoda qo‘llanadi.</p>
+  <div class="table-wrap"><div class="cap">1.3-jadval. CRAAP mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Savol</th><th>Qizil bayroq 🚩</th></tr></thead><tbody>
+    <tr><td><b>C</b>urrency — dolzarblik</td><td>Qachon e’lon qilingan? Mavzu uchun yetarlicha yangimi?</td><td>sanasi yo‘q; 10 yil oldingi statistika «hozirgi holat» sifatida</td></tr>
+    <tr><td><b>R</b>elevance — moslik</td><td>Mening savolimga bevosita javob beradimi? Kimga mo‘ljallangan?</td><td>mavzuga faqat bitta so‘z bilan bog‘liq</td></tr>
+    <tr><td><b>A</b>uthority — muallif</td><td>Kim yozgan? Malakasi, tashkiloti? Aloqa ma’lumoti bormi?</td><td>muallif noma’lum; anonim kanal</td></tr>
+    <tr><td><b>A</b>ccuracy — aniqlik</td><td>Dalillar, manbalar, metod ko‘rsatilganmi? Boshqa manbalar tasdiqlaydimi?</td><td>«so‘rovga ko‘ra…» deb, qaysi so‘rov ekani aytilmagan</td></tr>
+    <tr><td><b>P</b>urpose — maqsad</td><td>Xabar berishmi, sotishmi, ishontirishmi? Xolismi?</td><td>reklama, his-hayajonli sarlavha, bir tomonlama</td></tr>
+  </tbody></table></div>
+  <div class="w-match" data-title="Manba va CRAAP bahosi" data-desc="Simulyatordagi hujjatlarni baholang."><script type="application/json">
+  [["#6 Ilmiy maqola: 600 respondent, metod va jadvallar bor","Ishonchli: ilmiy dalil sifatida ishlatish mumkin"],["#9 Yangilik: «so‘rovga ko‘ra…», manba ko‘rsatilmagan","Shubhali: asl manbani topib tekshirish kerak"],["#8 Blog: «Instagram’da mashhur bo‘lish»","Yaroqsiz: mavzuga va ilmiy maqsadga mos emas"],["#5 Rasmiy hisobot, 2019-yil","Ishonchli, lekin eskirgan: yangisi bilan solishtiring"],["#14 Forum muhokamasi","Dalil emas: jamoatchilik fikrini o‘rganish uchun ma’lumot"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Saralash va tizimlashtirish" data-sub="1.4-mavzu">
+  <h2>Topilgan ma’lumotlarni saralash, tizimlashtirish va foydalanish uchun tayyorlash</h2>
+  <p class="lead-p">20 ta ochiq brauzer oynasi — bu tadqiqot emas. Topilgan manbalar <b>jadval</b>, <b>papka</b> va <b>adabiyotlar ro‘yxati</b>ga aylanmaguncha, ular hali «xom ashyo».</p>
+
+  <h3>Namunaviy topshiriq. Manbalar matritsasi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Jadval oching (Excel yoki Google Sheets)</div><p>Ustunlar: № · muallif · yil · sarlavha · manba turi · havola (URL/DOI) · kirilgan sana · asosiy fikr (1–2 gap) · CRAAP bahosi (1–5) · ishlatiladigan bo‘lim.</p></li>
+    <li><div class="st-title">Saralang</div><p>Manba turi va bahosi bo‘yicha: avval ilmiy va rasmiy manbalar, keyin ikkilamchi. Bahosi 2 va undan pastlarni alohida varaqqa o‘tkazing (o‘chirmang — keyin kerak bo‘lishi mumkin).</p></li>
+    <li><div class="st-title">Fayllarni tartibli saqlang</div><p>Papka: <code>Kurs_ishi/Manbalar/</code>. Fayl nomi: <code>2022_Muallif_qisqa-sarlavha.pdf</code>. «document(3).pdf» degan fayl bir oydan keyin hech narsa demaydi.</p></li>
+    <li><div class="st-title">Iqtiboslarni qayd eting</div><p>Ko‘chirgan har bir parcha yoniga manba va sahifa. Iqtibos «…» ichida; o‘z so‘zingiz bilan aytilgan fikr ham manbasi bilan. Bu — akademik halollikning asosi.</p></li>
+    <li><div class="st-title">Bibliografik tavsifni yozing</div><p>Kafedra talab qilgan uslubda (masalan, APA yoki GOST). Zotero kabi bepul dasturlar tavsifni avtomatik yaratadi.</p></li>
+  </ol>
+
+  <div class="table-wrap"><div class="cap">1.4-jadval. Manbalar matritsasi namunasi</div>
+  <table><thead><tr><th>№</th><th>Muallif, yil</th><th>Turi</th><th>Asosiy fikr</th><th>CRAAP</th><th>Bo‘lim</th></tr></thead><tbody>
+    <tr><td>1</td><td>(simulyatordagi #1), 2022</td><td>ilmiy maqola</td><td>migratsiyaning asosiy omili — iqtisodiy</td><td>5</td><td>2.1</td></tr>
+    <tr><td>2</td><td>(#4), 2023</td><td>rasmiy hisobot</td><td>yoshlar bandligi hududlar kesimida</td><td>5</td><td>1.2</td></tr>
+    <tr><td>3</td><td>(#14), 2022</td><td>forum</td><td>yoshlar «ish haqi»ni ko‘p tilga oladi</td><td>2</td><td>faqat misol sifatida</td></tr>
+  </tbody></table></div>
+
+  <div class="w-order" data-title="Bibliografik tavsif elementlarini tartiblang (APA uslubi, maqola)" data-desc="Maqola uchun to‘g‘ri tartib."><script type="application/json">
+  ["Muallif familiyasi va ismining bosh harfi","(Nashr yili)","Maqola sarlavhasi","Jurnal nomi","Jild (son), sahifalar","DOI yoki URL havola"]
+  </script></div>
+
+  <div class="w-match" data-title="Birlamchi yoki ikkilamchi manba?"><script type="application/json">
+  [["Statistika qo‘mitasining bandlik jadvali","Birlamchi"],["Qonunning rasmiy matni (lex.uz)","Birlamchi"],["O‘zingiz o‘tkazgan so‘rov natijalari","Birlamchi"],["Migratsiya nazariyalari haqidagi darslik bobi","Ikkilamchi"],["Ilmiy maqolalar sharhi (review)","Ikkilamchi"],["Statistikani qayta hikoya qilgan yangilik","Ikkilamchi"]]
+  </script></div>
+
+  <ul class="checklist">
+    <li data-pts="2">Manbalar jadvalida kamida 8 ta manba, barcha ustunlar to‘ldirilgan</li>
+    <li data-pts="1">Kamida 3 tilda (o‘zbek, rus, ingliz) qidirilgan</li>
+    <li data-pts="2">Kamida 2 ta ilmiy maqola va 1 ta rasmiy statistik manba bor</li>
+    <li data-pts="1">Har bir manbaga CRAAP bahosi qo‘yilgan</li>
+    <li data-pts="1">Fayllar tartibli nomlangan va bitta papkada</li>
+    <li data-pts="1">Bibliografik tavsiflar yagona uslubda yozilgan</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Darsdagi avtomatik tekshiriladigan topshiriqlar xulosasi: qidiruv kvestidagi 6 ta topshiriq (1.3-bo‘lim), elektron katalogdagi 4 ta topshiriq (1.2-bo‘lim) va quyidagi testlar. Hammasini bajarib, natija panelida ballaringizni ko‘ring.</p>
+  <div class="w-quiz" data-title="7. To‘g‘ri so‘rovni tanlang"><script type="application/json">
+  [{"q":"O‘zbek saytlaridagi «oila sotsiologiyasi» bo‘yicha PDF qo‘llanmalar kerak. Qaysi so‘rov eng mos?","o":["<code>\"oila sotsiologiyasi\" site:uz filetype:pdf</code>","<code>oila sotsiologiyasi pdf uz</code>","<code>oila OR sotsiologiya</code>","<code>-oila sotsiologiya filetype:pdf</code>"],"a":0,"e":"Aynan ibora + domen + fayl turi."},
+   {"q":"«Ijtimoiy ishonch» haqidagi ingliz tilidagi ilmiy maqolalar uchun eng yaxshi joy?","o":["Google Scholar’da «social trust»","Instagram qidiruvi","Telegram kanallar","lex.uz"],"a":0,"e":"Ilmiy qidiruv tizimi va inglizcha kalit so‘z."},
+   {"q":"Mehnat migratsiyasi haqidagi rasmiy raqamlar uchun birinchi navbatda qayerga murojaat qilasiz?","o":["Rasmiy statistika sayti (stat.uz) va ochiq ma’lumotlar portali","Forumlar","Bloglar","Shaxsiy Telegram kanallar"],"a":0,"e":"Birlamchi rasmiy manba."},
+   {"q":"<code>sotsiologiya -tarix</code> so‘rovi nimani beradi?","o":["«sotsiologiya» bor, «tarix» yo‘q sahifalarni","Faqat tarix sahifalarini","Sotsiologiya va tarix birga bo‘lgan sahifalarni","Xato beradi"],"a":0,"e":"Minus — chiqarib tashlash."}]
+  </script></div>
+  <div class="w-quiz" data-title="8. Manba qanchalik ishonchli?"><script type="application/json">
+  [{"q":"Maqolada muallif, tashkilot, metod va adabiyotlar ro‘yxati bor, 2023-yilda chiqqan. CRAAP bo‘yicha eng zaif bo‘lishi mumkin bo‘lgan jihatni qanday tekshirasiz?","o":["Mavzuga mosligini (Relevance) — savolimga javob beradimi","Sanasini — u eski","Muallifini — u noma’lum","Hech narsa tekshirish shart emas"],"a":0,"e":"Qolgan mezonlar yaxshi; endi u sizning savolingizga mosmi — shuni ko‘ring."},
+   {"q":"Sarlavha: «SHOK! Yoshlarning 90 foizi chet elga ketmoqchi!» Muallif yo‘q, manba yo‘q. Qaysi mezonlar buziladi?","o":["Muallif, aniqlik va maqsad","Faqat dolzarblik","Faqat moslik","Hech qaysi"],"a":0,"e":"His-hayajonli sarlavha (maqsad), muallif yo‘q, dalil yo‘q."},
+   {"q":"2012-yilgi statistika jadvali 2025-yildagi kurs ishida «hozirgi holat» sifatida keltirilgan. Qaysi mezon buzilgan?","o":["Dolzarblik (Currency)","Muallif (Authority)","Maqsad (Purpose)","Hech qaysi"],"a":0,"e":"Yangi ma’lumotni qidiring yoki dinamikani ko‘rsating."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Butun gapni qidiruvga yozish: «yoshlar nega chet elga ketyapti menga kurs ishi uchun kerak»</td><td>tasodifiy natijalar, ko‘p shovqin</td><td>2–4 ta kalit so‘z, keyin operatorlar</td></tr>
+    <tr><td>Faqat o‘zbek tilida qidirish</td><td>ilmiy adabiyotning katta qismi ko‘rinmaydi</td><td>rus va ingliz tilidagi kalit so‘zlarni qo‘shing</td></tr>
+    <tr><td>Birinchi sahifadagi 3 ta natija bilan cheklanish</td><td>reklama va mashhur, lekin sifatsiz saytlar</td><td>Scholar, kutubxona, rasmiy manbalarni ham tekshiring</td></tr>
+    <tr><td><code>site: stat.uz</code> (bo‘sh joy bilan)</td><td>operator ishlamaydi</td><td><code>site:stat.uz</code> — qo‘sh nuqtadan keyin bo‘sh joysiz</td></tr>
+    <tr><td><code>or</code> kichik harfda</td><td>oddiy so‘z deb tushuniladi</td><td><code>OR</code> — katta harflar bilan</td></tr>
+    <tr><td>Manbani yozib olmaslik</td><td>keyin qayerdan olganingizni topa olmaysiz; plagiat xavfi</td><td>darhol manbalar jadvaliga yozing</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: bitta so‘rov bilan ikki mavzu</h3>
+    <p>Rahbaringiz so‘radi: «<b>Raqamli tafovut</b> yoki <b>ijtimoiy tarmoqlar</b> haqida, <b>2022-yildan boshlab</b> e’lon qilingan, <b>PDF</b> formatidagi manbalarni bitta so‘rov bilan toping». Natijada aynan kerakli manbalar chiqsin, docx va xlsx fayllar ham, eski maqolalar ham chiqmasin. <span class="xp">+50 XP</span></p>
+    <p><b>Maslahat:</b> ikki iborani qo‘shtirnoqqa oling va ular orasiga <code>OR</code> qo‘ying; keyin fayl turi va sana operatorlarini qo‘shing.</p>
+    <div class="card" id="a01-boss"></div>
+    <script>
+    (function(){
+      if(!window.a01Engine) return;
+      window.a01Engine('a01-boss',[
+        {n:'Boss',t:'Raqamli tafovut YOKI ijtimoiy tarmoqlar · PDF · 2022-yildan boshlab — natija aynan 2 ta manba.',ok:function(a,P){ return P.or && P.filetype && P.after && window.a01Engine.eq(a,[11,16]); }}
+      ],'a01-boss','Boss: murakkab so‘rov');
+    })();
+    </script>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Qaysi operator aynan iborani qidiradi?","o":["Qo‘shtirnoq \"…\"","Minus -","site:","OR"],"a":0,"e":"So‘zlar yonma-yon va shu tartibda."},
+   {"q":"<code>filetype:xlsx</code> qachon foydali?","o":["Tayyor statistik jadvallarni topishda","Videolarni topishda","Blog yozuvlarini topishda","Rasmlarni topishda"],"a":0,"e":"Statistik to‘plamlar ko‘pincha jadval shaklida."},
+   {"q":"Elektron katalogda filtrlardan foydalanishning asosiy afzalligi?","o":["Natijani til, tur, yil, mavzu bo‘yicha tez toraytirish","Kitobni avtomatik o‘qish","Plagiatni yashirish","Internet tezligini oshirish"],"a":0,"e":"Faset (filtr) qidiruv — kutubxonalarning asosiy quroli."},
+   {"q":"CRAAP’dagi «Authority» mezoni nimani tekshiradi?","o":["Muallif va tashkilot malakasini","Nashr sanasini","Fayl hajmini","Sahifa dizaynini"],"a":0,"e":"Kim yozgan va unga ishonish mumkinmi."},
+   {"q":"Topilgan manbalarni tizimlashtirishning eng to‘g‘ri usuli?","o":["Manbalar jadvali + tartibli nomlangan fayllar + yagona uslubdagi tavsif","Brauzerda ochiq qoldirish","Faqat havolalarni Telegram’da o‘zingizga yuborish","Hech narsa yozmaslik — esda qoladi"],"a":0,"e":"Jadval, papka, bibliografiya — uchala qism."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Qidiruvni boshlashdan oldin qanday tayyorgarlik ko‘riladi?</summary><p>Mavzu tadqiqot savoliga aylantiriladi, uch tilda kalit so‘zlar va sinonimlar ro‘yxati tuziladi, manba turlari rejalashtiriladi.</p></details>
+    <details class="qa"><summary>Umumiy qidiruv tizimi va Google Scholar qanday farqlanadi?</summary><p>Umumiy tizim barcha sahifalarni topadi; Scholar faqat ilmiy adabiyotni (maqola, dissertatsiya, kitob) va iqtiboslar sonini ko‘rsatadi.</p></details>
+    <details class="qa"><summary>Sotsiolog uchun qaysi raqamli manbalar muhim? Kamida 5 tasini ayting.</summary><p>Google Scholar, ZiyoNET kutubxonasi, CyberLeninka/DOAJ, rasmiy statistika (stat.uz), ochiq ma’lumotlar (data.egov.uz), LEX.UZ, ochiq darsliklar kutubxonalari.</p></details>
+    <details class="qa"><summary>Qo‘shtirnoq, minus va OR operatorlarining vazifasi?</summary><p>«…» — aynan ibora; «-» — so‘zni chiqarib tashlash; «OR» — so‘zlardan biri bo‘lishi yetarli.</p></details>
+    <details class="qa"><summary>site:, filetype: va after: operatorlariga misol keltiring.</summary><p><code>site:stat.uz</code> — faqat shu sayt; <code>filetype:pdf</code> — faqat PDF; <code>after:2020</code> — 2020-yildan keyin e’lon qilinganlar.</p></details>
+    <details class="qa"><summary>CRAAP testining beshta mezonini ayting.</summary><p>Dolzarblik (Currency), moslik (Relevance), muallif (Authority), aniqlik (Accuracy), maqsad (Purpose).</p></details>
+    <details class="qa"><summary>Birlamchi va ikkilamchi manbalarni misollar bilan farqlang.</summary><p>Birlamchi — statistik jadval, qonun matni, so‘rov natijasi; ikkilamchi — darslik, sharh, yangilik maqolasi.</p></details>
+    <details class="qa"><summary>Manbalar matritsasida qanday ustunlar bo‘ladi?</summary><p>Muallif, yil, sarlavha, tur, havola, kirilgan sana, asosiy fikr, baho, ishlatiladigan bo‘lim.</p></details>
+    <details class="qa"><summary>Nima uchun manbani darhol yozib olish akademik halollik bilan bog‘liq?</summary><p>Manbasi yozilmagan parcha keyinchalik «o‘zimniki» bo‘lib qolishi — bilmagan holda plagiatga olib keladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Ilmiy axborot, akademik halollik va raqamli media savodxonligi»</b> (12 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi mavzu bo‘yicha tadqiqot savolini va uch tilda kalit so‘zlar xaritasini tuzing.</li>
+    <li>Kamida 5 xil operatorli so‘rov yozing va har birining natijasini qisqacha izohlang (nechta natija, qaysi biri foydali chiqdi).</li>
+    <li>8–10 ta manbadan iborat manbalar matritsasini to‘ldiring (kamida 2 ilmiy maqola, 1 rasmiy statistika, 1 qonun yoki rasmiy hujjat).</li>
+    <li>Bitta shubhali onlayn materialni (yangilik yoki post) CRAAP bo‘yicha batafsil tahlil qiling.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Yoshlar mehnat migratsiyasi omillari","Raqamli tafovut: shahar va qishloq","Ijtimoiy tarmoqlar va yoshlar qadriyatlari","Yosh oilalarda ajrim sabablari","Talabalar bandligi va o‘qish","Gender tengligi va oliy ta’lim","Keksalarning ijtimoiy himoyasi","Mahalla instituti va raqamli xizmatlar","Yoshlar orasida kitobxonlik","Onlayn ta’limning samaradorligi","Shahar aholisining transport muammolari","Iste’mol madaniyati va onlayn savdo"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Tadqiqot savoli aniq, kalit so‘zlar uch tilda</td><td>1</td></tr>
+    <tr><td>Operatorli so‘rovlar to‘g‘ri yozilgan va izohlangan</td><td>1</td></tr>
+    <tr><td>Manbalar matritsasi to‘liq, manba turlari xilma-xil</td><td>2</td></tr>
+    <tr><td>CRAAP tahlili asoslangan, bibliografik tavsiflar yagona uslubda</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Avval reja</b>Savol → kalit so‘zlar (3 tilda) → manba turlari → qidiruv.</div>
+    <div><b>To‘g‘ri eshik</b>Scholar — maqolalar, kutubxona — kitoblar, stat.uz — raqamlar, lex.uz — qonunlar.</div>
+    <div><b>Operatorlar</b>"…", -, OR, site:, filetype:, intitle:, after: — natijani o‘nlab marta toraytiradi.</div>
+    <div><b>Filtrlar</b>Elektron katalogda til, tur, yil, mavzu bo‘yicha faset qidiruv.</div>
+    <div><b>CRAAP</b>Dolzarblik, moslik, muallif, aniqlik, maqsad — har manba uchun.</div>
+    <div><b>Tizimlashtirish</b>Manbalar matritsasi, tartibli fayllar, yagona uslubdagi bibliografiya.</div>
+    <div><b>Halollik</b>Har bir iqtibos va fikr manbasi bilan — plagiatdan himoya.</div>
+  </div>
+</section>

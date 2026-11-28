@@ -1,0 +1,135 @@
+ demografik va ijtimoiy statistika ni vizuallashtirib javob beradi. Bugun aholi ko‘rsatkichlarini tanlash va nisbiy ko‘rsatkichlarga aylantirishni, yosh-jins piramidasi va hududiy kartogramma qurishni hamda guruhlar o‘rtasidagi farq va tendensiyalarni aniqlashni simulyatorlarda mashq qilasiz.",
+ "goals": [
+ "aholi va ijtimoiy guruhlarga oid ma’lumot manbalarini (Statistika agentligi, ochiq ma’lumotlar portali, xalqaro bazalar) ajrata olasiz",
+ "mutlaq ko‘rsatkichlarni nisbiy ko‘rsatkichlarga (ulush, 1000 kishiga, o‘sish sur’ati) aylantirib, guruhlarni to‘g‘ri solishtira olasiz",
+ "yosh-jins piramidasini o‘qiy va Excel’da qura olasiz, piramida turlarini farqlay olasiz",
+ "hududiy ma’lumotni kartogrammada ketma-ket rang shkalasi bilan ifodalay olasiz",
+ "vizual natijalar asosida guruhlar o‘rtasidagi farq, yaqinlashish va tendensiyalarni raqam bilan asoslab izohlay olasiz",
+ "kamida 6 ta topshiriqni avtomatik tekshiruv bilan bajara olasiz"
+ ],
+ "z": "Jamiyat portreti raqamlarda",
+ "pyto": "Hududlar va guruhlarni solishtirganda birinchi savol: «Hajmi bir xilmi?» Toshkent shahri va Sirdaryo viloyatini mutlaq sonda solishtirish — fil va mushukni og‘irlik bo‘yicha solishtirishdek gap. Avval nisbiy ko‘rsatkich ga o‘ting."
+}
+-->
+ Mamlakatning «yoshi» bitta rasmda qanday ko‘rinadi? 
+Agar mamlakatning barcha aholisini yosh guruhlari bo‘yicha qatorga tizsak — chap tomonda erkaklar, o‘ng tomonda ayollar, pastda chaqaloqlar, yuqorida keksalar — rasm ba’zan uchburchakka, ba’zan ko‘zaga, ba’zan esa teskari piramidaga o‘xshaydi. Bu shakl ortida tug‘ilish, o‘lim, migratsiya, urushlar va iqtisodiy o‘zgarishlarning butun tarixi yashiringan. Demograf va sotsiologlar uchun yosh-jins piramidasi — jamiyatning rentgen surati.
+Tayanch iboralar
+Nazariy eslatma
+11.1-jadval. Ijtimoiy-demografik ma’lumotlar va ularga mos vizual
+ Ma’lumot Misol ko‘rsatkich Mos vizual 
+ Aholi tarkibi (yosh, jins) Yosh guruhlari bo‘yicha erkak/ayol soni Yosh-jins piramidasi 
+ Hududiy farqlar Viloyatlar bo‘yicha shahar aholisi ulushi Kartogramma, saralangan gorizontal ustun 
+ Ijtimoiy jarayon (vaqt) Yillar bo‘yicha nikoh yoshi, migratsiya Chiziqli grafik 
+ Guruhlar farqi Shahar/qishloq, erkak/ayol bandligi Guruhlangan ustun, ikki chiziq, «gantel» diagramma 
+ Tarkib va uning o‘zgarishi Bandlik tarmoqlar bo‘yicha (qishloq xo‘jaligi, sanoat, xizmat) 100 % li yig‘ma ustun 
+Aholi, ijtimoiy guruhlar va ijtimoiy jarayonlarga oid ma’lumotlarni vizuallashtirish
+Ish maqsadi — rasmiy yoki ochiq statistik ma’lumotlarni tanlab, ularni nisbiy ko‘rsatkichlarga aylantirish va aholi tarkibi, hududiy farqlar hamda ijtimoiy jarayonlar dinamikasini vizual ifodalash. Kerak bo‘ladi: Excel yoki Google Sheets, internet brauzeri, shu sahifadagi simulyatorlar.
+Ma’lumot manbalari
+11.2-jadval. Aholi va ijtimoiy jarayonlar bo‘yicha asosiy manbalar
+ Manba Nima bor Qanday olinadi 
+ O‘zbekiston Respublikasi Prezidenti huzuridagi Statistika agentligi (stat.uz) Aholi soni, demografiya, bandlik, ta’lim, sog‘liqni saqlash, hududlar kesimida Mavzu bo‘limlaridagi jadvallarni Excel formatida yuklab olish, interaktiv diagrammalar 
+ Ochiq ma’lumotlar portali (data.egov.uz) Vazirlik va idoralarning ochiq to‘plamlari To‘plamni qidirish va CSV/XLSX/JSON formatida yuklab olish 
+ Xalqaro bazalar (BMT, Jahon banki) Mamlakatlar kesimida uzoq muddatli qatorlar, prognozlar Saytdagi indikatorni tanlab, CSV/XLSX yuklab olish 
+ O‘z so‘rovnomangiz Guruh, kurs, mahalla darajasidagi ma’lumot Google Forms → Sheets 
+ Muhim 
+Ushbu amaliyotdagi simulyatorlarda ishlatilgan raqamlar — o‘quv maqsadidagi shartli ma’lumotlar . Ular usulni o‘rgatish uchun tuzilgan va haqiqiy hududlar statistikasini aks ettirmaydi. Mustaqil ishda haqiqiy ma’lumotni rasmiy manbadan oling va manbani ko‘rsating.
+Namunaviy topshiriq 1. Rasmiy jadvalni tahlilga tayyorlash
+Yuklab olish
+Kerakli jadvalni (masalan, hududlar bo‘yicha doimiy aholi soni) XLSX formatida yuklab oling va faylni «manba_sana» nomi bilan saqlang.
+«Chiroyli» jadvalni tozalash
+Rasmiy jadvallarda birlashtirilgan sarlavhalar, izoh qatorlari, «Respublika bo‘yicha» yakun qatori bo‘ladi. Ularni alohida varaqqa ko‘chiring yoki o‘chiring: tahlil jadvalida bitta qator — bitta hudud .
+Birliklarni tekshiring
+Raqamlar «ming kishi»dami yoki «kishi»da? Foizmi yoki promillemi? Ustun sarlavhasiga birlikni yozing.
+Uzun formatga o‘tkazing (kerak bo‘lsa)
+Agar yillar ustunlarda bo‘lsa (2020, 2021, …), grafik uchun ular qatorda bo‘lishi qulayroq: Hudud | Yil | Qiymat — bu «uzun» (tidy) format.
+Aholi va turli ijtimoiy guruhlarga oid statistik ma’lumotlarni tanlash va tizimlashtirish
+To‘g‘ri tanlangan ko‘rsatkich — yarim xulosa. «Qaysi viloyatda ko‘proq bola tug‘iladi?» degan savolga tug‘ilganlar soni emas, 1000 kishiga to‘g‘ri keladigan tug‘ilishlar javob beradi.
+11.3-jadval. Asosiy nisbiy ko‘rsatkichlar
+ Ko‘rsatkich Formula Excel formulasi (misol) 
+ Ulush (tarkib) qism / butun × 100 % =B2/B$10*100 
+ Koeffitsient, ‰ hodisalar soni / o‘rtacha aholi × 1000 =C2/B2*1000 
+ O‘sish sur’ati (joriy − oldingi) / oldingi × 100 % =(C2-B2)/B2*100 
+ Bazaviy indeks joriy / bazaviy yil × 100 =C2/$B2*100 
+ Jins nisbati erkaklar / ayollar × 100 (100 ayolga erkaklar) =B2/C2*100 
+ Demografik yuk (0–14 + 65+) / (15–64) × 100 =(B2+D2)/C2*100 
+Mustaqil topshiriqlar
+Ma’lumotlarni jadval, diagramma va grafik shaklida vizuallashtirish
+Uchta asosiy «demografik» vizualni quramiz: yosh-jins piramidasi (tarkib), kartogramma (hudud) va ikki chiziqli grafik (jarayon).
+Simulyator: yosh-jins piramidasi
+Demograflar piramidaning uchta klassik turini ajratadi. Turni almashtirib, shakl va pastdagi ko‘rsatkichlar qanday o‘zgarishini kuzating (model ma’lumotlar).
+🔺 Yosh-jins piramidasi
+Excel’da piramida qurish hiylasi
+Excel’da maxsus «piramida» turi yo‘q. Uni gorizontal ustunli diagrammadan yasashadi: erkaklar qiymatini manfiy qilib, ikki qatorni ustma-ust qo‘yishadi.
+Simulyator: hududiy kartogramma
+Kartogramma hududlarni ko‘rsatkich qiymatiga qarab bitta rangning tuslarida bo‘yaydi. Bu yerda — sxematik «katakli xarita» (tile map): har bir viloyat bir xil o‘lchamdagi katak, joylashuvi taxminan geografik. Ko‘rsatkichni tanlang va katakchani bosib, savolga javob bering. Raqamlar shartli. 
+🗺 Katakli kartogramma
+ Ko‘rsatkich: Shahar aholisi ulushi, % Yoshlar (14–30) ulushi, % Internetdan har kuni foydalanuvchilar, % 
+ Kartogramma tuzog‘i 
+Haqiqiy xaritada katta maydonli, lekin kam aholili hudud (masalan, cho‘l hududlari) ko‘zga ko‘proq tashlanadi. Shuning uchun kartogrammada faqat nisbiy ko‘rsatkich (%, ‰, zichlik) ko‘rsatiladi, mutlaq son emas. Katakli xarita esa barcha hududlarga bir xil «og‘irlik» beradi.
+Vizual natijalar asosida ijtimoiy guruhlar va jarayonlar o‘rtasidagi farqlar hamda tendensiyalarni aniqlash
+Ikki guruhni solishtirganda uch narsani o‘lchang: boshlang‘ich farq , oxirgi farq va farq qanday o‘zgargani (yaqinlashish yoki uzoqlashish). Farqni ikki usulda ifodalash mumkin: foiz punktda (ayirma) va baravarda (nisbat).
+Namunaviy topshiriq 2. Raqamli tafovutni o‘lchash
+Ikki chiziqli grafik
+Bitta o‘qda ikki guruh (shahar va qishloq), ranglar butun hisobotda bir xil; chiziq uchiga to‘g‘ridan-to‘g‘ri yorliq.
+Farq ustuni
+Jadvalga =B2-C2 (p.p.) va =B2/C2 (baravar) ustunlarini qo‘shing.
+Burilish nuqtasi
+Farq qachon eng tez qisqargan? Farq qaysi yilda birinchi marta 10 p.p. dan kam bo‘lgan?
+Izoh
+«2015-yilda shahar va qishloq o‘rtasidagi farq 27 p.p. edi, 2025-yilda 7 p.p. gacha qisqardi: qishloq tezroq o‘smoqda.»
+📉 Tafovut detektori: internetdan har kuni foydalanish (shartli ma’lumot)
+ Yil: 2015 Farq maydonini bo‘yash 
+Shahar 
+Qishloq 
+Farq 
+ 6. Topshiriq: farq birinchi marta 10 foiz punktdan kam bo‘lgan yilni kiriting: Tekshirish 
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘risi 
+ Hududlarni mutlaq sonda solishtirish Katta hudud doim «birinchi» %, ‰, zichlik — nisbiy ko‘rsatkich 
+ «Ming kishi» va «kishi» aralashib ketgan Koeffitsient 1000 marta xato Birlikni ustun sarlavhasida yozish va tekshirish 
+ Piramidada yosh guruhlari teskari (keksalar pastda) Piramida «ag‘darilgan» Toifalar tartibini teskari qilish (Обратный порядок категорий) 
+ Kartogrammada kamalak ranglar «Ko‘p — kam» tartibi o‘qilmaydi Bitta rangning ochdan to‘qqa tuslari 
+ Ikki guruh turli rangda turli diagrammalarda O‘quvchi adashadi Shahar — doim bir rang, qishloq — doim boshqa 
+ Shartli yoki eski ma’lumotni haqiqiy deb berish Noto‘g‘ri xulosa, ishonch yo‘qoladi Manba, yil va «shartli/prognoz» belgisini ko‘rsatish 
+Boss level
+Boss level: demografik pasport
+Hudud aholisi yosh guruhlari bo‘yicha beriladi. Birinchi qatorda guruhlar soni n, keyin n ta qatorda boshlanish_yoshi erkaklar ayollar (masalan, 0 120 115 — 0–4 yosh; guruhlar 5 yillik, oxirgisi ochiq). Quyidagilarni chiqaring +50 XP :
+ Jami: N — umumiy aholi;
+ 0-14: X% , 15-64: Y% , 65+: Z% — 1 xonali kasr bilan (boshlanish yoshi 0, 5, 10 — bolalar; 15…60 — mehnatga layoqatli; 65 va undan katta — keksalar);
+ Demografik yuk: D — (0–14 + 65+) / (15–64) × 100, butun songa yaxlitlangan;
+ Jins nisbati: J — 100 ayolga erkaklar, butun songa yaxlitlangan.
+ Keyingi qadam: natijani Excel’da piramida va 3 ta katta raqamli «kartochka» (0–14, 15–64, 65+) ko‘rinishida rasmiylashtiring.
+Mustahkamlash
+Nazorat savollari
+Aholi va ijtimoiy guruhlarga oid ma’lumotlarni qayerdan olish mumkin?
+Statistika agentligi sayti (stat.uz), ochiq ma’lumotlar portali (data.egov.uz), BMT va Jahon banki bazalari, o‘z so‘rovnomalari.
+Nima uchun hududlarni nisbiy ko‘rsatkichlar bilan solishtirish kerak?
+Hududlar aholisi va hajmi turlicha; mutlaq son katta hududni doim ustun ko‘rsatadi. Nisbiy ko‘rsatkich hajm ta’sirini olib tashlaydi.
+Tug‘ilish koeffitsienti qanday hisoblanadi?
+Yil davomida tug‘ilganlar soni / o‘rtacha yillik aholi soni × 1000 (‰).
+Yosh-jins piramidasining qanday turlari bor va ular nimani bildiradi?
+Kengayuvchi (yosh, tez o‘suvchi aholi), statsionar (barqaror), torayuvchi (qariyotgan aholi, past tug‘ilish).
+Excel’da piramida qanday quriladi?
+Erkaklar qiymatini manfiy qilib, gorizontal ustunli diagramma; qatorlar to‘liq ustma-ust (overlap 100 %), oraliq kichik, son formati 0;0, toifa yorliqlari pastda.
+Kartogrammada qanday rang shkalasi ishlatiladi va nima uchun?
+Ketma-ket shkala (bitta rangning och → to‘q tuslari), chunki ko‘rsatkich miqdoriy va tartibli: kam → ko‘p.
+Ikki guruh farqi qanday ifodalanadi?
+Foiz punktda (ayirma) va baravarda (nisbat); vaqt bo‘yicha farqning o‘zgarishi — yaqinlashish yoki uzoqlashish.
+Demografik yuk koeffitsienti nima va u nimani ko‘rsatadi?
+(0–14 + 65+) / (15–64) × 100 — har 100 mehnatga layoqatli yoshdagi kishiga to‘g‘ri keladigan bolalar va keksalar soni; ijtimoiy tizimga yukni ko‘rsatadi.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Elektron hukumat, ochiq ma’lumotlar, aqlli shahar va GIS texnologiyalari» (12 soat). Variantingiz bo‘yicha rasmiy statistika yoki ochiq ma’lumotlar portalidan haqiqiy ma’lumot oling (manba havolasi va yuklab olingan sana bilan), nisbiy ko‘rsatkichlarni hisoblang va kamida ikkita vizual yarating: bittasi — hududlar yoki guruhlar farqi, ikkinchisi — vaqt bo‘yicha jarayon. 5–7 gaplik xulosa yozing.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Haqiqiy manba (havola, sana) va toza jadval 1 
+ Nisbiy ko‘rsatkichlar formulalar bilan to‘g‘ri hisoblangan 1 
+ Ikki vizual mos turda va to‘g‘ri rasmiylashtirilgan (rang shkalasi, birliklar, manba) 2 
+ Farq va tendensiyalar raqam bilan asoslangan, ehtiyotkor xulosa 1 
+Xulosa
+ Manbalar stat.uz, data.egov.uz, xalqaro bazalar — manba va sana har doim.
+ Nisbiy ko‘rsatkich Ulush, ‰, o‘sish sur’ati, indeks — hajm ta’sirisiz solishtirish.
+ Piramida Kengayuvchi, statsionar, torayuvchi — jamiyatning «rentgeni».
+ Demografik yuk (0–14 + 65+) / (15–64) × 100.
+ Kartogramma Faqat nisbiy ko‘rsatkich, ketma-ket rang shkalasi.
+ Farq Foiz punktda va baravarda; yaqinlashish yoki uzoqlashish.
+ Halollik Shartli, prognoz va haqiqiy ma’lumotni aniq belgilang.

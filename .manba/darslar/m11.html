@@ -1,0 +1,494 @@
+<!--meta
+{
+  "lead": "Oldingi darsda diagrammani <b>to‘g‘ri tanlash</b>ni o‘rgandingiz. Endi uni <b>to‘g‘ri ko‘rsatish</b> navbati: bitta o‘q chegarasi 3 foizlik farqni «ulkan uzilish»ga aylantirishi, ortiqcha bezaklar asosiy xulosani ko‘mib yuborishi, yaxshi tadqiqot esa yomon taqdimot tufayli «o‘lishi» mumkin. Bu darsda vizualizatsiyaning maqsadi va tamoyillarini, yolg‘onchi diagrammalarni fosh qilishni va natijalarni slaydlarda auditoriyaga yetkazishni simulyatorlarda mashq qilasiz.",
+  "goals": [
+    "ma’lumotlarni vizuallashtirishning ta’rifi, maqsadlari (izlanish va tushuntirish) va sotsiologiyadagi ahamiyatini tushuntira olasiz",
+    "nega faqat raqamli ko‘rsatkichlarga tayanish xavfli ekanini Anskomb kvarteti misolida ko‘rsata olasiz",
+    "vizual tasvirni rasmiylashtirish tamoyillarini (soddalik, halol o‘qlar, ma’noli rang, to‘g‘ridan-to‘g‘ri yorliq) qo‘llay olasiz",
+    "manipulyativ diagrammalarni (kesilgan o‘q, 3D, tanlab olingan davr) aniqlab, «yolg‘on koeffitsienti»ni baholay olasiz",
+    "tadqiqot natijalari uchun mantiqiy tuzilgan raqamli taqdimot (PowerPoint, Google Slides, Canva) tayyorlash qoidalarini qo‘llay olasiz",
+    "slayd sarlavhasini xulosa-gap shaklida yozib, natijani auditoriyaga qisqa va tushunarli yetkaza olasiz"
+  ],
+  "z": "Ko‘rsat, lekin aldama",
+  "pyto": "Har bir vizual uchun «3 soniya testi»ni qiling: notanish odam diagrammaga 3 soniya qarab, asosiy xulosani ayta oladimi? Ayta olmasa — vizualni soddalashtiring."
+}
+-->
+<div class="hook"><b class="q">41 % va 44 % — katta farqmi?</b><p>Telekanal ikki nomzod reytingini ko‘rsatdi: birinchisining ustuni ikkinchisidan <b>to‘rt baravar</b> past ko‘rinardi. Tomoshabinlar «katta ustunlik» deb o‘ylashdi. Aslida farq bor-yo‘g‘i 3 foiz punkt edi — shunchaki vertikal o‘q 0 dan emas, 40 dan boshlangan edi. Hech qanday raqam o‘zgartirilmadi, lekin xulosa buzildi. Vizualizatsiya — kuchli qurol: u haqiqatni ham, yolg‘onni ham bir xil ishonarli ko‘rsatadi. Bugun uni halol ishlatishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Ma’lumotlarni vizuallashtirish (data visualization)","d":"Ma’lumotlarni grafik shakllar orqali ifodalab, ulardagi qonuniyat, farq va tendensiyalarni ko‘rinadigan qilish jarayoni."},
+   {"t":"Infografika","d":"Raqamlar, diagrammalar, ikonkalar va qisqa matnni bitta hikoyaga birlashtirgan vizual material. Keng auditoriya uchun."},
+   {"t":"Dashboard (boshqaruv paneli)","d":"Bir nechta asosiy ko‘rsatkich va diagrammani bitta ekranda jamlagan, ko‘pincha avtomatik yangilanadigan interaktiv panel."},
+   {"t":"Ma’lumot-siyoh nisbati (data-ink ratio)","d":"E. Tafti tushunchasi: tasvirdagi «siyoh»ning qancha qismi haqiqatan ma’lumotni ko‘rsatadi. Qancha yuqori bo‘lsa, shuncha toza."},
+   {"t":"Vizual shovqin (chartjunk)","d":"Ma’lumotga hech narsa qo‘shmaydigan bezaklar: 3D effekt, soya, fon rasmi, ortiqcha chiziqlar."},
+   {"t":"Yolg‘on koeffitsienti (lie factor)","d":"Grafikda ko‘rsatilgan o‘zgarish hajmining ma’lumotdagi haqiqiy o‘zgarishga nisbati. Halol grafikda ≈ 1."},
+   {"t":"Oldindan idrok belgilari (pre-attentive attributes)","d":"Ko‘z ongli diqqatsiz, bir lahzada ilg‘aydigan belgilar: rang, o‘lcham, joylashuv, qalinlik."},
+   {"t":"Kategorial / ketma-ket palitra","d":"Kategorial — turli toifalar uchun farqli ranglar; ketma-ket — bitta rangning ochdan to‘qqa o‘tishi (kam → ko‘p)."},
+   {"t":"Raqamli taqdimot","d":"Slaydlar (PowerPoint, Google Slides, Canva) yordamida natijalarni og‘zaki nutq bilan birga auditoriyaga yetkazish."},
+   {"t":"Ma’lumot hikoyasi (data storytelling)","d":"Raqam va vizuallarni mantiqiy syujetga terish: kontekst → asosiy topilma → ma’nosi → harakatga chaqiriq."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Vizualizatsiya tushunchasi" data-sub="11.1-mavzu">
+  <h2>Ma’lumotlarni vizuallashtirish tushunchasi, maqsadi va sotsiologik tadqiqotlardagi ahamiyati</h2>
+  <p class="lead-p">Inson miyasi rasmni matndan ancha tez qabul qiladi: jadvaldagi 50 ta sondan eng kattasini topish uchun hammasini o‘qish kerak, ustunli diagrammada esa eng balandini <b>bir qarashda</b> ko‘rasiz. Vizualizatsiya aynan shu qobiliyatdan foydalanadi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Ma’lumotlarni vizuallashtirish</strong> — sonli va sifat ma’lumotlarini grafik elementlar (nuqta, chiziq, ustun, rang, joylashuv) orqali ifodalab, ulardagi tuzilma, farq, tendensiya va bog‘liqliklarni ko‘rinadigan va tushunarli qilish jarayoni.</p></div>
+
+  <h3>Ikki asosiy maqsad: izlanish va tushuntirish</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">🔍 Izlanish uchun (exploratory)</h4><p>Tadqiqotchi <b>o‘zi uchun</b> chizadi: ma’lumotda nima borligini, xatolar, g‘alati qiymatlar (outlier), kutilmagan bog‘liqliklarni qidiradi. Tez, ko‘p, bezaksiz. Amerikalik statistik Jon Tyuki bu yondashuvni «izlanuvchi ma’lumotlar tahlili» (EDA, 1977) deb atagan.</p></div>
+    <div class="card"><h4 style="margin-top:0">📣 Tushuntirish uchun (explanatory)</h4><p>Tadqiqotchi <b>auditoriya uchun</b> chizadi: allaqachon topilgan bitta asosiy xulosani aniq, tushunarli va ishonarli yetkazadi. Kam, puxta, sarlavhasi — xulosa.</p></div>
+  </div>
+
+  <h3>Sotsiologiyada vizualizatsiya nima beradi?</h3>
+  <div class="table-wrap"><div class="cap">11.1-jadval. Vizualizatsiyaning tadqiqot bosqichlaridagi vazifalari</div>
+  <table><thead><tr><th>Bosqich</th><th>Vizualizatsiya vazifasi</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>Ma’lumot sifatini nazorat qilish</td><td>Xato kiritilgan qiymatlarni ko‘rish</td><td>Yosh gistogrammasida «230 yosh» degan ustun — kiritish xatosi</td></tr>
+    <tr><td>Tahlil</td><td>Guruhlar farqi va bog‘liqliklarni aniqlash</td><td>Daromad va ta’lim darajasi nuqtali diagrammasi</td></tr>
+    <tr><td>Hisobot va maqola</td><td>Asosiy natijalarni ixcham ko‘rsatish</td><td>Kurs ishidagi 4–6 ta asosiy rasm</td></tr>
+    <tr><td>Jamoatchilik bilan muloqot</td><td>Keng auditoriyaga tushunarli qilish</td><td>Mahalla yig‘ilishi yoki Telegram kanal uchun infografika</td></tr>
+    <tr><td>Qaror qabul qilish</td><td>Hokimiyat, tashkilotlar uchun dalil</td><td>Tumanlar bo‘yicha yoshlar bandligi xaritasi</td></tr>
+  </tbody></table></div>
+
+  <h3>Tarixdan: vizualizatsiya jamiyatni o‘zgartirgan lahzalar</h3>
+  <div class="table-wrap"><table><thead><tr><th>Yil</th><th>Muallif</th><th>Nima qilgan</th></tr></thead><tbody>
+    <tr><td>1786, 1801</td><td>Uilyam Pleyfer (Shotlandiya)</td><td>Chiziqli grafik va ustunli diagrammani (1786), keyinroq doiraviy diagrammani (1801) birinchilardan bo‘lib nashr etgan</td></tr>
+    <tr><td>1858</td><td>Florens Naytingeyl (Angliya)</td><td>Qrim urushida askarlar asosan yaradan emas, gigiyena yo‘qligidan o‘layotganini «atirgul» diagrammasida ko‘rsatib, harbiy gospitallarda islohotga erishgan</td></tr>
+    <tr><td>1869</td><td>Sharl Jozef Minar (Fransiya)</td><td>Napoleon armiyasining 1812-yildagi Rossiya yurishi va qirilishini bitta xarita-diagrammada aks ettirgan — vizualizatsiya tarixidagi eng mashhur asarlardan biri</td></tr>
+    <tr><td>1973</td><td>Frensis Anskomb (Angliya)</td><td>Bir xil statistikaga ega, lekin butunlay boshqacha ko‘rinishdagi 4 ta ma’lumot to‘plamini tuzib, «avval chizib ko‘r» qoidasini isbotlagan</td></tr>
+  </tbody></table></div>
+
+  <h3>Simulyator: Anskomb kvarteti — raqamlar aldaydi, rasm aldamaydi</h3>
+  <p>To‘rtta tadqiqotchi to‘rt xil mahallada ikki ko‘rsatkich (x va y) o‘lchadi va faqat statistik ko‘rsatkichlarni hisobladi. Natijalar deyarli bir xil chiqdi — «demak, to‘rttala mahallada ham manzara bir xil» degan xulosaga keldilar. Avval jadvalga qarang, keyin <b>«Diagrammalarni ko‘rsatish»</b> tugmasini bosing.</p>
+
+  <div class="card" id="m11-ans">
+    <style>
+      #m11-ans table{width:100%;border-collapse:collapse;font-size:.95rem}
+      #m11-ans th,#m11-ans td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+      #m11-ans .m11-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+      @media (max-width:700px){#m11-ans .m11-g{grid-template-columns:repeat(2,1fr)}}
+      #m11-ans .m11-p{background:var(--surface-2);border-radius:14px;padding:4px;opacity:0;transform:scale(.96);transition:.4s}
+      #m11-ans .m11-p.on{opacity:1;transform:none}
+      #m11-ans .m11-o{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+    </style>
+    <h4 style="margin-top:0">🧩 Anskomb kvarteti</h4>
+    <div class="m11-t"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m11-show" type="button">👁 Diagrammalarni ko‘rsatish</button> <button class="btn sm m11-line" type="button">📏 Regressiya chizig‘ini qo‘shish</button></div>
+    <div class="m11-g"></div>
+    <div class="m11-o">Hozircha faqat raqamlar bor. Siz ham to‘rttala to‘plamni bir xil deb o‘ylaysizmi?</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m11-ans'); if(!w) return;
+    var X=[10,8,13,9,11,14,6,4,12,7,5];
+    var S=[{x:X,y:[8.04,6.95,7.58,8.81,8.33,9.96,7.24,4.26,10.84,4.82,5.68],t:'I mahalla',d:'Oddiy chiziqli bog‘liqlik + tasodifiy tarqoqlik. Statistika manzarani to‘g‘ri tasvirlaydi.'},
+           {x:X,y:[9.14,8.14,8.74,8.77,9.26,8.10,6.13,3.10,9.13,7.26,4.74],t:'II mahalla',d:'Bog‘liqlik egri (parabola): ma’lum nuqtadan keyin y kamayadi. To‘g‘ri chiziq bu yerda mos emas.'},
+           {x:X,y:[7.46,6.77,12.74,7.11,7.81,8.84,6.08,5.39,8.15,6.42,5.73],t:'III mahalla',d:'Deyarli ideal chiziq, lekin bitta keskin chetlanuvchi qiymat (outlier) hamma ko‘rsatkichlarni «tortib» ketgan.'},
+           {x:[8,8,8,8,8,8,8,19,8,8,8],y:[6.58,5.76,7.71,8.84,8.47,7.04,5.25,12.50,5.56,7.91,6.89],t:'IV mahalla',d:'x deyarli o‘zgarmaydi; «bog‘liqlik»ni faqat bitta nuqta yaratmoqda. Bu yerda korrelyatsiya haqida gapirish ma’nosiz.'}];
+    function st(a){ var n=a.length,m=0; a.forEach(function(v){m+=v;}); m/=n; var s=0; a.forEach(function(v){s+=(v-m)*(v-m);}); return {m:m,v:s/(n-1)}; }
+    function cor(x,y){ var a=st(x),b=st(y),s=0; for(var i=0;i<x.length;i++) s+=(x[i]-a.m)*(y[i]-b.m); return s/(x.length-1)/Math.sqrt(a.v*b.v); }
+    function f(v,d){ return v.toFixed(d).replace('.',','); }
+    var h='<div class="table-wrap"><table><thead><tr><th>Ko‘rsatkich</th>'+S.map(function(s){return '<th>'+s.t+'</th>';}).join('')+'</tr></thead><tbody>';
+    var rows=[['x o‘rtachasi',function(s){return f(st(s.x).m,2);}],['y o‘rtachasi',function(s){return f(st(s.y).m,2);}],['x dispersiyasi',function(s){return f(st(s.x).v,2);}],['y dispersiyasi',function(s){return f(st(s.y).v,2);}],['Korrelyatsiya (r)',function(s){return f(cor(s.x,s.y),3);}]];
+    rows.forEach(function(r){ h+='<tr><td>'+r[0]+'</td>'+S.map(function(s){return '<td>'+r[1](s)+'</td>';}).join('')+'</tr>'; });
+    w.querySelector('.m11-t').innerHTML=h+'</tbody></table></div>';
+    var showLine=false;
+    function plot(s){
+      var W=220,H=180,x0=26,x1=W-8,y0=10,y1=H-22; function px(v){return x0+(x1-x0)*(v-2)/(20-2);} function py(v){return y1-(y1-y0)*(v-2)/(14-2);}
+      var o='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;color:var(--text)"><g font-family="Nunito, sans-serif" font-size="10" fill="currentColor">';
+      o+='<line x1="'+x0+'" y1="'+y1+'" x2="'+x1+'" y2="'+y1+'" stroke="currentColor" stroke-opacity=".4"/><line x1="'+x0+'" y1="'+y0+'" x2="'+x0+'" y2="'+y1+'" stroke="currentColor" stroke-opacity=".4"/>';
+      o+='<text x="'+(W/2)+'" y="'+(H-6)+'" text-anchor="middle" font-weight="700">'+s.t+'</text>';
+      if(showLine){ var a=st(s.x),b=st(s.y),r=cor(s.x,s.y),k=r*Math.sqrt(b.v/a.v),c=b.m-k*a.m; o+='<line x1="'+px(3)+'" y1="'+py(c+k*3)+'" x2="'+px(19.5)+'" y2="'+py(c+k*19.5)+'" stroke="#FF8A80" stroke-width="2"/>'; }
+      for(var i=0;i<s.x.length;i++) o+='<circle cx="'+px(s.x[i]).toFixed(1)+'" cy="'+py(s.y[i]).toFixed(1)+'" r="4" fill="#7CB9E8" stroke="#2563EB"/>';
+      return o+'</g></svg>';
+    }
+    function render(on){ var g=w.querySelector('.m11-g'); g.innerHTML=S.map(function(s){return '<div class="m11-p'+(on?' on':'')+'" title="'+s.d+'">'+plot(s)+'</div>';}).join(''); }
+    render(false);
+    w.querySelector('.m11-show').onclick=function(){ render(true); w.querySelector('.m11-o').innerHTML='<b>To‘rtta butunlay boshqa manzara!</b><br>'+S.map(function(s){return '• <b>'+s.t+':</b> '+s.d;}).join('<br>')+'<br>Xulosa: o‘rtacha va korrelyatsiya ma’lumot shaklini ko‘rsatmaydi. Tahlilni har doim <b>diagrammadan</b> boshlang.'; };
+    w.querySelector('.m11-line').onclick=function(){ showLine=!showLine; render(true); };
+  })();
+  </script>
+
+  <div class="callout info"><span class="ct">Sotsiologik ma’no</span><p>Agar «o‘rtacha oylik daromad» ikki tumanda bir xil chiqsa, bu ularning hayot darajasi bir xil degani emas. Birida ko‘pchilik o‘rtacha topadi, ikkinchisida esa bir necha boy oila o‘rtachani «tortib» ko‘targan bo‘lishi mumkin (III mahalladagi kabi). Taqsimotni gistogrammada ko‘rmasdan xulosa chiqarmang.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 11.1-mavzu"><script type="application/json">
+  [{"s":"Izlanish uchun vizualizatsiya asosan tadqiqotchining o‘zi uchun, tushuntirish uchun vizualizatsiya esa auditoriya uchun qilinadi.","a":true,"e":"Birinchisi — tez va ko‘p, ikkinchisi — kam va puxta."},
+   {"s":"Agar ikki to‘plamning o‘rtachasi va korrelyatsiyasi bir xil bo‘lsa, ularning diagrammalari ham bir xil ko‘rinadi.","a":false,"e":"Anskomb kvarteti buning aksini ko‘rsatadi."},
+   {"s":"Vizualizatsiya ma’lumotlardagi kiritish xatolarini topishga ham yordam beradi.","a":true,"e":"Masalan, gistogrammadagi g‘alati ustun yoki nuqtali diagrammadagi uzoq nuqta."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Rasmiylashtirish tamoyillari" data-sub="11.2-mavzu">
+  <h2>Jadval, diagramma, grafik va boshqa vizual vositalarni tanlash hamda ularni tushunarli shaklda rasmiylashtirish tamoyillari</h2>
+  <p class="lead-p">To‘g‘ri tanlangan diagramma ham yomon rasmiylashtirilsa, o‘qilmaydi yoki noto‘g‘ri o‘qiladi. Quyidagi tamoyillar — dunyodagi statistika idoralari, ilmiy jurnallar va yirik nashrlarning umumiy «odob qoidalari».</p>
+
+  <h3>Qaysi vosita qachon?</h3>
+  <div class="table-wrap"><div class="cap">11.2-jadval. Vizual vosita tanlash</div>
+  <table><thead><tr><th>Vosita</th><th>Qachon eng yaxshi</th><th>Qachon yomon</th></tr></thead><tbody>
+    <tr><td><b>Jadval</b></td><td>Aniq raqamlar kerak; o‘quvchi qiymatlarni qidiradi; ko‘p ko‘rsatkich</td><td>Tendensiya yoki shaklni tez ko‘rsatish kerak bo‘lsa</td></tr>
+    <tr><td><b>Diagramma</b></td><td>Taqqoslash, tarkib, taqsimotni tez ko‘rsatish</td><td>Aniq qiymatlar muhim bo‘lsa (yorliq qo‘shing)</td></tr>
+    <tr><td><b>Grafik</b></td><td>Vaqt bo‘yicha o‘zgarish, tendensiya</td><td>Nuqtalar kam (2–3) yoki toifalar nominal bo‘lsa</td></tr>
+    <tr><td><b>Xarita (kartogramma)</b></td><td>Hududiy farqlar: viloyat, tuman, mahalla</td><td>Hudud maydoni ma’lumotga bog‘liq bo‘lmasa, katta hudud aldaydi</td></tr>
+    <tr><td><b>Infografika</b></td><td>Keng auditoriya, ijtimoiy tarmoq, plakat</td><td>Ilmiy maqola — bezak ortiqcha</td></tr>
+    <tr><td><b>Dashboard</b></td><td>Doimiy kuzatiladigan bir nechta ko‘rsatkich</td><td>Bir martalik, bitta xulosali hisobot</td></tr>
+  </tbody></table></div>
+
+  <h3>Rasmiylashtirishning 7 tamoyili</h3>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">1</div><h4>Sarlavha — xulosa</h4><p>«Yangilik manbalari» emas, «Talabalarning deyarli yarmi yangilikni Telegram’dan oladi».</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Halol o‘qlar</h4><p>Ustunli diagrammada o‘q <b>0 dan</b> boshlanadi. Chiziqli grafikda boshqa boshlanish mumkin, lekin buni aniq ko‘rsating.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Kamroq siyoh</h4><p>3D, soya, fon rasmi, og‘ir panjara chiziqlarini olib tashlang. Har bir element o‘z joyini «oqlashi» kerak.</p></div>
+    <div class="feature"><div class="ic">4</div><h4>Rang — ma’no uchun</h4><p>Bitta asosiy rang + bitta urg‘u rangi. «Kamalak» ranglari bo‘lmasin. Ketma-ket ma’lumotga — bitta rangning tuslari.</p></div>
+    <div class="feature"><div class="ic">5</div><h4>To‘g‘ridan-to‘g‘ri yorliq</h4><p>Legenda o‘rniga chiziq yoki ustun yoniga nom yozing — ko‘z sakrab yurmaydi.</p></div>
+    <div class="feature"><div class="ic">6</div><h4>Hamma uchun o‘qiladigan</h4><p>Rang ko‘rmaslikni hisobga oling: qizil-yashil juftidan qoching, rang bilan birga yorliq yoki naqsh ishlating.</p></div>
+    <div class="feature"><div class="ic">7</div><h4>Kontekst</h4><p>Birlik, davr, n, manba. «45 %» — nimaning, kimning, qachongi 45 foizi?</p></div>
+    <div class="feature"><div class="ic">+</div><h4>Izchillik</h4><p>Bitta hisobotda bir guruh doim bir xil rangda (masalan, shahar — ko‘k, qishloq — to‘q sariq).</p></div>
+  </div>
+  <div class="callout note"><span class="ct">Bilasizmi?</span><p>Erkaklarning taxminan 8 foizigacha va ayollarning taxminan 0,5 foizi ranglarni ajratishda qiynaladi (ko‘pincha qizil va yashilni). 30 kishilik auditoriyada bu bir-ikki kishi degani. Shuning uchun «yashil — yaxshi, qizil — yomon» kodlashiga faqat rangning o‘zi bilan tayanmang.</p></div>
+
+  <h3>Simulyator: yolg‘onchi diagramma detektori</h3>
+  <p>Ikki universitet talabalarining yotoqxona sharoitidan qoniqish darajasi: <b>A — 41 %</b>, <b>B — 44 %</b>. Haqiqiy farq: (44 − 41) / 41 ≈ 7 %. Pastdagi «manipulyatsiya» tugmalarini yoqib ko‘ring va <b>yolg‘on koeffitsienti</b> qanday o‘zgarishini kuzating. Halol diagrammada u 1 ga yaqin bo‘ladi.</p>
+
+  <div class="card" id="m11-lie">
+    <style>
+      #m11-lie .m11-c{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:8px 0}
+      #m11-lie .m11-c label{display:inline-flex;gap:6px;align-items:center}
+      #m11-lie input[type=range]{accent-color:var(--accent)}
+      #m11-lie .m11-lf{font:800 1.6rem var(--f-mono)}
+      #m11-lie .m11-meter{height:12px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin:6px 0}
+      #m11-lie .m11-meter i{display:block;height:100%;transition:width .3s}
+      #m11-lie .m11-o{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+    </style>
+    <h4 style="margin-top:0">🕵️ Yolg‘onchi diagramma detektori</h4>
+    <div class="m11-c">
+      <label>Y o‘qi boshlanishi: <b class="m11-bv">0</b> % <input type="range" class="m11-b" min="0" max="40" value="0"></label>
+      <label><input type="checkbox" class="m11-3d"> 3D «bezak»</label>
+      <label><input type="checkbox" class="m11-ax"> O‘q shkalasini yashirish</label>
+      <label><input type="checkbox" class="m11-cl"> «Yutgan»ni yorqin, «yutqazgan»ni xira rangda</label>
+    </div>
+    <div class="m11-svg"></div>
+    <div>Yolg‘on koeffitsienti: <span class="m11-lf">1,0</span></div>
+    <div class="m11-meter"><i></i></div>
+    <div class="m11-o"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm m11-reset" type="button">↺ Halol holatga qaytarish</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m11-lie'); if(!w) return;
+    var A=41,B=44;
+    function draw(){
+      var b=+w.querySelector('.m11-b').value,d3=w.querySelector('.m11-3d').checked,hx=w.querySelector('.m11-ax').checked,cl=w.querySelector('.m11-cl').checked;
+      w.querySelector('.m11-bv').textContent=b;
+      var W=520,H=300,X0=60,Y0=40,Y1=H-40,top=50;
+      function Y(v){ return Y1-(Y1-Y0)*(v-b)/(top-b); }
+      var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:560px;height:auto;color:var(--text)" role="img" aria-label="Ikki universitet qoniqish diagrammasi"><g font-family="Nunito, sans-serif" font-size="13" fill="currentColor">';
+      s+='<text x="'+(W/2)+'" y="22" text-anchor="middle" font-weight="800">Yotoqxona sharoitidan qoniqqan talabalar, %</text>';
+      if(!hx){ for(var q=0;q<=5;q++){ var t=b+(top-b)*q/5; s+='<line x1="'+X0+'" x2="'+(W-20)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="currentColor" stroke-opacity=".12"/><text x="'+(X0-8)+'" y="'+(Y(t)+4)+'" text-anchor="end" fill-opacity=".7">'+Math.round(t)+'</text>'; } }
+      [[A,'A universitet',150],[B,'B universitet',320]].forEach(function(p,i){
+        var x=p[2],y=Y(p[0]),bw=90,c=cl?(i===1?'#FF5A4F':'#C9CED8'):'#7CB9E8';
+        if(d3){ s+='<polygon points="'+(x+bw)+','+y+' '+(x+bw+18)+','+(y-14)+' '+(x+bw+18)+','+(Y1-14)+' '+(x+bw)+','+Y1+'" fill="'+c+'" fill-opacity=".55"/><polygon points="'+x+','+y+' '+(x+18)+','+(y-14)+' '+(x+bw+18)+','+(y-14)+' '+(x+bw)+','+y+'" fill="'+c+'" fill-opacity=".8"/>'; }
+        s+='<rect x="'+x+'" y="'+y.toFixed(1)+'" width="'+bw+'" height="'+(Y1-y).toFixed(1)+'" fill="'+c+'"/>';
+        s+='<text x="'+(x+bw/2)+'" y="'+(Y1+18)+'" text-anchor="middle">'+p[1]+'</text>';
+        if(!hx) s+='<text x="'+(x+bw/2)+'" y="'+(y-(d3?20:8)).toFixed(1)+'" text-anchor="middle" font-weight="800">'+p[0]+' %</text>';
+      });
+      s+='<line x1="'+X0+'" x2="'+(W-20)+'" y1="'+Y1+'" y2="'+Y1+'" stroke="currentColor" stroke-opacity=".5"/>';
+      w.querySelector('.m11-svg').innerHTML=s+'</g></svg>';
+      var dataEff=(B-A)/A, visEff=(B-b)/(A-b)-1, lf=visEff/dataEff;
+      if(d3) lf*=1.15; if(cl) lf*=1.2;
+      w.querySelector('.m11-lf').textContent=lf.toFixed(1).replace('.',',');
+      var pct=Math.min(100,(lf-1)/9*100); var bar=w.querySelector('.m11-meter i'); bar.style.width=Math.max(4,pct)+'%'; bar.style.background=lf<1.3?'var(--ok)':lf<3?'var(--warn)':'var(--bad)';
+      var o='Ko‘rinishdagi farq: B ustuni A dan '+Math.round(visEff*100)+' % baland. Ma’lumotdagi farq: '+Math.round(dataEff*100)+' %. ';
+      if(lf<1.3) o+='✅ Halol tasvir: ko‘z ko‘rgan farq haqiqiy farqqa mos.';
+      else if(lf<3) o+='⚠️ Bo‘rttirish boshlandi: tomoshabin farqni haqiqatdagidan kattaroq deb qabul qiladi.';
+      else o+='❌ Manipulyatsiya! 3 foiz punktli farq «ulkan ustunlik»dek ko‘rinmoqda. Yangilik va reklamalarda aynan shunday diagrammalarni uchratasiz.';
+      if(hx) o+=' Shkala yashirilgani sababli tomoshabin kesilgan o‘qni sezmaydi ham.';
+      if(d3) o+=' 3D effekt ustunlar balandligini o‘qishni qiyinlashtiradi va hajm illyuziyasini yaratadi.';
+      if(cl) o+=' Rang orqali «g‘olib»ni oldindan tayinlash — hissiy bosim.';
+      w.querySelector('.m11-o').textContent=o;
+    }
+    w.querySelectorAll('input').forEach(function(x){x.addEventListener('input',draw);x.addEventListener('change',draw);});
+    w.querySelector('.m11-reset').onclick=function(){ w.querySelector('.m11-b').value=0; ['.m11-3d','.m11-ax','.m11-cl'].forEach(function(q){w.querySelector(q).checked=false;}); draw(); };
+    draw();
+  })();
+  </script>
+  <p style="color:var(--text-2);font-size:.92rem">Eslatma: yolg‘on koeffitsienti — E. Tafti tavsiya qilgan baholash g‘oyasi; 3D va rang ta’siri simulyatorda taxminiy ko‘paytuvchi bilan ko‘rsatilgan.</p>
+
+  <h3>Boshqa manipulyatsiya usullari</h3>
+  <div class="table-wrap"><div class="cap">11.3-jadval. Media va reklamada uchraydigan vizual hiylalar</div>
+  <table><thead><tr><th>Hiyla</th><th>Qanday ishlaydi</th><th>Qanday fosh qilinadi</th></tr></thead><tbody>
+    <tr><td>Kesilgan o‘q</td><td>Ustunli diagrammada o‘q 0 dan boshlanmaydi</td><td>O‘q raqamlariga qarang</td></tr>
+    <tr><td>Tanlab olingan davr (cherry picking)</td><td>Faqat «qulay» yillar ko‘rsatiladi</td><td>«Undan oldin/keyin nima bo‘lgan?» deb so‘rang</td></tr>
+    <tr><td>Ikki xil o‘q (dual axis)</td><td>Ikki chiziq turli shkalada — xohlagan «kesishuv» yasash mumkin</td><td>Har bir o‘q shkalasini alohida tekshiring</td></tr>
+    <tr><td>Maydon/hajm bilan ko‘rsatish</td><td>Qiymat 2 baravar oshsa, rasm eni va bo‘yi 2 baravar oshiriladi — maydon 4 baravar</td><td>Rasm emas, raqamga qarang</td></tr>
+    <tr><td>Foizsiz mutlaq son</td><td>«Jinoyatlar soni oshdi» — aholi ham oshgan bo‘lishi mumkin</td><td>100 ming aholiga nisbatan ko‘rsatkich so‘rang</td></tr>
+    <tr><td>Tanlanma yashirilgan</td><td>«90 % mijoz mamnun» — 10 kishidan so‘ralgan</td><td>n va so‘rov usulini qidiring</td></tr>
+  </tbody></table></div>
+
+  <h3>Mashq: vizual shovqinni tozalang</h3>
+  <p>Quyidagi diagramma «hamma narsa bor» uslubida chizilgan. Har bir keraksiz elementni o‘chiring va <b>ma’lumot-siyoh nisbati</b> qanday oshishini kuzating. Maqsad — kamida 80 %.</p>
+  <div class="card" id="m11-toza">
+    <style>
+      #m11-toza .m11-tg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+      #m11-toza .m11-tg button{font:inherit;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--text)}
+      #m11-toza .m11-tg button.off{text-decoration:line-through;opacity:.55}
+      #m11-toza .m11-r{font:700 1rem var(--f-mono);margin-top:6px}
+    </style>
+    <h4 style="margin-top:0">🧹 Diagramma tozalovchi</h4>
+    <div class="m11-tg"></div>
+    <div class="m11-sv"></div>
+    <div class="m11-r"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m11-toza'); if(!w) return;
+    var E=[['bg','Gradient fon',12],['sh','Soya va 3D',14],['grid','Qalin panjara chiziqlari',10],['leg','Ortiqcha legenda',8],['rain','Kamalak ranglar',9],['dec','4 xonali kasrlar',6],['ico','Bezak ikonkalari',9]];
+    var on={}; E.forEach(function(e){on[e[0]]=true;});
+    var L=['Telegram','Instagram','YouTube','TV'],V=[43,21,17,14],R=['#E53935','#FB8C00','#FDD835','#43A047'];
+    var tg=w.querySelector('.m11-tg');
+    E.forEach(function(e){ var b=document.createElement('button'); b.type='button'; b.textContent='✕ '+e[1]; b.onclick=function(){on[e[0]]=!on[e[0]]; b.classList.toggle('off',!on[e[0]]); draw();}; tg.appendChild(b); });
+    function draw(){
+      var W=560,H=280,X0=50,Y1=H-40,Y0=40;
+      var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:600px;height:auto;color:var(--text)"><defs><linearGradient id="m11gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C084FC"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs><g font-family="Nunito, sans-serif" font-size="13" fill="currentColor">';
+      if(on.bg) s+='<rect width="'+W+'" height="'+H+'" rx="14" fill="url(#m11gr)" fill-opacity=".45"/>';
+      s+='<text x="'+(W/2)+'" y="24" text-anchor="middle" font-weight="800">Talabalarning 43 % i yangilikni Telegram’dan oladi</text>';
+      if(on.grid){ for(var g=0;g<=50;g+=5){ var gy=Y1-(Y1-Y0)*g/50; s+='<line x1="'+X0+'" x2="'+(W-130)+'" y1="'+gy+'" y2="'+gy+'" stroke="currentColor" stroke-width="2" stroke-opacity=".45"/>'; } }
+      L.forEach(function(l,i){
+        var x=X0+20+i*95,h=(Y1-Y0)*V[i]/50,y=Y1-h,c=on.rain?R[i]:(i===0?'#2563EB':'#9DB4D6');
+        if(on.sh) s+='<rect x="'+(x+8)+'" y="'+(y-8)+'" width="60" height="'+h+'" fill="#000" fill-opacity=".25"/>';
+        s+='<rect x="'+x+'" y="'+y.toFixed(1)+'" width="60" height="'+h.toFixed(1)+'" fill="'+c+'"/>';
+        s+='<text x="'+(x+30)+'" y="'+(Y1+18)+'" text-anchor="middle">'+l+'</text>';
+        s+='<text x="'+(x+30)+'" y="'+(y-6).toFixed(1)+'" text-anchor="middle" font-weight="700">'+(on.dec?(V[i]+0.0000).toFixed(4).replace('.',','):V[i])+' %</text>';
+        if(on.ico) s+='<text x="'+(x+30)+'" y="'+(y+h/2+6)+'" text-anchor="middle" font-size="22">'+['✈️','📷','▶️','📺'][i]+'</text>';
+      });
+      if(on.leg){ L.forEach(function(l,i){ s+='<rect x="'+(W-115)+'" y="'+(60+i*24)+'" width="14" height="14" fill="'+(on.rain?R[i]:'#9DB4D6')+'"/><text x="'+(W-95)+'" y="'+(72+i*24)+'">'+l+'</text>'; }); }
+      s+='<line x1="'+X0+'" x2="'+(W-130)+'" y1="'+Y1+'" y2="'+Y1+'" stroke="currentColor" stroke-opacity=".5"/>';
+      w.querySelector('.m11-sv').innerHTML=s+'</g></svg>';
+      var junk=0; E.forEach(function(e){ if(on[e[0]]) junk+=e[2]; });
+      var r=Math.round(92-junk*0.7);
+      w.querySelector('.m11-r').textContent='Ma’lumot-siyoh nisbati ≈ '+r+' %'+(r>=80?' ✅ Toza! Endi diagramma bitta xulosani aniq aytmoqda; urg‘u rangi Telegram’ga diqqatni tortadi.':' — yana tozalang (maqsad ≥ 80 %).');
+    }
+    draw();
+  })();
+  </script>
+
+  <div class="w-match" data-title="Hiyla va uning fosh qilinishi"><script type="application/json">
+  [["Ustunli diagrammada o‘q 38 dan boshlangan","O‘q 0 dan boshlanishi kerak"],["Faqat 2021–2023 yillar ko‘rsatilgan, 2019–2020 yashirilgan","To‘liq davrni so‘rash"],["Ikki tuman jinoyatlari mutlaq sonda solishtirilgan","100 ming aholiga nisbatan hisoblash"],["«Mijozlarning 90 % i mamnun» (n ko‘rsatilmagan)","Tanlanma hajmi va usulini aniqlash"],["Doiraviy diagramma 3D va qiyshaytirilgan","Tekis 2D yoki ustunli diagramma"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Raqamli taqdimot" data-sub="11.3-mavzu">
+  <h2>Tadqiqot natijalarini auditoriyaga samarali yetkazish uchun raqamli taqdimot vositalaridan foydalanish</h2>
+  <p class="lead-p">Sizning tadqiqotingizni ko‘pchilik o‘qimaydi — <b>tinglaydi va ko‘radi</b>: kafedra yig‘ilishida, konferensiyada, himoyada, mahalla faollari oldida. 7–10 daqiqada auditoriya bitta-ikkita asosiy xulosani eslab qolishi kerak.</p>
+
+  <h3>Raqamli taqdimot vositalari</h3>
+  <div class="table-wrap"><div class="cap">11.4-jadval. Ommabop vositalar va ularning kuchli tomonlari</div>
+  <table><thead><tr><th>Vosita</th><th>Turi</th><th>Kuchli tomoni</th><th>Qachon tanlash</th></tr></thead><tbody>
+    <tr><td>Microsoft PowerPoint</td><td>Kompyuter dasturi (onlayn versiyasi ham bor)</td><td>Keng imkoniyat, Excel diagrammalarini bog‘lash, oflayn ishlash</td><td>Rasmiy himoya, konferensiya</td></tr>
+    <tr><td>Google Slides</td><td>Bulutli (brauzerda)</td><td>Jamoaviy tahrirlash, havola orqali ulashish, Google Sheets diagrammalari</td><td>Guruh loyihasi</td></tr>
+    <tr><td>Canva</td><td>Bulutli dizayn platformasi</td><td>Tayyor shablonlar, infografika, ijtimoiy tarmoq formatlari</td><td>Keng auditoriya, plakat, post</td></tr>
+    <tr><td>Datawrapper, Flourish</td><td>Onlayn vizualizatsiya servislari</td><td>Interaktiv diagramma va xaritalar, saytga joylash</td><td>Onlayn nashr, blog</td></tr>
+    <tr><td>Looker Studio, Power BI</td><td>Dashboard vositalari</td><td>Jadvalga ulanib, avtomatik yangilanadigan panel</td><td>Doimiy monitoring (masalan, so‘rov javoblari oqimi)</td></tr>
+  </tbody></table></div>
+
+  <h3>Tadqiqot taqdimotining tuzilishi</h3>
+  <div class="w-order" data-title="Slaydlarni tartiblang" data-desc="«Talabalarning ijtimoiy tarmoqdan foydalanishi» mavzusidagi 7 daqiqalik taqdimot slaydlarini mantiqiy tartibga keltiring."><script type="application/json">
+  ["Titul: mavzu, muallif, guruh, sana","Muammo: nega bu savol muhim (1 ta ta’sirchan fakt)","Metod: kim, qancha, qanday so‘raldi (n = 120, Google Forms, 2026-yil mart)","1-natija: talabalarning 61 % i kuniga 4 soatdan ko‘p onlayn","2-natija: 1-kursda bu ko‘rsatkich yuqoriroq","Xulosa va tavsiya: 2–3 ta qisqa band","Savollar uchun slayd va aloqa"]
+  </script></div>
+
+  <h3>Yaxshi slaydning qoidalari</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">✓ Qiling</h4><ul>
+      <li>Bitta slayd — bitta g‘oya.</li>
+      <li>Sarlavha — to‘liq xulosa-gap (assertion): «1-kurs talabalari onlayn ko‘proq vaqt o‘tkazadi».</li>
+      <li>Sarlavha ostida — uni isbotlovchi bitta diagramma (evidence).</li>
+      <li>Shrift kamida 24 pt; fon va matn kontrasti yuqori.</li>
+      <li>Diagramma ostida manba va n.</li>
+      <li>Asosiy raqamni katta qilib ajrating: «61 %».</li>
+    </ul></div>
+    <div class="card"><h4 style="margin-top:0">✕ Qilmang</h4><ul>
+      <li>Slaydni so‘zma-so‘z o‘qish.</li>
+      <li>«Matn devori» — 10 qatorli abzas.</li>
+      <li>Har bir harfga uchib kiruvchi animatsiya.</li>
+      <li>Jadvaldan ko‘chirilgan 8 ustunli kichkina jadval.</li>
+      <li>Internetdan olingan, sifati past yoki muallifi ko‘rsatilmagan rasm.</li>
+      <li>Reglamentdan oshib ketish.</li>
+    </ul></div>
+  </div>
+  <div class="callout tip"><span class="ct">«10–20–30» qoidasi</span><p>Amerikalik tadbirkor Gay Kavasaki tavsiya qilgan oddiy qoida: <b>10 ta slayd</b>, <b>20 daqiqa</b>, shrift <b>30 punktdan kichik emas</b>. Talabalar himoyasi odatda qisqaroq (5–10 daqiqa), demak, slaydlar soni ham shunga mos: daqiqasiga taxminan bitta slayd.</p></div>
+
+  <h3>Simulyator: slayd doktori</h3>
+  <p>Quyidagi slayd haqiqiy talabalar taqdimotlarida uchraydigan 6 ta xatoga ega. Har bir «tashxis» tugmasini bosing — slayd qanday o‘zgarishini kuzating. Oltita xatoni tuzatsangiz, slayd himoyaga tayyor.</p>
+  <div class="card" id="m11-slayd">
+    <style>
+      #m11-slayd .m11-fx{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+      #m11-slayd .m11-fx button{font:inherit;cursor:pointer;padding:6px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--text)}
+      #m11-slayd .m11-fx button.done{border-color:var(--ok);color:var(--ok)}
+      #m11-slayd .m11-sl{aspect-ratio:16/9;max-width:640px;border-radius:12px;padding:18px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+      #m11-slayd .m11-sl h5{margin:0 0 8px;font-family:var(--f-display);color:inherit}
+      #m11-slayd .m11-sl .m11-body{display:flex;gap:14px;align-items:center}
+      #m11-slayd .m11-st{font:700 .95rem var(--f-mono);margin-top:8px}
+      #m11-slayd .m11-msg{margin-top:6px;color:var(--text-2);min-height:1.4em}
+    </style>
+    <h4 style="margin-top:0">🩺 Slayd doktori</h4>
+    <div class="m11-fx"></div>
+    <div class="m11-sl"></div>
+    <div class="m11-st"></div>
+    <div class="m11-msg"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m11-slayd'); if(!w) return;
+    var F=[['title','Sarlavhani xulosaga aylantirish','Sarlavha endi mavzu nomi emas, balki asosiy topilma — tinglovchi 3 soniyada xulosani biladi.'],
+           ['text','Matn devorini qisqartirish','10 qatorli matn o‘rniga og‘zaki aytasiz; slaydda faqat 1 ta asosiy raqam qoldi.'],
+           ['chart','3D doirani ustunli diagrammaga almashtirish','Kurslarni solishtirish uchun ustunlar aniqroq; 3D buzilish yo‘qoldi.'],
+           ['font','Shriftni kattalashtirish va kontrast','Orqa qatordagilar ham o‘qiy oladi: kamida 24 pt, to‘q matn — och fon.'],
+           ['src','Manba va n qo‘shish','Endi auditoriya natija qayerdan kelganini biladi: muallif so‘rovnomasi, n = 120.'],
+           ['anim','Ortiqcha animatsiya va bezakni olib tashlash','Chalg‘ituvchi «uchib kirish» va yulduzchalar yo‘q — diqqat ma’lumotda.']];
+    var fx={};
+    var box=w.querySelector('.m11-fx');
+    F.forEach(function(f){ var b=document.createElement('button'); b.type='button'; b.textContent='🩹 '+f[1]; b.onclick=function(){ fx[f[0]]=!fx[f[0]]; b.classList.toggle('done',!!fx[f[0]]); w.querySelector('.m11-msg').textContent=fx[f[0]]?'✓ '+f[2]:'Tuzatish bekor qilindi.'; draw(); }; box.appendChild(b); });
+    function bars(){
+      var V=[[ '1-kurs',72],['2-kurs',63],['3-kurs',55],['4-kurs',49]],s='<svg viewBox="0 0 300 170" style="width:100%;max-width:330px;height:auto"><g font-family="Nunito, sans-serif" font-size="12" fill="#1A2233">';
+      V.forEach(function(v,i){ var h=v[1]*1.7,x=20+i*70; s+='<rect x="'+x+'" y="'+(150-h)+'" width="46" height="'+h+'" rx="4" fill="'+(i===0?'#2563EB':'#9DB4D6')+'"/><text x="'+(x+23)+'" y="'+(145-h)+'" text-anchor="middle" font-weight="800">'+v[1]+'%</text><text x="'+(x+23)+'" y="165" text-anchor="middle">'+v[0]+'</text>'; });
+      return s+'</g></svg>';
+    }
+    function pie3d(){
+      return '<svg viewBox="0 0 240 160" style="width:100%;max-width:260px;height:auto"><ellipse cx="120" cy="92" rx="100" ry="40" fill="#8E24AA"/><ellipse cx="120" cy="80" rx="100" ry="40" fill="#E53935"/><path d="M120 80 L220 80 A100 40 0 0 1 90 118 Z" fill="#43A047"/><path d="M120 80 L90 118 A100 40 0 0 1 22 72 Z" fill="#FDD835"/><path d="M120 80 L22 72 A100 40 0 0 1 120 40 Z" fill="#1E88E5"/><text x="150" y="70" font-size="9" fill="#fff">1-kurs</text><text x="60" y="96" font-size="9">3-kurs</text></svg>';
+    }
+    function draw(){
+      var sl=w.querySelector('.m11-sl'),big=!!fx.font;
+      sl.style.background=big?'#FFFFFF':'linear-gradient(135deg,#5B21B6,#DB2777)';
+      sl.style.color=big?'#1A2233':'#F5D0FE';
+      var h='';
+      if(!fx.anim) h+='<div style="position:absolute;right:14px;top:10px;font-size:22px">✨⭐💫</div>';
+      h+='<h5 style="font-size:'+(big?'1.35rem':'.9rem')+'">'+(fx.title?'1-kurs talabalari onlayn eng ko‘p vaqt o‘tkazadi: 72 % — kuniga 4 soatdan ortiq':'Natijalar')+'</h5>';
+      h+='<div class="m11-body">';
+      h+='<div style="flex:1;font-size:'+(big?'1.05rem':'.66rem')+';line-height:1.35">'+(fx.text?'<div style="font:800 2.4rem var(--f-display);color:#2563EB">72 %</div><div>1-kursda — 4 kursning eng yuqorisi</div>':'Biz so‘rovnoma o‘tkazdik va unda talabalar ishtirok etdi, natijada shuni aniqladikki, talabalarning ko‘pchiligi ijtimoiy tarmoqlarda ancha ko‘p vaqt o‘tkazar ekan, ayniqsa birinchi kurs talabalari, ikkinchi kursda bu biroz kamroq, uchinchi kursda yana kamroq, to‘rtinchi kursda esa eng kam, bu esa shuni ko‘rsatadiki, kurs oshgani sari talabalar ko‘proq band bo‘ladi va vaqtini boshqacha taqsimlaydi, shuningdek ular o‘qishga ko‘proq e’tibor qaratadi…')+'</div>';
+      h+='<div style="flex:1;'+(fx.anim?'':'transform:rotate(-6deg)')+'">'+(fx.chart?bars():pie3d())+'</div></div>';
+      if(fx.src) h+='<div style="position:absolute;left:22px;bottom:10px;font-size:'+(big?'.8rem':'.6rem')+';opacity:.75">Manba: muallif so‘rovnomasi, 2026-yil mart, n = 120. 4 soatdan ortiq onlayn bo‘lganlar ulushi, %</div>';
+      sl.innerHTML=h;
+      var n=Object.keys(fx).filter(function(k){return fx[k];}).length;
+      w.querySelector('.m11-st').textContent='Tuzatilgan: '+n+' / 6'+(n===6?' 🎉 Slayd himoyaga tayyor: sarlavha — xulosa, diagramma — dalil, manba — ishonch.':'');
+    }
+    draw();
+  })();
+  </script>
+
+  <h3>Nutq ham taqdimotning yarmi</h3>
+  <div class="table-wrap"><table><thead><tr><th>Bosqich</th><th>Nima qilish kerak</th></tr></thead><tbody>
+    <tr><td>Tayyorgarlik</td><td>Har bir slayd uchun 1–2 gaplik «asosiy fikr»ni yozing; vaqtni o‘lchab, 2 marta ovoz chiqarib mashq qiling.</td></tr>
+    <tr><td>Boshlanish</td><td>Savol yoki kutilmagan fakt bilan boshlang: «Sizningcha, kuniga necha soat telefonda o‘tkazasiz?»</td></tr>
+    <tr><td>Diagrammani tushuntirish</td><td>Avval nimani ko‘rsatishini ayting («Har bir ustun — bitta kurs»), keyin xulosani.</td></tr>
+    <tr><td>Yakun</td><td>Asosiy xulosani takrorlang va aniq tavsiya bering.</td></tr>
+    <tr><td>Savol-javob</td><td>Bilmagan narsani «bu keyingi tadqiqot uchun yaxshi savol» deb halol tan oling.</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Akademik halollik</span><p>Taqdimotga boshqa muallifning diagrammasi, rasmi yoki ma’lumoti qo‘yilsa, slaydning o‘zida manba ko‘rsatiladi. Sun’iy intellekt yordamida yaratilgan rasm yoki matn ishlatilgan bo‘lsa, buni ham qayd eting. Batafsil bu masalalar 16-ma’ruzada ko‘riladi.</p></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Faqat o‘rtacha va foizlarga qarab xulosa chiqarish</td><td>Taqsimot shakli, chetlanuvchi qiymatlar ko‘rinmaydi</td><td>Avval gistogramma yoki nuqtali diagramma</td></tr>
+    <tr><td>Ustunli diagrammada o‘qni 0 dan boshlamaslik</td><td>Kichik farq bo‘rttiriladi (yolg‘on koeffitsienti ≫ 1)</td><td>O‘q 0 dan; kichik farqni matnda aniq ayting</td></tr>
+    <tr><td>Har bir ustun har xil rangda</td><td>Rang ma’no bermaydi, ko‘z charchaydi</td><td>Bitta rang + kerak bo‘lsa bitta urg‘u rangi</td></tr>
+    <tr><td>Sarlavha — «Diagramma 1» yoki «Natijalar»</td><td>Tinglovchi xulosani o‘zi izlaydi</td><td>Sarlavha — xulosa-gap</td></tr>
+    <tr><td>Slaydni o‘qib berish</td><td>Auditoriya zerikadi, kontakt yo‘qoladi</td><td>Slaydda — dalil, og‘zaki — tushuntirish</td></tr>
+    <tr><td>Manba va n ko‘rsatilmagan</td><td>Natijaga ishonch pasayadi</td><td>Har bir vizual ostida manba va n</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Vizualizatsiya ikki maqsadga xizmat qiladi: izlanish (o‘zingiz uchun) va tushuntirish (auditoriya uchun).</li>
+    <li>Anskomb kvarteti: bir xil statistika — turli manzara. Avval chizib ko‘ring.</li>
+    <li>Tamoyillar: sarlavha-xulosa, halol o‘q, kam siyoh, ma’noli rang, to‘g‘ridan-to‘g‘ri yorliq, kontekst.</li>
+    <li>Yolg‘on koeffitsienti = ko‘rsatilgan o‘zgarish / haqiqiy o‘zgarish; halol grafikda ≈ 1.</li>
+    <li>Taqdimot: bitta slayd — bitta g‘oya; muammo → metod → natijalar → xulosa; shrift ≥ 24 pt.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">📺</span><b>Yangiliklar va reklama</b>Kesilgan o‘qli «keskin o‘sish» diagrammalarini endi bir qarashda ko‘rasiz.</div>
+    <div><span class="e">🎤</span><b>Kurs ishi himoyasi</b>7 daqiqa, 7–8 slayd, har birida bitta xulosa — komissiya buni qadrlaydi.</div>
+    <div><span class="e">📱</span><b>Telegram kanal</b>So‘rov natijasini bitta toza infografikada joylash — matnli postdan ko‘ra ko‘proq o‘qiladi.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Ustunli diagrammada vertikal o‘q 0 dan boshlanishi kerak.","a":true,"e":"Ustun uzunligi qiymatga proporsional bo‘lishi uchun."},
+   {"s":"3D effekt diagrammani professional va aniqroq qiladi.","a":false,"e":"3D o‘lchamlarni buzadi va o‘qishni qiyinlashtiradi — bu vizual shovqin."},
+   {"s":"Slayd sarlavhasini xulosa-gap shaklida yozish tavsiya etiladi.","a":true,"e":"Tinglovchi asosiy fikrni darhol oladi; diagramma uni isbotlaydi."},
+   {"s":"Yolg‘on koeffitsienti 5 ga teng bo‘lsa, diagramma haqiqiy farqni 5 baravar bo‘rttiradi.","a":true,"e":"Ko‘rsatilgan o‘zgarish haqiqiydan 5 marta katta."},
+   {"s":"Qizil-yashil rang juftligi barcha tomoshabinlar uchun bir xil yaxshi ajraladi.","a":false,"e":"Rang ko‘rishda qiyinchiligi bor odamlar aynan shu juftni ajratishda qiynaladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="11-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Ma’lumotlarni vizuallashtirishning asosiy maqsadi nima?","o":["Ma’lumotdagi tuzilma, farq va tendensiyalarni ko‘rinadigan va tushunarli qilish","Hisobotni chiroyli bezash","Raqamlarni yashirish","Jadvallar sonini ko‘paytirish"],"a":0,"e":"Vizualizatsiya — tushunish va yetkazish vositasi."},
+   {"q":"Izlanish uchun (exploratory) vizualizatsiya kim uchun qilinadi?","o":["Tadqiqotchining o‘zi uchun","Faqat rahbariyat uchun","Keng jamoatchilik uchun","Faqat jurnal tahririyati uchun"],"a":0,"e":"Tadqiqotchi ma’lumotni o‘rganish, xatolarni topish uchun chizadi."},
+   {"q":"Anskomb kvarteti nimani isbotlaydi?","o":["Bir xil statistik ko‘rsatkichlar butunlay turli ma’lumot shakllarini yashirishi mumkin","O‘rtacha har doim ishonchli","Doiraviy diagramma eng yaxshi","Korrelyatsiya sababni bildiradi"],"a":0,"e":"Shuning uchun tahlil diagrammadan boshlanadi."},
+   {"q":"Ko‘rsatkich 41 dan 44 ga o‘zgargan, diagrammada esa ustun 4 baravar baland. Bu qanday hiyla?","o":["Kesilgan (0 dan boshlanmagan) o‘q","Tanlab olingan davr","Ikki xil o‘q","Manba yashirilgan"],"a":0,"e":"O‘q 40 dan boshlangan — kichik farq bo‘rttirilgan."},
+   {"q":"Yolg‘on koeffitsienti halol diagrammada taxminan nechaga teng?","o":["1","0","10","100"],"a":0,"e":"Ko‘rsatilgan o‘zgarish haqiqiyga teng bo‘lsa, nisbat 1."},
+   {"q":"Qaysi biri «vizual shovqin» (chartjunk) emas?","o":["Qiymat yorliqlari","3D soya","Gradient fon rasmi","Bezak ikonkalari"],"a":0,"e":"Qiymat yorliqlari ma’lumot beradi."},
+   {"q":"Slayd sarlavhasi uchun eng yaxshi variant qaysi?","o":["«Qishloq yoshlarining 37 % i yangilikni televizordan oladi»","«3-slayd»","«Natijalar»","«Diagramma»"],"a":0,"e":"Sarlavha — xulosa-gap."},
+   {"q":"Guruh loyihasida bir vaqtda bir nechta talaba bitta taqdimotni tahrirlashi uchun qulay vosita?","o":["Google Slides","Qog‘oz plakat","Bloknot (Notepad)","Kalkulyator"],"a":0,"e":"Bulutli, havola orqali jamoaviy tahrirlash."},
+   {"q":"«10–20–30» qoidasida 30 nimani bildiradi?","o":["Shrift kamida 30 punkt","30 ta slayd","30 daqiqa","30 ta rang"],"a":0,"e":"10 slayd, 20 daqiqa, shrift ≥ 30 pt."},
+   {"q":"Rang ko‘rishda qiyinchiligi bor tomoshabinlar uchun qaysi tavsiya to‘g‘ri?","o":["Rang bilan birga yorliq yoki naqsh ishlatish","Faqat qizil va yashil ishlatish","Ranglar sonini ko‘paytirish","Legendani olib tashlash"],"a":0,"e":"Ma’no faqat rangga bog‘lanib qolmasligi kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Ma’lumotlarni vizuallashtirish deganda nimani tushunasiz?</summary><p>Sonli va sifat ma’lumotlarini grafik elementlar orqali ifodalab, ulardagi tuzilma, farq, tendensiya va bog‘liqliklarni ko‘rinadigan qilish jarayoni.</p></details>
+    <details class="qa"><summary>Izlanish va tushuntirish uchun vizualizatsiya qanday farqlanadi?</summary><p>Birinchisi tadqiqotchining o‘zi uchun — tez, ko‘p, bezaksiz; ikkinchisi auditoriya uchun — kam, puxta, bitta aniq xulosa bilan.</p></details>
+    <details class="qa"><summary>Anskomb kvartetidan qanday saboq olinadi?</summary><p>Bir xil o‘rtacha, dispersiya va korrelyatsiya turli shakldagi ma’lumotlarni yashirishi mumkin; tahlilni diagrammadan boshlash kerak.</p></details>
+    <details class="qa"><summary>Vizual tasvirni rasmiylashtirishning asosiy tamoyillarini sanang.</summary><p>Sarlavha — xulosa; halol o‘q; ortiqcha bezaksiz (yuqori ma’lumot-siyoh nisbati); ma’noli rang; to‘g‘ridan-to‘g‘ri yorliq; qulaylik (rang ko‘rmaslikni hisobga olish); kontekst (birlik, davr, n, manba); izchillik.</p></details>
+    <details class="qa"><summary>Yolg‘on koeffitsienti qanday hisoblanadi?</summary><p>Grafikda ko‘rsatilgan o‘zgarish hajmi ma’lumotdagi haqiqiy o‘zgarish hajmiga bo‘linadi; halol tasvirda u 1 ga yaqin.</p></details>
+    <details class="qa"><summary>Diagrammalar orqali manipulyatsiyaning qanday usullarini bilasiz?</summary><p>Kesilgan o‘q, tanlab olingan davr, ikki xil o‘q, maydon/hajm illyuziyasi, nisbiy ko‘rsatkich o‘rniga mutlaq son, tanlanma hajmini yashirish, 3D effekt.</p></details>
+    <details class="qa"><summary>Jadval qachon diagrammadan afzal?</summary><p>Aniq qiymatlar muhim bo‘lsa, o‘quvchi muayyan raqamni qidirsa yoki ko‘p ko‘rsatkichni birga berish kerak bo‘lsa.</p></details>
+    <details class="qa"><summary>Tadqiqot taqdimoti qanday tuziladi?</summary><p>Titul → muammo → metod (kim, qancha, qanday) → 2–3 asosiy natija (har biri alohida slaydda) → xulosa va tavsiya → savollar.</p></details>
+    <details class="qa"><summary>Qaysi raqamli taqdimot vositalarini bilasiz va ularning farqi nimada?</summary><p>PowerPoint (keng imkoniyat, oflayn), Google Slides (bulutli, jamoaviy), Canva (shablon va dizayn), Datawrapper/Flourish (interaktiv diagramma), Looker Studio/Power BI (dashboard).</p></details>
+    <details class="qa"><summary>«Assertion–evidence» uslubi nima?</summary><p>Slayd sarlavhasi to‘liq xulosa-gap (assertion), uning ostida shu xulosani isbotlovchi vizual dalil (evidence) joylashadi; matnli punktlar minimal.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Ilmiy axborot, akademik halollik va raqamli media savodxonligi»</b> (12 soat). Bu darsga oid qismi — mediadagi vizual ma’lumotni tanqidiy baholash va o‘z natijangizni halol taqdim etish.</p>
+  <ol class="num-list">
+    <li>Variantingizdagi manbadan (yangilik sayti, Telegram kanal, reklama, hisobot) bitta diagramma yoki infografika toping va skrinshotini saqlang (manba havolasi va sanasi bilan).</li>
+    <li>Uni ushbu darsdagi tamoyillar va manipulyatsiya usullari bo‘yicha tahlil qiling: o‘q, rang, davr, n, manba, sarlavha.</li>
+    <li>Shu ma’lumotni Excel yoki Google Sheets’da qayta chizib, «halol» variantini yarating.</li>
+    <li>Natijani 3 slaydli mini-taqdimot qiling (Google Slides yoki Canva): asl diagramma → topilgan muammolar → tuzatilgan variant. Sarlavhalar xulosa-gap shaklida bo‘lsin.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Yangilik saytidagi aholi soni yoki demografiyaga oid diagramma.","Telegram kanaldagi so‘rovnoma (poll) natijasi skrinshoti.","Mobil operator yoki bank reklamasidagi «tezlik» yoki «foyda» diagrammasi.","Valyuta kursi grafigi (davr tanlovi va o‘q boshlanishini tekshiring).","Sport jamoasi statistikasi infografikasi.","Ta’lim sohasidagi ko‘rsatkichlar (abituriyentlar, kvota) bo‘yicha diagramma.","Narxlar o‘sishi (inflyatsiya) haqidagi infografika.","Ijtimoiy tarmoqdagi «virusli» infografika (manbasini qidiring).","Ob-havo yoki ekologiya (havo sifati) bo‘yicha grafik.","Saylov yoki reyting natijalari tasviri (o‘q va ranglarga e’tibor bering).","Onlayn do‘konning «mijozlar mamnunligi» ko‘rsatkichi (n va usulni tekshiring).","Davlat statistika idorasining interaktiv diagrammasi (namunaviy halol misol sifatida tahlil qiling)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Asl vizual manbasi (havola, sana) bilan keltirilgan, muammolar to‘g‘ri aniqlangan</td><td>2</td></tr>
+    <tr><td>«Halol» variant tamoyillarga mos qayta chizilgan</td><td>1</td></tr>
+    <tr><td>Mini-taqdimot: 3 slayd, sarlavha — xulosa-gap, shrift va kontrast me’yorida</td><td>1</td></tr>
+    <tr><td>Manbalar to‘g‘ri ko‘rsatilgan (akademik halollik)</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Vizualizatsiya</b>Ma’lumotdagi qonuniyatni ko‘rinadigan qilish; izlanish va tushuntirish uchun.</div>
+    <div><b>Avval chizing</b>Anskomb kvarteti: bir xil statistika — to‘rt xil manzara.</div>
+    <div><b>Sarlavha — xulosa</b>Tinglovchi 3 soniyada asosiy fikrni olishi kerak.</div>
+    <div><b>Halol o‘q</b>Ustunli diagramma 0 dan; yolg‘on koeffitsienti ≈ 1.</div>
+    <div><b>Kam siyoh</b>3D, soya, fon, kamalak ranglar — vizual shovqin.</div>
+    <div><b>Ma’noli rang</b>Bitta asosiy + bitta urg‘u; rang ko‘rmaslikni hisobga oling.</div>
+    <div><b>Taqdimot</b>Muammo → metod → natijalar → xulosa; bitta slayd — bitta g‘oya.</div>
+    <div><b>Halollik</b>Har bir vizual ostida manba va n; boshqalarning ishiga havola.</div>
+  </div>
+</section>

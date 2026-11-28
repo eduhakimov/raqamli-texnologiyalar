@@ -1,0 +1,420 @@
+<!--meta
+{
+  "lead": "«Ovoz bering: yotoqxonada Wi-Fi yaxshimi?» — Telegram guruhda bunday so‘rovnoma ko‘rgansiz. Bir soatda 300 ta ovoz! Lekin bu natija butun universitet fikrimi yoki faqat Telegram’ni o‘sha payt ochganlarning fikrimi? Bu darsda onlayn so‘rovnoma va elektron anketa qanday tuzilishini, savollar qanday yozilishini, havola respondentga qanday yetkazilishini va natija <b>qachon ishonchli</b> bo‘lishini o‘rganasiz.",
+  "goals": [
+    "onlayn so‘rovnoma va elektron anketa tushunchalarini, so‘rov usullarini (PAPI, CAPI, CATI, CAWI) farqlay olasiz",
+    "elektron anketaning tarkibiy qismlarini (kirish, filtr, asosiy blok, demografik blok, yakun) to‘g‘ri joylashtira olasiz",
+    "savol turlarini maqsadga qarab tanlab, yo‘naltiruvchi, ikki ma’noli va noaniq savollarni tuzata olasiz",
+    "anketani respondentlarga yetkazish kanallarini va javoblarni raqamli yig‘ish tamoyillarini tushuntira olasiz",
+    "onlayn so‘rovlarning afzallik va cheklovlarini, ishonchlilikka ta’sir etuvchi omillarni (qamrov, tanlanma, o‘z-o‘zini tanlash) baholay olasiz"
+  ],
+  "z": "Yaxshi savol — yarim javob",
+  "pyto": "Bugungi asosiy qoida: <b>ko‘p javob ≠ to‘g‘ri javob</b>. «Tanlanma simulyatori»da buni o‘z ko‘zingiz bilan ko‘rasiz — 2000 kishidan so‘rab ham noto‘g‘ri natija olish mumkin!"
+}
+-->
+<div class="hook"><b class="q">1936-yilgi eng mashhur so‘rov xatosi nimani o‘rgatadi?</b><p>AQShda «Literary Digest» jurnali prezident saylovi oldidan <b>2 milliondan ortiq</b> kishidan so‘radi va Landon g‘alaba qozonadi deb bashorat qildi. Natijada esa Ruzvelt katta farq bilan yutdi. Jurnal manzillarni telefon ma’lumotnomalari va avtomobil egalari ro‘yxatidan olgan edi — o‘sha davrda bular nisbatan badavlat qatlam. Shu yili Jorj Gellap ancha kichik, lekin to‘g‘ri tuzilgan tanlanma bilan g‘olibni to‘g‘ri aytdi. Bugungi Telegram so‘rovnomasi ham xuddi shu tuzoqqa tushishi mumkin: <b>javob beruvchilar kim?</b></p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Onlayn so‘rovnoma (CAWI)","d":"Computer-Assisted Web Interviewing — respondent anketani internet orqali o‘zi to‘ldiradigan so‘rov usuli."},
+   {"t":"Elektron anketa","d":"Savollar, javob variantlari va qoidalari raqamli shaklda tuzilgan so‘rov vositasi (Google Forms shakli, KoboToolbox formasi)."},
+   {"t":"Respondent","d":"So‘rovda javob beruvchi shaxs."},
+   {"t":"Bosh to‘plam (population)","d":"Tadqiqot xulosasi tegishli bo‘lgan barcha odamlar: masalan, Andijon viloyati OTM talabalari."},
+   {"t":"Tanlanma (sample)","d":"Bosh to‘plamdan so‘rov uchun tanlangan qism. Yaxshi tanlanma bosh to‘plamning «kichik nusxasi» bo‘ladi."},
+   {"t":"Reprezentativlik","d":"Tanlanmaning tarkibi (yosh, jins, hudud…) bosh to‘plamga mos kelishi — xulosani butun to‘plamga tatbiq etish sharti."},
+   {"t":"Yopiq / ochiq savol","d":"Yopiq — tayyor variantlardan tanlanadi; ochiq — respondent o‘z so‘zi bilan yozadi."},
+   {"t":"Likert shkalasi","d":"Fikrga qo‘shilish darajasini o‘lchovchi shkala: «mutlaqo qo‘shilmayman» (1) … «to‘liq qo‘shilaman» (5)."},
+   {"t":"Javob berish darajasi (response rate)","d":"Taklif qilinganlardan anketani to‘liq to‘ldirganlar ulushi: 1000 ta taklifga 230 javob → 23%."},
+   {"t":"O‘z-o‘zini tanlash xatosi","d":"Self-selection bias: anketani faqat mavzuga qiziqqan yoki kuchli fikrli odamlar to‘ldirishi tufayli natijaning qiyshayishi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tushuncha va tuzilish" data-sub="2.1-mavzu">
+  <h2>Onlayn so‘rovnoma va elektron anketa tushunchasi, ularning tuzilishi hamda sotsiologik tadqiqotlardagi o‘rni</h2>
+  <p class="lead-p">So‘rov (survey) — sotsiologiyaning eng ko‘p qo‘llanadigan usuli. Raqamli davrda u qog‘ozdan ekranga ko‘chdi, lekin uning mantig‘i — <b>bir xil savolni ko‘p odamga bir xil tarzda berish</b> — o‘zgarmadi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Onlayn so‘rovnoma</strong> — respondentlar internet orqali elektron anketani mustaqil to‘ldiradigan ma’lumot yig‘ish usuli. <strong>Elektron anketa</strong> — shu so‘rovning vositasi: savollar, javob variantlari, o‘tish qoidalari va tekshiruvlardan iborat raqamli shakl.</p></div>
+
+  <div class="table-wrap"><div class="cap">2.1-jadval. So‘rov o‘tkazish usullari</div>
+  <table><thead><tr><th>Qisqartma</th><th>To‘liq nomi</th><th>Qanday o‘tadi</th><th>Misol</th></tr></thead><tbody>
+    <tr><td><b>PAPI</b></td><td>Paper-and-Pencil Interviewing</td><td>qog‘oz anketa, qalam bilan</td><td>auditoriyada tarqatilgan anketa</td></tr>
+    <tr><td><b>CAPI</b></td><td>Computer-Assisted Personal Interviewing</td><td>intervyuer yuzma-yuz, planshetga kiritadi</td><td>mahallada uyma-uy so‘rov (KoboToolbox)</td></tr>
+    <tr><td><b>CATI</b></td><td>Computer-Assisted Telephone Interviewing</td><td>intervyuer qo‘ng‘iroq qiladi, kompyuterga kiritadi</td><td>call-markaz orqali so‘rov</td></tr>
+    <tr><td><b>CAWI</b></td><td>Computer-Assisted Web Interviewing</td><td>respondent o‘zi internetda to‘ldiradi</td><td>Google Forms havolasi</td></tr>
+  </tbody></table></div>
+
+  <h3>Elektron anketaning tuzilishi</h3>
+  <p>Yaxshi anketa — xuddi yaxshi ilova kabi: foydalanuvchi qayerda turganini, nima qilishi kerakligini va qancha qolganini biladi. Klassik tuzilish beshta blokdan iborat:</p>
+  <div class="grid c2">
+    <figure class="fig" style="margin:0">
+      <svg viewBox="0 0 260 420" role="img" aria-label="Elektron anketa tuzilishi smartfonda">
+        <rect x="20" y="6" width="220" height="408" rx="30" fill="#1A2233"/>
+        <rect x="30" y="30" width="200" height="370" rx="18" fill="#F7F5F0"/>
+        <rect x="100" y="14" width="60" height="8" rx="4" fill="#465068"/>
+        <g font-family="Nunito, sans-serif" font-size="12" fill="#1A2233">
+          <rect x="40" y="42" width="180" height="58" rx="12" fill="#C4B5FD"/><text x="50" y="62" font-weight="700">① Kirish / murojaat</text><text x="50" y="78">maqsad, anonimlik,</text><text x="50" y="92">~7 daqiqa</text>
+          <rect x="40" y="108" width="180" height="46" rx="12" fill="#FDE68A"/><text x="50" y="128" font-weight="700">② Filtr savol</text><text x="50" y="144">«Siz talabamisiz?»</text>
+          <rect x="40" y="162" width="180" height="104" rx="12" fill="#93C5FD"/><text x="50" y="182" font-weight="700">③ Asosiy blok</text><text x="50" y="200">mavzu bo‘yicha savollar:</text><text x="50" y="216">oddiydan murakkabga,</text><text x="50" y="232">umumiydan xususiyga,</text><text x="50" y="248">nozik savollar o‘rtaroqda</text>
+          <rect x="40" y="274" width="180" height="58" rx="12" fill="#99F6E4"/><text x="50" y="294" font-weight="700">④ Demografik blok</text><text x="50" y="310">yosh, jins, kurs, hudud</text><text x="50" y="324">(«pasportichka»)</text>
+          <rect x="40" y="340" width="180" height="46" rx="12" fill="#FBCFE8"/><text x="50" y="360" font-weight="700">⑤ Yakun</text><text x="50" y="376">rahmat + natija qayerda</text>
+        </g>
+      </svg>
+      <figcaption><b>2.1-rasm.</b> Elektron anketaning 5 bloki</figcaption>
+    </figure>
+    <div>
+      <ol class="num-list">
+        <li><b>Kirish (murojaat).</b> Kim so‘rayapti, nima uchun, qancha vaqt oladi, javoblar anonimmi va qanday ishlatiladi. Bu — respondent ishonchining kaliti va xabardor rozilikning bir qismi.</li>
+        <li><b>Filtr savollar.</b> Respondent bosh to‘plamga tegishlimi? «Siz Andijonda yashaysizmi?» Yo‘q bo‘lsa — anketa muloyim yakunlanadi.</li>
+        <li><b>Asosiy blok.</b> Tadqiqot savollari. Oson va qiziqarli savollardan boshlanadi, nozik (daromad, din, siyosat) savollar o‘rtaroqda, ishonch paydo bo‘lgach beriladi.</li>
+        <li><b>Demografik («pasport») blok.</b> Yosh, jins, ta’lim, hudud. Odatda oxirida — zerikarli savollar boshida respondentni qochiradi.</li>
+        <li><b>Yakun.</b> Minnatdorchilik, natijalar qayerda e’lon qilinishi, aloqa uchun ma’lumot.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="w-order" data-title="Anketa bloklarini tartiblang" data-desc="«Talabalar va mobil o‘yinlar» anketasi. Bloklarni to‘g‘ri ketma-ketlikka keltiring."><script type="application/json">
+  ["Salom! Biz sotsiologiya talabalarimiz. So‘rov anonim, 5 daqiqa oladi.","Siz hozir OTMda o‘qiysizmi? (ha / yo‘q)","Haftasiga necha soat mobil o‘yin o‘ynaysiz?","O‘yinlar o‘qishingizga qanday ta’sir qiladi deb o‘ylaysiz?","Yoshingiz, jinsingiz, kursingiz","Rahmat! Natijalar kafedra Telegram kanalida e’lon qilinadi."]
+  </script></div>
+
+  <h3>Platformalar</h3>
+  <div class="table-wrap"><div class="cap">2.2-jadval. Ommabop onlayn so‘rov platformalari</div>
+  <table><thead><tr><th>Platforma</th><th>Kuchli tomoni</th><th>E’tibor bering</th></tr></thead><tbody>
+    <tr><td>Google Forms</td><td>bepul, oson, Google Sheets bilan bog‘lanadi</td><td>dizayn va murakkab mantiq imkoniyatlari cheklangan</td></tr>
+    <tr><td>Microsoft Forms</td><td>Office 365 bilan integratsiya, Excel’ga eksport</td><td>to‘liq imkoniyat uchun Microsoft hisobi kerak</td></tr>
+    <tr><td>SurveyMonkey, Typeform</td><td>chiroyli dizayn, kuchli tahlil</td><td>bepul versiyada javoblar soni/imkoniyatlar cheklangan</td></tr>
+    <tr><td>LimeSurvey</td><td>ochiq kodli, o‘z serveringizga o‘rnatish mumkin</td><td>sozlash texnik bilim talab qiladi</td></tr>
+    <tr><td>KoboToolbox</td><td>dala so‘rovlari, internetsiz ishlaydi, gumanitar tashkilotlarda ommabop</td><td>avval forma yaratish mantig‘ini o‘rganish kerak</td></tr>
+    <tr><td>Telegram so‘rovnomasi (poll)</td><td>bir zumda, guruh ichida</td><td>faqat bitta savol, demografiya yo‘q — ilmiy tadqiqotga yaramaydi</td></tr>
+  </tbody></table></div>
+
+  <div class="callout note"><span class="ct">Sotsiologik tadqiqotdagi o‘rni</span><p>Onlayn so‘rov ayniqsa: <b>(1)</b> internetdan faol foydalanadigan guruhlar (talabalar, IT xodimlari, onlayn hamjamiyatlar) tadqiqotida; <b>(2)</b> tez «puls» o‘lchash (pilot so‘rov, kurs baholash) uchun; <b>(3)</b> nozik mavzularda (yuzma-yuz aytish noqulay bo‘lgan fikrlar) foydali. Butun aholi haqidagi xulosalar uchun esa u ko‘pincha boshqa usullar bilan birga (aralash rejim, mixed-mode) qo‘llanadi.</p></div>
+</section>
+
+<section class="sec" data-toc="Savollar va yig‘ish" data-sub="2.2-mavzu">
+  <h2>Savollarni shakllantirish, respondentlarga yetkazish va javoblarni raqamli shaklda yig‘ish tamoyillari</h2>
+  <p class="lead-p">Anketadagi har bir savol — o‘lchov asbobi. Egri chizg‘ich bilan to‘g‘ri chiziq chizib bo‘lmaganidek, yomon savol bilan to‘g‘ri ma’lumot olib bo‘lmaydi.</p>
+
+  <h3>Savol turlari</h3>
+  <div class="table-wrap"><div class="cap">2.3-jadval. Elektron anketadagi savol turlari</div>
+  <table><thead><tr><th>Tur</th><th>Ko‘rinishi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
+    <tr><td>Ochiq savol</td><td>matn maydoni</td><td>sabab, fikr, taklif; variantlarni oldindan bilmaganda</td></tr>
+    <tr><td>Yopiq: bitta javob</td><td>○ dumaloq tugmalar</td><td>variantlar bir-birini istisno qiladi: jins, kurs</td></tr>
+    <tr><td>Yopiq: bir nechta javob</td><td>☐ katakchalar</td><td>«Qaysi ijtimoiy tarmoqlardan foydalanasiz?»</td></tr>
+    <tr><td>Yarim yopiq</td><td>variantlar + «Boshqa: ____»</td><td>asosiy variantlar ma’lum, lekin hammasi emas</td></tr>
+    <tr><td>Shkala (Likert, 1–5, 0–10)</td><td>chiziqli shkala</td><td>munosabat, qoniqish, ishonch darajasi</td></tr>
+    <tr><td>Matritsa (jadval)</td><td>bir nechta qator × bitta shkala</td><td>bir xil shkala bilan bir nechta obyektni baholash</td></tr>
+    <tr><td>Reyting (tartiblash)</td><td>variantlarni tartiblash</td><td>ustuvorliklar: «eng muhimidan boshlab joylang»</td></tr>
+  </tbody></table></div>
+
+  <div class="w-match" data-title="Savol va mos tur"><script type="application/json">
+  [["«Universitet oshxonasidan qanchalik qoniqasiz?»","Shkala (1–5)"],["«Qaysi messenjerlardan foydalanasiz?»","Bir nechta javob (katakcha)"],["«Kursingiz?»","Bitta javob (dumaloq tugma)"],["«Yotoqxonani yaxshilash bo‘yicha taklifingiz?»","Ochiq savol"],["«Wi-Fi, oshxona, kutubxonani 1–5 bilan baholang»","Matritsa"],["«Qayerda yashaysiz?» (variantlar + boshqa)","Yarim yopiq"]]
+  </script></div>
+
+  <h3>Savol yozishning oltin qoidalari</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Yomon</h4><p style="margin:0">«Siz ham universitetimizdagi zamonaviy kutubxonani yaxshi deb hisoblaysizmi?»</p><p style="margin:.4em 0 0;color:var(--text-2)">Yo‘naltiruvchi: «siz ham», «zamonaviy» — javobni oldindan aytib qo‘ygan.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Yaxshi</h4><p style="margin:0">«Universitet kutubxonasi ishini qanday baholaysiz?» (1 — juda yomon … 5 — juda yaxshi)</p><p style="margin:.4em 0 0;color:var(--text-2)">Neytral, aniq, shkalasi tushunarli.</p></div>
+  </div>
+  <ol class="num-list">
+    <li><b>Bitta savol — bitta fikr.</b> «Ustozlar va dars jadvali sizga yoqadimi?» — ikki savol bitta qilib berilgan (inglizcha «double-barreled»).</li>
+    <li><b>Yo‘naltirmang.</b> Baholovchi so‘zlar («zamonaviy», «zararli»), «ko‘pchilik fikricha…» kabi bosim yo‘q.</li>
+    <li><b>Sodda va aniq til.</b> Atamalarni respondent tushunadimi? «Raqamli tafovut» o‘rniga «internetdan foydalanish imkoniyati».</li>
+    <li><b>Aniq vaqt doirasi.</b> «Tez-tez» emas, «oxirgi 7 kunda necha marta».</li>
+    <li><b>Variantlar to‘liq va kesishmaydigan.</b> «18–20, 20–25» xato: 20 yoshli qaysini tanlaydi? To‘g‘risi: «18–20, 21–25, 26 va undan katta».</li>
+    <li><b>Qo‘shaloq inkor yo‘q.</b> «Yotoqxonani yopmaslikka qarshi emasmisiz?» — miyani chalkashtiradi.</li>
+    <li><b>«Bilmayman / javob berishga qiynalaman»</b> variantini kerak joyda qo‘shing — aks holda respondent tasodifiy tanlaydi.</li>
+  </ol>
+
+  <h3>Simulyator: «Savol doktori»</h3>
+  <p>Har bir «bemor» savolning tashxisini qo‘ying. To‘g‘ri tashxisdan keyin tuzatilgan varianti ko‘rinadi.</p>
+  <div class="card" id="m02-doc">
+    <style>
+      #m02-doc .m02-q{padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,rgba(251,207,232,.35),rgba(196,181,253,.25));font-size:1.05rem;margin:8px 0 12px}
+      #m02-doc .m02-o{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+      #m02-doc .m02-o button{padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;text-align:left}
+      #m02-doc .m02-o button.ok{border-color:var(--ok);background:rgba(52,211,153,.15)}
+      #m02-doc .m02-o button.no{border-color:var(--bad);background:rgba(251,113,133,.12)}
+      #m02-doc .m02-fx{display:none;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--surface-2)}
+      #m02-doc .m02-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+      #m02-doc .m02-dots span{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;background:var(--line-2)}
+      #m02-doc .m02-dots span.g{background:var(--ok)}#m02-doc .m02-dots span.r{background:var(--bad)}
+    </style>
+    <div class="m02-top"><h4 style="margin:0">🩺 Savol doktori</h4><div class="m02-dots"></div></div>
+    <div class="m02-q"></div>
+    <div class="m02-o"></div>
+    <div class="m02-fx"></div>
+    <div class="row" style="margin-top:10px"><button class="btn primary sm m02-nx" type="button" disabled>Keyingi bemor →</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m02-doc'); if(!w) return;
+    var D=['Yo‘naltiruvchi savol','Ikki savol bitta qilingan','Variantlar kesishadi yoki to‘liq emas','Noaniq vaqt/so‘z','Qo‘shaloq inkor','Juda nozik, himoyasiz savol'];
+    var Q=[
+      {q:'«Ko‘pchilik talabalar kabi siz ham dars jadvalidan norozimisiz?»',a:0,f:'«Dars jadvalidan qanchalik qoniqasiz?» (1 — umuman qoniqmayman … 5 — to‘liq qoniqaman)'},
+      {q:'«Universitet Wi-Fi’si va kompyuter sinflari sizni qoniqtiradimi?» (ha / yo‘q)',a:1,f:'Ikkita alohida savol: «Wi-Fi sifatini baholang (1–5)» va «Kompyuter sinflari jihozlanishini baholang (1–5)».'},
+      {q:'«Oylik xarajatingiz: 0–500 ming; 500 ming – 1 mln; 1–2 mln»',a:2,f:'«500 ming so‘mgacha; 501 ming – 1 mln; 1 mln dan ko‘p – 2 mln gacha; 2 mln dan ko‘p; javob bermaslikni afzal ko‘raman».'},
+      {q:'«Siz kitobni tez-tez o‘qiysizmi?»',a:3,f:'«Oxirgi 30 kun ichida badiiy yoki ilmiy kitobdan nechta o‘qib tugatdingiz?» (0 / 1 / 2–3 / 4 va undan ko‘p)'},
+      {q:'«Kutubxona ish vaqtini qisqartirmaslik kerak emas deb hisoblamaysizmi?»',a:4,f:'«Kutubxona ish vaqti qanday bo‘lishi kerak?» (qisqartirish / o‘zgarmasin / uzaytirish / bilmayman)'},
+      {q:'Anketaning 1-savoli: «Ismingiz, telefon raqamingiz va oilangizning oylik daromadi?» (majburiy)',a:5,f:'Ism va telefonni so‘ramang (anonimlik). Daromadni oxirroqda, oraliqlar bilan va «javob bermaslikni afzal ko‘raman» varianti bilan, majburiy qilmasdan so‘rang.'}
+    ];
+    var i=0, sc=[], qEl=w.querySelector('.m02-q'), oEl=w.querySelector('.m02-o'), fx=w.querySelector('.m02-fx'), nx=w.querySelector('.m02-nx'), dots=w.querySelector('.m02-dots');
+    Q.forEach(function(){ dots.appendChild(document.createElement('span')); });
+    function show(){
+      var x=Q[i]; qEl.innerHTML='<small style="color:var(--muted)">Bemor '+(i+1)+' / '+Q.length+'</small><br>'+x.q; fx.style.display='none'; nx.disabled=true; oEl.innerHTML='';
+      D.forEach(function(d,k){ var b=document.createElement('button'); b.type='button'; b.textContent=d; b.addEventListener('click',function(){ pick(k,b); }); oEl.appendChild(b); });
+    }
+    function pick(k,b){
+      var x=Q[i]; if(sc[i]!==undefined && sc[i]===1) return;
+      if(sc[i]===undefined) sc[i]=(k===x.a?1:0);
+      if(k===x.a){ b.className='ok'; fx.style.display='block'; fx.innerHTML='✅ <b>Tashxis to‘g‘ri!</b><br><b>Tuzatilgan savol:</b> '+x.f; nx.disabled=false; if(sc[i]===0) sc[i]=0; }
+      else { b.className='no'; }
+      dots.children[i].className = sc[i]?'g':'r';
+      var got=sc.reduce(function(s,v){return s+(v||0);},0);
+      if(window.KG && window.KG.setScore) window.KG.setScore('m02-doc',got,Q.length,'Savol doktori (birinchi urinish)');
+      if(k===x.a && i===Q.length-1){ nx.textContent='Yakunlandi: '+got+' / '+Q.length+' birinchi urinishda ✔'; nx.disabled=true; }
+    }
+    nx.addEventListener('click',function(){ if(i<Q.length-1){ i++; show(); } });
+    show();
+  })();
+  </script>
+
+  <h3>Respondentlarga yetkazish</h3>
+  <p>Anketa havolasi respondentga qanday yetib borishi — <b>kim javob berishini</b> belgilaydi. Shuning uchun tarqatish kanali — texnik emas, metodologik qaror.</p>
+  <div class="table-wrap"><div class="cap">2.4-jadval. Tarqatish kanallari</div>
+  <table><thead><tr><th>Kanal</th><th>Afzalligi</th><th>Kim chetda qolishi mumkin</th></tr></thead><tbody>
+    <tr><td>Shaxsiy havola (email, SMS) aniq ro‘yxat bo‘yicha</td><td>kimga yuborilgani ma’lum → javob berish darajasini hisoblash mumkin</td><td>ro‘yxatda yo‘qlar</td></tr>
+    <tr><td>Telegram guruh/kanal</td><td>tez, arzon, yoshlar orasida qamrov keng</td><td>kanalga a’zo bo‘lmaganlar, Telegram’dan foydalanmaydiganlar</td></tr>
+    <tr><td>Instagram/Facebook reklama yoki post</td><td>katta auditoriya, demografik nishonlash</td><td>tarmoqdan foydalanmaydigan katta yoshlilar</td></tr>
+    <tr><td>QR kod (afisha, auditoriya)</td><td>oflayn joyni onlayn anketaga ulaydi</td><td>o‘sha joyga kelmaganlar</td></tr>
+    <tr><td>«Qor ko‘chkisi» (snowball): «do‘stlaringizga ham yuboring»</td><td>qiyin topiladigan guruhlarga yetish</td><td>tanlanma bir xil doiradagi odamlardan iborat bo‘lib qoladi</td></tr>
+    <tr><td>Saytga joylash (embed)</td><td>sayt tashrifchilari uchun qulay</td><td>saytga kirmaganlar</td></tr>
+  </tbody></table></div>
+
+  <h3>Javoblarni raqamli yig‘ish tamoyillari</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">⚡</div><h4>Avtomatik jadval</h4><p>Har bir javob — jadvalda yangi qator; har bir savol — ustun. Qo‘lda kiritish yo‘q.</p></div>
+    <div class="feature"><div class="ic">✅</div><h4>Tekshiruv (validatsiya)</h4><p>Yosh maydoniga faqat 16–99 oralig‘idagi son; email — email formatida. Xato kiritish shu zahoti to‘xtatiladi.</p></div>
+    <div class="feature"><div class="ic">🔀</div><h4>Mantiqiy o‘tish</h4><p>«Ishlaysizmi? — Yo‘q» deganlar ish haqidagi bo‘limni ko‘rmaydi (branching, skip logic).</p></div>
+    <div class="feature"><div class="ic">⭐</div><h4>Majburiy savollar</h4><p>Faqat haqiqatan zarur savollar majburiy. Ortiqcha majburiylik respondentni anketani tashlab ketishga undaydi.</p></div>
+    <div class="feature"><div class="ic">🔒</div><h4>Anonimlik</h4><p>Email to‘plash o‘chirilgan, ism so‘ralmaydi — agar tadqiqot uni talab qilmasa.</p></div>
+    <div class="feature"><div class="ic">⏱</div><h4>Vaqt va paradata</h4><p>Ba’zi platformalar to‘ldirish vaqtini qayd etadi: 30 savolga 40 soniya sarflagan respondent javobi shubhali.</p></div>
+  </div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 2.2-mavzu"><script type="application/json">
+  [{"s":"«Siz sport va to‘g‘ri ovqatlanishga e’tibor berasizmi?» — yaxshi savol.","a":false,"e":"Ikki savol bitta qilingan: sport va ovqatlanish alohida so‘ralishi kerak."},
+   {"s":"Yosh oraliqlari «18–20, 21–25, 26 va undan katta» to‘g‘ri tuzilgan.","a":true,"e":"Kesishmaydi va (18 dan kattalar uchun) to‘liq."},
+   {"s":"Snowball usuli qiyin topiladigan guruhlarga yetishga yordam beradi, lekin tanlanma bir xil doiradan iborat bo‘lib qolishi mumkin.","a":true,"e":"Odamlar o‘ziga o‘xshash tanishlariga yuboradi."},
+   {"s":"Hamma savollarni majburiy qilish — ma’lumot sifatini doim oshiradi.","a":false,"e":"Ortiqcha majburiylik anketani tashlab ketish va «tasodifiy» javoblarni ko‘paytiradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Afzallik va cheklovlar" data-sub="2.3-mavzu">
+  <h2>Onlayn so‘rovlarning afzalliklari, cheklovlari va natijalar ishonchliligiga ta’sir etuvchi omillar</h2>
+  <p class="lead-p">Onlayn so‘rov — tez va arzon. Ammo «tez» va «arzon» — «to‘g‘ri» degani emas. Ishonchlilikni nimalar buzishini bilsangiz, ularni oldini olishingiz mumkin.</p>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">👍 Afzalliklar</h4><ul class="clean">
+      <li>tezlik: javoblar soatlar ichida</li><li>arzonlik: chop etish va yo‘l xarajati yo‘q</li><li>avtomatik kiritish → kamroq xato</li><li>geografik cheklov yo‘q</li><li>nozik savollarga samimiyroq javob (intervyuer yo‘q)</li><li>multimedia: rasm, video, audio savollar</li><li>mantiqiy o‘tish va validatsiya</li></ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">👎 Cheklovlar</h4><ul class="clean">
+      <li>internetdan foydalanmaydiganlar qamrab olinmaydi</li><li>bosh to‘plam ro‘yxati ko‘pincha yo‘q</li><li>past javob berish darajasi</li><li>o‘z-o‘zini tanlash: faqat qiziqqanlar javob beradi</li><li>tushunmovchilikni aniqlashtirib bo‘lmaydi (intervyuer yo‘q)</li><li>takroriy javoblar, botlar, «tez bosib chiqish»</li><li>savolni telefon ekranida o‘qish noqulayligi</li></ul></div>
+  </div>
+
+  <h3>Ishonchlilikka ta’sir etuvchi omillar</h3>
+  <div class="table-wrap"><div class="cap">2.5-jadval. Onlayn so‘rov xatolari va ularni kamaytirish</div>
+  <table><thead><tr><th>Xato manbai</th><th>Nima bo‘ladi</th><th>Qanday kamaytiriladi</th></tr></thead><tbody>
+    <tr><td><b>Qamrov xatosi</b> (coverage)</td><td>bosh to‘plamning bir qismi umuman yetib bo‘lmaydi (internet yo‘q)</td><td>aralash rejim: onlayn + telefon/yuzma-yuz</td></tr>
+    <tr><td><b>Tanlanma xatosi</b> (sampling)</td><td>tasodifiy tanlanmada ham natija tasodifan farq qiladi</td><td>tanlanma hajmini oshirish; xatolik chegarasini ko‘rsatish</td></tr>
+    <tr><td><b>O‘z-o‘zini tanlash</b></td><td>faqat mavzuga qiziqqanlar yoki kuchli norozilar javob beradi</td><td>taklifni aniq ro‘yxat bo‘yicha yuborish, eslatmalar</td></tr>
+    <tr><td><b>Javob bermaslik</b> (nonresponse)</td><td>javob berganlar bermaganlardan farq qiladi</td><td>qisqa anketa, eslatma, rag‘bat; tarkibni tekshirish va tortish (weighting)</td></tr>
+    <tr><td><b>O‘lchov xatosi</b></td><td>yomon savol, noaniq shkala, yo‘naltiruvchi matn</td><td>pilot so‘rov (10–20 kishi), savollarni tahrirlash</td></tr>
+    <tr><td><b>Ijtimoiy maqbullik</b></td><td>respondent «yaxshi ko‘rinadigan» javobni tanlaydi</td><td>anonimlik, neytral matn</td></tr>
+    <tr><td><b>Sifatsiz javoblar</b></td><td>bir xil variantni ketma-ket bosish, 1 daqiqada tugatish, takroriy topshirish</td><td>diqqat savoli («bu yerda 3 ni tanlang»), vaqt nazorati, bitta javob cheklovi</td></tr>
+  </tbody></table></div>
+
+  <div class="callout info"><span class="ct">Formula (ma’lumot uchun)</span><p>Oddiy tasodifiy tanlanmada ulush uchun taxminiy <b>xatolik chegarasi</b> (95% ishonch bilan): <code>±1,96 × √(p(1−p)/n)</code>. p = 0,5 va n = 400 bo‘lsa, ≈ ±4,9 foiz punkt; n = 1600 bo‘lsa ≈ ±2,5. E’tibor bering: hajm 4 barobar oshsa, xato faqat 2 barobar kamayadi. Va eng muhimi — bu formula faqat <b>tasodifiy</b> tanlanmada ma’noga ega; qiyshiq tanlanmani hajm tuzatmaydi.</p></div>
+
+  <h3>Simulyator: tanlanma qayerdan olinganiga qarab natija qanday o‘zgaradi?</h3>
+  <p>Tasavvur qiling: viloyatda 10 000 kattalar bor. Savol: <b>«Yangiliklarni asosan televizordan olasizmi?»</b> Haqiqiy javob simulyator ichida ma’lum (yoshlar orasida kam, katta yoshlilar orasida ko‘p). Tarqatish kanalini va tanlanma hajmini tanlang, so‘rovni bir necha marta o‘tkazing va natijani haqiqat bilan solishtiring.</p>
+  <div class="card" id="m02-sim">
+    <style>
+      #m02-sim .m02-c{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+      #m02-sim .m02-c button{border:1px solid var(--line-2);background:var(--surface);color:var(--text);border-radius:999px;padding:7px 13px;font:600 .88rem var(--f-body);cursor:pointer}
+      #m02-sim .m02-c button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+      #m02-sim input[type=range]{width:100%;accent-color:var(--accent)}
+      #m02-sim .m02-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+      #m02-sim .m02-k div{padding:12px;border-radius:14px;background:var(--surface-2);text-align:center}
+      #m02-sim .m02-k b{display:block;font:800 1.4rem var(--f-display)}
+      #m02-sim .m02-bars{display:grid;gap:6px;margin-top:8px}
+      #m02-sim .m02-br{display:grid;grid-template-columns:110px 1fr 1fr;gap:8px;align-items:center;font-size:.88rem}
+      #m02-sim .m02-br .t{height:16px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+      #m02-sim .m02-br .t i{display:block;height:100%;border-radius:6px}
+      #m02-sim .m02-hist{font-family:var(--f-mono);font-size:.85rem;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface-2);white-space:pre-wrap;max-height:180px;overflow:auto}
+      #m02-sim .m02-msg{margin-top:10px;padding:10px 14px;border-radius:12px}
+    </style>
+    <h4 style="margin-top:0">🎯 Tanlanma simulyatori</h4>
+    <div><b>Tarqatish kanali:</b></div>
+    <div class="m02-c"></div>
+    <div><b>Tanlanma hajmi: <span class="m02-nv">400</span> respondent</b></div>
+    <input type="range" min="50" max="3000" step="50" value="400" aria-label="tanlanma hajmi">
+    <div class="row" style="margin-top:10px"><button class="btn primary sm m02-run" type="button">▶ So‘rov o‘tkazish</button> <button class="btn sm m02-run10" type="button">⟳ 10 marta o‘tkazish</button> <button class="btn sm m02-clr" type="button">Tozalash</button></div>
+    <div class="m02-k"><div><b class="m02-true">—</b>haqiqiy ulush</div><div><b class="m02-est">—</b>so‘rov natijasi</div><div><b class="m02-err">—</b>xato (foiz punkt)</div><div><b class="m02-moe">—</b>formula bo‘yicha ±</div></div>
+    <div style="font-size:.88rem;color:var(--text-2)">Tanlanma tarkibi (chap — bosh to‘plam, o‘ng — sizning tanlanmangiz):</div>
+    <div class="m02-bars"></div>
+    <div class="m02-msg"></div>
+    <div class="m02-hist">Natijalar tarixi shu yerda paydo bo‘ladi…</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m02-sim'); if(!w) return;
+    var G=[{n:'18–29 yosh',sh:.35,tv:.15,c:'#93C5FD'},{n:'30–49 yosh',sh:.35,tv:.35,c:'#C4B5FD'},{n:'50+ yosh',sh:.30,tv:.65,c:'#FDBA74'}];
+    var CH=[
+      {n:'🎲 Tasodifiy (hamma qamralgan)',r:[1,1,1],m:'Tasodifiy tanlanmada xato faqat «tasodif»dan: hajm oshgani sari natija haqiqatga yaqinlashadi.'},
+      {n:'💬 Telegram kanal',r:[1,.6,.25],m:'Katta yoshlilar kam qamrab olindi — televizor ulushi pasayib ketdi. Hajmni oshirsangiz ham bu siljish yo‘qolmaydi!'},
+      {n:'📸 Instagram reklama',r:[1,.35,.08],m:'Instagram auditoriyasi yosh — natija kuchli qiyshaydi. Bu — qamrov va o‘z-o‘zini tanlash xatosi.'},
+      {n:'🎓 Talabalar chati',r:[1,.03,0],m:'Deyarli faqat yoshlar! Bunday so‘rov «viloyat aholisi» haqida emas, «talabalar» haqida xulosa beradi xolos.'}
+    ];
+    var ch=0, hist=[];
+    var T=G.reduce(function(s,g){return s+g.sh*g.tv;},0);
+    var cEl=w.querySelector('.m02-c'), sl=w.querySelector('input[type=range]');
+    CH.forEach(function(c,i){ var b=document.createElement('button'); b.type='button'; b.textContent=c.n; b.addEventListener('click',function(){ ch=i; mark(); }); cEl.appendChild(b); });
+    function mark(){ [].forEach.call(cEl.children,function(b,i){b.className=i===ch?'on':'';}); }
+    sl.addEventListener('input',function(){ w.querySelector('.m02-nv').textContent=sl.value; });
+    function one(){
+      var n=+sl.value, r=CH[ch].r, wt=G.map(function(g,i){return g.sh*r[i];}), s=wt.reduce(function(a,b){return a+b;},0);
+      var cnt=[0,0,0], yes=0;
+      for(var k=0;k<n;k++){ var u=Math.random()*s, gi=0; while(gi<2 && u>wt[gi]){u-=wt[gi];gi++;} cnt[gi]++; if(Math.random()<G[gi].tv) yes++; }
+      return {p:yes/n,cnt:cnt,n:n};
+    }
+    function pct(x){ return (x*100).toFixed(1)+'%'; }
+    function draw(res){
+      w.querySelector('.m02-true').textContent=pct(T);
+      w.querySelector('.m02-est').textContent=pct(res.p);
+      var e=(res.p-T)*100; w.querySelector('.m02-err').textContent=(e>0?'+':'')+e.toFixed(1);
+      w.querySelector('.m02-moe').textContent='±'+(196*Math.sqrt(res.p*(1-res.p)/res.n)).toFixed(1);
+      var bars=w.querySelector('.m02-bars'); bars.innerHTML='';
+      G.forEach(function(g,i){ var d=document.createElement('div'); d.className='m02-br'; var sp=res.cnt[i]/res.n; d.innerHTML='<span>'+g.n+'</span><span class="t"><i style="width:'+(g.sh*100)+'%;background:'+g.c+'"></i></span><span class="t"><i style="width:'+(sp*100)+'%;background:'+g.c+'"></i></span>'; d.title='Bosh to‘plam '+pct(g.sh)+' · tanlanma '+pct(sp); bars.appendChild(d); });
+      var big=Math.abs(e)>2*196*Math.sqrt(res.p*(1-res.p)/res.n);
+      var m=w.querySelector('.m02-msg'); m.style.background=big?'rgba(251,113,133,.14)':'rgba(52,211,153,.14)';
+      m.innerHTML=(big?'⚠ <b>Xato formula chegarasidan ancha katta — bu tasodif emas, tizimli siljish (bias).</b> ':'✅ <b>Xato tasodifiy tebranish doirasida.</b> ')+CH[ch].m;
+      hist.unshift(CH[ch].n.replace(/^\S+ /,'')+' | n='+res.n+' | natija '+pct(res.p)+' | xato '+(e>0?'+':'')+e.toFixed(1));
+      w.querySelector('.m02-hist').textContent=hist.slice(0,30).join('\n');
+    }
+    w.querySelector('.m02-run').addEventListener('click',function(){ draw(one()); });
+    w.querySelector('.m02-run10').addEventListener('click',function(){ for(var i=0;i<10;i++) draw(one()); });
+    w.querySelector('.m02-clr').addEventListener('click',function(){ hist=[]; w.querySelector('.m02-hist').textContent='Natijalar tarixi shu yerda paydo bo‘ladi…'; });
+    mark(); w.querySelector('.m02-true').textContent=pct(T);
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Tajriba topshirig‘i</span><p>1) «Tasodifiy» kanalda n = 100 va n = 2000 bilan 10 martadan o‘tkazing — natijalar tarqoqligi qanday o‘zgardi? 2) «Instagram reklama»da n = 3000 qiling. Xato kamaydimi? Nega? Javobingizni «Mustahkamlash» bo‘limidagi savollar bilan solishtiring.</p></div>
+
+  <div class="w-quiz" data-title="Tez tekshiruv: 2.3-mavzu"><script type="application/json">
+  [{"q":"Instagram reklama orqali 3000 kishidan so‘raldi, lekin natija haqiqatdan 15 punkt farq qildi. Asosiy sabab?","o":["Qamrov va o‘z-o‘zini tanlash xatosi — tanlanma tarkibi bosh to‘plamga mos emas","Tanlanma juda kichik","Savollar soni kam","Respondentlar yolg‘on gapirgan"],"a":0,"e":"Tizimli siljishni hajm tuzatmaydi."},
+   {"q":"Tasodifiy tanlanma hajmini 400 dan 1600 ga oshirsak, xatolik chegarasi taxminan qanday o‘zgaradi?","o":["2 barobar kamayadi","4 barobar kamayadi","o‘zgarmaydi","2 barobar oshadi"],"a":0,"e":"Xato √n ga teskari proporsional: √4 = 2."},
+   {"q":"«Diqqat savoli» («Iltimos, bu yerda 3 ni tanlang») nima uchun qo‘shiladi?","o":["E’tiborsiz, tez bosib chiqqan javoblarni aniqlash uchun","Anketani uzunroq qilish uchun","Respondentni sinash uchun baho qo‘yish","Demografik ma’lumot olish uchun"],"a":0,"e":"Sifatsiz javoblar keyin tahlildan chiqariladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Telegram poll natijasini «talabalar fikri» deb e’lon qilish</td><td>faqat faol a’zolar fikri, demografiya noma’lum</td><td>«guruh a’zolari orasidagi tezkor so‘rov» deb aniq yozish</td></tr>
+    <tr><td>Kirish matnisiz anketa</td><td>ishonchsizlik, javob berish darajasi past</td><td>maqsad, anonimlik, vaqt, tadqiqotchi kim — 3–4 gapda</td></tr>
+    <tr><td>50 ta savol, hammasi majburiy</td><td>yarmida tashlab ketish, tasodifiy bosish</td><td>10–15 daqiqadan oshmasin; faqat zarurlari majburiy</td></tr>
+    <tr><td>Demografik savollar boshida</td><td>zerikish, «nega buni so‘rayapti?» degan shubha</td><td>oxirida, qisqa</td></tr>
+    <tr><td>Pilot so‘rovsiz tarqatish</td><td>noaniq savollar keyin tuzatib bo‘lmaydi</td><td>avval 10–20 kishida sinab ko‘rish</td></tr>
+    <tr><td>Javob berish darajasini yozmaslik</td><td>natija ishonchliligini baholab bo‘lmaydi</td><td>nechta taklif, nechta javob — hisobotda ko‘rsating</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>So‘rov usullari: PAPI (qog‘oz), CAPI (planshet, yuzma-yuz), CATI (telefon), CAWI (onlayn).</li>
+    <li>Anketa: kirish → filtr → asosiy blok → demografiya → yakun.</li>
+    <li>Savol: bitta fikr, neytral, aniq vaqt, kesishmaydigan to‘liq variantlar.</li>
+    <li>Tarqatish kanali kim javob berishini belgilaydi — bu metodologik qaror.</li>
+    <li>Qamrov, tanlanma, o‘z-o‘zini tanlash, javob bermaslik, o‘lchov — besh asosiy xato manbai.</li>
+    <li>Katta, lekin qiyshiq tanlanma — kichik, lekin to‘g‘ri tanlanmadan yomon.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">🎓</span><b>Kurs baholash</b>Semestr oxirida o‘qituvchi va fanni anonim onlayn baholash.</div>
+    <div><span class="e">🏢</span><b>Marketing</b>Uzum yoki bank ilovasidagi «Xizmatimizni 1–10 bilan baholang» — bu ham elektron anketa.</div>
+    <div><span class="e">🏛</span><b>Davlat</b>Davlat xizmatlari sifatini baholash so‘rovlari — fuqaro fikrini tez yig‘ish.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"CATI — respondent anketani o‘zi internetda to‘ldiradigan usul.","a":false,"e":"CATI — telefon orqali intervyu. Onlayn o‘zi to‘ldirish — CAWI."},
+   {"s":"Telegram so‘rovnomasi (poll) ilmiy tadqiqot uchun to‘liq elektron anketa o‘rnini bosadi.","a":false,"e":"Bitta savol, demografiya va tanlanma nazorati yo‘q."},
+   {"s":"Pilot so‘rov noaniq savollarni asosiy so‘rovdan oldin topishga yordam beradi.","a":true,"e":"10–20 kishida sinash eng arzon «sug‘urta»."},
+   {"s":"Tanlanma hajmi yetarlicha katta bo‘lsa, qaysi kanaldan olinganining ahamiyati yo‘q.","a":false,"e":"Tizimli siljish (bias) hajmga bog‘liq emas — simulyatorda ko‘rdingiz."},
+   {"s":"Nozik savollarga onlayn so‘rovda yuzma-yuz intervyudagidan samimiyroq javob olinishi mumkin.","a":true,"e":"Intervyuer yo‘qligi ijtimoiy maqbullik bosimini kamaytiradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="2-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Onlayn so‘rovnomaning xalqaro qisqartmasi qaysi?","o":["CAWI","CATI","CAPI","PAPI"],"a":0,"e":"Computer-Assisted Web Interviewing."},
+   {"q":"Elektron anketada demografik savollar odatda qayerga joylashtiriladi?","o":["Oxiriga","Eng boshiga","Kirish matni ichiga","Har bir bo‘lim boshiga"],"a":0,"e":"Boshida zerikarli va shubha uyg‘otadi."},
+   {"q":"«Siz ham ijtimoiy tarmoqlar yoshlarga zararli deb o‘ylaysizmi?» savolining asosiy kamchiligi?","o":["Yo‘naltiruvchi","Ikki savol bitta qilingan","Qo‘shaloq inkor","Ochiq savol"],"a":0,"e":"«Siz ham», «zararli» — javobni oldindan belgilaydi."},
+   {"q":"«Qaysi ijtimoiy tarmoqlardan foydalanasiz?» savoli uchun eng mos tur?","o":["Bir nechta javob (katakchalar)","Bitta javob","Chiziqli shkala","Sana"],"a":0,"e":"Bir kishi bir nechta tarmoqdan foydalanadi."},
+   {"q":"Yosh oraliqlaridan qaysi biri to‘g‘ri tuzilgan?","o":["18–20; 21–25; 26–30; 31 va undan katta","18–20; 20–25; 25–30","18–25; 22–30; 30+","18 gacha; 18–25; 24–30"],"a":0,"e":"Kesishmaydi va to‘liq."},
+   {"q":"Javob berish darajasi (response rate) qanday hisoblanadi?","o":["To‘liq javoblar soni ÷ taklif qilinganlar soni","Savollar soni ÷ javoblar soni","Javoblar soni × 100","Majburiy savollar ulushi"],"a":0,"e":"Masalan, 230 / 1000 = 23%."},
+   {"q":"Faqat mavzuga qiziqqanlar anketani to‘ldirishi natijasidagi xato qanday ataladi?","o":["O‘z-o‘zini tanlash xatosi","Tanlanma hajmi xatosi","Validatsiya","Mantiqiy o‘tish"],"a":0,"e":"Self-selection bias."},
+   {"q":"Skip logic (mantiqiy o‘tish) nimaga xizmat qiladi?","o":["Respondentga unga tegishli bo‘lmagan savollarni ko‘rsatmaslikka","Javoblarni o‘chirishga","Anketani chop etishga","Respondent ismini yashirishga"],"a":0,"e":"«Ishlamayman» deganga ish haqidagi savollar berilmaydi."},
+   {"q":"Internetdan foydalanmaydigan aholi guruhlari umuman qamrab olinmasligi qaysi xato?","o":["Qamrov xatosi","O‘lchov xatosi","Ijtimoiy maqbullik","Kodlash xatosi"],"a":0,"e":"Coverage error — aralash rejim bilan kamaytiriladi."},
+   {"q":"1936-yilgi «Literary Digest» so‘rovi nima uchun xato bashorat qildi?","o":["Tanlanma bosh to‘plamni aks ettirmagan (asosan badavlat qatlam)","Respondentlar juda kam edi","Savollar juda ko‘p edi","Natijalar kompyuterda hisoblanmagan"],"a":0,"e":"2 milliondan ortiq javob ham qiyshiq tanlanmani tuzatmadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Onlayn so‘rovnoma va elektron anketa tushunchalarini farqlang.</summary><p>Onlayn so‘rovnoma — ma’lumot yig‘ish usuli (respondent internetda o‘zi javob beradi); elektron anketa — shu usulning vositasi (savollar va qoidalar to‘plami).</p></details>
+    <details class="qa"><summary>PAPI, CAPI, CATI va CAWI usullarini qisqacha tavsiflang.</summary><p>PAPI — qog‘oz; CAPI — intervyuer yuzma-yuz, kompyuter/planshetga kiritadi; CATI — telefon orqali; CAWI — respondent internetda o‘zi to‘ldiradi.</p></details>
+    <details class="qa"><summary>Elektron anketa qanday bloklardan iborat?</summary><p>Kirish (murojaat), filtr savollar, asosiy blok, demografik blok, yakun (minnatdorchilik).</p></details>
+    <details class="qa"><summary>Kirish matnida nimalar bo‘lishi kerak?</summary><p>Tadqiqotchi kim, maqsad, taxminiy vaqt, anonimlik/maxfiylik kafolati, ma’lumot qanday ishlatilishi, ixtiyoriylik.</p></details>
+    <details class="qa"><summary>Savol yozishning kamida 5 ta qoidasini ayting.</summary><p>Bitta savol — bitta fikr; yo‘naltirmaslik; sodda til; aniq vaqt doirasi; variantlar to‘liq va kesishmaydigan; qo‘shaloq inkor yo‘q; kerak joyda «bilmayman».</p></details>
+    <details class="qa"><summary>Ochiq va yopiq savollarning afzallik va kamchiliklari?</summary><p>Ochiq — boy, kutilmagan javoblar, lekin qayta ishlash qiyin. Yopiq — tez to‘ldiriladi va hisoblanadi, lekin variantlar tadqiqotchi tasavvuri bilan cheklangan.</p></details>
+    <details class="qa"><summary>Tarqatish kanali tanlash nima uchun metodologik qaror?</summary><p>Kanal kim javob berishini belgilaydi: Instagram yoshlarni, Telegram kanal a’zolarini qamraydi — natija shu guruh fikri bo‘lib qoladi.</p></details>
+    <details class="qa"><summary>Onlayn so‘rovning uchta afzalligi va uchta cheklovini ayting.</summary><p>Afzallik: tezlik, arzonlik, avtomatik kiritish. Cheklov: qamrov xatosi, o‘z-o‘zini tanlash, past javob berish darajasi.</p></details>
+    <details class="qa"><summary>Nega katta, ammo qiyshiq tanlanma ishonchli natija bermaydi?</summary><p>Tizimli siljish hajmga bog‘liq emas: n oshganda faqat tasodifiy xato kamayadi, tarkibdagi nomutanosiblik esa qoladi.</p></details>
+    <details class="qa"><summary>Sifatsiz onlayn javoblarni qanday aniqlash mumkin?</summary><p>Diqqat savollari, juda qisqa to‘ldirish vaqti, bir xil variantni ketma-ket tanlash, takroriy javoblar, ma’nosiz ochiq javoblar.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Raqamli sotsiologik tadqiqot metodlari va onlayn ma’lumot yig‘ish»</b> (12 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi mavzu bo‘yicha 10–12 savoldan iborat elektron anketa <b>loyihasini</b> yozing (hozircha Word yoki daftarda): kirish matni, kamida 1 filtr, 4 xil savol turi, demografik blok, yakun.</li>
+    <li>Har bir savol yoniga uning turini va nima uchun shu tur tanlanganini yozing.</li>
+    <li>Anketani 3 nafar kursdoshingizga o‘qitib, ular tushunmagan yoki ikkilangan savollarni tuzating (mini-pilot). O‘zgarishlarni «oldin → keyin» jadvalida ko‘rsating.</li>
+    <li>Tarqatish rejasini yozing: kanal, kutilayotgan respondentlar, kimlar chetda qolishi mumkin va buni qanday kamaytirasiz.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Talabalarning bo‘sh vaqtini o‘tkazish shakllari","Yotoqxonada yashash sharoitidan qoniqish","Talabalar va ijtimoiy tarmoqlarga qaramlik","Yoshlarning kitob o‘qish odatlari","Talabalarning yarim kunlik ishda ishlashi","Onlayn xarid odatlari (Uzum, OLX)","Universitet oshxonasi xizmatlari sifati","Yoshlar va sport bilan shug‘ullanish","Talabalarning kasb tanlashga ta’sir etgan omillar","Mobil o‘yinlar va o‘qish natijalari","Talabalarning yangiliklarni olish manbalari","Masofaviy ta’limga munosabat"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Anketa tuzilishi to‘liq (kirish, filtr, asosiy, demografik, yakun)</td><td>1</td></tr>
+    <tr><td>Savollar qoidalarga mos: yo‘naltiruvchi, qo‘shaloq, kesishuvchi variantlar yo‘q</td><td>2</td></tr>
+    <tr><td>Mini-pilot o‘tkazilgan, «oldin → keyin» jadvali bor</td><td>1</td></tr>
+    <tr><td>Tarqatish rejasi va mumkin bo‘lgan xatolar tahlili</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>CAWI</b>Onlayn so‘rov — respondent internetda o‘zi to‘ldiradi; PAPI, CAPI, CATI — boshqa rejimlar.</div>
+    <div><b>5 blok</b>Kirish, filtr, asosiy blok, demografiya, yakun.</div>
+    <div><b>Savol — asbob</b>Bitta fikr, neytral, aniq, to‘liq va kesishmaydigan variantlar.</div>
+    <div><b>Savol turlari</b>Ochiq, bitta/ko‘p javob, yarim yopiq, shkala, matritsa, reyting.</div>
+    <div><b>Kanal = tanlanma</b>Havola qayerda tarqalsa, javob o‘sha yerdan keladi.</div>
+    <div><b>Ishonchlilik</b>Qamrov, tanlanma, o‘z-o‘zini tanlash, javob bermaslik, o‘lchov xatolari.</div>
+    <div><b>Hajm ≠ sifat</b>Literary Digest saboqi: 2 million qiyshiq javobdan to‘g‘ri tanlangan kichik tanlanma yaxshi.</div>
+  </div>
+</section>

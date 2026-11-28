@@ -1,0 +1,396 @@
+<!--meta
+{
+  "lead": "Respondent sizga ishonib, oilasidagi moddiy qiyinchilik, sog‘lig‘i yoki siyosiy qarashlari haqida gapirdi. Endi bu ma’lumot sizning noutbukingizda, Google Sheets jadvalida, Telegram chatida… Uni himoyalash — sotsiologning <b>kasbiy va qonuniy burchi</b>. Bu darsda shaxsiy ma’lumot nima ekanini, uni yig‘ishdan yo‘q qilishgacha qanday xavfsiz boshqarishni va ma’lumot sizib chiqishining oldini olishni o‘rganasiz. Jadvalni o‘zingiz anonimlashtirib, «qayta identifikatsiya» hujumini sinab ko‘rasiz.",
+  "goals": [
+    "shaxsiy ma’lumot tushunchasini O‘zbekiston qonunchiligi asosida ta’riflab, to‘g‘ridan-to‘g‘ri, bilvosita va maxsus toifadagi ma’lumotlarni farqlay olasiz",
+    "anonimlik va konfidensiallik, anonimlashtirish va psevdonimlashtirish tushunchalarini to‘g‘ri qo‘llay olasiz",
+    "respondent ma’lumotlarining hayot siklini (yig‘ish, saqlash, qayta ishlash, uzatish, yo‘q qilish) xavfsizlik talablari asosida rejalashtira olasiz",
+    "ma’lumotlar jadvalini anonimlashtirib, k-anonimlik darajasini baholay olasiz",
+    "ruxsatsiz foydalanish va ma’lumot sizishining asosiy sabablarini aniqlab, texnik, tashkiliy va jismoniy himoya choralarini tanlay olasiz",
+    "kuchli parol va ikki bosqichli autentifikatsiyaning ahamiyatini amalda asoslay olasiz"
+  ],
+  "z": "Ishonch — eng qimmat ma’lumot",
+  "pyto": "Simulyatorlarda faqat <b>to‘qima</b> ma’lumotlar ishlatilgan. Parol tekshirgichga esa hech qachon haqiqiy parolingizni yozmang — bu ham darsning bir qismi 😉"
+}
+-->
+<div class="hook"><b class="q">Ismi yo‘q jadval — xavfsiz jadvalmi?</b><p>Talaba so‘rovnoma natijalarini guruh chatiga tashladi: «Ismlarni o‘chirib qo‘ydim, xavotir olmanglar». Jadvalda faqat yosh, jins, mahalla va fakultet qoldi. Ertasi kuni guruhdoshlardan biri yozdi: «19 yoshli, Yangiobodlik, Filologiya fakultetidagi qiz — bu Gulnora-ku! Demak, oilasida moddiy qiyinchilik bor ekan…». Ism yo‘q edi, lekin <b>shaxs aniqlandi</b>. Bugun bunday xatolarning oldini olishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Shaxsga doir ma’lumot","d":"Muayyan jismoniy shaxsga taalluqli bo‘lgan yoki uni identifikatsiya qilish (aniqlash) imkonini beradigan, istalgan shaklda qayd etilgan axborot."},
+   {"t":"Subyekt","d":"Shaxsga doir ma’lumotlari qayta ishlanayotgan jismoniy shaxs. Tadqiqotda — respondent."},
+   {"t":"Identifikator","d":"Shaxsni to‘g‘ridan-to‘g‘ri aniqlovchi belgi: F.I.Sh., pasport raqami, JSHSHIR, telefon, yuz surati."},
+   {"t":"Kvazi-identifikator","d":"Yolg‘iz o‘zi shaxsni aniqlamaydigan, lekin boshqalari bilan birga aniqlashi mumkin bo‘lgan belgi: yosh, jins, mahalla, ish joyi."},
+   {"t":"Maxsus toifadagi ma’lumot","d":"Irqiy yoki milliy kelib chiqish, siyosiy va diniy qarashlar, sog‘liq, intim hayot kabi oshkor bo‘lsa jiddiy zarar yetkazishi mumkin bo‘lgan ma’lumotlar."},
+   {"t":"Anonimlashtirish","d":"Ma’lumotlardan shaxsni aniqlash imkoniyatini qaytarib bo‘lmaydigan darajada olib tashlash."},
+   {"t":"Psevdonimlashtirish","d":"Identifikatorni kod bilan almashtirish (Aziz Karimov → R01). Kodni shaxsga bog‘lovchi «kalit» alohida va himoyalangan joyda saqlanadi."},
+   {"t":"k-anonimlik","d":"Jadvaldagi har bir yozuv kvazi-identifikatorlar bo‘yicha kamida yana k−1 ta yozuvdan farq qilmasligi. k qancha katta — shaxsni aniqlash shuncha qiyin."},
+   {"t":"Ma’lumot sizishi (data breach)","d":"Himoyalangan ma’lumotning ruxsatsiz shaxslar qo‘liga tushishi, oshkor bo‘lishi yoki yo‘qolishi."},
+   {"t":"Ikki bosqichli autentifikatsiya (2FA)","d":"Hisobga kirishda paroldan tashqari ikkinchi dalil (SMS kod, ilova kodi, kalit) talab qilinishi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Shaxsiy ma’lumot turlari" data-sub="15.1-mavzu">
+  <h2>Shaxsiy ma’lumot tushunchasi, uning turlari va sotsiologik tadqiqot jarayonidagi ahamiyati</h2>
+  <p class="lead-p">Sotsiolog odamlar haqida ma’lumot yig‘adi — bu uning kasbi. Lekin har bir anketa ortida tirik inson, uning obro‘si, oilasi va xavfsizligi turadi. Shuning uchun «qanday ma’lumot shaxsiy hisoblanadi?» degan savol — tadqiqotning birinchi savollaridan biri.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p>O‘zbekiston Respublikasining <b>«Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonuni</b> (2019-yil 2-iyul, O‘RQ-547) mazmuniga ko‘ra, <strong>shaxsga doir ma’lumotlar</strong> — muayyan jismoniy shaxsga taalluqli bo‘lgan yoki uni identifikatsiya qilish imkonini beradigan, elektron tarzda, qog‘ozda va (yoki) boshqa moddiy jismda qayd etilgan axborot. Aniq tahrir va moddalarni har doim <b>lex.uz</b> dagi amaldagi matndan tekshiring.</p></div>
+
+  <h3>Shaxsiy ma’lumot turlari</h3>
+  <div class="table-wrap"><div class="cap">15.1-jadval. Shaxsiy ma’lumotlarning tadqiqot uchun muhim tasnifi</div>
+  <table><thead><tr><th>Tur</th><th>Mazmuni</th><th>Anketadagi misol</th><th>Xavf darajasi</th></tr></thead><tbody>
+    <tr><td>To‘g‘ridan-to‘g‘ri identifikatorlar</td><td>Shaxsni yolg‘iz o‘zi aniqlaydi</td><td>F.I.Sh., telefon, e-pochta, pasport, JSHSHIR, yuz surati, ovoz yozuvi</td><td>🔴 Yuqori</td></tr>
+    <tr><td>Bilvosita (kvazi-) identifikatorlar</td><td>Birgalikda shaxsni aniqlashi mumkin</td><td>Yosh, jins, mahalla, fakultet, kurs, kasb, millat</td><td>🟠 O‘rta — birikmada yuqori</td></tr>
+    <tr><td>Maxsus toifadagi ma’lumotlar</td><td>Oshkor bo‘lsa kamsitish yoki zarar xavfi</td><td>Sog‘liq, diniy va siyosiy qarashlar, intim hayot, sudlanganlik</td><td>🔴 Juda yuqori</td></tr>
+    <tr><td>Biometrik ma’lumotlar</td><td>Tana xususiyatlari</td><td>Barmoq izi, yuz tasviri, ovoz</td><td>🔴 Juda yuqori (almashtirib bo‘lmaydi!)</td></tr>
+    <tr><td>Xulq-atvor va raqamli izlar</td><td>Onlayn faoliyat</td><td>IP-manzil, joylashuv, ijtimoiy tarmoq profili</td><td>🟠 O‘rta–yuqori</td></tr>
+  </tbody></table></div>
+
+  <h3>Anonimlik va konfidensiallik — bir xil narsa emas!</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">🕶 Anonim tadqiqot</h4><p style="margin:0">Tadqiqotchining <b>o‘zi ham</b> javob kimniki ekanini bilmaydi. Masalan, Google Forms’da e-pochta to‘planmaydi, ism so‘ralmaydi. Respondentga: «So‘rovnoma anonim».</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--info)">🔐 Konfidensial tadqiqot</h4><p style="margin:0">Tadqiqotchi kimligini <b>biladi</b> (masalan, takroriy intervyu uchun telefon kerak), lekin uni hech kimga oshkor qilmaslikka kafolat beradi. Respondentga: «Javoblaringiz maxfiy saqlanadi».</p></div>
+  </div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Anketada telefon raqami so‘ralgan bo‘lsa, uni <b>«anonim»</b> deb atash — respondentni aldash. To‘g‘ri so‘z — <b>«konfidensial»</b>. Bu farq respondent ishonchi va tadqiqot etikasi uchun muhim (16-ma’ruzada batafsil).</p></div>
+
+  <h3>Nega bu sotsiologiyada ayniqsa muhim?</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">🤝</div><h4>Ishonch</h4><p>Respondent o‘z ma’lumoti himoyalanishiga ishonsa, ochiqroq va haqqoniyroq javob beradi. Ishonch yo‘q joyda — «ijtimoiy ma’qul» (to‘g‘ri ko‘rinadigan) javoblar ko‘payadi.</p></div>
+    <div class="feature"><div class="ic">🛡</div><h4>Zarar yetkazmaslik</h4><p>Oshkor bo‘lgan javob insonning ishiga, oilaviy munosabatlariga, obro‘siga zarar keltirishi mumkin.</p></div>
+    <div class="feature"><div class="ic">⚖️</div><h4>Qonuniylik</h4><p>Shaxsga doir ma’lumotlar qonun bilan himoyalangan; buzilishi javobgarlikka olib keladi.</p></div>
+  </div>
+
+  <h3>O‘yin: ma’lumotni saralang</h3>
+  <p>Har bir anketa bandini to‘g‘ri toifaga joylang. Tugmani bosing — darhol javob olasiz.</p>
+  <div class="card" id="m15-sort">
+    <style>
+      #m15-sort .m15s-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 12px;border-radius:12px;background:var(--surface-2);margin-bottom:6px}
+      #m15-sort .m15s-b{display:flex;flex-wrap:wrap;gap:4px}
+      #m15-sort .m15s-b button{border:1px solid var(--line-2);background:var(--surface);color:var(--text);border-radius:9px;padding:5px 9px;font:600 .78rem var(--f-body);cursor:pointer}
+      #m15-sort .m15s-b button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+      #m15-sort .m15s-b button.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+      #m15-sort .m15s-e{grid-column:1/-1;font-size:.84rem;color:var(--text-2);display:none}
+      #m15-sort .m15s-item.done .m15s-e{display:block}
+      #m15-sort .m15s-sc{font:700 1rem var(--f-display);margin-top:8px}
+      @media (max-width:600px){#m15-sort .m15s-item{grid-template-columns:1fr}}
+    </style>
+    <h4 style="margin-top:0">🗂 Qaysi toifa?</h4>
+    <div class="m15s-list"></div>
+    <div class="m15s-sc"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m15-sort'); if(!w) return;
+    var K=['To‘g‘ridan-to‘g‘ri','Kvazi-identifikator','Maxsus toifa','Shaxsiy emas'];
+    var D=[['Respondentning F.I.Sh.',0,'Ism-familiya shaxsni bevosita aniqlaydi.'],['Yoshi (to‘liq yil)',1,'Yolg‘iz o‘zi aniqlamaydi, lekin mahalla va jins bilan birga aniqlashi mumkin.'],['Surunkali kasalligi bormi?',2,'Sog‘liq haqidagi ma’lumot — maxsus toifa.'],['Telefon raqami',0,'Telefon raqami orqali shaxs bevosita topiladi.'],['Yashash mahallasi',1,'Kvazi-identifikator: kichik mahallada juda xavfli bo‘lishi mumkin.'],['Diniy e’tiqodi',2,'Diniy qarashlar — maxsus toifa.'],['Andijon viloyatidagi talabalar umumiy soni (statistika)',3,'Agregatlangan statistik raqam aniq shaxsga tegishli emas.'],['Ovozli intervyu yozuvi',0,'Ovoz — shaxsni aniqlovchi (biometrik) belgi.'],['Fakultet va kurs',1,'Kichik guruhda boshqa belgilar bilan birga aniqlaydi.'],['Siyosiy partiyaga munosabati',2,'Siyosiy qarashlar — maxsus toifa.'],['JSHSHIR (shaxsiy identifikatsiya raqami)',0,'Har bir fuqaroning yagona raqami — eng xavfli identifikatorlardan.'],['Anketa savollarining matni',3,'Bu tadqiqotchining hujjati, respondent haqida ma’lumot emas.']];
+    var list=w.querySelector('.m15s-list'), ok=0, done=0;
+    D.forEach(function(d){
+      var it=document.createElement('div'); it.className='m15s-item';
+      it.innerHTML='<span>'+d[0]+'</span><div class="m15s-b"></div><div class="m15s-e"></div>';
+      var bx=it.querySelector('.m15s-b');
+      K.forEach(function(k,i){ var b=document.createElement('button'); b.type='button'; b.textContent=k; b.addEventListener('click',function(){
+        if(it.classList.contains('done')) return; it.classList.add('done'); done++;
+        if(i===d[1]){ b.className='ok'; ok++; } else { b.className='no'; bx.children[d[1]].className='ok'; }
+        it.querySelector('.m15s-e').textContent=(i===d[1]?'✅ ':'❌ To‘g‘risi: «'+K[d[1]]+'». ')+d[2];
+        w.querySelector('.m15s-sc').textContent='Natija: '+ok+' / '+done+(done===D.length?(ok>=10?' — a’lo! Siz ma’lumotlarni yaxshi «hidlaysiz» 🕵️':' — yana bir bor 15.1-jadvalni ko‘rib chiqing.'):'');
+      }); bx.appendChild(b); });
+      list.appendChild(it);
+    });
+  })();
+  </script>
+</section>
+
+<section class="sec" data-toc="Xavfsizlik talablari" data-sub="15.2-mavzu">
+  <h2>Respondentlarga oid ma’lumotlarni yig‘ish, saqlash, qayta ishlash va uzatishda axborot xavfsizligi talablariga rioya qilish</h2>
+  <p class="lead-p">Respondent ma’lumoti tadqiqotda «sayohat» qiladi: anketadan jadvalga, jadvaldan tahlilga, tahlildan hisobotga. Har bir bekat — sizib chiqish uchun potensial «teshik». Xavfsizlik shu sayohatning <b>har bir bosqichida</b> rejalashtiriladi.</p>
+
+  <h3>Axborot xavfsizligining uch ustuni: KYB (CIA)</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">🔒</div><h4>Konfidensiallik</h4><p>Ma’lumotni faqat ruxsati borlar ko‘radi. (Confidentiality)</p></div>
+    <div class="feature"><div class="ic">✔️</div><h4>Yaxlitlik</h4><p>Ma’lumot ruxsatsiz o‘zgartirilmaydi va buzilmaydi. (Integrity)</p></div>
+    <div class="feature"><div class="ic">⏱</div><h4>Foydalanish imkoniyati</h4><p>Kerak bo‘lganda ma’lumotga ruxsati borlar kira oladi. (Availability)</p></div>
+  </div>
+
+  <h3>Ma’lumotning hayot sikli va har bosqichdagi talablar</h3>
+  <div class="timeline">
+    <div class="tl"><span class="yr">1-BOSQICH</span><h4>Yig‘ish</h4><p><b>Minimallashtirish:</b> faqat tadqiqot maqsadi uchun zarur ma’lumotni so‘rang (yosh kerak bo‘lsa — tug‘ilgan sana emas, yosh guruhi). <b>Xabardor rozilik</b> oling: maqsad, saqlash muddati, kim ko‘rishi aytiladi. Google Forms’da keraksiz bo‘lsa, «E-pochta manzillarini yig‘ish»ni o‘chiring.</p></div>
+    <div class="tl"><span class="yr">2-BOSQICH</span><h4>Saqlash</h4><p>Identifikatorlar (ism, telefon) va javoblarni <b>alohida faylda</b> saqlang; ular faqat R01, R02 kabi kod orqali bog‘lanadi. Kalit-fayl — parol bilan himoyalangan, faqat loyiha rahbarida. Hisoblarda kuchli parol va 2FA. Kirish — «Cheklangan». Noutbukda disk shifrlanishi (BitLocker, FileVault) yoqilgan bo‘lsin.</p></div>
+    <div class="tl"><span class="yr">3-BOSQICH</span><h4>Qayta ishlash</h4><p>Tahlilchiga faqat <b>psevdonimlashtirilgan yoki anonimlashtirilgan</b> jadval beriladi. Kvazi-identifikatorlar umumlashtiriladi (yosh → yosh guruhi, mahalla → tuman). Kichik guruhlar (1–2 kishi) natijalarda ko‘rsatilmaydi.</p></div>
+    <div class="tl"><span class="yr">4-BOSQICH</span><h4>Uzatish</h4><p>Xom ma’lumotni ochiq chatlar, ommaviy kanallar yoki «havolasi bor har kim» orqali yubormang. Zarur bo‘lsa — nomma-nom ulashish yoki parolli arxiv; parolni boshqa kanal orqali ayting. Hisobotda faqat <b>agregatlangan</b> natijalar (foizlar, o‘rtachalar).</p></div>
+    <div class="tl"><span class="yr">5-BOSQICH</span><h4>Arxivlash va yo‘q qilish</h4><p>Saqlash muddati rozilikda aytilgandek bo‘lsin. Muddat tugagach, identifikatorlar xavfsiz o‘chiriladi (Savatdan ham!), qog‘oz anketalar maydalanadi.</p></div>
+  </div>
+  <div class="callout info"><span class="ct">Qonunchilik konteksti</span><p>O‘zbekistonda shaxsga doir ma’lumotlarga oid qonunchilikka 2021-yilda kiritilgan o‘zgartirishlarga ko‘ra, O‘zbekiston fuqarolarining shaxsga doir ma’lumotlarini axborot texnologiyalari yordamida qayta ishlashda ular <b>respublika hududidagi</b> texnik vositalarda (serverlarda) saqlanishi talab etiladi. Yevropa Ittifoqida esa 2018-yildan <b>GDPR</b> (Ma’lumotlarni himoya qilish bo‘yicha umumiy reglament) amal qiladi. Katta, rasmiy tadqiqot loyihalarida ma’lumot qayerda saqlanishi masalasini ilmiy rahbar va tashkilotning yuristlari bilan kelishing.</p></div>
+
+  <h3>Laboratoriya: jadvalni anonimlashtiring</h3>
+  <p>Quyida 12 nafar talaba ishtirok etgan so‘rovnoma natijalari (to‘qima ma’lumot). Tadqiqot savoli: <b>«Oilangizda moddiy qiyinchilik bormi?»</b> — bu sezgir javob. Har bir ustun uchun amalni tanlang. Maqsad: <b>to‘g‘ridan-to‘g‘ri identifikatorlar qolmasin, k ≥ 3 bo‘lsin</b> va jadval tahlil uchun foydali (foydalilik ≥ 4) qolsin.</p>
+  <div class="card" id="m15-anonim">
+    <style>
+      #m15-anonim .m15a-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}
+      #m15-anonim .m15a-ctl label{font-size:.8rem;color:var(--text-2);display:block;margin-bottom:2px}
+      #m15-anonim select{width:100%;padding:6px 8px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .82rem var(--f-body)}
+      #m15-anonim .m15a-tw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+      #m15-anonim table{width:100%;border-collapse:collapse;font-size:.8rem;min-width:620px}
+      #m15-anonim th,#m15-anonim td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+      #m15-anonim th{background:var(--surface-2)}
+      #m15-anonim td.gone{color:var(--muted);font-style:italic}
+      #m15-anonim tr.uniq td{background:rgba(220,38,38,.10)}
+      #m15-anonim .m15a-m{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+      #m15-anonim .m15a-m div{padding:10px 12px;border-radius:12px;background:var(--surface-2);text-align:center}
+      #m15-anonim .m15a-m b{display:block;font:800 1.5rem var(--f-display)}
+      #m15-anonim .m15a-v{margin-top:10px;padding:12px 14px;border-radius:12px;font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">🧪 Anonimlashtirish ustaxonasi</h4>
+    <div class="m15a-ctl"></div>
+    <div class="m15a-tw"><table><thead></thead><tbody></tbody></table></div>
+    <div class="m15a-m"><div>To‘g‘ridan-to‘g‘ri identifikator<b class="m15a-id">2</b></div><div>k-anonimlik<b class="m15a-k">1</b></div><div>Foydalilik (0–8)<b class="m15a-u">8</b></div></div>
+    <div class="m15a-v"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m15-anonim'); if(!w) return;
+    var R=[['Aziz Karimov','+998 90 000 00 01',18,'Erkak','Gulzor','Tarix','Ha'],['Bekzod Tursunov','+998 90 000 00 02',19,'Erkak','Navro‘z','Ijtimoiy fanlar','Yo‘q'],['Sardor Aliyev','+998 90 000 00 03',17,'Erkak','Gulzor','Filologiya','Yo‘q'],['Malika Qodirova','+998 90 000 00 04',18,'Ayol','Yangiobod','Ijtimoiy fanlar','Ha'],['Dilnoza Ergasheva','+998 90 000 00 05',19,'Ayol','Do‘stlik','Tarix','Yo‘q'],['Gulnora Hasanova','+998 90 000 00 06',19,'Ayol','Yangiobod','Filologiya','Ha'],['Javohir Rahimov','+998 90 000 00 07',21,'Erkak','Tinchlik','Ijtimoiy fanlar','Ha'],['Otabek Nazarov','+998 90 000 00 08',20,'Erkak','Bahor','Tarix','Yo‘q'],['Jasur Yo‘ldoshev','+998 90 000 00 09',22,'Erkak','Tinchlik','Filologiya','Yo‘q'],['Nilufar Saidova','+998 90 000 00 10',20,'Ayol','Navro‘z','Tarix','Ha'],['Shahnoza Umarova','+998 90 000 00 11',21,'Ayol','Gulzor','Ijtimoiy fanlar','Yo‘q'],['Zarina Mirzayeva','+998 90 000 00 12',22,'Ayol','Navro‘z','Filologiya','Ha']];
+    var TUMAN={'Gulzor':'Andijon sh.','Navro‘z':'Andijon sh.','Yangiobod':'Asaka t.','Do‘stlik':'Asaka t.','Tinchlik':'Shahrixon t.','Bahor':'Shahrixon t.'};
+    var C=[{n:'Ism',o:[['keep','Qoldirish'],['ps','Psevdonim (R01…)'],['del','O‘chirish']]},
+           {n:'Telefon',o:[['keep','Qoldirish'],['del','O‘chirish']]},
+           {n:'Yosh',o:[['keep','Qoldirish'],['gen','Guruhlash (17–19, 20–22)'],['del','O‘chirish']]},
+           {n:'Jins',o:[['keep','Qoldirish'],['del','O‘chirish']]},
+           {n:'Mahalla',o:[['keep','Qoldirish'],['gen','Tumangacha umumlashtirish'],['del','O‘chirish']]},
+           {n:'Fakultet',o:[['keep','Qoldirish'],['del','O‘chirish']]}];
+    var ctl=w.querySelector('.m15a-ctl');
+    C.forEach(function(c,i){ var d=document.createElement('div'); var s='<label>'+c.n+'</label><select data-i="'+i+'">'; c.o.forEach(function(o){ s+='<option value="'+o[0]+'">'+o[1]+'</option>'; }); d.innerHTML=s+'</select>'; ctl.appendChild(d); });
+    function val(i){ return ctl.querySelector('[data-i="'+i+'"]').value; }
+    function cell(r,i,ri){
+      var a=val(i), v=r[i];
+      if(a==='del') return null;
+      if(i===0&&a==='ps') return 'R'+(ri<9?'0':'')+(ri+1);
+      if(i===2&&a==='gen') return v<=19?'17–19':'20–22';
+      if(i===4&&a==='gen') return TUMAN[v];
+      return v;
+    }
+    function upd(){
+      w.querySelector('thead').innerHTML='<tr>'+C.map(function(c){return '<th>'+c.n+'</th>';}).join('')+'<th>Moddiy qiyinchilik</th></tr>';
+      var rows=R.map(function(r,ri){ return C.map(function(c,i){ return cell(r,i,ri); }); });
+      var qi=[2,3,4,5], keys=rows.map(function(x){ return qi.map(function(i){return x[i]===null?'*':x[i];}).join('|'); }), cnt={};
+      keys.forEach(function(k){ cnt[k]=(cnt[k]||0)+1; });
+      var direct=(val(0)==='keep'?1:0)+(val(1)==='keep'?1:0);
+      var k=direct?1:Math.min.apply(null,keys.map(function(x){return cnt[x];}));
+      var u=({keep:2,gen:1,del:0})[val(2)]+({keep:2,del:0})[val(3)]+({keep:2,gen:1,del:0})[val(4)]+({keep:2,del:0})[val(5)];
+      var tb='';
+      rows.forEach(function(x,ri){ var un=direct||cnt[keys[ri]]<3; tb+='<tr class="'+(un?'uniq':'')+'">'+x.map(function(v){ return v===null?'<td class="gone">—</td>':'<td>'+v+'</td>'; }).join('')+'<td><b>'+R[ri][6]+'</b></td></tr>'; });
+      w.querySelector('tbody').innerHTML=tb;
+      var eI=w.querySelector('.m15a-id'), eK=w.querySelector('.m15a-k'), eU=w.querySelector('.m15a-u');
+      eI.textContent=direct; eI.style.color=direct?'var(--bad)':'var(--ok)';
+      eK.textContent=k; eK.style.color=k>=3?'var(--ok)':'var(--bad)';
+      eU.textContent=u; eU.style.color=u>=4?'var(--ok)':(u>=2?'var(--warn)':'var(--bad)');
+      var v=w.querySelector('.m15a-v');
+      if(direct){ v.style.background='rgba(220,38,38,.10)'; v.innerHTML='🔴 <b>Yuqori xavf.</b> Jadvalda '+(val(0)==='keep'?'ism':'')+(direct===2?' va ':'')+(val(1)==='keep'?'telefon':'')+' qolgan — har bir javob egasi aniq ko‘rinib turibdi.'; }
+      else if(k<3){
+        var ix=keys.findIndex(function(x){return cnt[x]===1;}); if(ix<0) ix=keys.findIndex(function(x){return cnt[x]<3;});
+        var r=R[ix], tav=[]; if(rows[ix][2]!==null) tav.push(rows[ix][2]+' yosh'); if(rows[ix][3]!==null) tav.push(rows[ix][3].toLowerCase()); if(rows[ix][4]!==null) tav.push(val(4)==='gen'?rows[ix][4]:rows[ix][4]+' mahallasidan'); if(rows[ix][5]!==null) tav.push(rows[ix][5]+' fakulteti');
+        v.style.background='rgba(251,191,36,.15)';
+        v.innerHTML='🕵️ <b>Qayta identifikatsiya hujumi:</b> guruhdosh jadvalda «'+tav.join(', ')+'» qatorini ko‘radi. Bunday tavsifga mos keladiganlar soni: <b>'+cnt[keys[ix]]+'</b>. U bu '+r[0]+' ekanini taxmin qila oladi va javobini («'+r[6]+'») biladi. Qizil qatorlar — xavf ostida. Kvazi-identifikatorlarni umumlashtiring!';
+      }
+      else if(u<4){ v.style.background='rgba(37,99,235,.10)'; v.innerHTML='🛡 Xavfsiz (k = '+k+'), lekin jadval tahlil uchun deyarli foydasiz bo‘lib qoldi: muhim ustunlarni o‘chirib yubordingiz. Ba’zilarini o‘chirish o‘rniga <b>umumlashtirib</b> ko‘ring.'; }
+      else { v.style.background='rgba(5,150,105,.12)'; v.innerHTML='✅ <b>Zo‘r!</b> To‘g‘ridan-to‘g‘ri identifikatorlar yo‘q, har bir qator kamida '+k+' ta o‘xshash qator orasida «yashiringan», jadval esa hali ham tahlilga yaroqli (foydalilik '+u+'/8). Endi «17–19 yoshli ayollar orasida moddiy qiyinchilik ulushi» kabi xulosalarni xavfsiz chiqarish mumkin.'; }
+    }
+    ctl.addEventListener('change',upd); upd();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Laboratoriyadan saboq</span><p>Ismni o‘chirish — anonimlashtirishning <b>boshlanishi</b>, oxiri emas. Xavfsizlik va foydalilik o‘rtasida doim muvozanat bor: hamma narsani o‘chirsangiz — xavf yo‘q, lekin tadqiqot ham yo‘q. San’at — <b>umumlashtirish</b>da. Psevdonim (R01) tanlansa ham, kalit-fayl alohida va himoyalangan bo‘lishi shart.</p></div>
+
+  <div class="w-order" data-title="Xavfsiz ish oqimini tiklang" data-desc="Respondent ma’lumoti bilan ishlash bosqichlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Tadqiqot maqsadi uchun zarur ma’lumotlar ro‘yxatini minimallashtirish","Respondentdan xabardor rozilik olish","Javoblarni yig‘ish va identifikatorlarni alohida kalit-faylga ajratish","Tahlil uchun psevdonimlashtirilgan jadval tayyorlash","Hisobotda faqat agregatlangan natijalarni e’lon qilish","Saqlash muddati tugagach identifikatorlarni xavfsiz yo‘q qilish"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Sizishning oldini olish" data-sub="15.3-mavzu">
+  <h2>Ruxsatsiz foydalanish va ma’lumotlarning oshkor bo‘lishining oldini olish usullari</h2>
+  <p class="lead-p">Ma’lumotlar ko‘pincha «xakerlik hujumi» tufayli emas, oddiy <b>beparvolik</b> tufayli sizib chiqadi: noto‘g‘ri ulashilgan havola, kafeda ochiq qolgan noutbuk, «123456» paroli, soxta havolaga kiritilgan login. Demak, himoyaning katta qismi — odatlarimizda.</p>
+
+  <h3>Tahdidlar va ularga qarshi choralar</h3>
+  <div class="table-wrap"><div class="cap">15.2-jadval. Ma’lumot sizishining asosiy sabablari</div>
+  <table><thead><tr><th>Tahdid</th><th>Qanday ko‘rinishda</th><th>Himoya chorasi</th></tr></thead><tbody>
+    <tr><td>Fishing (phishing)</td><td>«Google hisobingiz bloklandi, shu havolaga kiring» degan soxta xat yoki Telegram xabari</td><td>Havola manzilini tekshirish, rasmiy saytga o‘zingiz kirish, 2FA</td></tr>
+    <tr><td>Kuchsiz yoki takroriy parol</td><td>Bitta parol hamma joyda; parol — tug‘ilgan yil</td><td>Uzun parol-ibora, har xizmatga alohida parol, parol menejeri</td></tr>
+    <tr><td>Noto‘g‘ri kirish sozlamalari</td><td>Jadval «havolasi bor har kim — muharrir»</td><td>«Cheklangan» rejim, minimal huquq tamoyili, davriy tekshiruv</td></tr>
+    <tr><td>Qurilmaning yo‘qolishi</td><td>Noutbuk yoki telefon o‘g‘irlandi</td><td>Ekran qulfi, disk shifrlash, «Qurilmani topish» funksiyasi</td></tr>
+    <tr><td>Ommaviy Wi-Fi</td><td>Kafe yoki vokzaldagi ochiq tarmoq orqali hisobga kirish</td><td>HTTPS saytlar, mobil internet, ehtiyot bo‘lish</td></tr>
+    <tr><td>Ijtimoiy muhandislik</td><td>«Men ilmiy rahbaringizning yordamchisiman, jadvalni tashlab yuboring»</td><td>Shaxsni boshqa kanal orqali tasdiqlash, «yo‘q» deyishni o‘rganish</td></tr>
+    <tr><td>Ichki xato (insider)</td><td>Jamoa a’zosi faylni shaxsiy chatiga ko‘chirdi</td><td>Maxfiylik majburiyati, o‘qitish, kirish jurnali</td></tr>
+  </tbody></table></div>
+
+  <h3>Himoyaning uch qatlami</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">💻</div><h4>Texnik</h4><p>Shifrlash, kuchli parol + 2FA, antivirus va yangilanishlar, kirish huquqlari, zaxira nusxa.</p></div>
+    <div class="feature"><div class="ic">📋</div><h4>Tashkiliy</h4><p>Kim nimaga kirishini belgilovchi qoidalar, maxfiylik majburiyatiga imzo, jamoani o‘qitish, hodisa bo‘lsa harakat rejasi.</p></div>
+    <div class="feature"><div class="ic">🚪</div><h4>Jismoniy</h4><p>Qog‘oz anketalar qulflangan javonda, ekranni begonalarga ko‘rsatmaslik, keraksiz qog‘ozni maydalash.</p></div>
+  </div>
+
+  <h3>Simulyator: parolingiz qancha «yashaydi»?</h3>
+  <p>Parol variantlarini kiriting va taxminiy buzish vaqtini ko‘ring. Hisob soddalashtirilgan: hujumchi sekundiga 10 milliard variantni sinaydi deb olinadi (zamonaviy videokartalar to‘plami oflayn hujumda shunga yaqin tezlikka erishishi mumkin). <b>Haqiqiy parolingizni yozmang!</b></p>
+  <div class="card" id="m15-parol">
+    <style>
+      #m15-parol input[type=text]{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 1rem var(--f-mono)}
+      #m15-parol .m15p-bar{height:12px;border-radius:6px;background:var(--surface-2);margin:10px 0;overflow:hidden}
+      #m15-parol .m15p-bar i{display:block;height:100%;width:0;transition:width .3s,background .3s}
+      #m15-parol .m15p-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+      #m15-parol .m15p-g div{padding:8px 10px;border-radius:10px;background:var(--surface-2);font-size:.82rem;color:var(--text-2)}
+      #m15-parol .m15p-g b{display:block;color:var(--text);font-size:1rem}
+      #m15-parol .m15p-t{margin-top:10px;font-size:.92rem}
+      #m15-parol .m15p-ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    </style>
+    <input type="text" placeholder="Parol variantini yozing…" autocomplete="off" spellcheck="false" aria-label="parol varianti">
+    <div class="m15p-ex"><span style="font-size:.82rem;color:var(--text-2)">Sinab ko‘ring:</span><button class="btn sm" type="button">aziz2007</button><button class="btn sm" type="button">P@ssw0rd</button><button class="btn sm" type="button">Xk9#mQ2v</button><button class="btn sm" type="button">choynak-qovun-yomg‘ir-73</button></div>
+    <div class="m15p-bar"><i></i></div>
+    <div class="m15p-g"><div>Uzunlik<b class="m15p-l">0</b></div><div>Belgilar to‘plami<b class="m15p-c">0</b></div><div>Entropiya (bit)<b class="m15p-e">0</b></div><div>Taxminiy buzish vaqti<b class="m15p-v">—</b></div></div>
+    <div class="m15p-t"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m15-parol'); if(!w) return;
+    var inp=w.querySelector('input'), bar=w.querySelector('.m15p-bar i');
+    var KEN=['123456','12345678','123456789','qwerty','password','parol','111111','000000','abc123','iloveyou','admin','qwerty123','1q2w3e','p@ssw0rd','password1'];
+    function vaqt(s){
+      if(s<1) return 'bir zumda'; if(s<60) return Math.round(s)+' soniya'; if(s<3600) return Math.round(s/60)+' daqiqa'; if(s<86400) return Math.round(s/3600)+' soat';
+      if(s<86400*365) return Math.round(s/86400)+' kun'; var y=s/(86400*365); if(y<1000) return Math.round(y)+' yil'; if(y<1e6) return Math.round(y/1000)+' ming yil'; if(y<1e9) return Math.round(y/1e6)+' million yil'; return 'milliard yildan ko‘p';
+    }
+    function upd(){
+      var p=inp.value, c=0, iz=[];
+      if(/[a-z]/.test(p)) c+=26; if(/[A-Z]/.test(p)) c+=26; if(/[0-9]/.test(p)) c+=10; if(/[^A-Za-z0-9]/.test(p)) c+=33;
+      var e=p.length?p.length*Math.log2(Math.max(c,1)):0, low=p.toLowerCase();
+      if(KEN.indexOf(low)>=0){ e=Math.min(e,10); iz.push('⛔ Bu — dunyodagi eng ko‘p ishlatiladigan parollardan biri. Hujumchilar lug‘ati uni birinchi bo‘lib sinaydi.'); }
+      else if(/(19|20)\d\d$/.test(p) && /^[a-zA-Z]+/.test(p)){ e=Math.min(e,28); iz.push('⚠️ «ism + yil» andozasi: hujumchilar ism va yillar lug‘ati bilan bunday parollarni juda tez topadi.'); }
+      if(/p@ss|passw|parol/i.test(p) && KEN.indexOf(low)<0){ e=Math.min(e,22); iz.push('⚠️ Taniqli so‘zdagi harflarni belgiga almashtirish (a→@, o→0) hujumchilarga yaxshi ma’lum.'); }
+      if(p.length && p.length<8) iz.push('📏 8 belgidan qisqa — juda zaif.');
+      if(p.length>=16 && e>=60) iz.push('💡 Uzun parol-ibora: eslab qolish oson, buzish juda qiyin. Shunday parollarni tanlang!');
+      var s=Math.pow(2,e)/1e10/2;
+      w.querySelector('.m15p-l').textContent=p.length; w.querySelector('.m15p-c').textContent=c; w.querySelector('.m15p-e').textContent=Math.round(e); w.querySelector('.m15p-v').textContent=p.length?vaqt(s):'—';
+      var pr=Math.min(100,e/80*100); bar.style.width=pr+'%'; bar.style.background=e<35?'var(--bad)':e<60?'var(--warn)':'var(--ok)';
+      w.querySelector('.m15p-t').innerHTML=iz.join('<br>')||(p.length?'Parolingiz uchun alohida xizmatda ham 2FA yoqishni unutmang.':'');
+    }
+    inp.addEventListener('input',upd);
+    w.querySelectorAll('.m15p-ex button').forEach(function(b){ b.addEventListener('click',function(){ inp.value=b.textContent; upd(); }); });
+    upd();
+  })();
+  </script>
+  <div class="callout note"><span class="ct">Muhim</span><p>Hatto eng kuchli parol ham fishing saytiga o‘zingiz kiritsangiz, foydasiz. Shuning uchun <b>ikki bosqichli autentifikatsiya (2FA)</b> zarur: parol o‘g‘irlansa ham, hujumchi sizning telefoningizdagi kodsiz kira olmaydi. Google hisobida: «Google hisobini boshqarish → Xavfsizlik → Ikki bosqichli tekshiruv».</p></div>
+
+  <h3>Fishingni qanday tanish mumkin?</h3>
+  <div class="dodont">
+    <div class="dont"><h4>🚩 Xavf belgilari</h4><ul><li>Shoshiltirish: «24 soat ichida tasdiqlamasangiz, hisob o‘chadi!»</li><li>Manzil sal boshqacha: <code>g00gle-security.com</code>, <code>my-gov-uz.info</code></li><li>Parol, SMS kod yoki karta ma’lumotini so‘rash</li><li>Kutilmagan ilova (fayl): «Anketa_natijalari.exe»</li><li>Juda yaxshi taklif: «Grant yutdingiz, ma’lumotlaringizni yuboring»</li></ul></div>
+    <div class="do"><h4>✓ To‘g‘ri harakat</h4><ul><li>Havolani bosmang — rasmiy saytga o‘zingiz kiring</li><li>Yuboruvchini boshqa kanal orqali tekshiring (qo‘ng‘iroq)</li><li>SMS kodni hech kimga aytmang — hatto «bank xodimi»ga ham</li><li>Shubhali xabarni jamoaga va administratorga xabar qiling</li><li>Parolni kiritib qo‘ygan bo‘lsangiz — darhol almashtiring</li></ul></div>
+  </div>
+
+  <div class="w-quiz" data-title="Vaziyatli test: ma’lumot himoyachisi"><script type="application/json">
+  [{"q":"Telegram’da noma’lum odam: «Men dekanatdanman, so‘rovnoma jadvalini shu yerga tashlang». Nima qilasiz?","o":["Rad etaman va dekanatga rasmiy kanal orqali qo‘ng‘iroq qilib tekshiraman","Darhol yuboraman — dekanat-ku","Faqat ismlarni o‘chirib yuboraman","Jadvalni guruh chatiga tashlayman"],"a":0,"e":"Bu — ijtimoiy muhandislikning klassik usuli. Shaxsni mustaqil kanal orqali tasdiqlang."},
+   {"q":"Universitet kutubxonasidagi umumiy kompyuterda Google hisobingizga kirib, so‘rov jadvali bilan ishladingiz. Ketishdan oldin…","o":["Hisobdan chiqaman va brauzerda parol saqlanmaganini tekshiraman","Shunchaki brauzerni yopaman","Kompyuterni o‘chirmasdan ketaman","Keyingi talabaga ham foydalanishga ruxsat beraman"],"a":0,"e":"Umumiy kompyuterda sessiya ochiq qolsa, keyingi foydalanuvchi barcha fayllarga kiradi."},
+   {"q":"Fokus-guruh audio yozuvlari qayerda saqlanishi kerak?","o":["Cheklangan kirishli, parol va 2FA bilan himoyalangan papkada","Ochiq Telegram kanalda","Hammaga ochiq YouTube’da","Telefon galereyasida, parolsiz"],"a":0,"e":"Ovoz — shaxsni aniqlovchi ma’lumot; kirish qat’iy cheklanishi kerak."},
+   {"q":"Hisobotda «Tarix fakultetining 1 nafar 22 yoshli talabasi…» deb yozish nega xavfli?","o":["Kichik guruh tufayli shaxs aniqlanib qolishi mumkin","Hisobot juda uzun bo‘lib ketadi","Foizlar noto‘g‘ri chiqadi","Hech qanday xavf yo‘q"],"a":0,"e":"1–2 kishilik guruhlar natijalarda ko‘rsatilmaydi yoki birlashtiriladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Nega xavfli</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«Ismni o‘chirdim — endi anonim»</td><td>Kvazi-identifikatorlar birikmasi shaxsni aniqlaydi</td><td>Umumlashtirish, k-anonimlikni tekshirish</td></tr>
+    <tr><td>Telefon so‘ralgan anketani «anonim» deb atash</td><td>Respondentni chalg‘itish, etika buzilishi</td><td>«Konfidensial» deb yozish va himoyani ta’minlash</td></tr>
+    <tr><td>«Ehtiyot shart» hamma ma’lumotni yig‘ish</td><td>Ortiqcha ma’lumot — ortiqcha xavf</td><td>Minimallashtirish: faqat zarur ma’lumot</td></tr>
+    <tr><td>Kalit-fayl va javoblarni bitta jadvalda saqlash</td><td>Bitta fayl sizsa — hammasi oshkor</td><td>Identifikatorlarni alohida, himoyalangan faylda saqlash</td></tr>
+    <tr><td>Xom jadvalni guruh chatiga tashlash</td><td>Nazoratsiz tarqalish, o‘chirib bo‘lmaydi</td><td>Nomma-nom ulashish, faqat agregat natijalar</td></tr>
+    <tr><td>Bitta parol hamma xizmatlarda</td><td>Bir sayt sizsa — barcha hisoblar ochiladi</td><td>Har xizmatga alohida parol, parol menejeri, 2FA</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Shaxsga doir ma’lumot — shaxsga taalluqli yoki uni aniqlashga imkon beruvchi har qanday axborot (Qonun, 2019, O‘RQ-547).</li>
+    <li>Turlar: to‘g‘ridan-to‘g‘ri identifikator, kvazi-identifikator, maxsus toifa, biometrik.</li>
+    <li>Anonim ≠ konfidensial. Psevdonim ≠ anonim (kalit bor!).</li>
+    <li>Hayot sikli: yig‘ish → saqlash → qayta ishlash → uzatish → yo‘q qilish; har bosqichda himoya.</li>
+    <li>k-anonimlik: har bir qator kamida k ta o‘xshash qator orasida yashiringan.</li>
+    <li>Himoya: texnik + tashkiliy + jismoniy; kuchli parol-ibora va 2FA.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">💳</span><b>Payme/Click SMS kodi</b>Kod — bu sizning «imzongiz». Uni so‘ragan har kim — firibgar.</div>
+    <div><span class="e">🏥</span><b>Poliklinika</b>Shifokor tashxisingizni qo‘shningizga aytmaydi — bu maxsus toifadagi ma’lumot.</div>
+    <div><span class="e">📋</span><b>Universitet so‘rovnomalari</b>Ism so‘ralmasa ham, «guruh + jins + yosh» sizni aniqlashi mumkinligini endi bilasiz.</div>
+  </div>
+  <div class="w-match" data-title="Tushuncha va ta’rifni moslang"><script type="application/json">
+  [["Anonimlashtirish","Shaxsni aniqlash imkoniyatini qaytarib bo‘lmas darajada olib tashlash"],["Psevdonimlashtirish","Ismni kod bilan almashtirish, kalit alohida saqlanadi"],["Minimallashtirish","Faqat maqsad uchun zarur ma’lumotni yig‘ish"],["Fishing","Soxta xabar orqali parol yoki kodni qo‘lga kiritish"],["2FA","Paroldan tashqari ikkinchi tasdiq talab qilinishi"],["Agregatlash","Natijalarni foiz va o‘rtachalar ko‘rinishida umumlashtirish"]]
+  </script></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Psevdonimlashtirilgan ma’lumot to‘liq anonim hisoblanadi.","a":false,"e":"Kalit-fayl orqali shaxsni qayta aniqlash mumkin — shuning uchun u hali ham shaxsiy ma’lumot."},
+   {"s":"Biometrik ma’lumot (barmoq izi) sizsa, uni parol kabi almashtirib bo‘lmaydi.","a":true,"e":"Shu sabab biometrik ma’lumotlar eng yuqori darajada himoyalanadi."},
+   {"s":"k-anonimlikda k qancha katta bo‘lsa, shaxsni aniqlash shuncha oson.","a":false,"e":"Aksincha: k katta — har bir qator ko‘proq o‘xshash qatorlar orasida yashiringan."},
+   {"s":"Uzun parol-ibora odatda qisqa murakkab paroldan kuchliroq.","a":true,"e":"Uzunlik entropiyani tez oshiradi va eslab qolish ham oson."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="15-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"O‘zbekistonda shaxsga doir ma’lumotlarga oid asosiy qonun qachon qabul qilingan?","o":["2019-yil","2005-yil","2012-yil","2023-yil"],"a":0,"e":"«Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonun — 2019-yil 2-iyul, O‘RQ-547."},
+   {"q":"Quyidagilardan qaysi biri to‘g‘ridan-to‘g‘ri identifikator?","o":["Telefon raqami","Yosh guruhi","Jins","Viloyat"],"a":0,"e":"Telefon orqali shaxs bevosita topiladi."},
+   {"q":"Maxsus toifadagi ma’lumotga misol?","o":["Sog‘lig‘i haqidagi ma’lumot","Sevimli rangi","Kursi","O‘qish tili"],"a":0,"e":"Sog‘liq, diniy va siyosiy qarashlar — maxsus toifa."},
+   {"q":"Tadqiqotchi respondent kimligini biladi, lekin oshkor qilmaslikka kafolat beradi. Bu…","o":["Konfidensiallik","Anonimlik","Agregatlash","Fishing"],"a":0,"e":"Anonimlikda tadqiqotchining o‘zi ham bilmaydi."},
+   {"q":"«Aziz Karimov» ni «R01» bilan almashtirish va kalitni alohida saqlash qanday ataladi?","o":["Psevdonimlashtirish","Anonimlashtirish","Shifrlash","Minimallashtirish"],"a":0,"e":"Kalit orqali qayta bog‘lash mumkin — bu psevdonim."},
+   {"q":"Jadvalda k = 1 bo‘lsa, bu nimani anglatadi?","o":["Kamida bitta respondent kvazi-identifikatorlar bo‘yicha noyob — uni aniqlash mumkin","Jadval to‘liq xavfsiz","Jadvalda bitta ustun bor","Barcha javoblar bir xil"],"a":0,"e":"Noyob qator — qayta identifikatsiya xavfi."},
+   {"q":"Axborot xavfsizligining uch ustuni qaysilar?","o":["Konfidensiallik, yaxlitlik, foydalanish imkoniyati","Tezlik, narx, sifat","Parol, login, havola","Yig‘ish, saqlash, o‘chirish"],"a":0,"e":"CIA triadasi: Confidentiality, Integrity, Availability."},
+   {"q":"Ma’lumot yig‘ishda «minimallashtirish» tamoyili nimani talab qiladi?","o":["Faqat tadqiqot maqsadi uchun zarur ma’lumotni yig‘ishni","Iloji boricha ko‘p ma’lumot yig‘ishni","Ma’lumotni kichik shriftda yozishni","Anketani qisqa qilishni"],"a":0,"e":"Ortiqcha ma’lumot — ortiqcha xavf."},
+   {"q":"«Hisobingiz bloklandi, shu havolada parolni tasdiqlang» degan xabar — bu?","o":["Fishing","2FA","Psevdonim","Zaxira nusxa"],"a":0,"e":"Shoshiltirish va parol so‘rash — fishingning tipik belgilari."},
+   {"q":"Parol o‘g‘irlangan taqdirda ham hisobni himoyalashga eng ko‘p yordam beradigan chora?","o":["Ikki bosqichli autentifikatsiya","Parolni qog‘ozga yozib qo‘yish","Bir xil parolni hamma joyda ishlatish","Brauzerda parol saqlash"],"a":0,"e":"Ikkinchi omil (telefon kodi) bo‘lmasa, hujumchi kira olmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Shaxsga doir ma’lumot deganda nima tushuniladi?</summary><p>Muayyan jismoniy shaxsga taalluqli bo‘lgan yoki uni identifikatsiya qilish imkonini beradigan, elektron, qog‘oz yoki boshqa moddiy shaklda qayd etilgan axborot («Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonun, 2019).</p></details>
+    <details class="qa"><summary>To‘g‘ridan-to‘g‘ri va bilvosita identifikatorlarni misollar bilan farqlang.</summary><p>To‘g‘ridan-to‘g‘ri: F.I.Sh., telefon, pasport, JSHSHIR, yuz surati. Bilvosita (kvazi): yosh, jins, mahalla, fakultet — birgalikda shaxsni aniqlashi mumkin.</p></details>
+    <details class="qa"><summary>Maxsus toifadagi ma’lumotlarga nimalar kiradi va nega ular alohida himoyalanadi?</summary><p>Irqiy yoki milliy kelib chiqish, siyosiy va diniy qarashlar, sog‘liq, intim hayot va boshqalar. Oshkor bo‘lsa kamsitish va jiddiy zarar xavfi yuqori.</p></details>
+    <details class="qa"><summary>Anonimlik va konfidensiallikning farqi nimada?</summary><p>Anonimlikda tadqiqotchi ham respondent kimligini bilmaydi; konfidensiallikda biladi, lekin oshkor qilmaslik majburiyatini oladi.</p></details>
+    <details class="qa"><summary>Anonimlashtirish va psevdonimlashtirish o‘rtasidagi farq nimada?</summary><p>Anonimlashtirishda shaxsni qayta aniqlash imkoniyati yo‘q qilinadi; psevdonimlashtirishda identifikator kod bilan almashtiriladi va alohida kalit orqali qayta bog‘lash mumkin.</p></details>
+    <details class="qa"><summary>Respondent ma’lumotlarining hayot siklidagi har bir bosqich uchun bittadan xavfsizlik talabini ayting.</summary><p>Yig‘ish — minimallashtirish va rozilik; saqlash — identifikatorlarni ajratish, cheklangan kirish, 2FA; qayta ishlash — psevdonim/umumlashtirish; uzatish — faqat nomma-nom yoki agregat; yo‘q qilish — muddat tugagach xavfsiz o‘chirish.</p></details>
+    <details class="qa"><summary>k-anonimlik nima? k ni qanday oshirish mumkin?</summary><p>Har bir yozuv kvazi-identifikatorlar bo‘yicha kamida k−1 ta boshqa yozuvdan farq qilmasligi. Oshirish: umumlashtirish (yosh → guruh, mahalla → tuman), ustunni o‘chirish, kichik guruhlarni birlashtirish.</p></details>
+    <details class="qa"><summary>Ma’lumot sizishining 4 ta keng tarqalgan sababini ayting.</summary><p>Fishing, kuchsiz/takroriy parol, noto‘g‘ri kirish sozlamalari, qurilmaning yo‘qolishi (shuningdek, ijtimoiy muhandislik va ichki xatolar).</p></details>
+    <details class="qa"><summary>Himoyaning texnik, tashkiliy va jismoniy choralariga misol keltiring.</summary><p>Texnik — shifrlash, 2FA; tashkiliy — kirish qoidalari, maxfiylik majburiyati, o‘qitish; jismoniy — anketalarni qulflangan javonda saqlash, qog‘ozni maydalash.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Raqamli xavfsizlik, shaxsiy ma’lumotlar va raqamli gigiyena»</b> (12 soat).</p>
+  <ol class="num-list">
+    <li><b>Ma’lumotlarni boshqarish rejasi.</b> Variantingizdagi tadqiqot uchun 1 sahifalik reja tuzing: qanday ma’lumot yig‘iladi (minimallashtirish bilan), qayerda va qancha muddat saqlanadi, kim kira oladi, qanday anonimlashtiriladi, qachon yo‘q qilinadi.</li>
+    <li><b>Anketa auditi.</b> Rejangizga mos 8–10 savollik anketa loyihasida har bir savolni toifalang (identifikator / kvazi / maxsus / shaxsiy emas) va har biri haqiqatan zarurligini asoslang.</li>
+    <li><b>Raqamli gigiyena.</b> O‘z Google (yoki boshqa asosiy) hisobingizda 2FA ni yoqing va «Xavfsizlik tekshiruvi»dan o‘ting. Hisobotga parol yoki kodlarni emas, faqat bajarilgan qadamlar ro‘yxatini yozing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: tadqiqot mavzusi"><script type="application/json">
+  ["Talabalar orasida ruhiy salomatlik va stress darajasi","Yoshlarning diniy qadriyatlarga munosabati","Oilalarda maishiy zo‘ravonlikka munosabat","Talabalarning moddiy ahvoli va yarim kunlik ishi","Mehnat migratsiyasidagi oila a’zolarining hayoti","Nogironligi bo‘lgan talabalarning ta’lim muhiti","Yoshlarning saylovlarda ishtiroki","Surunkali kasalligi bor bemorlarning tibbiy xizmatdan qoniqishi","Mahallalarda kreditga bog‘liqlik muammosi","Talabalarning onlayn qimor va o‘yinlarga munosabati","Ijtimoiy tarmoqlarda kiberbulling tajribasi","Ko‘p bolali oilalarning ijtimoiy himoya dasturlaridan foydalanishi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Ma’lumotlarni boshqarish rejasi hayot siklining barcha bosqichlarini qamraydi</td><td>2</td></tr>
+    <tr><td>Anketa savollari to‘g‘ri toifalangan, ortiqcha ma’lumot olib tashlangan</td><td>1</td></tr>
+    <tr><td>Anonimlashtirish usuli aniq ko‘rsatilgan (umumlashtirish, psevdonim, k)</td><td>1</td></tr>
+    <tr><td>Raqamli gigiyena qadamlari bajarilgan, hisobotda maxfiy ma’lumot yo‘q</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Ta’rif</b>Shaxsga taalluqli yoki uni aniqlashga imkon beruvchi har qanday axborot — shaxsiy ma’lumot.</div>
+    <div><b>Turlari</b>Identifikator, kvazi-identifikator, maxsus toifa, biometrik — xavf darajasi har xil.</div>
+    <div><b>Anonim ≠ konfidensial</b>Respondentga va’dani to‘g‘ri so‘z bilan bering.</div>
+    <div><b>Hayot sikli</b>Yig‘ishdan yo‘q qilishgacha har bosqichda himoya rejalashtiriladi.</div>
+    <div><b>Ism o‘chirildi ≠ anonim</b>Kvazi-identifikatorlarni umumlashtiring, k ≥ 3 ni tekshiring.</div>
+    <div><b>Minimal huquq</b>Har kim faqat o‘z vazifasi uchun zarur ma’lumotga kiradi.</div>
+    <div><b>Odatlar</b>Fishingga «yo‘q», uzun parol-ibora, har joyda 2FA.</div>
+    <div><b>Ishonch</b>Himoyalangan ma’lumot — haqqoniy javoblar va sifatli tadqiqot garovi.</div>
+  </div>
+</section>

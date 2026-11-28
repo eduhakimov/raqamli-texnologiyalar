@@ -1,0 +1,189 @@
+ kasbiy va qonuniy burchi . Bu darsda shaxsiy ma’lumot nima ekanini, uni yig‘ishdan yo‘q qilishgacha qanday xavfsiz boshqarishni va ma’lumot sizib chiqishining oldini olishni o‘rganasiz. Jadvalni o‘zingiz anonimlashtirib, «qayta identifikatsiya» hujumini sinab ko‘rasiz.",
+ "goals": [
+ "shaxsiy ma’lumot tushunchasini O‘zbekiston qonunchiligi asosida ta’riflab, to‘g‘ridan-to‘g‘ri, bilvosita va maxsus toifadagi ma’lumotlarni farqlay olasiz",
+ "anonimlik va konfidensiallik, anonimlashtirish va psevdonimlashtirish tushunchalarini to‘g‘ri qo‘llay olasiz",
+ "respondent ma’lumotlarining hayot siklini (yig‘ish, saqlash, qayta ishlash, uzatish, yo‘q qilish) xavfsizlik talablari asosida rejalashtira olasiz",
+ "ma’lumotlar jadvalini anonimlashtirib, k-anonimlik darajasini baholay olasiz",
+ "ruxsatsiz foydalanish va ma’lumot sizishining asosiy sabablarini aniqlab, texnik, tashkiliy va jismoniy himoya choralarini tanlay olasiz",
+ "kuchli parol va ikki bosqichli autentifikatsiyaning ahamiyatini amalda asoslay olasiz"
+ ],
+ "z": "Ishonch — eng qimmat ma’lumot",
+ "pyto": "Simulyatorlarda faqat to‘qima ma’lumotlar ishlatilgan. Parol tekshirgichga esa hech qachon haqiqiy parolingizni yozmang — bu ham darsning bir qismi 😉"
+}
+-->
+ Ismi yo‘q jadval — xavfsiz jadvalmi? 
+Talaba so‘rovnoma natijalarini guruh chatiga tashladi: «Ismlarni o‘chirib qo‘ydim, xavotir olmanglar». Jadvalda faqat yosh, jins, mahalla va fakultet qoldi. Ertasi kuni guruhdoshlardan biri yozdi: «19 yoshli, Yangiobodlik, Filologiya fakultetidagi qiz — bu Gulnora-ku! Demak, oilasida moddiy qiyinchilik bor ekan…». Ism yo‘q edi, lekin shaxs aniqlandi . Bugun bunday xatolarning oldini olishni o‘rganamiz.
+Tayanch iboralar
+Shaxsiy ma’lumot tushunchasi, uning turlari va sotsiologik tadqiqot jarayonidagi ahamiyati
+Sotsiolog odamlar haqida ma’lumot yig‘adi — bu uning kasbi. Lekin har bir anketa ortida tirik inson, uning obro‘si, oilasi va xavfsizligi turadi. Shuning uchun «qanday ma’lumot shaxsiy hisoblanadi?» degan savol — tadqiqotning birinchi savollaridan biri.
+ Ta’rif 
+O‘zbekiston Respublikasining «Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonuni (2019-yil 2-iyul, O‘RQ-547) mazmuniga ko‘ra, shaxsga doir ma’lumotlar — muayyan jismoniy shaxsga taalluqli bo‘lgan yoki uni identifikatsiya qilish imkonini beradigan, elektron tarzda, qog‘ozda va (yoki) boshqa moddiy jismda qayd etilgan axborot. Aniq tahrir va moddalarni har doim lex.uz dagi amaldagi matndan tekshiring.
+Shaxsiy ma’lumot turlari
+15.1-jadval. Shaxsiy ma’lumotlarning tadqiqot uchun muhim tasnifi
+ Tur Mazmuni Anketadagi misol Xavf darajasi 
+ To‘g‘ridan-to‘g‘ri identifikatorlar Shaxsni yolg‘iz o‘zi aniqlaydi F.I.Sh., telefon, e-pochta, pasport, JSHSHIR, yuz surati, ovoz yozuvi 🔴 Yuqori 
+ Bilvosita (kvazi-) identifikatorlar Birgalikda shaxsni aniqlashi mumkin Yosh, jins, mahalla, fakultet, kurs, kasb, millat 🟠 O‘rta — birikmada yuqori 
+ Maxsus toifadagi ma’lumotlar Oshkor bo‘lsa kamsitish yoki zarar xavfi Sog‘liq, diniy va siyosiy qarashlar, intim hayot, sudlanganlik 🔴 Juda yuqori 
+ Biometrik ma’lumotlar Tana xususiyatlari Barmoq izi, yuz tasviri, ovoz 🔴 Juda yuqori (almashtirib bo‘lmaydi!) 
+ Xulq-atvor va raqamli izlar Onlayn faoliyat IP-manzil, joylashuv, ijtimoiy tarmoq profili 🟠 O‘rta–yuqori 
+Anonimlik va konfidensiallik — bir xil narsa emas!
+🕶 Anonim tadqiqot
+Tadqiqotchining o‘zi ham javob kimniki ekanini bilmaydi. Masalan, Google Forms’da e-pochta to‘planmaydi, ism so‘ralmaydi. Respondentga: «So‘rovnoma anonim».
+🔐 Konfidensial tadqiqot
+Tadqiqotchi kimligini biladi (masalan, takroriy intervyu uchun telefon kerak), lekin uni hech kimga oshkor qilmaslikka kafolat beradi. Respondentga: «Javoblaringiz maxfiy saqlanadi».
+ Diqqat 
+Anketada telefon raqami so‘ralgan bo‘lsa, uni «anonim» deb atash — respondentni aldash. To‘g‘ri so‘z — «konfidensial» . Bu farq respondent ishonchi va tadqiqot etikasi uchun muhim (16-ma’ruzada batafsil).
+Nega bu sotsiologiyada ayniqsa muhim?
+🤝
+Ishonch
+Respondent o‘z ma’lumoti himoyalanishiga ishonsa, ochiqroq va haqqoniyroq javob beradi. Ishonch yo‘q joyda — «ijtimoiy ma’qul» (to‘g‘ri ko‘rinadigan) javoblar ko‘payadi.
+🛡
+Zarar yetkazmaslik
+Oshkor bo‘lgan javob insonning ishiga, oilaviy munosabatlariga, obro‘siga zarar keltirishi mumkin.
+⚖️
+Qonuniylik
+Shaxsga doir ma’lumotlar qonun bilan himoyalangan; buzilishi javobgarlikka olib keladi.
+O‘yin: ma’lumotni saralang
+Har bir anketa bandini to‘g‘ri toifaga joylang. Tugmani bosing — darhol javob olasiz.
+🗂 Qaysi toifa?
+Respondentlarga oid ma’lumotlarni yig‘ish, saqlash, qayta ishlash va uzatishda axborot xavfsizligi talablariga rioya qilish
+Respondent ma’lumoti tadqiqotda «sayohat» qiladi: anketadan jadvalga, jadvaldan tahlilga, tahlildan hisobotga. Har bir bekat — sizib chiqish uchun potensial «teshik». Xavfsizlik shu sayohatning har bir bosqichida rejalashtiriladi.
+Axborot xavfsizligining uch ustuni: KYB (CIA)
+🔒
+Konfidensiallik
+Ma’lumotni faqat ruxsati borlar ko‘radi. (Confidentiality)
+✔️
+Yaxlitlik
+Ma’lumot ruxsatsiz o‘zgartirilmaydi va buzilmaydi. (Integrity)
+⏱
+Foydalanish imkoniyati
+Kerak bo‘lganda ma’lumotga ruxsati borlar kira oladi. (Availability)
+Ma’lumotning hayot sikli va har bosqichdagi talablar
+ 1-BOSQICH 
+Yig‘ish
+ Minimallashtirish: faqat tadqiqot maqsadi uchun zarur ma’lumotni so‘rang (yosh kerak bo‘lsa — tug‘ilgan sana emas, yosh guruhi). Xabardor rozilik oling: maqsad, saqlash muddati, kim ko‘rishi aytiladi. Google Forms’da keraksiz bo‘lsa, «E-pochta manzillarini yig‘ish»ni o‘chiring.
+ 2-BOSQICH 
+Saqlash
+Identifikatorlar (ism, telefon) va javoblarni alohida faylda saqlang; ular faqat R01, R02 kabi kod orqali bog‘lanadi. Kalit-fayl — parol bilan himoyalangan, faqat loyiha rahbarida. Hisoblarda kuchli parol va 2FA. Kirish — «Cheklangan». Noutbukda disk shifrlanishi (BitLocker, FileVault) yoqilgan bo‘lsin.
+ 3-BOSQICH 
+Qayta ishlash
+Tahlilchiga faqat psevdonimlashtirilgan yoki anonimlashtirilgan jadval beriladi. Kvazi-identifikatorlar umumlashtiriladi (yosh → yosh guruhi, mahalla → tuman). Kichik guruhlar (1–2 kishi) natijalarda ko‘rsatilmaydi.
+ 4-BOSQICH 
+Uzatish
+Xom ma’lumotni ochiq chatlar, ommaviy kanallar yoki «havolasi bor har kim» orqali yubormang. Zarur bo‘lsa — nomma-nom ulashish yoki parolli arxiv; parolni boshqa kanal orqali ayting. Hisobotda faqat agregatlangan natijalar (foizlar, o‘rtachalar).
+ 5-BOSQICH 
+Arxivlash va yo‘q qilish
+Saqlash muddati rozilikda aytilgandek bo‘lsin. Muddat tugagach, identifikatorlar xavfsiz o‘chiriladi (Savatdan ham!), qog‘oz anketalar maydalanadi.
+ Qonunchilik konteksti 
+O‘zbekistonda shaxsga doir ma’lumotlarga oid qonunchilikka 2021-yilda kiritilgan o‘zgartirishlarga ko‘ra, O‘zbekiston fuqarolarining shaxsga doir ma’lumotlarini axborot texnologiyalari yordamida qayta ishlashda ular respublika hududidagi texnik vositalarda (serverlarda) saqlanishi talab etiladi. Yevropa Ittifoqida esa 2018-yildan GDPR (Ma’lumotlarni himoya qilish bo‘yicha umumiy reglament) amal qiladi. Katta, rasmiy tadqiqot loyihalarida ma’lumot qayerda saqlanishi masalasini ilmiy rahbar va tashkilotning yuristlari bilan kelishing.
+Laboratoriya: jadvalni anonimlashtiring
+Quyida 12 nafar talaba ishtirok etgan so‘rovnoma natijalari (to‘qima ma’lumot). Tadqiqot savoli: «Oilangizda moddiy qiyinchilik bormi?» — bu sezgir javob. Har bir ustun uchun amalni tanlang. Maqsad: to‘g‘ridan-to‘g‘ri identifikatorlar qolmasin, k ≥ 3 bo‘lsin va jadval tahlil uchun foydali (foydalilik ≥ 4) qolsin.
+🧪 Anonimlashtirish ustaxonasi
+To‘g‘ridan-to‘g‘ri identifikator 2 
+k-anonimlik 1 
+Foydalilik (0–8) 8 
+ Laboratoriyadan saboq 
+Ismni o‘chirish — anonimlashtirishning boshlanishi , oxiri emas. Xavfsizlik va foydalilik o‘rtasida doim muvozanat bor: hamma narsani o‘chirsangiz — xavf yo‘q, lekin tadqiqot ham yo‘q. San’at — umumlashtirish da. Psevdonim (R01) tanlansa ham, kalit-fayl alohida va himoyalangan bo‘lishi shart.
+Ruxsatsiz foydalanish va ma’lumotlarning oshkor bo‘lishining oldini olish usullari
+Ma’lumotlar ko‘pincha «xakerlik hujumi» tufayli emas, oddiy beparvolik tufayli sizib chiqadi: noto‘g‘ri ulashilgan havola, kafeda ochiq qolgan noutbuk, «123456» paroli, soxta havolaga kiritilgan login. Demak, himoyaning katta qismi — odatlarimizda.
+Tahdidlar va ularga qarshi choralar
+15.2-jadval. Ma’lumot sizishining asosiy sabablari
+ Tahdid Qanday ko‘rinishda Himoya chorasi 
+ Fishing (phishing) «Google hisobingiz bloklandi, shu havolaga kiring» degan soxta xat yoki Telegram xabari Havola manzilini tekshirish, rasmiy saytga o‘zingiz kirish, 2FA 
+ Kuchsiz yoki takroriy parol Bitta parol hamma joyda; parol — tug‘ilgan yil Uzun parol-ibora, har xizmatga alohida parol, parol menejeri 
+ Noto‘g‘ri kirish sozlamalari Jadval «havolasi bor har kim — muharrir» «Cheklangan» rejim, minimal huquq tamoyili, davriy tekshiruv 
+ Qurilmaning yo‘qolishi Noutbuk yoki telefon o‘g‘irlandi Ekran qulfi, disk shifrlash, «Qurilmani topish» funksiyasi 
+ Ommaviy Wi-Fi Kafe yoki vokzaldagi ochiq tarmoq orqali hisobga kirish HTTPS saytlar, mobil internet, ehtiyot bo‘lish 
+ Ijtimoiy muhandislik «Men ilmiy rahbaringizning yordamchisiman, jadvalni tashlab yuboring» Shaxsni boshqa kanal orqali tasdiqlash, «yo‘q» deyishni o‘rganish 
+ Ichki xato (insider) Jamoa a’zosi faylni shaxsiy chatiga ko‘chirdi Maxfiylik majburiyati, o‘qitish, kirish jurnali 
+Himoyaning uch qatlami
+💻
+Texnik
+Shifrlash, kuchli parol + 2FA, antivirus va yangilanishlar, kirish huquqlari, zaxira nusxa.
+📋
+Tashkiliy
+Kim nimaga kirishini belgilovchi qoidalar, maxfiylik majburiyatiga imzo, jamoani o‘qitish, hodisa bo‘lsa harakat rejasi.
+🚪
+Jismoniy
+Qog‘oz anketalar qulflangan javonda, ekranni begonalarga ko‘rsatmaslik, keraksiz qog‘ozni maydalash.
+Simulyator: parolingiz qancha «yashaydi»?
+Parol variantlarini kiriting va taxminiy buzish vaqtini ko‘ring. Hisob soddalashtirilgan: hujumchi sekundiga 10 milliard variantni sinaydi deb olinadi (zamonaviy videokartalar to‘plami oflayn hujumda shunga yaqin tezlikka erishishi mumkin). Haqiqiy parolingizni yozmang! 
+ Sinab ko‘ring: aziz2007 P@ssw0rd Xk9#mQ2v choynak-qovun-yomg‘ir-73 
+Uzunlik 0 
+Belgilar to‘plami 0 
+Entropiya (bit) 0 
+Taxminiy buzish vaqti — 
+ Muhim 
+Hatto eng kuchli parol ham fishing saytiga o‘zingiz kiritsangiz, foydasiz. Shuning uchun ikki bosqichli autentifikatsiya (2FA) zarur: parol o‘g‘irlansa ham, hujumchi sizning telefoningizdagi kodsiz kira olmaydi. Google hisobida: «Google hisobini boshqarish → Xavfsizlik → Ikki bosqichli tekshiruv».
+Fishingni qanday tanish mumkin?
+🚩 Xavf belgilari
+Shoshiltirish: «24 soat ichida tasdiqlamasangiz, hisob o‘chadi!»
+Manzil sal boshqacha: g00gle-security.com , my-gov-uz.info 
+Parol, SMS kod yoki karta ma’lumotini so‘rash
+Kutilmagan ilova (fayl): «Anketa_natijalari.exe»
+Juda yaxshi taklif: «Grant yutdingiz, ma’lumotlaringizni yuboring»
+✓ To‘g‘ri harakat
+Havolani bosmang — rasmiy saytga o‘zingiz kiring
+Yuboruvchini boshqa kanal orqali tekshiring (qo‘ng‘iroq)
+SMS kodni hech kimga aytmang — hatto «bank xodimi»ga ham
+Shubhali xabarni jamoaga va administratorga xabar qiling
+Parolni kiritib qo‘ygan bo‘lsangiz — darhol almashtiring
+Ko‘p uchraydigan xatolar
+ Xato Nega xavfli To‘g‘risi 
+ «Ismni o‘chirdim — endi anonim» Kvazi-identifikatorlar birikmasi shaxsni aniqlaydi Umumlashtirish, k-anonimlikni tekshirish 
+ Telefon so‘ralgan anketani «anonim» deb atash Respondentni chalg‘itish, etika buzilishi «Konfidensial» deb yozish va himoyani ta’minlash 
+ «Ehtiyot shart» hamma ma’lumotni yig‘ish Ortiqcha ma’lumot — ortiqcha xavf Minimallashtirish: faqat zarur ma’lumot 
+ Kalit-fayl va javoblarni bitta jadvalda saqlash Bitta fayl sizsa — hammasi oshkor Identifikatorlarni alohida, himoyalangan faylda saqlash 
+ Xom jadvalni guruh chatiga tashlash Nazoratsiz tarqalish, o‘chirib bo‘lmaydi Nomma-nom ulashish, faqat agregat natijalar 
+ Bitta parol hamma xizmatlarda Bir sayt sizsa — barcha hisoblar ochiladi Har xizmatga alohida parol, parol menejeri, 2FA 
+Mustahkamlash
+// 1 DAQIQADA ESLAB QOLING
+Shaxsga doir ma’lumot — shaxsga taalluqli yoki uni aniqlashga imkon beruvchi har qanday axborot (Qonun, 2019, O‘RQ-547).
+Turlar: to‘g‘ridan-to‘g‘ri identifikator, kvazi-identifikator, maxsus toifa, biometrik.
+Anonim ≠ konfidensial. Psevdonim ≠ anonim (kalit bor!).
+Hayot sikli: yig‘ish → saqlash → qayta ishlash → uzatish → yo‘q qilish; har bosqichda himoya.
+k-anonimlik: har bir qator kamida k ta o‘xshash qator orasida yashiringan.
+Himoya: texnik + tashkiliy + jismoniy; kuchli parol-ibora va 2FA.
+ 💳 Payme/Click SMS kodi Kod — bu sizning «imzongiz». Uni so‘ragan har kim — firibgar.
+ 🏥 Poliklinika Shifokor tashxisingizni qo‘shningizga aytmaydi — bu maxsus toifadagi ma’lumot.
+ 📋 Universitet so‘rovnomalari Ism so‘ralmasa ham, «guruh + jins + yosh» sizni aniqlashi mumkinligini endi bilasiz.
+Yakuniy test
+Nazorat savollari
+Shaxsga doir ma’lumot deganda nima tushuniladi?
+Muayyan jismoniy shaxsga taalluqli bo‘lgan yoki uni identifikatsiya qilish imkonini beradigan, elektron, qog‘oz yoki boshqa moddiy shaklda qayd etilgan axborot («Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonun, 2019).
+To‘g‘ridan-to‘g‘ri va bilvosita identifikatorlarni misollar bilan farqlang.
+To‘g‘ridan-to‘g‘ri: F.I.Sh., telefon, pasport, JSHSHIR, yuz surati. Bilvosita (kvazi): yosh, jins, mahalla, fakultet — birgalikda shaxsni aniqlashi mumkin.
+Maxsus toifadagi ma’lumotlarga nimalar kiradi va nega ular alohida himoyalanadi?
+Irqiy yoki milliy kelib chiqish, siyosiy va diniy qarashlar, sog‘liq, intim hayot va boshqalar. Oshkor bo‘lsa kamsitish va jiddiy zarar xavfi yuqori.
+Anonimlik va konfidensiallikning farqi nimada?
+Anonimlikda tadqiqotchi ham respondent kimligini bilmaydi; konfidensiallikda biladi, lekin oshkor qilmaslik majburiyatini oladi.
+Anonimlashtirish va psevdonimlashtirish o‘rtasidagi farq nimada?
+Anonimlashtirishda shaxsni qayta aniqlash imkoniyati yo‘q qilinadi; psevdonimlashtirishda identifikator kod bilan almashtiriladi va alohida kalit orqali qayta bog‘lash mumkin.
+Respondent ma’lumotlarining hayot siklidagi har bir bosqich uchun bittadan xavfsizlik talabini ayting.
+Yig‘ish — minimallashtirish va rozilik; saqlash — identifikatorlarni ajratish, cheklangan kirish, 2FA; qayta ishlash — psevdonim/umumlashtirish; uzatish — faqat nomma-nom yoki agregat; yo‘q qilish — muddat tugagach xavfsiz o‘chirish.
+k-anonimlik nima? k ni qanday oshirish mumkin?
+Har bir yozuv kvazi-identifikatorlar bo‘yicha kamida k−1 ta boshqa yozuvdan farq qilmasligi. Oshirish: umumlashtirish (yosh → guruh, mahalla → tuman), ustunni o‘chirish, kichik guruhlarni birlashtirish.
+Ma’lumot sizishining 4 ta keng tarqalgan sababini ayting.
+Fishing, kuchsiz/takroriy parol, noto‘g‘ri kirish sozlamalari, qurilmaning yo‘qolishi (shuningdek, ijtimoiy muhandislik va ichki xatolar).
+Himoyaning texnik, tashkiliy va jismoniy choralariga misol keltiring.
+Texnik — shifrlash, 2FA; tashkiliy — kirish qoidalari, maxfiylik majburiyati, o‘qitish; jismoniy — anketalarni qulflangan javonda saqlash, qog‘ozni maydalash.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Raqamli xavfsizlik, shaxsiy ma’lumotlar va raqamli gigiyena» (12 soat).
+ Ma’lumotlarni boshqarish rejasi. Variantingizdagi tadqiqot uchun 1 sahifalik reja tuzing: qanday ma’lumot yig‘iladi (minimallashtirish bilan), qayerda va qancha muddat saqlanadi, kim kira oladi, qanday anonimlashtiriladi, qachon yo‘q qilinadi.
+ Anketa auditi. Rejangizga mos 8–10 savollik anketa loyihasida har bir savolni toifalang (identifikator / kvazi / maxsus / shaxsiy emas) va har biri haqiqatan zarurligini asoslang.
+ Raqamli gigiyena. O‘z Google (yoki boshqa asosiy) hisobingizda 2FA ni yoqing va «Xavfsizlik tekshiruvi»dan o‘ting. Hisobotga parol yoki kodlarni emas, faqat bajarilgan qadamlar ro‘yxatini yozing.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Ma’lumotlarni boshqarish rejasi hayot siklining barcha bosqichlarini qamraydi 2 
+ Anketa savollari to‘g‘ri toifalangan, ortiqcha ma’lumot olib tashlangan 1 
+ Anonimlashtirish usuli aniq ko‘rsatilgan (umumlashtirish, psevdonim, k) 1 
+ Raqamli gigiyena qadamlari bajarilgan, hisobotda maxfiy ma’lumot yo‘q 1 
+Xulosa
+ Ta’rif Shaxsga taalluqli yoki uni aniqlashga imkon beruvchi har qanday axborot — shaxsiy ma’lumot.
+ Turlari Identifikator, kvazi-identifikator, maxsus toifa, biometrik — xavf darajasi har xil.
+ Anonim ≠ konfidensial Respondentga va’dani to‘g‘ri so‘z bilan bering.
+ Hayot sikli Yig‘ishdan yo‘q qilishgacha har bosqichda himoya rejalashtiriladi.
+ Ism o‘chirildi ≠ anonim Kvazi-identifikatorlarni umumlashtiring, k ≥ 3 ni tekshiring.
+ Minimal huquq Har kim faqat o‘z vazifasi uchun zarur ma’lumotga kiradi.
+ Odatlar Fishingga «yo‘q», uzun parol-ibora, har joyda 2FA.
+ Ishonch Himoyalangan ma’lumot — haqqoniy javoblar va sifatli tadqiqot garovi.

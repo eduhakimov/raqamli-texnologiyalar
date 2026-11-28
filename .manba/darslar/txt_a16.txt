@@ -1,0 +1,179 @@
+ dashboard va vizual hikoya ga aylantirishni o‘rganasiz: asosiy ko‘rsatkichlarni tanlash, har biriga mos grafik, yagona mantiqiy tuzilma va 30 soniyada aytiladigan xulosa.",
+ "goals": [
+ "tadqiqot savoliga mos 3–5 ta asosiy ko‘rsatkichni (KPI) tanlab, ikkinchi darajali ma’lumotlarni ajrata olasiz",
+ "har bir ko‘rsatkich uchun mos vizual shaklni (ustunli, chiziqli, doiraviy diagramma, jadval, «katta raqam») asoslab tanlay olasiz",
+ "vizual elementlarni yagona dashboard yoki infografika tuzilmasiga (sarlavha → asosiy raqam → dalillar → manba) keltira olasiz",
+ "chalg‘ituvchi grafik belgilarini (kesilgan o‘q, ortiqcha rang, sarlavhasiz diagramma) topib, tuzata olasiz",
+ "chastota va foiz jadvallarini Python yordamida avtomatik tayyorlay olasiz",
+ "natijalarni qisqa, xulosali sarlavhalar bilan 1–3 daqiqalik taqdimotga aylantira olasiz"
+ ],
+ "z": "Kam grafik — ko‘p ma’no",
+ "pyto": "Bugungi qoida: har bir slayd sarlavhasi — bu xulosa . «Platformalar diagrammasi» emas, «Talabalarning deyarli yarmi asosan Telegram’dan foydalanadi». Tinglovchi sarlavhani o‘qib, grafikka qaramasa ham asosiy fikrni tushunishi kerak."
+}
+-->
+ Nega ajoyib tadqiqot zerikarli taqdimot tufayli «o‘lib qoladi»? 
+Tasavvur qiling: guruhingiz 200 talabadan so‘rovnoma oldi, 40 ta savol, 40 ta diagramma. Taqdimotda hammasini ko‘rsatdingiz — 12 daqiqa, 40 ta slayd, kamalakdek ranglar. Natija? Hay’at a’zolari telefoniga qarab o‘tirdi va eng muhim topilmangiz (1-kurs talabalarining yarmidan ko‘pi kuniga 3 soatdan ortiq tarmoqda) e’tibordan chetda qoldi. Vizuallashtirish — «hammasini chizish» emas, eng muhimini ko‘rinadigan qilish .
+Tayanch iboralar
+Nazariy eslatma
+10–12-amaliy mashg‘ulotlarda diagramma yaratishni o‘rgandingiz. Bugun bir pog‘ona yuqoriga ko‘tarilamiz: qaysi grafikni ko‘rsatish va ularni qanday hikoya ga birlashtirish.
+16.1-jadval. Savol → vizual shakl
+ Savolingiz Mos shakl Misol 
+ Kategoriyalarni solishtirish Ustunli (gorizontal yoki vertikal) diagramma, kamayish tartibida Platformalar bo‘yicha foydalanuvchilar 
+ Butunning qismlari (2–5 qism) Doiraviy / halqasimon diagramma yoki 100% ustun Kitob o‘qiydi / o‘qimaydi 
+ Vaqt bo‘yicha o‘zgarish Chiziqli grafik Oylar bo‘yicha kutubxonaga tashriflar 
+ Guruhlarni solishtirish Guruhlangan ustunlar, kross-jadval Kurslar bo‘yicha 3+ soat ulushi 
+ Bitta muhim raqam «Katta raqam» kartasi (KPI card) «37% talaba bo‘sh vaqtida kitob o‘qiydi» 
+ Aniq qiymatlar kerak Jadval Ilovadagi to‘liq chastota jadvali 
+Sotsiologik tadqiqot natijalarini ma’lumotlarni vizuallashtirish vositalari orqali taqdim etish
+Mashg‘ulot davomida bitta tadqiqot ustida ishlaymiz va oxirida bir sahifalik dashboard hamda 3 slaydlik qisqa taqdimot tayyorlaymiz.
+🎯 Ish maqsadi
+Sotsiologik so‘rovnoma natijalaridan asosiy ko‘rsatkichlarni tanlash, ularni mos vizual shakllarda ifodalab yagona mantiqiy tuzilmaga (dashboard/infografika) keltirish va natijalarni qisqa, tushunarli taqdimot ko‘rinishida yetkazish.
+🧰 Vositalar
+ Excel / Google Sheets — jadval, diagramma, oddiy dashboard
+ Looker Studio (Google) — Sheets’ga ulanadigan bepul onlayn dashboard
+ Datawrapper , Flourish — jurnalistlar va tadqiqotchilar ishlatadigan onlayn grafik vositalari
+ Canva — infografika va poster
+ PowerPoint / Google Slides — taqdimot
+Shu sahifadagi simulyatorlar va Python muharriri
+Tadqiqot: «Andijon talabalarining bo‘sh vaqti va ijtimoiy tarmoqlar»
+ Tadqiqot savoli: Ijtimoiy tarmoqlar talabalarning bo‘sh vaqt tuzilmasiga qanday ta’sir qiladi? Onlayn so‘rovnoma, n = 200 talaba (88 yigit, 112 qiz). (O‘quv maqsadidagi tasavvuriy ma’lumotlar.) 
+16.2-jadval. Natijalarning bir qismi
+ Ko‘rsatkich Natija 
+ Kunlik tarmoq vaqti 1 soatdan kam — 18; 1–3 soat — 86; 3–5 soat — 64; 5 soatdan ko‘p — 32 
+ Asosiy platforma Telegram — 92; Instagram — 58; YouTube — 34; TikTok — 16 
+ Kuniga 3 soatdan ortiq tarmoqda (kurslar bo‘yicha) 1-kurs — 56%; 2-kurs — 50%; 3-kurs — 44%; 4-kurs — 38% 
+ Bo‘sh vaqtida kitob o‘qiydi Ha — 74 (37%); Yo‘q — 126 (63%) 
+ Sport bilan shug‘ullanadi haftada 3+ marta — 46; 1–2 marta — 70; shug‘ullanmaydi — 84 
+ O‘rtacha uyqu 6,4 soat 
+ Universitet kutubxonasiga tashriflar (ma’muriy ma’lumot) sentabr — 320; oktabr — 410; noyabr — 380; dekabr — 520 
+ Anketa to‘ldirish o‘rtacha vaqti 7 daqiqa 
+Bajarish tartibi
+Tadqiqot savolini qayta o‘qing
+Har bir ko‘rsatkich uchun so‘rang: «Bu raqam savolga javob beradimi?»
+3–5 ta KPI tanlang
+Qolganlari — kontekst yoki ilova (16.2-mavzu).
+Har biriga shakl tanlang
+16.1-jadval qoidalari bo‘yicha; bir xil turdagi ma’lumot — bir xil uslub (16.3-mavzu).
+Tuzilmaga keltiring
+Sarlavha → asosiy raqam → dalillar → tafsilot → manba. Ranglar yagona palitrada.
+Hikoya qiling
+Xulosali sarlavhalar, 3 slayd, 1–3 daqiqa (16.4-mavzu).
+Hisobot shakli
+Tanlangan 3–5 ta KPI va tanlov sababi (har biri 1 gap)
+Bir sahifalik dashboard yoki infografika (Excel, Looker Studio yoki Canva)
+Har bir grafikda xulosali sarlavha, birlik (%, soni), n va manba
+3 slaydlik taqdimot (yoki 1 daqiqalik video-pitch)
+Chastota/foiz jadvallari ilovada (Python yoki Excel’da hisoblangan)
+Tadqiqot natijalari orasidan vizual taqdim etilishi zarur bo‘lgan asosiy ko‘rsatkichlarni tanlash
+Instagram’da 10 ta rasmli karusel qo‘yasiz — lekin «muqova»ga eng zo‘rini qo‘yasiz. Tadqiqotda ham shunday: barcha natijalar qimmatli, lekin vizual sahnaga faqat savolga eng to‘g‘ridan-to‘g‘ri javob beradiganlari chiqadi.
+16.3-jadval. Ko‘rsatkichni tanlashning 4 mezoni
+ Mezon Savol Misol 
+ Dolzarblik Tadqiqot savoliga bevosita javob beradimi? «Kunlik tarmoq vaqti» — ha; «anketa to‘ldirish vaqti» — yo‘q 
+ Kutilmaganlik Yangi, qiziq narsa ko‘rsatadimi? Kurs oshgan sari tarmoq vaqti kamayishi 
+ Harakatga undash Undan amaliy taklif chiqadimi? Kitob o‘qiydiganlar 37% → kitobxonlik tadbirlari 
+ Ishonchlilik Yetarli n, to‘g‘ri savol, aniq manba bormi? Ma’muriy kutubxona ma’lumoti — boshqa manba, alohida izohlash kerak 
+Namunaviy topshiriq: KPI tanlash
+Savolni bo‘laklang
+«Ta’sir» — vaqt sarfi (qancha?), tuzilma (nimaga?), farqlar (kimda ko‘proq?), oqibat (nima kamayadi?).
+Har bo‘lakka bitta ko‘rsatkich
+Qancha → kunlik vaqt taqsimoti; nimaga → asosiy platforma; kimda → kurslar bo‘yicha 3+ soat; oqibat → kitob o‘qish ulushi.
+Kontekst raqamlari
+n = 200, jins tarkibi — grafik emas, izoh qatorida.
+Chetga chiqaring
+Anketa to‘ldirish vaqti — metodika uchun; kutubxona tashriflari — boshqa manba, ehtiyotkor izoh bilan, ixtiyoriy.
+ Topshiriq 1: Quyidagi 10 ta ko‘rsatkichdan tadqiqot savoliga javob beradigan 4 tasini tanlang. +15 XP 
+🎯 KPI saralagich 0/4 
+ Tekshirish ↺ Qaytadan 
+Jadval, diagramma, grafik va boshqa vizual elementlarni yaratish hamda yagona mantiqiy tuzilmaga keltirish
+Yaxshi dashboard — gazetaning birinchi sahifasiga o‘xshaydi: tepada eng muhim xabar, katta raqamlar, so‘ng dalillar, pastda tafsilotlar va manba. Bir qarashda (5 soniyada) asosiy fikr, chuqurroq qarashda — tafsilot.
+ [svg]
+ 16.1-rasm. Bir sahifalik dashboardning 5 qatlamli tuzilmasi (Z-shaklida o‘qiladi: chapdan o‘ngga, yuqoridan pastga)
+🎨
+Yagona palitra
+1 ta asosiy rang (diqqat uchun) + kulrang (qolganlari). Bir xil kategoriya hamma grafikda bir xil rangda.
+📏
+Bir xil o‘lchov
+Hamma joyda foiz yoki hamma joyda son. O‘qlar 0 dan, yaxlitlash bir xil (1 xona).
+🏷
+To‘g‘ridan-to‘g‘ri yorliq
+Legenda o‘rniga qiymat va nomni ustun yoniga yozing — ko‘z sakramaydi.
+Dashboard konstruktori
+ Topshiriq 4: Har bir ko‘rsatkich uchun vizual shakl tanlang — grafik darhol chiziladi. So‘ng «Baholash»ni bosing. +25 XP 
+Ijtimoiy tarmoqlar talabalarning bo‘sh vaqtini qanday «egallaydi»?
+Manba: onlayn so‘rovnoma, n = 200 (88 yigit, 112 qiz), 2026 · tasavvuriy o‘quv ma’lumoti · kutubxona — ma’muriy ma’lumot
+ Baholash 
+Grafik doktori
+ Topshiriq 5: Bu diagrammada 6 ta «kasallik» bor. Har bir tuzatishni yoqing va grafik qanday «sog‘ayishini» kuzating. Hammasini topganingizda grafik tayyor bo‘ladi. +20 XP 
+ Y o‘qini 0 dan boshlash (hozir 10 dan) 
+ Kamalak ranglar o‘rniga 1 urg‘u rangi + kulrang 
+ Ustunlarni kamayish tartibida saralash 
+ «Diagramma 1» o‘rniga xulosali sarlavha 
+ Ustunlarga qiymat yorlig‘ini qo‘shish 
+ Manba va n ni ko‘rsatish 
+Python: chastota va foiz jadvali avtomatik
+Google Forms’dan eksport qilingan ustun — bu shunchaki javoblar ro‘yxati. Dashboard uchun undan chastota jadvali kerak. Excel’da buni COUNTIF qiladi; Python’da — bir necha qator.
+Tayyor vizual materiallar asosida tadqiqot natijalarini qisqa va tushunarli shaklda taqdim etish
+TikTok’dagi yaxshi video birinchi 3 soniyada «ilib oladi». Ilmiy taqdimot ham shunday: birinchi jumlada eng muhim topilma. Qolgani — dalil va ma’no.
+16.4-jadval. 3 slaydlik «mini-taqdimot» formulasi
+ Slayd Mazmuni Misol 
+ 1. Savol va javob Nima o‘rganildi + eng asosiy topilma (katta raqam) «200 talabadan so‘radik: har ikki talabadan biri kuniga 3 soatdan ko‘proq ijtimoiy tarmoqda.» 
+ 2. Dalillar 2–3 grafik, har biri xulosali sarlavha bilan «1-kursda bu ulush eng yuqori — 56%»; «Telegram — asosiy platforma» 
+ 3. Ma’no va taklif Nima uchun muhim + amaliy taklif + cheklov «Kitob o‘qiydiganlar atigi 37%. Taklif: 1-kurslar uchun “raqamli detoks” klubi. Cheklov: bitta OTM, onlayn tanlov.» 
+ «Va nima?» (So what?) testi 
+Har bir grafikdan keyin o‘zingizdan so‘rang: «Va nima?». Agar javob bera olmasangiz — grafik taqdimotda ortiqcha. «Telegram — 46%» → va nima? → «Demak, talabalarga axborot yetkazishning eng samarali kanali — Telegram; dekanat e’lonlarini u yerda berish kerak».
+Sarlavha ustaxonasi
+ Topshiriq 8: Har bir grafik uchun eng yaxshi sarlavhani tanlang. +15 XP 
+🖋 Sarlavha ustaxonasi 
+ Keyingisi → 
+ Taqdimot gigiyenasi 
+Bir slayd — bitta fikr. Matn — sarlavha + 1–2 qator, qolganini og‘zaki ayting. Shrift — kamida 24 pt. Grafiklar Excel’dan rasm emas, iloji bo‘lsa vektor yoki yuqori sifatda. Har bir grafik ostida: manba, n, sana. Oxirgi slayd — «Savollar?» emas, asosiy xulosa va taklif .
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘risi 
+ Hamma savol bo‘yicha diagramma Asosiy topilma «cho‘kib» ketadi 3–5 KPI; qolgani ilovada 
+ «Diagramma 1», «2-savol» sarlavhalari Tomoshabin xulosani o‘zi izlaydi Xulosali sarlavha: fikr + raqam 
+ Ustunli diagrammada o‘q 0 dan emas Farqlar bo‘rttiriladi — manipulyatsiya O‘qni 0 dan boshlash 
+ Ko‘p tanlovli savol — doiraviy diagrammada Foizlar yig‘indisi 100% dan oshadi Ustunlar + «bir nechta javob» izohi 
+ Har grafikda har xil ranglar Rang ma’nosi chalkashadi Yagona palitra, 1 urg‘u rangi 
+ n va manba yozilmagan Natijaga ishonch pasayadi Har grafik ostida manba, n, sana 
+ Kichik guruhdan katta xulosa «Talabalar kitob o‘qimaydi» kabi noto‘g‘ri umumlashtirish Aniq ulush va cheklovni aytish 
+Boss level
+Boss level: kross-jadval — kurslar bo‘yicha kitobxonlik
+Dashboardning eng kuchli grafigi — guruhlarni solishtirish. Dastur har bir javobni kurs;javob ko‘rinishida oladi (javob: ha yoki yo‘q ) va har bir kurs uchun «ha» ulushini hisoblaydi. +50 XP 
+ Kiritish: n, keyin n qator kurs;javob (kurs — butun son). Chiqarish: kurslar o‘sish tartibida: K-kurs: ha/jami (p%) , p — 1 xona; so‘ng Eng yuqori: K-kurs (teng bo‘lsa — kichik kurs); oxirida Farq: d p.p. — eng yuqori va eng past ulush farqi, 1 xona aniqlikda.
+Mustahkamlash
+Nazorat savollari
+Asosiy ko‘rsatkich (KPI) nima va uni qanday tanlaysiz?
+Tadqiqot savoliga bevosita javob beradigan eng muhim raqam. Mezonlar: dolzarblik, kutilmaganlik, harakatga undash, ishonchlilik.
+Dashboard va infografikaning farqi nimada?
+Dashboard — ko‘pincha interaktiv, yangilanadigan ko‘rsatkichlar paneli (Looker Studio, Excel); infografika — statik, hikoya qiluvchi bir sahifalik vizual material (Canva).
+Bir sahifalik dashboard qanday tuzilmaga ega?
+Xulosali sarlavha → katta raqamlar (KPI kartalari) → asosiy va solishtirma grafiklar → tafsilot → manba, n, sana.
+Qachon doiraviy diagramma ishlatilmaydi?
+Qismlar ko‘p bo‘lsa (5 dan ortiq), qismlar butunni tashkil etmasa (ko‘p tanlovli savol, turli guruhlar ulushi) yoki vaqt bo‘yicha o‘zgarish ko‘rsatilsa.
+Kesilgan o‘q nima uchun manipulyativ?
+Ustun uzunligi «qiymat − o‘q boshi»ga proporsional bo‘lib qoladi va kichik farqlar ulkan ko‘rinadi.
+Xulosali sarlavha qanday yoziladi?
+Grafik nimani ko‘rsatishini emas, undan chiqadigan asosiy fikrni raqam bilan aytadi; ortiqcha umumlashtirishsiz.
+Yagona vizual uslubning 3 qoidasini ayting.
+Bir xil palitra (bir kategoriya — bir rang), bir xil o‘lchov va yaxlitlash, to‘g‘ridan-to‘g‘ri yorliqlar va bir xil shrift.
+3 slaydlik mini-taqdimot formulasi qanday?
+1) savol va asosiy javob; 2) 2–3 dalil-grafik; 3) ma’no, taklif va cheklov.
+Kross-jadval nima uchun kerak?
+Ikki belgi bo‘yicha taqsimotni ko‘rsatib, guruhlar (kurs, jins, hudud) orasidagi farqlarni solishtirish uchun.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Raqamli ma’lumotlarni qayta ishlash, Big Data va hisoblash sotsiologiyasi» (12 soat). Variantingizdagi ma’lumotlar uchun (o‘zingiz yig‘gan yoki ochiq manbadan — masalan, data.gov.uz ochiq ma’lumotlar portali, stat.uz) 3–5 ta KPI tanlang, Looker Studio, Excel yoki Canva’da bir sahifalik dashboard tuzing va 3 slaydlik taqdimot tayyorlang. Qisqa izohda Big Data davrida bunday dashboardlar qanday kengayishi mumkinligini (avtomatik yangilanish, katta hajmdagi tarmoq ma’lumotlari) yozing.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ KPI to‘g‘ri tanlangan va asoslangan, ma’lumot manbasi aniq 1 
+ Har bir ko‘rsatkich uchun mos vizual shakl; grafiklar halol (o‘q, yig‘indi, n) 2 
+ Yagona mantiqiy tuzilma, xulosali sarlavhalar, yagona palitra 1 
+ 3 slaydlik taqdimot: topilma → dalil → taklif va cheklov 1 
+Xulosa
+ Kam, lekin muhim 3–5 ta KPI sahnaga chiqadi; qolgani — ilovada.
+ Shakl — savoldan Solishtirish — ustun, qism — doira (2–5), vaqt — chiziq, bitta raqam — KPI karta.
+ Tuzilma Sarlavha → katta raqamlar → dalil-grafiklar → manba.
+ Halollik Ustunlarda o‘q 0 dan, n va manba doim ko‘rinadi.
+ Yagona uslub Bir kategoriya — bir rang, 1 urg‘u rangi + kulrang.
+ Xulosali sarlavha Fikr + raqam, ortiqcha umumlashtirishsiz.
+ 3 slayd Topilma → dalil → ma’no va taklif; «Va nima?» testi.
+ Avtomatlashtirish Chastota va kross-jadvallarni Python/Excel tayyorlaydi — siz talqin qilasiz.

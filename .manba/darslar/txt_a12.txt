@@ -1,0 +1,162 @@
+ guruhlash , umumlashtiruvchi jadvallar (svodnaya tablitsa) tuzish, asosiy ko‘rsatkichlarni diagrammalarda ko‘rsatish va raqamlar bilan rasmlarni solishtirib, asosli xulosa chiqarish. Bu darsda yig‘ma jadval simulyatori, Likert shkalasi diagrammasi va «xulosa hakami» bilan ishlaysiz.",
+ "goals": [
+ "tadqiqot savollaridan kelib chiqib so‘rovnoma tahlil rejasini (savol → o‘zgaruvchi → jadval → diagramma) tuza olasiz",
+ "javoblarni kategoriyalarga qayta kodlay olasiz (yosh guruhlari, Likert shkalasini 3 guruhga)",
+ "Excel va Google Sheets’da yig‘ma jadval (PivotTable) yordamida chastota va kross-jadvallar, o‘rtacha qiymatlar jadvalini tuza olasiz",
+ "Likert shkalasidagi javoblarni ikki tomonlama (diverging) yig‘ma diagrammada ko‘rsata olasiz",
+ "vizual va sonli natijalarni solishtirib, asosli, asossiz va ehtiyotkorlik talab qiladigan xulosalarni ajrata olasiz",
+ "kamida 6 ta topshiriqni avtomatik tekshiruv bilan bajara olasiz"
+ ],
+ "z": "Javoblardan xulosagacha",
+ "pyto": "Har bir xulosa yonida uchta savolni so‘rang: Necha kishi? (n), Kimlar orasida? (tanlanma), Bu bog‘liqlikmi yoki sabab? Uchtasiga javob bo‘lsa — xulosa tayyor."
+}
+-->
+ «Talabalarning 80 % i rozi» — bu kuchli natijami? 
+Agar bu 300 talabadan 240 tasi bo‘lsa — ha. Agar 5 talabadan 4 tasi bo‘lsa — bu shunchaki suhbat. Agar savol «Siz ham rozimisiz, to‘g‘rimi?» deb tuzilgan bo‘lsa — bu natija emas, savolning ta’siri. So‘rovnoma tahlili jadval va grafik chizishdan iborat emas: bu raqamlar ortidagi kim, qancha va qanday savollariga javob topish san’ati.
+Tayanch iboralar
+Nazariy eslatma
+12.1-jadval. So‘rovnoma tahlilining asosiy jadvallari
+ Jadval Javob beradigan savol Diagramma 
+ Chastota jadvali (bitta o‘zgaruvchi) «Qancha?», «Qaysi variant ko‘p?» Ustunli / gorizontal / doira 
+ Kross-jadval (ikki o‘zgaruvchi, % guruh bo‘yicha) «Guruhlar farq qiladimi?» Guruhlangan yoki 100 % li yig‘ma ustun 
+ O‘rtachalar jadvali (guruh × miqdoriy o‘zgaruvchi) «Qaysi guruhda ko‘rsatkich yuqori?» Ustunli (o‘rtachalar), quti-mo‘ylov 
+ Likert jadvali (bir nechta fikr × 5 daraja) «Qaysi fikrga ko‘proq rozi?» Ikki tomonlama yig‘ma ustun 
+So‘rovnoma natijalarini jadval va grafiklar orqali tahlil qilish
+Ish maqsadi — «Talabalar va raqamli muhit» o‘quv so‘rovnomasi (60 respondent, shartli ma’lumot) natijalarini guruhlash, umumlashtirish, vizuallashtirish va xulosa chiqarish. Kerak bo‘ladi: Excel yoki Google Sheets, shu sahifadagi simulyatorlar.
+Namunaviy topshiriq 1. Kodlar kitobi va tahlil rejasi
+12.2-jadval. Kodlar kitobi (qisqa)
+ O‘zgaruvchi Savol Javoblar / kodlar Shkala 
+ jins Jinsingiz Ayol, Erkak Nominal 
+ kurs Nechanchi kursda o‘qiysiz? 1, 2, 3, 4 Tartibli 
+ hudud Doimiy yashash joyingiz Shahar, Qishloq Nominal 
+ soat Kuniga necha soat onlayn bo‘lasiz? 1 … 9 (soat) Miqdoriy 
+ platforma Eng ko‘p foydalanadigan platformangiz Telegram, Instagram, YouTube, TikTok Nominal 
+ xalaqit «Ijtimoiy tarmoqlar o‘qishimga xalaqit beradi» 1 — mutlaqo rozi emasman … 5 — to‘liq roziman Tartibli (Likert) 
+12.3-jadval. Tahlil rejasi
+ Tadqiqot savoli O‘zgaruvchilar Jadval Diagramma 
+ T1. Talabalar qaysi platformani ko‘proq tanlaydi? platforma Chastota Gorizontal ustun 
+ T2. Kurs oshgani sari onlayn vaqt o‘zgaradimi? kurs × soat O‘rtachalar Ustunli (kurs tartibida) 
+ T3. Ayol va erkaklar platforma tanlovida farq qiladimi? jins × platforma Kross-jadval, qator % Guruhlangan ustun 
+ T4. Talabalar ijtimoiy tarmoqni o‘qishga xalaqit deb hisoblaydimi? xalaqit (qayta kodlangan) Chastota, guruhlar bo‘yicha Ikki tomonlama yig‘ma ustun 
+So‘rovnoma javoblarini kategoriyalar bo‘yicha guruhlash va umumlashtiruvchi jadvallar yaratish
+Ikki qadam: avval qayta kodlash (javoblarni yiriklashtirish), keyin yig‘ma jadval (avtomatik umumlashtirish).
+Qayta kodlash
+Likert 1–5 → 3 guruh
+1–2 → «Rozi emas», 3 → «Neytral», 4–5 → «Rozi». Excel: =IF(F2<=2;"Rozi emas";IF(F2=3;"Neytral";"Rozi")) 
+Soat → guruh
+≤ 2 → «2 soatgacha», 3–4 → «3–4 soat», ≥ 5 → «5+ soat». Excel: =IF(D2<=2;"2 soatgacha";IF(D2<=4;"3–4 soat";"5+ soat")) 
+ Eslatma 
+Excel’ning o‘zbek/rus mintaqaviy sozlamalarida formulada argumentlar nuqtali vergul ( ; ) bilan, ingliz sozlamalarida vergul ( , ) bilan ajratiladi. Google Sheets ham hisob sozlamasidagi mintaqaga qarab ishlaydi.
+ Diqqat: Python’da yaxlitlash 
+Python’ning round() funksiyasi «.5» ni eng yaqin juft songa yaxlitlaydi (bank yaxlitlashi): round(12.5) = 12 , round(62.5) = 62 . Excel’ning ОКРУГЛ/ROUND esa 13 va 63 beradi. Shuning uchun dasturda va Excel’da natija 1 birlikka farq qilishi mumkin — hisobotda qaysi usul ishlatilganini bilish muhim.
+Yig‘ma jadval (PivotTable): qadamma-qadam
+Ma’lumotni belgilang
+Jadval ichidagi istalgan katakni bosing (sarlavhalar birinchi qatorda, bo‘sh qator yo‘q).
+Yig‘ma jadval qo‘shing
+ Вставка → Сводная таблица (Insert → PivotTable) → «На новый лист».
+Maydonlarni torting
+O‘ng paneldagi maydonlarni Строки (Rows), Столбцы (Columns), Значения (Values), Фильтры (Filters) sohalariga sudrang.
+Hisob turini tanlang
+Values’dagi maydon → Параметры полей значений : Количество (Count), Среднее (Average); «Дополнительные вычисления» → % от суммы по строке .
+Yig‘ma diagramma
+Анализ → Сводная диаграмма (PivotChart) — jadval bilan bog‘langan diagramma.
+Diapazon
+Ma’lumot diapazonini belgilang (masalan, A1:G61 ).
+Insert → Pivot table
+«New sheet» → Create.
+Rows / Columns / Values / Filters
+O‘ngdagi muharrirda «Add» tugmalari orqali maydonlarni qo‘shing.
+Summarize by va Show as
+Values: Summarize by — COUNTA yoki AVERAGE; Show as — «% of row».
+Diagramma
+Yig‘ma jadvalni belgilab, Insert → Chart.
+Mustaqil topshiriqlar: yig‘ma jadval simulyatori
+Quyida 60 respondentlik ma’lumot (shartli). Qatorlar, ustunlar, qiymat va filtrni tanlang — jadval va diagramma darhol yangilanadi. Uchta missiyani bajaring +15 XP har biri 
+🧮 Yig‘ma jadval (PivotTable) simulyatori
+Xom ma’lumotni ko‘rish (60 qator)
+ Qatorlar (Rows) 
+ Ustunlar (Columns) 
+ Qiymatlar (Values) Soni (Count) % qator bo‘yicha % ustun bo‘yicha O‘rtacha soat (Average) 
+ Filtr (Filters) 
+ ✓ Missiyani tekshirish 
+Missiyani tanlang va sozlang.
+Asosiy ko‘rsatkichlarni diagramma va grafiklarda aks ettirish
+Hisobotga hamma jadvalni emas, faqat tadqiqot savollariga javob beradigan asosiy ko‘rsatkichlarni diagramma qilib qo‘yasiz. Odatda 4–6 ta diagramma yetarli.
+Simulyator: Likert diagrammasi
+Likert javoblarini ko‘rsatishning eng qulay usuli — ikki tomonlama yig‘ma ustun : «rozi emas» chapga, «rozi» o‘ngga, neytral markazda. Bir qarashda qaysi fikr qo‘llab-quvvatlanishi va qaysi biri rad etilishi ko‘rinadi. Sozlamalarni o‘zgartirib ko‘ring (raqamlar shartli, n = 120).
+📊 Likert: ikki tomonlama diagramma
+ Ikki tomonlama 
+ Oddiy 100 % yig‘ma 
+ «Rozi» bo‘yicha saralash 
+ Netto-ko‘rsatkichni ko‘rsatish 
+Vizual va sonli natijalarni solishtirish orqali sotsiologik xulosalar shakllantirish
+Diagramma «nima ko‘rinayotgani»ni, jadval esa «aniq qancha ekani»ni aytadi. Xulosa ikkalasi bir-biriga mos kelganda va cheklovlar hisobga olinganda ishonchli bo‘ladi.
+Namunaviy topshiriq 2. Xulosani qurish
+Diagrammadan naqshni ko‘ring
+«1-kursdan 4-kursgacha ustunlar pasaymoqda».
+Jadvaldan raqam bilan tasdiqlang
+«O‘rtacha 5,2 soatdan 3,5 soatgacha» va har bir guruh n ini yozing.
+Farq hajmini baholang
+2 p.p. farq — deyarli farq yo‘q; 20 p.p. — sezilarli. Kichik n bo‘lsa — «taxminiy».
+Tanlanma chegarasi
+«Ushbu so‘rov ishtirokchilari orasida…» — 60 kishi «barcha talabalar» emas.
+Sabab emas, bog‘liqlik
+«Kurs oshgani sari kamayish kuzatiladi; buni o‘quv yuklamasi, ish yoki boshqa omillar bilan izohlash mumkin, ammo tekshirish kerak».
+Mustaqil topshiriq: xulosa hakami
+Quyidagi jadval va unga asoslangan 7 ta xulosa. Har birini Asosli , Ehtiyot kerak yoki Asossiz deb baholang +20 XP 
+⚖️ Xulosa hakami
+ Ko‘rsatkich 1-kurs (n=15) 2-kurs (n=15) 3-kurs (n=15) 4-kurs (n=15) 
+ O‘rtacha onlayn vaqt, soat 5,2 4,6 4,1 3,5 
+ «5+ soat» ulushi, % 47 40 27 20 
+ «Xalaqit beradi» — rozi, % 53 47 40 33 
+ Asosiy platforma — Telegram, % 40 40 47 47 
+Bundan tashqari: ayollarning 37 % i, erkaklarning 13 % i asosiy platforma sifatida Instagram’ni ko‘rsatgan (har birida n = 30). Manba: o‘quv so‘rovnomasi, shartli ma’lumot.
+ ✓ Baholarni tekshirish 
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘risi 
+ Har bir savol uchun avtomatik diagramma (Google Forms «Summary»)ni hisobotga to‘g‘ridan-to‘g‘ri qo‘yish Guruhlar farqi yo‘q, doiralar ko‘p, xulosa yo‘q Tahlil rejasi bo‘yicha kross-jadval va tanlangan diagrammalar 
+ Kross-jadvalda noto‘g‘ri yo‘nalishdagi foiz Boshqa savolga javob olinadi Guruh qatorlarda bo‘lsa — % qator bo‘yicha 
+ Likert uchun faqat o‘rtacha ball Qutblanish yashiriladi Taqsimot + netto-ko‘rsatkich 
+ Kichik guruh (n < 30) foizlarini kuchli xulosaga aylantirish Tasodifiy farq «kashfiyot» bo‘lib qoladi n ni ko‘rsatish, «taxminiy» deb yozish 
+ 60 kishilik so‘rovni «jamiyat fikri» deb umumlashtirish Reprezentativlik buziladi «Ushbu so‘rov ishtirokchilari orasida…» 
+ Yig‘ma jadval yangilanmagan (yangi javoblar qo‘shilgan) Eski natijalar PivotTable → Обновить (Refresh) 
+Boss level
+Boss level: kross-jadval generatori
+Dastur birinchi qatorda javoblar soni n ni, keyin n ta qatorda «guruh javob» juftini o‘qiydi (masalan, Ayol Instagram ). Har bir guruh uchun (alifbo tartibida) bitta qator chiqaring: guruh nomi, n va barcha javob variantlari (alifbo tartibida, shu guruhda uchramagan bo‘lsa ham 0.0%) qator bo‘yicha foizda, 1 xonali kasr bilan, « | » bilan ajratilgan. +50 XP 
+ namuna chiqish Ayol (n=4): Instagram 50.0% | Telegram 50.0% | YouTube 0.0%
+Erkak (n=2): Instagram 0.0% | Telegram 50.0% | YouTube 50.0%
+ Keyingi qadam: xuddi shu jadvalni Google Sheets’da Pivot table bilan tuzing («Show as: % of row») va natijalar mosligini tekshiring.
+Mustahkamlash
+Nazorat savollari
+So‘rovnoma tahlil rejasi nima va u nima uchun kerak?
+Har bir tadqiqot savoli uchun o‘zgaruvchilar, jadval va diagrammani oldindan belgilovchi hujjat; tahlilni tartibli va maqsadli qiladi, keraksiz jadvallardan saqlaydi.
+Kodlar kitobida nimalar ko‘rsatiladi?
+O‘zgaruvchi nomi, savol matni, javob variantlari va kodlari, o‘lchov shkalasi.
+Qayta kodlash nima? Misol keltiring.
+Javoblarni yiriklashtirilgan toifalarga o‘tkazish: aniq yosh → yosh guruhi; Likert 1–5 → «rozi emas / neytral / rozi».
+Yig‘ma jadval (PivotTable) qanday maydonlardan iborat?
+Qatorlar (Rows), ustunlar (Columns), qiymatlar (Values — soni, o‘rtacha, foiz) va filtrlar (Filters).
+Likert javoblari qanday vizuallashtiriladi?
+Ikki tomonlama yig‘ma ustun: «rozi emas» chapga, «rozi» o‘ngga, neytral markazda; qo‘shimcha ravishda netto-ko‘rsatkich.
+Faqat o‘rtacha ballga tayanish nima uchun xavfli?
+O‘rtacha qutblanishni yashiradi: yarmi 1, yarmi 5 bo‘lsa ham o‘rtacha 3 chiqadi.
+Asosli xulosaning belgilari qanday?
+Vizual va sonli natija mos; farq hajmi yetarli; guruhlar n i ko‘rsatilgan; tanlanma chegarasi aniq; sabab emas, bog‘liqlik haqida gapiriladi.
+Kichik guruhlar natijalarini qanday izohlash kerak?
+n ni ko‘rsatish, foiz bilan birga mutlaq sonni berish va «taxminiy», «tendensiya kuzatiladi» kabi ehtiyotkor iboralardan foydalanish.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Raqamli sotsiologik tadqiqot metodlari va onlayn ma’lumot yig‘ish» (12 soat). Variantingiz bo‘yicha 6–8 savolli Google Forms so‘rovnomasi o‘tkazing (kamida 30 respondent) yoki o‘qituvchi bergan tayyor ma’lumotdan foydalaning. Tahlil rejasi, kodlar kitobi, kamida 3 ta yig‘ma jadval (chastota, kross-jadval, o‘rtachalar yoki Likert) va 3 ta diagramma tayyorlang, 5–7 gaplik xulosa yozing. Google Sheets havolasini Discord’dagi dars postiga yuboring.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Tahlil rejasi va kodlar kitobi tuzilgan, qayta kodlash to‘g‘ri 1 
+ 3 ta yig‘ma jadval to‘g‘ri (foiz yo‘nalishi, n ko‘rsatilgan) 2 
+ 3 ta diagramma mos turda va to‘g‘ri rasmiylashtirilgan 1 
+ Xulosa asosli: raqam bilan, tanlanma chegarasi va cheklovlar bilan 1 
+Xulosa
+ Reja birinchi Savol → o‘zgaruvchi → jadval → diagramma.
+ Kodlar kitobi Har bir o‘zgaruvchi, javob va shkala hujjatlashtiriladi.
+ Qayta kodlash Likert 1–2 / 3 / 4–5; soat → guruhlar.
+ PivotTable Rows, Columns, Values (soni, %, o‘rtacha), Filters.
+ Likert Ikki tomonlama yig‘ma ustun + netto; o‘rtachaga aldanmang.
+ Raqam + rasm Vizual va sonli natija mos bo‘lishi kerak.
+ Ehtiyotkor xulosa n, tanlanma chegarasi, bog‘liqlik ≠ sabab.

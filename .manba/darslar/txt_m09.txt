@@ -1,0 +1,212 @@
+ statistik dasturlarga o‘tadi. Bu darsda SPSS, PSPP, Jamovi, JASP, R va Python kabi vositalarning imkoniyatlarini, ma’lumotni dasturga kiritish va o‘zgaruvchilarni belgilashni, eng muhimi — dastur chiqargan natija jadvallarini o‘qish va xulosaga aylantirish ni o‘rganasiz.",
+ "goals": [
+ "sotsiologik ma’lumotlarni qayta ishlashga mo‘ljallangan statistik dasturlarning vazifalari, afzalliklari va cheklovlarini taqqoslay olasiz",
+ "vazifa va sharoitga qarab mos statistik dasturni tanlay olasiz",
+ "kodlash kitobi asosida o‘zgaruvchilarni belgilay olasiz: nomi, turi, yorlig‘i, qiymat yorliqlari, yo‘q qiymatlar, o‘lchov shkalasi",
+ "ma’lumotni kiritish yoki import qilishdan natijagacha bo‘lgan tahlil jarayonini tashkil eta olasiz",
+ "chastotalar, tavsifiy statistika va kesishma jadval chiqishlarini o‘qiy olasiz",
+ "p-qiymat va bog‘liqlik kuchini to‘g‘ri talqin qilib, tadqiqot xulosasini shakllantira olasiz"
+ ],
+ "z": "Dastur hisoblaydi — sotsiolog o‘ylaydi",
+ "pyto": "Statistik dastur — juda kuchli kalkulyator, lekin u savol bermaydi. «Bu o‘zgaruvchi qaysi shkalada?», «99 — bu yosh emas, javobsizlik-ku!» — bularni faqat siz bilasiz. Shuning uchun bugun ko‘proq sozlash va o‘qish ni mashq qilamiz."
+}
+-->
+ 99 yoshli respondentlar qayerdan paydo bo‘ldi? 
+Talaba sotsiolog 600 anketani dasturga kiritdi va «o‘rtacha yosh — 31,4» degan natija oldi. Lekin so‘rov faqat talabalar orasida o‘tkazilgan edi! Sabab oddiy: anketada «yoshingizni aytishni xohlamasangiz, 99 yozing» degan kod bor edi va dasturga buni «yo‘q qiymat» deb aytish unutilgan. Dastur 99 ni haqiqiy yosh deb hisobladi. Statistik dastur aqlli, lekin siz unga nimani bergan bo‘lsangiz, o‘shani hisoblaydi . Bugun dasturga «to‘g‘ri gapirish»ni o‘rganamiz.
+Tayanch iboralar
+Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.
+Sotsiologik ma’lumotlarni qayta ishlashga mo‘ljallangan statistik dasturiy vositalarning vazifalari va imkoniyatlari
+Elektron jadval — «universal pichoq»: hamma ishni qila oladi, lekin murakkab statistik tahlilga mo‘ljallanmagan. Statistik dasturlar esa aynan shu ish uchun yaratilgan: ular o‘zgaruvchilarning metama’lumotlarini saqlaydi, yuzlab testlarni bir necha bosishda bajaradi va natijani standart jadvallarda chiqaradi.
+Statistik dasturlarning asosiy vazifalari
+🗂
+Ma’lumotlarni boshqarish
+Import (CSV, Excel, Google Forms eksporti), o‘zgaruvchilarni belgilash, qayta kodlash, yangi o‘zgaruvchi hisoblash, holatlarni tanlash, fayllarni birlashtirish.
+📊
+Tavsifiy statistika
+Chastotalar, foizlar, o‘rtacha, mediana, SD, kesishma jadvallar, grafiklar — bir necha bosishda.
+🔬
+Analitik statistika
+Xi-kvadrat, t-test, dispersion tahlil (ANOVA), korrelyatsiya, regressiya, omilli tahlil, shkala ishonchliligi (Kronbax alfasi).
+Eng ko‘p ishlatiladigan dasturlar
+9.1-jadval. Sotsiologik tadqiqotlar uchun statistik dasturiy vositalar
+ Dastur Litsenziya Ishlash usuli Kuchli tomoni Cheklovi 
+ IBM SPSS Statistics pullik (obuna) menyu + sintaksis ijtimoiy fanlarda «standart», ko‘p darslik va qo‘llanmalar narxi yuqori 
+ PSPP bepul (GNU GPL) menyu + SPSS’ga o‘xshash sintaksis SPSS o‘rniga o‘quv maqsadida, .sav fayllarni ochadi murakkab usullar kamroq 
+ Jamovi bepul, ochiq kodli menyu, natijalar jonli yangilanadi zamonaviy, o‘rganish oson, R asosida juda katta ma’lumotda sekinroq 
+ JASP bepul, ochiq kodli menyu klassik va Bayes statistikasi, chiroyli jadvallar ma’lumotni tahrirlash imkoniyati cheklangan 
+ R (+ RStudio) bepul kod (skript) imkoniyatlari deyarli cheksiz, minglab paketlar, grafika dasturlashni o‘rganish talab etiladi 
+ Python (pandas, statsmodels) bepul kod katta ma’lumot, ijtimoiy tarmoq matnlari, avtomatlashtirish dasturlash talab etiladi 
+ Stata , SAS pullik buyruq + menyu ekonometrika, katta davlat statistikasi narx, o‘rganish murakkabligi 
+ Excel / Google Sheets keng tarqalgan formula kichik ma’lumot, tez hisob, diagramma testlar va metama’lumot cheklangan 
+ Bilasizmi? 
+SPSS nomi dastlab «Statistical Package for the Social Sciences» — ijtimoiy fanlar uchun statistik paket degan ma’noni anglatgan. Dastur 1968-yilda Stenford universiteti tadqiqotchilari tomonidan yaratilgan va 2009-yildan IBM kompaniyasiga tegishli. Ya’ni u boshidanoq aynan sotsiologlar uchun o‘ylab topilgan.
+Qaysi dasturni tanlash kerak?
+To‘g‘ri tanlov uchta savolga bog‘liq: byudjet , kod yozishga tayyorlik va vazifa turi . Quyidagi «maslahatchi»ga javob bering.
+🧭 Dastur tanlash maslahatchisi
+ 1. Litsenziya uchun pul to‘lash imkoni bormi? Yo‘q, faqat bepul Ha (yoki tashkilotda bor) 
+ 2. Kod (skript) yozishga tayyormisiz? Yo‘q, menyu bilan ishlayman Ha, o‘rganaman 
+ 3. Asosiy vazifa? Anketa so‘rovi (bir necha yuz–ming respondent) Ijtimoiy tarmoq matnlari / juda katta ma’lumot Tez hisob, kichik jadval 
+Savollarga javob bering — tavsiya shu yerda chiqadi.
+Ma’lumotlarni dasturga kiritish, o‘zgaruvchilarni belgilash va statistik tahlil jarayonini tashkil etish
+Statistik dasturda ma’lumot ikki qavatdan iborat: qiymatlarning o‘zi (Data View) va ular haqidagi ma’lumot — metama’lumot (Variable View). Ikkinchi qavat to‘g‘ri to‘ldirilmasa, birinchisidan to‘g‘ri xulosa chiqmaydi.
+Ishni kodlash kitobidan boshlang
+ Kodlash kitobi (codebook) — har bir savol qaysi o‘zgaruvchiga aylanishi, qanday kodlanishi va yo‘q javoblar qanday belgilanishini ko‘rsatuvchi hujjat. U anketa tayyorlanayotgan paytda tuziladi (4–5-ma’ruzalar) va tahlil davomida «xarita» vazifasini bajaradi.
+9.2-jadval. Kodlash kitobidan parcha
+ Savol O‘zgaruvchi nomi Qiymatlar (kodlar) Yo‘q qiymat Shkala 
+ Jinsingiz? jins 1 = Erkak, 2 = Ayol — Nominal 
+ Yoshingiz? yosh to‘liq yillar 99 = aytishni xohlamadi Scale (miqdoriy) 
+ Ma’lumotingiz? malumot 1 = o‘rta, 2 = o‘rta maxsus, 3 = oliy 9 = javob yo‘q Ordinal 
+ Hayotingizdan qoniqasizmi? qoniqish 1 = umuman yo‘q … 5 = to‘liq 8 = bilmayman, 9 = javob yo‘q Ordinal 
+O‘zgaruvchi xossalari (Variable View ustunlari)
+9.3-jadval. SPSS/PSPP’da o‘zgaruvchi xossalari
+ Xossa Ma’nosi Qoida / misol 
+ Name qisqa nom harf bilan boshlanadi, bo‘sh joysiz: q5_qoniqish 
+ Type turi Numeric (son), String (matn), Date (sana). Kategoriyalarni ham son kod bilan saqlash qulay 
+ Label to‘liq nom «Hayotdan qoniqish darajasi» — chiqish jadvallarida shu ko‘rinadi 
+ Values qiymat yorliqlari 1 = «Erkak», 2 = «Ayol» 
+ Missing yo‘q qiymatlar 98, 99 — hisob-kitobdan chiqariladi 
+ Measure o‘lchov shkalasi Nominal / Ordinal / Scale — dastur qaysi tahlilni taklif qilishini belgilaydi 
+Quyida PSPP/SPSS uslubidagi mini-dastur. 1-qadam: Variable View’da har bir o‘zgaruvchi uchun to‘g‘ri Measure ni tanlang va «Tekshirish» ni bosing. 2-qadam: daromad uchun yo‘q qiymat 99 ni belgilang va «Analyze ▸ Descriptives» natijasi qanday o‘zgarishini kuzating. 3-qadam: Data View’da «Value Labels» tugmasini bosib, kodlar yorliqqa aylanishini ko‘ring.
+🧪 Mini-PSPP: «Mahalla aholisining turmush darajasi» (8 respondent)
+ 📁 mahalla.sav 🏷 Value Labels ✔ Measure’ni tekshirish Analyze ▸ Descriptives (daromad) 
+ Data View Variable View 
+Output (natijalar oynasi)
+Hali tahlil bajarilmadi.
+Ma’lumotni kiritish yoki import qilish
+9.4-jadval. Ma’lumotni statistik dasturga olib kirish usullari
+ Manba Usul Nimaga e’tibor berish kerak 
+ Qog‘oz anketalar Data View’ga qo‘lda kiritish ikki kishi kiritib solishtirish (ikki marta kiritish), kodlash kitobiga qat’iy amal qilish 
+ Google Forms (3-amaliyot) CSV/XLSX eksport → File ▸ Import Data savol matnlari ustun nomiga aylanadi — qisqa nomlar bering; matnli javoblarni kodlang 
+ Excel jadvali File ▸ Import Data ▸ Excel birinchi qator — o‘zgaruvchi nomlari; birlashtirilgan kataklar, bo‘sh sarlavhalar bo‘lmasin 
+ Boshqa dastur fayli .sav , .dta , .csv ochish kodirovka (UTF-8) — o‘zbek harflari «buzilmasligi» uchun 
+Tahlil jarayonini tashkil etish
+Kodlash kitobi va bo‘sh fayl
+O‘zgaruvchilarni Variable View’da oldindan yaratib, yorliq va shkalalarni belgilang.
+Kiritish / import
+Ma’lumotni kiriting yoki import qiling; asl faylni o‘zgartirmasdan saqlang ( xom_2026.sav ).
+Tozalash
+Har bir o‘zgaruvchi bo‘yicha Frequencies: mumkin bo‘lmagan qiymatlar (yosh 190), noto‘g‘ri kodlar (qoniqish 7) bormi? Yo‘q qiymatlarni belgilang.
+Qayta kodlash va hisoblash
+Transform ▸ Recode (yosh → yosh guruhi), Transform ▸ Compute (indeks, yig‘indi ball).
+Tahlil
+Analyze ▸ Descriptive Statistics (Frequencies, Descriptives, Crosstabs), Compare Means, Correlate…
+Sintaksis va hujjatlashtirish
+Har bir menyu oynasida «Paste» tugmasi buyruqni sintaksis oynasiga yozadi — uni saqlang. Natijalar (Output) faylini ham saqlang.
+ SPSS / PSPP sintaksisi * Yo‘q qiymatlar va yorliqlar. 
+ MISSING VALUES yosh daromad ( 99 ).
+ VALUE LABELS jins 1 'Erkak' 2 'Ayol' .
+ * Yosh guruhlari. 
+ RECODE yosh ( 14 thru 30 = 1 ) ( 31 thru 59 = 2 ) ( 60 thru HI = 3 ) INTO yosh_guruh.
+ * Tavsifiy tahlil. 
+ FREQUENCIES VARIABLES=jins hudud qoniqish.
+ DESCRIPTIVES VARIABLES=yosh daromad /STATISTICS=MEAN STDDEV MIN MAX.
+ CROSSTABS /TABLES=hudud BY qoniqish /CELLS=COUNT ROW /STATISTICS=CHISQ.
+Python — bepul «statistik laboratoriya»
+Statistik dastur o‘rnatilmagan bo‘lsa ham, xuddi shu hisoblarni Python’da bajarish mumkin. Quyidagi kod CSV ko‘rinishidagi ma’lumotni o‘qiydi, 99 ni yo‘q qiymat sifatida chiqaradi, chastotalar va tavsifiy statistikani hisoblaydi. ▶ tugmasini bosing (birinchi marta Python yuklanishi bir necha soniya oladi), keyin MISSING qiymatini None ga o‘zgartirib natijani solishtiring.
+ Professional usul 
+Haqiqiy loyihalarda Python’da pandas kutubxonasi ishlatiladi: df = pd.read_csv("anketa.csv", na_values=[99]) , df["jins"].value_counts(normalize=True) , pd.crosstab(df.hudud, df.qoniqish) — SPSS’dagi Frequencies va Crosstabs’ning bir qatorli muqobillari. Bu haqda 9-amaliyotda.
+Statistik dasturlar yordamida olingan natijalarni talqin qilish va tadqiqot xulosalarini shakllantirish
+Statistik dastur natijani Output oynasida standart jadvallar ko‘rinishida beradi. Ularda o‘nlab son bor, lekin xulosa uchun faqat bir nechtasi kerak. Muhimi — qaysi son nima deyayotganini bilish.
+Chastotalar jadvali (Frequencies)
+9.5-jadval. «Asosiy yangilik manbai» — dastur chiqishi (n = 200)
+ Frequency Percent Valid Percent Cumulative Percent 
+ Telegram 96 48,0 50,5 50,5 
+ Instagram 44 22,0 23,2 73,7 
+ Televizor 32 16,0 16,8 90,5 
+ Boshqa 18 9,0 9,5 100,0 
+ Total (valid) 190 95,0 100,0 
+ Missing (99) 10 5,0 
+ Total 200 100,0 
+ Qanday o‘qiladi: hisobotda odatda Valid Percent keltiriladi: «Javob berganlarning yarmi (50,5%) yangiliklarni asosan Telegram’dan oladi». Javobsizlar ulushi (5%) alohida aytiladi. Cumulative Percent bu yerda nominal savol bo‘lgani uchun ishlatilmaydi.
+Kesishma jadval va xi-kvadrat testi
+«Shahar va qishloq yoshlari onlayn xarid qilish bo‘yicha farq qiladimi?» — bu savolga kesishma jadval (Crosstabs) javob beradi. Quyidagi chiqishdagi kataklarni bosing — har biri nimani anglatishi pastda tushuntiriladi.
+hudud * onlayn_xarid Crosstabulation
+ Ha Yo‘q Total 
+ Shahar Count 78 42 120 
+ % within hudud 65,0% 35,0% 100,0% 
+ Qishloq Count 38 42 80 
+ % within hudud 47,5% 52,5% 100,0% 
+ Total Count 116 84 200 
+ % within hudud 58,0% 42,0% 100,0% 
+Chi-Square Tests
+ Value df Asymp. Sig. (2-sided) 
+ Pearson Chi-Square 6,034 1 ,014 
+ N of Valid Cases 200 
+Symmetric Measures
+ Value Approx. Sig. 
+ Cramer’s V ,174 ,014 
+Kataklardan birini bosing.
+Natijadan xulosaga: shablon
+Dastur chiqishini hisobot matniga aylantirishda quyidagi tartibga amal qiling: (1) savol → (2) asosiy foizlar/o‘rtachalar → (3) test natijasi → (4) kuchi → (5) sotsiologik ma’no va cheklovlar .
+ Namuna xulosa 
+«Shaharda yashovchi respondentlarning 65,0 foizi, qishloqda yashovchilarning esa 47,5 foizi onlayn xarid qilishini bildirgan (n = 200). Farq statistik ahamiyatli: χ²(1, N = 200) = 6,03; p = 0,014, biroq bog‘liqlik kuchsiz (Kramer V = 0,17). Bu shahar va qishloq o‘rtasidagi raqamli infratuzilma va yetkazib berish xizmatlari darajasidagi tafovut bilan izohlanishi mumkin; sababni aniqlash uchun daromad va internet sifati kabi omillarni ham hisobga olish lozim.»
+9.6-jadval. Boshqa ko‘p uchraydigan chiqishlar va ularning asosiy ko‘rsatkichlari
+ Tahlil Qachon Nimaga qarash kerak 
+ Descriptives miqdoriy o‘zgaruvchi tavsifi N, Mean, Std. Deviation, Min, Max 
+ Independent-Samples T Test ikki guruh o‘rtachasini solishtirish (erkak/ayol daromadi) guruh o‘rtachalari, Sig. (2-tailed) 
+ One-Way ANOVA uch va undan ko‘p guruh o‘rtachasi (ma’lumot darajasi bo‘yicha daromad) F, Sig. 
+ Correlations ikki miqdoriy o‘zgaruvchi bog‘liqligi (yosh va ijtimoiy tarmoq soati) Pearson r (−1…+1), Sig., N 
+ Reliability (Cronbach’s α) bir nechta savoldan iborat shkalaning ichki izchilligi α ≥ 0,7 — odatda qoniqarli 
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘risi 
+ Yo‘q qiymat (99) belgilanmagan o‘rtacha yosh 31 ga «sakraydi» Variable View ▸ Missing 
+ Kategoriyalar matn (String) sifatida kiritilgan: «ayol», «Ayol», «AYOL» dastur ularni 3 xil guruh deb biladi son kod + qiymat yorlig‘i 
+ Barcha o‘zgaruvchilar Scale qoldirilgan jins va hudud uchun «o‘rtacha» chiqariladi, mos testlar taklif qilinmaydi Measure’ni to‘g‘ri belgilash 
+ Asl faylni ustidan qayta kodlash xom ma’lumot yo‘qoladi RECODE … INTO yangi o‘zgaruvchi 
+ p < 0,05 ni «kuchli bog‘liqlik» deb talqin qilish katta tanlanmada juda kuchsiz farq ham «ahamiyatli» chiqadi bog‘liqlik kuchini (V, r) ham keltirish 
+ Chiqishdan son ko‘chirishda kontekstni tashlab yuborish «48%» — foizmi, valid foizmi? N va qaysi foiz ekanini yozish 
+Mustahkamlash
+// 1 DAQIQADA ESLAB QOLING
+Statistik dasturlar: SPSS (pullik), PSPP, Jamovi, JASP (bepul, menyu), R va Python (bepul, kod).
+Ikki oyna: Data View (qiymatlar) va Variable View (Name, Type, Label, Values, Missing, Measure).
+Kategoriyalar — son kod + qiymat yorlig‘i; javobsizlik — Missing (98, 99).
+Jarayon: kodlash kitobi → kiritish/import → tozalash → qayta kodlash → tahlil → sintaksis saqlash.
+Kesishma jadvalda mustaqil o‘zgaruvchi bo‘yicha foizlang; χ² — tasodifmi?, Kramer V — qanchalik kuchli?
+p < 0,05 — statistik ahamiyatli, lekin «kuchli» yoki «sabab» degani emas.
+ 🏛 Ijtimoiy tadqiqot markazlari Respublika miqyosidagi jamoatchilik fikri so‘rovlari minglab respondent bilan o‘tkaziladi — bunday hajmni statistik dasturlarsiz qayta ishlab bo‘lmaydi.
+ 🎓 Bitiruv ishi Sotsiologiya bakalavriatining bitiruv ishida 150–300 anketa va kesishma jadvallar — SPSS/PSPP/Jamovi bilan bir kunlik ish.
+ 📱 Kompaniyalar Telekom va bank kompaniyalari mijozlar so‘rovlarini Python/R da avtomatik qayta ishlaydi: har hafta yangi hisobot bir tugma bilan.
+Yakuniy test
+Nazorat savollari
+Statistik dasturlarning elektron jadvaldan asosiy farqlari nimada?
+Ular o‘zgaruvchilarning metama’lumotlarini (yorliqlar, shkalalar, yo‘q qiymatlar) saqlaydi, statistik testlarni standart tarzda bajaradi, sintaksis orqali takrorlanuvchanlikni ta’minlaydi va katta hajmli ma’lumot bilan ishlashga mo‘ljallangan.
+Sotsiologiyada ishlatiladigan 5 ta statistik dasturni ayting va farqlang.
+SPSS (pullik, menyu+sintaksis), PSPP (bepul, SPSS’ga o‘xshash), Jamovi va JASP (bepul, zamonaviy menyuli), R va Python (bepul, kod asosida, eng keng imkoniyat).
+Kodlash kitobi nima va u nima uchun kerak?
+Savollar, o‘zgaruvchi nomlari, kodlar, yo‘q qiymatlar va shkalalar ro‘yxati. U kiritish, tahlil va talqinda yagona «xarita» vazifasini bajaradi.
+Variable View’dagi asosiy xossalarni tushuntiring.
+Name, Type, Label, Values, Missing, Measure (va boshqalar: Width, Decimals, Role).
+Nima uchun kategoriyalar son kodlar bilan saqlanadi?
+Yozuvdagi farqlar (ayol/Ayol) xatosi bo‘lmaydi, kiritish tez, tahlil va saralash qulay; ma’no qiymat yorliqlarida saqlanadi.
+Statistik tahlil jarayoni dasturda qanday tashkil etiladi?
+Kodlash kitobi → o‘zgaruvchilarni yaratish → kiritish/import → tozalash va yo‘q qiymatlar → qayta kodlash/hisoblash → tahlil → sintaksis va natijalarni saqlash.
+Frequencies jadvalidagi Percent va Valid Percent farqi?
+Percent — barcha holatlarga, Valid Percent — faqat haqiqiy javob berganlarga nisbatan.
+Kesishma jadvalda qaysi foizlarni solishtirish kerak?
+Mustaqil o‘zgaruvchi (masalan, hudud) bo‘yicha hisoblangan foizlarni: har bir guruh ichidagi taqsimotni.
+p-qiymat va Kramer V ni qanday talqin qilasiz?
+p < 0,05 — bog‘liqlik tasodif emas (statistik ahamiyatli); Kramer V — bog‘liqlik kuchi (0,1–0,3 kuchsiz, 0,3–0,5 o‘rtacha, 0,5 dan yuqori kuchli deb qaraladi).
+Dastur chiqishidan tadqiqot xulosasini qanday shakllantirasiz?
+Savol → asosiy foiz/o‘rtachalar → test natijasi (χ², df, N, p) → bog‘liqlik kuchi → sotsiologik ma’no, mumkin bo‘lgan izohlar va cheklovlar.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Raqamli ma’lumotlarni qayta ishlash, Big Data va hisoblash sotsiologiyasi» (12 soat). Bu darsga oid qismi — statistik dasturlar va hisoblash sotsiologiyasi vositalari (R, Python) bilan tanishish.
+Kompyuteringizga PSPP yoki Jamovi’ni (ikkalasi ham bepul) o‘rnating. O‘rnatish va birinchi ishga tushirish ekran rasmlarini saqlang.
+Variantingiz bo‘yicha kamida 15 holat va 5 o‘zgaruvchidan iborat ma’lumotni kiriting; Variable View’ni to‘liq to‘ldiring (yorliqlar, qiymat yorliqlari, yo‘q qiymatlar, shkalalar).
+Frequencies, Descriptives va bitta Crosstabs tahlilini bajaring, chiqish jadvallarini saqlang.
+Natijalar asosida «Natijadan xulosaga» shabloni bo‘yicha 5–7 gaplik xulosa yozing. Qo‘shimcha: «Hisoblash sotsiologiyasi» (computational social science) nima ekanini va u qanday ma’lumotlar bilan ishlashini 1 sahifada yoritib bering.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Dastur o‘rnatilgan, ma’lumot kiritilgan (≥ 15 × 5) 1 
+ Variable View to‘liq va to‘g‘ri (yorliqlar, Missing, Measure) 1 
+ Frequencies, Descriptives, Crosstabs bajarilgan, chiqishlar saqlangan 1 
+ Xulosa shablon bo‘yicha, p va bog‘liqlik kuchi to‘g‘ri talqin qilingan 1 
+ Hisoblash sotsiologiyasi haqidagi matn mustaqil va asosli 1 
+Xulosa
+ Vosita tanlash SPSS — standart; PSPP, Jamovi, JASP — bepul menyuli; R, Python — kod, katta ma’lumot.
+ Ikki qavat Data View — qiymatlar, Variable View — metama’lumot.
+ Kod + yorliq Kategoriyalar son bilan, ma’nosi Values’da.
+ Missing 98/99 belgilanmasa, o‘rtacha «yolg‘on gapiradi».
+ Measure Nominal / Ordinal / Scale — to‘g‘ri tahlil kaliti.
+ Jarayon Kodlash kitobi → import → tozalash → recode → tahlil → sintaksis.
+ Chiqishni o‘qish Valid Percent, satr foizlari, χ², p, Kramer V.
+ Xulosa Savol → raqam → test → kuch → sotsiologik ma’no va cheklov.

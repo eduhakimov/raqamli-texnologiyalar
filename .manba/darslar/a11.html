@@ -1,0 +1,447 @@
+<!--meta
+{
+  "lead": "Aholi qanday o‘zgarmoqda: yoshlar ko‘paymoqdami yoki keksalar? Shahar va qishloq o‘rtasidagi farq qisqarmoqdami? Qaysi hududda vaziyat boshqacha? Bu savollarga sotsiolog <b>demografik va ijtimoiy statistika</b>ni vizuallashtirib javob beradi. Bugun aholi ko‘rsatkichlarini tanlash va nisbiy ko‘rsatkichlarga aylantirishni, <b>yosh-jins piramidasi</b> va <b>hududiy kartogramma</b> qurishni hamda guruhlar o‘rtasidagi farq va tendensiyalarni aniqlashni simulyatorlarda mashq qilasiz.",
+  "goals": [
+    "aholi va ijtimoiy guruhlarga oid ma’lumot manbalarini (Statistika agentligi, ochiq ma’lumotlar portali, xalqaro bazalar) ajrata olasiz",
+    "mutlaq ko‘rsatkichlarni nisbiy ko‘rsatkichlarga (ulush, 1000 kishiga, o‘sish sur’ati) aylantirib, guruhlarni to‘g‘ri solishtira olasiz",
+    "yosh-jins piramidasini o‘qiy va Excel’da qura olasiz, piramida turlarini farqlay olasiz",
+    "hududiy ma’lumotni kartogrammada ketma-ket rang shkalasi bilan ifodalay olasiz",
+    "vizual natijalar asosida guruhlar o‘rtasidagi farq, yaqinlashish va tendensiyalarni raqam bilan asoslab izohlay olasiz",
+    "kamida 6 ta topshiriqni avtomatik tekshiruv bilan bajara olasiz"
+  ],
+  "z": "Jamiyat portreti raqamlarda",
+  "pyto": "Hududlar va guruhlarni solishtirganda birinchi savol: <b>«Hajmi bir xilmi?»</b> Toshkent shahri va Sirdaryo viloyatini mutlaq sonda solishtirish — fil va mushukni og‘irlik bo‘yicha solishtirishdek gap. Avval <b>nisbiy ko‘rsatkich</b>ga o‘ting."
+}
+-->
+<div class="hook"><b class="q">Mamlakatning «yoshi» bitta rasmda qanday ko‘rinadi?</b><p>Agar mamlakatning barcha aholisini yosh guruhlari bo‘yicha qatorga tizsak — chap tomonda erkaklar, o‘ng tomonda ayollar, pastda chaqaloqlar, yuqorida keksalar — rasm ba’zan uchburchakka, ba’zan ko‘zaga, ba’zan esa teskari piramidaga o‘xshaydi. Bu shakl ortida tug‘ilish, o‘lim, migratsiya, urushlar va iqtisodiy o‘zgarishlarning butun tarixi yashiringan. Demograf va sotsiologlar uchun <b>yosh-jins piramidasi</b> — jamiyatning rentgen surati.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Mutlaq ko‘rsatkich","d":"Natural birlikdagi son: aholi soni, tug‘ilganlar soni, ishsizlar soni. Hududlar hajmi farq qilsa, solishtirishga yaramaydi."},
+   {"t":"Nisbiy ko‘rsatkich","d":"Ikki kattalik nisbati: ulush (%), 1000 kishiga to‘g‘ri keladigan holat (‰), o‘sish sur’ati, indeks."},
+   {"t":"Koeffitsient (1000 kishiga, ‰)","d":"Hodisalar sonining o‘rtacha aholiga nisbati × 1000. Masalan, tug‘ilishning umumiy koeffitsienti."},
+   {"t":"Yosh-jins piramidasi","d":"Aholining yosh guruhlari va jins bo‘yicha taqsimotini ko‘rsatuvchi qarama-qarshi gorizontal ustunli diagramma."},
+   {"t":"Demografik yuk koeffitsienti","d":"Mehnatga layoqatsiz yoshdagilarning (0–14 va 65+) mehnatga layoqatli yoshdagilarga (15–64) nisbati × 100 (xalqaro ta’rif)."},
+   {"t":"Kartogramma (choropleth)","d":"Hududlar ko‘rsatkich qiymatiga qarab rang tusida bo‘yalgan xarita."},
+   {"t":"Ochiq ma’lumotlar (open data)","d":"Davlat va tashkilotlar bepul, qayta foydalanish mumkin bo‘lgan formatda e’lon qiladigan ma’lumotlar (masalan, data.egov.uz)."},
+   {"t":"Tafovut (gap)","d":"Ikki guruh ko‘rsatkichi orasidagi farq: foiz punktda (ayirma) yoki necha baravar (nisbat)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">11.1-jadval. Ijtimoiy-demografik ma’lumotlar va ularga mos vizual</div>
+  <table><thead><tr><th>Ma’lumot</th><th>Misol ko‘rsatkich</th><th>Mos vizual</th></tr></thead><tbody>
+    <tr><td>Aholi tarkibi (yosh, jins)</td><td>Yosh guruhlari bo‘yicha erkak/ayol soni</td><td>Yosh-jins piramidasi</td></tr>
+    <tr><td>Hududiy farqlar</td><td>Viloyatlar bo‘yicha shahar aholisi ulushi</td><td>Kartogramma, saralangan gorizontal ustun</td></tr>
+    <tr><td>Ijtimoiy jarayon (vaqt)</td><td>Yillar bo‘yicha nikoh yoshi, migratsiya</td><td>Chiziqli grafik</td></tr>
+    <tr><td>Guruhlar farqi</td><td>Shahar/qishloq, erkak/ayol bandligi</td><td>Guruhlangan ustun, ikki chiziq, «gantel» diagramma</td></tr>
+    <tr><td>Tarkib va uning o‘zgarishi</td><td>Bandlik tarmoqlar bo‘yicha (qishloq xo‘jaligi, sanoat, xizmat)</td><td>100 % li yig‘ma ustun</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Ikki viloyatda ishsizlar sonini mutlaq sonda solishtirish to‘g‘ri xulosa beradi.","a":false,"e":"Viloyatlar aholisi har xil; ishsizlik darajasi (%) bilan solishtirish kerak."},
+   {"s":"Kartogrammada hudud qanchalik to‘q rangda bo‘lsa, ko‘rsatkich shunchalik yuqori (ketma-ket shkala).","a":true,"e":"Ketma-ket palitra: och — kam, to‘q — ko‘p."},
+   {"s":"Yosh-jins piramidasining asosi keng bo‘lsa, aholi tarkibida yoshlar ko‘p.","a":true,"e":"Keng asos — yuqori tug‘ilish, yosh aholi."},
+   {"s":"Demografik yuk koeffitsienti qanchalik past bo‘lsa, ishlovchilar zimmasidagi yuk shunchalik katta.","a":false,"e":"Aksincha: koeffitsient yuqori bo‘lsa, har 100 ishlovchiga ko‘proq bola va keksa to‘g‘ri keladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Vizuallashtirish vazifasi" data-sub="11.1-mavzu">
+  <h2>Aholi, ijtimoiy guruhlar va ijtimoiy jarayonlarga oid ma’lumotlarni vizuallashtirish</h2>
+  <p class="lead-p">Ish maqsadi — rasmiy yoki ochiq statistik ma’lumotlarni tanlab, ularni nisbiy ko‘rsatkichlarga aylantirish va aholi tarkibi, hududiy farqlar hamda ijtimoiy jarayonlar dinamikasini vizual ifodalash. Kerak bo‘ladi: Excel yoki Google Sheets, internet brauzeri, shu sahifadagi simulyatorlar.</p>
+
+  <h3>Ma’lumot manbalari</h3>
+  <div class="table-wrap"><div class="cap">11.2-jadval. Aholi va ijtimoiy jarayonlar bo‘yicha asosiy manbalar</div>
+  <table><thead><tr><th>Manba</th><th>Nima bor</th><th>Qanday olinadi</th></tr></thead><tbody>
+    <tr><td><b>O‘zbekiston Respublikasi Prezidenti huzuridagi Statistika agentligi</b> (stat.uz)</td><td>Aholi soni, demografiya, bandlik, ta’lim, sog‘liqni saqlash, hududlar kesimida</td><td>Mavzu bo‘limlaridagi jadvallarni Excel formatida yuklab olish, interaktiv diagrammalar</td></tr>
+    <tr><td><b>Ochiq ma’lumotlar portali</b> (data.egov.uz)</td><td>Vazirlik va idoralarning ochiq to‘plamlari</td><td>To‘plamni qidirish va CSV/XLSX/JSON formatida yuklab olish</td></tr>
+    <tr><td><b>Xalqaro bazalar</b> (BMT, Jahon banki)</td><td>Mamlakatlar kesimida uzoq muddatli qatorlar, prognozlar</td><td>Saytdagi indikatorni tanlab, CSV/XLSX yuklab olish</td></tr>
+    <tr><td><b>O‘z so‘rovnomangiz</b></td><td>Guruh, kurs, mahalla darajasidagi ma’lumot</td><td>Google Forms → Sheets</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Muhim</span><p>Ushbu amaliyotdagi simulyatorlarda ishlatilgan raqamlar — <b>o‘quv maqsadidagi shartli ma’lumotlar</b>. Ular usulni o‘rgatish uchun tuzilgan va haqiqiy hududlar statistikasini aks ettirmaydi. Mustaqil ishda haqiqiy ma’lumotni rasmiy manbadan oling va manbani ko‘rsating.</p></div>
+
+  <h3>Namunaviy topshiriq 1. Rasmiy jadvalni tahlilga tayyorlash</h3>
+  <ol class="steps">
+    <li><div class="st-title">Yuklab olish</div><p>Kerakli jadvalni (masalan, hududlar bo‘yicha doimiy aholi soni) XLSX formatida yuklab oling va faylni «manba_sana» nomi bilan saqlang.</p></li>
+    <li><div class="st-title">«Chiroyli» jadvalni tozalash</div><p>Rasmiy jadvallarda birlashtirilgan sarlavhalar, izoh qatorlari, «Respublika bo‘yicha» yakun qatori bo‘ladi. Ularni alohida varaqqa ko‘chiring yoki o‘chiring: tahlil jadvalida <b>bitta qator — bitta hudud</b>.</p></li>
+    <li><div class="st-title">Birliklarni tekshiring</div><p>Raqamlar «ming kishi»dami yoki «kishi»da? Foizmi yoki promillemi? Ustun sarlavhasiga birlikni yozing.</p></li>
+    <li><div class="st-title">Uzun formatga o‘tkazing (kerak bo‘lsa)</div><p>Agar yillar ustunlarda bo‘lsa (2020, 2021, …), grafik uchun ular qatorda bo‘lishi qulayroq: <code>Hudud | Yil | Qiymat</code> — bu «uzun» (tidy) format.</p></li>
+  </ol>
+  <div class="w-order" data-title="1. Tayyorlash tartibi" data-desc="Ochiq ma’lumotlar portalidan olingan jadvalni diagrammaga tayyorlash bosqichlarini tartiblang."><script type="application/json">
+  ["Kerakli to‘plamni portalda qidirib, XLSX/CSV yuklab olish","Manba va yuklab olingan sanani alohida qayd etish","Izoh qatorlari, birlashtirilgan sarlavhalar va «Jami» qatorini olib tashlash","Birliklarni tekshirib, ustun sarlavhalariga yozish","Nisbiy ko‘rsatkichlarni (%, ‰) hisoblash","Ma’lumotga mos diagramma qurish va izohlash"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tanlash va tizimlashtirish" data-sub="11.2-mavzu">
+  <h2>Aholi va turli ijtimoiy guruhlarga oid statistik ma’lumotlarni tanlash va tizimlashtirish</h2>
+  <p class="lead-p">To‘g‘ri tanlangan ko‘rsatkich — yarim xulosa. «Qaysi viloyatda ko‘proq bola tug‘iladi?» degan savolga tug‘ilganlar soni emas, <b>1000 kishiga to‘g‘ri keladigan tug‘ilishlar</b> javob beradi.</p>
+
+  <div class="table-wrap"><div class="cap">11.3-jadval. Asosiy nisbiy ko‘rsatkichlar</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Formula</th><th>Excel formulasi (misol)</th></tr></thead><tbody>
+    <tr><td>Ulush (tarkib)</td><td>qism / butun × 100 %</td><td><code>=B2/B$10*100</code></td></tr>
+    <tr><td>Koeffitsient, ‰</td><td>hodisalar soni / o‘rtacha aholi × 1000</td><td><code>=C2/B2*1000</code></td></tr>
+    <tr><td>O‘sish sur’ati</td><td>(joriy − oldingi) / oldingi × 100 %</td><td><code>=(C2-B2)/B2*100</code></td></tr>
+    <tr><td>Bazaviy indeks</td><td>joriy / bazaviy yil × 100</td><td><code>=C2/$B2*100</code></td></tr>
+    <tr><td>Jins nisbati</td><td>erkaklar / ayollar × 100 (100 ayolga erkaklar)</td><td><code>=B2/C2*100</code></td></tr>
+    <tr><td>Demografik yuk</td><td>(0–14 + 65+) / (15–64) × 100</td><td><code>=(B2+D2)/C2*100</code></td></tr>
+  </tbody></table></div>
+
+  <div class="w-trials" data-title="Sinov ishlari: avval bashorat, keyin tekshiruv"><script type="application/json">
+  [{"t":"Katta va kichik hudud","task":"<p>A hudud: aholi 3 000 000, yil davomida 66 000 tug‘ilish. B hudud: aholi 900 000, 23 400 tug‘ilish.</p>","predict":{"q":"Qayerda tug‘ilish koeffitsienti yuqori?","o":["A hududda (66 ming — ko‘p)","B hududda","Teng","Aniqlab bo‘lmaydi"],"a":1},"result":"A: 22,0 ‰; B: 26,0 ‰ — B hududda yuqori","why":"Mutlaq son katta hududda doim katta. Koeffitsient hajm ta’sirini olib tashlaydi.","more":"Hisob: 66000/3000000×1000 = 22; 23400/900000×1000 = 26."},
+   {"t":"Foiz punkt va foiz","task":"<p>Qishloqda internetdan foydalanish 40 % dan 60 % ga oshdi.</p>","predict":{"q":"Qaysi ifoda to‘g‘ri?","o":["20 foizga oshdi","20 foiz punktga yoki 1,5 baravar oshdi","60 foizga oshdi","2 baravar oshdi"],"a":1},"result":"+20 p.p., nisbiy o‘sish +50 %","why":"Ayirma — foiz punkt; nisbat — (60−40)/40 = 50 %.","more":"Media matnlarida bu ikki tushuncha ko‘p adashtiriladi."},
+   {"t":"Bazaviy indeks","task":"<p>Nikohlar soni: 2020-yil — 280 ming, 2025-yil — 252 ming. 2020 = 100.</p>","predict":{"q":"2025-yil indeksi?","o":["90","110","28","252"],"a":0},"result":"252/280×100 = 90","why":"Indeks 90 — bazaviy yilga nisbatan 10 % ga kam.","more":"Indekslar turli birlikdagi ko‘rsatkichlarni bitta grafikda solishtirish imkonini beradi (hammasi 100 dan boshlanadi). Raqamlar shartli."}]
+  </script></div>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-match" data-title="2. Savol → ko‘rsatkich" data-desc="Har bir tadqiqot savoliga mos nisbiy ko‘rsatkichni juftlang."><script type="application/json">
+  [["Qaysi viloyatda tug‘ilish faolroq?","1000 kishiga tug‘ilishlar (‰)"],["Aholi tarkibida yoshlar qancha qismni tashkil etadi?","Ulush (%)"],["Aholi o‘tgan yilga nisbatan qanchalik ko‘paydi?","O‘sish sur’ati (%)"],["Ishlovchilar zimmasida qancha bola va keksa bor?","Demografik yuk koeffitsienti"],["100 ayolga nechta erkak to‘g‘ri keladi?","Jins nisbati"],["Turli birlikdagi ko‘rsatkichlarni 2015-yilga nisbatan solishtirish","Bazaviy indeks (2015 = 100)"]]
+  </script></div>
+
+  <div class="w-py" data-title="3. Tug‘ilish koeffitsienti" data-stdin="3\nAndijon 3400000 78200\nNavoiy 1050000 22050\nSirdaryo 900000 21600" data-desc="Birinchi qatorda hududlar soni n, keyin n ta qator «Hudud aholi tug‘ilganlar». Har bir hudud uchun «Hudud: X.X‰» (1 xonali kasr) chiqaring, oxirida «Eng yuqori: Hudud». Teng bo‘lsa — birinchisi. (Raqamlar shartli.)">
+  <script type="text/plain" class="kod">
+n = int(input())
+eng_nom, eng = None, -1
+for i in range(n):
+    hudud, aholi, tugilgan = input().split()
+    # koeffitsientni hisoblang
+  </script>
+  <script type="application/json" class="testlar">[{"in":"3\nAndijon 3400000 78200\nNavoiy 1050000 22050\nSirdaryo 900000 21600","out":"Andijon: 23.0‰\nNavoiy: 21.0‰\nSirdaryo: 24.0‰\nEng yuqori: Sirdaryo","nom":"3 hudud"},{"in":"2\nA 1000 25\nB 2000 50","out":"A: 25.0‰\nB: 25.0‰\nEng yuqori: A","nom":"teng"},{"in":"1\nX 120000 2995","out":"X: 25.0‰\nEng yuqori: X","nom":"yaxlitlash 24.96"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+eng_nom, eng = None, -1
+for i in range(n):
+    hudud, aholi, tugilgan = input().split()
+    k = int(tugilgan) / int(aholi) * 1000
+    print(f"{hudud}: {k:.1f}‰")
+    if k > eng:
+        eng, eng_nom = k, hudud
+print(f"Eng yuqori: {eng_nom}")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Jadval, diagramma, grafik" data-sub="11.3-mavzu">
+  <h2>Ma’lumotlarni jadval, diagramma va grafik shaklida vizuallashtirish</h2>
+  <p class="lead-p">Uchta asosiy «demografik» vizualni quramiz: yosh-jins piramidasi (tarkib), kartogramma (hudud) va ikki chiziqli grafik (jarayon).</p>
+
+  <h3>Simulyator: yosh-jins piramidasi</h3>
+  <p>Demograflar piramidaning uchta klassik turini ajratadi. Turni almashtirib, shakl va pastdagi ko‘rsatkichlar qanday o‘zgarishini kuzating (model ma’lumotlar).</p>
+  <div class="card" id="a11-pir">
+    <style>
+      #a11-pir .a11-b{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+      #a11-pir .a11-b button{font:inherit;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--text)}
+      #a11-pir .a11-b button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+      #a11-pir .a11-k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+      @media (max-width:640px){#a11-pir .a11-k{grid-template-columns:repeat(2,1fr)}}
+      #a11-pir .a11-k div{padding:8px 10px;border-radius:12px;background:var(--surface-2);text-align:center;font-size:.88rem}
+      #a11-pir .a11-k b{display:block;font:800 1.25rem var(--f-mono)}
+      #a11-pir .a11-d{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+    </style>
+    <h4 style="margin-top:0">🔺 Yosh-jins piramidasi</h4>
+    <div class="a11-b"></div>
+    <div class="a11-sv"></div>
+    <div class="a11-k"></div>
+    <div class="a11-d"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a11-pir'); if(!w) return;
+    var G=['0–4','5–9','10–14','15–19','20–24','25–29','30–34','35–39','40–44','45–49','50–54','55–59','60–64','65–69','70–74','75+'];
+    var T=[
+      {n:'Kengayuvchi (progressiv)',m:[7.0,6.3,5.7,5.0,4.3,3.7,3.1,2.6,2.2,1.8,1.5,1.2,0.9,0.7,0.5,0.4],f:[6.7,6.1,5.5,4.9,4.3,3.7,3.2,2.7,2.3,1.9,1.6,1.3,1.0,0.8,0.6,0.6],d:'Keng asos va tez torayuvchi tepa: tug‘ilish yuqori, aholi yosh va tez o‘smoqda. Ta’lim, maktab va ish o‘rinlariga talab katta.'},
+      {n:'Statsionar (barqaror)',m:[3.4,3.4,3.4,3.4,3.4,3.3,3.3,3.3,3.2,3.2,3.1,3.0,2.8,2.5,2.1,2.6],f:[3.2,3.2,3.2,3.2,3.3,3.3,3.3,3.3,3.3,3.2,3.2,3.1,3.0,2.8,2.5,3.6],d:'Deyarli to‘g‘ri devorli «ustun»: tug‘ilish va o‘lim muvozanatda, aholi soni barqaror. Keksalar ulushi sezilarli.'},
+      {n:'Torayuvchi (regressiv)',m:[2.2,2.4,2.6,2.9,3.2,3.6,3.9,4.0,3.9,3.7,3.5,3.3,3.0,2.6,2.0,2.2],f:[2.1,2.3,2.5,2.8,3.1,3.5,3.8,3.9,3.9,3.8,3.6,3.5,3.3,3.0,2.6,3.6],d:'Tor asos, keng o‘rta qism («ko‘za»): tug‘ilish past, aholi qarimoqda. Pensiya tizimi va sog‘liqni saqlashga yuk ortadi.'}
+    ];
+    var cur=0,bb=w.querySelector('.a11-b');
+    T.forEach(function(t,i){ var b=document.createElement('button'); b.type='button'; b.textContent=t.n; b.onclick=function(){cur=i;draw();}; bb.appendChild(b); });
+    function f1(v){return v.toFixed(1).replace('.',',');}
+    function draw(){
+      var t=T[cur],s=0; t.m.forEach(function(v,i){s+=v+t.f[i];}); var k=100/s,M=t.m.map(function(v){return v*k;}),F=t.f.map(function(v){return v*k;});
+      var W=600,H=380,cx=300,top=30,rh=(H-60)/16,sc=36;
+      var o='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:640px;height:auto;color:var(--text)" role="img" aria-label="Yosh-jins piramidasi"><g font-family="Nunito, sans-serif" font-size="11" fill="currentColor">';
+      o+='<text x="'+(cx-120)+'" y="18" text-anchor="middle" font-weight="800" fill="#4A90D9">Erkaklar</text><text x="'+(cx+120)+'" y="18" text-anchor="middle" font-weight="800" fill="#E8798B">Ayollar</text>';
+      for(var i=0;i<16;i++){ var y=top+(15-i)*rh;
+        o+='<rect x="'+(cx-22-M[i]*sc).toFixed(1)+'" y="'+(y+1)+'" width="'+(M[i]*sc).toFixed(1)+'" height="'+(rh-2).toFixed(1)+'" fill="#4A90D9"/>';
+        o+='<rect x="'+(cx+22)+'" y="'+(y+1)+'" width="'+(F[i]*sc).toFixed(1)+'" height="'+(rh-2).toFixed(1)+'" fill="#E8798B"/>';
+        o+='<text x="'+cx+'" y="'+(y+rh/2+4)+'" text-anchor="middle">'+G[i]+'</text>'; }
+      [0,2,4,6].forEach(function(v){ o+='<text x="'+(cx-22-v*sc)+'" y="'+(H-12)+'" text-anchor="middle" fill-opacity=".7">'+v+'</text><text x="'+(cx+22+v*sc)+'" y="'+(H-12)+'" text-anchor="middle" fill-opacity=".7">'+v+'</text>'; });
+      o+='<text x="'+cx+'" y="'+(H-0)+'" text-anchor="middle" fill-opacity=".7">aholiga nisbatan %</text>';
+      w.querySelector('.a11-sv').innerHTML=o+'</g></svg>';
+      var a=0,b=0,c=0,mm=0,ff=0; for(i=0;i<16;i++){ var v=M[i]+F[i]; if(i<3) a+=v; else if(i<13) b+=v; else c+=v; mm+=M[i]; ff+=F[i]; }
+      w.querySelector('.a11-k').innerHTML='<div>0–14 yosh<b>'+f1(a)+' %</b></div><div>15–64 yosh<b>'+f1(b)+' %</b></div><div>65+ yosh<b>'+f1(c)+' %</b></div><div>Demografik yuk<b>'+Math.round((a+c)/b*100)+'</b></div>';
+      w.querySelector('.a11-d').textContent=t.d+' Jins nisbati: 100 ayolga '+Math.round(mm/ff*100)+' erkak.';
+      bb.querySelectorAll('button').forEach(function(x,j){x.classList.toggle('on',j===cur);});
+    }
+    draw();
+  })();
+  </script>
+
+  <div class="w-quiz" data-title="4. Piramidani o‘qing"><script type="application/json">
+  [{"q":"Qaysi piramida turi aholining tez qarishini ko‘rsatadi?","o":["Torayuvchi (regressiv) — asosi tor, o‘rtasi keng","Kengayuvchi — asosi keng","Statsionar","Har qanday piramida"],"a":0,"e":"Tor asos — kam tug‘ilish; keng o‘rta va yuqori qism — katta yoshdagilar ko‘p."},
+   {"q":"Kengayuvchi piramidada demografik yuk koeffitsienti nima uchun yuqori?","o":["Bolalar (0–14) ulushi katta","Keksalar juda ko‘p","Ishlovchilar juda ko‘p","Erkaklar ko‘p"],"a":0,"e":"Yukning asosiy qismi bolalarga to‘g‘ri keladi."},
+   {"q":"Piramidaning eng yuqori qismida ayollar ustunlari erkaklarnikidan uzunroq. Bu nimani bildiradi?","o":["Ayollarning umr ko‘rish davomiyligi yuqoriroq","Ayollar ko‘proq tug‘iladi","Ma’lumot xato","Erkaklar migratsiya qilgan"],"a":0,"e":"Ko‘pchilik mamlakatlarda ayollar o‘rtacha uzoqroq yashaydi — keksa yoshda ayollar ko‘p."},
+   {"q":"Piramidada 20–34 yoshdagi erkaklar ustunlari ayollarnikidan sezilarli qisqa. Ehtimoliy izoh?","o":["Erkaklarning mehnat migratsiyasi","Yuqori tug‘ilish","Ayollar umri qisqa","Diagramma turi noto‘g‘ri"],"a":0,"e":"Ishchi yoshdagi erkaklarning boshqa hudud yoki mamlakatga ketishi piramidada «o‘yiq» hosil qiladi."}]
+  </script></div>
+
+  <h3>Excel’da piramida qurish hiylasi</h3>
+  <p>Excel’da maxsus «piramida» turi yo‘q. Uni gorizontal ustunli diagrammadan yasashadi: erkaklar qiymatini <b>manfiy</b> qilib, ikki qatorni ustma-ust qo‘yishadi.</p>
+  <div class="w-order" data-title="5. Excel’da piramida qurish tartibi"><script type="application/json">
+  ["Jadval: A — yosh guruhi, B — erkaklar, C — ayollar (yosh guruhlari yoshdan kattaga)","D ustunida erkaklarni manfiy qilish: =-B2 va pastga cho‘zish","A, D va C ustunlarini belgilab, Линейчатая (Bar) diagramma qo‘shish","Ряд параметрлари: Перекрытие (Overlap) = 100 %, Боковой зазор (Gap width) = 0–10 %","Gorizontal o‘q formatida son formatini 0;0 qilib, minus belgisini yashirish","Toifalar o‘qi yorliqlarini «Внизу/Low» holatiga o‘tkazish, sarlavha va manbani yozish"]
+  </script></div>
+
+  <h3>Simulyator: hududiy kartogramma</h3>
+  <p>Kartogramma hududlarni ko‘rsatkich qiymatiga qarab bitta rangning tuslarida bo‘yaydi. Bu yerda — sxematik «katakli xarita» (tile map): har bir viloyat bir xil o‘lchamdagi katak, joylashuvi taxminan geografik. Ko‘rsatkichni tanlang va katakchani bosib, savolga javob bering. <b>Raqamlar shartli.</b></p>
+  <div class="card" id="a11-map">
+    <style>
+      #a11-map .a11-c{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+      #a11-map select{font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text)}
+      #a11-map .a11-q{padding:10px 14px;border-radius:12px;background:var(--surface-2);margin:8px 0}
+      #a11-map svg g.t{cursor:pointer}
+      #a11-map svg g.t:hover rect{stroke:#1A2233;stroke-width:2}
+      #a11-map .a11-r{min-height:1.4em;font-weight:700}
+    </style>
+    <h4 style="margin-top:0">🗺 Katakli kartogramma</h4>
+    <div class="a11-c"><label>Ko‘rsatkich: <select class="a11-ind"><option value="0">Shahar aholisi ulushi, %</option><option value="1">Yoshlar (14–30) ulushi, %</option><option value="2">Internetdan har kuni foydalanuvchilar, %</option></select></label></div>
+    <div class="a11-sv"></div>
+    <div class="a11-q"></div>
+    <div class="a11-r"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a11-map'); if(!w) return;
+    var R=[['QQR','Qoraqalpog‘iston',0,0,[49,33,64]],['XOR','Xorazm',1,1,[33,32,66]],['NAV','Navoiy',2,0,[49,30,74]],['BUX','Buxoro',2,1,[36,30,70]],['JIZ','Jizzax',3,0,[46,33,63]],['SAM','Samarqand',3,1,[36,32,69]],['QSH','Qashqadaryo',3,2,[42,35,61]],['SUR','Surxondaryo',4,3,[36,36,58]],['TSH','Toshkent sh.',4,0,[100,27,92]],['SIR','Sirdaryo',4,1,[42,31,66]],['TVL','Toshkent v.',5,0,[49,29,80]],['NAM','Namangan',5,1,[64,33,72]],['FAR','Farg‘ona',5,2,[56,32,73]],['AND','Andijon',6,1,[52,32,75]]];
+    var Q=[[0,'max','Qaysi hududda shahar aholisi ulushi eng yuqori?'],[0,'minx','Toshkent shahridan tashqari, shahar aholisi ulushi eng past hudud qaysi?'],[1,'max','Yoshlar ulushi eng yuqori hudud qaysi?'],[2,'min','Internetdan har kuni foydalanish eng past hudud qaysi?']];
+    var qi=0,score={};
+    function pal(t){ var a=[232,240,250],b=[25,72,160]; return 'rgb('+a.map(function(x,i){return Math.round(x+(b[i]-x)*t);}).join(',')+')'; }
+    function draw(){
+      var ind=+w.querySelector('.a11-ind').value,vals=R.map(function(r){return r[4][ind];}),mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);
+      var S=78,o='<svg viewBox="0 0 '+(7*S+20)+' '+(4*S+60)+'" style="width:100%;max-width:640px;height:auto" role="img" aria-label="Katakli kartogramma"><g font-family="Nunito, sans-serif" text-anchor="middle">';
+      R.forEach(function(r,i){ var t=(r[4][ind]-mn)/(mx-mn||1),x=10+r[2]*S,y=10+r[3]*S,c=pal(t),tc=t>0.55?'#fff':'#1A2233';
+        o+='<g class="t" data-i="'+i+'"><rect x="'+x+'" y="'+y+'" width="'+(S-6)+'" height="'+(S-6)+'" rx="10" fill="'+c+'"/><text x="'+(x+(S-6)/2)+'" y="'+(y+30)+'" font-size="14" font-weight="800" fill="'+tc+'">'+r[0]+'</text><text x="'+(x+(S-6)/2)+'" y="'+(y+52)+'" font-size="15" fill="'+tc+'">'+r[4][ind]+'</text><title>'+r[1]+': '+r[4][ind]+' %</title></g>'; });
+      var ly=4*S+24; for(var k=0;k<=5;k++){ o+='<rect x="'+(10+k*40)+'" y="'+ly+'" width="40" height="14" fill="'+pal(k/5)+'"/>'; }
+      o+='<text x="10" y="'+(ly+30)+'" font-size="11" text-anchor="start" fill="currentColor">'+mn+' %</text><text x="250" y="'+(ly+30)+'" font-size="11" text-anchor="end" fill="currentColor">'+mx+' %</text><text x="270" y="'+(ly+12)+'" font-size="11" text-anchor="start" fill="currentColor">och — kam, to‘q — ko‘p (ketma-ket shkala)</text>';
+      w.querySelector('.a11-sv').innerHTML=o+'</g></svg>';
+      w.querySelector('.a11-sv svg').style.color='var(--text)';
+      w.querySelector('.a11-q').innerHTML='<b>'+(qi+1)+'/'+Q.length+'-savol</b> (ko‘rsatkichni kerakli holatga o‘tkazing va katakni bosing): '+Q[qi][2];
+    }
+    w.querySelector('.a11-ind').onchange=draw;
+    w.querySelector('.a11-sv').addEventListener('click',function(e){
+      var g=e.target.closest('g.t'); if(!g) return; var i=+g.dataset.i,q=Q[qi],vals=R.map(function(r){return r[4][q[0]];}),best;
+      if(q[1]==='max') best=vals.indexOf(Math.max.apply(null,vals));
+      else if(q[1]==='min') best=vals.indexOf(Math.min.apply(null,vals));
+      else { var v2=vals.map(function(v,j){return R[j][0]==='TSH'?999:v;}); best=v2.indexOf(Math.min.apply(null,v2)); }
+      var ind=+w.querySelector('.a11-ind').value,r=w.querySelector('.a11-r');
+      if(ind!==q[0]){ r.textContent='⚠ Avval ko‘rsatkichni savolga mos holatga o‘tkazing.'; return; }
+      if(i===best){ score[qi]=1; r.textContent='✅ To‘g‘ri: '+R[i][1]+' ('+R[i][4][q[0]]+' %). '; qi=(qi+1)%Q.length; draw(); }
+      else r.textContent='❌ '+R[i][1]+' — '+R[i][4][q[0]]+' %. Rang tusiga va raqamlarga yana qarang.';
+      var n=Object.keys(score).length; r.textContent+=' Natija: '+n+' / '+Q.length+(n===Q.length?' 🎉 Kartogrammani o‘qiy olasiz!':'');
+    });
+    draw();
+  })();
+  </script>
+  <div class="callout warn"><span class="ct">Kartogramma tuzog‘i</span><p>Haqiqiy xaritada katta maydonli, lekin kam aholili hudud (masalan, cho‘l hududlari) ko‘zga ko‘proq tashlanadi. Shuning uchun kartogrammada <b>faqat nisbiy ko‘rsatkich</b> (%, ‰, zichlik) ko‘rsatiladi, mutlaq son emas. Katakli xarita esa barcha hududlarga bir xil «og‘irlik» beradi.</p></div>
+</section>
+
+<section class="sec" data-toc="Farq va tendensiyalar" data-sub="11.4-mavzu">
+  <h2>Vizual natijalar asosida ijtimoiy guruhlar va jarayonlar o‘rtasidagi farqlar hamda tendensiyalarni aniqlash</h2>
+  <p class="lead-p">Ikki guruhni solishtirganda uch narsani o‘lchang: <b>boshlang‘ich farq</b>, <b>oxirgi farq</b> va <b>farq qanday o‘zgargani</b> (yaqinlashish yoki uzoqlashish). Farqni ikki usulda ifodalash mumkin: foiz punktda (ayirma) va baravarda (nisbat).</p>
+
+  <h3>Namunaviy topshiriq 2. Raqamli tafovutni o‘lchash</h3>
+  <ol class="steps">
+    <li><div class="st-title">Ikki chiziqli grafik</div><p>Bitta o‘qda ikki guruh (shahar va qishloq), ranglar butun hisobotda bir xil; chiziq uchiga to‘g‘ridan-to‘g‘ri yorliq.</p></li>
+    <li><div class="st-title">Farq ustuni</div><p>Jadvalga <code>=B2-C2</code> (p.p.) va <code>=B2/C2</code> (baravar) ustunlarini qo‘shing.</p></li>
+    <li><div class="st-title">Burilish nuqtasi</div><p>Farq qachon eng tez qisqargan? Farq qaysi yilda birinchi marta 10 p.p. dan kam bo‘lgan?</p></li>
+    <li><div class="st-title">Izoh</div><p>«2015-yilda shahar va qishloq o‘rtasidagi farq 27 p.p. edi, 2025-yilda 7 p.p. gacha qisqardi: qishloq tezroq o‘smoqda.»</p></li>
+  </ol>
+
+  <div class="card" id="a11-gap">
+    <style>
+      #a11-gap .a11-c{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:8px 0}
+      #a11-gap input[type=range]{accent-color:var(--accent)}
+      #a11-gap input[type=number]{font:inherit;width:90px;padding:5px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text)}
+      #a11-gap .a11-v{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+      #a11-gap .a11-v div{padding:8px;border-radius:12px;background:var(--surface-2);text-align:center}
+      #a11-gap .a11-v b{display:block;font:800 1.3rem var(--f-mono)}
+      #a11-gap .a11-ans{margin-top:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--line-2)}
+    </style>
+    <h4 style="margin-top:0">📉 Tafovut detektori: internetdan har kuni foydalanish (shartli ma’lumot)</h4>
+    <div class="a11-c"><label>Yil: <b class="a11-yv">2015</b> <input type="range" class="a11-y" min="0" max="10" value="0"></label><label><input type="checkbox" class="a11-sh" checked> Farq maydonini bo‘yash</label></div>
+    <div class="a11-sv"></div>
+    <div class="a11-v"><div>Shahar<b class="a11-s"></b></div><div>Qishloq<b class="a11-q"></b></div><div>Farq<b class="a11-g"></b></div></div>
+    <div class="a11-ans"><b>6. Topshiriq:</b> farq birinchi marta 10 foiz punktdan <b>kam</b> bo‘lgan yilni kiriting: <input type="number" class="a11-in" placeholder="yil"> <button class="btn sm primary a11-ck" type="button">Tekshirish</button> <span class="a11-rs"></span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a11-gap'); if(!w) return;
+    var Y=[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],S=[58,62,66,71,77,81,84,87,89,91,92],Q=[31,35,40,46,55,62,68,73,78,82,85];
+    function draw(){
+      var k=+w.querySelector('.a11-y').value,sh=w.querySelector('.a11-sh').checked,W=620,H=260,X0=44,X1=W-70,Y0=16,Y1=H-30;
+      function X(i){return X0+(X1-X0)*i/10;} function Yp(v){return Y1-(Y1-Y0)*(v-20)/80;}
+      var o='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;color:var(--text)"><g font-family="Nunito, sans-serif" font-size="11" fill="currentColor">';
+      for(var t=20;t<=100;t+=20) o+='<line x1="'+X0+'" x2="'+X1+'" y1="'+Yp(t)+'" y2="'+Yp(t)+'" stroke="currentColor" stroke-opacity=".12"/><text x="'+(X0-6)+'" y="'+(Yp(t)+4)+'" text-anchor="end" fill-opacity=".7">'+t+'</text>';
+      if(sh) o+='<polygon fill="#FFD27F" fill-opacity=".35" points="'+S.map(function(v,i){return X(i)+','+Yp(v);}).join(' ')+' '+Q.map(function(v,i){return X(10-i)+','+Yp(Q[10-i]);}).join(' ')+'"/>';
+      [[S,'#4A90D9','Shahar'],[Q,'#E07B39','Qishloq']].forEach(function(z){ o+='<polyline fill="none" stroke="'+z[1]+'" stroke-width="3" points="'+z[0].map(function(v,i){return X(i)+','+Yp(v);}).join(' ')+'"/><text x="'+(X1+6)+'" y="'+(Yp(z[0][10])+4)+'" fill="'+z[1]+'" font-weight="800" font-size="12">'+z[2]+'</text>'; });
+      Y.forEach(function(y,i){ if(i%2===0) o+='<text x="'+X(i)+'" y="'+(Y1+16)+'" text-anchor="middle">'+y+'</text>'; });
+      o+='<line x1="'+X(k)+'" x2="'+X(k)+'" y1="'+Yp(S[k])+'" y2="'+Yp(Q[k])+'" stroke="#DC2626" stroke-width="3"/><circle cx="'+X(k)+'" cy="'+Yp(S[k])+'" r="5" fill="#4A90D9"/><circle cx="'+X(k)+'" cy="'+Yp(Q[k])+'" r="5" fill="#E07B39"/>';
+      w.querySelector('.a11-sv').innerHTML=o+'</g></svg>';
+      w.querySelector('.a11-yv').textContent=Y[k]; w.querySelector('.a11-s').textContent=S[k]+' %'; w.querySelector('.a11-q').textContent=Q[k]+' %';
+      w.querySelector('.a11-g').textContent=(S[k]-Q[k])+' p.p. · '+(S[k]/Q[k]).toFixed(2).replace('.',',')+' ×';
+    }
+    w.querySelectorAll('input[type=range],input[type=checkbox]').forEach(function(x){x.addEventListener('input',draw);x.addEventListener('change',draw);});
+    w.querySelector('.a11-ck').onclick=function(){ var v=+w.querySelector('.a11-in').value,r=w.querySelector('.a11-rs');
+      if(v===2024) r.textContent='✅ To‘g‘ri: 2024-yilda farq 91 − 82 = 9 p.p. (2023-yilda hali 11 p.p. edi).';
+      else if(v===2025) r.textContent='❌ 2025-yilda ham 10 dan kam (7 p.p.), lekin bu birinchi marta emas.';
+      else r.textContent='❌ Slayderni surib, har bir yildagi farqni tekshiring.'; };
+    draw();
+  })();
+  </script>
+
+  <div class="w-py" data-title="7. Yaqinlashish yoki uzoqlashish?" data-stdin="3\n2015 58 31\n2020 81 62\n2025 92 85" data-desc="Birinchi qatorda n, keyin n ta qator «yil 1-guruh 2-guruh». Har bir yil uchun «yil: farq X p.p.» chiqaring (X = 1-guruh − 2-guruh). Oxirida: oxirgi farq birinchisidan kichik bo‘lsa «Farq qisqarmoqda», katta bo‘lsa «Farq kengaymoqda», teng bo‘lsa «Farq o‘zgarmagan».">
+  <script type="text/plain" class="kod">
+n = int(input())
+farqlar = []
+for i in range(n):
+    yil, a, b = input().split()
+    # farqni hisoblang va chiqaring
+
+# xulosani chiqaring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"3\n2015 58 31\n2020 81 62\n2025 92 85","out":"2015: farq 27 p.p.\n2020: farq 19 p.p.\n2025: farq 7 p.p.\nFarq qisqarmoqda","nom":"shahar/qishloq"},{"in":"2\n2010 40 38\n2020 60 45","out":"2010: farq 2 p.p.\n2020: farq 15 p.p.\nFarq kengaymoqda","nom":"kengayish"},{"in":"2\n2019 50 45\n2024 70 65","out":"2019: farq 5 p.p.\n2024: farq 5 p.p.\nFarq o‘zgarmagan","nom":"o‘zgarmagan"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+farqlar = []
+for i in range(n):
+    yil, a, b = input().split()
+    f = int(a) - int(b)
+    farqlar.append(f)
+    print(f"{yil}: farq {f} p.p.")
+if farqlar[-1] < farqlar[0]:
+    print("Farq qisqarmoqda")
+elif farqlar[-1] > farqlar[0]:
+    print("Farq kengaymoqda")
+else:
+    print("Farq o‘zgarmagan")
+  </script></div>
+
+  <div class="w-quiz" data-title="8. Farq va tendensiyani izohlang"><script type="application/json">
+  [{"q":"Shahar: 58 % → 92 %; qishloq: 31 % → 85 %. Qaysi xulosa to‘g‘ri?","o":["Ikkala guruhda o‘sish bor, qishloq tezroq o‘sgani uchun farq qisqargan","Shahar tezroq o‘sgan","Farq kengaygan","Qishloqda pasayish bor"],"a":0,"e":"Shahar +34 p.p., qishloq +54 p.p.; farq 27 → 7 p.p."},
+   {"q":"Farq 27 p.p. dan 7 p.p. ga qisqardi. Nisbat (shahar/qishloq) qanday o‘zgardi?","o":["≈ 1,87 × dan ≈ 1,08 × gacha","O‘zgarmadi","Oshdi","Aniqlab bo‘lmaydi"],"a":0,"e":"58/31 ≈ 1,87; 92/85 ≈ 1,08."},
+   {"q":"Qaysi jumla eng to‘g‘ri sotsiologik izoh?","o":["«Raqamli tafovut qisqarmoqda; buning sabablarini (infratuzilma, narxlar, smartfonlar) alohida o‘rganish kerak»","«Qishloq aholisi endi shaharliklardan farq qilmaydi»","«Internet qishloq hayotini to‘liq o‘zgartirdi»","«Grafik shuni isbotlaydiki, internet arzonlashgan»"],"a":0,"e":"Grafik sababni ko‘rsatmaydi; ehtiyotkor ifoda."},
+   {"q":"Ikki guruh farqini ko‘rsatish uchun qaysi vizual ayniqsa qulay (bir yil uchun ko‘p hudud)?","o":["«Gantel» (dumbbell) diagramma: har bir hududda ikki nuqta va ular orasidagi chiziq","Doiraviy diagramma","Bitta ustun","Gistogramma"],"a":0,"e":"Chiziq uzunligi — farq; ko‘p hududni ixcham solishtiradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Hududlarni mutlaq sonda solishtirish</td><td>Katta hudud doim «birinchi»</td><td>%, ‰, zichlik — nisbiy ko‘rsatkich</td></tr>
+    <tr><td>«Ming kishi» va «kishi» aralashib ketgan</td><td>Koeffitsient 1000 marta xato</td><td>Birlikni ustun sarlavhasida yozish va tekshirish</td></tr>
+    <tr><td>Piramidada yosh guruhlari teskari (keksalar pastda)</td><td>Piramida «ag‘darilgan»</td><td>Toifalar tartibini teskari qilish (Обратный порядок категорий)</td></tr>
+    <tr><td>Kartogrammada kamalak ranglar</td><td>«Ko‘p — kam» tartibi o‘qilmaydi</td><td>Bitta rangning ochdan to‘qqa tuslari</td></tr>
+    <tr><td>Ikki guruh turli rangda turli diagrammalarda</td><td>O‘quvchi adashadi</td><td>Shahar — doim bir rang, qishloq — doim boshqa</td></tr>
+    <tr><td>Shartli yoki eski ma’lumotni haqiqiy deb berish</td><td>Noto‘g‘ri xulosa, ishonch yo‘qoladi</td><td>Manba, yil va «shartli/prognoz» belgisini ko‘rsatish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: demografik pasport</h3>
+    <p>Hudud aholisi yosh guruhlari bo‘yicha beriladi. Birinchi qatorda guruhlar soni n, keyin n ta qatorda <code>boshlanish_yoshi erkaklar ayollar</code> (masalan, <code>0 120 115</code> — 0–4 yosh; guruhlar 5 yillik, oxirgisi ochiq). Quyidagilarni chiqaring <span class="xp">+50 XP</span>:</p>
+    <ul>
+      <li><code>Jami: N</code> — umumiy aholi;</li>
+      <li><code>0-14: X%</code>, <code>15-64: Y%</code>, <code>65+: Z%</code> — 1 xonali kasr bilan (boshlanish yoshi 0, 5, 10 — bolalar; 15…60 — mehnatga layoqatli; 65 va undan katta — keksalar);</li>
+      <li><code>Demografik yuk: D</code> — (0–14 + 65+) / (15–64) × 100, butun songa yaxlitlangan;</li>
+      <li><code>Jins nisbati: J</code> — 100 ayolga erkaklar, butun songa yaxlitlangan.</li>
+    </ul>
+    <div class="w-py" data-title="Demografik pasport" data-stdin="5\n0 300 280\n15 500 520\n40 400 410\n65 90 120\n80 30 50" data-rows="16">
+    <script type="text/plain" class="kod">
+n = int(input())
+bola = ishchi = keksa = 0
+erkak = ayol = 0
+for i in range(n):
+    yosh, e, a = map(int, input().split())
+    # guruhlarga ajrating va yig‘ing
+
+    </script>
+    <script type="application/json" class="testlar">[{"in":"5\n0 300 280\n15 500 520\n40 400 410\n65 90 120\n80 30 50","out":"Jami: 2700\n0-14: 21.5%\n15-64: 67.8%\n65+: 10.7%\nDemografik yuk: 48\nJins nisbati: 96","nom":"namuna"},{"in":"3\n0 100 100\n15 200 200\n65 100 100","out":"Jami: 800\n0-14: 25.0%\n15-64: 50.0%\n65+: 25.0%\nDemografik yuk: 100\nJins nisbati: 100","nom":"yuk 100"},{"in":"4\n0 50 50\n5 40 40\n20 300 260\n60 30 30","out":"Jami: 800\n0-14: 22.5%\n15-64: 77.5%\n65+: 0.0%\nDemografik yuk: 29\nJins nisbati: 111","nom":"keksalar yo‘q"}]</script>
+    <script type="text/plain" class="yechim">
+n = int(input())
+bola = ishchi = keksa = 0
+erkak = ayol = 0
+for i in range(n):
+    yosh, e, a = map(int, input().split())
+    if yosh < 15:
+        bola += e + a
+    elif yosh < 65:
+        ishchi += e + a
+    else:
+        keksa += e + a
+    erkak += e
+    ayol += a
+jami = bola + ishchi + keksa
+print(f"Jami: {jami}")
+print(f"0-14: {bola / jami * 100:.1f}%")
+print(f"15-64: {ishchi / jami * 100:.1f}%")
+print(f"65+: {keksa / jami * 100:.1f}%")
+print(f"Demografik yuk: {round((bola + keksa) / ishchi * 100)}")
+print(f"Jins nisbati: {round(erkak / ayol * 100)}")
+    </script></div>
+    <p><b>Keyingi qadam:</b> natijani Excel’da piramida va 3 ta katta raqamli «kartochka» (0–14, 15–64, 65+) ko‘rinishida rasmiylashtiring.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Aholisi 2 mln bo‘lgan hududda yiliga 50 ming bola tug‘ilsa, tug‘ilish koeffitsienti?","o":["25 ‰","2,5 ‰","50 ‰","250 ‰"],"a":0,"e":"50 000 / 2 000 000 × 1000 = 25."},
+   {"q":"Excel’da piramida qurishda erkaklar qiymati nima uchun manfiy qilinadi?","o":["Ustunlar markazdan chapga chizilishi uchun","Erkaklar soni kamayishi uchun","Formula ishlashi uchun","Rangini o‘zgartirish uchun"],"a":0,"e":"Manfiy qiymatlar chap tomonga ketadi; minus belgisi son formati bilan yashiriladi."},
+   {"q":"Kartogramma uchun qaysi ko‘rsatkich mos?","o":["Ishsizlik darajasi, %","Ishsizlar soni","Hudud maydoni","Hudud nomi"],"a":0,"e":"Kartogrammada nisbiy ko‘rsatkich."},
+   {"q":"«2015=100» bazaviy indeksi 2025-yilda 135 ga teng. Bu…","o":["2015-yilga nisbatan 35 % ga oshgan","135 ta hodisa","35 p.p. ga oshgan","1,35 % ga oshgan"],"a":0,"e":"Indeks 135 — bazaga nisbatan +35 %."},
+   {"q":"Ikki guruh farqi 20 p.p. dan 5 p.p. ga o‘zgargan. Bu qanday tendensiya?","o":["Yaqinlashish (konvergensiya)","Uzoqlashish","Mavsumiylik","Barqarorlik"],"a":0,"e":"Farq qisqargan — guruhlar yaqinlashmoqda."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Aholi va ijtimoiy guruhlarga oid ma’lumotlarni qayerdan olish mumkin?</summary><p>Statistika agentligi sayti (stat.uz), ochiq ma’lumotlar portali (data.egov.uz), BMT va Jahon banki bazalari, o‘z so‘rovnomalari.</p></details>
+    <details class="qa"><summary>Nima uchun hududlarni nisbiy ko‘rsatkichlar bilan solishtirish kerak?</summary><p>Hududlar aholisi va hajmi turlicha; mutlaq son katta hududni doim ustun ko‘rsatadi. Nisbiy ko‘rsatkich hajm ta’sirini olib tashlaydi.</p></details>
+    <details class="qa"><summary>Tug‘ilish koeffitsienti qanday hisoblanadi?</summary><p>Yil davomida tug‘ilganlar soni / o‘rtacha yillik aholi soni × 1000 (‰).</p></details>
+    <details class="qa"><summary>Yosh-jins piramidasining qanday turlari bor va ular nimani bildiradi?</summary><p>Kengayuvchi (yosh, tez o‘suvchi aholi), statsionar (barqaror), torayuvchi (qariyotgan aholi, past tug‘ilish).</p></details>
+    <details class="qa"><summary>Excel’da piramida qanday quriladi?</summary><p>Erkaklar qiymatini manfiy qilib, gorizontal ustunli diagramma; qatorlar to‘liq ustma-ust (overlap 100 %), oraliq kichik, son formati 0;0, toifa yorliqlari pastda.</p></details>
+    <details class="qa"><summary>Kartogrammada qanday rang shkalasi ishlatiladi va nima uchun?</summary><p>Ketma-ket shkala (bitta rangning och → to‘q tuslari), chunki ko‘rsatkich miqdoriy va tartibli: kam → ko‘p.</p></details>
+    <details class="qa"><summary>Ikki guruh farqi qanday ifodalanadi?</summary><p>Foiz punktda (ayirma) va baravarda (nisbat); vaqt bo‘yicha farqning o‘zgarishi — yaqinlashish yoki uzoqlashish.</p></details>
+    <details class="qa"><summary>Demografik yuk koeffitsienti nima va u nimani ko‘rsatadi?</summary><p>(0–14 + 65+) / (15–64) × 100 — har 100 mehnatga layoqatli yoshdagi kishiga to‘g‘ri keladigan bolalar va keksalar soni; ijtimoiy tizimga yukni ko‘rsatadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Elektron hukumat, ochiq ma’lumotlar, aqlli shahar va GIS texnologiyalari»</b> (12 soat). Variantingiz bo‘yicha rasmiy statistika yoki ochiq ma’lumotlar portalidan haqiqiy ma’lumot oling (manba havolasi va yuklab olingan sana bilan), nisbiy ko‘rsatkichlarni hisoblang va kamida ikkita vizual yarating: bittasi — hududlar yoki guruhlar farqi, ikkinchisi — vaqt bo‘yicha jarayon. 5–7 gaplik xulosa yozing.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Viloyatlar bo‘yicha shahar aholisi ulushi (kartogramma yoki saralangan ustun) va respublika bo‘yicha dinamikasi.","Respublika aholisining yosh-jins piramidasi (so‘nggi yil) va 0–14 / 65+ ulushlari.","Viloyatingiz aholisi soni va o‘sish sur’ati (so‘nggi 10 yil).","Viloyatlar bo‘yicha tug‘ilishning umumiy koeffitsienti (‰).","Nikoh va ajrimlar soni dinamikasi (bazaviy indeks bilan).","Hududlar bo‘yicha aholi zichligi (kishi/km²) — kartogramma.","Erkak va ayollarning iqtisodiy faolligi yoki bandligi farqi.","Oliy ta’limga qabul qilinganlar soni dinamikasi va jins tarkibi.","Mehnat migratsiyasi yoki ichki migratsiya ko‘rsatkichlari (mavjud ochiq ma’lumot asosida).","Viloyatlar bo‘yicha mobil internet yoki keng polosali internet abonentlari (1000 kishiga).","O‘rtacha umr ko‘rish davomiyligi: erkak va ayollar farqi dinamikasi.","Viloyatingiz tumanlari bo‘yicha maktabgacha ta’lim qamrovi (agar ochiq ma’lumot bo‘lsa)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Haqiqiy manba (havola, sana) va toza jadval</td><td>1</td></tr>
+    <tr><td>Nisbiy ko‘rsatkichlar formulalar bilan to‘g‘ri hisoblangan</td><td>1</td></tr>
+    <tr><td>Ikki vizual mos turda va to‘g‘ri rasmiylashtirilgan (rang shkalasi, birliklar, manba)</td><td>2</td></tr>
+    <tr><td>Farq va tendensiyalar raqam bilan asoslangan, ehtiyotkor xulosa</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Manbalar</b>stat.uz, data.egov.uz, xalqaro bazalar — manba va sana har doim.</div>
+    <div><b>Nisbiy ko‘rsatkich</b>Ulush, ‰, o‘sish sur’ati, indeks — hajm ta’sirisiz solishtirish.</div>
+    <div><b>Piramida</b>Kengayuvchi, statsionar, torayuvchi — jamiyatning «rentgeni».</div>
+    <div><b>Demografik yuk</b>(0–14 + 65+) / (15–64) × 100.</div>
+    <div><b>Kartogramma</b>Faqat nisbiy ko‘rsatkich, ketma-ket rang shkalasi.</div>
+    <div><b>Farq</b>Foiz punktda va baravarda; yaqinlashish yoki uzoqlashish.</div>
+    <div><b>Halollik</b>Shartli, prognoz va haqiqiy ma’lumotni aniq belgilang.</div>
+  </div>
+</section>

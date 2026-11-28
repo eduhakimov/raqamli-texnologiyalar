@@ -1,0 +1,484 @@
+<!--meta
+{
+  "lead": "Anketa javoblari Google Sheets’ga o‘zi tushadi, hisobotni uch kishi bir vaqtda yozadi, noutbuk yo‘qolsa ham bitta fayl yo‘qolmaydi — bularning hammasi <b>bulutli texnologiyalar</b> tufayli. Bu darsda bulut nima ekanini, Google xizmatlari sotsiolog uchun qanday «raqamli laboratoriya» bo‘lishini va tadqiqot jamoasi masofadan turib qanday hamkorlik qilishini simulyatorlarda sinab ko‘rasiz.",
+  "goals": [
+    "bulutli texnologiya tushunchasini, uning 5 ta asosiy belgisini va IaaS, PaaS, SaaS modellarini misollar bilan tushuntira olasiz",
+    "Google xizmatlaridan (Drive, Docs, Sheets, Forms, Scholar, Trends, Meet) qaysi biri tadqiqotning qaysi bosqichiga mos kelishini aniqlay olasiz",
+    "Google Drive’da fayllarni yaratish, saqlash va kirish huquqlari (ko‘ruvchi, sharhlovchi, muharrir) bilan almashish tamoyillarini qo‘llay olasiz",
+    "versiyalar tarixi, izohlar va taklif rejimi yordamida hujjat ustida xavfsiz hamkorlik qila olasiz",
+    "sotsiologik tadqiqot jamoasi uchun masofaviy hamkorlik rejasini (rollar, papkalar, muloqot kanallari) tuza olasiz",
+    "bulutdan foydalanishning afzalliklari bilan birga xavf-xatarlarini (ma’lumot sizishi, internetga bog‘liqlik) baholay olasiz"
+  ],
+  "z": "Fayllar bulutda, jamoa onlaynda",
+  "pyto": "Bugungi qoida: <b>muhim fayl bitta joyda bo‘lsa — u hali saqlanmagan</b>. Simulyatorlarda tugmalarni bemalol bosing — hech narsa buzilmaydi, «↺» hammasini qaytaradi."
+}
+-->
+<div class="hook"><b class="q">Kursdoshingiz noutbukini metroda unutib qoldi. Unda 3 haftalik so‘rovnoma natijalari bor edi…</b><p>Bir holatda bu — fojia: 240 ta anketa, kodlangan jadval, yarim yozilgan hisobot — hammasi yo‘q. Boshqa holatda esa u yangi noutbukni yoqadi, Google hisobiga kiradi va 5 daqiqada ishni davom ettiradi. Farq qayerda? Birinchi talaba fayllarni <b>o‘z kompyuterida</b>, ikkinchisi <b>bulutda</b> saqlagan. Bugun shu «bulut»ning ichiga kiramiz va undan sotsiologik tadqiqotda qanday unumli foydalanishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Har bir atamaning ma’nosini avval o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Bulutli texnologiyalar (cloud computing)","d":"Hisoblash resurslari (xotira, dasturlar, serverlar) internet orqali, talabga ko‘ra va o‘lchab beriladigan xizmat modeli. Fayl va dastur sizning kompyuteringizda emas, provayderning ma’lumotlar markazida turadi."},
+   {"t":"Ma’lumotlar markazi (data center)","d":"Minglab serverlar, sovutish va zaxira elektr tizimlari joylashgan maxsus bino. «Bulut» aslida shu yerdagi juda real kompyuterlar."},
+   {"t":"SaaS (Software as a Service)","d":"Dastur xizmat sifatida: brauzer orqali tayyor dasturdan foydalanasiz, o‘rnatish shart emas. Misol: Google Docs, Gmail, Zoom."},
+   {"t":"Sinxronizatsiya (sync)","d":"Bir fayl nusxalarini bir nechta qurilma va bulut o‘rtasida avtomatik bir xil holatda ushlab turish."},
+   {"t":"Google Drive","d":"Google’ning bulutli fayl ombori: fayl va papkalarni saqlash, tartiblash va boshqalar bilan ulashish xizmati."},
+   {"t":"Hamkorlikda tahrirlash (co-editing)","d":"Bir hujjatni bir nechta foydalanuvchi bir vaqtda, real vaqt rejimida tahrirlashi. Har kimning kursori o‘z rangida ko‘rinadi."},
+   {"t":"Versiyalar tarixi (version history)","d":"Hujjatning avtomatik saqlangan oldingi holatlari ro‘yxati. Kim, qachon, nimani o‘zgartirganini ko‘rish va istalgan versiyani tiklash mumkin."},
+   {"t":"Kirish huquqi (access level)","d":"Faylga kim nima qila olishini belgilovchi rol: ko‘ruvchi (viewer), sharhlovchi (commenter), muharrir (editor), egasi (owner)."},
+   {"t":"Taklif rejimi (suggesting mode)","d":"Google Docs’da matnni o‘zgartirmasdan, o‘zgarishni taklif sifatida kiritish. Muallif uni qabul yoki rad etadi."},
+   {"t":"Masofaviy hamkorlik (remote collaboration)","d":"Jamoa a’zolari turli joylarda turib, raqamli vositalar orqali bitta loyiha ustida birgalikda ishlashi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Bulut va Google" data-sub="13.1-mavzu">
+  <h2>Bulutli texnologiyalar tushunchasi va Google xizmatlarining ta’limiy hamda tadqiqot faoliyatidagi imkoniyatlari</h2>
+  <p class="lead-p">Bir vaqtlar har bir fabrika o‘z elektr generatorini qurardi. Keyin umumiy elektr tarmog‘i paydo bo‘ldi: endi rozetkaga ulanasiz va qancha ishlatgan bo‘lsangiz, shuncha to‘laysiz. Bulutli texnologiyalar hisoblash uchun aynan shu ishni qildi: «o‘z serveringiz» o‘rniga — internetdagi «hisoblash rozetkasi».</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Bulutli texnologiyalar</strong> (cloud computing) — umumiy hisoblash resurslariga (serverlar, xotira, dasturlar, xizmatlar) tarmoq orqali, istalgan joydan, talabga ko‘ra va minimal boshqaruv harakati bilan kirishni ta’minlovchi model. Foydalanuvchi uskunani emas, <b>xizmatni</b> oladi.</p></div>
+
+  <p>AQShning Standartlar va texnologiyalar milliy instituti (NIST) 2011-yilda bulutning <b>5 ta asosiy belgisini</b> ta’riflagan. Bu ta’rif hozir ham xalqaro miqyosda eng ko‘p tayaniladigan ta’riflardan biri:</p>
+  <div class="table-wrap"><div class="cap">13.1-jadval. Bulutli xizmatning 5 ta belgisi va ularning sotsiolog hayotidagi ko‘rinishi</div>
+  <table><thead><tr><th>Belgi</th><th>Ma’nosi</th><th>Tadqiqotchi uchun misol</th></tr></thead><tbody>
+    <tr><td>Talabga ko‘ra o‘z-o‘ziga xizmat</td><td>Resursni administratorsiz, o‘zingiz bir necha bosishda olasiz</td><td>Yangi Google Forms anketasini 2 daqiqada yaratish</td></tr>
+    <tr><td>Keng tarmoq orqali kirish</td><td>Istalgan qurilmadan — kompyuter, planshet, smartfon</td><td>Dala tadqiqotida telefondan jadvalga ma’lumot kiritish</td></tr>
+    <tr><td>Resurslar puli (umumiy hovuz)</td><td>Provayder serverlari ko‘p foydalanuvchiga taqsimlanadi</td><td>Siz serverni ko‘rmaysiz, lekin u millionlab foydalanuvchiga xizmat qiladi</td></tr>
+    <tr><td>Tezkor moslashuvchanlik</td><td>Kerak bo‘lsa resurs ko‘payadi, kerak bo‘lmasa kamayadi</td><td>Anketaga 10 emas, 10 000 kishi javob bersa ham tizim «yiqilmaydi»</td></tr>
+    <tr><td>O‘lchanadigan xizmat</td><td>Foydalanish hajmi hisoblanadi (GB, soat, foydalanuvchi)</td><td>Drive’dagi «15 GB dan 4,2 GB band» ko‘rsatkichi</td></tr>
+  </tbody></table></div>
+
+  <h3>Xizmat modellari: «pitsa» o‘xshatmasi</h3>
+  <p>Bulut xizmatlari provayder sizning o‘rningizga <b>qancha ishni</b> bajarishiga qarab uch modelga bo‘linadi. Tushunish oson bo‘lishi uchun pitsa bilan solishtiramiz.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">I</div><h4>IaaS — infratuzilma</h4><p>«Oshxona ijarasi»: pech va xona sizga beriladi, pitsani o‘zingiz pishirasiz. Virtual server, xotira. <i>Misol:</i> Amazon EC2, Google Compute Engine.</p></div>
+    <div class="feature"><div class="ic">P</div><h4>PaaS — platforma</h4><p>«Xamir va masalliq tayyor»: siz faqat o‘z retseptingizni (dasturingizni) qo‘shasiz. <i>Misol:</i> Google App Engine, Heroku.</p></div>
+    <div class="feature"><div class="ic">S</div><h4>SaaS — dastur</h4><p>«Pitsa uyga yetkazildi»: hamma narsa tayyor, faqat foydalanasiz. <i>Misol:</i> Google Docs, Gmail, Zoom, Telegram.</p></div>
+  </div>
+  <div class="callout tip"><span class="ct">Sotsiolog uchun</span><p>Sotsiologiya talabasi deyarli har doim <b>SaaS</b> darajasida ishlaydi: Forms, Sheets, Docs, Slides, Meet. Lekin katta ijtimoiy tarmoq ma’lumotlarini qayta ishlovchi hisoblash sotsiologiyasi (computational sociology) laboratoriyalari IaaS/PaaS’dan ham foydalanadi.</p></div>
+
+  <h3>Joylashtirish modellari</h3>
+  <div class="table-wrap"><div class="cap">13.2-jadval. Bulut kimga tegishli?</div>
+  <table><thead><tr><th>Model</th><th>Kimniki</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>Ommaviy bulut (public)</td><td>Provayder, xizmatdan hamma foydalanadi</td><td>Google Drive, Dropbox, OneDrive</td></tr>
+    <tr><td>Xususiy bulut (private)</td><td>Bitta tashkilot uchun</td><td>Universitetning ichki serveridagi fayl ombori</td></tr>
+    <tr><td>Gibrid bulut (hybrid)</td><td>Ikkalasining birikmasi</td><td>Maxfiy ma’lumot — ichki serverda, ommaviy materiallar — Google Drive’da</td></tr>
+  </tbody></table></div>
+
+  <h3>Simulyator: «Noutbuk yo‘qoldi!»</h3>
+  <p>Har bir faylingiz uchun saqlash joyini tanlang, keyin falokatni «ishga tushiring». Qaysi fayllar omon qolishini ko‘ring. Bir nechta falokatni sinab, eng ishonchli strategiyani toping.</p>
+  <div class="card" id="m13-bulut">
+    <style>
+      #m13-bulut .m13b-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 34px;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--surface-2);margin-bottom:6px}
+      #m13-bulut select{width:100%;padding:6px 8px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .85rem var(--f-body)}
+      #m13-bulut .m13b-st{font-size:1.2rem;text-align:center}
+      #m13-bulut .m13b-row.lost{background:rgba(220,38,38,.12)}
+      #m13-bulut .m13b-row.ok{background:rgba(5,150,105,.12)}
+      #m13-bulut .m13b-ev{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+      #m13-bulut .m13b-out{padding:12px 14px;border-radius:12px;border:1px dashed var(--line-2);font-size:.93rem;min-height:48px}
+      @media (max-width:560px){#m13-bulut .m13b-row{grid-template-columns:1fr 34px}#m13-bulut .m13b-row select{grid-column:1/2}}
+    </style>
+    <h4 style="margin-top:0">💻☁️ Fayllar qayerda saqlanadi?</h4>
+    <div class="m13b-list"></div>
+    <p style="margin:10px 0 4px;color:var(--text-2);font-size:.9rem">Falokatni tanlang:</p>
+    <div class="m13b-ev">
+      <button class="btn sm" type="button" data-e="stol">🚇 Noutbuk metroda qoldi</button>
+      <button class="btn sm" type="button" data-e="usb">🔌 Fleshka yo‘qoldi</button>
+      <button class="btn sm" type="button" data-e="net">📵 Qishloqda internet yo‘q</button>
+      <button class="btn sm" type="button" data-e="del">🗑 Fayl tasodifan o‘chirildi</button>
+      <button class="btn sm" type="button" data-e="hack">🔓 Parol o‘g‘irlandi</button>
+      <button class="btn sm" type="button" data-e="reset">↺</button>
+    </div>
+    <div class="m13b-out">Avval har bir fayl uchun joy tanlang, so‘ng falokatlardan birini bosing.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m13-bulut'); if(!w) return;
+    var files=[['📊 Anketa javoblari (240 ta)','loc'],['📝 Tadqiqot hisoboti (qoralama)','loc'],['🎙 Fokus-guruh audio yozuvi','usb'],['📑 Respondentlar ro‘yxati (ism, telefon)','loc']];
+    var opts={loc:'Faqat noutbukda',usb:'Fleshkada',cloud:'Google Drive (sinx.)',both:'Drive + offlayn nusxa'};
+    var list=w.querySelector('.m13b-list'), out=w.querySelector('.m13b-out');
+    files.forEach(function(f,i){
+      var r=document.createElement('div'); r.className='m13b-row';
+      var s='<span>'+f[0]+'</span><select aria-label="Saqlash joyi">';
+      for(var k in opts){ s+='<option value="'+k+'"'+(k===f[1]?' selected':'')+'>'+opts[k]+'</option>'; }
+      r.innerHTML=s+'</select><span class="m13b-st">·</span>'; list.appendChild(r);
+    });
+    var rows=list.querySelectorAll('.m13b-row');
+    function joy(i){ return rows[i].querySelector('select').value; }
+    var ev={
+      stol:{t:'Noutbuk yo‘qoldi.',f:function(j){return j==='cloud'||j==='both'||j==='usb';},izoh:'Bulutdagi fayllar yangi qurilmadan hisobga kirib tiklanadi. Faqat noutbukdagilar — yo‘q.'},
+      usb:{t:'Fleshka yo‘qoldi.',f:function(j){return j!=='usb';},izoh:'Fleshka — eng oson yo‘qoladigan va buziladigan saqlash vositasi. Uni zaxira uchun ishlating, yagona joy sifatida emas.'},
+      net:{t:'Internet yo‘q (dala tadqiqoti).',f:function(j){return j!=='cloud';},izoh:'Faqat bulutda turgan fayl internetsiz ochilmasligi mumkin. Yechim: Google Drive’da «offlayn foydalanish»ni oldindan yoqish (Drive + offlayn nusxa).'},
+      del:{t:'Fayl tasodifan o‘chirildi.',f:function(j){return j==='cloud'||j==='both';},izoh:'Drive’da o‘chirilgan fayl avval «Savat»ga (Trash) tushadi va 30 kun ichida tiklanadi; Docs/Sheets’da esa versiyalar tarixi ham bor. Noutbuk va fleshkada bunday «sug‘urta» doim ham bo‘lmaydi.'},
+      hack:{t:'Google hisobining paroli o‘g‘irlandi (ikki bosqichli himoya yo‘q).',f:function(j){return !(j==='cloud'||j==='both');},izoh:'Bulutning zaif nuqtasi — hisob xavfsizligi. Ikki bosqichli autentifikatsiyani (2FA) yoqing! Ayniqsa respondentlarning shaxsiy ma’lumotlari bo‘lgan faylni himoyalash zarur (15-ma’ruzada batafsil).'}
+    };
+    w.querySelectorAll('[data-e]').forEach(function(b){ b.addEventListener('click',function(){
+      var e=b.getAttribute('data-e');
+      if(e==='reset'){ rows.forEach(function(r,i){ r.className='m13b-row'; r.querySelector('.m13b-st').textContent='·'; r.querySelector('select').value=files[i][1]; }); out.textContent='Qayta boshlandi. Joylarni o‘zgartirib, yana sinab ko‘ring.'; return; }
+      var E=ev[e], omon=0;
+      rows.forEach(function(r,i){ var ok=E.f(joy(i)); if(ok) omon++; r.className='m13b-row '+(ok?'ok':'lost'); r.querySelector('.m13b-st').textContent=ok?'✅':(e==='hack'?'⚠️':'❌'); });
+      var hukm = e==='hack' ? (omon===rows.length?'Fayllaringiz o‘g‘ri yetolmaydigan joyda — lekin ular boshqa xavflarga ochiq!':'Bulutdagi '+(rows.length-omon)+' ta fayl begona odam qo‘liga tushishi mumkin.') : (omon+' / '+rows.length+' ta fayl omon qoldi.');
+      out.innerHTML='<b>'+E.t+'</b> '+hukm+'<br><span style="color:var(--text-2)">'+E.izoh+'</span>';
+    }); });
+  })();
+  </script>
+  <div class="callout info"><span class="ct">Xulosa simulyatordan</span><p>Ideal strategiya yo‘q — <b>«3-2-1» qoidasi</b> bor: ma’lumotning kamida <b>3</b> nusxasi, <b>2</b> xil vositada, ulardan <b>1</b> tasi boshqa joyda (masalan, bulutda). Bulut esa faqat kuchli parol va ikki bosqichli himoya bilan ishonchli.</p></div>
+
+  <h3>Google xizmatlari — sotsiologning raqamli laboratoriyasi</h3>
+  <p>Bitta Google hisobi bilan tadqiqotning deyarli har bir bosqichi uchun bepul vosita olasiz. Quyidagi jadval — sizning «asboblar qutingiz».</p>
+  <div class="table-wrap"><div class="cap">13.3-jadval. Google xizmatlari va ularning tadqiqotdagi o‘rni</div>
+  <table><thead><tr><th>Xizmat</th><th>Nima qiladi</th><th>Sotsiologik tadqiqotdagi vazifasi</th></tr></thead><tbody>
+    <tr><td><b>Google Scholar</b></td><td>Ilmiy maqolalar, kitoblar, dissertatsiyalar qidiruvi</td><td>Adabiyotlar sharhi, iqtiboslar sonini ko‘rish</td></tr>
+    <tr><td><b>Google Trends</b></td><td>Qidiruv so‘rovlariga qiziqish dinamikasi (0–100 nisbiy shkala)</td><td>Jamiyat qiziqishini kuzatish: «kontrakt», «grant», «ish» so‘zlari qachon ko‘p qidiriladi?</td></tr>
+    <tr><td><b>Google Forms</b></td><td>Onlayn anketa va testlar</td><td>Ma’lumot yig‘ish (2-ma’ruza va 2-amaliyotda o‘rgandingiz)</td></tr>
+    <tr><td><b>Google Sheets</b></td><td>Bulutli elektron jadval</td><td>Javoblarni saqlash, kodlash, hisoblash, diagramma</td></tr>
+    <tr><td><b>Google Docs</b></td><td>Bulutli matn muharriri</td><td>Tadqiqot dasturi, anketa matni, hisobotni birgalikda yozish</td></tr>
+    <tr><td><b>Google Slides</b></td><td>Taqdimotlar</td><td>Natijalarni himoya qilish va taqdim etish</td></tr>
+    <tr><td><b>Google Drive</b></td><td>Fayl ombori</td><td>Barcha materiallarni bir joyda tartibli saqlash</td></tr>
+    <tr><td><b>Google Meet</b></td><td>Videoqo‘ng‘iroqlar</td><td>Onlayn intervyu va fokus-guruhlar (respondent roziligi bilan!)</td></tr>
+    <tr><td><b>Google Calendar</b></td><td>Taqvim va eslatmalar</td><td>Dala ishlari jadvali, jamoa uchrashuvlari</td></tr>
+    <tr><td><b>Google Classroom</b></td><td>Virtual sinfxona</td><td>O‘qituvchi topshiriq beradi, talaba topshiradi</td></tr>
+    <tr><td><b>Google Maps / My Maps</b></td><td>Xaritalar</td><td>Respondentlar hududlarini, mahallalarni xaritada belgilash</td></tr>
+  </tbody></table></div>
+  <div class="callout note"><span class="ct">Bilasizmi?</span><p>Google Trends mutlaq qidiruvlar sonini emas, <b>nisbiy qiziqish</b>ni ko‘rsatadi: 100 — tanlangan davr ichidagi eng yuqori nuqta. Shuning uchun «50» degani «50 ta qidiruv» emas, balki «eng yuqori cho‘qqining yarmi». Bu — sotsiolog uchun muhim talqin qoidasi.</p></div>
+
+  <div class="w-match" data-title="Vazifa va xizmatni moslang"><script type="application/json">
+  [["Talabalarning bo‘sh vaqti haqidagi ilmiy maqolalarni topish","Google Scholar"],["300 ta respondentga anketa yuborish","Google Forms"],["Javoblar bo‘yicha foizlarni hisoblash","Google Sheets"],["Uch kishi hisobotni birgalikda yozishi","Google Docs"],["Toshkentdagi fokus-guruhni Andijondan o‘tkazish","Google Meet"],["«Ish o‘rinlari» mavzusiga qiziqish dinamikasini ko‘rish","Google Trends"]]
+  </script></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 13.1-mavzu"><script type="application/json">
+  [{"s":"Bulut — bu ma’lumot «havoda» saqlanadigan mavhum joy, unda real kompyuterlar yo‘q.","a":false,"e":"Bulut ortida ma’lumotlar markazlaridagi juda real serverlar turadi; biz ularni shunchaki ko‘rmaymiz."},
+   {"s":"Google Docs — SaaS modeliga misol.","a":true,"e":"Tayyor dasturdan brauzer orqali foydalanasiz — bu «Software as a Service»."},
+   {"s":"Google Trends’dagi 80 qiymati 80 ta qidiruv bo‘lganini bildiradi.","a":false,"e":"Bu nisbiy ko‘rsatkich: davr ichidagi eng yuqori nuqtaga (100) nisbatan qiziqish."},
+   {"s":"Bulutda saqlangan fayl hisob paroli o‘g‘irlansa xavf ostida qoladi.","a":true,"e":"Shu sabab kuchli parol va ikki bosqichli autentifikatsiya shart."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Drive, Docs, Sheets" data-sub="13.2-mavzu">
+  <h2>Google Drive, Google Docs, Google Sheets va boshqa xizmatlar orqali ma’lumotlarni yaratish, saqlash va almashish tamoyillari</h2>
+  <p class="lead-p">Google’ning ofis xizmatlari bitta g‘oyaga quriladi: <b>fayl bitta, u bulutda, odamlar esa unga keladi</b>. Siz «hisobot_final_final2.docx» ni Telegram orqali 5 marta yubormaysiz — bitta havolani ulashasiz, hamma bir faylda ishlaydi.</p>
+
+  <h3>1. Yaratish: hammasi Drive’dan boshlanadi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Hisobga kirish</div><p><code>drive.google.com</code> ga Google hisobingiz (Gmail) bilan kiring. Telefon uchun — Google Drive ilovasi.</p></li>
+    <li><div class="st-title">«+ Yangi» (New) tugmasi</div><p>Papka, Google Docs, Sheets, Slides, Forms yaratish yoki kompyuterdan fayl/papka yuklash (upload).</p></li>
+    <li><div class="st-title">Avtomatik saqlash</div><p>Docs va Sheets’da «Saqlash» tugmasi yo‘q: har bir o‘zgarish bir necha soniyada bulutga yoziladi («Barcha o‘zgarishlar Drive’da saqlandi»).</p></li>
+    <li><div class="st-title">Format moslashuvi</div><p>Word (.docx) va Excel (.xlsx) fayllarini Drive’da ochish va tahrirlash mumkin; teskarisi — «Fayl → Yuklab olish» orqali .docx, .xlsx, .pdf, .csv formatlarida saqlash.</p></li>
+  </ol>
+
+  <h3>2. Saqlash: 15 GB qanchaga yetadi?</h3>
+  <p>Bepul Google hisobiga <b>15 GB</b> joy beriladi va u <b>Gmail, Google Drive va Google Photos o‘rtasida umumiy</b>. Telefoningiz rasmlari avtomatik Photos’ga yuklansa, anketa uchun joy qolmasligi mumkin. Kalkulyatorda sinab ko‘ring (hajmlar taxminiy, o‘rtacha qiymatlar).</p>
+  <div class="card" id="m13-xotira">
+    <style>
+      #m13-xotira .m13x-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+      #m13-xotira label{display:flex;justify-content:space-between;font-size:.88rem;color:var(--text-2)}
+      #m13-xotira output{font:600 .85rem var(--f-mono);color:var(--accent)}
+      #m13-xotira input[type=range]{width:100%;accent-color:var(--accent)}
+      #m13-xotira .m13x-bar{display:flex;height:26px;border-radius:13px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line);margin-top:14px}
+      #m13-xotira .m13x-bar i{display:block;height:100%;transition:width .3s}
+      #m13-xotira .m13x-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--text-2);margin-top:6px}
+      #m13-xotira .m13x-leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--c)}
+      #m13-xotira .m13x-res{margin-top:10px;font-weight:700}
+    </style>
+    <h4 style="margin-top:0">🗄 15 GB kalkulyatori</h4>
+    <div class="m13x-g">
+      <div><label>📷 Telefondagi rasmlar <output data-o="foto">0</output></label><input type="range" min="0" max="6000" step="100" value="1500" data-k="foto" aria-label="rasmlar soni"></div>
+      <div><label>🎬 Video (daqiqa) <output data-o="video">0</output></label><input type="range" min="0" max="120" step="5" value="20" data-k="video" aria-label="video daqiqalar"></div>
+      <div><label>✉️ Gmail xatlari (ming) <output data-o="pochta">0</output></label><input type="range" min="0" max="50" step="1" value="5" data-k="pochta" aria-label="xatlar soni"></div>
+      <div><label>🎙 Intervyu audiolari (soat) <output data-o="audio">0</output></label><input type="range" min="0" max="100" step="1" value="10" data-k="audio" aria-label="audio soat"></div>
+    </div>
+    <div class="m13x-bar"><i style="background:#F2706A" data-b="foto"></i><i style="background:#A78BFA" data-b="video"></i><i style="background:#FBBF24" data-b="pochta"></i><i style="background:#34D399" data-b="audio"></i></div>
+    <div class="m13x-leg"><span style="--c:#F2706A">Rasmlar</span><span style="--c:#A78BFA">Video</span><span style="--c:#FBBF24">Pochta</span><span style="--c:#34D399">Audio</span></div>
+    <div class="m13x-res"></div>
+    <p style="margin:6px 0 0;font-size:.85rem;color:var(--text-2)">Taxminiy hajmlar: rasm ≈ 3 MB, 1 daqiqa Full HD video ≈ 100 MB, 1000 ta xat ≈ 50 MB, 1 soat MP3 audio ≈ 60 MB. Google Docs, Sheets, Slides, Forms fayllari esa juda kam joy egallaydi.</p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m13-xotira'); if(!w) return;
+    var kat={foto:3,video:100,pochta:50,audio:60}; var LIM=15*1024;
+    function upd(){
+      var jami=0, mb={};
+      w.querySelectorAll('input[type=range]').forEach(function(r){ var k=r.getAttribute('data-k'), v=+r.value; mb[k]=v*kat[k]; jami+=mb[k]; w.querySelector('[data-o="'+k+'"]').textContent=v; });
+      var sc=Math.max(jami,LIM);
+      for(var k in mb){ w.querySelector('[data-b="'+k+'"]').style.width=(mb[k]/sc*100)+'%'; }
+      var gb=(jami/1024).toFixed(1), res=w.querySelector('.m13x-res');
+      if(jami>LIM){ res.style.color='var(--bad)'; res.textContent='⛔ '+gb+' GB — 15 GB dan oshdi! Yangi anketa javoblari va xatlar endi saqlanmaydi. Yechim: keraksiz videolarni o‘chiring yoki rasmlarni boshqa joyga ko‘chiring.'; }
+      else if(jami>LIM*0.85){ res.style.color='var(--warn)'; res.textContent='⚠️ '+gb+' GB / 15 GB — joy tugashiga oz qoldi.'; }
+      else { res.style.color='var(--ok)'; res.textContent='✅ '+gb+' GB / 15 GB band. Tadqiqot uchun yana '+((LIM-jami)/1024).toFixed(1)+' GB bo‘sh.'; }
+    }
+    w.querySelectorAll('input[type=range]').forEach(function(r){ r.addEventListener('input',upd); });
+    upd();
+  })();
+  </script>
+
+  <h3>3. Almashish: havola emas, huquq ulashiladi</h3>
+  <p>Faylni ulashganda siz unga <b>kim</b> va <b>nima qila olishini</b> belgilaysiz. Bu — tadqiqot ma’lumotlarini himoyalashning birinchi qatlami.</p>
+  <div class="table-wrap"><div class="cap">13.4-jadval. Google Drive’dagi kirish huquqlari</div>
+  <table><thead><tr><th>Rol</th><th>Ko‘radi</th><th>Izoh qoldiradi</th><th>Tahrirlaydi</th><th>Qachon beriladi</th></tr></thead><tbody>
+    <tr><td>Ko‘ruvchi (Viewer)</td><td>✅</td><td>❌</td><td>❌</td><td>Yakuniy hisobotni o‘qituvchiga yoki tashkilotga yuborishda</td></tr>
+    <tr><td>Sharhlovchi (Commenter)</td><td>✅</td><td>✅</td><td>❌</td><td>Ilmiy rahbar anketa savollariga fikr bildirishi uchun</td></tr>
+    <tr><td>Muharrir (Editor)</td><td>✅</td><td>✅</td><td>✅</td><td>Jamoadagi hammualliflarga</td></tr>
+    <tr><td>Egasi (Owner)</td><td colspan="3">hamma huquq + o‘chirish va egalikni o‘tkazish</td><td>Faylni yaratgan kishi (bitta)</td></tr>
+  </tbody></table></div>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">🔒 Cheklangan (Restricted)</h4><p style="margin:0">Faylni faqat siz nomma-nom qo‘shgan odamlar ochadi. Respondentlar ma’lumotlari uchun <b>yagona to‘g‘ri tanlov</b>.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--warn)">🌐 Havolasi bor har kim (Anyone with the link)</h4><p style="margin:0">Havola qayerga borsa — fayl ham o‘sha yerga boradi. Ochiq e’lon yoki taqdimot uchun mos, xom ma’lumot uchun — xavfli.</p></div>
+  </div>
+  <div class="w-order" data-title="Faylni ilmiy rahbarga xavfsiz ulashish tartibi" data-desc="Qadamlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Drive’da faylni tanlab, «Ulashish» (Share) tugmasini bosish","Ilmiy rahbarning elektron pochta manzilini kiritish","Rolni tanlash: «Sharhlovchi»","«Umumiy kirish» bandida «Cheklangan» turganini tekshirish","Qisqa xabar yozib, «Yuborish»ni bosish"]
+  </script></div>
+
+  <h3>Simulyator: hamkorlikdagi hujjat</h3>
+  <p>Uch talaba — Aziz, Malika va Javohir — «Talabalarning bo‘sh vaqti» mavzusidagi hisobotni Google Docs’da birga yozmoqda. Hodisalarni tartib bilan ishga tushiring va o‘ngdagi <b>versiyalar tarixi</b>ni kuzating. Diqqat: kimdir xato qiladi — uni tiklay olasizmi?</p>
+  <div class="card" id="m13-docs">
+    <style>
+      #m13-docs .m13d-g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+      @media (max-width:700px){#m13-docs .m13d-g{grid-template-columns:1fr}}
+      #m13-docs .m13d-doc{background:#fff;color:#1A2233;border-radius:12px;padding:18px 20px;border:1px solid var(--line);min-height:250px;font:400 .93rem/1.6 "Nunito",sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+      #m13-docs .m13d-doc h5{margin:10px 0 2px;font:700 .95rem "Manrope",sans-serif}
+      #m13-docs .m13d-doc p{margin:0 0 4px}
+      #m13-docs .cur{display:inline-block;font:700 .7rem var(--f-body);color:#fff;padding:0 5px;border-radius:4px;margin-left:3px;vertical-align:1px}
+      #m13-docs .sug{background:rgba(5,150,105,.15);color:#047857;text-decoration:underline}
+      #m13-docs .del{background:rgba(220,38,38,.12);color:#B91C1C;text-decoration:line-through}
+      #m13-docs .kom{background:rgba(251,191,36,.35)}
+      #m13-docs .m13d-top{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+      #m13-docs .av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 .75rem var(--f-body)}
+      #m13-docs .m13d-h{list-style:none;margin:0;padding:0;max-height:270px;overflow:auto}
+      #m13-docs .m13d-h li{padding:7px 9px;border-radius:9px;border:1px solid var(--line);margin-bottom:5px;font-size:.84rem;cursor:pointer}
+      #m13-docs .m13d-h li:hover{border-color:var(--accent)}
+      #m13-docs .m13d-h li.on{background:rgba(var(--accent-rgb),.12);border-color:var(--accent)}
+      #m13-docs .m13d-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+      #m13-docs .m13d-msg{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:.9rem}
+    </style>
+    <div class="m13d-top"><b>📄 Hisobot: Talabalarning bo‘sh vaqti</b><span style="flex:1"></span><span class="av" style="background:#2563EB">A</span><span class="av" style="background:#DB2777">M</span><span class="av" style="background:#059669">J</span><span class="chip" style="padding:3px 10px">🔒 Cheklangan</span></div>
+    <div class="m13d-g">
+      <div class="m13d-doc"></div>
+      <div><b style="font-size:.9rem">🕘 Versiyalar tarixi</b><p style="margin:2px 0 8px;font-size:.8rem;color:var(--text-2)">Versiyani bosing — ko‘rasiz; «Shu versiyani tiklash» — qaytarasiz.</p><ul class="m13d-h"></ul><button class="btn sm m13d-tik" type="button" disabled>⟲ Shu versiyani tiklash</button></div>
+    </div>
+    <div class="m13d-btns"></div>
+    <div class="m13d-msg">1-hodisadan boshlang.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m13-docs'); if(!w) return;
+    var C={A:['Aziz','#2563EB'],M:['Malika','#DB2777'],J:['Javohir','#059669']};
+    function cur(k){ return '<span class="cur" style="background:'+C[k][1]+'">'+C[k][0]+'</span>'; }
+    var S0={kirish:'',natija:'',xulosa:'',kom:false,sug:false,del:false,acc:false};
+    var steps=[
+      {b:'1. Aziz kirishni yozadi',k:'A',f:function(s){s.kirish='Tadqiqot maqsadi — Andijon davlat universiteti 1-kurs talabalarining bo‘sh vaqtini qanday o‘tkazishini aniqlash. So‘rovnomada 120 nafar talaba ishtirok etdi.';},m:'Aziz yozayotganda boshqalar uning kursorini ko‘k rangda ko‘radi. «Saqlash» bosilmadi — Docs o‘zi saqladi.'},
+      {b:'2. Malika natijalarni qo‘shadi',k:'M',f:function(s){s.natija='Respondentlarning 46 foizi bo‘sh vaqtining asosiy qismini ijtimoiy tarmoqlarda, 22 foizi sportda, 18 foizi kitob o‘qishda, 14 foizi esa qo‘shimcha ishda o‘tkazadi.';},m:'Ikki kishi bir vaqtda turli bo‘limlarda yozdi — hech qanday «fayl ziddiyati» yo‘q.'},
+      {b:'3. Rahbar izoh qoldiradi',k:'J',f:function(s){s.kom=true;},m:'Ilmiy rahbar «sharhlovchi» roliga ega: matnni o‘zgartira olmaydi, lekin izoh qoldiradi: «46% — 120 kishidan nechta? Mutlaq sonni ham yozing». (Bu yerda Javohir rahbar izohini o‘qib chiqdi.)'},
+      {b:'4. Javohir taklif rejimida tuzatadi',k:'J',f:function(s){s.sug=true;},m:'Javohir matnni o‘chirmadi — «Taklif rejimi»da qo‘shimcha kiritdi. Yashil — taklif qilingan matn.'},
+      {b:'5. Malika taklifni qabul qiladi',k:'M',f:function(s){if(s.sug){s.acc=true;s.sug=false;s.kom=false;}},m:'Taklif qabul qilindi va izoh «hal qilindi» deb belgilandi.'},
+      {b:'6. ⚠ Javohir tasodifan natijalarni o‘chiradi',k:'J',f:function(s){s.del=true;s.natija='';},m:'Voy! Javohir noto‘g‘ri bo‘limni belgilab, Delete bosib yubordi. Natijalar yo‘qoldi… Versiyalar tarixidan natijalar bor versiyani tanlab, tiklang!'},
+      {b:'7. Aziz xulosa yozadi',k:'A',f:function(s){s.xulosa='Xulosa: talabalar bo‘sh vaqtining katta qismi raqamli muhitda o‘tmoqda; bu universitetning onlayn klub va loyihalarni rivojlantirishi uchun imkoniyat.';},m:'Hujjat tayyor. Versiyalar tarixida hamma qadam saqlanib qoldi.'}
+    ];
+    var hist=[], st=JSON.parse(JSON.stringify(S0)), next=0, sel=-1;
+    var doc=w.querySelector('.m13d-doc'), hl=w.querySelector('.m13d-h'), msg=w.querySelector('.m13d-msg'), tik=w.querySelector('.m13d-tik'), btns=w.querySelector('.m13d-btns');
+    function render(s,k){
+      var nat=s.natija;
+      if(nat && s.acc) nat=nat.replace('46 foizi','46 foizi (55 nafar)');
+      if(nat && s.sug) nat=nat.replace('46 foizi','46 foizi<span class="sug"> (55 nafar)</span>');
+      if(nat && s.kom) nat=nat.replace('46 foizi','<span class="kom" title="Izoh">46 foizi</span>');
+      var h='<h5>1. Kirish</h5><p>'+(s.kirish||'<i style="color:#9AA3B2">…bo‘sh</i>')+(k==='A'&&s.kirish&&!s.xulosa?cur('A'):'')+'</p>';
+      h+='<h5>2. Natijalar</h5><p>'+(nat||'<i style="color:#9AA3B2">…bo‘sh</i>')+(k&&k!=='A'&&!s.xulosa?cur(k):'')+'</p>';
+      if(s.kom) h+='<p style="font-size:.8rem;background:#FEF3C7;border-radius:8px;padding:6px 8px;color:#92400E">💬 <b>Ilmiy rahbar:</b> 46% — 120 kishidan nechta? Mutlaq sonni ham yozing.</p>';
+      h+='<h5>3. Xulosa</h5><p>'+(s.xulosa||'<i style="color:#9AA3B2">…bo‘sh</i>')+(s.xulosa&&k==='A'?cur('A'):'')+'</p>';
+      doc.innerHTML=h;
+    }
+    function drawHist(){
+      hl.innerHTML='';
+      hist.forEach(function(v,i){ var li=document.createElement('li'); li.className=(i===sel?'on':''); li.innerHTML='<b style="color:'+C[v.k][1]+'">'+C[v.k][0]+'</b> · 10:'+(10+i*3)+' — '+v.t; li.addEventListener('click',function(){ sel=i; render(v.s,null); tik.disabled=(i===hist.length-1); drawHist(); msg.textContent='Siz '+(i+1)+'-versiyani ko‘ryapsiz (faqat ko‘rish). Tiklash uchun tugmani bosing.'; }); hl.appendChild(li); });
+    }
+    function drawBtns(){
+      btns.innerHTML='';
+      if(next<steps.length){ var b=document.createElement('button'); b.type='button'; b.className='btn sm primary'; b.textContent=steps[next].b; b.addEventListener('click',run); btns.appendChild(b); }
+      var r=document.createElement('button'); r.type='button'; r.className='btn sm'; r.textContent='↺ Qaytadan'; r.addEventListener('click',function(){ hist=[]; st=JSON.parse(JSON.stringify(S0)); next=0; sel=-1; tik.disabled=true; render(st,null); drawHist(); drawBtns(); msg.textContent='1-hodisadan boshlang.'; }); btns.appendChild(r);
+    }
+    function run(){
+      var S=steps[next]; S.f(st); hist.push({t:S.b.replace(/^\d+\.\s*/,''),k:S.k,s:JSON.parse(JSON.stringify(st))}); sel=hist.length-1; next++;
+      render(st,S.k); drawHist(); drawBtns(); tik.disabled=true; msg.textContent=S.m;
+    }
+    tik.addEventListener('click',function(){
+      if(sel<0) return; var v=hist[sel]; st=JSON.parse(JSON.stringify(v.s)); st.del=false;
+      hist.push({t:'«'+v.t+'» versiyasi tiklandi',k:'A',s:JSON.parse(JSON.stringify(st))}); sel=hist.length-1; tik.disabled=true;
+      render(st,null); drawHist();
+      msg.innerHTML=st.natija?'✅ <b>Natijalar qaytdi!</b> Versiyalar tarixi tufayli hech narsa yo‘qolmadi. E’tibor bering: tiklash ham yangi versiya sifatida yozildi — tarix hech qachon «o‘chirilmaydi».':'Bu versiyada natijalar yo‘q edi. Boshqa (natijalar bor) versiyani tanlab ko‘ring.';
+    });
+    render(st,null); drawBtns();
+  })();
+  </script>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Simulyatorda natijalarni tiklagach, 7-hodisani bosing — jamoa tiklangan versiya ustida ishni davom ettiradi. Haqiqiy Google Docs’da versiyani tiklash <b>«Fayl → Versiyalar tarixi → Versiyalar tarixini ko‘rish»</b> (Ctrl+Alt+Shift+H) orqali bajariladi. Muhim bosqichlarga nom bering: «Rahbarga yuborilgan variant».</p></div>
+
+  <h3>Boshqa foydali imkoniyatlar</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">📝 Google Docs</h4><ul class="clean"><li>Ovozli yozish (Voice typing) — intervyu konspekti uchun</li><li>Izohlarda <code>@ism</code> — hamkasbga vazifa biriktirish</li><li>Mundarija va sarlavha uslublari (5-ma’ruzadagi Word tamoyillari kabi)</li><li>Offlayn rejim — internet yo‘q joyda ham yozish</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">📊 Google Sheets</h4><ul class="clean"><li>Forms javoblari avtomatik yangi qatorga tushadi</li><li><code>=COUNTIF</code>, <code>=AVERAGE</code>, <code>=QUERY</code> kabi funksiyalar</li><li>Kim qaysi katakni o‘zgartirganini ko‘rish (katak tarixi)</li><li>Varaq yoki diapazonni himoyalash (Protect range)</li></ul></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Jamoaviy hamkorlik" data-sub="13.3-mavzu">
+  <h2>Sotsiologik tadqiqot jarayonida jamoaviy va masofaviy hamkorlikni tashkil etish imkoniyatlari</h2>
+  <p class="lead-p">Zamonaviy sotsiologik tadqiqot kamdan-kam hollarda bir kishining ishi. Anketani biri tuzadi, dala ishini uch-to‘rt kishi olib boradi, ma’lumotni boshqasi kodlaydi, hisobotni hamma yozadi. Ular turli shaharlarda bo‘lishi ham mumkin. Bulut bu jamoani <b>bitta «raqamli auditoriya»</b>ga yig‘adi.</p>
+
+  <h3>Bulutdagi tadqiqot konveyeri</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 700 170" role="img" aria-label="Forms dan Slides gacha bo‘lgan tadqiqot konveyeri">
+      <g font-family="Nunito, sans-serif" font-size="13" text-anchor="middle">
+        <rect x="10" y="50" width="120" height="70" rx="14" fill="#E0E7FF" stroke="#6366F1" stroke-width="2"/><text x="70" y="80" fill="#3730A3" font-weight="700">Google Forms</text><text x="70" y="100" fill="#4B5563" font-size="11">ma’lumot yig‘ish</text>
+        <rect x="150" y="50" width="120" height="70" rx="14" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/><text x="210" y="80" fill="#166534" font-weight="700">Google Sheets</text><text x="210" y="100" fill="#4B5563" font-size="11">saqlash, hisoblash</text>
+        <rect x="290" y="50" width="120" height="70" rx="14" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/><text x="350" y="80" fill="#854D0E" font-weight="700">Diagrammalar</text><text x="350" y="100" fill="#4B5563" font-size="11">vizuallashtirish</text>
+        <rect x="430" y="50" width="120" height="70" rx="14" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text x="490" y="80" fill="#1E40AF" font-weight="700">Google Docs</text><text x="490" y="100" fill="#4B5563" font-size="11">hisobot yozish</text>
+        <rect x="570" y="50" width="120" height="70" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/><text x="630" y="80" fill="#9F1239" font-weight="700">Google Slides</text><text x="630" y="100" fill="#4B5563" font-size="11">taqdim etish</text>
+        <g stroke="#94A3B8" stroke-width="2.5" fill="none"><path d="M130 85h20"/><path d="M270 85h20"/><path d="M410 85h20"/><path d="M550 85h20"/></g>
+        <rect x="10" y="135" width="680" height="26" rx="13" fill="#F1F5F9" stroke="#CBD5E1"/><text x="350" y="153" fill="#334155" font-size="12">☁️ Hammasi bitta Google Drive papkasida · jamoa a’zolari rolga qarab kiradi · Meet va Calendar orqali muloqot</text>
+        <text x="350" y="30" fill="#334155" font-size="14" font-weight="700">Bitta tadqiqot — bitta bulutli «quvur»</text>
+      </g>
+    </svg>
+    <figcaption><b>13.1-rasm.</b> Onlayn sotsiologik tadqiqotning bulutli ish oqimi</figcaption>
+  </figure>
+
+  <h3>Jamoa rollari va kirish huquqlari</h3>
+  <div class="table-wrap"><div class="cap">13.5-jadval. Talabalar tadqiqot guruhining namunaviy tuzilmasi</div>
+  <table><thead><tr><th>Rol</th><th>Vazifasi</th><th>Asosiy vosita</th><th>Huquq</th></tr></thead><tbody>
+    <tr><td>Loyiha rahbari (koordinator)</td><td>Rejalashtirish, muddatlar, yakuniy tahrir</td><td>Calendar, Docs</td><td>Papka egasi</td></tr>
+    <tr><td>Anketa muallifi</td><td>Savollarni tuzish, sinov so‘rovi</td><td>Forms</td><td>Muharrir</td></tr>
+    <tr><td>Dala xodimlari (intervyuerlar)</td><td>Respondentlarni topish, intervyu</td><td>Forms (telefondan), Meet</td><td>Faqat anketani to‘ldirish havolasi</td></tr>
+    <tr><td>Ma’lumot tahlilchisi</td><td>Tozalash, kodlash, hisob-kitob</td><td>Sheets</td><td>Muharrir (javoblar jadvali)</td></tr>
+    <tr><td>Ilmiy rahbar</td><td>Metodik nazorat va maslahat</td><td>Docs izohlari</td><td>Sharhlovchi</td></tr>
+  </tbody></table></div>
+
+  <h3>Papka va fayl nomlash odobi</h3>
+  <p>Bulutda tartib bo‘lmasa, «bulut» tezda «tuman»ga aylanadi. Oddiy qoidalar jamoani soatlab qidiruvdan qutqaradi:</p>
+  <pre class="code"><span class="code-cap">namunaviy tuzilma</span>📁 2026_Bosh_vaqt_tadqiqoti
+   📁 01_Reja_va_dastur
+   📁 02_Anketa          → anketa_v3_2026-11-20.docx
+   📁 03_Xom_malumotlar  → javoblar_2026-11-28.xlsx   <span class="tc"># 🔒 faqat tahlilchi va rahbar</span>
+   📁 04_Tahlil
+   📁 05_Hisobot_va_taqdimot</pre>
+  <div class="dodont">
+    <div class="do"><h4>✓ Shunday qiling</h4><ul><li>Papkalarni raqam bilan tartiblang (01_, 02_…)</li><li>Sanani YYYY-MM-DD ko‘rinishida yozing — fayllar o‘zi tartiblanadi</li><li>Bitta «haqiqat manbai»: bitta asosiy jadval</li><li>Muhim versiyalarga nom bering</li></ul></div>
+    <div class="dont"><h4>✕ Bunday qilmang</h4><ul><li>«yangi_papka(2)», «final_FINAL_oxirgi.docx»</li><li>Xom ma’lumotni «havolasi bor har kim»ga ochish</li><li>Bir faylning 5 nusxasini Telegram’da aylantirish</li><li>Shaxsiy Gmail’da jamoa fayllarini «egasiz» qoldirish</li></ul></div>
+  </div>
+
+  <h3>Masofaviy hamkorlikning sotsiologik jihati</h3>
+  <p>Bulutli hamkorlik — faqat texnik qulaylik emas, u <b>ijtimoiy jarayon</b> hamdir. Sotsiolog sifatida quyidagilarga e’tibor bering:</p>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">⚖️</div><h4>Raqamli tengsizlik</h4><p>Jamoa a’zolarining hammasida ham barqaror internet va kompyuter bo‘lmasligi mumkin. Vazifalarni taqsimlashda buni hisobga oling (offlayn rejim, telefon ilovalari).</p></div>
+    <div class="feature"><div class="ic">👁</div><h4>Hissa shaffofligi</h4><p>Versiyalar tarixi kim qancha ishlaganini ko‘rsatadi. Bu adolatli baholashga yordam beradi, lekin «kuzatuv»dek tuyulishi ham mumkin — jamoa qoidalarini oldindan kelishing.</p></div>
+    <div class="feature"><div class="ic">🕒</div><h4>Sinxron va asinxron ish</h4><p>Meet — bir vaqtda (sinxron), Docs izohlari — har kim o‘z vaqtida (asinxron). Yaxshi jamoa ikkalasini muvozanatlaydi.</p></div>
+    <div class="feature"><div class="ic">🔐</div><h4>Mas’uliyat</h4><p>Respondent ma’lumotlari bulutda bo‘lsa, ularni himoyalash butun jamoaning burchi (15–16-ma’ruzalar).</p></div>
+  </div>
+
+  <div class="w-quiz" data-title="Vaziyatli savollar"><script type="application/json">
+  [{"q":"Ilmiy rahbar anketa savollariga fikr bildirishi kerak, lekin matnni o‘zi o‘zgartirmasligi lozim. Qaysi rolni berasiz?","o":["Sharhlovchi","Muharrir","Ko‘ruvchi","Egasi"],"a":0,"e":"Sharhlovchi izoh qoldiradi, lekin tahrirlay olmaydi."},
+   {"q":"Fokus-guruh Andijon va Namangandagi ishtirokchilar bilan onlayn o‘tkazilmoqda. Avval nima qilish shart?","o":["Ishtirokchilardan yozib olishga rozilik olish","Videoni darhol YouTube’ga yuklash","Hammaga muharrir huquqini berish","Kamerani o‘chirib qo‘yish"],"a":0,"e":"Yozib olishdan oldin xabardor rozilik — tadqiqot etikasining asosiy talabi."},
+   {"q":"Jamoada kimdir hisobotning bir bo‘limini tasodifan o‘chirdi. Eng to‘g‘ri harakat?","o":["Versiyalar tarixidan oldingi holatni tiklash","Bo‘limni yoddan qayta yozish","Yangi fayl ochish","O‘chirgan odamni guruhdan chiqarish"],"a":0,"e":"Versiyalar tarixi aynan shunday holatlar uchun."},
+   {"q":"Respondentlarning telefon raqamlari bor jadval uchun «Umumiy kirish» qanday bo‘lishi kerak?","o":["Cheklangan","Havolasi bor har kim — ko‘ruvchi","Havolasi bor har kim — muharrir","Internetda ommaviy"],"a":0,"e":"Shaxsiy ma’lumot faqat nomma-nom ruxsat berilgan a’zolarga ochiq bo‘lishi kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘ri yo‘l</th></tr></thead><tbody>
+    <tr><td>«Havolasi bor har kim — muharrir» bilan ulashish</td><td>Havola guruhdan tashqariga chiqsa, begona odam ma’lumotni o‘zgartiradi yoki o‘chiradi</td><td>Nomma-nom ulashish, minimal zarur rol</td></tr>
+    <tr><td>Faylni faqat bulutda saqlash va offlayn rejimni yoqmaslik</td><td>Internet yo‘q dala sharoitida ish to‘xtaydi</td><td>Offlayn rejim + davriy yuklab olingan zaxira</td></tr>
+    <tr><td>Bitta faylning ko‘p nusxasini almashish</td><td>Qaysi nusxa oxirgisi ekani noma’lum, ma’lumot yo‘qoladi</td><td>Bitta bulutli fayl va havola</td></tr>
+    <tr><td>Hisobda ikki bosqichli himoya yo‘q</td><td>Parol o‘g‘irlansa, butun tadqiqot arxivi ochiladi</td><td>2FA ni yoqish, kuchli parol</td></tr>
+    <tr><td>Rasmlar avtomatik Photos’ga yuklanib, 15 GB to‘lishi</td><td>Yangi anketa javoblari va xatlar saqlanmaydi</td><td>Xotirani muntazam nazorat qilish</td></tr>
+    <tr><td>Jamoa fayllari talabaning shaxsiy hisobida «egasiz» qolishi</td><td>U kursni tugatib ketsa, papka yo‘qoladi</td><td>Egalikni loyiha rahbariga o‘tkazish yoki umumiy disk</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Bulut — internet orqali, talabga ko‘ra beriladigan hisoblash resurslari; 5 belgi: o‘z-o‘ziga xizmat, keng kirish, resurslar puli, moslashuvchanlik, o‘lchanadigan xizmat.</li>
+    <li>IaaS → PaaS → SaaS: provayder bajaradigan ish ko‘payib boradi. Google Docs — SaaS.</li>
+    <li>Bepul hisob: 15 GB, Gmail + Drive + Photos uchun umumiy.</li>
+    <li>Rollar: ko‘ruvchi, sharhlovchi, muharrir, egasi. Shaxsiy ma’lumot — faqat «Cheklangan».</li>
+    <li>Versiyalar tarixi va taklif rejimi — xavfsiz hamkorlik vositalari.</li>
+    <li>«3-2-1»: 3 nusxa, 2 xil vosita, 1 tasi boshqa joyda.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">🎓</span><b>HEMIS va Classroom</b>Universitetdagi topshiriqlar, baholar va materiallar ham bulutli tizimlarda saqlanadi.</div>
+    <div><span class="e">📱</span><b>Telegram «Saqlangan xabarlar»</b>Ko‘pchilik undan «bulut» sifatida foydalanadi — lekin u tadqiqot arxivi uchun tartibli joy emas.</div>
+    <div><span class="e">🏛</span><b>my.gov.uz</b>Davlat xizmatlari ham bulut tamoyilida: hujjat sizda emas, tizimda — siz unga kirasiz.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Google Docs’da o‘zgarishlarni saqlash uchun har safar Ctrl+S bosish kerak.","a":false,"e":"Docs avtomatik saqlaydi."},
+   {"s":"Drive’da o‘chirilgan fayl darhol va butunlay yo‘qoladi.","a":false,"e":"Avval «Savat»ga tushadi va 30 kun ichida tiklanishi mumkin."},
+   {"s":"Sharhlovchi rolidagi foydalanuvchi matnni o‘zgartira olmaydi.","a":true,"e":"U faqat izoh va (Docs’da) taklif qoldira oladi."},
+   {"s":"15 GB bepul joy faqat Google Drive uchun ajratilgan.","a":false,"e":"U Gmail, Drive va Photos o‘rtasida umumiy."},
+   {"s":"Versiyani tiklash oldingi versiyalarni tarixdan o‘chirib yuboradi.","a":false,"e":"Tiklash ham yangi versiya sifatida yoziladi; tarix saqlanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="13-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Bulutli texnologiyalarning mohiyati nimada?","o":["Hisoblash resurslari internet orqali talabga ko‘ra xizmat sifatida beriladi","Fayllar faqat fleshkada saqlanadi","Kompyuter internetsiz ishlaydi","Barcha dasturlar kompyuterga o‘rnatiladi"],"a":0,"e":"Foydalanuvchi uskunani emas, xizmatni oladi."},
+   {"q":"Quyidagilardan qaysi biri SaaS modeliga misol?","o":["Google Sheets","Virtual server ijarasi","Dasturchilar uchun platforma","Shaxsiy kompyuter"],"a":0,"e":"Tayyor dasturdan brauzer orqali foydalaniladi."},
+   {"q":"NIST bo‘yicha bulutning belgilari qatoriga nima kirmaydi?","o":["Faqat bitta qurilmadan kirish","Talabga ko‘ra o‘z-o‘ziga xizmat","Tezkor moslashuvchanlik","O‘lchanadigan xizmat"],"a":0,"e":"Aksincha — keng tarmoq orqali turli qurilmalardan kirish."},
+   {"q":"Bepul Google hisobidagi 15 GB qaysi xizmatlar o‘rtasida taqsimlanadi?","o":["Gmail, Drive, Photos","Faqat Drive","Docs va Sheets","YouTube va Maps"],"a":0,"e":"Uch xizmat uchun umumiy xotira."},
+   {"q":"Adabiyotlar sharhi uchun ilmiy maqolalarni topishga eng mos xizmat?","o":["Google Scholar","Google Trends","Google Calendar","Google Keep"],"a":0,"e":"Scholar — ilmiy nashrlar qidiruv tizimi."},
+   {"q":"Google Trends ko‘rsatkichi 100 bo‘lsa, bu nimani bildiradi?","o":["Tanlangan davrdagi eng yuqori nisbiy qiziqish","Aynan 100 ta qidiruv","100 ming foydalanuvchi","100% respondent qo‘llab-quvvatladi"],"a":0,"e":"Shkala nisbiy: 0–100."},
+   {"q":"Hammuallifga matnni tahrirlash huquqini berish uchun qaysi rol kerak?","o":["Muharrir","Ko‘ruvchi","Sharhlovchi","Mehmon"],"a":0,"e":"Faqat muharrir tahrirlay oladi."},
+   {"q":"Matnni o‘zgartirmasdan tuzatish taklif qilish imkoniyati qanday ataladi?","o":["Taklif rejimi","Versiyalar tarixi","Offlayn rejim","Ovozli yozish"],"a":0,"e":"Suggesting mode — o‘zgarishlar muallif tasdig‘ini kutadi."},
+   {"q":"«3-2-1» zaxiralash qoidasining mazmuni?","o":["3 nusxa, 2 xil vosita, 1 tasi boshqa joyda","3 ta parol, 2 ta hisob, 1 ta qurilma","3 kun, 2 hafta, 1 oy","3 ta papka, 2 ta fayl, 1 ta havola"],"a":0,"e":"Bitta falokat barcha nusxalarni yo‘q qilmasligi uchun."},
+   {"q":"Respondentlar shaxsiy ma’lumotlari bor faylni ulashishning to‘g‘ri usuli?","o":["Cheklangan kirish, nomma-nom, minimal rol","Havolasi bor har kimga muharrir","Ochiq Telegram kanalga havola","Ijtimoiy tarmoqqa skrinshot"],"a":0,"e":"Kirishni faqat zarur odamlar bilan cheklash — ma’lumot himoyasining asosi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Bulutli texnologiyalar deganda nimani tushunasiz?</summary><p>Serverlar, xotira, dasturlar kabi hisoblash resurslarini internet orqali, istalgan joydan va talabga ko‘ra xizmat sifatida olish modeli. Resurslar provayderning ma’lumotlar markazida joylashadi.</p></details>
+    <details class="qa"><summary>Bulutning 5 ta asosiy belgisini sanang.</summary><p>Talabga ko‘ra o‘z-o‘ziga xizmat; keng tarmoq orqali kirish; resurslar puli; tezkor moslashuvchanlik; o‘lchanadigan xizmat (NIST, 2011).</p></details>
+    <details class="qa"><summary>IaaS, PaaS va SaaS modellari bir-biridan nima bilan farq qiladi?</summary><p>Provayder bajaradigan ish hajmi bilan: IaaS — faqat infratuzilma (virtual server), PaaS — dastur ishlab chiqish platformasi, SaaS — to‘liq tayyor dastur (Google Docs, Gmail).</p></details>
+    <details class="qa"><summary>Google xizmatlaridan qaysilari sotsiologik tadqiqotning qaysi bosqichida qo‘llanadi?</summary><p>Adabiyot: Scholar; ma’lumot yig‘ish: Forms, Meet; saqlash va tahlil: Sheets, Drive; hisobot: Docs; taqdimot: Slides; rejalashtirish: Calendar; jamoatchilik qiziqishi: Trends.</p></details>
+    <details class="qa"><summary>Google Drive’dagi kirish huquqlarini tushuntiring.</summary><p>Ko‘ruvchi — faqat o‘qiydi; sharhlovchi — izoh qoldiradi; muharrir — tahrirlaydi; egasi — barcha huquqlar, o‘chirish va egalikni o‘tkazish.</p></details>
+    <details class="qa"><summary>«Cheklangan» va «Havolasi bor har kim» rejimlarining farqi nimada?</summary><p>Birinchisida faqat nomma-nom qo‘shilganlar kiradi; ikkinchisida havolani olgan har kim kiradi. Shaxsiy ma’lumotlar uchun faqat cheklangan rejim.</p></details>
+    <details class="qa"><summary>Versiyalar tarixi tadqiqot jamoasiga qanday foyda beradi?</summary><p>Tasodifiy o‘chirish yoki xatoni tiklash, kim qanday hissa qo‘shganini ko‘rish, muhim bosqichlarni (masalan, rahbarga yuborilgan variant) nom bilan saqlash.</p></details>
+    <details class="qa"><summary>Masofaviy hamkorlikda qanday ijtimoiy muammolar paydo bo‘lishi mumkin?</summary><p>Raqamli tengsizlik (internet, qurilma), mas’uliyatning noaniqligi, nazorat hissi, muloqotdagi uzilishlar; shuningdek, ma’lumot xavfsizligi bo‘yicha jamoaviy mas’uliyat.</p></details>
+    <details class="qa"><summary>«3-2-1» qoidasini misol bilan tushuntiring.</summary><p>Anketa javoblarining 3 nusxasi: noutbukda, tashqi diskda (2-vosita) va Google Drive’da (boshqa joy). Bitta falokat hammasini yo‘q qila olmaydi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Raqamli sotsiologik tadqiqot metodlari va onlayn ma’lumot yig‘ish»</b> (12 soat). Bu darsga bog‘liq qismi — tadqiqot uchun bulutli ish muhitini tashkil etish.</p>
+  <ol class="num-list">
+    <li>Google Drive’da variantingiz mavzusi bo‘yicha tadqiqot papkasini 13.3-mavzudagi tuzilma asosida yarating (kamida 5 ta ichki papka, nomlash qoidasiga rioya qiling).</li>
+    <li>Google Docs’da 1 sahifalik tadqiqot rejasi (muammo, maqsad, 3 ta vazifa, ma’lumot yig‘ish usuli) yozing; uni kursdoshingizga <b>sharhlovchi</b> sifatida ulashing va kamida 2 ta izoh oling, ularga javob bering.</li>
+    <li>Google Trends’da mavzuga oid 2 ta kalit so‘zni O‘zbekiston bo‘yicha so‘nggi 12 oyga solishtiring, grafik skrinshotini oling va 3–4 gapda sotsiologik talqin yozing (nisbiy shkalani unutmang).</li>
+    <li>Versiyalar tarixidan skrinshot va ulashish oynasining skrinshotini hisobotga qo‘shing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: tadqiqot mavzusi"><script type="application/json">
+  ["Talabalarning bo‘sh vaqtini o‘tkazish shakllari","Yoshlar orasida onlayn ta’limga munosabat","Mahalla faolligi va yoshlarning ishtiroki","Talabalarning yarim kunlik ish bilan bandligi","Oilaviy byudjet va onlayn xaridlar","Ijtimoiy tarmoqlarda o‘tkaziladigan vaqt va o‘zlashtirish","Talabalar yotoqxonasidagi ijtimoiy muhit","Kitobxonlik madaniyati: qog‘oz va elektron kitob","Yoshlarning kasb tanlashiga ta’sir etuvchi omillar","Jamoat transportidan foydalanish va qoniqish darajasi","Talabalarning sog‘lom turmush tarziga munosabati","Davlat interaktiv xizmatlaridan (my.gov.uz) foydalanish tajribasi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Drive papka tuzilmasi mantiqiy, nomlash qoidalariga mos</td><td>1</td></tr>
+    <tr><td>Tadqiqot rejasi to‘liq, izohlarga javob berilgan (hamkorlik izi bor)</td><td>1</td></tr>
+    <tr><td>Kirish huquqlari to‘g‘ri sozlangan (skrinshot bilan)</td><td>1</td></tr>
+    <tr><td>Google Trends tahlili to‘g‘ri talqin qilingan</td><td>1</td></tr>
+    <tr><td>Hisobot savodli, o‘z vaqtida topshirilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Bulut</b>Resurslar internet orqali, talabga ko‘ra, xizmat sifatida; ortida real ma’lumotlar markazlari.</div>
+    <div><b>IaaS · PaaS · SaaS</b>Sotsiolog asosan SaaS bilan ishlaydi: Forms, Sheets, Docs, Slides.</div>
+    <div><b>Google — laboratoriya</b>Scholar, Trends, Forms, Sheets, Docs, Meet — tadqiqotning har bosqichi uchun vosita.</div>
+    <div><b>15 GB</b>Gmail, Drive va Photos uchun umumiy — xotirani nazorat qiling.</div>
+    <div><b>Huquqlar</b>Ko‘ruvchi, sharhlovchi, muharrir; shaxsiy ma’lumot — faqat «Cheklangan».</div>
+    <div><b>Versiyalar tarixi</b>Hech narsa yo‘qolmaydi — tiklash ham yangi versiya.</div>
+    <div><b>Jamoa</b>Rollar, papka tuzilmasi va nomlash odobi — masofaviy hamkorlikning asosi.</div>
+    <div><b>Xavfsizlik</b>Bulut kuchli parol, 2FA va «3-2-1» zaxira bilan ishonchli.</div>
+  </div>
+</section>

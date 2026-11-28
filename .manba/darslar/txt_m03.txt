@@ -1,0 +1,182 @@
+ saqlanganiga bog‘liq. Bu darsda ma’lumotlar bazasi nima ekanini, uning elementlarini, ma’lumotlarni kiritish, tartiblash, izlash, yangilash va boshqarish tamoyillarini hamda sotsiologlar mashhur bazalardan qanday foydalanishini o‘rganasiz.",
+ "goals": [
+ "ma’lumotlar bazasi, MBBT, jadval, yozuv, maydon va kalit tushunchalarini izohlay olasiz",
+ "sotsiologik ma’lumotlar uchun to‘g‘ri tuzilgan jadval (bir qator — bir respondent, bir ustun — bir o‘zgaruvchi) loyihasini chiza olasiz",
+ "birlamchi kalitni tanlab, respondentlar va javoblar jadvallarini bog‘lay olasiz",
+ "ma’lumotlarni kiritish, tartiblash, izlash, yangilash va o‘chirish (CRUD) amallarini simulyatorda va oddiy SQL so‘rovlarida bajara olasiz",
+ "xalqaro va milliy sotsiologik ma’lumotlar manbalaridan (ESS, WVS, ochiq ma’lumotlar portallari) foydalanish imkoniyatlarini tushuntira olasiz",
+ "baza bilan ishlashda anonimlik, zaxira nusxa va kirish huquqlari qoidalarini qo‘llay olasiz"
+ ],
+ "z": "Tartibli ma’lumot — tezkor javob",
+ "pyto": "Bugun siz birinchi marta haqiqiy ma’lumotlar bazasi tili — SQL bilan tanishasiz. Qo‘rqmang: bu dasturlash emas, balki bazaga inglizcha jumla bilan savol berish: «SELECT … FROM … WHERE …» = «ko‘rsat … qayerdan … qaysi shartda»."
+}
+-->
+ HEMIS sizni qanday «taniydi»? 
+Universitet tizimiga kirsangiz, u bir zumda ismingizni, guruhingizni, baholaringizni va davomatingizni ko‘rsatadi. Minglab talabalar orasidan aynan sizning ma’lumotlaringiz qanday topiladi? Javob — ma’lumotlar bazasi : har bir talaba noyob ID raqamiga ega, baholar alohida jadvalda shu ID ga bog‘langan. Sotsiolog ham xuddi shunday ishlaydi: har bir respondent — noyob kod, javoblari esa jadvalda shu kod bilan saqlanadi. Ism esa umuman kerak emas!
+Tayanch iboralar
+Ma’lumotlar bazasi tushunchasi, uning asosiy elementlari va sotsiologik ma’lumotlarni tizimli saqlashdagi ahamiyati
+Kutubxonani tasavvur qiling: kitoblar tasodifiy uyib tashlangan bo‘lsa, kerakli kitobni topish uchun hammasini varaqlaysiz. Katalog, javonlar va shifrlar bo‘lsa — bir daqiqada topasiz. Ma’lumotlar bazasi — ma’lumotlar uchun shunday «katalogli kutubxona».
+ Ta’rif 
+ Ma’lumotlar bazasi — ma’lum predmet sohasiga oid, belgilangan qoidalar asosida tuzilgan, kompyuter xotirasida saqlanadigan va MBBT yordamida boshqariladigan o‘zaro bog‘liq ma’lumotlar majmui. Bugungi kunda eng keng tarqalgan — relyatsion (jadvalli) model ; uni 1970-yilda IBM olimi Edgar Codd taklif qilgan.
+ [svg]
+ 3.1-rasm. Relyatsion jadval elementlari: maydon (ustun), yozuv (satr), birlamchi kalit (🔑)
+3.1-jadval. Baza atamalari va sotsiologik «tarjimasi»
+ Baza atamasi Sinonimi Sotsiologiyada 
+ Jadval relation, table so‘rov natijalari ma’lumotlar massivi 
+ Yozuv satr, record, row bitta respondent (yoki bitta oila, mahalla, post) 
+ Maydon ustun, field, column, atribut o‘zgaruvchi (variable): yosh, jins, fikr 
+ Maydon turi data type o‘lchov turi: son (yosh), matn (izoh), sana 
+ Birlamchi kalit primary key respondent kodi (R-001), anketa raqami 
+ Ma’lumotlar lug‘ati codebook, metadata kodlash kitobi: «1 = erkak, 2 = ayol, 9 = javob yo‘q» 
+Elektron jadval (Excel) va ma’lumotlar bazasi: farqi nimada?
+📗 Excel / Google Sheets
+har katakka xohlagan narsa yozish mumkin
+yuz minglab qatorlarda sekinlashadi
+bir vaqtda ko‘p kishi tahrirlasa, chalkashlik
+kichik so‘rovlar va tez tahlil uchun ideal
+🗄 Ma’lumotlar bazasi
+har maydonning turi va cheklovlari bor (yosh — faqat son)
+millionlab yozuvlar bilan tez ishlaydi
+ko‘p foydalanuvchi, kirish huquqlari
+jadvallar kalitlar orqali bog‘lanadi
+Bitta jadvalmi yoki bir nechta?
+Agar bir respondentga bir nechta to‘lqinda (masalan, har yili) so‘rov o‘tkazilsa yoki ko‘plab ochiq javoblar bo‘lsa, ma’lumotni bog‘langan jadvallar ga ajratish qulay. Shunda respondent haqidagi ma’lumot faqat bir marta yoziladi.
+ [svg]
+ 3.2-rasm. Sotsiologik so‘rov bazasining oddiy sxemasi: tashqi kalitlar (🔗) jadvallarni bog‘laydi
+Mashq: birlamchi kalitni toping
+Quyidagi jadvalda qaysi ustun birlamchi kalit bo‘la oladi? Ustun sarlavhasini bosing — simulyator qiymatlar takrorlanadimi yoki bo‘shmi, tekshiradi.
+🔑 Kalit qidiruvchi
+Ustun nomini bosing.
+Sotsiologik ma’lumotlarni tizimli saqlash nima uchun muhim?
+🔎
+Tezkor javob
+«Asakalik 2-kurs qizlar» kabi murakkab savolga soniyalarda javob.
+🧹
+Toza ma’lumot
+Maydon turlari va cheklovlar xatoni kiritish paytidayoq to‘xtatadi.
+🔁
+Takrorlanuvchanlik
+Boshqa tadqiqotchi xuddi shu bazada natijani qayta tekshira oladi.
+📆
+Dinamika
+Har yilgi so‘rov to‘lqinlarini bir bazada solishtirish — o‘zgarishni ko‘rish.
+🔒
+Himoya
+Kirish huquqlari: anketachi faqat kiritadi, tahlilchi faqat o‘qiydi.
+🤝
+Ikkilamchi tahlil
+Bir marta yig‘ilgan ma’lumotdan boshqa savollar uchun ham foydalanish.
+Ma’lumotlarni kiritish, tartiblash, izlash, yangilash va boshqarish tamoyillari
+Har qanday bazada — HEMIS’dan tortib Uzum katalogigacha — to‘rtta asosiy amal bor: yaratish, o‘qish, yangilash, o‘chirish (CRUD). Unga tartiblash va boshqarish (zaxira, huquqlar) qo‘shiladi.
+3.2-jadval. Asosiy amallar va ularning SQL ko‘rinishi
+ Amal Ma’nosi SQL Tamoyil 
+ Kiritish yangi yozuv qo‘shish INSERT INTO … VALUES … validatsiya: yosh 16–99, majburiy maydonlar to‘ldirilgan 
+ Izlash (filtrlash) shartga mos yozuvlarni topish SELECT … WHERE … aniq shart; matn qiymatlari bir xil yozilgan bo‘lsin 
+ Tartiblash o‘sish/kamayish bo‘yicha joylash ORDER BY yosh DESC asl ma’lumot o‘zgarmaydi, faqat ko‘rinish 
+ Yangilash mavjud yozuvni o‘zgartirish UPDATE … SET … WHERE … WHERE siz UPDATE — butun jadval o‘zgaradi! ⚠ 
+ O‘chirish yozuvni olib tashlash DELETE FROM … WHERE … avval zaxira; asl ma’lumotni o‘chirmasdan «chiqarilgan» belgisi qo‘yish afzal 
+ Boshqarish zaxira, huquqlar, yaxlitlik GRANT , backup kim nimani ko‘ra oladi; muntazam zaxira nusxa 
+Simulyator: «Respondentlar bazasi» ilovasi
+Bu — kichik MBBT ilovasining modeli. Har bir tugma bosilganda pastdagi jurnal da shu amalning SQL ko‘rinishi chiqadi. 6 ta topshiriqni bajaring — ular avtomatik belgilanadi.
+🗄 Respondentlar bazasi (talabalar va ijtimoiy tarmoqlar) 
+ Jins ayol erkak 
+ Yosh 
+ Hudud Andijon Asaka Xonobod Shahrixon 
+ Kurs 1 2 3 4 
+ Tarmoqda soat/kun 
+   ➕ Qo‘shish 
+ Izlash: hudud hammasi Andijon Asaka Xonobod Shahrixon 
+ Tartiblash id ↑ yosh ↑ yosh ↓ soat ↓ 
+ id jins yosh hudud kurs soat 
+-- SQL jurnali
+SQL bilan birinchi tanishuv
+Simulyatordagi har bir tugma ortida SQL buyrug‘i turadi. Endi o‘zingiz yozib ko‘ring. Pastdagi oynada so‘rovni o‘zgartirib, ▶ bosing. Bazada 12 respondent bor: id, jins, yosh, hudud, kurs, soat (kuniga ijtimoiy tarmoqda o‘tkaziladigan soat).
+Mini-topshiriq: rahbarning savoli
+«Kuniga 4 soat va undan ko‘p ijtimoiy tarmoqda o‘tiradigan ayol respondentlarni soat bo‘yicha kamayish tartibida ko‘rsating.» Faqat id , hudud va soat ustunlari chiqsin. So‘rovni yozib, 🧪 Tekshirish ni bosing. +30 XP 
+ Maslahat: ikki shart AND bilan bog‘lanadi; «katta yoki teng» — >= .
+ Boshqarish tamoyillari 
+ 1. Yaxlitlik: maydon turlari va cheklovlar (yosh — son, 16–99). 2. Kirish huquqlari: anketachi — kiritish, tahlilchi — o‘qish, rahbar — hammasi. 3. Zaxira nusxa: muntazam, boshqa joyda. 4. O‘zgarishlar jurnali: kim, qachon, nimani o‘zgartirgan. 5. Asl ma’lumotga tegmaslik: tozalash va tahlil asl faylning nusxasida bajariladi.
+Sotsiologik tadqiqotlarda ma’lumotlar bazalaridan samarali foydalanish imkoniyatlari
+Sotsiolog bazani ikki xil ishlatadi: o‘z ma’lumotlarini tartibli saqlash uchun va boshqalar yig‘gan katta xalqaro yoki davlat bazalarini tahlil qilish uchun (ikkilamchi tahlil — secondary analysis).
+3.3-jadval. Sotsiologlar foydalanadigan mashhur ma’lumot manbalari
+ Manba Nima bor Qachondan 
+ World Values Survey (WVS) dunyo mamlakatlarida qadriyatlar, e’tiqod, ishonch bo‘yicha so‘rovlar 1981-yildan, to‘lqinlar bilan 
+ European Social Survey (ESS) Yevropa mamlakatlarida ijtimoiy munosabatlar, ishonch, migratsiya 2002-yildan, har ikki yilda 
+ General Social Survey (GSS) AQSh jamiyatidagi munosabatlar va xulq-atvor 1972-yildan 
+ ISSP xalqaro ijtimoiy so‘rov dasturi: har yili alohida mavzu (oila, ish, din…) 1980-yillardan 
+ Rasmiy statistika (stat.uz) aholi soni, migratsiya, bandlik, daromad ko‘rsatkichlari muntazam yangilanadi 
+ Ochiq ma’lumotlar portali (data.egov.uz) vazirlik va idoralarning ochiq ma’lumot to‘plamlari (CSV, XLSX, JSON) muntazam yangilanadi 
+Samarali foydalanish qoidalari
+Kodlash kitobini o‘qing
+Har bir o‘zgaruvchi nimani bildiradi, qanday kodlangan, «−9» yoki «99» kabi maxsus qiymatlar nima? (ko‘pincha «javob yo‘q»). Kodlash kitobisiz bazani tahlil qilish — xaritasiz sayohat.
+Tanlanma va vaznlarni bilib oling
+Katta so‘rovlarda har bir respondentning «vazni» (weight) bo‘ladi. Uni hisobga olmasangiz, foizlar noto‘g‘ri chiqishi mumkin.
+Asl faylni saqlang, nusxada ishlang
+Tozalash, qayta kodlash, filtrlash — hammasi nusxada. Har bir o‘zgarishni yozib boring.
+Anonimlikni ta’minlang
+Ism, telefon, aniq manzil asosiy jadvalda bo‘lmasin. Agar kerak bo‘lsa — ular alohida, himoyalangan «kalit jadval»da, faqat respondent kodi orqali bog‘lanadi.
+Iqtibos keltiring
+Xalqaro bazalarning foydalanish shartlari bor: manbani va to‘lqin (wave) raqamini ko‘rsatish shart.
+ Bilasizmi? 
+Sotsiologlar uchun mashhur statistik dasturlar (SPSS, PSPP, Stata, R) ham aslida «bitta jadvalli baza» mantig‘ida ishlaydi: qator — kuzatuv, ustun — o‘zgaruvchi, alohida «Variable View» oynasida esa kodlash kitobi (o‘zgaruvchi nomi, yorlig‘i, qiymat yorliqlari) saqlanadi. Bu haqda 9-ma’ruzada batafsil gaplashamiz.
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘risi 
+ Bir katakka ikki ma’lumot: «19, Andijon» yosh bo‘yicha saralab ham, hudud bo‘yicha izlab ham bo‘lmaydi bitta maydon — bitta o‘zgaruvchi 
+ Bir qiymat har xil yozilgan: «Andijon», «andijon», «Andijon sh.» izlash va guruhlash noto‘g‘ri — uch xil hudud chiqadi tanlov ro‘yxati (select) va yagona yozuv qoidasi 
+ Ismni kalit qilish takrorlanadi, maxfiylik buziladi noyob anonim kod (R-001) 
+ WHERE siz UPDATE yoki DELETE butun jadval o‘zgaradi yoki o‘chadi avval SELECT … WHERE bilan tekshiring, zaxira oling 
+ Bo‘sh katakni «0» bilan to‘ldirish «javob yo‘q» va «0 soat» aralashib, o‘rtacha buziladi bo‘sh (NULL) yoki maxsus kod, kodlash kitobida izoh 
+ Yagona nusxa noutbukda yo‘qolsa — butun tadqiqot yo‘qoladi 3-2-1 zaxira qoidasi 
+Mustahkamlash
+// 1 DAQIQADA ESLAB QOLING
+Baza = tartibli bog‘langan ma’lumotlar; MBBT — uni boshqaruvchi dastur.
+Jadval → yozuv (satr, respondent) → maydon (ustun, o‘zgaruvchi).
+Birlamchi kalit — noyob va bo‘sh emas; tashqi kalit jadvallarni bog‘laydi.
+CRUD: INSERT, SELECT (WHERE, ORDER BY), UPDATE, DELETE.
+Boshqarish: yaxlitlik, huquqlar, zaxira, jurnal, asl faylga tegmaslik.
+Ikkilamchi tahlil: WVS, ESS, GSS, rasmiy statistika, ochiq ma’lumotlar — kodlash kitobi bilan.
+ 🎓 HEMIS Talabalar, fanlar, baholar — kalitlar bilan bog‘langan jadvallar.
+ 🛒 Uzum Mahsulotlar, buyurtmalar, xaridorlar — filtr va saralash har qadamda.
+ 🏥 Poliklinika Bemor kartasi raqami — birlamchi kalit; tashriflar alohida jadvalda.
+Yakuniy test
+Nazorat savollari
+Ma’lumotlar bazasi va MBBT tushunchalarini izohlang.
+Baza — tartibli, bog‘langan ma’lumotlar majmui; MBBT — bazani yaratish, to‘ldirish, so‘rov berish va himoyalash dasturi.
+Relyatsion jadvalning asosiy elementlari qaysilar?
+Jadval, yozuv (satr), maydon (ustun), maydon turi, birlamchi va tashqi kalitlar.
+Birlamchi kalitga qanday talablar qo‘yiladi?
+Noyob (takrorlanmaydi), bo‘sh emas, iloji boricha o‘zgarmas; sotsiologiyada — shaxsni oshkor qilmaydigan kod.
+Elektron jadval va ma’lumotlar bazasining uchta farqini ayting.
+Bazada maydon turlari va cheklovlar bor; millionlab yozuvlar bilan tez ishlaydi; ko‘p foydalanuvchi va kirish huquqlarini qo‘llab-quvvatlaydi; jadvallar kalitlar bilan bog‘lanadi.
+CRUD amallarini SQL buyruqlari bilan moslang.
+Create — INSERT, Read — SELECT, Update — UPDATE, Delete — DELETE.
+Izlash va tartiblash qanday farqlanadi?
+Izlash (WHERE) shartga mos yozuvlarni tanlaydi; tartiblash (ORDER BY) ularni joylashuv tartibini o‘zgartiradi, sonini emas.
+Nega UPDATE va DELETE da WHERE juda muhim?
+WHERE siz amal jadvaldagi barcha yozuvlarga qo‘llanadi — ma’lumotlar buziladi yoki yo‘qoladi.
+Bazani boshqarishning asosiy tamoyillari qaysilar?
+Yaxlitlik (tur va cheklovlar), kirish huquqlari, zaxira nusxa, o‘zgarishlar jurnali, asl ma’lumotni saqlash.
+Ikkilamchi tahlil nima? Misol keltiring.
+Boshqalar yig‘gan ma’lumotni yangi savol uchun tahlil qilish: masalan, WVS bazasidan turli mamlakatlarda ijtimoiy ishonch darajasini solishtirish.
+Respondentlar maxfiyligi bazada qanday ta’minlanadi?
+Asosiy jadvalda faqat anonim kod; shaxsiy ma’lumotlar alohida himoyalangan jadvalda; kirish huquqlari cheklangan.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Raqamli ma’lumotlarni qayta ishlash, Big Data va hisoblash sotsiologiyasi» (12 soat).
+Variantingizdagi tadqiqot uchun ma’lumotlar bazasi loyihasini chizing: kamida 2 ta jadval, har birida maydonlar, turlari, birlamchi va tashqi kalitlar (qog‘ozda yoki draw.io’da).
+Kodlash kitobini tuzing: har bir maydon uchun nomi, ma’nosi, qiymatlari va kodlari, «javob yo‘q» kodi.
+Bazaga oid 3 ta savolni oddiy o‘zbek tilida va SQL ko‘rinishida yozing (masalan, «Asakalik ayollar soni» → SELECT COUNT(*) … ).
+Qisqa esse (1 sahifa): kichik so‘rov bazasi va Big Data (masalan, millionlab postlar) o‘rtasidagi farq; hisoblash sotsiologiyasi qanday savollarga javob bera oladi?
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Baza loyihasi: jadvallar, maydonlar, turlari, kalitlar to‘g‘ri 2 
+ Kodlash kitobi to‘liq, «javob yo‘q» kodi bor 1 
+ 3 ta savol so‘z va SQL ko‘rinishida mos 1 
+ Big Data va hisoblash sotsiologiyasi bo‘yicha esse asoslangan 1 
+Xulosa
+ Baza Tartibli, bog‘langan ma’lumotlar; MBBT ularni boshqaradi.
+ Jadval tili Yozuv = respondent, maydon = o‘zgaruvchi.
+ Kalitlar Birlamchi — noyob anonim kod; tashqi — jadvallarni bog‘laydi.
+ CRUD INSERT, SELECT (WHERE, ORDER BY), UPDATE, DELETE — WHERE’ni unutmang!
+ Boshqarish Cheklovlar, huquqlar, zaxira nusxa, jurnal.
+ Ikkilamchi tahlil WVS, ESS, GSS, stat.uz, ochiq ma’lumotlar — kodlash kitobi bilan.
+ Maxfiylik Shaxsiy ma’lumotlar alohida, himoyalangan joyda.

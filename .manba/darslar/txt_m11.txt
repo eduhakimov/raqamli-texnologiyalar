@@ -1,0 +1,208 @@
+ to‘g‘ri tanlash ni o‘rgandingiz. Endi uni to‘g‘ri ko‘rsatish navbati: bitta o‘q chegarasi 3 foizlik farqni «ulkan uzilish»ga aylantirishi, ortiqcha bezaklar asosiy xulosani ko‘mib yuborishi, yaxshi tadqiqot esa yomon taqdimot tufayli «o‘lishi» mumkin. Bu darsda vizualizatsiyaning maqsadi va tamoyillarini, yolg‘onchi diagrammalarni fosh qilishni va natijalarni slaydlarda auditoriyaga yetkazishni simulyatorlarda mashq qilasiz.",
+ "goals": [
+ "ma’lumotlarni vizuallashtirishning ta’rifi, maqsadlari (izlanish va tushuntirish) va sotsiologiyadagi ahamiyatini tushuntira olasiz",
+ "nega faqat raqamli ko‘rsatkichlarga tayanish xavfli ekanini Anskomb kvarteti misolida ko‘rsata olasiz",
+ "vizual tasvirni rasmiylashtirish tamoyillarini (soddalik, halol o‘qlar, ma’noli rang, to‘g‘ridan-to‘g‘ri yorliq) qo‘llay olasiz",
+ "manipulyativ diagrammalarni (kesilgan o‘q, 3D, tanlab olingan davr) aniqlab, «yolg‘on koeffitsienti»ni baholay olasiz",
+ "tadqiqot natijalari uchun mantiqiy tuzilgan raqamli taqdimot (PowerPoint, Google Slides, Canva) tayyorlash qoidalarini qo‘llay olasiz",
+ "slayd sarlavhasini xulosa-gap shaklida yozib, natijani auditoriyaga qisqa va tushunarli yetkaza olasiz"
+ ],
+ "z": "Ko‘rsat, lekin aldama",
+ "pyto": "Har bir vizual uchun «3 soniya testi»ni qiling: notanish odam diagrammaga 3 soniya qarab, asosiy xulosani ayta oladimi? Ayta olmasa — vizualni soddalashtiring."
+}
+-->
+ 41 % va 44 % — katta farqmi? 
+Telekanal ikki nomzod reytingini ko‘rsatdi: birinchisining ustuni ikkinchisidan to‘rt baravar past ko‘rinardi. Tomoshabinlar «katta ustunlik» deb o‘ylashdi. Aslida farq bor-yo‘g‘i 3 foiz punkt edi — shunchaki vertikal o‘q 0 dan emas, 40 dan boshlangan edi. Hech qanday raqam o‘zgartirilmadi, lekin xulosa buzildi. Vizualizatsiya — kuchli qurol: u haqiqatni ham, yolg‘onni ham bir xil ishonarli ko‘rsatadi. Bugun uni halol ishlatishni o‘rganamiz.
+Tayanch iboralar
+Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.
+Ma’lumotlarni vizuallashtirish tushunchasi, maqsadi va sotsiologik tadqiqotlardagi ahamiyati
+Inson miyasi rasmni matndan ancha tez qabul qiladi: jadvaldagi 50 ta sondan eng kattasini topish uchun hammasini o‘qish kerak, ustunli diagrammada esa eng balandini bir qarashda ko‘rasiz. Vizualizatsiya aynan shu qobiliyatdan foydalanadi.
+ Ta’rif 
+ Ma’lumotlarni vizuallashtirish — sonli va sifat ma’lumotlarini grafik elementlar (nuqta, chiziq, ustun, rang, joylashuv) orqali ifodalab, ulardagi tuzilma, farq, tendensiya va bog‘liqliklarni ko‘rinadigan va tushunarli qilish jarayoni.
+Ikki asosiy maqsad: izlanish va tushuntirish
+🔍 Izlanish uchun (exploratory)
+Tadqiqotchi o‘zi uchun chizadi: ma’lumotda nima borligini, xatolar, g‘alati qiymatlar (outlier), kutilmagan bog‘liqliklarni qidiradi. Tez, ko‘p, bezaksiz. Amerikalik statistik Jon Tyuki bu yondashuvni «izlanuvchi ma’lumotlar tahlili» (EDA, 1977) deb atagan.
+📣 Tushuntirish uchun (explanatory)
+Tadqiqotchi auditoriya uchun chizadi: allaqachon topilgan bitta asosiy xulosani aniq, tushunarli va ishonarli yetkazadi. Kam, puxta, sarlavhasi — xulosa.
+Sotsiologiyada vizualizatsiya nima beradi?
+11.1-jadval. Vizualizatsiyaning tadqiqot bosqichlaridagi vazifalari
+ Bosqich Vizualizatsiya vazifasi Misol 
+ Ma’lumot sifatini nazorat qilish Xato kiritilgan qiymatlarni ko‘rish Yosh gistogrammasida «230 yosh» degan ustun — kiritish xatosi 
+ Tahlil Guruhlar farqi va bog‘liqliklarni aniqlash Daromad va ta’lim darajasi nuqtali diagrammasi 
+ Hisobot va maqola Asosiy natijalarni ixcham ko‘rsatish Kurs ishidagi 4–6 ta asosiy rasm 
+ Jamoatchilik bilan muloqot Keng auditoriyaga tushunarli qilish Mahalla yig‘ilishi yoki Telegram kanal uchun infografika 
+ Qaror qabul qilish Hokimiyat, tashkilotlar uchun dalil Tumanlar bo‘yicha yoshlar bandligi xaritasi 
+Tarixdan: vizualizatsiya jamiyatni o‘zgartirgan lahzalar
+ Yil Muallif Nima qilgan 
+ 1786, 1801 Uilyam Pleyfer (Shotlandiya) Chiziqli grafik va ustunli diagrammani (1786), keyinroq doiraviy diagrammani (1801) birinchilardan bo‘lib nashr etgan 
+ 1858 Florens Naytingeyl (Angliya) Qrim urushida askarlar asosan yaradan emas, gigiyena yo‘qligidan o‘layotganini «atirgul» diagrammasida ko‘rsatib, harbiy gospitallarda islohotga erishgan 
+ 1869 Sharl Jozef Minar (Fransiya) Napoleon armiyasining 1812-yildagi Rossiya yurishi va qirilishini bitta xarita-diagrammada aks ettirgan — vizualizatsiya tarixidagi eng mashhur asarlardan biri 
+ 1973 Frensis Anskomb (Angliya) Bir xil statistikaga ega, lekin butunlay boshqacha ko‘rinishdagi 4 ta ma’lumot to‘plamini tuzib, «avval chizib ko‘r» qoidasini isbotlagan 
+Simulyator: Anskomb kvarteti — raqamlar aldaydi, rasm aldamaydi
+To‘rtta tadqiqotchi to‘rt xil mahallada ikki ko‘rsatkich (x va y) o‘lchadi va faqat statistik ko‘rsatkichlarni hisobladi. Natijalar deyarli bir xil chiqdi — «demak, to‘rttala mahallada ham manzara bir xil» degan xulosaga keldilar. Avval jadvalga qarang, keyin «Diagrammalarni ko‘rsatish» tugmasini bosing.
+🧩 Anskomb kvarteti
+ 👁 Diagrammalarni ko‘rsatish 📏 Regressiya chizig‘ini qo‘shish 
+Hozircha faqat raqamlar bor. Siz ham to‘rttala to‘plamni bir xil deb o‘ylaysizmi?
+ Sotsiologik ma’no 
+Agar «o‘rtacha oylik daromad» ikki tumanda bir xil chiqsa, bu ularning hayot darajasi bir xil degani emas. Birida ko‘pchilik o‘rtacha topadi, ikkinchisida esa bir necha boy oila o‘rtachani «tortib» ko‘targan bo‘lishi mumkin (III mahalladagi kabi). Taqsimotni gistogrammada ko‘rmasdan xulosa chiqarmang.
+Jadval, diagramma, grafik va boshqa vizual vositalarni tanlash hamda ularni tushunarli shaklda rasmiylashtirish tamoyillari
+To‘g‘ri tanlangan diagramma ham yomon rasmiylashtirilsa, o‘qilmaydi yoki noto‘g‘ri o‘qiladi. Quyidagi tamoyillar — dunyodagi statistika idoralari, ilmiy jurnallar va yirik nashrlarning umumiy «odob qoidalari».
+Qaysi vosita qachon?
+11.2-jadval. Vizual vosita tanlash
+ Vosita Qachon eng yaxshi Qachon yomon 
+ Jadval Aniq raqamlar kerak; o‘quvchi qiymatlarni qidiradi; ko‘p ko‘rsatkich Tendensiya yoki shaklni tez ko‘rsatish kerak bo‘lsa 
+ Diagramma Taqqoslash, tarkib, taqsimotni tez ko‘rsatish Aniq qiymatlar muhim bo‘lsa (yorliq qo‘shing) 
+ Grafik Vaqt bo‘yicha o‘zgarish, tendensiya Nuqtalar kam (2–3) yoki toifalar nominal bo‘lsa 
+ Xarita (kartogramma) Hududiy farqlar: viloyat, tuman, mahalla Hudud maydoni ma’lumotga bog‘liq bo‘lmasa, katta hudud aldaydi 
+ Infografika Keng auditoriya, ijtimoiy tarmoq, plakat Ilmiy maqola — bezak ortiqcha 
+ Dashboard Doimiy kuzatiladigan bir nechta ko‘rsatkich Bir martalik, bitta xulosali hisobot 
+Rasmiylashtirishning 7 tamoyili
+1
+Sarlavha — xulosa
+«Yangilik manbalari» emas, «Talabalarning deyarli yarmi yangilikni Telegram’dan oladi».
+2
+Halol o‘qlar
+Ustunli diagrammada o‘q 0 dan boshlanadi. Chiziqli grafikda boshqa boshlanish mumkin, lekin buni aniq ko‘rsating.
+3
+Kamroq siyoh
+3D, soya, fon rasmi, og‘ir panjara chiziqlarini olib tashlang. Har bir element o‘z joyini «oqlashi» kerak.
+4
+Rang — ma’no uchun
+Bitta asosiy rang + bitta urg‘u rangi. «Kamalak» ranglari bo‘lmasin. Ketma-ket ma’lumotga — bitta rangning tuslari.
+5
+To‘g‘ridan-to‘g‘ri yorliq
+Legenda o‘rniga chiziq yoki ustun yoniga nom yozing — ko‘z sakrab yurmaydi.
+6
+Hamma uchun o‘qiladigan
+Rang ko‘rmaslikni hisobga oling: qizil-yashil juftidan qoching, rang bilan birga yorliq yoki naqsh ishlating.
+7
+Kontekst
+Birlik, davr, n, manba. «45 %» — nimaning, kimning, qachongi 45 foizi?
++
+Izchillik
+Bitta hisobotda bir guruh doim bir xil rangda (masalan, shahar — ko‘k, qishloq — to‘q sariq).
+ Bilasizmi? 
+Erkaklarning taxminan 8 foizigacha va ayollarning taxminan 0,5 foizi ranglarni ajratishda qiynaladi (ko‘pincha qizil va yashilni). 30 kishilik auditoriyada bu bir-ikki kishi degani. Shuning uchun «yashil — yaxshi, qizil — yomon» kodlashiga faqat rangning o‘zi bilan tayanmang.
+Simulyator: yolg‘onchi diagramma detektori
+Ikki universitet talabalarining yotoqxona sharoitidan qoniqish darajasi: A — 41 % , B — 44 % . Haqiqiy farq: (44 − 41) / 41 ≈ 7 %. Pastdagi «manipulyatsiya» tugmalarini yoqib ko‘ring va yolg‘on koeffitsienti qanday o‘zgarishini kuzating. Halol diagrammada u 1 ga yaqin bo‘ladi.
+🕵️ Yolg‘onchi diagramma detektori
+ Y o‘qi boshlanishi: 0 % 
+ 3D «bezak» 
+ O‘q shkalasini yashirish 
+ «Yutgan»ni yorqin, «yutqazgan»ni xira rangda 
+Yolg‘on koeffitsienti: 1,0 
+ ↺ Halol holatga qaytarish 
+Eslatma: yolg‘on koeffitsienti — E. Tafti tavsiya qilgan baholash g‘oyasi; 3D va rang ta’siri simulyatorda taxminiy ko‘paytuvchi bilan ko‘rsatilgan.
+Boshqa manipulyatsiya usullari
+11.3-jadval. Media va reklamada uchraydigan vizual hiylalar
+ Hiyla Qanday ishlaydi Qanday fosh qilinadi 
+ Kesilgan o‘q Ustunli diagrammada o‘q 0 dan boshlanmaydi O‘q raqamlariga qarang 
+ Tanlab olingan davr (cherry picking) Faqat «qulay» yillar ko‘rsatiladi «Undan oldin/keyin nima bo‘lgan?» deb so‘rang 
+ Ikki xil o‘q (dual axis) Ikki chiziq turli shkalada — xohlagan «kesishuv» yasash mumkin Har bir o‘q shkalasini alohida tekshiring 
+ Maydon/hajm bilan ko‘rsatish Qiymat 2 baravar oshsa, rasm eni va bo‘yi 2 baravar oshiriladi — maydon 4 baravar Rasm emas, raqamga qarang 
+ Foizsiz mutlaq son «Jinoyatlar soni oshdi» — aholi ham oshgan bo‘lishi mumkin 100 ming aholiga nisbatan ko‘rsatkich so‘rang 
+ Tanlanma yashirilgan «90 % mijoz mamnun» — 10 kishidan so‘ralgan n va so‘rov usulini qidiring 
+Mashq: vizual shovqinni tozalang
+Quyidagi diagramma «hamma narsa bor» uslubida chizilgan. Har bir keraksiz elementni o‘chiring va ma’lumot-siyoh nisbati qanday oshishini kuzating. Maqsad — kamida 80 %.
+🧹 Diagramma tozalovchi
+Tadqiqot natijalarini auditoriyaga samarali yetkazish uchun raqamli taqdimot vositalaridan foydalanish
+Sizning tadqiqotingizni ko‘pchilik o‘qimaydi — tinglaydi va ko‘radi : kafedra yig‘ilishida, konferensiyada, himoyada, mahalla faollari oldida. 7–10 daqiqada auditoriya bitta-ikkita asosiy xulosani eslab qolishi kerak.
+Raqamli taqdimot vositalari
+11.4-jadval. Ommabop vositalar va ularning kuchli tomonlari
+ Vosita Turi Kuchli tomoni Qachon tanlash 
+ Microsoft PowerPoint Kompyuter dasturi (onlayn versiyasi ham bor) Keng imkoniyat, Excel diagrammalarini bog‘lash, oflayn ishlash Rasmiy himoya, konferensiya 
+ Google Slides Bulutli (brauzerda) Jamoaviy tahrirlash, havola orqali ulashish, Google Sheets diagrammalari Guruh loyihasi 
+ Canva Bulutli dizayn platformasi Tayyor shablonlar, infografika, ijtimoiy tarmoq formatlari Keng auditoriya, plakat, post 
+ Datawrapper, Flourish Onlayn vizualizatsiya servislari Interaktiv diagramma va xaritalar, saytga joylash Onlayn nashr, blog 
+ Looker Studio, Power BI Dashboard vositalari Jadvalga ulanib, avtomatik yangilanadigan panel Doimiy monitoring (masalan, so‘rov javoblari oqimi) 
+Tadqiqot taqdimotining tuzilishi
+Yaxshi slaydning qoidalari
+✓ Qiling
+Bitta slayd — bitta g‘oya.
+Sarlavha — to‘liq xulosa-gap (assertion): «1-kurs talabalari onlayn ko‘proq vaqt o‘tkazadi».
+Sarlavha ostida — uni isbotlovchi bitta diagramma (evidence).
+Shrift kamida 24 pt; fon va matn kontrasti yuqori.
+Diagramma ostida manba va n.
+Asosiy raqamni katta qilib ajrating: «61 %».
+✕ Qilmang
+Slaydni so‘zma-so‘z o‘qish.
+«Matn devori» — 10 qatorli abzas.
+Har bir harfga uchib kiruvchi animatsiya.
+Jadvaldan ko‘chirilgan 8 ustunli kichkina jadval.
+Internetdan olingan, sifati past yoki muallifi ko‘rsatilmagan rasm.
+Reglamentdan oshib ketish.
+ «10–20–30» qoidasi 
+Amerikalik tadbirkor Gay Kavasaki tavsiya qilgan oddiy qoida: 10 ta slayd , 20 daqiqa , shrift 30 punktdan kichik emas . Talabalar himoyasi odatda qisqaroq (5–10 daqiqa), demak, slaydlar soni ham shunga mos: daqiqasiga taxminan bitta slayd.
+Simulyator: slayd doktori
+Quyidagi slayd haqiqiy talabalar taqdimotlarida uchraydigan 6 ta xatoga ega. Har bir «tashxis» tugmasini bosing — slayd qanday o‘zgarishini kuzating. Oltita xatoni tuzatsangiz, slayd himoyaga tayyor.
+🩺 Slayd doktori
+Nutq ham taqdimotning yarmi
+ Bosqich Nima qilish kerak 
+ Tayyorgarlik Har bir slayd uchun 1–2 gaplik «asosiy fikr»ni yozing; vaqtni o‘lchab, 2 marta ovoz chiqarib mashq qiling. 
+ Boshlanish Savol yoki kutilmagan fakt bilan boshlang: «Sizningcha, kuniga necha soat telefonda o‘tkazasiz?» 
+ Diagrammani tushuntirish Avval nimani ko‘rsatishini ayting («Har bir ustun — bitta kurs»), keyin xulosani. 
+ Yakun Asosiy xulosani takrorlang va aniq tavsiya bering. 
+ Savol-javob Bilmagan narsani «bu keyingi tadqiqot uchun yaxshi savol» deb halol tan oling. 
+ Akademik halollik 
+Taqdimotga boshqa muallifning diagrammasi, rasmi yoki ma’lumoti qo‘yilsa, slaydning o‘zida manba ko‘rsatiladi. Sun’iy intellekt yordamida yaratilgan rasm yoki matn ishlatilgan bo‘lsa, buni ham qayd eting. Batafsil bu masalalar 16-ma’ruzada ko‘riladi.
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘risi 
+ Faqat o‘rtacha va foizlarga qarab xulosa chiqarish Taqsimot shakli, chetlanuvchi qiymatlar ko‘rinmaydi Avval gistogramma yoki nuqtali diagramma 
+ Ustunli diagrammada o‘qni 0 dan boshlamaslik Kichik farq bo‘rttiriladi (yolg‘on koeffitsienti ≫ 1) O‘q 0 dan; kichik farqni matnda aniq ayting 
+ Har bir ustun har xil rangda Rang ma’no bermaydi, ko‘z charchaydi Bitta rang + kerak bo‘lsa bitta urg‘u rangi 
+ Sarlavha — «Diagramma 1» yoki «Natijalar» Tinglovchi xulosani o‘zi izlaydi Sarlavha — xulosa-gap 
+ Slaydni o‘qib berish Auditoriya zerikadi, kontakt yo‘qoladi Slaydda — dalil, og‘zaki — tushuntirish 
+ Manba va n ko‘rsatilmagan Natijaga ishonch pasayadi Har bir vizual ostida manba va n 
+Mustahkamlash
+// 1 DAQIQADA ESLAB QOLING
+Vizualizatsiya ikki maqsadga xizmat qiladi: izlanish (o‘zingiz uchun) va tushuntirish (auditoriya uchun).
+Anskomb kvarteti: bir xil statistika — turli manzara. Avval chizib ko‘ring.
+Tamoyillar: sarlavha-xulosa, halol o‘q, kam siyoh, ma’noli rang, to‘g‘ridan-to‘g‘ri yorliq, kontekst.
+Yolg‘on koeffitsienti = ko‘rsatilgan o‘zgarish / haqiqiy o‘zgarish; halol grafikda ≈ 1.
+Taqdimot: bitta slayd — bitta g‘oya; muammo → metod → natijalar → xulosa; shrift ≥ 24 pt.
+ 📺 Yangiliklar va reklama Kesilgan o‘qli «keskin o‘sish» diagrammalarini endi bir qarashda ko‘rasiz.
+ 🎤 Kurs ishi himoyasi 7 daqiqa, 7–8 slayd, har birida bitta xulosa — komissiya buni qadrlaydi.
+ 📱 Telegram kanal So‘rov natijasini bitta toza infografikada joylash — matnli postdan ko‘ra ko‘proq o‘qiladi.
+Yakuniy test
+Nazorat savollari
+Ma’lumotlarni vizuallashtirish deganda nimani tushunasiz?
+Sonli va sifat ma’lumotlarini grafik elementlar orqali ifodalab, ulardagi tuzilma, farq, tendensiya va bog‘liqliklarni ko‘rinadigan qilish jarayoni.
+Izlanish va tushuntirish uchun vizualizatsiya qanday farqlanadi?
+Birinchisi tadqiqotchining o‘zi uchun — tez, ko‘p, bezaksiz; ikkinchisi auditoriya uchun — kam, puxta, bitta aniq xulosa bilan.
+Anskomb kvartetidan qanday saboq olinadi?
+Bir xil o‘rtacha, dispersiya va korrelyatsiya turli shakldagi ma’lumotlarni yashirishi mumkin; tahlilni diagrammadan boshlash kerak.
+Vizual tasvirni rasmiylashtirishning asosiy tamoyillarini sanang.
+Sarlavha — xulosa; halol o‘q; ortiqcha bezaksiz (yuqori ma’lumot-siyoh nisbati); ma’noli rang; to‘g‘ridan-to‘g‘ri yorliq; qulaylik (rang ko‘rmaslikni hisobga olish); kontekst (birlik, davr, n, manba); izchillik.
+Yolg‘on koeffitsienti qanday hisoblanadi?
+Grafikda ko‘rsatilgan o‘zgarish hajmi ma’lumotdagi haqiqiy o‘zgarish hajmiga bo‘linadi; halol tasvirda u 1 ga yaqin.
+Diagrammalar orqali manipulyatsiyaning qanday usullarini bilasiz?
+Kesilgan o‘q, tanlab olingan davr, ikki xil o‘q, maydon/hajm illyuziyasi, nisbiy ko‘rsatkich o‘rniga mutlaq son, tanlanma hajmini yashirish, 3D effekt.
+Jadval qachon diagrammadan afzal?
+Aniq qiymatlar muhim bo‘lsa, o‘quvchi muayyan raqamni qidirsa yoki ko‘p ko‘rsatkichni birga berish kerak bo‘lsa.
+Tadqiqot taqdimoti qanday tuziladi?
+Titul → muammo → metod (kim, qancha, qanday) → 2–3 asosiy natija (har biri alohida slaydda) → xulosa va tavsiya → savollar.
+Qaysi raqamli taqdimot vositalarini bilasiz va ularning farqi nimada?
+PowerPoint (keng imkoniyat, oflayn), Google Slides (bulutli, jamoaviy), Canva (shablon va dizayn), Datawrapper/Flourish (interaktiv diagramma), Looker Studio/Power BI (dashboard).
+«Assertion–evidence» uslubi nima?
+Slayd sarlavhasi to‘liq xulosa-gap (assertion), uning ostida shu xulosani isbotlovchi vizual dalil (evidence) joylashadi; matnli punktlar minimal.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Ilmiy axborot, akademik halollik va raqamli media savodxonligi» (12 soat). Bu darsga oid qismi — mediadagi vizual ma’lumotni tanqidiy baholash va o‘z natijangizni halol taqdim etish.
+Variantingizdagi manbadan (yangilik sayti, Telegram kanal, reklama, hisobot) bitta diagramma yoki infografika toping va skrinshotini saqlang (manba havolasi va sanasi bilan).
+Uni ushbu darsdagi tamoyillar va manipulyatsiya usullari bo‘yicha tahlil qiling: o‘q, rang, davr, n, manba, sarlavha.
+Shu ma’lumotni Excel yoki Google Sheets’da qayta chizib, «halol» variantini yarating.
+Natijani 3 slaydli mini-taqdimot qiling (Google Slides yoki Canva): asl diagramma → topilgan muammolar → tuzatilgan variant. Sarlavhalar xulosa-gap shaklida bo‘lsin.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Asl vizual manbasi (havola, sana) bilan keltirilgan, muammolar to‘g‘ri aniqlangan 2 
+ «Halol» variant tamoyillarga mos qayta chizilgan 1 
+ Mini-taqdimot: 3 slayd, sarlavha — xulosa-gap, shrift va kontrast me’yorida 1 
+ Manbalar to‘g‘ri ko‘rsatilgan (akademik halollik) 1 
+Xulosa
+ Vizualizatsiya Ma’lumotdagi qonuniyatni ko‘rinadigan qilish; izlanish va tushuntirish uchun.
+ Avval chizing Anskomb kvarteti: bir xil statistika — to‘rt xil manzara.
+ Sarlavha — xulosa Tinglovchi 3 soniyada asosiy fikrni olishi kerak.
+ Halol o‘q Ustunli diagramma 0 dan; yolg‘on koeffitsienti ≈ 1.
+ Kam siyoh 3D, soya, fon, kamalak ranglar — vizual shovqin.
+ Ma’noli rang Bitta asosiy + bitta urg‘u; rang ko‘rmaslikni hisobga oling.
+ Taqdimot Muammo → metod → natijalar → xulosa; bitta slayd — bitta g‘oya.
+ Halollik Har bir vizual ostida manba va n; boshqalarning ishiga havola.

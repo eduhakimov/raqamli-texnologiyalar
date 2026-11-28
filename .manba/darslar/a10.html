@@ -1,0 +1,552 @@
+<!--meta
+{
+  "lead": "Ma’ruzada diagramma turlarini va tendensiyalarni o‘qishni o‘rgandingiz. Bugun — qo‘l bilan ishlash kuni: so‘rovnoma natijalarini foizga aylantirasiz, ma’lumotga mos diagramma turini tanlaysiz, <b>elektron jadval simulyatorida</b> 6 ta «missiya»ni bajarib, sarlavha, o‘qlar, yorliqlar va legendani sozlaysiz va nihoyat grafikdagi tendensiyani sotsiologik tilda izohlaysiz. Hammasini Excel yoki Google Sheets’da takrorlash uchun qadamma-qadam yo‘riqnoma ham bor.",
+  "goals": [
+    "xom sonlardan diagramma uchun foizli jadval tayyorlay olasiz",
+    "ma’lumot shkalasi va tadqiqot savoliga qarab diagramma turini asoslab tanlay olasiz",
+    "Excel va Google Sheets’da diagramma qo‘shib, sarlavha, o‘q nomlari, yorliqlar, legenda, o‘q chegarasi va ranglarni sozlay olasiz",
+    "ikki qatorli (guruhlangan) diagramma bilan guruhlarni solishtira olasiz",
+    "diagrammadagi asosiy tendensiya, guruhlar farqi va o‘sish sur’atini to‘g‘ri va ehtiyotkor ifodalar bilan izohlay olasiz",
+    "kamida 6 ta amaliy topshiriqni avtomatik tekshiruv bilan bajara olasiz"
+  ],
+  "z": "Jadvaldan diagrammagacha",
+  "pyto": "Amaliyot qoidasi: diagrammani qo‘shishdan oldin <b>ma’lumotni tozalang</b> (jami qatori, bo‘sh qator, birlashtirilgan katakchalar yo‘q), qo‘shgandan keyin esa <b>«3 soniya testi»</b>ni qiling: sarlavha va diagramma bir xil xulosani aytyaptimi?"
+}
+-->
+<div class="hook"><b class="q">Nega Excel’dagi diagramma «Jami» degan ulkan ustunni chizib qo‘ydi?</b><p>Talaba jadvalini belgilab, «Insert → Chart» tugmasini bosdi. Natijada beshta kichkina ustun yonida bitta gigant ustun paydo bo‘ldi — «Jami: 400». Boshqa ustunlar uning yonida deyarli ko‘rinmay qoldi. Dastur aybdor emas: u nima belgilansa, o‘shani chizadi. Bugun diagrammani «tugma bosib» emas, <b>ongli ravishda</b> yaratishni o‘rganamiz: avval ma’lumot, keyin tur, keyin elementlar, oxirida talqin.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Diapazon (range)","d":"Belgilangan katakchalar bloki, masalan, <code>A1:B6</code>. Diagramma aynan shu diapazondan chiziladi."},
+   {"t":"Ma’lumot qatori (data series)","d":"Diagrammadagi bitta rang bilan ko‘rsatiladigan qiymatlar to‘plami: masalan, «Shahar» ustuni."},
+   {"t":"Toifalar o‘qi (category axis)","d":"Odatda gorizontal o‘q: javob variantlari, yillar, guruhlar."},
+   {"t":"Qiymatlar o‘qi (value axis)","d":"Sonlar o‘qi: %, kishi, soat. Ustunli diagrammada 0 dan boshlanadi."},
+   {"t":"Qiymat yorliqlari (data labels)","d":"Har bir ustun yoki bo‘lak ustida yoziladigan aniq son."},
+   {"t":"Legenda (legend)","d":"Rang qaysi ma’lumot qatoriga tegishli ekanini ko‘rsatuvchi izoh. Bitta qator bo‘lsa — keraksiz."},
+   {"t":"Guruhlangan diagramma (clustered)","d":"Har bir toifada ikki va undan ko‘p ustun yonma-yon: «shahar va qishloq» solishtirish uchun."},
+   {"t":"Foiz punkti (p.p.)","d":"Ikki foiz orasidagi oddiy ayirma: 41 % dan 44 % ga o‘sish — 3 foiz punkt (lekin ≈ 7,3 % ga o‘sish)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">10.1-jadval. Savol → diagramma (ma’ruzadan qisqa eslatma)</div>
+  <table><thead><tr><th>Tadqiqot savoli</th><th>Ma’lumot</th><th>Diagramma</th><th>Excel / Sheets nomi</th></tr></thead><tbody>
+    <tr><td>Qaysi variant eng ko‘p?</td><td>Nominal toifalar, %</td><td>Gorizontal ustunli, saralangan</td><td>Линейчатая / Bar</td></tr>
+    <tr><td>Guruhlar qanday farq qiladi?</td><td>2 qator (shahar, qishloq)</td><td>Guruhlangan ustunli</td><td>Гистограмма с группировкой / Clustered column</td></tr>
+    <tr><td>Tarkibi qanday?</td><td>Bir butunning qismlari (100 %)</td><td>Doiraviy (≤ 5–6 bo‘lak)</td><td>Круговая / Pie</td></tr>
+    <tr><td>Vaqt bo‘yicha qanday o‘zgardi?</td><td>Yillar, oylar</td><td>Chiziqli grafik</td><td>График / Line</td></tr>
+    <tr><td>Qanday taqsimlangan?</td><td>Yosh, daromad, soat</td><td>Gistogramma</td><td>Гистограмма (Histogram)</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Nom chalkashligi</span><p>Excel’ning ruscha versiyasida oddiy <b>vertikal ustunli</b> diagramma «Гистограмма» deb ataladi, gorizontal ustunli esa — «Линейчатая». Statistikadagi haqiqiy gistogramma (taqsimot) uchun alohida «Гистограмма» (Histogram, statistik diagrammalar guruhida) bor. Darslikda biz statistik ma’noda gapiramiz: <b>ustunli</b> — toifalarni solishtirish, <b>gistogramma</b> — taqsimot.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Diagramma uchun diapazonni belgilaganda «Jami» qatorini ham qo‘shish kerak.","a":false,"e":"Jami boshqa ustunlardan bir necha baravar katta bo‘lib, ularni «ezib» yuboradi. U diagrammaga kirmaydi."},
+   {"s":"Bitta ma’lumot qatori bo‘lgan ustunli diagrammada legenda ko‘pincha ortiqcha.","a":true,"e":"Sarlavha nimani ko‘rsatayotganini aytadi; legenda joy egallaydi xolos."},
+   {"s":"41 % dan 44 % ga o‘sish — 3 foizlik o‘sish.","a":false,"e":"Bu 3 foiz punkt (p.p.). Nisbiy o‘sish esa (44−41)/41 ≈ 7,3 %."},
+   {"s":"Chiziqli grafikda toifalar o‘qi bo‘yicha vaqt chapdan o‘ngga joylashadi.","a":true,"e":"Vaqtni chapdan o‘ngga o‘qish — umumiy qabul qilingan qoida."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Diagramma yaratish" data-sub="10.1-mavzu">
+  <h2>Sotsiologik ma’lumotlar asosida diagramma va grafiklar yaratish</h2>
+  <p class="lead-p">Ish maqsadi — so‘rovnoma natijalaridan hisobotga qo‘yishga tayyor diagramma yaratish. Ish uchun kerak: Microsoft Excel (2016 yoki yangi) yoki Google Sheets (brauzerda, bepul), shuningdek shu sahifadagi simulyatorlar.</p>
+
+  <h3>Bugungi ma’lumot: «Talabalar va axborot» so‘rovnomasi</h3>
+  <div class="table-wrap"><div class="cap">10.2-jadval. Talabalarning asosiy yangilik manbai (n = 400, shartli ma’lumot)</div>
+  <table><thead><tr><th>Manba</th><th>Soni</th><th>Shahar</th><th>Qishloq</th></tr></thead><tbody>
+    <tr><td>Telegram</td><td>172</td><td>114</td><td>58</td></tr>
+    <tr><td>Instagram</td><td>84</td><td>63</td><td>21</td></tr>
+    <tr><td>YouTube</td><td>68</td><td>39</td><td>29</td></tr>
+    <tr><td>Televizor</td><td>56</td><td>18</td><td>38</td></tr>
+    <tr><td>Boshqa</td><td>20</td><td>10</td><td>10</td></tr>
+    <tr><td><b>Jami</b></td><td><b>400</b></td><td><b>244</b></td><td><b>156</b></td></tr>
+  </tbody></table></div>
+
+  <h3>Namunaviy topshiriq 1. Xom sonlardan foizli jadval</h3>
+  <p><b>Shart:</b> diagrammada mutlaq son emas, ulush (%) ko‘rsatilishi kerak — 172 kishi kimgadir ko‘p, kimgadir kam tuyuladi, «43 %» esa hamma uchun tushunarli.</p>
+  <ol class="steps">
+    <li><div class="st-title">Ustun qo‘shing</div><p>C ustuniga «Ulushi, %» sarlavhasini yozing (yoki mavjud ustunlar yoniga).</p></li>
+    <li><div class="st-title">Formula yozing</div><p>Birinchi qatorga: <code>=B2/$B$7*100</code> — <code>$</code> belgisi «Jami» katakchasini qotiradi (mutlaq havola). Yoki <code>=B2/$B$7</code> yozib, katakchaga foiz formatini bering.</p></li>
+    <li><div class="st-title">Pastga cho‘zing</div><p>Katakcha burchagidagi kvadratchani (to‘ldirish markeri) pastga torting — formula barcha qatorlarga ko‘chadi.</p></li>
+    <li><div class="st-title">Yaxlitlang va tekshiring</div><p>1 ta kasr xonasi qoldiring. Foizlar yig‘indisi 100 ga teng bo‘lishi kerak (yaxlitlash tufayli 99,9 yoki 100,1 bo‘lishi mumkin — bu normal).</p></li>
+  </ol>
+  <p>Xuddi shu hisobni dastur ham bajaradi. Quyidagi topshiriqda uni o‘zingiz yozing — bu Excel formulasining mantig‘ini mustahkamlaydi.</p>
+  <div class="w-py" data-title="1. Foizli jadval" data-stdin="3\nTelegram 172\nInstagram 84\nBoshqa 144" data-desc="Birinchi qatorda toifalar soni k, keyin k ta qator «Nom son». Har bir toifa uchun «Nom: P%» (P — 1 xonali kasr) va oxirida «Jami: N» chiqaring.">
+  <script type="text/plain" class="kod">
+k = int(input())
+nomlar = []
+sonlar = []
+for i in range(k):
+    nom, son = input().split()
+    nomlar.append(nom)
+    sonlar.append(int(son))
+jami = sum(sonlar)
+# har bir toifa uchun foizni chiqaring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"3\nTelegram 172\nInstagram 84\nBoshqa 144","out":"Telegram: 43.0%\nInstagram: 21.0%\nBoshqa: 36.0%\nJami: 400","nom":"3 toifa"},{"in":"2\nHa 37\nYoq 83","out":"Ha: 30.8%\nYoq: 69.2%\nJami: 120","nom":"yaxlitlash"},{"in":"4\nA 1\nB 1\nC 1\nD 0","out":"A: 33.3%\nB: 33.3%\nC: 33.3%\nD: 0.0%\nJami: 3","nom":"nol qiymat"}]</script>
+  <script type="text/plain" class="yechim">
+k = int(input())
+nomlar = []
+sonlar = []
+for i in range(k):
+    nom, son = input().split()
+    nomlar.append(nom)
+    sonlar.append(int(son))
+jami = sum(sonlar)
+for i in range(k):
+    print(f"{nomlar[i]}: {sonlar[i] / jami * 100:.1f}%")
+print(f"Jami: {jami}")
+  </script></div>
+
+  <h3>Namunaviy topshiriq 2. Birinchi diagramma</h3>
+  <ol class="steps">
+    <li><div class="st-title">Diapazon</div><p>«Manba» va «Ulushi, %» ustunlarini sarlavhalari bilan belgilang (<code>A1:A6</code> va <code>C1:C6</code>; qo‘shni bo‘lmagan ustunlarni Ctrl tugmasi bilan belgilang). «Jami» qatori kirmaydi!</p></li>
+    <li><div class="st-title">Qo‘shish</div><p>Excel: <b>Вставка → Линейчатая</b> (Insert → Bar). Google Sheets: <b>Insert → Chart → Chart type: Bar chart</b>.</p></li>
+    <li><div class="st-title">Saralash</div><p>Jadvalni «Ulushi» bo‘yicha kamayish tartibida saralang (Данные → Сортировка / Data → Sort range) — diagramma ham avtomatik saralanadi.</p></li>
+    <li><div class="st-title">Sarlavha va yorliqlar</div><p>Sarlavha: «Talabalarning asosiy yangilik manbai, %». Qiymat yorliqlarini yoqing, legendani o‘chiring.</p></li>
+  </ol>
+  <div class="w-order" data-title="Diagramma yaratish tartibi"><script type="application/json">
+  ["Xom sonlarni foizga aylantirish","Jadvalni kamayish tartibida saralash","Sarlavhalar bilan diapazonni belgilash («Jami»siz)","Insert → Chart orqali gorizontal ustunli diagramma qo‘shish","Sarlavha, yorliqlarni qo‘shish va legendani o‘chirish","Diagramma tagiga manba va n ni yozish"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Diagramma turini tanlash" data-sub="10.2-mavzu">
+  <h2>Sotsiologik ma’lumotlarning xususiyatiga mos diagramma yoki grafik turini tanlash</h2>
+  <p class="lead-p">Turini tanlash — uch savolli algoritm. Har bir yangi ma’lumot uchun shu savollarni ketma-ket bering.</p>
+  <ol class="steps">
+    <li><div class="st-title">Vaqt bormi?</div><p>Toifalar — yillar, oylar, kunlarmi? Ha → <b>chiziqli grafik</b> (nuqtalar kam bo‘lsa, ustunli ham mumkin).</p></li>
+    <li><div class="st-title">Bir butunning qismlarimi?</div><p>Yig‘indi 100 % va bo‘laklar ≤ 5–6 ta? Ha → <b>doiraviy</b> yoki 100 % li yig‘ma ustun. Bir nechta javob mumkin bo‘lgan savol → doira <b>emas</b>.</p></li>
+    <li><div class="st-title">Nechta guruh solishtiriladi?</div><p>Bitta qator → oddiy ustunli (nominal bo‘lsa — gorizontal, saralangan). Ikki va undan ko‘p guruh → <b>guruhlangan ustunli</b>. Miqdoriy belgi taqsimoti → <b>gistogramma</b>.</p></li>
+  </ol>
+
+  <div class="w-trials" data-title="Sinov ishlari: avval bashorat, keyin tekshiruv"><script type="application/json">
+  [{"t":"Bir nechta javobli savol","task":"<p>«Qaysi ijtimoiy tarmoqlardan foydalanasiz? (bir nechtasini belgilang)». Natija: Telegram 92 %, Instagram 71 %, YouTube 68 %, TikTok 40 %.</p>","predict":{"q":"Qaysi diagramma mos?","o":["Doiraviy","Gorizontal ustunli","Chiziqli","Gistogramma"],"a":1},"result":"Gorizontal ustunli, kamayish tartibida","why":"Foizlar yig‘indisi 271 % — bu bir butunning qismlari emas. Doira bu yerda mutlaqo noto‘g‘ri.","more":"Diagramma tagiga: «Respondentlar bir nechta javob belgilashi mumkin edi, shu sababli yig‘indi 100 % dan oshadi»."},
+   {"t":"Tartibli shkala","task":"<p>«Kampusdagi Wi-Fi sifatidan qoniqasizmi?»: umuman yo‘q 12 %, yo‘q 25 %, o‘rtacha 30 %, ha 22 %, to‘liq 11 %.</p>","predict":{"q":"Diagrammada toifalar qanday tartibda bo‘lishi kerak?","o":["Kamayish tartibida (30, 25, 22…)","Shkala tartibida (umuman yo‘q → to‘liq)","Alifbo tartibida","Farqi yo‘q"],"a":1},"result":"Shkala tartibida","why":"Tartibli (ordinal) shkalada joylashuvning o‘zi ma’no tashiydi: qoniqish chapdan o‘ngga ortadi. Saralash bu ma’noni buzadi.","more":"Bunday ma’lumot uchun 100 % li yig‘ma gorizontal ustun ham juda qulay — ayniqsa guruhlarni solishtirganda."},
+   {"t":"Yillar va ikki guruh","task":"<p>2019–2025-yillarda shahar va qishloqda smartfon egalari ulushi.</p>","predict":{"q":"Eng mos tur?","o":["Ikki chiziqli grafik","Ikkita doira","Gistogramma","Bitta ustunli"],"a":0},"result":"Ikki chiziqli grafik (shahar va qishloq)","why":"Vaqt + ikki guruh: chiziqlar dinamikani ham, ular orasidagi farq qisqarayotganini ham ko‘rsatadi.","more":"Chiziqlar yoniga to‘g‘ridan-to‘g‘ri yorliq qo‘ying — legendaga ko‘z yugurtirish shart bo‘lmaydi."},
+   {"t":"Respondentlar yoshi","task":"<p>300 respondentning aniq yoshi (18 dan 74 gacha) bor.</p>","predict":{"q":"Taqsimotni ko‘rsatish uchun?","o":["Har bir yosh uchun doira bo‘lagi","Yosh oraliqlari bo‘yicha gistogramma","Chiziqli grafik","Legenda"],"a":1},"result":"Gistogramma (masalan, 10 yillik oraliqlar)","why":"Miqdoriy belgi avval oraliqlarga guruhlanadi, so‘ng ustunlar bir-biriga tegib turadigan gistogrammada ko‘rsatiladi.","more":"Excel 2016+ da: Вставка → Статистическая → Гистограмма; oraliq kengligini «Формат оси»da sozlash mumkin."}]
+  </script></div>
+
+  <h3>Mustaqil topshiriqlar: tur tanlash</h3>
+  <div class="w-match" data-title="2. Ma’lumot → diagramma" data-desc="Har bir ma’lumot to‘plamiga eng mos diagrammani juftlang."><script type="application/json">
+  [["Viloyatlar bo‘yicha ishsizlik darajasi (14 ta hudud)","Saralangan gorizontal ustunli"],["Oila oylik xarajatlarining tarkibi (5 modda, 100 %)","Doiraviy"],["2010–2025-yillarda tug‘ilishlar soni","Chiziqli grafik"],["Erkak va ayollarning bo‘sh vaqt faoliyati","Guruhlangan ustunli"],["Respondentlarning oylik daromadi (aniq summalar)","Gistogramma"],["Talabalarning o‘qish soati va GPA bog‘liqligi","Nuqtali (scatter)"]]
+  </script></div>
+  <div class="w-quiz" data-title="3. Vaziyatli savollar"><script type="application/json">
+  [{"q":"Sotsiolog 2 ta guruhni (1-kurs va 4-kurs) 5 ta javob varianti bo‘yicha solishtirmoqchi. Eng to‘g‘ri tanlov?","o":["Guruhlangan ustunli diagramma (har bir variantda 2 ta ustun)","Ikkita alohida doira","Chiziqli grafik","Bitta doira"],"a":0,"e":"Yonma-yon ustunlar har bir variant bo‘yicha farqni aniq ko‘rsatadi."},
+   {"q":"Doiraviy diagrammada 9 ta bo‘lak bor, ulardan 5 tasi 2–4 %. Nima qilish kerak?","o":["Kichik bo‘laklarni «Boshqa» toifasiga birlashtirish yoki ustunli diagrammaga o‘tish","Ranglarni yorqinroq qilish","3D qilish","Legendani olib tashlash"],"a":0,"e":"Doira 5–6 tagacha bo‘lakda o‘qiladi."},
+   {"q":"Oylik murojaatlar soni (24 oy) uchun ustunli diagramma chizildi, lekin tendensiya ko‘rinmayapti. Yaxshiroq variant?","o":["Chiziqli grafik","Doiraviy","Gorizontal ustunli","Jadval"],"a":0,"e":"Ko‘p nuqtali vaqt qatori — chiziqli grafik."},
+   {"q":"«Siz ko‘proq qaysi tilda kontent iste’mol qilasiz?» (bitta javob, 4 variant, yig‘indi 100 %). Qaysi biri mos EMAS?","o":["Chiziqli grafik","Doiraviy","Ustunli","Gorizontal ustunli"],"a":0,"e":"Nominal toifalar orasida vaqt yoki tartib yo‘q."},
+   {"q":"Ikki ko‘rsatkichni (oylik daromad va oilaviy xarajat) 200 ta oila bo‘yicha solishtirish kerak. Qaysi tur?","o":["Nuqtali diagramma","Doiraviy","Gistogramma","Ustunli"],"a":0,"e":"Ikki miqdoriy belgi bog‘liqligi — scatter."},
+   {"q":"Bitta qatorli diagrammada ustunlar har xil rangda (qizil, sariq, yashil…). Bu…","o":["Ortiqcha: rang ma’no bermaydi, bitta rang yoki bitta urg‘u yetarli","Majburiy talab","Doim yaxshi","Faqat doirada mumkin"],"a":0,"e":"Kamalak ranglar vizual shovqin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Elementlarni sozlash" data-sub="10.3-mavzu">
+  <h2>Elektron jadval vositalari yordamida vizual tasvirlarni yaratish va ularning elementlarini sozlash</h2>
+  <p class="lead-p">Diagramma qo‘shildi — endi uni «hisobotga yaroqli» holga keltiramiz. Excel va Google Sheets’da elementlar bir xil, faqat menyular boshqacha joylashgan.</p>
+
+  <div class="tabs">
+    <div class="tab" data-label="Microsoft Excel">
+      <ol class="steps">
+        <li><div class="st-title">Diagramma elementlari</div><p>Diagrammani bosing → o‘ng yuqoridagi <b>«+»</b> tugmasi (Элементы диаграммы / Chart Elements): Название диаграммы, Названия осей, Метки данных, Легенда, Сетка.</p></li>
+        <li><div class="st-title">O‘q chegarasi</div><p>Qiymatlar o‘qini o‘ng tugma bilan bosing → <b>Формат оси</b> (Format Axis) → Минимум = 0. Ustunli diagrammada bu shart!</p></li>
+        <li><div class="st-title">Ranglar</div><p>Bitta ustunni ikki marta bosib (faqat o‘sha ustun belgilanadi) → Заливка (Fill) — urg‘u rangi. Qolganlari kulrang-ko‘k.</p></li>
+        <li><div class="st-title">Qatorlar va toifalarni almashtirish</div><p>Конструктор → <b>Строка/Столбец</b> (Switch Row/Column) — agar guruhlar va toifalar «teskari» chiqib qolsa.</p></li>
+        <li><div class="st-title">Hisobotga ko‘chirish</div><p>Diagrammani nusxalab, Word’ga «Вставить как рисунок» yoki bog‘langan obyekt sifatida joylang.</p></li>
+      </ol>
+    </div>
+    <div class="tab" data-label="Google Sheets">
+      <ol class="steps">
+        <li><div class="st-title">Chart editor</div><p>Diagrammani ikki marta bosing → o‘ngda <b>Chart editor</b>: <b>Setup</b> (tur, diapazon) va <b>Customize</b> (bezash) yorliqlari.</p></li>
+        <li><div class="st-title">Sarlavha va o‘qlar</div><p>Customize → <b>Chart &amp; axis titles</b>: Chart title, Horizontal/Vertical axis title.</p></li>
+        <li><div class="st-title">Yorliqlar</div><p>Customize → <b>Series</b> → <b>Data labels</b> belgisini qo‘ying.</p></li>
+        <li><div class="st-title">O‘q chegarasi va legenda</div><p>Customize → <b>Vertical axis</b> → Min = 0; <b>Legend</b> → Position: None (bitta qator bo‘lsa).</p></li>
+        <li><div class="st-title">Ulashish</div><p>Diagramma menyusi (⋮) → <b>Download</b> (PNG/PDF) yoki <b>Copy chart</b> → Google Slides/Docs’ga joylash (bog‘langan holda yangilanadi).</p></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="table-wrap"><div class="cap">10.3-jadval. Diagramma elementlari va ularning vazifasi</div>
+  <table><thead><tr><th>Element</th><th>Vazifasi</th><th>Qoida</th></tr></thead><tbody>
+    <tr><td>Sarlavha</td><td>Nima, kim, qachon, birlik</td><td>Hisobotda — tavsifiy; taqdimotda — xulosa-gap</td></tr>
+    <tr><td>O‘q nomlari</td><td>O‘q nimani o‘lchashini aytadi</td><td>Birlik bilan: «Ulushi, %», «Yil»</td></tr>
+    <tr><td>Qiymat yorliqlari</td><td>Aniq son</td><td>Yorliq bor bo‘lsa, panjara chiziqlari kamaytiriladi</td></tr>
+    <tr><td>Legenda</td><td>Rang ↔ qator</td><td>Faqat 2+ qator yoki doirada</td></tr>
+    <tr><td>Qiymatlar o‘qi minimumi</td><td>Ustun uzunligi halolligi</td><td>Ustunli — 0; chiziqli — asosli bo‘lsa boshqa</td></tr>
+    <tr><td>Ranglar</td><td>Urg‘u va guruhlar</td><td>Bitta asosiy + bitta urg‘u; guruh rangi butun hisobotda bir xil</td></tr>
+  </tbody></table></div>
+
+  <h3>Mustaqil topshiriqlar: elektron jadval simulyatori (6 ta missiya)</h3>
+  <p>Simulyator Excel/Sheets’ning soddalashtirilgan nusxasi: chapda katakchalar (ularni tahrirlash mumkin), tepada formula satri, o‘ngda «Chart editor». Missiyani tanlang, shartni o‘qing, diagrammani sozlang va <b>✓ Tekshirish</b>ni bosing. Har bir missiya — bitta mustaqil topshiriq <span class="xp">+15 XP har biri</span></p>
+
+  <div class="card" id="a10-studio">
+    <style>
+      #a10-studio .a10-ms{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #a10-studio .a10-ms button{font:inherit;font-size:.88rem;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--text)}
+      #a10-studio .a10-ms button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+      #a10-studio .a10-ms button.ok:after{content:" ✓";color:var(--ok);font-weight:800}
+      #a10-studio .a10-ms button.on.ok:after{color:#fff}
+      #a10-studio .a10-task{padding:10px 14px;border-radius:12px;background:var(--surface-2);margin-bottom:10px}
+      #a10-studio .a10-wrap{display:grid;grid-template-columns:minmax(250px,330px) 1fr;gap:14px}
+      @media (max-width:820px){#a10-studio .a10-wrap{grid-template-columns:1fr}}
+      #a10-studio .a10-fx{display:flex;gap:6px;align-items:center;font:12px var(--f-mono);margin-bottom:6px}
+      #a10-studio .a10-fx b{min-width:34px;padding:4px 6px;border-radius:6px;background:var(--surface-2);text-align:center}
+      #a10-studio .a10-fx span{flex:1;padding:4px 8px;border-radius:6px;border:1px solid var(--line);min-height:1.5em;overflow:hidden;white-space:nowrap}
+      #a10-studio table.a10-g{border-collapse:collapse;width:100%;font-size:.85rem}
+      #a10-studio .a10-g th{background:var(--surface-2);font:600 11px var(--f-mono);color:var(--text-2);padding:3px;border:1px solid var(--line)}
+      #a10-studio .a10-g td{border:1px solid var(--line);padding:0}
+      #a10-studio .a10-g input{width:100%;box-sizing:border-box;border:0;background:transparent;color:var(--text);font:inherit;padding:5px 6px}
+      #a10-studio .a10-g tr:first-child input{font-weight:800}
+      #a10-studio .a10-g input:focus{outline:2px solid #217346;outline-offset:-2px;background:var(--surface)}
+      #a10-studio .a10-ed{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 10px;margin:8px 0;font-size:.9rem}
+      #a10-studio .a10-ed label{display:flex;flex-direction:column;gap:2px}
+      #a10-studio .a10-ed label.ck{flex-direction:row;align-items:center;gap:6px}
+      #a10-studio .a10-ed input[type=text],#a10-studio .a10-ed input[type=number],#a10-studio .a10-ed select{font:inherit;padding:5px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text)}
+      #a10-studio .a10-cv{background:#fff;border-radius:12px;border:1px solid var(--line)}
+      #a10-studio .a10-res{margin-top:10px;padding:10px 14px;border-radius:12px;border:1px solid var(--line-2);min-height:1.4em}
+      #a10-studio .a10-res.ok{border-color:var(--ok)} #a10-studio .a10-res.no{border-color:var(--bad)}
+      #a10-studio .a10-sc{font:700 .95rem var(--f-mono);margin-top:6px}
+    </style>
+    <h4 style="margin-top:0">📊 Elektron jadval simulyatori</h4>
+    <div class="a10-ms"></div>
+    <div class="a10-task"></div>
+    <div class="a10-wrap">
+      <div>
+        <div class="a10-fx"><b class="a10-ref">A1</b><span class="a10-val"></span></div>
+        <table class="a10-g"></table>
+        <p style="font-size:.8rem;color:var(--text-2);margin:6px 0 0">1-qator — sarlavhalar. A — toifalar, B — 1-qator qiymatlari, C — 2-qator (ixtiyoriy). Katakchani tozalash uchun matnini o‘chiring.</p>
+      </div>
+      <div>
+        <div class="a10-ed">
+          <label>Diagramma turi<select class="a10-type"><option value="col">Ustunli (vertikal)</option><option value="bar">Gorizontal ustunli</option><option value="line">Chiziqli grafik</option><option value="pie">Doiraviy</option></select></label>
+          <label>Sarlavha<input type="text" class="a10-title" value=""></label>
+          <label>Qiymatlar o‘qi nomi<input type="text" class="a10-yt" value=""></label>
+          <label>O‘q minimumi<input type="number" class="a10-ymin" value="0"></label>
+          <label>Ranglar<select class="a10-pal"><option value="one">Bitta rang</option><option value="acc">Bitta urg‘u (eng katta)</option><option value="rain">Kamalak</option></select></label>
+          <label class="ck"><input type="checkbox" class="a10-lab"> Qiymat yorliqlari</label>
+          <label class="ck"><input type="checkbox" class="a10-leg" checked> Legenda</label>
+          <label class="ck"><input type="checkbox" class="a10-sort"> Kamayish bo‘yicha saralash</label>
+        </div>
+        <div class="a10-cv"></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a10-chk" type="button">✓ Tekshirish</button> <button class="btn sm a10-rst" type="button">↺ Missiyani qayta yuklash</button></div>
+    <div class="a10-res"></div>
+    <div class="a10-sc"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a10-studio'); if(!w) return;
+    var M=[
+      {n:'1. Reyting',t:'Talabalarning asosiy yangilik manbalarini <b>gorizontal ustunli</b> diagrammada, <b>kamayish tartibida saralab</b>, <b>qiymat yorliqlari</b> bilan ko‘rsating. Sarlavha kamida 15 belgidan iborat va «%» ni o‘z ichiga olsin. Bitta qator — legenda kerak emas.',
+       d:[['Manba','Ulushi, %',''],['YouTube','17',''],['Telegram','43',''],['Televizor','14',''],['Instagram','21',''],['Boshqa','5','']],
+       c:function(s){var e=[]; if(s.type!=='bar') e.push('tur — gorizontal ustunli'); if(!s.sort) e.push('kamayish bo‘yicha saralash'); if(!s.lab) e.push('qiymat yorliqlari'); if(s.title.length<15||s.title.indexOf('%')<0) e.push('sarlavha ≥ 15 belgi va «%» bilan'); if(s.leg) e.push('legendani o‘chirish'); return e;}},
+      {n:'2. Dinamika',t:'Internetdan har kuni foydalanuvchi yoshlar ulushi dinamikasini <b>chiziqli grafik</b>da ko‘rsating. <b>Qiymatlar o‘qi nomi</b>da birlik (%) bo‘lsin, sarlavhada yillar oralig‘i («2018–2025» yoki «2018-2025») yozilsin. Legenda kerak emas.',
+       d:[['Yil','Ulushi, %',''],['2018','52',''],['2019','58',''],['2020','67',''],['2021','74',''],['2022','79',''],['2023','83',''],['2024','86',''],['2025','89','']],
+       c:function(s){var e=[]; if(s.type!=='line') e.push('tur — chiziqli grafik'); if(s.yt.indexOf('%')<0) e.push('o‘q nomida «%»'); if(!/2018\s*[–-]\s*2025/.test(s.title)) e.push('sarlavhada «2018–2025»'); if(s.leg) e.push('legendani o‘chirish'); if(s.sort) e.push('vaqt qatorini saralamang!'); return e;}},
+      {n:'3. Tarkib',t:'Talaba oylik xarajatlarining tarkibini <b>doiraviy</b> diagrammada ko‘rsating: <b>qiymat yorliqlari</b> va <b>legenda</b> yoqilgan bo‘lsin. Avval tekshiring: qismlar yig‘indisi 100 bo‘lishi kerak — jadvalda bitta xato bor, uni tuzating (ijara 35 bo‘lishi kerak).',
+       d:[['Modda','Ulushi, %',''],['Ijara','53',''],['Oziq-ovqat','30',''],['Transport','12',''],['Aloqa va internet','8',''],['Boshqa','15','']],
+       c:function(s){var e=[],t=0; s.rows.forEach(function(r){t+=r.v1;}); if(Math.abs(t-100)>0.01) e.push('qismlar yig‘indisi 100 emas (hozir '+t+')'); if(s.type!=='pie') e.push('tur — doiraviy'); if(!s.lab) e.push('qiymat yorliqlari'); if(!s.leg) e.push('legenda'); return e;}},
+      {n:'4. Shahar va qishloq',t:'Shahar va qishloq talabalarining yangilik manbalarini <b>guruhlangan ustunli</b> diagrammada solishtiring. Buning uchun C ustunini to‘ldiring: C1 = «Qishloq», C2:C5 = 23, 14, 19, 24. <b>Legenda</b> yoqilgan, ranglar <b>kamalak emas</b> bo‘lsin.',
+       d:[['Manba','Shahar','' ],['Telegram','47',''],['Instagram','26',''],['YouTube','16',''],['Televizor','7','']],
+       c:function(s){var e=[]; if(!s.s2) e.push('C ustunida «Qishloq» qatori'); else { var want=[23,14,19,24]; s.rows.forEach(function(r,i){ if(i<4&&r.v2!==want[i]) e.push(r.l+' uchun qishloq qiymati '+want[i]); }); } if(s.type!=='col') e.push('tur — ustunli (vertikal)'); if(!s.leg) e.push('legenda (ikki qator bor!)'); if(s.pal==='rain') e.push('kamalak ranglarni o‘zgartirish'); return e;}},
+      {n:'5. Halol o‘q',t:'Hamkasbingiz ikki universitet natijasini «ta’sirliroq» qilish uchun o‘q minimumini 40 ga qo‘yibdi. <b>Ustunli</b> diagrammani halol holatga keltiring (<b>minimum = 0</b>), <b>yorliqlarni</b> yoqing va sarlavhaga «qoniq» so‘zini qo‘shing.',
+       d:[['Universitet','Qoniqqanlar, %',''],['A universitet','41',''],['B universitet','44','']],ymin:40,ti:'Natijalar',
+       c:function(s){var e=[]; if(s.type!=='col') e.push('tur — ustunli'); if(s.ymin!==0) e.push('o‘q minimumi 0'); if(!s.lab) e.push('qiymat yorliqlari'); if(s.title.toLowerCase().indexOf('qoniq')<0) e.push('sarlavhada «qoniq…»'); return e;}},
+      {n:'6. Jamini olib tashlang',t:'Respondentlar yosh guruhlari jadvalida «Jami» qatori qolib ketgan va u diagrammani buzmoqda. «Jami» qatorini <b>tozalang</b> (A va B katakchalari bo‘sh bo‘lsin), yosh guruhlarining <b>tabiiy tartibini saqlang</b> (saralamang) va <b>ustunli</b> diagramma chizing.',
+       d:[['Yosh guruhi','Soni',''],['18–24','120',''],['25–34','95',''],['35–44','80',''],['45–54','60',''],['55+','45',''],['Jami','400','']],
+       c:function(s){var e=[]; if(s.rows.some(function(r){return /jami/i.test(r.l);})) e.push('«Jami» qatorini tozalash'); if(s.rows.length!==5) e.push('5 ta yosh guruhi qolishi kerak'); if(s.sort) e.push('tartibli shkalani saralamang'); if(s.type!=='col') e.push('tur — ustunli'); return e;}}
+    ];
+    var cur=0,done={};
+    var g=w.querySelector('.a10-g'),COLS=['A','B','C'],NR=9;
+    var h='<tr><th></th>'+COLS.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr>';
+    for(var r=1;r<=NR;r++){ h+='<tr><th>'+r+'</th>'+COLS.map(function(c){return '<td><input data-ref="'+c+r+'" aria-label="'+c+r+'"></td>';}).join('')+'</tr>'; }
+    g.innerHTML=h;
+    function cell(ref){ return g.querySelector('input[data-ref="'+ref+'"]'); }
+    var msb=w.querySelector('.a10-ms');
+    M.forEach(function(m,i){ var b=document.createElement('button'); b.type='button'; b.textContent=m.n; b.onclick=function(){cur=i;load();}; msb.appendChild(b); });
+    function load(){
+      var m=M[cur];
+      for(var r=1;r<=NR;r++) COLS.forEach(function(c,j){ var v=m.d[r-1]?m.d[r-1][j]:''; cell(c+r).value=v||''; });
+      w.querySelector('.a10-type').value='col'; w.querySelector('.a10-title').value=m.ti||''; w.querySelector('.a10-yt').value=''; w.querySelector('.a10-ymin').value=m.ymin||0;
+      w.querySelector('.a10-pal').value=cur===3?'rain':'one'; w.querySelector('.a10-lab').checked=false; w.querySelector('.a10-leg').checked=true; w.querySelector('.a10-sort').checked=false;
+      w.querySelector('.a10-task').innerHTML='<b>'+m.n+'</b> — '+m.t;
+      var rs=w.querySelector('.a10-res'); rs.className='a10-res'; rs.textContent='Sozlang va «✓ Tekshirish»ni bosing.';
+      msb.querySelectorAll('button').forEach(function(b,i){ b.classList.toggle('on',i===cur); b.classList.toggle('ok',!!done[i]); });
+      draw();
+    }
+    function num(s){ s=String(s).replace(',','.').replace(/\s/g,''); return s===''?NaN:+s; }
+    function state(){
+      var rows=[],s2=cell('C1').value.trim()!=='';
+      for(var r=2;r<=NR;r++){ var l=cell('A'+r).value.trim(); if(!l) continue; rows.push({l:l,v1:num(cell('B'+r).value),v2:num(cell('C'+r).value)}); }
+      if(s2&&!rows.some(function(x){return isFinite(x.v2);})) s2=false;
+      return {rows:rows,s2:s2,n1:cell('B1').value.trim(),n2:cell('C1').value.trim(),type:w.querySelector('.a10-type').value,title:w.querySelector('.a10-title').value.trim(),yt:w.querySelector('.a10-yt').value.trim(),ymin:+w.querySelector('.a10-ymin').value||0,pal:w.querySelector('.a10-pal').value,lab:w.querySelector('.a10-lab').checked,leg:w.querySelector('.a10-leg').checked,sort:w.querySelector('.a10-sort').checked};
+    }
+    var C1='#4A90D9',C2='#F2994A',GR='#B8C4D6',RB=['#E53935','#FB8C00','#FDD835','#43A047','#1E88E5','#8E24AA','#00ACC1','#6D4C41'];
+    function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+    function fm(v){ return isFinite(v)?String(Math.round(v*10)/10).replace('.',','):''; }
+    function nice(m){ if(m<=0) return 1; var p=Math.pow(10,Math.floor(Math.log(m)/Math.LN10)),n=m/p; return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p; }
+    function draw(){
+      var s=state(),R=s.rows.filter(function(r){return isFinite(r.v1);});
+      if(s.sort) R=R.slice().sort(function(a,b){return b.v1-a.v1;});
+      var W=600,H=340,o='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="Diagramma"><g font-family="Arial, sans-serif" font-size="12" fill="#1A2233">';
+      if(s.title) o+='<text x="'+(W/2)+'" y="22" text-anchor="middle" font-size="15" font-weight="700">'+esc(s.title)+'</text>';
+      if(!R.length){ w.querySelector('.a10-cv').innerHTML=o+'<text x="300" y="170" text-anchor="middle">Ma’lumot yo‘q</text></g></svg>'; return; }
+      var mxv=Math.max.apply(null,R.map(function(r){return Math.max(r.v1,s.s2&&isFinite(r.v2)?r.v2:-Infinity);}));
+      function col(i,ser){ if(ser===2) return C2; if(s.pal==='rain') return RB[i%8]; if(s.pal==='acc') return R[i].v1===mxv?'#1F5FBF':GR; return C1; }
+      if(s.type==='pie'){
+        var tot=0; R.forEach(function(r){tot+=Math.max(0,r.v1);}); var a=-Math.PI/2,cx=s.leg?200:300,cy=185,rad=120;
+        R.forEach(function(r,i){ var v=Math.max(0,r.v1),b=a+2*Math.PI*v/tot,lg=b-a>Math.PI?1:0,c=(s.pal==='one'||s.pal==='acc')?['#1F5FBF','#4A90D9','#7FB3E6','#B5D3F2','#2E7D6B','#7CC4B0','#A0A8B8','#D0D5DE'][i%8]:RB[i%8];
+          if(v>=tot) o+='<circle cx="'+cx+'" cy="'+cy+'" r="'+rad+'" fill="'+c+'"/>';
+          else o+='<path d="M'+cx+' '+cy+' L'+(cx+rad*Math.cos(a)).toFixed(1)+' '+(cy+rad*Math.sin(a)).toFixed(1)+' A'+rad+' '+rad+' 0 '+lg+' 1 '+(cx+rad*Math.cos(b)).toFixed(1)+' '+(cy+rad*Math.sin(b)).toFixed(1)+' Z" fill="'+c+'" stroke="#fff" stroke-width="2"/>';
+          if(s.lab&&v/tot>0.03){ var m=(a+b)/2; o+='<text x="'+(cx+rad*0.68*Math.cos(m)).toFixed(1)+'" y="'+(cy+rad*0.68*Math.sin(m)+4).toFixed(1)+'" text-anchor="middle" font-weight="700" fill="#fff" stroke="#1A2233" stroke-width=".4">'+fm(v)+'</text>'; }
+          if(s.leg) o+='<rect x="360" y="'+(70+i*24)+'" width="13" height="13" fill="'+c+'"/><text x="380" y="'+(81+i*24)+'">'+esc(r.l)+'</text>';
+          a=b; });
+        w.querySelector('.a10-cv').innerHTML=o+'</g></svg>'; return;
+      }
+      var top=nice(mxv),lo=Math.min(s.ymin,top-1),series=s.s2?2:1,legW=(s.leg?110:0);
+      if(s.type==='bar'){
+        var x0=150,x1=W-30-legW,y0=40,ry=(H-60)/R.length;
+        function X(v){return x0+(x1-x0)*(v-lo)/(top-lo);}
+        for(var t=0;t<=4;t++){ var gv=lo+(top-lo)*t/4; o+='<line x1="'+X(gv)+'" x2="'+X(gv)+'" y1="'+y0+'" y2="'+(H-20)+'" stroke="#E3E7EE"/><text x="'+X(gv)+'" y="'+(H-6)+'" text-anchor="middle" fill="#6B7385">'+fm(gv)+'</text>'; }
+        R.forEach(function(r,i){ var y=y0+i*ry,bh=ry*0.7/series;
+          o+='<text x="'+(x0-8)+'" y="'+(y+ry/2+4)+'" text-anchor="end">'+esc(r.l)+'</text>';
+          [r.v1,series===2?r.v2:null].forEach(function(v,k){ if(v===null||!isFinite(v)) return; var yy=y+ry*0.15+k*bh,ww=Math.max(0,X(v)-x0); o+='<rect x="'+x0+'" y="'+yy.toFixed(1)+'" width="'+ww.toFixed(1)+'" height="'+bh.toFixed(1)+'" fill="'+col(i,k+1)+'"/>'; if(s.lab) o+='<text x="'+(x0+ww+5).toFixed(1)+'" y="'+(yy+bh/2+4).toFixed(1)+'">'+fm(v)+'</text>'; }); });
+        if(s.yt) o+='<text x="'+x1+'" y="36" text-anchor="end" font-style="italic" fill="#6B7385">'+esc(s.yt)+'</text>';
+      } else {
+        var X0=60,X1=W-20-legW,Y0=40,Y1=H-50,st=(X1-X0)/R.length;
+        function Y(v){return Y1-(Y1-Y0)*(v-lo)/(top-lo);}
+        for(var q=0;q<=5;q++){ var gv2=lo+(top-lo)*q/5; o+='<line x1="'+X0+'" x2="'+X1+'" y1="'+Y(gv2)+'" y2="'+Y(gv2)+'" stroke="#E3E7EE"/><text x="'+(X0-6)+'" y="'+(Y(gv2)+4)+'" text-anchor="end" fill="#6B7385">'+fm(gv2)+'</text>'; }
+        if(s.yt) o+='<text transform="translate(16,'+((Y0+Y1)/2)+') rotate(-90)" text-anchor="middle" font-weight="700">'+esc(s.yt)+'</text>';
+        var P=[[],[]];
+        R.forEach(function(r,i){ var cx=X0+st*(i+.5);
+          o+='<text x="'+cx.toFixed(1)+'" y="'+(Y1+16)+'" text-anchor="middle">'+esc(r.l)+'</text>';
+          [r.v1,series===2?r.v2:null].forEach(function(v,k){ if(v===null||!isFinite(v)) return;
+            if(s.type==='col'){ var bw=st*0.7/series,bx=cx-st*0.35+k*bw,yy=Y(Math.max(v,lo)); o+='<rect x="'+bx.toFixed(1)+'" y="'+yy.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(0,Y1-yy).toFixed(1)+'" fill="'+col(i,k+1)+'"/>'; if(s.lab) o+='<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(yy-5).toFixed(1)+'" text-anchor="middle">'+fm(v)+'</text>'; }
+            else { P[k].push([cx,Y(v)]); if(s.lab) o+='<text x="'+cx.toFixed(1)+'" y="'+(Y(v)-9).toFixed(1)+'" text-anchor="middle">'+fm(v)+'</text>'; } }); });
+        if(s.type==='line') P.forEach(function(p,k){ if(!p.length) return; var c=k?C2:(s.pal==='rain'?RB[0]:C1); o+='<polyline fill="none" stroke="'+c+'" stroke-width="3" points="'+p.map(function(z){return z[0].toFixed(1)+','+z[1].toFixed(1);}).join(' ')+'"/>'+p.map(function(z){return '<circle cx="'+z[0].toFixed(1)+'" cy="'+z[1].toFixed(1)+'" r="4" fill="'+c+'"/>';}).join(''); });
+        o+='<line x1="'+X0+'" x2="'+X1+'" y1="'+Y1+'" y2="'+Y1+'" stroke="#6B7385"/>';
+        if(lo>0) o+='<text x="'+X0+'" y="'+(Y1+34)+'" fill="#DC2626" font-size="11">⚠ o‘q '+fm(lo)+' dan boshlanadi</text>';
+      }
+      if(s.leg){ var ln=series===2?[s.n1||'1-qator',s.n2||'2-qator']:[s.n1||'1-qator']; ln.forEach(function(n,k){ o+='<rect x="'+(W-120)+'" y="'+(50+k*22)+'" width="13" height="13" fill="'+(k?C2:(s.pal==='rain'?RB[0]:C1))+'"/><text x="'+(W-102)+'" y="'+(61+k*22)+'">'+esc(n)+'</text>'; }); }
+      w.querySelector('.a10-cv').innerHTML=o+'</g></svg>';
+    }
+    g.addEventListener('input',draw);
+    g.addEventListener('focusin',function(e){ var i=e.target; if(!i.dataset.ref) return; w.querySelector('.a10-ref').textContent=i.dataset.ref; w.querySelector('.a10-val').textContent=i.value; });
+    g.addEventListener('input',function(e){ w.querySelector('.a10-val').textContent=e.target.value; });
+    w.querySelectorAll('.a10-ed input,.a10-ed select').forEach(function(x){ x.addEventListener('input',draw); x.addEventListener('change',draw); });
+    w.querySelector('.a10-rst').onclick=load;
+    w.querySelector('.a10-chk').onclick=function(){
+      var e=M[cur].c(state()),rs=w.querySelector('.a10-res');
+      if(!e.length){ done[cur]=1; rs.className='a10-res ok'; rs.textContent='✅ Missiya bajarildi! Diagramma talablarga to‘liq mos.'; }
+      else { rs.className='a10-res no'; rs.textContent='Hali bajarilmagan shartlar: '+e.join('; ')+'.'; }
+      var n=Object.keys(done).length; w.querySelector('.a10-sc').textContent='Bajarilgan missiyalar: '+n+' / 6'+(n===6?' 🏆 Ajoyib! Endi xuddi shu 6 ta diagrammani Excel yoki Google Sheets’da takrorlang.':'');
+      msb.querySelectorAll('button').forEach(function(b,i){ b.classList.toggle('ok',!!done[i]); });
+    };
+    load();
+  })();
+  </script>
+
+  <div class="w-order" data-title="4. Excel’da o‘q minimumini o‘zgartirish" data-desc="Ustunli diagrammada qiymatlar o‘qi 40 dan boshlanib qolgan. Uni 0 ga qaytarish qadamlarini tartiblang."><script type="application/json">
+  ["Diagrammani bir marta bosib belgilash","Qiymatlar (vertikal) o‘qini o‘ng tugma bilan bosish","«Формат оси» (Format Axis) bandini tanlash","«Параметры оси»da Минимум maydoniga 0 yozish","Diagrammani qayta ko‘rib, ustunlar nisbatini tekshirish"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tendensiyalarni izohlash" data-sub="10.4-mavzu">
+  <h2>Diagramma va grafiklarda aks etgan asosiy tendensiyalarini izohlash</h2>
+  <p class="lead-p">Diagramma — dalil, talqin — xulosa. Hisobotda har bir diagramma ostida 2–4 gaplik izoh bo‘ladi: <b>nima</b> o‘zgardi, <b>qancha</b>, <b>kimda</b> va <b>nima uchun muhim</b>.</p>
+
+  <h3>Namunaviy topshiriq 3. Izoh yozish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Umumiy yo‘nalish</div><p>Boshlang‘ich va oxirgi nuqtani solishtiring: «2018-yildagi 52 % dan 2025-yilda 89 % gacha oshdi».</p></li>
+    <li><div class="st-title">Hajmini aniqlang</div><p>Foiz punktda (+37 p.p.) yoki nisbatda («deyarli 1,7 baravar»). Ikkalasini adashtirmang.</p></li>
+    <li><div class="st-title">Sur’at va burilishlar</div><p>Eng tez o‘sish qaysi davrda? (2019–2021: yiliga 7–9 p.p.) So‘nggi yillarda o‘sish sekinlashganmi? (to‘yinish)</p></li>
+    <li><div class="st-title">Guruhlar</div><p>Ikki chiziq bo‘lsa: farq kengaymoqdami yoki qisqarmoqdami?</p></li>
+    <li><div class="st-title">Ehtiyotkor ma’no</div><p>«…bilan bog‘liq bo‘lishi mumkin», «sabablarini aniqlash uchun qo‘shimcha tadqiqot kerak». «Isbotlaydi» so‘zidan qoching.</p></li>
+  </ol>
+  <p>Yillik o‘sishlarni qo‘lda hisoblash xato qilishga oson. Keling, dastur yordamida eng katta o‘sish yilini topamiz.</p>
+  <div class="w-py" data-title="5. Eng tez o‘sish yili" data-stdin="5\n2018 52\n2019 58\n2020 67\n2021 74\n2022 79" data-desc="Birinchi qatorda yillar soni n, keyin n ta qatorda «yil qiymat». Har bir yil uchun oldingi yilga nisbatan o‘sishni «2019: +6 p.p.» ko‘rinishida chiqaring, oxirida «Eng tez o‘sish: YIL (+X p.p.)». Teng bo‘lsa — birinchisi.">
+  <script type="text/plain" class="kod">
+n = int(input())
+yillar = []
+qiymatlar = []
+for i in range(n):
+    y, q = input().split()
+    yillar.append(int(y))
+    qiymatlar.append(int(q))
+# o‘sishlarni hisoblang va chiqaring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"5\n2018 52\n2019 58\n2020 67\n2021 74\n2022 79","out":"2019: +6 p.p.\n2020: +9 p.p.\n2021: +7 p.p.\n2022: +5 p.p.\nEng tez o‘sish: 2020 (+9 p.p.)","nom":"internet ulushi"},{"in":"3\n2020 30\n2021 28\n2022 35","out":"2021: -2 p.p.\n2022: +7 p.p.\nEng tez o‘sish: 2022 (+7 p.p.)","nom":"pasayish bilan"},{"in":"3\n2010 10\n2011 14\n2012 18","out":"2011: +4 p.p.\n2012: +4 p.p.\nEng tez o‘sish: 2011 (+4 p.p.)","nom":"teng o‘sish"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+yillar = []
+qiymatlar = []
+for i in range(n):
+    y, q = input().split()
+    yillar.append(int(y))
+    qiymatlar.append(int(q))
+eng_yil, eng = None, None
+for i in range(1, n):
+    d = qiymatlar[i] - qiymatlar[i - 1]
+    print(f"{yillar[i]}: {d:+d} p.p.")
+    if eng is None or d > eng:
+        eng, eng_yil = d, yillar[i]
+print(f"Eng tez o‘sish: {eng_yil} ({eng:+d} p.p.)")
+  </script></div>
+
+  <h3>Mustaqil topshiriq: talqin konstruktori</h3>
+  <p>Grafikda oliy ta’limga qamrab olish darajasi erkak va ayollar bo‘yicha ko‘rsatilgan (o‘quv maqsadidagi shartli ma’lumot). Har bir bo‘sh joy uchun grafikka mos variantni tanlang va tekshiring.</p>
+  <div class="card" id="a10-talqin">
+    <style>
+      #a10-talqin .a10-tx{line-height:2.1;font-size:1.02rem}
+      #a10-talqin select{font:inherit;padding:3px 6px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);max-width:100%}
+      #a10-talqin select.ok{border-color:var(--ok);background:rgba(5,150,105,.1)}
+      #a10-talqin select.no{border-color:var(--bad);background:rgba(220,38,38,.08)}
+      #a10-talqin .a10-o{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+    </style>
+    <h4 style="margin-top:0">✍️ Talqin konstruktori</h4>
+    <div class="a10-ch"></div>
+    <div class="a10-tx"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a10-tk" type="button">✓ Talqinni tekshirish</button></div>
+    <div class="a10-o">Variantlarni tanlang.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a10-talqin'); if(!w) return;
+    var Y=['2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'],E=[11,12,14,18,22,26,29,33,35,37],A=[7,8,10,14,18,23,27,31,34,37];
+    var W=620,H=260,X0=50,X1=W-80,Y0=20,Y1=H-35;
+    function X(i){return X0+(X1-X0)*i/9;} function Yp(v){return Y1-(Y1-Y0)*v/40;}
+    var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;color:var(--text)" role="img" aria-label="Qamrov grafigi"><g font-family="Nunito, sans-serif" font-size="12" fill="currentColor">';
+    for(var t=0;t<=40;t+=10) s+='<line x1="'+X0+'" x2="'+X1+'" y1="'+Yp(t)+'" y2="'+Yp(t)+'" stroke="currentColor" stroke-opacity=".12"/><text x="'+(X0-6)+'" y="'+(Yp(t)+4)+'" text-anchor="end" fill-opacity=".7">'+t+'</text>';
+    Y.forEach(function(y,i){ s+='<text x="'+X(i)+'" y="'+(Y1+16)+'" text-anchor="middle">'+y+'</text>'; });
+    [[E,'#4A90D9','Erkaklar'],[A,'#F2994A','Ayollar']].forEach(function(z,k){ s+='<polyline fill="none" stroke="'+z[1]+'" stroke-width="3" points="'+z[0].map(function(v,i){return X(i)+','+Yp(v);}).join(' ')+'"/>'; z[0].forEach(function(v,i){ s+='<circle cx="'+X(i)+'" cy="'+Yp(v)+'" r="3.5" fill="'+z[1]+'"/>'; }); s+='<text x="'+(X1+8)+'" y="'+(Yp(z[0][9])+(k?14:-4))+'" fill="'+z[1]+'" font-weight="800">'+z[2]+'</text>'; s+='<text x="'+(X(0)-4)+'" y="'+(Yp(z[0][0])+(k?14:-6))+'" font-size="11" text-anchor="start">'+z[0][0]+'</text>'; });
+    s+='<text x="'+X0+'" y="12" font-weight="700">Oliy ta’limga qamrab olish darajasi, % (shartli ma’lumot)</text>';
+    w.querySelector('.a10-ch').innerHTML=s+'</g></svg>';
+    var Q=[['2016–2025-yillarda qamrov darajasi',['— tanlang —','keskin oshdi','deyarli o‘zgarmadi','pasaydi'],1],
+           [': ikkala guruhda ham',['— tanlang —','10 foizga oshdi','ikki baravar kamaydi','taxminan 3–5 baravar ko‘paydi'],3],
+           ['. Eng tez o‘sish',['— tanlang —','2016–2018','2018–2021','2023–2025'],2],
+           ['-yillarda kuzatildi (yiliga 4–5 p.p.), so‘nggi yillarda esa o‘sish',['— tanlang —','sekinlashdi','tezlashdi','to‘xtab, pasaydi'],1],
+           ['. Erkak va ayollar o‘rtasidagi farq',['— tanlang —','kengaydi','o‘zgarmadi','4 p.p. dan deyarli nolgacha qisqardi'],3],
+           ['. Bu o‘zgarishlar',['— tanlang —','grafik orqali to‘liq isbotlangan sabablarga ega','qabul kvotalari, yangi OTMlar va boshqa omillar bilan bog‘liq bo‘lishi mumkin; sabablarni aniqlash uchun qo‘shimcha tadqiqot kerak','tasodifiy, ularni izohlash shart emas'],2]];
+    var tx='';
+    Q.forEach(function(q,i){ tx+=q[0]+' <select data-i="'+i+'">'+q[1].map(function(o,j){return '<option value="'+j+'">'+o+'</option>';}).join('')+'</select>'; });
+    w.querySelector('.a10-tx').innerHTML=tx+'.';
+    var WHY=['Chiziqlar 7–11 % dan 37 % gacha ko‘tarilgan — bu keskin o‘sish.','11→37 (≈3,4 baravar) va 7→37 (≈5,3 baravar).','2018–2021-yillarda har yili 4–5 p.p. qo‘shilgan.','2023–2025: yiliga 2–3 p.p. — sur’at pasaygan (to‘yinish belgisi bo‘lishi mumkin).','2016-yilda 11 va 7 (4 p.p.), 2025-yilda 37 va 37.','Grafik sababni ko‘rsatmaydi — ehtiyotkor ifoda kerak.'];
+    w.querySelector('.a10-tk').onclick=function(){
+      var ok=0,msg=[];
+      w.querySelectorAll('.a10-tx select').forEach(function(sl){ var i=+sl.dataset.i,v=+sl.value; sl.className=v===Q[i][2]?'ok':(v?'no':''); if(v===Q[i][2]) ok++; else msg.push((i+1)+'-joy: '+WHY[i]); });
+      w.querySelector('.a10-o').innerHTML='To‘g‘ri: <b>'+ok+' / 6</b>'+(ok===6?' 🎉 Bu talqinni kurs ishingizga namuna sifatida olsangiz bo‘ladi: unda yo‘nalish, hajm, sur’at, guruhlar farqi va ehtiyotkor xulosa bor.':'<br>'+msg.join('<br>'));
+    };
+  })();
+  </script>
+
+  <div class="w-quiz" data-title="6. Qaysi izoh to‘g‘ri?"><script type="application/json">
+  [{"q":"Ko‘rsatkich 20 % dan 30 % ga oshdi. Qaysi ifoda to‘g‘ri?","o":["10 foiz punktga yoki 1,5 baravar oshdi","10 foizga oshdi","30 foizga oshdi","2 baravar oshdi"],"a":0,"e":"Ayirma — 10 p.p., nisbiy o‘sish — 50 % (1,5 baravar)."},
+   {"q":"Grafikda shahar va qishloq chiziqlari orasidagi masofa yildan-yilga kengaymoqda. Bu…","o":["Hududlar o‘rtasidagi tafovut ortib bormoqda","Ikkala ko‘rsatkich kamaymoqda","Farq qisqarmoqda","Mavsumiylik"],"a":0,"e":"Chiziqlar orasidagi masofa — farq; u kengaymoqda."},
+   {"q":"Qaysi jumla eng ehtiyotkor va ilmiy?","o":["«Kitob o‘qish vaqti va GPA o‘rtasida ijobiy bog‘liqlik kuzatiladi»","«Kitob o‘qish GPA ni oshiradi»","«GPA past bo‘lsa, talaba kitob o‘qimaydi»","«Grafik kitob o‘qishning foydasini isbotlaydi»"],"a":0,"e":"Bog‘liqlik ≠ sabab."},
+   {"q":"Ko‘rsatkich 2019–2022-yillarda har yili 8 p.p. ga, 2023–2025-yillarda 2 p.p. ga oshgan. Bu qanday tendensiya?","o":["O‘sish davom etmoqda, lekin sekinlashmoqda (to‘yinish)","Pasayish","Mavsumiylik","O‘zgarishsiz"],"a":0,"e":"O‘sish sur’ati pasaygan."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Diapazonga «Jami» qatori kiritilgan</td><td>Bitta ulkan ustun qolganlarini «ezadi»</td><td>Diapazon faqat toifalar bilan</td></tr>
+    <tr><td>Birlashtirilgan (merge) katakchalar, bo‘sh qatorlar</td><td>Diagramma noto‘g‘ri yoki to‘liq chizilmaydi</td><td>Toza «bitta qator — bitta toifa» jadvali</td></tr>
+    <tr><td>Foiz formulasida <code>$</code> belgisi yo‘q (<code>=B2/B7</code>)</td><td>Pastga cho‘zilganda «Jami» katakchasi siljiydi → #DIV/0!</td><td><code>=B2/$B$7</code></td></tr>
+    <tr><td>Qatorlar va toifalar teskari chiqqan</td><td>Guruhlar o‘rniga toifalar legendaga tushadi</td><td>Строка/Столбец (Switch Row/Column)</td></tr>
+    <tr><td>Yil ustuni son sifatida qiymatga aylangan</td><td>Grafikda «2018, 2019…» qo‘shimcha chiziq bo‘lib chiqadi</td><td>Yillarni matn formatida yoki toifalar o‘qi sifatida belgilash</td></tr>
+    <tr><td>«10 foizga oshdi» (aslida 10 p.p.)</td><td>O‘quvchi adashadi</td><td>Foiz punkt va nisbiy o‘sishni farqlash</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Onlayn vaqt» mini-hisoboti</h3>
+    <p>So‘rovnomada har bir talaba kursini va kunlik onlayn vaqtini (soat) ko‘rsatgan. Dastur birinchi qatorda javoblar soni n ni, keyin n ta qatorda «kurs soat» juftini o‘qiydi. Har bir kurs uchun (faqat javob bor kurslar, kurs raqami o‘sish tartibida) <code>1-kurs: 5.0 soat (n=3)</code> ko‘rinishida o‘rtacha vaqtni (1 xonali kasr) chiqaring. Oxirida <code>Eng ko‘p: 1-kurs</code> (o‘rtacha eng katta bo‘lgan kurs; teng bo‘lsa — kichik raqamli kurs). <span class="xp">+50 XP</span></p>
+    <p><b>Keyingi qadam:</b> natijani Google Sheets’ga ko‘chirib, ustunli diagramma yasang va ostiga 2 gaplik talqin yozing — bu Discord’ga topshiriladigan qism.</p>
+    <div class="w-py" data-title="Onlayn vaqt bo‘yicha hisobot" data-stdin="6\n1 5\n1 6\n2 4\n1 4\n3 3\n2 5" data-rows="14">
+    <script type="text/plain" class="kod">
+n = int(input())
+yigindi = {}   # kurs -> soatlar yig‘indisi
+soni = {}      # kurs -> javoblar soni
+for i in range(n):
+    kurs, soat = input().split()
+    # davom ettiring
+    </script>
+    <script type="application/json" class="testlar">[{"in":"6\n1 5\n1 6\n2 4\n1 4\n3 3\n2 5","out":"1-kurs: 5.0 soat (n=3)\n2-kurs: 4.5 soat (n=2)\n3-kurs: 3.0 soat (n=1)\nEng ko‘p: 1-kurs","nom":"namuna"},{"in":"4\n4 2\n2 6\n4 3\n2 5","out":"2-kurs: 5.5 soat (n=2)\n4-kurs: 2.5 soat (n=2)\nEng ko‘p: 2-kurs","nom":"kurslar tartibsiz kelgan"},{"in":"3\n3 4\n1 4\n2 3.5","out":"1-kurs: 4.0 soat (n=1)\n2-kurs: 3.5 soat (n=1)\n3-kurs: 4.0 soat (n=1)\nEng ko‘p: 1-kurs","nom":"kasr soat va teng natija"}]</script>
+    <script type="text/plain" class="yechim">
+n = int(input())
+yigindi = {}
+soni = {}
+for i in range(n):
+    kurs, soat = input().split()
+    kurs = int(kurs)
+    yigindi[kurs] = yigindi.get(kurs, 0) + float(soat)
+    soni[kurs] = soni.get(kurs, 0) + 1
+eng_kurs, eng = None, -1
+for k in sorted(yigindi):
+    ortacha = yigindi[k] / soni[k]
+    print(f"{k}-kurs: {ortacha:.1f} soat (n={soni[k]})")
+    if ortacha > eng:
+        eng, eng_kurs = ortacha, k
+print(f"Eng ko‘p: {eng_kurs}-kurs")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Excel’da foiz formulasi pastga cho‘zilganda «Jami» katakchasi siljimasligi uchun nima qilinadi?","o":["Mutlaq havola: $B$7","Katakchani rangga bo‘yash","Formulani qo‘lda har qatorga yozish","Katakchani birlashtirish"],"a":0,"e":"$ belgisi ustun va qatorni qotiradi."},
+   {"q":"Google Sheets’da diagramma sarlavhasi va o‘q nomlari qayerda sozlanadi?","o":["Chart editor → Customize → Chart & axis titles","File → Settings","Data → Sort range","Format → Number"],"a":0,"e":"Customize yorlig‘ida."},
+   {"q":"Ikki guruh (shahar, qishloq) bitta diagrammada solishtirilganda legenda…","o":["Kerak — ranglarning qaysi guruhga tegishliligini ko‘rsatadi","Kerak emas","Faqat doirada kerak","Taqiqlangan"],"a":0,"e":"2+ ma’lumot qatorida legenda (yoki to‘g‘ridan-to‘g‘ri yorliq) zarur."},
+   {"q":"Excel’da guruhlar legendaga emas, toifalar o‘qiga tushib qoldi. Qaysi buyruq yordam beradi?","o":["Строка/Столбец (Switch Row/Column)","Сортировка","Формат оси","Метки данных"],"a":0,"e":"Qatorlar va toifalarni almashtiradi."},
+   {"q":"«Ko‘rsatkich 52 % dan 89 % ga oshdi» degan izohga nima qo‘shish uni kuchliroq qiladi?","o":["Hajm (+37 p.p.), sur’at (qachon tez/sekin) va ehtiyotkor ma’no","Ko‘proq undov belgilari","Barcha yillarning raqamlarini qayta sanash","3D diagramma"],"a":0,"e":"Talqin: nima, qancha, qachon, nima uchun muhim."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Diagramma yaratishdan oldin jadval qanday tayyorlanadi?</summary><p>Har bir qator — bitta toifa, birinchi qator — sarlavhalar; bo‘sh qator, birlashtirilgan katakcha va «Jami» qatori diapazonga kirmaydi; kerak bo‘lsa foizlar hisoblanadi va saralanadi.</p></details>
+    <details class="qa"><summary>Diagramma turini tanlashning uch savolli algoritmi qanday?</summary><p>1) Vaqt bormi? → chiziqli. 2) Bir butunning qismlarimi (100 %, ≤ 6 bo‘lak)? → doira. 3) Nechta guruh? → oddiy yoki guruhlangan ustunli; miqdoriy taqsimot → gistogramma.</p></details>
+    <details class="qa"><summary>Nima uchun bir nechta javobli savol natijasini doiraga solib bo‘lmaydi?</summary><p>Foizlar yig‘indisi 100 dan oshadi — bu bir butunning qismlari emas.</p></details>
+    <details class="qa"><summary>Excel’da diagramma elementlari qanday qo‘shiladi?</summary><p>Diagrammani belgilab, «+» (Элементы диаграммы) tugmasi orqali: sarlavha, o‘q nomlari, qiymat yorliqlari, legenda, panjara.</p></details>
+    <details class="qa"><summary>Google Sheets’da Chart editor qanday yorliqlardan iborat?</summary><p>Setup (tur, diapazon, qatorlar) va Customize (sarlavhalar, ranglar, o‘qlar, legenda, yorliqlar).</p></details>
+    <details class="qa"><summary>Ustunli diagrammada o‘q minimumi nima uchun 0 bo‘lishi kerak?</summary><p>Ustun uzunligi qiymatga proporsional bo‘lishi uchun; aks holda kichik farq bo‘rttiriladi.</p></details>
+    <details class="qa"><summary>Foiz punkt va foiz o‘sishi qanday farqlanadi?</summary><p>Foiz punkt — ikki foizning ayirmasi (41 → 44: +3 p.p.); foiz o‘sishi — nisbiy o‘zgarish ((44−41)/41 ≈ 7,3 %).</p></details>
+    <details class="qa"><summary>Diagramma talqinida qaysi elementlar bo‘lishi kerak?</summary><p>Umumiy yo‘nalish, hajm (raqam bilan), sur’at va burilishlar, guruhlar farqi, ehtiyotkor sotsiologik ma’no.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Raqamli ma’lumotlarni qayta ishlash, Big Data va hisoblash sotsiologiyasi»</b> (12 soat). Variantingiz bo‘yicha ma’lumotni Google Sheets yoki Excel’da qayta ishlab, kamida <b>uchta turli diagramma</b> yarating (har biri boshqa savolga javob bersin), har birini sozlang va izohlang. Faylni ulashish havolasi va diagrammalar skrinshotini Discord’dagi dars postiga yuboring.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Guruhingiz talabalari: kunlik uxlash vaqti (taqsimot), jins bo‘yicha farq, kurs bo‘yicha o‘rtacha.","Viloyatingiz aholisining yillar bo‘yicha soni (stat.uz ma’lumoti) — dinamika va o‘sish sur’ati.","Talabalarning yangilik manbalari — umumiy reyting va shahar/qishloq solishtirmasi.","Oilaviy byudjet tarkibi (5–6 modda) va uning daromad guruhlari bo‘yicha farqi.","Talabalarning sport bilan shug‘ullanish chastotasi (tartibli shkala) — kurslar bo‘yicha.","Ijtimoiy tarmoqlardan foydalanish (bir nechta javobli savol) — reyting va jins bo‘yicha.","Universitet kutubxonasidan foydalanish: oylar bo‘yicha tashriflar (mavsumiylik).","Talabalarning qo‘shimcha ishi: band/band emas ulushi va soatlar taqsimoti.","Mahallangizdagi oila tarkibi (bolalar soni taqsimoti) — shartli yoki so‘rov ma’lumoti.","Onlayn xaridlar: platformalar ulushi va oylik xarid soni taqsimoti.","Talabalarning chet tili darajasi (A1–C1, tartibli) — fakultetlar bo‘yicha.","Jamoat transportidan foydalanish: transport turi ulushi va yo‘lda o‘tkaziladigan vaqt."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Jadval toza tuzilgan, foizlar formula bilan hisoblangan</td><td>1</td></tr>
+    <tr><td>3 ta diagramma turi savollarga mos va asoslangan</td><td>2</td></tr>
+    <tr><td>Elementlar sozlangan: sarlavha, o‘q nomlari, yorliqlar, legenda, o‘q 0 dan, manba va n</td><td>1</td></tr>
+    <tr><td>Har bir diagramma uchun 2–4 gaplik to‘g‘ri va ehtiyotkor talqin</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Avval ma’lumot</b>Toza jadval: bitta qator — bitta toifa, «Jami»siz, foizlar formula bilan ($B$7).</div>
+    <div><b>Uch savol</b>Vaqt bormi? Bir butunmi? Nechta guruh? — tur tanlanadi.</div>
+    <div><b>Elementlar</b>Sarlavha, o‘q nomlari, yorliqlar, legenda — har biri o‘z vazifasi bilan.</div>
+    <div><b>Halol o‘q</b>Ustunli diagramma — 0 dan.</div>
+    <div><b>Ikki guruh</b>Guruhlangan ustun yoki ikki chiziq + legenda.</div>
+    <div><b>p.p. ≠ %</b>Foiz punkt va nisbiy o‘sishni adashtirmang.</div>
+    <div><b>Talqin</b>Yo‘nalish, hajm, sur’at, farq, ehtiyotkor ma’no.</div>
+  </div>
+</section>

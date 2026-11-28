@@ -1,0 +1,494 @@
+<!--meta
+{
+  "lead": "So‘rovnoma o‘tkazildi, Excel’da 40 ta jadval va 25 ta diagramma tayyor. Endi dekan 3 daqiqada «xo‘sh, nima topdingiz?» deb so‘raydi. Bugun siz natijalarni <b>dashboard</b> va <b>vizual hikoya</b>ga aylantirishni o‘rganasiz: asosiy ko‘rsatkichlarni tanlash, har biriga mos grafik, yagona mantiqiy tuzilma va 30 soniyada aytiladigan xulosa.",
+  "goals": [
+    "tadqiqot savoliga mos 3–5 ta asosiy ko‘rsatkichni (KPI) tanlab, ikkinchi darajali ma’lumotlarni ajrata olasiz",
+    "har bir ko‘rsatkich uchun mos vizual shaklni (ustunli, chiziqli, doiraviy diagramma, jadval, «katta raqam») asoslab tanlay olasiz",
+    "vizual elementlarni yagona dashboard yoki infografika tuzilmasiga (sarlavha → asosiy raqam → dalillar → manba) keltira olasiz",
+    "chalg‘ituvchi grafik belgilarini (kesilgan o‘q, ortiqcha rang, sarlavhasiz diagramma) topib, tuzata olasiz",
+    "chastota va foiz jadvallarini Python yordamida avtomatik tayyorlay olasiz",
+    "natijalarni qisqa, xulosali sarlavhalar bilan 1–3 daqiqalik taqdimotga aylantira olasiz"
+  ],
+  "z": "Kam grafik — ko‘p ma’no",
+  "pyto": "Bugungi qoida: <b>har bir slayd sarlavhasi — bu xulosa</b>. «Platformalar diagrammasi» emas, «Talabalarning deyarli yarmi asosan Telegram’dan foydalanadi». Tinglovchi sarlavhani o‘qib, grafikka qaramasa ham asosiy fikrni tushunishi kerak."
+}
+-->
+<div class="hook"><b class="q">Nega ajoyib tadqiqot zerikarli taqdimot tufayli «o‘lib qoladi»?</b><p>Tasavvur qiling: guruhingiz 200 talabadan so‘rovnoma oldi, 40 ta savol, 40 ta diagramma. Taqdimotda hammasini ko‘rsatdingiz — 12 daqiqa, 40 ta slayd, kamalakdek ranglar. Natija? Hay’at a’zolari telefoniga qarab o‘tirdi va eng muhim topilmangiz (1-kurs talabalarining yarmidan ko‘pi kuniga 3 soatdan ortiq tarmoqda) e’tibordan chetda qoldi. Vizuallashtirish — «hammasini chizish» emas, <b>eng muhimini ko‘rinadigan qilish</b>.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Asosiy ko‘rsatkich (KPI, key performance indicator)","d":"Tadqiqot savoliga bevosita javob beradigan, qaror qabul qilish uchun eng muhim raqam: «kuniga 3+ soat tarmoqda — 48%»."},
+   {"t":"Dashboard (boshqaruv paneli)","d":"Bir nechta asosiy ko‘rsatkich va grafiklarni bitta ekranda yagona mantiq bilan ko‘rsatuvchi vizual panel (Looker Studio, Excel, Power BI)."},
+   {"t":"Infografika","d":"Ma’lumot, grafik, ikonka va qisqa matnni birlashtirgan, ko‘pincha bir sahifalik vizual hikoya."},
+   {"t":"Vizual ierarxiya","d":"Eng muhim element eng katta va eng ko‘zga tashlanadigan bo‘lishi: o‘lcham, rang, joylashuv orqali tartib."},
+   {"t":"Xulosali sarlavha (action title)","d":"Grafik nima ko‘rsatishini emas, undan qanday xulosa chiqishini aytadigan sarlavha."},
+   {"t":"Ma’lumot-siyoh nisbati (data-ink ratio)","d":"Edvard Taftining g‘oyasi: grafikdagi «siyoh»ning iloji boricha ko‘p qismi ma’lumotni ko‘rsatsin, bezak emas."},
+   {"t":"Kesilgan o‘q (truncated axis)","d":"Ustunli diagrammada Y o‘qi 0 dan emas, masalan 40 dan boshlanishi — farqlar haddan tashqari katta ko‘rinadi."},
+   {"t":"Kross-jadval (crosstab)","d":"Ikki belgi bo‘yicha taqsimot: masalan, kurslar × «kitob o‘qiydimi». Guruhlarni solishtirish uchun asosiy vosita."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>10–12-amaliy mashg‘ulotlarda diagramma <b>yaratishni</b> o‘rgandingiz. Bugun bir pog‘ona yuqoriga ko‘tarilamiz: qaysi grafikni <b>ko‘rsatish</b> va ularni qanday <b>hikoya</b>ga birlashtirish.</p>
+  <div class="table-wrap"><div class="cap">16.1-jadval. Savol → vizual shakl</div>
+  <table><thead><tr><th>Savolingiz</th><th>Mos shakl</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>Kategoriyalarni solishtirish</td><td>Ustunli (gorizontal yoki vertikal) diagramma, kamayish tartibida</td><td>Platformalar bo‘yicha foydalanuvchilar</td></tr>
+    <tr><td>Butunning qismlari (2–5 qism)</td><td>Doiraviy / halqasimon diagramma yoki 100% ustun</td><td>Kitob o‘qiydi / o‘qimaydi</td></tr>
+    <tr><td>Vaqt bo‘yicha o‘zgarish</td><td>Chiziqli grafik</td><td>Oylar bo‘yicha kutubxonaga tashriflar</td></tr>
+    <tr><td>Guruhlarni solishtirish</td><td>Guruhlangan ustunlar, kross-jadval</td><td>Kurslar bo‘yicha 3+ soat ulushi</td></tr>
+    <tr><td>Bitta muhim raqam</td><td>«Katta raqam» kartasi (KPI card)</td><td>«37% talaba bo‘sh vaqtida kitob o‘qiydi»</td></tr>
+    <tr><td>Aniq qiymatlar kerak</td><td>Jadval</td><td>Ilovadagi to‘liq chastota jadvali</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Taqdimotda so‘rovnomadagi barcha savollar bo‘yicha diagramma ko‘rsatish — eng to‘liq va eng yaxshi yo‘l.","a":false,"e":"Asosiy ko‘rsatkichlar tanlanadi; qolganlari ilovaga (jadval sifatida) o‘tadi."},
+   {"s":"Oylar bo‘yicha o‘zgarishni ko‘rsatish uchun chiziqli grafik mos.","a":true,"e":"Vaqt qatori — chiziqli grafikning klassik vazifasi."},
+   {"s":"Ustunli diagrammada Y o‘qini 0 dan boshlamaslik farqni bo‘rttirib ko‘rsatishi mumkin.","a":true,"e":"Ustun uzunligi qiymatga proporsional bo‘lishi uchun o‘q 0 dan boshlanadi."},
+   {"s":"9 ta bo‘lakli doiraviy diagramma solishtirish uchun qulay.","a":false,"e":"Ko‘p bo‘lakli doirani o‘qish qiyin — saralangan ustunli diagramma yaxshiroq."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish tartibi va ma’lumot" data-sub="16.1-mavzu">
+  <h2>Sotsiologik tadqiqot natijalarini ma’lumotlarni vizuallashtirish vositalari orqali taqdim etish</h2>
+  <p class="lead-p">Mashg‘ulot davomida bitta tadqiqot ustida ishlaymiz va oxirida bir sahifalik dashboard hamda 3 slaydlik qisqa taqdimot tayyorlaymiz.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">🎯 Ish maqsadi</h4><p>Sotsiologik so‘rovnoma natijalaridan asosiy ko‘rsatkichlarni tanlash, ularni mos vizual shakllarda ifodalab yagona mantiqiy tuzilmaga (dashboard/infografika) keltirish va natijalarni qisqa, tushunarli taqdimot ko‘rinishida yetkazish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">🧰 Vositalar</h4><ul>
+      <li><b>Excel / Google Sheets</b> — jadval, diagramma, oddiy dashboard</li>
+      <li><b>Looker Studio</b> (Google) — Sheets’ga ulanadigan bepul onlayn dashboard</li>
+      <li><b>Datawrapper</b>, <b>Flourish</b> — jurnalistlar va tadqiqotchilar ishlatadigan onlayn grafik vositalari</li>
+      <li><b>Canva</b> — infografika va poster</li>
+      <li><b>PowerPoint / Google Slides</b> — taqdimot</li>
+      <li>Shu sahifadagi simulyatorlar va Python muharriri</li>
+    </ul></div>
+  </div>
+
+  <h3>Tadqiqot: «Andijon talabalarining bo‘sh vaqti va ijtimoiy tarmoqlar»</h3>
+  <p><b>Tadqiqot savoli:</b> <i>Ijtimoiy tarmoqlar talabalarning bo‘sh vaqt tuzilmasiga qanday ta’sir qiladi?</i> Onlayn so‘rovnoma, n = 200 talaba (88 yigit, 112 qiz). <small>(O‘quv maqsadidagi tasavvuriy ma’lumotlar.)</small></p>
+  <div class="table-wrap"><div class="cap">16.2-jadval. Natijalarning bir qismi</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Natija</th></tr></thead><tbody>
+    <tr><td>Kunlik tarmoq vaqti</td><td>1 soatdan kam — 18; 1–3 soat — 86; 3–5 soat — 64; 5 soatdan ko‘p — 32</td></tr>
+    <tr><td>Asosiy platforma</td><td>Telegram — 92; Instagram — 58; YouTube — 34; TikTok — 16</td></tr>
+    <tr><td>Kuniga 3 soatdan ortiq tarmoqda (kurslar bo‘yicha)</td><td>1-kurs — 56%; 2-kurs — 50%; 3-kurs — 44%; 4-kurs — 38%</td></tr>
+    <tr><td>Bo‘sh vaqtida kitob o‘qiydi</td><td>Ha — 74 (37%); Yo‘q — 126 (63%)</td></tr>
+    <tr><td>Sport bilan shug‘ullanadi</td><td>haftada 3+ marta — 46; 1–2 marta — 70; shug‘ullanmaydi — 84</td></tr>
+    <tr><td>O‘rtacha uyqu</td><td>6,4 soat</td></tr>
+    <tr><td>Universitet kutubxonasiga tashriflar (ma’muriy ma’lumot)</td><td>sentabr — 320; oktabr — 410; noyabr — 380; dekabr — 520</td></tr>
+    <tr><td>Anketa to‘ldirish o‘rtacha vaqti</td><td>7 daqiqa</td></tr>
+  </tbody></table></div>
+
+  <h3>Bajarish tartibi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Tadqiqot savolini qayta o‘qing</div><p>Har bir ko‘rsatkich uchun so‘rang: «Bu raqam savolga javob beradimi?»</p></li>
+    <li><div class="st-title">3–5 ta KPI tanlang</div><p>Qolganlari — kontekst yoki ilova (16.2-mavzu).</p></li>
+    <li><div class="st-title">Har biriga shakl tanlang</div><p>16.1-jadval qoidalari bo‘yicha; bir xil turdagi ma’lumot — bir xil uslub (16.3-mavzu).</p></li>
+    <li><div class="st-title">Tuzilmaga keltiring</div><p>Sarlavha → asosiy raqam → dalillar → tafsilot → manba. Ranglar yagona palitrada.</p></li>
+    <li><div class="st-title">Hikoya qiling</div><p>Xulosali sarlavhalar, 3 slayd, 1–3 daqiqa (16.4-mavzu).</p></li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Tanlangan 3–5 ta KPI va tanlov sababi (har biri 1 gap)</li>
+    <li data-pts="1">Bir sahifalik dashboard yoki infografika (Excel, Looker Studio yoki Canva)</li>
+    <li data-pts="1">Har bir grafikda xulosali sarlavha, birlik (%, soni), n va manba</li>
+    <li data-pts="1">3 slaydlik taqdimot (yoki 1 daqiqalik video-pitch)</li>
+    <li data-pts="1">Chastota/foiz jadvallari ilovada (Python yoki Excel’da hisoblangan)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Asosiy ko‘rsatkichlarni tanlash" data-sub="16.2-mavzu">
+  <h2>Tadqiqot natijalari orasidan vizual taqdim etilishi zarur bo‘lgan asosiy ko‘rsatkichlarni tanlash</h2>
+  <p class="lead-p">Instagram’da 10 ta rasmli karusel qo‘yasiz — lekin «muqova»ga eng zo‘rini qo‘yasiz. Tadqiqotda ham shunday: barcha natijalar qimmatli, lekin <b>vizual sahnaga</b> faqat savolga eng to‘g‘ridan-to‘g‘ri javob beradiganlari chiqadi.</p>
+  <div class="table-wrap"><div class="cap">16.3-jadval. Ko‘rsatkichni tanlashning 4 mezoni</div>
+  <table><thead><tr><th>Mezon</th><th>Savol</th><th>Misol</th></tr></thead><tbody>
+    <tr><td><b>Dolzarblik</b></td><td>Tadqiqot savoliga bevosita javob beradimi?</td><td>«Kunlik tarmoq vaqti» — ha; «anketa to‘ldirish vaqti» — yo‘q</td></tr>
+    <tr><td><b>Kutilmaganlik</b></td><td>Yangi, qiziq narsa ko‘rsatadimi?</td><td>Kurs oshgan sari tarmoq vaqti kamayishi</td></tr>
+    <tr><td><b>Harakatga undash</b></td><td>Undan amaliy taklif chiqadimi?</td><td>Kitob o‘qiydiganlar 37% → kitobxonlik tadbirlari</td></tr>
+    <tr><td><b>Ishonchlilik</b></td><td>Yetarli n, to‘g‘ri savol, aniq manba bormi?</td><td>Ma’muriy kutubxona ma’lumoti — boshqa manba, alohida izohlash kerak</td></tr>
+  </tbody></table></div>
+
+  <h3>Namunaviy topshiriq: KPI tanlash</h3>
+  <ol class="steps">
+    <li><div class="st-title">Savolni bo‘laklang</div><p>«Ta’sir» — vaqt sarfi (qancha?), tuzilma (nimaga?), farqlar (kimda ko‘proq?), oqibat (nima kamayadi?).</p></li>
+    <li><div class="st-title">Har bo‘lakka bitta ko‘rsatkich</div><p>Qancha → kunlik vaqt taqsimoti; nimaga → asosiy platforma; kimda → kurslar bo‘yicha 3+ soat; oqibat → kitob o‘qish ulushi.</p></li>
+    <li><div class="st-title">Kontekst raqamlari</div><p>n = 200, jins tarkibi — grafik emas, izoh qatorida.</p></li>
+    <li><div class="st-title">Chetga chiqaring</div><p>Anketa to‘ldirish vaqti — metodika uchun; kutubxona tashriflari — boshqa manba, ehtiyotkor izoh bilan, ixtiyoriy.</p></li>
+  </ol>
+
+  <p><b>Topshiriq 1:</b> Quyidagi 10 ta ko‘rsatkichdan tadqiqot savoliga javob beradigan <b>4 tasini</b> tanlang. <span class="xp">+15 XP</span></p>
+  <div class="card" id="a16-kp">
+    <style>
+      #a16-kp .a16-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+      #a16-kp .a16-c{border:1px solid var(--line);border-radius:12px;padding:9px 11px;cursor:pointer;background:var(--surface);transition:.15s;font-size:.92rem}
+      #a16-kp .a16-c:hover{border-color:var(--accent)}
+      #a16-kp .a16-c.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+      #a16-kp .a16-c.ok{border-color:var(--ok);background:rgba(52,211,153,.14)}
+      #a16-kp .a16-c.no{border-color:var(--bad);background:rgba(251,113,133,.12)}
+      #a16-kp .a16-c small{display:block;color:var(--text-2);margin-top:4px}
+      #a16-kp .a16-c .a16-e{display:none;color:var(--text);margin-top:6px;font-size:.84rem}
+      #a16-kp .a16-c.ok .a16-e,#a16-kp .a16-c.no .a16-e,#a16-kp .a16-c.mis .a16-e{display:block}
+      #a16-kp .a16-c.mis{border-style:dashed;border-color:var(--warn)}
+      #a16-kp .a16-s{margin-top:10px;font-weight:700}
+    </style>
+    <h4 style="margin-top:0">🎯 KPI saralagich <span class="a16-n" style="font:700 .9rem var(--f-mono);color:var(--accent)">0/4</span></h4>
+    <div class="a16-l"></div>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sm primary a16-go" type="button">Tekshirish</button><button class="btn sm a16-rs" type="button">↺ Qaytadan</button></div>
+    <div class="a16-s"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a16-kp'); if(!w) return;
+    var K=[
+      ["Kunlik tarmoq vaqti taqsimoti","4 guruh: <1, 1–3, 3–5, 5+ soat",1,"Savolning markazi: vaqt sarfi qancha?"],
+      ["Asosiy platforma","Telegram, Instagram, YouTube, TikTok",1,"Bo‘sh vaqt «nimaga» sarflanishini ko‘rsatadi."],
+      ["Kurslar bo‘yicha 3+ soat ulushi","56% → 38%",1,"Guruhlar orasidagi farq — eng qiziq topilma."],
+      ["Kitob o‘qiydiganlar ulushi","37%",1,"Bo‘sh vaqtning boshqa faoliyatlari bilan bog‘liqlik (oqibat)."],
+      ["Respondentlar jinsi","88 yigit / 112 qiz",0,"Kontekst: izoh qatorida yetarli, alohida grafik shart emas."],
+      ["Anketa to‘ldirish vaqti","o‘rtacha 7 daqiqa",0,"Metodika uchun foydali, lekin tadqiqot savoliga javob bermaydi."],
+      ["Respondent ID raqamlari","R001…R200",0,"Texnik maydon; vizuallashtirilmaydi."],
+      ["Kutubxonaga tashriflar","sentabr–dekabr",0,"Boshqa manba (ma’muriy) va mavsumiy (imtihon) omil; asosiy KPI emas, ehtiyotkor izoh bilan ilovaga."],
+      ["Smartfon brendi","so‘rovda yo‘q edi",0,"Ma’lumotda yo‘q ko‘rsatkich — qo‘shib bo‘lmaydi."],
+      ["O‘rtacha uyqu soati","6,4 soat",0,"Qiziq, lekin tarmoq vaqti bilan bog‘liqligi tekshirilmagan; kelgusi tadqiqot uchun."]
+    ];
+    var L=w.querySelector('.a16-l'), S=w.querySelector('.a16-s'), N=w.querySelector('.a16-n'), lock=false;
+    function chiz(){lock=false;S.textContent='';L.innerHTML=K.map(function(k,i){return '<div class="a16-c" data-i="'+i+'" role="button" tabindex="0"><b>'+k[0]+'</b><small>'+k[1]+'</small><div class="a16-e">'+k[3]+'</div></div>';}).join('');
+      L.querySelectorAll('.a16-c').forEach(function(c){function t(){if(lock) return; if(!c.classList.contains('on')&&L.querySelectorAll('.on').length>=4){S.textContent='Faqat 4 ta tanlash mumkin.';return;} c.classList.toggle('on'); N.textContent=L.querySelectorAll('.on').length+'/4'; S.textContent='';} c.addEventListener('click',t); c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});}); N.textContent='0/4';}
+    w.querySelector('.a16-go').addEventListener('click',function(){
+      var on=L.querySelectorAll('.on'); if(on.length<4){S.textContent='4 ta ko‘rsatkich tanlang.';return;} lock=true; var s=0;
+      L.querySelectorAll('.a16-c').forEach(function(c){var k=K[+c.dataset.i],o=c.classList.contains('on'); c.classList.remove('on'); if(o&&k[2]){s++;c.classList.add('ok');} else if(o){c.classList.add('no');} else if(k[2]){c.classList.add('mis');}});
+      S.textContent='Natija: '+s+'/4 to‘g‘ri. '+(s===4?'🏆 Aynan shu 4 ta KPI dashboard markaziga chiqadi.':'Sariq punktir — tanlanmay qolgan KPI, qizil — ikkinchi darajali ko‘rsatkich. Izohlarni o‘qing.');
+    });
+    w.querySelector('.a16-rs').addEventListener('click',chiz); chiz();
+  })();
+  </script>
+
+  <div class="w-quiz" data-title="Topshiriq 2. Ko‘rsatkich tanlash bo‘yicha vaziyatlar"><script type="application/json">
+  [{"q":"Tadqiqot savoli: «Talabalar universitet oshxonasidan qanchalik qoniqadi?» Qaysi biri asosiy KPI?","o":["Qoniqish darajasi taqsimoti (1–5 ball)","Respondentlarning tug‘ilgan oyi","Anketa qaysi brauzerda to‘ldirilgani","So‘rovnoma havolasi necha marta bosilgani"],"a":0,"e":"Bevosita savolga javob beradigan ko‘rsatkich."},
+   {"q":"Bir xil ma’lumotdan 6 ta deyarli bir xil diagramma chiqdi. Nima qilasiz?","o":["Eng aniq xulosa beradigan 1–2 tasini qoldirib, qolganini ilovaga o‘tkazaman","Hammasini ketma-ket ko‘rsataman","Har birini boshqa rangda qilaman","Hammasini bitta slaydga kichraytirib joylayman"],"a":0,"e":"Takror vizual tinglovchini charchatadi."},
+   {"q":"n = 200 va jins tarkibi qayerda ko‘rsatiladi?","o":["Dashboard pastidagi izoh/manba qatorida","Alohida katta doiraviy diagrammada","Umuman ko‘rsatilmaydi","Faqat og‘zaki aytiladi"],"a":0,"e":"Kontekst ma’lumoti — har doim ko‘rinadi, lekin markazda emas."},
+   {"q":"Qaysi topilma «kutilmaganlik» mezoniga eng mos?","o":["Kurs oshgan sari tarmoqda 3+ soat o‘tkazuvchilar ulushi kamayadi","Talabalar ijtimoiy tarmoqlardan foydalanadi","Respondentlar so‘rovnomani to‘ldirdi","Anketada 15 ta savol bor"],"a":0,"e":"Yangi, muhokamaga arziydigan qonuniyat."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Dashboard yaratish" data-sub="16.3-mavzu">
+  <h2>Jadval, diagramma, grafik va boshqa vizual elementlarni yaratish hamda yagona mantiqiy tuzilishga keltirish</h2>
+  <p class="lead-p">Yaxshi dashboard — gazetaning birinchi sahifasiga o‘xshaydi: tepada eng muhim xabar, katta raqamlar, so‘ng dalillar, pastda tafsilotlar va manba. Bir qarashda (5 soniyada) asosiy fikr, chuqurroq qarashda — tafsilot.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 640 300" role="img" aria-label="Dashboard tuzilmasi sxemasi">
+      <g font-family="Nunito, sans-serif" font-size="13">
+        <rect x="10" y="10" width="620" height="280" rx="16" fill="rgba(124,185,232,.08)" stroke="#7CB9E8"/>
+        <rect x="28" y="24" width="584" height="38" rx="8" fill="rgba(37,99,235,.18)"/><text x="40" y="48" font-weight="700" fill="#1D4ED8">1. Xulosali sarlavha: «Har ikki talabadan biri kuniga 3+ soat tarmoqda»</text>
+        <rect x="28" y="74" width="180" height="70" rx="10" fill="rgba(52,211,153,.18)"/><text x="118" y="104" text-anchor="middle" font-size="22" font-weight="800" fill="#059669">48%</text><text x="118" y="128" text-anchor="middle" fill="#475569">2. Katta raqam</text>
+        <rect x="230" y="74" width="180" height="70" rx="10" fill="rgba(52,211,153,.18)"/><text x="320" y="104" text-anchor="middle" font-size="22" font-weight="800" fill="#059669">46%</text><text x="320" y="128" text-anchor="middle" fill="#475569">Telegram</text>
+        <rect x="432" y="74" width="180" height="70" rx="10" fill="rgba(52,211,153,.18)"/><text x="522" y="104" text-anchor="middle" font-size="22" font-weight="800" fill="#059669">37%</text><text x="522" y="128" text-anchor="middle" fill="#475569">kitob o‘qiydi</text>
+        <rect x="28" y="156" width="282" height="96" rx="10" fill="rgba(251,191,36,.16)"/><text x="169" y="208" text-anchor="middle" fill="#B45309" font-weight="700">3. Asosiy grafik (dalil)</text>
+        <rect x="330" y="156" width="282" height="96" rx="10" fill="rgba(251,191,36,.16)"/><text x="471" y="208" text-anchor="middle" fill="#B45309" font-weight="700">4. Solishtirma grafik</text>
+        <text x="40" y="276" fill="#64748B">5. Manba: onlayn so‘rovnoma, n = 200, ADU, 2026 · Izoh: tasavvuriy ma’lumot</text>
+      </g>
+    </svg>
+    <figcaption><b>16.1-rasm.</b> Bir sahifalik dashboardning 5 qatlamli tuzilmasi (Z-shaklida o‘qiladi: chapdan o‘ngga, yuqoridan pastga)</figcaption>
+  </figure>
+
+  <div class="grid c3">
+    <div class="feature"><div class="ic">🎨</div><h4>Yagona palitra</h4><p>1 ta asosiy rang (diqqat uchun) + kulrang (qolganlari). Bir xil kategoriya hamma grafikda bir xil rangda.</p></div>
+    <div class="feature"><div class="ic">📏</div><h4>Bir xil o‘lchov</h4><p>Hamma joyda foiz yoki hamma joyda son. O‘qlar 0 dan, yaxlitlash bir xil (1 xona).</p></div>
+    <div class="feature"><div class="ic">🏷</div><h4>To‘g‘ridan-to‘g‘ri yorliq</h4><p>Legenda o‘rniga qiymat va nomni ustun yoniga yozing — ko‘z sakramaydi.</p></div>
+  </div>
+
+  <div class="w-match" data-title="Topshiriq 3. Ko‘rsatkich ↔ eng mos shakl"><script type="application/json">
+  [["Oylar bo‘yicha kutubxonaga tashriflar","Chiziqli grafik"],["Kitob o‘qiydi / o‘qimaydi (2 qism)","Doiraviy yoki halqasimon diagramma"],["4 platforma bo‘yicha foydalanuvchilar","Kamayish tartibidagi ustunli diagramma"],["«37% talaba kitob o‘qiydi» — bitta asosiy raqam","Katta raqam kartasi"],["Barcha 40 savolning aniq chastotalari","Ilovadagi jadval"],["Kurslar × kitob o‘qish","Kross-jadval yoki guruhlangan ustunlar"]]
+  </script></div>
+
+  <h3>Dashboard konstruktori</h3>
+  <p><b>Topshiriq 4:</b> Har bir ko‘rsatkich uchun vizual shakl tanlang — grafik darhol chiziladi. So‘ng «Baholash»ni bosing. <span class="xp">+25 XP</span></p>
+  <div class="card" id="a16-db">
+    <style>
+      #a16-db .a16-hd{font:800 1.05rem var(--f-display);padding:10px 12px;border-radius:10px;background:rgba(var(--accent-rgb),.12);margin-bottom:10px}
+      #a16-db .a16-gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+      #a16-db .a16-t{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--surface)}
+      #a16-db .a16-t.ok{border-color:var(--ok);box-shadow:0 0 0 2px rgba(52,211,153,.25)}
+      #a16-db .a16-t.mid{border-color:var(--warn)}
+      #a16-db .a16-t.no{border-color:var(--bad)}
+      #a16-db .a16-t b{display:block;font-size:.9rem;margin-bottom:6px}
+      #a16-db select{width:100%;padding:5px 7px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);margin-bottom:6px}
+      #a16-db svg{width:100%;height:auto;display:block}
+      #a16-db svg text{fill:var(--text);font-family:var(--f-body)}
+      #a16-db .a16-fb{font-size:.84rem;color:var(--text-2);min-height:1.2em;margin-top:4px}
+      #a16-db .a16-sum{margin-top:10px;font-weight:700}
+      #a16-db .a16-src{font-size:.8rem;color:var(--text-2);margin-top:8px}
+    </style>
+    <div class="a16-hd">Ijtimoiy tarmoqlar talabalarning bo‘sh vaqtini qanday «egallaydi»?</div>
+    <div class="a16-gr"></div>
+    <div class="a16-src">Manba: onlayn so‘rovnoma, n = 200 (88 yigit, 112 qiz), 2026 · tasavvuriy o‘quv ma’lumoti · kutubxona — ma’muriy ma’lumot</div>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sm primary a16-go" type="button">Baholash</button></div>
+    <div class="a16-sum"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a16-db'); if(!w) return;
+    var TUR={bar:'Ustunli diagramma',pie:'Doiraviy diagramma',line:'Chiziqli grafik',tab:'Jadval',kpi:'Katta raqam'};
+    var D=[
+      {n:'Kunlik tarmoq vaqti',l:['<1 soat','1–3','3–5','5+'],v:[18,86,64,32],u:'kishi',best:['bar'],ok:['tab'],e:{bar:'To‘g‘ri: tartibli guruhlar ustunlarda yaxshi solishtiriladi.',pie:'4 qism mumkin, lekin tartib (kam → ko‘p) yo‘qoladi.',line:'Vaqt qatori emas — chiziq yolg‘on «trend» ko‘rsatadi.',tab:'Aniq, lekin dashboard uchun vizual emas.',kpi:'Bitta raqam taqsimotni ko‘rsatmaydi.'}},
+      {n:'Asosiy platforma',l:['Telegram','Instagram','YouTube','TikTok'],v:[92,58,34,16],u:'kishi',best:['bar','pie'],ok:['tab'],e:{bar:'Zo‘r: kamayish tartibidagi ustunlar.',pie:'Yaxshi: 4 qismli butun — doira mos.',line:'Platformalar vaqt emas — chiziq noto‘g‘ri.',tab:'Aniq, lekin kam vizual.',kpi:'Faqat Telegram ko‘rinadi, qolgani yo‘qoladi.'}},
+      {n:'Kurslar bo‘yicha 3+ soat ulushi',l:['1-kurs','2-kurs','3-kurs','4-kurs'],v:[56,50,44,38],u:'%',best:['bar'],ok:['line','tab'],e:{bar:'To‘g‘ri: guruhlarni solishtirish.',pie:'Xato: bu foizlar bitta butunning qismlari emas (yig‘indisi 188%).',line:'Mumkin (kurslar tartibli), lekin bu vaqt qatori emas — ehtiyot bo‘ling.',tab:'Aniq, lekin pasayish tendensiyasi ko‘zga tashlanmaydi.',kpi:'To‘rt guruhni bitta raqam bilan ko‘rsatib bo‘lmaydi.'}},
+      {n:'Kitob o‘qiydiganlar',l:['Ha','Yo‘q'],v:[74,126],u:'kishi',best:['kpi','pie'],ok:['bar'],e:{kpi:'Zo‘r: «37%» — bitta kuchli raqam.',pie:'Yaxshi: 2 qismli butun.',bar:'Mumkin, lekin ortiqcha.',line:'Vaqt qatori emas.',tab:'Ikki raqam uchun jadval — zaif vizual.'}},
+      {n:'Kutubxonaga tashriflar',l:['Sen','Okt','Noy','Dek'],v:[320,410,380,520],u:'tashrif',best:['line'],ok:['bar'],e:{line:'To‘g‘ri: oylar bo‘yicha o‘zgarish.',bar:'Mumkin, lekin dinamika chiziqda aniqroq.',pie:'Xato: oylar butunning qismlari sifatida ma’noga ega emas.',tab:'Aniq, lekin trend ko‘rinmaydi.',kpi:'Faqat bitta oy ko‘rinadi.'}}
+    ];
+    var G=w.querySelector('.a16-gr'), sum=w.querySelector('.a16-sum'), RANG=['var(--accent)','#94A3B8','#94A3B8','#94A3B8','#94A3B8'];
+    function bar(d){var mx=Math.max.apply(null,d.v),h='';d.v.forEach(function(x,i){var bw=Math.round(x/mx*170);h+='<text x="0" y="'+(22+i*26)+'" font-size="12">'+d.l[i]+'</text><rect x="62" y="'+(10+i*26)+'" width="'+bw+'" height="16" rx="4" fill="'+(i===d.v.indexOf(mx)?'var(--accent)':'#94A3B8')+'"/><text x="'+(66+bw)+'" y="'+(22+i*26)+'" font-size="12">'+x+(d.u==='%'?'%':'')+'</text>';});return '<svg viewBox="0 0 270 '+(14+d.v.length*26)+'">'+h+'</svg>';}
+    function pie(d){var s=d.v.reduce(function(a,b){return a+b;},0),a=-Math.PI/2,h='',cols=['var(--accent)','#F59E0B','#94A3B8','#CBD5E1'];d.v.forEach(function(x,i){var b=a+x/s*2*Math.PI,lg=(b-a)>Math.PI?1:0;h+='<path d="M70 70 L'+(70+60*Math.cos(a)).toFixed(1)+' '+(70+60*Math.sin(a)).toFixed(1)+' A60 60 0 '+lg+' 1 '+(70+60*Math.cos(b)).toFixed(1)+' '+(70+60*Math.sin(b)).toFixed(1)+' Z" fill="'+cols[i%4]+'"/>';h+='<rect x="150" y="'+(18+i*22)+'" width="10" height="10" fill="'+cols[i%4]+'"/><text x="166" y="'+(28+i*22)+'" font-size="12">'+d.l[i]+' '+Math.round(x/s*100)+'%</text>';a=b;});return '<svg viewBox="0 0 270 140">'+h+'</svg>';}
+    function line(d){var mx=Math.max.apply(null,d.v)*1.1,n=d.v.length,p=d.v.map(function(x,i){return [30+i*(220/(n-1)),110-x/mx*95];}),h='<line x1="25" y1="112" x2="260" y2="112" stroke="#94A3B8"/>';h+='<polyline fill="none" stroke="var(--accent)" stroke-width="3" points="'+p.map(function(q){return q[0].toFixed(0)+','+q[1].toFixed(0);}).join(' ')+'"/>';p.forEach(function(q,i){h+='<circle cx="'+q[0].toFixed(0)+'" cy="'+q[1].toFixed(0)+'" r="4" fill="var(--accent)"/><text x="'+q[0].toFixed(0)+'" y="'+(q[1]-8).toFixed(0)+'" font-size="11" text-anchor="middle">'+d.v[i]+'</text><text x="'+q[0].toFixed(0)+'" y="128" font-size="11" text-anchor="middle">'+d.l[i]+'</text>';});return '<svg viewBox="0 0 270 135">'+h+'</svg>';}
+    function tab(d){return '<table style="width:100%;border-collapse:collapse;font-size:.85rem">'+d.l.map(function(x,i){return '<tr><td style="border:1px solid var(--line);padding:3px 6px">'+x+'</td><td style="border:1px solid var(--line);padding:3px 6px;text-align:right">'+d.v[i]+(d.u==='%'?'%':'')+'</td></tr>';}).join('')+'</table>';}
+    function kpi(d){var s=d.v.reduce(function(a,b){return a+b;},0),val=d.u==='%'?d.v[0]+'%':Math.round(d.v[0]/s*100)+'%';return '<div style="text-align:center;padding:14px 0"><div style="font:800 2.6rem var(--f-display);color:var(--accent)">'+val+'</div><div style="color:var(--text-2);font-size:.88rem">'+d.n+': '+d.l[0]+'</div></div>';}
+    var F={bar:bar,pie:pie,line:line,tab:tab,kpi:kpi};
+    G.innerHTML=D.map(function(d,i){return '<div class="a16-t" data-i="'+i+'"><b>'+(i+1)+'. '+d.n+'</b><select aria-label="'+d.n+' uchun shakl"><option value="">— shaklni tanlang —</option>'+Object.keys(TUR).map(function(k){return '<option value="'+k+'">'+TUR[k]+'</option>';}).join('')+'</select><div class="a16-v" style="min-height:60px"></div><div class="a16-fb"></div></div>';}).join('');
+    G.querySelectorAll('.a16-t').forEach(function(t){var d=D[+t.dataset.i],s=t.querySelector('select');s.addEventListener('change',function(){t.classList.remove('ok','mid','no');t.querySelector('.a16-fb').textContent='';t.querySelector('.a16-v').innerHTML=s.value?F[s.value](d):'';});});
+    w.querySelector('.a16-go').addEventListener('click',function(){var b=0,bo=0,j=0;G.querySelectorAll('.a16-t').forEach(function(t){var d=D[+t.dataset.i],v=t.querySelector('select').value;t.classList.remove('ok','mid','no');if(!v){bo++;return;}var c=d.best.indexOf(v)>=0?'ok':d.ok.indexOf(v)>=0?'mid':'no';if(c==='ok')b+=2;else if(c==='mid')b+=1;t.classList.add(c);t.querySelector('.a16-fb').textContent=(c==='ok'?'✅ ':c==='mid'?'🟡 ':'❌ ')+d.e[v];});
+      sum.textContent=bo?'Yana '+bo+' ta ko‘rsatkich uchun shakl tanlanmagan.':'Ball: '+b+' / 10. '+(b>=9?'🏆 Professional dashboard!':b>=6?'Yaxshi. Sariq va qizil izohlarni o‘qib, tuzating.':'16.1-jadvalni qayta ko‘rib chiqing.');});
+  })();
+  </script>
+
+  <h3>Grafik doktori</h3>
+  <p><b>Topshiriq 5:</b> Bu diagrammada 6 ta «kasallik» bor. Har bir tuzatishni yoqing va grafik qanday «sog‘ayishini» kuzating. Hammasini topganingizda grafik tayyor bo‘ladi. <span class="xp">+20 XP</span></p>
+  <div class="card" id="a16-gd">
+    <style>
+      #a16-gd .a16-g2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:start}
+      @media (max-width:720px){#a16-gd .a16-g2{grid-template-columns:1fr}}
+      #a16-gd label{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:10px;border:1px solid var(--line);margin:5px 0;cursor:pointer;font-size:.9rem;background:var(--surface)}
+      #a16-gd label.on{border-color:var(--ok);background:rgba(52,211,153,.1)}
+      #a16-gd input{accent-color:var(--ok);margin-top:3px}
+      #a16-gd svg{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+      #a16-gd svg text{fill:var(--text);font-family:var(--f-body)}
+      #a16-gd .a16-st{margin-top:8px;font-weight:700}
+    </style>
+    <div class="a16-g2">
+      <div class="a16-ch"></div>
+      <div>
+        <label><input type="checkbox" data-k="ax"> Y o‘qini 0 dan boshlash (hozir 10 dan)</label>
+        <label><input type="checkbox" data-k="col"> Kamalak ranglar o‘rniga 1 urg‘u rangi + kulrang</label>
+        <label><input type="checkbox" data-k="sort"> Ustunlarni kamayish tartibida saralash</label>
+        <label><input type="checkbox" data-k="ttl"> «Diagramma 1» o‘rniga xulosali sarlavha</label>
+        <label><input type="checkbox" data-k="lbl"> Ustunlarga qiymat yorlig‘ini qo‘shish</label>
+        <label><input type="checkbox" data-k="src"> Manba va n ni ko‘rsatish</label>
+        <div class="a16-st"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a16-gd'); if(!w) return;
+    var d=[['Instagram',58],['TikTok',16],['Telegram',92],['YouTube',34]], ch=w.querySelector('.a16-ch'), st=w.querySelector('.a16-st'), K={};
+    function chiz(){
+      var a=d.slice(); if(K.sort) a.sort(function(x,y){return y[1]-x[1];});
+      var y0=K.ax?0:10, mx=100, H=170, top=50, rb=['#EF4444','#F59E0B','#10B981','#8B5CF6'];
+      var h='<svg viewBox="0 0 360 290"><text x="14" y="26" font-size="'+(K.ttl?14:13)+'" font-weight="700">'+(K.ttl?'Telegram — talabalarning asosiy platformasi (46%)':'Diagramma 1')+'</text>';
+      for(var t=y0;t<=mx;t+=(K.ax?25:30)){var yy=top+H-(t-y0)/(mx-y0)*H;h+='<line x1="40" x2="345" y1="'+yy.toFixed(0)+'" y2="'+yy.toFixed(0)+'" stroke="#CBD5E1" stroke-width="0.6"/><text x="34" y="'+(yy+4).toFixed(0)+'" font-size="10" text-anchor="end">'+t+'</text>';}
+      a.forEach(function(r,i){var bh=Math.max(0,(r[1]-y0)/(mx-y0)*H),x=55+i*72,c=K.col?(r[0]==='Telegram'?'var(--accent)':'#94A3B8'):rb[i];h+='<rect x="'+x+'" y="'+(top+H-bh).toFixed(0)+'" width="50" height="'+bh.toFixed(0)+'" rx="4" fill="'+c+'"/><text x="'+(x+25)+'" y="'+(top+H+16)+'" font-size="11" text-anchor="middle">'+r[0]+'</text>';if(K.lbl)h+='<text x="'+(x+25)+'" y="'+(top+H-bh-5).toFixed(0)+'" font-size="11" font-weight="700" text-anchor="middle">'+r[1]+'</text>';});
+      if(K.src) h+='<text x="14" y="280" font-size="10" fill="#64748B">Manba: onlayn so‘rovnoma, n = 200, 2026 (tasavvuriy). Kishi soni.</text>';
+      ch.innerHTML=h+'</svg>';
+      var n=Object.keys(K).filter(function(k){return K[k];}).length;
+      st.textContent=n===6?'🏆 Grafik sog‘aydi! Endi u halol (o‘q 0 dan), tez o‘qiladi va xulosani aytadi.':'Tuzatildi: '+n+' / 6'+(K.ax?'':' · Diqqat: o‘q 10 dan boshlanganda TikTok ustuni haqiqatdagidan ancha kichik ko‘rinadi.');
+    }
+    w.querySelectorAll('input').forEach(function(i){i.addEventListener('change',function(){K[i.dataset.k]=i.checked;i.parentNode.classList.toggle('on',i.checked);chiz();});});
+    chiz();
+  })();
+  </script>
+
+  <h3>Python: chastota va foiz jadvali avtomatik</h3>
+  <p>Google Forms’dan eksport qilingan ustun — bu shunchaki javoblar ro‘yxati. Dashboard uchun undan chastota jadvali kerak. Excel’da buni COUNTIF qiladi; Python’da — bir necha qator.</p>
+  <div class="w-py" data-title="Namuna: platformalar jadvali" data-desc="Ishga tushiring, keyin ro‘yxatga yangi javoblar qo‘shib ko‘ring.">
+  <script type="text/plain" class="kod">
+javoblar = ["Telegram", "Instagram", "Telegram", "YouTube", "Telegram",
+            "TikTok", "Instagram", "Telegram", "Instagram", "Telegram"]
+n = len(javoblar)
+jadval = {}
+for j in javoblar:
+    jadval[j] = jadval.get(j, 0) + 1
+print(f"{'Platforma':<10} {'Soni':>4} {'Foiz':>7}")
+for nom, soni in sorted(jadval.items(), key=lambda x: -x[1]):
+    print(f"{nom:<10} {soni:>4} {soni / n * 100:>6.1f}%")
+print(f"{'Jami':<10} {n:>4} {100:>6.1f}%")
+  </script></div>
+
+  <div class="w-py" data-title="Topshiriq 6. Tartibli chastota jadvali" data-desc="1-qatorda kategoriyalar tartibi «;» bilan beriladi (masalan, <1;1-3;3-5;5+). 2-qatorda n, keyin n ta javob. Har bir kategoriya uchun aynan berilgan tartibda «kategoriya: soni (foiz%)» chiqaring (javob bo‘lmasa ham 0 bilan), oxirida «Jami: n». Foiz 1 xona aniqlikda." data-stdin="<1;1-3;3-5;5+\n6\n1-3\n3-5\n1-3\n5+\n1-3\n3-5">
+  <script type="text/plain" class="kod">
+tartib = input().split(';')
+n = int(input())
+javoblar = [input() for i in range(n)]
+# shu yerdan davom ettiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"<1;1-3;3-5;5+\n6\n1-3\n3-5\n1-3\n5+\n1-3\n3-5","out":"<1: 0 (0.0%)\n1-3: 3 (50.0%)\n3-5: 2 (33.3%)\n5+: 1 (16.7%)\nJami: 6","nom":"bo‘sh kategoriya bilan"},{"in":"Ha;Yo‘q\n4\nYo‘q\nHa\nYo‘q\nYo‘q","out":"Ha: 1 (25.0%)\nYo‘q: 3 (75.0%)\nJami: 4","nom":"Ha/Yo‘q"},{"in":"1;2;3;4;5\n3\n5\n5\n4","out":"1: 0 (0.0%)\n2: 0 (0.0%)\n3: 0 (0.0%)\n4: 1 (33.3%)\n5: 2 (66.7%)\nJami: 3","nom":"Likert shkala"}]</script>
+  <script type="text/plain" class="yechim">
+tartib = input().split(';')
+n = int(input())
+javoblar = [input() for i in range(n)]
+for k in tartib:
+    s = javoblar.count(k)
+    print(f"{k}: {s} ({s / n * 100:.1f}%)")
+print(f"Jami: {n}")
+  </script></div>
+
+  <div class="w-trials" data-title="Bashorat qiling: tomoshabin nimani ko‘radi?"><script type="application/json">
+  [{"t":"Kesilgan o‘q","task":"<p>«Grafik doktori»da faqat birinchi katakchani o‘chirib-yoqib ko‘ring: Y o‘qi 10 dan va 0 dan boshlanganda TikTok (16) va Telegram (92) ustunlarini solishtiring.</p>","predict":{"q":"O‘q 10 dan boshlanganda Telegram ustuni TikTok’dan necha baravar baland ko‘rinadi?","o":["Taxminan 5,7 baravar (haqiqiy nisbat)","Taxminan 14 baravar","Bir xil","2 baravar"],"a":1},"result":"(92−10)/(16−10) ≈ 13,7 baravar — haqiqiy nisbat esa 92/16 ≈ 5,75.","why":"Ustun uzunligi «qiymat − o‘q boshi»ga proporsional bo‘lib qoladi; farq bo‘rttiriladi.","more":"Ustunli diagrammada o‘q doimo 0 dan. Chiziqli grafikda esa 0 dan boshlamaslik ba’zan maqbul (o‘zgarishni ko‘rsatish uchun), lekin buni aniq belgilang."},
+   {"t":"Rang ma’nosi","task":"<p>Dashboarddagi 1-grafikda Telegram ko‘k, 2-grafikda esa ko‘k rang — TikTok.</p>","predict":{"q":"Tomoshabin nima qiladi?","o":["Hech narsa sezmaydi","Ikkala grafikdagi ko‘kni bir xil narsa deb o‘ylab adashadi","Rangga e’tibor bermaydi","Legenda o‘qiydi va hammasi yaxshi"],"a":1},"result":"Adashadi: rang «ma’no»ga aylanadi.","why":"Yagona dashboardda bir kategoriya — bir rang qoidasi buzilgan.","more":"Palitrani oldindan belgilang: Telegram — doim ko‘k, boshqalar — kulrang."},
+   {"t":"Foizlar yig‘indisi","task":"<p>«Qaysi platformalardan foydalanasiz? (bir nechtasini tanlash mumkin)» savoli natijalari: Telegram 95%, Instagram 80%, YouTube 70%.</p>","predict":{"q":"Qaysi shakl NOTO‘G‘RI?","o":["Doiraviy diagramma","Gorizontal ustunlar","Jadval","Har biri uchun alohida progress-chiziq"],"a":0},"result":"Doiraviy diagramma noto‘g‘ri: yig‘indi 245%.","why":"Ko‘p tanlovli savolda foizlar butunning qismlari emas.","more":"Bunday savollar uchun ustunli diagramma va «bir nechta javob mumkin edi» izohi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Qisqa taqdimot" data-sub="16.4-mavzu">
+  <h2>Tayyor vizual materiallar asosida tadqiqot natijalarini qisqa va tushunarli shaklda taqdim etish</h2>
+  <p class="lead-p">TikTok’dagi yaxshi video birinchi 3 soniyada «ilib oladi». Ilmiy taqdimot ham shunday: birinchi jumlada eng muhim topilma. Qolgani — dalil va ma’no.</p>
+  <div class="table-wrap"><div class="cap">16.4-jadval. 3 slaydlik «mini-taqdimot» formulasi</div>
+  <table><thead><tr><th>Slayd</th><th>Mazmuni</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>1. Savol va javob</td><td>Nima o‘rganildi + eng asosiy topilma (katta raqam)</td><td>«200 talabadan so‘radik: har ikki talabadan biri kuniga 3 soatdan ko‘proq ijtimoiy tarmoqda.»</td></tr>
+    <tr><td>2. Dalillar</td><td>2–3 grafik, har biri xulosali sarlavha bilan</td><td>«1-kursda bu ulush eng yuqori — 56%»; «Telegram — asosiy platforma»</td></tr>
+    <tr><td>3. Ma’no va taklif</td><td>Nima uchun muhim + amaliy taklif + cheklov</td><td>«Kitob o‘qiydiganlar atigi 37%. Taklif: 1-kurslar uchun “raqamli detoks” klubi. Cheklov: bitta OTM, onlayn tanlov.»</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">«Va nima?» (So what?) testi</span><p>Har bir grafikdan keyin o‘zingizdan so‘rang: «Va nima?». Agar javob bera olmasangiz — grafik taqdimotda ortiqcha. «Telegram — 46%» → <b>va nima?</b> → «Demak, talabalarga axborot yetkazishning eng samarali kanali — Telegram; dekanat e’lonlarini u yerda berish kerak».</p></div>
+
+  <div class="w-order" data-title="Topshiriq 7. 1 daqiqalik nutq tuzilmasi" data-desc="Taqdimot nutqi bo‘laklarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Biz 200 talabadan ijtimoiy tarmoqlar va bo‘sh vaqt haqida so‘radik.","Asosiy topilma: talabalarning 48 foizi kuniga 3 soatdan ko‘proq tarmoqda.","1-kursda bu ulush eng yuqori — 56%, 4-kursda esa 38%.","Shu bilan birga bo‘sh vaqtida kitob o‘qiydiganlar atigi 37%.","Taklifimiz: 1-kurslar uchun kitobxonlik va «raqamli detoks» tadbirlari.","Cheklov: bitta universitet va onlayn so‘rov — natijalarni umumlashtirishda ehtiyot bo‘lish kerak."]
+  </script></div>
+
+  <h3>Sarlavha ustaxonasi</h3>
+  <p><b>Topshiriq 8:</b> Har bir grafik uchun eng yaxshi sarlavhani tanlang. <span class="xp">+15 XP</span></p>
+  <div class="card" id="a16-pc">
+    <style>
+      #a16-pc .a16-q{font-weight:700;margin:4px 0 8px}
+      #a16-pc .a16-o button{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:inherit}
+      #a16-pc .a16-o button:hover{border-color:var(--accent)}
+      #a16-pc .a16-o button.ok{border-color:var(--ok);background:rgba(52,211,153,.14)}
+      #a16-pc .a16-o button.no{border-color:var(--bad);background:rgba(251,113,133,.12)}
+      #a16-pc .a16-f{min-height:1.4em;margin-top:6px;color:var(--text-2)}
+      #a16-pc .a16-p{font:700 .9rem var(--f-mono);color:var(--accent)}
+    </style>
+    <h4 style="margin-top:0">🖋 Sarlavha ustaxonasi <span class="a16-p"></span></h4>
+    <div class="a16-q"></div>
+    <div class="a16-o"></div>
+    <div class="a16-f"></div>
+    <button class="btn sm primary a16-nx" type="button" style="margin-top:8px">Keyingisi →</button>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a16-pc'); if(!w) return;
+    var R=[
+      {q:'Grafik: platformalar bo‘yicha ustunlar (Telegram 46%, Instagram 29%, YouTube 17%, TikTok 8%).',o:['Telegram — talabalarning asosiy platformasi: deyarli har ikki kishidan biri','Platformalar diagrammasi','Ijtimoiy tarmoqlar juda muhim!!!','2-savol natijalari'],a:0,e:'Xulosali sarlavha raqam bilan aniq fikr aytadi; «diagrammasi» — tavsif, undovli sarlavha — hissiyot, «2-savol» — texnik nom.'},
+      {q:'Grafik: kurslar bo‘yicha 3+ soat ulushi (56% → 50% → 44% → 38%).',o:['Kurslar bo‘yicha taqsimot','Kurs oshgan sari tarmoqda ko‘p vaqt o‘tkazuvchilar kamayadi: 1-kursda 56%, 4-kursda 38%','Yuqori kurslar tarmoqdan foydalanmaydi','Ma’lumotlar 4 kurs bo‘yicha yig‘ildi'],a:1,e:'«Foydalanmaydi» — ortiqcha umumlashtirish (38% hali ham ko‘p!). To‘g‘ri sarlavha tendensiya va chegaraviy raqamlarni aytadi.'},
+      {q:'Grafik: kitob o‘qiydi 37% / o‘qimaydi 63%.',o:['Kitob o‘qish','Talabalar kitob o‘qimaydi','Bo‘sh vaqtida kitob o‘qiydigan talabalar — atigi 37%','Doiraviy diagramma: Ha va Yo‘q'],a:2,e:'«Kitob o‘qimaydi» — 37% ni inkor qiluvchi umumlashtirish; to‘g‘ri sarlavha aniq ulushni beradi.'}
+    ];
+    var i=0,b=0,done=false,Q=w.querySelector('.a16-q'),O=w.querySelector('.a16-o'),F=w.querySelector('.a16-f'),P=w.querySelector('.a16-p'),NX=w.querySelector('.a16-nx');
+    function chiz(){done=false;F.textContent='';if(i>=R.length){Q.textContent='Yakun: '+b+' / '+R.length+'. '+(b===R.length?'🏆 Siz sarlavhalar ustasisiz!':'Qoidani eslang: fikr + raqam, ortiqcha umumlashtirishsiz.');O.innerHTML='';P.textContent='';NX.style.display='none';return;}
+      P.textContent=(i+1)+'/'+R.length;Q.textContent=R[i].q;O.innerHTML=R[i].o.map(function(x,j){return '<button type="button" data-j="'+j+'">'+x+'</button>';}).join('');
+      O.querySelectorAll('button').forEach(function(bt){bt.addEventListener('click',function(){if(done) return;done=true;var j=+bt.dataset.j,ok=j===R[i].a;if(ok)b++;bt.classList.add(ok?'ok':'no');O.querySelector('[data-j="'+R[i].a+'"]').classList.add('ok');F.textContent=(ok?'✅ ':'❌ ')+R[i].e;});});}
+    NX.addEventListener('click',function(){if(!done&&i<R.length){F.textContent='Avval javob tanlang.';return;}i++;chiz();});
+    chiz();
+  })();
+  </script>
+  <div class="callout note"><span class="ct">Taqdimot gigiyenasi</span><p>Bir slayd — bitta fikr. Matn — sarlavha + 1–2 qator, qolganini og‘zaki ayting. Shrift — kamida 24 pt. Grafiklar Excel’dan rasm emas, iloji bo‘lsa vektor yoki yuqori sifatda. Har bir grafik ostida: manba, n, sana. Oxirgi slayd — «Savollar?» emas, <b>asosiy xulosa va taklif</b>.</p></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Hamma savol bo‘yicha diagramma</td><td>Asosiy topilma «cho‘kib» ketadi</td><td>3–5 KPI; qolgani ilovada</td></tr>
+    <tr><td>«Diagramma 1», «2-savol» sarlavhalari</td><td>Tomoshabin xulosani o‘zi izlaydi</td><td>Xulosali sarlavha: fikr + raqam</td></tr>
+    <tr><td>Ustunli diagrammada o‘q 0 dan emas</td><td>Farqlar bo‘rttiriladi — manipulyatsiya</td><td>O‘qni 0 dan boshlash</td></tr>
+    <tr><td>Ko‘p tanlovli savol — doiraviy diagrammada</td><td>Foizlar yig‘indisi 100% dan oshadi</td><td>Ustunlar + «bir nechta javob» izohi</td></tr>
+    <tr><td>Har grafikda har xil ranglar</td><td>Rang ma’nosi chalkashadi</td><td>Yagona palitra, 1 urg‘u rangi</td></tr>
+    <tr><td>n va manba yozilmagan</td><td>Natijaga ishonch pasayadi</td><td>Har grafik ostida manba, n, sana</td></tr>
+    <tr><td>Kichik guruhdan katta xulosa</td><td>«Talabalar kitob o‘qimaydi» kabi noto‘g‘ri umumlashtirish</td><td>Aniq ulush va cheklovni aytish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: kross-jadval — kurslar bo‘yicha kitobxonlik</h3>
+    <p>Dashboardning eng kuchli grafigi — guruhlarni solishtirish. Dastur har bir javobni <code>kurs;javob</code> ko‘rinishida oladi (javob: <code>ha</code> yoki <code>yo‘q</code>) va har bir kurs uchun «ha» ulushini hisoblaydi. <span class="xp">+50 XP</span></p>
+    <p><b>Kiritish:</b> n, keyin n qator <code>kurs;javob</code> (kurs — butun son).<br><b>Chiqarish:</b> kurslar o‘sish tartibida: <code>K-kurs: ha/jami (p%)</code>, p — 1 xona; so‘ng <code>Eng yuqori: K-kurs</code> (teng bo‘lsa — kichik kurs); oxirida <code>Farq: d p.p.</code> — eng yuqori va eng past ulush farqi, 1 xona aniqlikda.</p>
+    <div class="w-py" data-title="Kross-jadval" data-stdin="6\n1;ha\n1;yo‘q\n2;ha\n2;ha\n1;yo‘q\n2;yo‘q" data-rows="14">
+    <script type="text/plain" class="kod">
+n = int(input())
+# maslahat: lug‘at {kurs: [ha_soni, jami]}
+    </script>
+    <script type="application/json" class="testlar">[{"in":"6\n1;ha\n1;yo‘q\n2;ha\n2;ha\n1;yo‘q\n2;yo‘q","out":"1-kurs: 1/3 (33.3%)\n2-kurs: 2/3 (66.7%)\nEng yuqori: 2-kurs\nFarq: 33.3 p.p.","nom":"2 kurs"},{"in":"5\n3;ha\n1;ha\n4;yo‘q\n3;yo‘q\n1;ha","out":"1-kurs: 2/2 (100.0%)\n3-kurs: 1/2 (50.0%)\n4-kurs: 0/1 (0.0%)\nEng yuqori: 1-kurs\nFarq: 100.0 p.p.","nom":"tartibsiz kiritish"},{"in":"4\n2;ha\n1;ha\n2;yo‘q\n1;yo‘q","out":"1-kurs: 1/2 (50.0%)\n2-kurs: 1/2 (50.0%)\nEng yuqori: 1-kurs\nFarq: 0.0 p.p.","nom":"teng ulush"}]</script>
+    <script type="text/plain" class="yechim">
+n = int(input())
+d = {}
+for i in range(n):
+    kurs, javob = input().split(';')
+    kurs = int(kurs)
+    if kurs not in d:
+        d[kurs] = [0, 0]
+    d[kurs][1] += 1
+    if javob == "ha":
+        d[kurs][0] += 1
+ulush = {}
+for k in sorted(d):
+    ha, jami = d[k]
+    ulush[k] = ha / jami * 100
+    print(f"{k}-kurs: {ha}/{jami} ({ulush[k]:.1f}%)")
+eng = max(sorted(ulush), key=lambda k: ulush[k])
+print(f"Eng yuqori: {eng}-kurs")
+print(f"Farq: {max(ulush.values()) - min(ulush.values()):.1f} p.p.")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Bir sahifalik dashboardning eng tepasida nima turadi?","o":["Xulosali sarlavha","Manba","Barcha chastota jadvallari","Logotip va rangli fon"],"a":0,"e":"Tuzilma: sarlavha → katta raqamlar → grafiklar → manba."},
+   {"q":"«Qaysi tarmoqlardan foydalanasiz? (bir nechta)» savoli uchun mos shakl?","o":["Ustunli diagramma","Doiraviy diagramma","Chiziqli grafik","Katta raqam"],"a":0,"e":"Yig‘indi 100% dan oshadi — doira mos emas."},
+   {"q":"Qaysi sarlavha xulosali?","o":["1-kursda 3+ soat tarmoqda bo‘luvchilar eng ko‘p — 56%","Kurslar bo‘yicha diagramma","Natijalar","3-rasm"],"a":0,"e":"Fikr + raqam."},
+   {"q":"Ustunli diagrammada Y o‘qini 0 dan boshlash nima uchun kerak?","o":["Ustun uzunligi qiymatga proporsional bo‘lishi uchun","Chiroyli ko‘rinishi uchun","Excel shuni talab qilgani uchun","Ranglar yaxshi chiqishi uchun"],"a":0,"e":"Aks holda farqlar bo‘rttiriladi."},
+   {"q":"5 ta KPI’dan biri «anketa to‘ldirish vaqti». Uni qayerga qo‘yasiz?","o":["Metodika/ilovaga","Dashboard markaziga","Birinchi slaydga katta qilib","Hech qayerga — o‘chirib tashlayman"],"a":0,"e":"Metodik ko‘rsatkich — natija emas, lekin hisobotda saqlanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Asosiy ko‘rsatkich (KPI) nima va uni qanday tanlaysiz?</summary><p>Tadqiqot savoliga bevosita javob beradigan eng muhim raqam. Mezonlar: dolzarblik, kutilmaganlik, harakatga undash, ishonchlilik.</p></details>
+    <details class="qa"><summary>Dashboard va infografikaning farqi nimada?</summary><p>Dashboard — ko‘pincha interaktiv, yangilanadigan ko‘rsatkichlar paneli (Looker Studio, Excel); infografika — statik, hikoya qiluvchi bir sahifalik vizual material (Canva).</p></details>
+    <details class="qa"><summary>Bir sahifalik dashboard qanday tuzilmaga ega?</summary><p>Xulosali sarlavha → katta raqamlar (KPI kartalari) → asosiy va solishtirma grafiklar → tafsilot → manba, n, sana.</p></details>
+    <details class="qa"><summary>Qachon doiraviy diagramma ishlatilmaydi?</summary><p>Qismlar ko‘p bo‘lsa (5 dan ortiq), qismlar butunni tashkil etmasa (ko‘p tanlovli savol, turli guruhlar ulushi) yoki vaqt bo‘yicha o‘zgarish ko‘rsatilsa.</p></details>
+    <details class="qa"><summary>Kesilgan o‘q nima uchun manipulyativ?</summary><p>Ustun uzunligi «qiymat − o‘q boshi»ga proporsional bo‘lib qoladi va kichik farqlar ulkan ko‘rinadi.</p></details>
+    <details class="qa"><summary>Xulosali sarlavha qanday yoziladi?</summary><p>Grafik nimani ko‘rsatishini emas, undan chiqadigan asosiy fikrni raqam bilan aytadi; ortiqcha umumlashtirishsiz.</p></details>
+    <details class="qa"><summary>Yagona vizual uslubning 3 qoidasini ayting.</summary><p>Bir xil palitra (bir kategoriya — bir rang), bir xil o‘lchov va yaxlitlash, to‘g‘ridan-to‘g‘ri yorliqlar va bir xil shrift.</p></details>
+    <details class="qa"><summary>3 slaydlik mini-taqdimot formulasi qanday?</summary><p>1) savol va asosiy javob; 2) 2–3 dalil-grafik; 3) ma’no, taklif va cheklov.</p></details>
+    <details class="qa"><summary>Kross-jadval nima uchun kerak?</summary><p>Ikki belgi bo‘yicha taqsimotni ko‘rsatib, guruhlar (kurs, jins, hudud) orasidagi farqlarni solishtirish uchun.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Raqamli ma’lumotlarni qayta ishlash, Big Data va hisoblash sotsiologiyasi»</b> (12 soat). Variantingizdagi ma’lumotlar uchun (o‘zingiz yig‘gan yoki ochiq manbadan — masalan, data.gov.uz ochiq ma’lumotlar portali, stat.uz) 3–5 ta KPI tanlang, Looker Studio, Excel yoki Canva’da bir sahifalik dashboard tuzing va 3 slaydlik taqdimot tayyorlang. Qisqa izohda Big Data davrida bunday dashboardlar qanday kengayishi mumkinligini (avtomatik yangilanish, katta hajmdagi tarmoq ma’lumotlari) yozing.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Talabalarning ijtimoiy tarmoqlardagi vaqti va o‘zlashtirish (guruhingizda mini-so‘rov, n ≥ 25).","Mahalladagi yoshlarning bo‘sh vaqti: sport, kitob, tarmoqlar.","Universitet oshxonasidan qoniqish: narx, sifat, xizmat.","Shahar jamoat transporti: kutish vaqti va qoniqish.","Talabalarning yarim kunlik ishi: ulushi, sabablari, soatlari.","Viloyat aholisi soni dinamikasi (stat.uz ochiq ma’lumotlari asosida).","Yoshlar ishsizligi ko‘rsatkichlari (ochiq ma’lumotlar asosida, manbani aniq ko‘rsating).","Talabalarning onlayn xarid odatlari (Uzum, Telegram do‘konlari).","Kitobxonlik: oyiga o‘qilgan kitoblar soni va janrlar.","Talabalar uyqusi va dars jadvali (n ≥ 25).","TTJ sharoitidan qoniqish: 5 yo‘nalish bo‘yicha.","Raqamli davlat xizmatlaridan foydalanish (my.gov.uz) — yosh guruhlari bo‘yicha."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>KPI to‘g‘ri tanlangan va asoslangan, ma’lumot manbasi aniq</td><td>1</td></tr>
+    <tr><td>Har bir ko‘rsatkich uchun mos vizual shakl; grafiklar halol (o‘q, yig‘indi, n)</td><td>2</td></tr>
+    <tr><td>Yagona mantiqiy tuzilma, xulosali sarlavhalar, yagona palitra</td><td>1</td></tr>
+    <tr><td>3 slaydlik taqdimot: topilma → dalil → taklif va cheklov</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Kam, lekin muhim</b>3–5 ta KPI sahnaga chiqadi; qolgani — ilovada.</div>
+    <div><b>Shakl — savoldan</b>Solishtirish — ustun, qism — doira (2–5), vaqt — chiziq, bitta raqam — KPI karta.</div>
+    <div><b>Tuzilma</b>Sarlavha → katta raqamlar → dalil-grafiklar → manba.</div>
+    <div><b>Halollik</b>Ustunlarda o‘q 0 dan, n va manba doim ko‘rinadi.</div>
+    <div><b>Yagona uslub</b>Bir kategoriya — bir rang, 1 urg‘u rangi + kulrang.</div>
+    <div><b>Xulosali sarlavha</b>Fikr + raqam, ortiqcha umumlashtirishsiz.</div>
+    <div><b>3 slayd</b>Topilma → dalil → ma’no va taklif; «Va nima?» testi.</div>
+    <div><b>Avtomatlashtirish</b>Chastota va kross-jadvallarni Python/Excel tayyorlaydi — siz talqin qilasiz.</div>
+  </div>
+</section>

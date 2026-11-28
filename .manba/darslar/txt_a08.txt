@@ -1,0 +1,130 @@
+ raqamli portret yasaysiz: qaysi mashg‘ulot eng ommabop (chastota va foiz), javob bermaganlar natijani qanday o‘zgartiradi (valid foiz), talabalar kuniga necha soat ijtimoiy tarmoqda (o‘rtacha, mediana, moda, oraliq, SD) — va oxirida bularni sotsiolog tilida 3–4 gapda aytib berasiz. Hisoblarni qo‘lda, Excel formulasi bilan va Python’da bajarasiz; har biri avtomatik tekshiriladi.",
+ "goals": [
+ "xom javoblardan mutlaq chastotalarni sanab, chastotalar jadvalini tuza olasiz",
+ "foiz, valid foiz va kumulyativ foizni hisoblab, yaxlitlash qoidasiga amal qila olasiz",
+ "o‘rtacha, mediana, moda, oraliq va standart chetlanishni qo‘lda, Excel’da va Python’da hisoblay olasiz",
+ "ko‘rsatkichni o‘zgaruvchi shkalasiga mos tanlay olasiz",
+ "natijalarni asos (n), foiz punkti, tanlanma xatosi va ehtiyotkor sabab-talqini bilan qisqa sotsiologik matnga aylantira olasiz"
+ ],
+ "z": "Sanab ko‘r — keyin gapir",
+ "pyto": "Bugungi oltin qoida: har bir foizni yozishdan oldin o‘zingizdan so‘rang — «nechtadan?» . 15 tadan 40 tasimi yoki 15 tadan 37 tasimi? Javob har xil: 37,5% va 40,5%."
+}
+-->
+ «Talabalarning 40 foizi bo‘sh vaqtini telefonda o‘tkazadi» — to‘g‘rimi? 
+40 ta anketadan 15 tasida «ijtimoiy tarmoqlar» deb yozilgan. 15 / 40 = 37,5%. Lekin 3 ta talaba bu savolga umuman javob bermagan. Javob berganlarga nisbatan: 15 / 37 = 40,5%. Demak, ikkala raqam ham «to‘g‘ri» — faqat turli savollarga javob beradi. Bugun shunday nozikliklarni o‘z qo‘lingiz bilan hisoblab ko‘rasiz va qaysi raqamni qachon aytishni o‘rganasiz.
+Tayanch iboralar
+Nazariy eslatma
+8.1-jadval. Bugungi hisob-kitoblar uchun formulalar
+ Ko‘rsatkich Formula Excel Python 
+ Chastota sanash =COUNTIF(B2:B41;"Sport") Counter(javoblar) 
+ Foiz f / N × 100 =C2/$C$7*100 f / n * 100 
+ Valid foiz f / (N − javobsizlar) × 100 =C2/($C$7-$C$6)*100 f / (n - m) * 100 
+ Kumulyativ foiz oldingi kumulyativ + joriy foiz =E2+D3 kum += p 
+ O‘rtacha / mediana / moda Σx/n; o‘rtadagi; eng ko‘p AVERAGE , MEDIAN , MODE.SNGL mean , median , mode 
+ Oraliq, SD max − min; √(Σ(x − x̄)² / (n − 1)) MAX-MIN , STDEV.S max(x)-min(x) , stdev 
+ Yaxlitlash qoidasi 
+Foizlarni 1 xonagacha , o‘rtacha va SD ni 2 xonagacha yaxlitlang. Hisobni yaxlitlanmagan sonlar bilan bajaring, faqat natijani yaxlitlang. Yaxlitlangan foizlar yig‘indisi 99,9 yoki 100,1 bo‘lishi mumkin — bu xato emas, jadval ostida izoh yozing.
+Sotsiologik ma’lumotlarning foizli va statistik ko‘rsatkichlarini hisoblash
+Shartli o‘quv so‘rovi: «Talabalarning bo‘sh vaqti», 40 respondent. Bugun ikki savol bilan ishlaymiz: nominal savol (bo‘sh vaqtni asosan qanday o‘tkazasiz?) va miqdoriy savol (kuniga ijtimoiy tarmoqlarda necha soat o‘tkazasiz?). Har bir savol turi uchun o‘z ko‘rsatkichlari bor.
+❶ Nominal savol → chastotalar
+Javoblar: ijtimoiy tarmoq , do‘stlar bilan , sport , kitob ; 3 talaba javob bermagan. Ko‘rsatkichlar: f, foiz, valid foiz, moda.
+❷ Miqdoriy savol → tavsifiy statistika
+15 talabadan olingan kunlik soatlar. Ko‘rsatkichlar: n, yig‘indi, o‘rtacha, mediana, moda, oraliq, standart chetlanish.
+Namunaviy topshiriq: bitta foizni «to‘liq» hisoblash
+Savolni aniqlang
+«Talabalarning qancha qismi bo‘sh vaqtini sport bilan o‘tkazadi?» — nominal savol, ko‘rsatkich: foiz.
+Sanang (f)
+«Sport» javoblarini sanaymiz: f = 7. Excel’da: =COUNTIF(B2:B41;"sport") .
+Asosni tanlang
+Barcha respondentlar N = 40, javob berganlar 40 − 3 = 37. Hisobot uchun odatda valid foiz.
+Hisoblang va yaxlitlang
+Foiz = 7/40 × 100 = 17,5%; valid foiz = 7/37 × 100 = 18,918… ≈ 18,9% .
+Jumla qiling
+«Savolga javob bergan 37 talabaning 18,9 foizi bo‘sh vaqtini asosan sport bilan o‘tkazishini bildirgan.»
+So‘rovnoma natijalari asosida mutlaq va nisbiy chastotalarni aniqlash
+Quyida 40 ta anketaning «Bo‘sh vaqtingizni asosan qanday o‘tkazasiz?» savoliga javoblari. Ularni sanang (sanalgan javobni bosib belgilab borishingiz mumkin), so‘ng jadvalni to‘ldiring va Tekshirish ni bosing. Foizlarni 1 xonagacha, kasrni nuqta yoki vergul bilan yozing.
+🗳 40 ta javob (bosib belgilang)
+ Javob f Foiz, % Valid foiz, % 
+ 🧪 Tekshirish ↺ Belgilarni tozalash 
+ Excel’da xuddi shu jadval 
+Javoblar B2:B41 da bo‘lsa: f — =COUNTIF($B$2:$B$41;A2) , javob yo‘q — =COUNTBLANK($B$2:$B$41) , jami — =SUM(C2:C6) (nazorat: 40), foiz — =C2/$C$7*100 , valid foiz — =C2/($C$7-$C$6)*100 . 7-amaliyotdagi mutlaq havolani eslang!
+Python’da chastota sanash
+Endi xuddi shu ishni dastur qilsin. Topshiriqlarda input() ni taklif matnisiz yozing; 🧪 Tekshirish tugmasi dasturingizni bir nechta test bilan sinaydi.
+Foiz, o‘rtacha qiymat va boshqa sodda tavsifiy statistik ko‘rsatkichlarni hisoblash
+Endi miqdoriy savol: 15 talaba kuniga ijtimoiy tarmoqlarda necha soat o‘tkazishini aytdi. Qiymatlarni tartiblang va hisoblang. Kalkulyatordan foydalanish mumkin — muhimi, qadamlarni tushunish.
+⏱ Kunlik ijtimoiy tarmoq soatlari (15 talaba)
+ ↕ Tartiblash 
+ n (soni) 
+ Yig‘indi Σx 
+ O‘rtacha (2 xona) 
+ Mediana 
+ Moda 
+ Oraliq (max − min) 
+ Standart chetlanish, n − 1 (2 xona) 
+ 🧪 Tekshirish 💡 SD bo‘yicha yordam 
+Tartibli shkala: kumulyativ foiz
+«Talabalik hayotidan qoniqasizmi?» (1 — umuman yo‘q … 5 — to‘liq) savoliga 40 javob: 1-baho — 2 ta, 2 — 5 ta, 3 — 10 ta, 4 — 15 ta, 5 — 8 ta. Kumulyativ foiz: «baholarning 42,5% i 3 va undan past», «57,5% i 4 va 5». Buni Python’da avtomatlashtiring.
+Olingan natijalarni sotsiologik mazmun nuqtayi nazaridan qisqacha talqin qilish
+Raqamlar tayyor. Endi ularni o‘qituvchi, dekan yoki jurnalist tushunadigan 3–4 gapga aylantiring. Yaxshi talqin formulasi: asos + asosiy raqam + taqqoslash + ehtiyotkor izoh .
+8.2-jadval. Talqin «tili»
+ Raqam ✕ Yomon talqin ✓ Yaxshi talqin 
+ Valid foiz 40,5% «Talabalarning 40 foizi telefonga qaram» «Javob bergan 37 talabaning 40,5 foizi bo‘sh vaqtini asosan ijtimoiy tarmoqlarda o‘tkazishini aytgan» 
+ Mediana 4 soat «Hamma 4 soat o‘tiradi» «Talabalarning yarmi kuniga 4 soat va undan ko‘p vaqtini ijtimoiy tarmoqlarda o‘tkazadi» 
+ Moda — ijtimoiy tarmoq «Boshqa mashg‘ulotlar yo‘q» «Eng ko‘p tanlangan javob — ijtimoiy tarmoqlar; ikkinchi o‘rinda — do‘stlar bilan muloqot (24,3%)» 
+ SD 1,6 soat (umuman tilga olinmaydi) «Javoblar nisbatan bir xil: ko‘pchilik talabalar 2–6 soat oralig‘ida» 
+Talqin konstruktori
+Natijalar: shahar talabalarining 62% i (n = 120), qishloq talabalarining 55% i (n = 80) onlayn kurslarda o‘qiydi. Har bir qism uchun eng to‘g‘ri variantni tanlang va tekshiring.
+ 🧪 Tekshirish 
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘risi 
+ Valid foizni 40 ga bo‘lib hisoblash foizlar yig‘indisi 92,5% chiqadi maxraj — javob berganlar (37) 
+ Medianani tartiblanmagan qatordan olish tasodifiy «o‘rtadagi» son avval o‘sish tartibida joylash 
+ Juft sonli qatorda bitta o‘rtadagini olish noto‘g‘ri mediana ikki o‘rtadagining o‘rtachasi 
+ SD ni n ga bo‘lish (tanlanma uchun) SD biroz kichik chiqadi tanlanmada (n − 1): STDEV.S 
+ Oraliqlar yaxlitlangan foizlardan qayta hisoblanadi yaxlitlash xatosi to‘planadi yaxlitlanmagan qiymatlardan hisoblang 
+ Kumulyativ foizni nominal savolda berish ma’nosiz jumla: «sport va kitobgacha 75%» faqat tartibli/miqdoriy shkalada 
+Boss level
+Boss level: avtomatik chastotalar hisoboti
+Bir qatorda vergul bilan ajratilgan javoblar kiritiladi; - — javob yo‘q. Dastur SPSS’ning Frequencies jadvali kabi hisobot chiqarsin. +60 XP 
+Javoblar chastota bo‘yicha kamayish tartibida, teng bo‘lsa — alifbo tartibida: javob: f | foiz% | valid% (foizlar 1 xonagacha).
+So‘ng Javob yo‘q: m | foiz% (javobsiz bo‘lmasa ham, 0 bilan).
+Oxirida Jami: N | 100.0% .
+ Maslahat: sorted(f.items(), key=lambda t: (-t[1], t[0])) .
+Mustahkamlash
+Nazorat savollari
+Mutlaq va nisbiy chastota nima? Misol keltiring.
+Mutlaq — javob soni (15 ta), nisbiy — uning jami songa nisbati (15/40 = 0,375 yoki 37,5%).
+Foiz va valid foiz qachon farq qiladi va hisobotda qaysi biri beriladi?
+Javobsizlar bo‘lganda farq qiladi. Odatda valid foiz beriladi va javobsizlar soni alohida ko‘rsatiladi.
+Kumulyativ foiz qanday hisoblanadi va qaysi shkalalarda ishlatiladi?
+Oldingi variantlar foizlari ketma-ket qo‘shib boriladi; tartibli va miqdoriy shkalalarda mazmunli.
+Medianani toq va juft sonli qatorda qanday topasiz?
+Avval tartiblaysiz; toqda — o‘rtadagi element, juftda — ikki o‘rtadagining o‘rtachasi.
+Standart chetlanishni hisoblash bosqichlarini ayting.
+O‘rtacha → chetlanishlar → kvadratlar → yig‘indi → (n − 1) ga bo‘lish → kvadrat ildiz.
+Nima uchun o‘rtacha bilan birga medianani ham berish foydali?
+Ularning farqi taqsimot qiyshiqligini va chetki qiymatlar ta’sirini ko‘rsatadi.
+Foiz va foiz punktining farqi nimada?
+Foiz punkti — ikki foiz ayirmasi (62 − 55 = 7 p.p.), foizdagi o‘zgarish esa nisbiy (7/55 ≈ 12,7%).
+Sotsiologik talqin qanday tuziladi?
+Asos (kim, n) + asosiy raqam + taqqoslash + ishonchlilik (tanlanma xatosi) + ehtiyotkor izoh (sabab emas, gipoteza).
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Raqamli ma’lumotlarni qayta ishlash, Big Data va hisoblash sotsiologiyasi» (12 soat). Bugungi Boss topshirig‘idagi kabi dastur yordamida hisoblash — hisoblash sotsiologiyasining eng sodda ko‘rinishi: qoida bir marta yoziladi, keyin istalgan hajmdagi ma’lumotga qo‘llanadi.
+Variantingizdagi savollar bo‘yicha kamida 30 javob to‘plang (guruhdoshlar, Google Forms).
+Nominal savol uchun chastotalar jadvali (f, foiz, valid foiz) — Excel formulalari bilan.
+Miqdoriy savol uchun n, o‘rtacha, mediana, moda, oraliq, SD — Excel’da va Boss dasturiga o‘xshash Python kodida; natijalar mos kelishini ko‘rsating.
+4–5 gapli sotsiologik talqin yozing (asos, raqam, taqqoslash, ishonchlilik, izoh).
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Ma’lumot yig‘ilgan (n ≥ 30), javobsizlar to‘g‘ri belgilangan 1 
+ Chastotalar jadvali va foizlar xatosiz 1 
+ Tavsifiy statistika Excel va Python’da mos 2 
+ Talqin barcha 5 elementni o‘z ichiga oladi 1 
+Xulosa
+ Avval sanang Mutlaq chastota — har qanday foizning asosi; jami — nazorat.
+ Ikki xil foiz Foiz — barchadan, valid foiz — javob berganlardan.
+ Kumulyativ Faqat tartibli va miqdoriy savollarda.
+ Markaz O‘rtacha, mediana, moda — uchalasini solishtirish taqsimotni ochib beradi.
+ Tarqoqlik Oraliq va SD (n − 1) — fikrlar qanchalik bir xil.
+ Uch vosita Qo‘lda tushunish, Excel’da tez, Python’da avtomatik — natija bir xil.
+ Talqin Asos + raqam + foiz punkti + ±xato + ehtiyotkor izoh.

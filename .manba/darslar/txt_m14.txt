@@ -1,0 +1,190 @@
+ raqamli platformalar ichida o‘tadi. Bu darsda ularni sotsiolog ko‘zi bilan ko‘rasiz: platformalar qanday turlarga bo‘linadi, odamlar va guruhlar o‘rtasidagi munosabatlarni qanday o‘zgartiradi, jamiyatga qanday imkoniyat va muammolar olib keladi. Lenta algoritmi va mish-mish tarqalishini o‘zingiz «boshqarib» ko‘rasiz.",
+ "goals": [
+ "raqamli platforma va onlayn kommunikatsiya tushunchalarini ta’riflab, ularning asosiy turlarini O‘zbekistondagi misollar bilan tasniflay olasiz",
+ "kommunikatsiyani sinxron/asinxron va «birdan-birga», «birdan-ko‘pga», «ko‘pdan-ko‘pga» turlariga ajrata olasiz",
+ "tarmoq effekti, zaif aloqalar, axborot pufagi kabi tushunchalar orqali platformalarning shaxs va guruhlarga ta’sirini tushuntira olasiz",
+ "lenta algoritmi va axborot tarqalishi simulyatorlarida ijtimoiy jarayonlarni modellashtira olasiz",
+ "raqamli kommunikatsiyaning ijtimoiy imkoniyatlari va muammolarini dalillar asosida baholay olasiz",
+ "o‘z raqamli muloqotingizni sotsiologik kuzatish obyekti sifatida tahlil qila olasiz"
+ ],
+ "z": "Lenta seni tanlaydimi?",
+ "pyto": "Bu darsda siz o‘zingizni ham kuzatasiz: telefoningizdagi «Ekran vaqti» bo‘limini oching va kecha qaysi ilovada qancha vaqt o‘tkazganingizni yozib qo‘ying. Dars oxirida bu raqam boshqacha ma’no kasb etadi 😉"
+}
+-->
+ Nega do‘stingizning TikTok lentasi siznikidan butunlay boshqacha? 
+Siz bir xil ilovani ochasiz, bir xil mahallada yashaysiz, bir guruhda o‘qiysiz. Lekin uning lentasida futbol va avtomobillar, sizda esa retseptlar va kitoblar. Bu tasodif emas: platforma har birimizga «o‘z dunyomiz»ni quradi. Sotsiolog uchun bu juda katta savol: agar har kim o‘z lentasida yashasa, umumiy jamoatchilik fikri qanday shakllanadi?
+Tayanch iboralar
+Raqamli platformalar va onlayn kommunikatsiya vositalarining asosiy turlari hamda xususiyatlari
+Bozor ham platforma: u sotuvchi va xaridorni bir joyga yig‘adi, joy beradi, tartib o‘rnatadi. Raqamli platforma — xuddi shu bozor, faqat internetda va million marta kattaroq. U o‘zi deyarli hech narsa ishlab chiqarmaydi, balki odamlarni bir-biri bilan uchrashtiradi va bu uchrashuv qoidalarini yozadi.
+ Ta’rif 
+ Raqamli platforma — ikki yoki undan ortiq foydalanuvchilar guruhini o‘zaro bog‘laydigan, ular o‘rtasidagi aloqa, ayirboshlash va muloqotni texnik jihatdan ta’minlaydigan hamda tartibga soladigan onlayn infratuzilma. Onlayn kommunikatsiya vositasi esa platformaning muloqot uchun ishlatiladigan qismi: chat, izoh, ovozli xabar, videoqo‘ng‘iroq, efir va h.k.
+Platformalar tasnifi
+14.1-jadval. Raqamli platformalarning asosiy turlari
+ Tur Kimlarni bog‘laydi Misollar Sotsiolog uchun qiziq jihati 
+ Ijtimoiy tarmoqlar Odamlar va ularning auditoriyasi Instagram, Facebook, TikTok, X (Twitter), LinkedIn O‘zini taqdim etish, ijtimoiy kapital, jamoatchilik fikri 
+ Messenjerlar Shaxslar va guruhlar Telegram, WhatsApp, Signal Mahalla, ota-onalar, guruh chatlari — yangi «raqamli jamoalar» 
+ Video va kontent platformalari Mualliflar (bloggerlar) va tomoshabinlar YouTube, TikTok, Twitch Yangi kasblar, ta’sir etuvchilar (influencerlar), yoshlar madaniyati 
+ Savdo maydonchalari (marketpleys) Sotuvchi va xaridor Uzum Market, OLX, Wildberries Iste’mol xulqi, uydan biznes yuritish 
+ Xizmat va «gig» platformalari Ijrochi va mijoz Yandex Go, kuryer xizmatlari, frilans birjalari Mehnatning yangi shakllari, ijtimoiy himoya muammosi 
+ To‘lov platformalari Foydalanuvchi, do‘kon, bank Payme, Click, Uzum Bank Naqd pulsiz jamiyatga o‘tish, moliyaviy inklyuziya 
+ Davlat platformalari Fuqaro va davlat my.gov.uz, «Ochiq byudjet» portali Fuqarolik ishtiroki, davlatga ishonch 
+ Ta’lim platformalari O‘qituvchi va o‘quvchi HEMIS, Google Classroom, Coursera Ta’limga teng kirish imkoniyati 
+Kommunikatsiya turlari
+Onlayn muloqotni ikki o‘q bo‘yicha tasniflash qulay: vaqt (bir vaqtdami yoki yo‘q) va yo‘nalish (kim kimga).
+14.2-jadval. Onlayn kommunikatsiya matritsasi
+ Sinxron (bir vaqtda) Asinxron (o‘z vaqtida) 
+ Birdan-birga (shaxslararo) Telegram’da videoqo‘ng‘iroq Shaxsiy xabar, ovozli xabar, e-pochta 
+ Birdan-ko‘pga (ommaviy) Instagram yoki YouTube jonli efiri Telegram kanal posti, YouTube videosi 
+ Ko‘pdan-ko‘pga (guruhiy) Google Meet’dagi seminar Telegram guruh, forum, izohlar bo‘limi 
+ Sotsiologik ko‘z bilan 
+An’anaviy ommaviy axborot vositalari (gazeta, televideniye) faqat «birdan-ko‘pga» ishlardi: auditoriya passiv edi. Raqamli platformalar har bir foydalanuvchini bir vaqtning o‘zida ham tomoshabin, ham muallif qildi. Bu jamoatchilik fikrini shakllantirish jarayonini tubdan o‘zgartirdi.
+Platformalarning umumiy xususiyatlari
+🕸
+Tarmoq effekti
+Foydalanuvchi qancha ko‘p bo‘lsa, platforma shuncha qimmatli. Shu sabab bozorda odatda 1–2 ta yirik platforma «g‘olib» bo‘ladi.
+📈
+Ma’lumotga asoslanganlik
+Har bir bosish, layk, ko‘rish vaqti yoziladi va algoritmlar uchun «yoqilg‘i» bo‘ladi.
+🧮
+Algoritmik boshqaruv
+Kimga nima ko‘rinishini inson muharrir emas, algoritm hal qiladi.
+📜
+O‘z qoidalari
+Foydalanish shartlari, moderatsiya, bloklash — platforma o‘ziga xos «kichik davlat»dek qoida o‘rnatadi.
+Simulyator: tarmoq effekti
+Slayderni suring: tarmoqqa yangi foydalanuvchi qo‘shilganda mumkin bo‘lgan aloqalar soni qanday o‘sadi? Bu formula n × (n − 1) / 2 — foydalanuvchilar chiziqli ko‘paysa, aloqalar ancha tez (taxminan kvadrat bo‘yicha) o‘sadi.
+ [svg]
+ Foydalanuvchilar soni: 5 
+Mumkin bo‘lgan aloqalar:
+10
+Ularning shaxslar, ijtimoiy guruhlar va jamiyat o‘rtasidagi kommunikativ munosabatlarga ta’siri
+Sotsiologiyada ta’sirni uch darajada ko‘rish qulay: mikro (shaxs), mezo (guruh va jamoa) va makro (butun jamiyat). Raqamli platformalar uchala darajada ham munosabatlarni o‘zgartirdi.
+O‘zini taqdim etish va raqamli o‘zlik
+Sotsiolog Erving Gofman «Kundalik hayotda o‘zini namoyon etish» (1959) asarida insonni sahnadagi aktyorga o‘xshatgan: biz har bir vaziyatda o‘zimizning ma’lum «obrazimiz»ni ko‘rsatamiz. Instagram profili — bu «sahna oldi»ning eng toza ko‘rinishi: eng yaxshi suratlar, filtrlar, tanlangan lahzalar. Natijada:
+o‘zini boshqalar bilan doimiy taqqoslash (ijtimoiy taqqoslash) kuchayadi;
+layk va izohlar o‘ziga baho berishga ta’sir qiladi;
+«biror narsani o‘tkazib yuborish qo‘rquvi» (FOMO — fear of missing out) paydo bo‘ladi;
+shu bilan birga, o‘zini ifoda etish, ijod va kasbiy brend yaratish imkoniyati ochiladi.
+Raqamli jamoalar
+Mahalla Telegram guruhi, ota-onalar chati, guruhdoshlar chati, hobbi hamjamiyatlari — bular an’anaviy jamoalarning raqamli «egizaklari». Ular:
+tezkor xabardorlik va o‘zaro yordamni ta’minlaydi (masalan, qon topshirish, yo‘qolgan buyum, xayriya);
+norma va qoidalarni (kim qachon yozadi, qanday ohangda) shakllantiradi — guruh «odobi» paydo bo‘ladi;
+geografik chegarani yo‘qotadi: chet eldagi vatandoshlar ham mahalla hayotida qatnashadi;
+lekin guruh ichida bosim, «sukut spirali» (ko‘pchilikka qarshi fikrni aytmaslik) va mojarolar ham paydo bo‘ladi.
+ Zaif aloqalar kuchi. Mark Granovetter (1973) ish haqidagi axborot ko‘pincha yaqin do‘stlardan emas, uzoqroq tanishlar dan kelishini ko‘rsatgan. LinkedIn yoki Telegram’dagi «tanishning tanishi» aynan shunday zaif aloqalarni boshqaradi.
+Tarmoqli jamiyat va jamoatchilik fikri
+Manuel Kastels zamonaviy jamiyatni «tarmoqli jamiyat» deb atagan: hokimiyat, iqtisod va madaniyat endi axborot oqimlari tarmoqlari orqali tashkil topadi. Raqamli platformalar:
+jamoatchilik muhokamasini kengaytirdi: istalgan fuqaro muammoni ko‘tara oladi;
+davlat va fuqaro o‘rtasida yangi muloqot kanallarini ochdi (rasmiy Telegram kanallar, murojaat portallari);
+lekin algoritmik lentalar tufayli jamiyat «pufaklar»ga bo‘linishi, qutblanish kuchayishi mumkin.
+Simulyator: lenta algoritmi va axborot pufagi
+Siz — yangi foydalanuvchisiz. Lentada 6 ta post. Sizga yoqqanlarini ❤ bilan belgilang va «Lentani yangilash»ni bosing. Algoritm sizning tanlovingizni «o‘rganadi». 5–6 marta takrorlang va xilma-xillik indeksi ga qarang. Keyin xuddi shu tajribani «Xronologik lenta» rejimida o‘tkazib, solishtiring.
+ 🤖 Algoritmik lenta 🕒 Xronologik lenta 
+ Yangilashlar: 0 
+ 🔄 Lentani yangilash ↺ Yangi foydalanuvchi 
+Lentadagi mavzular ulushi (oxirgi yangilash):
+ Xilma-xillik indeksi: 100% 
+ Nimani ko‘rdingiz? 
+Algoritmik rejimda bir-ikki mavzuni yoqtirsangiz, bir necha qadamdan keyin lentada boshqa mavzular deyarli qolmaydi. Bu — axborot pufagi ning soddalashtirilgan modeli. Haqiqiy algoritmlar ancha murakkab (ko‘rish vaqti, do‘stlar faolligi, reklama va h.k.), lekin mantiq o‘xshash: yoqqan narsa ko‘proq ko‘rsatiladi . Sotsiolog uchun xulosa: ijtimoiy tarmoq ma’lumotlari jamiyatning «ko‘zgusi» emas, algoritm orqali sinib o‘tgan tasvir.
+14.3-jadval. Platformalar munosabatlarni qanday o‘zgartirdi
+ Jihat Raqamli platformalargacha Raqamli platformalar davrida 
+ Aloqa doirasi Asosan qo‘shnilar, qarindoshlar, hamkasblar Geografik chegarasiz, yuzlab «do‘st» va obunachilar 
+ Xabar tezligi Soatlar, kunlar Soniyalar; «viral» tarqalish 
+ Kim gapiradi Jurnalist, rasmiy shaxs Har bir foydalanuvchi (fuqaro jurnalistikasi) 
+ Nazorat Muharrir, ijtimoiy norma Algoritm, moderator, «shikoyat» tugmasi 
+ Munosabat izi Og‘zaki, tez unutiladi Yozma iz qoladi, skrinshot qilinadi, arxivlanadi 
+ Bilasizmi? 
+Antropolog Robin Danbar inson barqaror ijtimoiy munosabatni taxminan 150 kishi bilan ushlab tura olishini taxmin qilgan («Danbar soni»). Instagram’da 2000 ta obunachingiz bo‘lishi mumkin, lekin chuqur munosabatlar soni baribir cheklangan bo‘lib qoladi.
+Raqamli kommunikatsiyaning ijtimoiy imkoniyatlari va yuzaga keltiradigan muammolari
+Raqamli kommunikatsiya — pichoq kabi: u bilan non ham kesish, jarohat ham yetkazish mumkin. Sotsiolog vazifasi — ikkala tomonni ham ko‘rish va ularni dalil bilan o‘lchash.
+✓ Ijtimoiy imkoniyatlar
+ Axborotga kirish: ta’lim, yangiliklar, ilmiy manbalar barchaga ochiq
+ Fuqarolik ishtiroki: murojaatlar, onlayn ovoz berish, jamoatchilik nazorati
+ Ijtimoiy yordam: xayriya yig‘imlari, volontyorlik, qon donorligi chatlari
+ Iqtisodiy faollik: uydan savdo, frilans — ayniqsa uy bekalari va qishloq yoshlari uchun
+ Aloqa saqlash: chet eldagi oila a’zolari va migrantlar bilan muntazam muloqot
+ Inklyuziya: nogironligi bo‘lgan shaxslar uchun yangi muloqot imkoniyatlari
+✕ Ijtimoiy muammolar
+ Dezinformatsiya: soxta xabar va mish-mishlarning tez tarqalishi
+ Qutblanish: axborot pufaklari va aks-sado xonalari
+ Kiberbulling va nafrat nutqi
+ Raqamli qaramlik: uyqu, diqqat va o‘qishga salbiy ta’sir
+ Raqamli tafovut: internet, qurilma va ko‘nikmalardagi tengsizlik
+ Maxfiylikning yemirilishi: shaxsiy ma’lumotlarning to‘planishi (15-ma’ruza)
+Simulyator: mish-mish qanday tarqaladi?
+60 kishilik tarmoqda bitta odam tekshirilmagan xabarni (masalan, «Ertaga barcha universitetlarda dars bo‘lmaydi!») ulashdi. Ulashish ehtimoli — odam xabarni do‘stlariga yuborishga qanchalik moyil. Fakt-tekshirish — xabarni ko‘rib, uni tekshiradigan va tarqatmaydigan odamlar ulushi. Parametrlarni o‘zgartirib, bir necha marta ishga tushiring.
+ [svg]
+ Ulashish ehtimoli 55% 
+ Fakt-tekshiruvchilar ulushi 0% 
+ xabar yetmagan xabarni ulashgan ko‘rgan, ulashmagan tekshirib, rad etgan 
+ ▶ Tarqatish ⏭ 1 qadam ↺ Yangi tarmoq 
+ [svg]
+Parametrlarni tanlab, «Tarqatish»ni bosing.
+ Tajriba xulosasi 
+Ulashish ehtimoli oshgan sari xabar butun tarmoqni «yondiradi». Ammo tarmoqning atigi 20–30% i xabarni tekshirsa ham, tarqalish ko‘pincha keskin sekinlashadi: ular «o‘t o‘chiruvchi» tugunlarga aylanadi. Bu — media savodxonlik nega butun jamiyat uchun muhimligining modeli (17-ma’ruzada manbalarni baholashni chuqur o‘rganasiz).
+Raqamli tafovutning uch darajasi
+14.4-jadval. Raqamli tafovut darajalari
+ Daraja Mazmuni Misol 
+ 1-daraja: kirish Internet va qurilmaga ega bo‘lish-bo‘lmaslik Tog‘li qishloqda mobil internetning sustligi 
+ 2-daraja: ko‘nikma Texnologiyadan foydalana bilish Keksa fuqaro my.gov.uz’dan xizmat ololmasligi 
+ 3-daraja: natija Texnologiyadan real foyda olish Bir talaba internetdan grant topadi, boshqasi faqat ko‘ngilochar video ko‘radi 
+Ko‘p uchraydigan xatolar
+Raqamli platformalarni o‘rganayotgan sotsiologiya talabalari ko‘p yo‘l qo‘yadigan fikriy xatolar:
+ Xato fikr Nega xato To‘g‘ri yondashuv 
+ «Ijtimoiy tarmoqdagi fikr = jamiyat fikri» Tarmoqda hamma yo‘q, eng faol foydalanuvchilar ovozi baland, lentani algoritm tanlaydi Onlayn ma’lumotni an’anaviy so‘rov bilan solishtirish, cheklovlarni yozish 
+ «Texnologiya o‘zi yaxshi yoki yomon» Ta’sir foydalanish usuli va ijtimoiy kontekstga bog‘liq Kim, qanday maqsadda, qanday sharoitda foydalanmoqda — degan savollar 
+ «Layklar soni — mashhurlik o‘lchovi» Layklar sotib olinadi, botlar qo‘yadi Bir nechta ko‘rsatkichni birga tahlil qilish (izoh mazmuni, ulashishlar) 
+ «Yoshlarning hammasi internetda bir xil» Hudud, jins, daromad bo‘yicha foydalanish keskin farq qiladi Raqamli tafovutni hisobga olish, guruhlarni alohida o‘rganish 
+ «Messenjer chati — shaxsiy, uni tadqiqotda erkin ishlatsa bo‘ladi» Yopiq guruh a’zolari tadqiqotga rozilik bermagan Faqat ochiq ma’lumot yoki xabardor rozilik bilan (16-ma’ruza) 
+Mustahkamlash
+// 1 DAQIQADA ESLAB QOLING
+Platforma — guruhlarni bog‘lovchi va o‘zaro ta’sir qoidalarini belgilovchi onlayn infratuzilma.
+Turlari: ijtimoiy tarmoq, messenjer, kontent, marketpleys, «gig», to‘lov, davlat, ta’lim.
+Muloqot: sinxron/asinxron × birdan-birga / birdan-ko‘pga / ko‘pdan-ko‘pga.
+Tarmoq effekti: aloqalar soni n(n−1)/2 — tez o‘sadi.
+Ta’sir darajalari: shaxs (o‘zini taqdim etish), guruh (raqamli jamoa), jamiyat (tarmoqli jamiyat, qutblanish).
+Axborot pufagi va mish-mish modeli: algoritm va ulashish odati jamoatchilik fikrini shakllantiradi.
+ 🏘 Mahalla chati E’lonlar, to‘y-ma’rakalar, kommunal muammolar — an’anaviy jamoa raqamli shaklda.
+ 🗳 «Ochiq byudjet» Fuqarolar mahallasidagi loyihalar uchun onlayn ovoz beradi — raqamli fuqarolik ishtiroki.
+ ✈️ Migrant oilalar Videoqo‘ng‘iroqlar chet eldagi ota-ona va farzandlar aloqasini saqlab turadi.
+Yakuniy test
+Nazorat savollari
+Raqamli platforma deganda nimani tushunasiz? Uning an’anaviy bozordan o‘xshash va farqli tomonlari qanday?
+Turli foydalanuvchilar guruhlarini internet orqali bog‘laydigan va ularning o‘zaro ta’siri qoidalarini belgilaydigan muhit. Bozor kabi uchrashuv maydoni, lekin geografik chegarasiz, ma’lumotlarga asoslangan va algoritm bilan boshqariladi.
+Platformalarning asosiy turlarini O‘zbekistondagi misollar bilan sanang.
+Ijtimoiy tarmoqlar (Instagram), messenjerlar (Telegram), kontent (YouTube), marketpleyslar (Uzum Market, OLX), xizmat platformalari (Yandex Go), to‘lov (Payme, Click), davlat (my.gov.uz), ta’lim (HEMIS).
+Sinxron va asinxron kommunikatsiyaning farqini misol bilan tushuntiring.
+Sinxron — bir vaqtda (videoqo‘ng‘iroq, jonli efir); asinxron — ishtirokchilar o‘z vaqtida javob beradi (xabar, izoh, e-pochta).
+Tarmoq effekti nima va u bozorga qanday ta’sir qiladi?
+Foydalanuvchilar ko‘payishi bilan platforma qiymati oshishi. Shu sababli odamlar «hamma bor» platformaga o‘tadi va bozorda bir nechta yirik platforma ustunlik qiladi.
+Raqamli platformalarning shaxsga ta’sirini Gofman nazariyasi asosida izohlang.
+Profil — «sahna oldi»: inson eng yaxshi obrazini ko‘rsatadi; bu ijtimoiy taqqoslash, layklarga bog‘liq o‘zini baholash va FOMO’ni kuchaytiradi, shu bilan birga o‘zini ifoda etish imkonini beradi.
+Zaif aloqalar nazariyasining raqamli platformalardagi ahamiyati nimada?
+Granovetter yangi axborot va imkoniyatlar ko‘pincha uzoqroq tanishlar orqali kelishini ko‘rsatgan; LinkedIn, Telegram kabi platformalar aynan shunday aloqalarni ko‘paytiradi va saqlaydi.
+Axborot pufagi va aks-sado xonasi o‘rtasidagi farq nima?
+Pufak — algoritm foydalanuvchiga mos kontentni tanlashi natijasida (texnik sabab); aks-sado xonasi — bir xil fikrdagi odamlar o‘zlari guruhlanib, fikrni kuchaytirishi (ijtimoiy sabab). Ular ko‘pincha birga uchraydi.
+Raqamli tafovutning uch darajasini ayting.
+Kirish (internet va qurilma), ko‘nikma (foydalana bilish), natija (texnologiyadan real foyda olish).
+Raqamli kommunikatsiyaning 3 ta imkoniyati va 3 ta muammosini ayting.
+Imkoniyatlar: axborotga kirish, fuqarolik ishtiroki, o‘zaro yordam. Muammolar: dezinformatsiya, qutblanish, kiberbulling (shuningdek, qaramlik va maxfiylik).
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Ijtimoiy tarmoqlar, raqamli platformalar va onlayn ijtimoiy munosabatlar» (12 soat).
+ Raqamli kundalik (3 kun). Telefoningizdagi «Ekran vaqti» ma’lumotlari asosida har kuni qaysi platformada qancha vaqt o‘tkazganingizni jadvalga yozing. Platformalarni 14.1-jadvaldagi turlarga ajratib, ulushlarni foizda hisoblang.
+ Kuzatuv. O‘zingiz a’zo bo‘lgan bitta ochiq onlayn jamoani (kanal izohlari yoki ochiq guruh) bir hafta kuzating: qanday mavzular ko‘tariladi, qanday norma va qoidalar bor, kim eng faol? (Shaxslarning ismini yozmang!)
+Variantingiz bo‘yicha 1,5–2 sahifalik sotsiologik esse yozing: kamida bitta nazariy tushunchadan (Gofman, Granovetter, Kastels, Parayzer) foydalaning va o‘z kuzatuvingizdan misol keltiring.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Raqamli kundalik jadvali to‘liq, foizlar to‘g‘ri hisoblangan 1 
+ Kuzatuv tizimli, shaxsiy ma’lumotlar oshkor qilinmagan 1 
+ Esseda nazariy tushuncha to‘g‘ri qo‘llangan 1,5 
+ Imkoniyat va muammolar muvozanatli, dalil bilan tahlil qilingan 1 
+ Savodxonlik va rasmiylashtirish 0,5 
+Xulosa
+ Platforma Odamlarni bog‘laydi va o‘zaro ta’sir qoidalarini yozadi — «raqamli bozor maydoni».
+ Turlar Ijtimoiy tarmoq, messenjer, kontent, marketpleys, gig, to‘lov, davlat, ta’lim platformalari.
+ Kommunikatsiya Sinxron/asinxron; birdan-birga, birdan-ko‘pga, ko‘pdan-ko‘pga.
+ Tarmoq effekti Har yangi a’zo platformani qimmatroq qiladi; aloqalar n(n−1)/2 bo‘yicha o‘sadi.
+ Uch daraja Shaxs — o‘zini taqdim etish; guruh — raqamli jamoalar; jamiyat — tarmoqli jamiyat.
+ Algoritm Yoqqan narsa ko‘proq ko‘rinadi → axborot pufagi va qutblanish xavfi.
+ Imkoniyat va muammo Ishtirok, yordam, aloqa ↔ dezinformatsiya, bulling, tafovut, qaramlik.
+ Sotsiolog qoidasi Tarmoq — jamiyatning qiyshiq ko‘zgusi: cheklovlarni doim hisobga oling.

@@ -1,0 +1,175 @@
+ elektron jadval simulyatorida 6 ta «missiya»ni bajarib, sarlavha, o‘qlar, yorliqlar va legendani sozlaysiz va nihoyat grafikdagi tendensiyani sotsiologik tilda izohlaysiz. Hammasini Excel yoki Google Sheets’da takrorlash uchun qadamma-qadam yo‘riqnoma ham bor.",
+ "goals": [
+ "xom sonlardan diagramma uchun foizli jadval tayyorlay olasiz",
+ "ma’lumot shkalasi va tadqiqot savoliga qarab diagramma turini asoslab tanlay olasiz",
+ "Excel va Google Sheets’da diagramma qo‘shib, sarlavha, o‘q nomlari, yorliqlar, legenda, o‘q chegarasi va ranglarni sozlay olasiz",
+ "ikki qatorli (guruhlangan) diagramma bilan guruhlarni solishtira olasiz",
+ "diagrammadagi asosiy tendensiya, guruhlar farqi va o‘sish sur’atini to‘g‘ri va ehtiyotkor ifodalar bilan izohlay olasiz",
+ "kamida 6 ta amaliy topshiriqni avtomatik tekshiruv bilan bajara olasiz"
+ ],
+ "z": "Jadvaldan diagrammagacha",
+ "pyto": "Amaliyot qoidasi: diagrammani qo‘shishdan oldin ma’lumotni tozalang (jami qatori, bo‘sh qator, birlashtirilgan katakchalar yo‘q), qo‘shgandan keyin esa «3 soniya testi» ni qiling: sarlavha va diagramma bir xil xulosani aytyaptimi?"
+}
+-->
+ Nega Excel’dagi diagramma «Jami» degan ulkan ustunni chizib qo‘ydi? 
+Talaba jadvalini belgilab, «Insert → Chart» tugmasini bosdi. Natijada beshta kichkina ustun yonida bitta gigant ustun paydo bo‘ldi — «Jami: 400». Boshqa ustunlar uning yonida deyarli ko‘rinmay qoldi. Dastur aybdor emas: u nima belgilansa, o‘shani chizadi. Bugun diagrammani «tugma bosib» emas, ongli ravishda yaratishni o‘rganamiz: avval ma’lumot, keyin tur, keyin elementlar, oxirida talqin.
+Tayanch iboralar
+Nazariy eslatma
+10.1-jadval. Savol → diagramma (ma’ruzadan qisqa eslatma)
+ Tadqiqot savoli Ma’lumot Diagramma Excel / Sheets nomi 
+ Qaysi variant eng ko‘p? Nominal toifalar, % Gorizontal ustunli, saralangan Линейчатая / Bar 
+ Guruhlar qanday farq qiladi? 2 qator (shahar, qishloq) Guruhlangan ustunli Гистограмма с группировкой / Clustered column 
+ Tarkibi qanday? Bir butunning qismlari (100 %) Doiraviy (≤ 5–6 bo‘lak) Круговая / Pie 
+ Vaqt bo‘yicha qanday o‘zgardi? Yillar, oylar Chiziqli grafik График / Line 
+ Qanday taqsimlangan? Yosh, daromad, soat Gistogramma Гистограмма (Histogram) 
+ Nom chalkashligi 
+Excel’ning ruscha versiyasida oddiy vertikal ustunli diagramma «Гистограмма» deb ataladi, gorizontal ustunli esa — «Линейчатая». Statistikadagi haqiqiy gistogramma (taqsimot) uchun alohida «Гистограмма» (Histogram, statistik diagrammalar guruhida) bor. Darslikda biz statistik ma’noda gapiramiz: ustunli — toifalarni solishtirish, gistogramma — taqsimot.
+Sotsiologik ma’lumotlar asosida diagramma va grafiklar yaratish
+Ish maqsadi — so‘rovnoma natijalaridan hisobotga qo‘yishga tayyor diagramma yaratish. Ish uchun kerak: Microsoft Excel (2016 yoki yangi) yoki Google Sheets (brauzerda, bepul), shuningdek shu sahifadagi simulyatorlar.
+Bugungi ma’lumot: «Talabalar va axborot» so‘rovnomasi
+10.2-jadval. Talabalarning asosiy yangilik manbai (n = 400, shartli ma’lumot)
+ Manba Soni Shahar Qishloq 
+ Telegram 172 114 58 
+ Instagram 84 63 21 
+ YouTube 68 39 29 
+ Televizor 56 18 38 
+ Boshqa 20 10 10 
+ Jami 400 244 156 
+Namunaviy topshiriq 1. Xom sonlardan foizli jadval
+ Shart: diagrammada mutlaq son emas, ulush (%) ko‘rsatilishi kerak — 172 kishi kimgadir ko‘p, kimgadir kam tuyuladi, «43 %» esa hamma uchun tushunarli.
+Ustun qo‘shing
+C ustuniga «Ulushi, %» sarlavhasini yozing (yoki mavjud ustunlar yoniga).
+Formula yozing
+Birinchi qatorga: =B2/$B$7*100 — $ belgisi «Jami» katakchasini qotiradi (mutlaq havola). Yoki =B2/$B$7 yozib, katakchaga foiz formatini bering.
+Pastga cho‘zing
+Katakcha burchagidagi kvadratchani (to‘ldirish markeri) pastga torting — formula barcha qatorlarga ko‘chadi.
+Yaxlitlang va tekshiring
+1 ta kasr xonasi qoldiring. Foizlar yig‘indisi 100 ga teng bo‘lishi kerak (yaxlitlash tufayli 99,9 yoki 100,1 bo‘lishi mumkin — bu normal).
+Xuddi shu hisobni dastur ham bajaradi. Quyidagi topshiriqda uni o‘zingiz yozing — bu Excel formulasining mantig‘ini mustahkamlaydi.
+Namunaviy topshiriq 2. Birinchi diagramma
+Diapazon
+«Manba» va «Ulushi, %» ustunlarini sarlavhalari bilan belgilang ( A1:A6 va C1:C6 ; qo‘shni bo‘lmagan ustunlarni Ctrl tugmasi bilan belgilang). «Jami» qatori kirmaydi!
+Qo‘shish
+Excel: Вставка → Линейчатая (Insert → Bar). Google Sheets: Insert → Chart → Chart type: Bar chart .
+Saralash
+Jadvalni «Ulushi» bo‘yicha kamayish tartibida saralang (Данные → Сортировка / Data → Sort range) — diagramma ham avtomatik saralanadi.
+Sarlavha va yorliqlar
+Sarlavha: «Talabalarning asosiy yangilik manbai, %». Qiymat yorliqlarini yoqing, legendani o‘chiring.
+Sotsiologik ma’lumotlarning xususiyatiga mos diagramma yoki grafik turini tanlash
+Turini tanlash — uch savolli algoritm. Har bir yangi ma’lumot uchun shu savollarni ketma-ket bering.
+Vaqt bormi?
+Toifalar — yillar, oylar, kunlarmi? Ha → chiziqli grafik (nuqtalar kam bo‘lsa, ustunli ham mumkin).
+Bir butunning qismlarimi?
+Yig‘indi 100 % va bo‘laklar ≤ 5–6 ta? Ha → doiraviy yoki 100 % li yig‘ma ustun. Bir nechta javob mumkin bo‘lgan savol → doira emas .
+Nechta guruh solishtiriladi?
+Bitta qator → oddiy ustunli (nominal bo‘lsa — gorizontal, saralangan). Ikki va undan ko‘p guruh → guruhlangan ustunli . Miqdoriy belgi taqsimoti → gistogramma .
+Mustaqil topshiriqlar: tur tanlash
+Elektron jadval vositalari yordamida vizual tasvirlarni yaratish va ularning elementlarini sozlash
+Diagramma qo‘shildi — endi uni «hisobotga yaroqli» holga keltiramiz. Excel va Google Sheets’da elementlar bir xil, faqat menyular boshqacha joylashgan.
+Diagramma elementlari
+Diagrammani bosing → o‘ng yuqoridagi «+» tugmasi (Элементы диаграммы / Chart Elements): Название диаграммы, Названия осей, Метки данных, Легенда, Сетка.
+O‘q chegarasi
+Qiymatlar o‘qini o‘ng tugma bilan bosing → Формат оси (Format Axis) → Минимум = 0. Ustunli diagrammada bu shart!
+Ranglar
+Bitta ustunni ikki marta bosib (faqat o‘sha ustun belgilanadi) → Заливка (Fill) — urg‘u rangi. Qolganlari kulrang-ko‘k.
+Qatorlar va toifalarni almashtirish
+Конструктор → Строка/Столбец (Switch Row/Column) — agar guruhlar va toifalar «teskari» chiqib qolsa.
+Hisobotga ko‘chirish
+Diagrammani nusxalab, Word’ga «Вставить как рисунок» yoki bog‘langan obyekt sifatida joylang.
+Chart editor
+Diagrammani ikki marta bosing → o‘ngda Chart editor : Setup (tur, diapazon) va Customize (bezash) yorliqlari.
+Sarlavha va o‘qlar
+Customize → Chart & axis titles : Chart title, Horizontal/Vertical axis title.
+Yorliqlar
+Customize → Series → Data labels belgisini qo‘ying.
+O‘q chegarasi va legenda
+Customize → Vertical axis → Min = 0; Legend → Position: None (bitta qator bo‘lsa).
+Ulashish
+Diagramma menyusi (⋮) → Download (PNG/PDF) yoki Copy chart → Google Slides/Docs’ga joylash (bog‘langan holda yangilanadi).
+10.3-jadval. Diagramma elementlari va ularning vazifasi
+ Element Vazifasi Qoida 
+ Sarlavha Nima, kim, qachon, birlik Hisobotda — tavsifiy; taqdimotda — xulosa-gap 
+ O‘q nomlari O‘q nimani o‘lchashini aytadi Birlik bilan: «Ulushi, %», «Yil» 
+ Qiymat yorliqlari Aniq son Yorliq bor bo‘lsa, panjara chiziqlari kamaytiriladi 
+ Legenda Rang ↔ qator Faqat 2+ qator yoki doirada 
+ Qiymatlar o‘qi minimumi Ustun uzunligi halolligi Ustunli — 0; chiziqli — asosli bo‘lsa boshqa 
+ Ranglar Urg‘u va guruhlar Bitta asosiy + bitta urg‘u; guruh rangi butun hisobotda bir xil 
+Mustaqil topshiriqlar: elektron jadval simulyatori (6 ta missiya)
+Simulyator Excel/Sheets’ning soddalashtirilgan nusxasi: chapda katakchalar (ularni tahrirlash mumkin), tepada formula satri, o‘ngda «Chart editor». Missiyani tanlang, shartni o‘qing, diagrammani sozlang va ✓ Tekshirish ni bosing. Har bir missiya — bitta mustaqil topshiriq +15 XP har biri 
+📊 Elektron jadval simulyatori
+ A1 
+1-qator — sarlavhalar. A — toifalar, B — 1-qator qiymatlari, C — 2-qator (ixtiyoriy). Katakchani tozalash uchun matnini o‘chiring.
+ Diagramma turi Ustunli (vertikal) Gorizontal ustunli Chiziqli grafik Doiraviy 
+ Sarlavha 
+ Qiymatlar o‘qi nomi 
+ O‘q minimumi 
+ Ranglar Bitta rang Bitta urg‘u (eng katta) Kamalak 
+ Qiymat yorliqlari 
+ Legenda 
+ Kamayish bo‘yicha saralash 
+ ✓ Tekshirish ↺ Missiyani qayta yuklash 
+Diagramma va grafiklarda aks etgan asosiy tendensiyalarini izohlash
+Diagramma — dalil, talqin — xulosa. Hisobotda har bir diagramma ostida 2–4 gaplik izoh bo‘ladi: nima o‘zgardi, qancha , kimda va nima uchun muhim .
+Namunaviy topshiriq 3. Izoh yozish
+Umumiy yo‘nalish
+Boshlang‘ich va oxirgi nuqtani solishtiring: «2018-yildagi 52 % dan 2025-yilda 89 % gacha oshdi».
+Hajmini aniqlang
+Foiz punktda (+37 p.p.) yoki nisbatda («deyarli 1,7 baravar»). Ikkalasini adashtirmang.
+Sur’at va burilishlar
+Eng tez o‘sish qaysi davrda? (2019–2021: yiliga 7–9 p.p.) So‘nggi yillarda o‘sish sekinlashganmi? (to‘yinish)
+Guruhlar
+Ikki chiziq bo‘lsa: farq kengaymoqdami yoki qisqarmoqdami?
+Ehtiyotkor ma’no
+«…bilan bog‘liq bo‘lishi mumkin», «sabablarini aniqlash uchun qo‘shimcha tadqiqot kerak». «Isbotlaydi» so‘zidan qoching.
+Yillik o‘sishlarni qo‘lda hisoblash xato qilishga oson. Keling, dastur yordamida eng katta o‘sish yilini topamiz.
+Mustaqil topshiriq: talqin konstruktori
+Grafikda oliy ta’limga qamrab olish darajasi erkak va ayollar bo‘yicha ko‘rsatilgan (o‘quv maqsadidagi shartli ma’lumot). Har bir bo‘sh joy uchun grafikka mos variantni tanlang va tekshiring.
+✍️ Talqin konstruktori
+ ✓ Talqinni tekshirish 
+Variantlarni tanlang.
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘risi 
+ Diapazonga «Jami» qatori kiritilgan Bitta ulkan ustun qolganlarini «ezadi» Diapazon faqat toifalar bilan 
+ Birlashtirilgan (merge) katakchalar, bo‘sh qatorlar Diagramma noto‘g‘ri yoki to‘liq chizilmaydi Toza «bitta qator — bitta toifa» jadvali 
+ Foiz formulasida $ belgisi yo‘q ( =B2/B7 ) Pastga cho‘zilganda «Jami» katakchasi siljiydi → #DIV/0! =B2/$B$7 
+ Qatorlar va toifalar teskari chiqqan Guruhlar o‘rniga toifalar legendaga tushadi Строка/Столбец (Switch Row/Column) 
+ Yil ustuni son sifatida qiymatga aylangan Grafikda «2018, 2019…» qo‘shimcha chiziq bo‘lib chiqadi Yillarni matn formatida yoki toifalar o‘qi sifatida belgilash 
+ «10 foizga oshdi» (aslida 10 p.p.) O‘quvchi adashadi Foiz punkt va nisbiy o‘sishni farqlash 
+Boss level
+Boss level: «Onlayn vaqt» mini-hisoboti
+So‘rovnomada har bir talaba kursini va kunlik onlayn vaqtini (soat) ko‘rsatgan. Dastur birinchi qatorda javoblar soni n ni, keyin n ta qatorda «kurs soat» juftini o‘qiydi. Har bir kurs uchun (faqat javob bor kurslar, kurs raqami o‘sish tartibida) 1-kurs: 5.0 soat (n=3) ko‘rinishida o‘rtacha vaqtni (1 xonali kasr) chiqaring. Oxirida Eng ko‘p: 1-kurs (o‘rtacha eng katta bo‘lgan kurs; teng bo‘lsa — kichik raqamli kurs). +50 XP 
+ Keyingi qadam: natijani Google Sheets’ga ko‘chirib, ustunli diagramma yasang va ostiga 2 gaplik talqin yozing — bu Discord’ga topshiriladigan qism.
+Mustahkamlash
+Nazorat savollari
+Diagramma yaratishdan oldin jadval qanday tayyorlanadi?
+Har bir qator — bitta toifa, birinchi qator — sarlavhalar; bo‘sh qator, birlashtirilgan katakcha va «Jami» qatori diapazonga kirmaydi; kerak bo‘lsa foizlar hisoblanadi va saralanadi.
+Diagramma turini tanlashning uch savolli algoritmi qanday?
+1) Vaqt bormi? → chiziqli. 2) Bir butunning qismlarimi (100 %, ≤ 6 bo‘lak)? → doira. 3) Nechta guruh? → oddiy yoki guruhlangan ustunli; miqdoriy taqsimot → gistogramma.
+Nima uchun bir nechta javobli savol natijasini doiraga solib bo‘lmaydi?
+Foizlar yig‘indisi 100 dan oshadi — bu bir butunning qismlari emas.
+Excel’da diagramma elementlari qanday qo‘shiladi?
+Diagrammani belgilab, «+» (Элементы диаграммы) tugmasi orqali: sarlavha, o‘q nomlari, qiymat yorliqlari, legenda, panjara.
+Google Sheets’da Chart editor qanday yorliqlardan iborat?
+Setup (tur, diapazon, qatorlar) va Customize (sarlavhalar, ranglar, o‘qlar, legenda, yorliqlar).
+Ustunli diagrammada o‘q minimumi nima uchun 0 bo‘lishi kerak?
+Ustun uzunligi qiymatga proporsional bo‘lishi uchun; aks holda kichik farq bo‘rttiriladi.
+Foiz punkt va foiz o‘sishi qanday farqlanadi?
+Foiz punkt — ikki foizning ayirmasi (41 → 44: +3 p.p.); foiz o‘sishi — nisbiy o‘zgarish ((44−41)/41 ≈ 7,3 %).
+Diagramma talqinida qaysi elementlar bo‘lishi kerak?
+Umumiy yo‘nalish, hajm (raqam bilan), sur’at va burilishlar, guruhlar farqi, ehtiyotkor sotsiologik ma’no.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Raqamli ma’lumotlarni qayta ishlash, Big Data va hisoblash sotsiologiyasi» (12 soat). Variantingiz bo‘yicha ma’lumotni Google Sheets yoki Excel’da qayta ishlab, kamida uchta turli diagramma yarating (har biri boshqa savolga javob bersin), har birini sozlang va izohlang. Faylni ulashish havolasi va diagrammalar skrinshotini Discord’dagi dars postiga yuboring.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Jadval toza tuzilgan, foizlar formula bilan hisoblangan 1 
+ 3 ta diagramma turi savollarga mos va asoslangan 2 
+ Elementlar sozlangan: sarlavha, o‘q nomlari, yorliqlar, legenda, o‘q 0 dan, manba va n 1 
+ Har bir diagramma uchun 2–4 gaplik to‘g‘ri va ehtiyotkor talqin 1 
+Xulosa
+ Avval ma’lumot Toza jadval: bitta qator — bitta toifa, «Jami»siz, foizlar formula bilan ($B$7).
+ Uch savol Vaqt bormi? Bir butunmi? Nechta guruh? — tur tanlanadi.
+ Elementlar Sarlavha, o‘q nomlari, yorliqlar, legenda — har biri o‘z vazifasi bilan.
+ Halol o‘q Ustunli diagramma — 0 dan.
+ Ikki guruh Guruhlangan ustun yoki ikki chiziq + legenda.
+ p.p. ≠ % Foiz punkt va nisbiy o‘sishni adashtirmang.
+ Talqin Yo‘nalish, hajm, sur’at, farq, ehtiyotkor ma’no.

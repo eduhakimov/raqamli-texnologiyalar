@@ -1,0 +1,271 @@
+ elektron shaklda yaratiladi, saqlanadi va jamoa bilan almashiladi. Bu darsda elektron hujjat nima ekanini, qaysi formatni qachon tanlashni, tadqiqot materiallarini qanday talablar asosida rasmiylashtirishni va «final_oxirgi_2.docx» betartibligidan qanday qutulishni o‘rganasiz.",
+ "goals": [
+ "elektron hujjat tushunchasini, uning rekvizitlari va turlarini izohlab bera olasiz",
+ "vazifaga qarab mos fayl formatini (DOCX, PDF, PDF/A, XLSX, CSV, ODT) tanlay olasiz",
+ "sotsiologik tadqiqotning har bir bosqichida qaysi hujjatlar yaratilishini ayta olasiz",
+ "tadqiqot dasturi, anketa va hisobotga qo‘yiladigan asosiy rasmiylashtirish talablarini qo‘llay olasiz",
+ "fayllarni tizimli nomlash, papkalarga joylash va versiyalarni boshqarish qoidalariga amal qila olasiz",
+ "hujjatlarni xavfsiz saqlash (3-2-1 qoidasi) va almashish (kirish huquqlari) usullarini tanlay olasiz"
+ ],
+ "z": "Tartibli fayl — tartibli fikr",
+ "pyto": "Bugungi darsdan keyin kompyuteringizdagi «Yuklanmalar» papkasini ochib ko‘ring. Agar u yerda «Документ1.docx», «Новый документ (3).docx» va «скан0001.pdf» bo‘lsa — bu dars aynan siz uchun 🙂"
+}
+-->
+ «hisobot_final_OXIRGISI_2_tuzatilgan.docx» — tanishmi? 
+Guruh bilan kurs ishi yozyapsiz. Bir kishi Telegram’ga fayl tashladi, ikkinchisi uni tahrirlab qayta yubordi, uchinchisi eski nusxani o‘zgartirdi… Topshirishdan bir kecha oldin qaysi fayl oxirgisi ekanini hech kim bilmaydi, anketa javoblari esa kimningdir telefonida qolib ketgan. Bu — texnologiya muammosi emas, hujjatlarni boshqarish madaniyati muammosi. Professional sotsiolog uchun bu ko‘nikma kompyuterda tez yozishdan ham muhimroq.
+Tayanch iboralar
+Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.
+Elektron hujjat tushunchasi, uning turlari va sotsiologik tadqiqot jarayonidagi vazifalari
+my.gov.uz’dan olgan ma’lumotnomangiz, HEMIS’dagi baholar qaydnomasi, Payme’dagi to‘lov cheki, Telegram’da yuborilgan PDF — barchasi elektron hujjatlar. Lekin ularning hammasi bir xil «kuchga» ega emas.
+ Ta’rif 
+ Elektron hujjat — elektron shaklda qayd etilgan, elektron raqamli imzo bilan tasdiqlangan hamda uni identifikatsiya qilish imkonini beradigan boshqa rekvizitlarga ega bo‘lgan axborot. O‘zbekistonda bu tushuncha «Elektron hujjat aylanishi to‘g‘risida»gi Qonun bilan tartibga solinadi (to‘liq matni — lex.uz da).
+Kundalik hayotda «elektron hujjat» deganda har qanday faylni (Word, PDF, Excel) tushunamiz. Huquqiy ma’noda esa uning rekvizitlari bo‘lishi va kim tomonidan yaratilgani tasdiqlanishi kerak. Shuning uchun ikki toifani farqlash foydali:
+📝 Ishchi elektron hujjat
+Anketa qoralamasi, tahlil jadvali, hisobot loyihasi. Ichki foydalanish uchun, imzosiz. Tadqiqotdagi hujjatlarning 90 % i aynan shunday.
+🔏 Rasmiy elektron hujjat
+ERI bilan imzolangan buyruq, shartnoma, ma’lumotnoma, tashkilotga yuborilgan xat. Qog‘oz hujjat bilan teng yuridik kuchga ega.
+Elektron hujjatning rekvizitlari
+Rekvizit — hujjatning «pasporti». Har qanday jiddiy hujjatda (hatto ishchi hujjatda ham) quyidagilar bo‘lishi uni topish va ishonishni osonlashtiradi:
+4.1-jadval. Rekvizitlar va ularning sotsiologik tadqiqotdagi ko‘rinishi
+ Rekvizit Vazifasi Tadqiqotdagi misol 
+ Hujjat nomi Mazmunini bildiradi «Talabalarning raqamli kutubxonadan foydalanishi» tadqiqot dasturi 
+ Muallif / tashkilot Mas’uliyatni belgilaydi ADU, Ijtimoiy fanlar fakulteti, 1-kurs talabasi A. Karimov 
+ Sana Dolzarblik va versiyani ko‘rsatadi 2026-yil 10-noyabr 
+ Versiya / raqam Nusxalarni farqlaydi v03, «Ilmiy rahbar izohlaridan keyin» 
+ Imzo (ERI yoki qo‘l imzo skani) Haqiqiyligini tasdiqlaydi Hamkor tashkilotga yuborilgan rasmiy xat 
+ Metama’lumotlar Avtomatik yoziladigan xizmat ma’lumoti Fayl xususiyatlari: muallif, so‘zlar soni, tahrir vaqti 
+ Diqqat: yashirin metama’lumot 
+Word fayl xususiyatlarida kompyuter egasining ismi, tashkilot nomi va hatto o‘chirilgan izohlar qolishi mumkin. Respondentlar bilan bog‘liq hujjatni tashqariga yuborishdan oldin Fayl → Ma’lumotlar → Muammolarni tekshirish → Hujjatni tekshirish (File → Info → Check for Issues → Inspect Document) orqali ularni tozalang.
+Elektron hujjat turlari
+Hujjatlarni bir necha mezon bo‘yicha turlarga ajratish mumkin. Sotsiolog uchun eng amaliy ajratish — mazmun shakli va fayl formati bo‘yicha.
+ Matnli — tadqiqot dasturi, anketa, intervyu yo‘riqnomasi, hisobot, maqola (Word, Google Docs).
+ Jadvalli — respondentlar javoblari bazasi, kodlash daftari, chastota jadvallari (Excel, Google Sheets, CSV).
+ Taqdimot — natijalarni himoya qilish slaydlari (PowerPoint, Google Slides).
+ Grafik — diagrammalar, infografikalar, xaritalar (PNG, SVG).
+ Audio va video — intervyu va fokus-guruh yozuvlari (MP3, M4A, MP4).
+ Ma’lumotlar to‘plami — statistik dastur fayli (SPSS uchun .sav, umumiy .csv).
+ Dastlab elektron yaratilgan (born-digital) — kompyuterda yozilgan anketa, Google Forms javoblari.
+ Raqamlashtirilgan — qog‘oz anketaning skani yoki fotosurati. Matnni ajratish uchun OCR (matnni tanib olish) kerak bo‘ladi.
+Qog‘oz anketalarni skanerlab saqlash — ma’lumot kiritishda xato topilganda asl javobga qaytish imkonini beradi.
+ Rasmiy — ERI bilan imzolangan, ro‘yxatga olingan (raqam, sana).
+ Ishchi / ichki — qoralamalar, eslatmalar, ichki jadvallar.
+ Ochiq — hamma uchun e’lon qilingan (ochiq ma’lumotlar portali, nashr etilgan hisobot).
+ Maxfiy — shaxsga doir ma’lumotlar bor fayllar (respondent ismi, telefoni bilan to‘ldirilgan ro‘yxat).
+4.2-jadval. Sotsiologga kerak bo‘ladigan asosiy formatlar
+ Format Nima Qachon tanlanadi Ehtiyot bo‘ling 
+ .docx Word hujjati (Office Open XML) Tahrir davom etayotgan matn: dastur, anketa, hisobot loyihasi Boshqa kompyuterda shrift almashib, sahifalar «ko‘chishi» mumkin 
+ .odt OpenDocument matni (LibreOffice) Bepul ofis paketida ishlaganda Word’da ochilganda murakkab formatlash buzilishi mumkin 
+ .pdf Qat’iy ko‘rinishli hujjat Yakuniy variantni yuborish, chop etish, respondentga anketa namunasini ko‘rsatish Tahrirlash qiyin — asl .docx ni ham saqlang 
+ PDF/A Arxiv PDF Hisobotni uzoq muddat (yillab) saqlash, repozitoriyga topshirish Video, tashqi havola, shifrlash cheklanadi 
+ .xlsx Excel ishchi kitobi Javoblar bazasi, hisob-kitob, diagrammalar Formulalar va bir nechta varaq faqat shu formatda saqlanadi 
+ .csv Vergul (yoki nuqtali vergul) bilan ajratilgan oddiy matn jadval Dasturlar o‘rtasida almashish: Google Forms → Excel → SPSS/Python Formatlash, formulalar, bir nechta varaq yo‘qoladi; kodirovka (UTF-8) muhim 
+ .pptx Taqdimot Natijalarni himoya qilish Yuborishda PDF nusxasini ham qo‘shing 
+ Bilasizmi? 
+DOCX va XLSX aslida… ZIP arxivlar! Fayl kengaytmasini .zip ga o‘zgartirib ochsangiz, ichida XML fayllar va rasmlar papkasini ko‘rasiz. Bu formatlar ISO/IEC 29500 xalqaro standarti bilan tavsiflangan; OpenDocument (ODT) esa ISO/IEC 26300 standartiga ega.
+Tadqiqot jarayonida qaysi hujjat qachon tug‘iladi?
+Sotsiologik tadqiqot — hujjatlar zanjiri. Har bir bosqich oldingi bosqich hujjatiga tayanadi va yangi hujjat yaratadi:
+ [svg]
+ 4.1-rasm. Sotsiologik tadqiqot bosqichlari va har bir bosqichda yaratiladigan elektron hujjatlar
+Elektron hujjatlarning tadqiqotdagi vazifalari ni beshta fe’l bilan eslab qoling:
+📌
+Qayd etish
+Nima rejalashtirilgani va nima qilingani yozib qo‘yiladi — xotiraga ishonilmaydi.
+🔁
+Takrorlash
+Boshqa tadqiqotchi sizning anketa va metodikangiz bo‘yicha tadqiqotni qaytara oladi.
+🤝
+Muvofiqlashtirish
+Jamoa a’zolari, ilmiy rahbar va hamkor tashkilot bitta hujjat atrofida ishlaydi.
+✅
+Isbotlash
+Natijalar xom ma’lumot va hisob-kitoblar bilan tasdiqlanadi (akademik halollik).
+📣
+Yetkazish
+Hisobot va taqdimot natijani qaror qabul qiluvchilarga yetkazadi.
+🗄
+Arxivlash
+Yillar o‘tib qiyosiy (takroriy) tadqiqot uchun asos bo‘ladi.
+Tadqiqot dasturi, anketa, hisobot va boshqa materiallarni elektron shaklda tayyorlash hamda rasmiylashtirish talablari
+Instagram’da post chiroyli bo‘lishi uchun yagona uslub, shrift va rang kerak. Ilmiy hujjatda ham shunday — faqat bu yerda «chiroylilik» o‘rniga tushunarlilik, ishonchlilik va takrorlanuvchanlik baholanadi.
+Umumiy texnik talablar
+Har bir OTM va jurnalning o‘z talablari bor (ularni har doim kafedra yo‘riqnomasidan tekshiring). Ammo ko‘plab o‘zbek OTMlarida kurs ishi va hisobotlar uchun quyidagiga yaqin talablar qo‘yiladi:
+4.3-jadval. Matnli hujjatlar uchun odatiy texnik talablar
+ Parametr Odatiy qiymat Nima uchun 
+ Qog‘oz o‘lchami A4 (210 × 297 mm), kitob (portret) yo‘nalishi Chop etish va arxiv standarti 
+ Hoshiyalar chap 3 sm, o‘ng 1,5 sm, yuqori va pastki 2 sm Chap tomonda tikish (muqovalash) uchun joy 
+ Shrift Times New Roman, 14 pt (jadvallarda 12 pt) Hamma kompyuterda bor, o‘qish oson 
+ Qatorlar oralig‘i 1,5 interval Rahbar izoh yozishi uchun joy, ko‘z charchamaydi 
+ Abzats chekinishi 1,25 sm (birinchi qator) Abzatslar aniq ajraladi 
+ Tekislash Matn — ikki chet bo‘yicha (kenglik), sarlavhalar — markazda Toza «blok» ko‘rinish 
+ Sahifa raqami Pastda, markazda; titul varag‘ida ko‘rsatilmaydi Navigatsiya va mundarija uchun 
+Uchta asosiy hujjat va ularning tuzilmasi
+Tadqiqot dasturi — tadqiqotning «konstitutsiyasi»: hamma keyingi qadamlar shunga tayanadi. Odatda ikki qismdan iborat:
+ Metodologik qism: muammo va uning dolzarbligi; tadqiqot obyekti va predmeti; maqsad va vazifalar; asosiy tushunchalar talqini (operatsionalizatsiya); gipotezalar.
+ Metodik (protsedura) qism: tanlanma (kim va qancha respondent, qanday tanlanadi); ma’lumot yig‘ish usuli (anketa, intervyu, kontent-tahlil); vositalar; tahlil usullari; ish rejasi va muddatlar.
+ Elektron rasmiylashtirish: har bir bo‘lim — «Sarlavha 1» uslubida, ichki bandlar — «Sarlavha 2»; vazifalar va gipotezalar — raqamlangan ro‘yxat; ish rejasi — jadval (bosqich | muddat | mas’ul | natija).
+Anketa respondent qo‘liga tushadigan yagona hujjat — u tadqiqotchining «yuzi». Tuzilmasi:
+ Murojaat (preambula): kim o‘tkazmoqda, maqsad, anonimlik kafolati, to‘ldirish vaqti (masalan, «7–10 daqiqa»).
+ Yo‘riqnoma: javob qanday belgilanadi («bitta variantni belgilang», «bir nechta javob mumkin»).
+ Asosiy qism: mavzu bloklari bo‘yicha savollar — oddiydan murakkabga, umumiydan shaxsiyga.
+ Pasport qismi (ijtimoiy-demografik): jins, yosh, kurs, yashash joyi — odatda oxirida.
+ Minnatdorchilik. 
+ Elektron rasmiylashtirish: savollar uzluksiz raqamlanadi (1, 2, 3…, bloklarda qayta boshlanmaydi); javob variantlari bir xil belgida (☐ yoki ○); matritsa (jadval) savollar sahifa bo‘linmasidan uzilmasin; har bir savol variantlari raqamlangan — bu keyin kodlash ni osonlashtiradi.
+Tadqiqot hisoboti — natijalarni yetkazuvchi hujjat. Tavsiya etilgan tuzilma:
+Titul varag‘i (tashkilot, mavzu, muallif, rahbar, shahar, yil).
+Annotatsiya — 5–7 gapda asosiy natija.
+Mundarija (avtomatik).
+Kirish: muammo, maqsad, vazifalar.
+Metodologiya: tanlanma, usul, vosita, muddatlar.
+Natijalar: jadval va diagrammalar izohi bilan.
+Xulosa va tavsiyalar.
+Foydalanilgan adabiyotlar.
+Ilovalar: anketa nusxasi, kodlash daftari, qo‘shimcha jadvallar.
+ Qoida: jadval nomi jadval ustida («1-jadval. …»), rasm (diagramma) nomi rasm ostida («1-rasm. …») yoziladi; har bir jadval va rasmga matnda havola bo‘ladi; manbasi ko‘rsatiladi («Manba: muallif tadqiqoti, 2026, n = 312»).
+«Boshqa materiallar»: kichik, lekin muhim hujjatlar
+ Material Mazmuni Format 
+ Kodlash daftari (codebook) Har bir o‘zgaruvchi nomi, savol matni, kodlar (1 — «Ha», 2 — «Yo‘q», 99 — «Javob yo‘q») XLSX (alohida varaq) yoki DOCX jadval 
+ Intervyu yo‘riqnomasi (guide) Savollar ketma-ketligi va qo‘shimcha (aniqlashtiruvchi) savollar DOCX / PDF 
+ Xabardor rozilik shakli Respondent tadqiqot maqsadi bilan tanishib, ishtirokga rozilik beradi (16-ma’ruzada batafsil) PDF yoki onlayn shaklning birinchi sahifasi 
+ Dala kundaligi Qachon, qayerda, nechta anketa olindi; muammolar Google Sheets / DOCX 
+ Transkript Audio yozuvning matnga o‘girilgan nusxasi (ismlar anonimlashtirilgan) DOCX / TXT 
+Laboratoriya: «Xato ovchisi»
+Quyida kurs ishi hisobotidan olingan sahifa parchasi. Unda 6 ta rasmiylashtirish xatosi yashiringan. Xato deb o‘ylagan joyni bosing — to‘g‘ri topsangiz, izoh chiqadi. Noto‘g‘ri bosish ham hisoblanadi!
+🔎 6 ta xatoni toping
+2. TADQIQOT NATIJALARI
+So‘rovnomada jami 312 nafar talaba ishtirok etdi. Respondentlarning ko‘pchiligi raqamli kutubxonadan haftada bir martadan kam foydalanadi (pastdagi jadvalga qarang). Bu ko‘rsatkich fakultetlar kesimida sezilarli farq qiladi.
+ Foydalanish chastotasi Soni Ulushi, % 
+ Har kuni 41 13,1 
+ Haftada 1–3 marta 98 31.4 
+ Haftada bir martadan kam 173 55,5 
+ Jami 312 101,0 
+ 1-jadval. Talabalarning raqamli kutubxonadan foydalanish chastotasi 
+ Qizig‘i shundaki, ikkinchi kurs talabalari birinchi kurslarga nisbatan kutubxonaga kamroq murojaat qiladi. Buni o‘quv yuklamasining tuzilishi bilan izohlash mumkin.
+Respondentlardan biri — Iqtisodiyot fakulteti 2-kurs talabasi Dilnoza Rahimova (tel. +998 90 123-45-67) — «kutubxona sayti telefonda ochilmaydi» deb yozgan.
+ Topildi: 0 / 6 Xato bosishlar: 0 
+Matn ustidagi shubhali joyni bosing…
+ ↻ Qaytadan Javoblarni ko‘rsatish 
+ Maslahat 
+Hujjatni tayyorlashni shablon dan boshlang: kafedra talablariga mos uslublar, titul varag‘i va sahifa parametrlari bir marta sozlansa, keyingi barcha ishlar avtomatik to‘g‘ri chiqadi. Word’da: Fayl → Boshqacha saqlash → Word shabloni (*.dotx) .
+Elektron hujjatlarni saqlash, almashish va tizimli boshqarish tamoyillari
+Hujjatni yaratish — ishning yarmi. Qolgan yarmi: uni keyin topa olish , yo‘qotmaslik , to‘g‘ri odam bilan to‘g‘ri huquqda ulashish va qaysi versiya oxirgisi ekanini bilish .
+1-tamoyil. Papka tuzilmasi: loyihaning «xaritasi»
+Har bir tadqiqot uchun bitta asosiy papka va uning ichida raqamlangan ichki papkalar yarating. Raqam papkalarni ish bosqichlari tartibida saralaydi:
+ tadqiqot papkasi tuzilmasi 📁 2026_RaqamliKutubxona/
+ ├─ 📁 01_Dastur/ # tadqiqot dasturi, ish rejasi 
+ ├─ 📁 02_Vositalar/ # anketa, intervyu yo‘riqnomasi, rozilik shakli 
+ ├─ 📁 03_Malumotlar/
+ │ ├─ 📁 xom/ # eksport qilingan asl fayl — HECH QACHON tahrirlanmaydi 
+ │ └─ 📁 tozalangan/ # tozalangan, kodlangan nusxa 
+ ├─ 📁 04_Tahlil/ # hisob-kitoblar, diagrammalar 
+ ├─ 📁 05_Hisobot/ # hisobot va taqdimot 
+ ├─ 📁 99_Arxiv/ # eski versiyalar 
+ └─ 📄 README.txt # loyiha haqida: kim, nima, qachon, qaysi fayl nima 
+ Oltin qoida 
+ Xom ma’lumot muqaddas. Google Forms yoki boshqa manbadan olingan asl faylni hech qachon to‘g‘ridan-to‘g‘ri tahrirlamang. Uning nusxasini oling va nusxa ustida ishlang. Xato qilsangiz, har doim boshiga qaytish imkoni qoladi.
+2-tamoyil. Fayllarni nomlash qoidasi
+Yaxshi fayl nomi faylni ochmasdan nima ekanini aytadi va saralaganda to‘g‘ri tartibda turadi. Tavsiya etilgan andoza:
+ andoza YYYY-MM-DD _ loyiha _ hujjat _ v01 .kengaytma
+ # misol: 2026-11-10_RaqamliKutubxona_anketa_v03.docx
+ Sana ISO 8601 ko‘rinishida (yil-oy-kun): fayllar alifbo bo‘yicha saralanganda xronologik tartib ham to‘g‘ri chiqadi.
+ Bo‘sh joy o‘rniga pastki chiziq _ yoki defis - : havolalarda va ba’zi dasturlarda bo‘sh joy muammo tug‘diradi.
+ Maxsus belgilarsiz : / \ : * ? " < > | Windows’da umuman taqiqlangan; ʻ , ’ kabi belgilar va kirill harflar ham ba’zi tizimlarda buziladi.
+ Versiya raqami ikki xonali : v01, v02 … v10 — aks holda v10 saralashda v2 dan oldin turadi.
+ «final», «oxirgi», «yangi» so‘zlaridan voz keching — har doim undan «yangiroq»i paydo bo‘ladi.
+Quyidagi «nom tekshirgich»ga fayl nomini yozing — u har bir qoidani jonli tekshiradi:
+🏷 Fayl nomi tekshirgichi
+ Misollar: 
+ Документ1.docx 
+ anketa yangi.docx 
+ 2026-11-10_RaqamliKutubxona_anketa_v03.docx 
+ 10.11.2026_javoblar_v1.xlsx 
+3-tamoyil. Versiyalarni boshqarish
+💻 Lokal fayllarda
+Har bir muhim o‘zgarishdan keyin «Boshqacha saqlash» bilan versiya raqamini oshiring ( _v03 → _v04 ). Eski versiyalar 99_Arxiv ga ko‘chiriladi. README faylida qisqa jurnal yuriting: «v04 — rahbar izohlari bo‘yicha 2-bob qayta yozildi».
+☁ Bulut xizmatlarida
+Google Docs, OneDrive, Yandex Disk versiyalarni o‘zi saqlaydi: Fayl → Versiyalar tarixi . Muhim nuqtalarga nom bering («Rahbarga yuborilgan variant»). Bitta faylni hamma bir joyda tahrirlaydi — nusxalar ko‘paymaydi.
+4-tamoyil. Zaxira nusxa: 3-2-1 qoidasi
+3
+Uchta nusxa
+Asl fayl + ikkita zaxira nusxa.
+2
+Ikki xil tashuvchi
+Masalan, noutbuk diski va tashqi disk (fleshka).
+1
+Bittasi boshqa joyda
+Bulut xizmati yoki uyda saqlanadigan disk — o‘g‘irlik va yong‘indan himoya.
+5-tamoyil. Xavfsiz almashish
+Fayl ulashishda o‘zingizga ikki savol bering: kimga va qanday huquq bilan ?
+4.4-jadval. Bulutda kirish huquqlari
+ Huquq Nima qila oladi Kimga beriladi 
+ Ko‘ruvchi (Viewer) Faqat o‘qiydi Hisobotni tanishish uchun olgan hamkor 
+ Izohlovchi (Commenter) O‘qiydi va izoh qoldiradi Ilmiy rahbar, taqrizchi 
+ Muharrir (Editor) To‘liq tahrirlaydi, ulashadi Faqat jamoa a’zolari 
+ Hech qachon 
+Respondentlarning ismi, telefoni yoki pasport ma’lumoti bor faylni «havolasi bor har kim ko‘ra oladi» rejimida yoki ochiq Telegram guruhiga yubormang. Bunday ma’lumotlar «Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonun bilan himoyalangan (15-ma’ruzada batafsil). Iloji bo‘lsa, tahlil faylida ism o‘rniga ID raqam (R001, R002…) ishlating, ID–ism bog‘lanishini esa alohida, parolli faylda saqlang.
+6-tamoyil. Elektron hujjat aylanishi va rasmiy hujjatlar
+Tashkilotlarda hujjatlar maxsus tizimlarda harakatlanadi: hujjat ro‘yxatga olinadi (raqam, sana) → kelishiladi → ERI bilan imzolanadi → ijroga yuboriladi → arxivlanadi . Siz bunga allaqachon duch kelgansiz: my.gov.uz orqali ariza berish, HEMIS’dan ma’lumotnoma olish yoki E-IMZO kaliti bilan hujjat imzolash. Masalan, tadqiqot o‘tkazish uchun maktab yoki mahallaga rasmiy xat ham shunday yo‘l bilan yuboriladi.
+Mashq: fayllarni o‘z papkasiga joylang
+Har bir fayl uchun papkani tanlang va «Tekshirish»ni bosing.
+🗂 Papkalarga saralash
+ Tekshirish 
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘risi 
+ Fayllar «Yuklanmalar» va ish stolida sochilib yotadi Kerakli fayl topilmaydi, eski versiya topshiriladi Loyiha papkasi + raqamlangan ichki papkalar 
+ «final», «final2», «oxirgisi» nomlari Qaysi fayl yangiligini bilib bo‘lmaydi Sana + v01, v02… nomlash 
+ Xom ma’lumot ustida to‘g‘ridan-to‘g‘ri tozalash Xato qilinsa, asl javoblar qaytarib bo‘lmaydigan bo‘lib yo‘qoladi Asl faylni muzlating, nusxa bilan ishlang 
+ Yakuniy hujjatni faqat .docx ko‘rinishida yuborish Boshqa kompyuterda shrift va sahifalar siljiydi Yuborishda PDF, tahrir uchun DOCX 
+ Jadval nomi ostida, rasm nomi ustida Rasmiylashtirish talablari buzilgan Jadval — ustida, rasm — ostida 
+ Respondent ismi bor fayl ochiq havola bilan ulashilgan Maxfiylik buzilishi, huquqiy javobgarlik ID raqamlar, cheklangan kirish huquqi 
+ Yagona nusxa — faqat fleshkada Fleshka yo‘qolsa, butun tadqiqot yo‘qoladi 3-2-1 qoidasi 
+Mustahkamlash
+// 1 DAQIQADA ESLAB QOLING
+Elektron hujjat = axborot + rekvizitlar; rasmiysi ERI bilan tasdiqlanadi.
+DOCX — tahrir uchun, PDF — yuborish uchun, PDF/A — arxiv uchun, XLSX — hisob uchun, CSV — almashish uchun.
+Tadqiqot zanjiri: dastur → anketa → ma’lumotlar → kodlash daftari → hisobot → taqdimot.
+Jadval nomi — ustida, rasm nomi — ostida; har biriga matnda havola va manba.
+Fayl nomi: YYYY-MM-DD_loyiha_hujjat_v01.ext ; xom ma’lumot tahrirlanmaydi; zaxira — 3-2-1.
+ 🏛 my.gov.uz Olgan ma’lumotnomangiz — QR-kodli va elektron imzoli rasmiy elektron hujjat.
+ 🎓 HEMIS Baholar qaydnomasi va buyruqlar elektron hujjat aylanishi orqali harakatlanadi.
+ 📊 Ochiq ma’lumotlar Davlat statistikasi ko‘pincha XLSX va CSV formatida e’lon qilinadi — sotsiolog uchun tayyor manba.
+Yakuniy test
+Nazorat savollari
+Elektron hujjat nima? Uning oddiy fayldan farqi nimada?
+Elektron shaklda qayd etilgan, uni identifikatsiya qiluvchi rekvizitlarga ega axborot. Rasmiy elektron hujjat ERI bilan tasdiqlanadi va qog‘oz hujjat bilan teng kuchga ega; oddiy fayl esa ishchi material bo‘lishi mumkin.
+Elektron hujjatning qanday rekvizitlarini bilasiz?
+Nomi, muallif yoki tashkilot, sana, raqam yoki versiya, imzo (ERI), shuningdek avtomatik metama’lumotlar.
+Elektron hujjatlar qaysi mezonlar bo‘yicha turlarga ajratiladi?
+Mazmun shakli (matnli, jadvalli, taqdimot, grafik, audio-video, ma’lumotlar to‘plami), kelib chiqishi (dastlab elektron yoki raqamlashtirilgan), huquqiy maqomi (rasmiy, ishchi, ochiq, maxfiy).
+DOCX, PDF va PDF/A formatlari qachon ishlatiladi?
+DOCX — tahrir davom etayotganda; PDF — yakuniy variantni yuborish va chop etish uchun; PDF/A — uzoq muddatli arxiv saqlash uchun.
+CSV formatining afzalligi va kamchiligi nimada?
+Afzalligi — universal, deyarli barcha dasturlar o‘qiydi. Kamchiligi — formatlash, formulalar va bir nechta varaq saqlanmaydi; kodirovka va ajratgich muammosi bo‘lishi mumkin.
+Sotsiologik tadqiqotning har bir bosqichida qanday hujjatlar yaratiladi?
+Rejalashtirish — tadqiqot dasturi; vosita — anketa, yo‘riqnoma, rozilik shakli; yig‘ish — ma’lumotlar fayli; tahlil — kodlash daftari va jadvallar; taqdimot — hisobot va slaydlar.
+Anketa qanday qismlardan tashkil topadi?
+Murojaat (preambula), yo‘riqnoma, asosiy qism (savollar bloklari), pasport (ijtimoiy-demografik) qismi, minnatdorchilik.
+Hisobotdagi jadval va rasmlar qanday rasmiylashtiriladi?
+Jadval nomi ustida, rasm nomi ostida, ikkalasi ham raqamlanadi; matnda havola qilinadi; manba va tanlanma hajmi ko‘rsatiladi.
+Fayllarni nomlashning asosiy qoidalarini ayting.
+ISO sana (YYYY-MM-DD), bo‘sh joy va maxsus belgilarsiz, mazmunli qismlar, ikki xonali versiya raqami, «final» kabi so‘zlarsiz.
+3-2-1 qoidasi nima va u nima uchun kerak?
+Uch nusxa, ikki xil tashuvchida, bittasi boshqa joyda. Qurilma buzilishi, o‘g‘irlik yoki tasodifiy o‘chirishdan himoya qiladi.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Elektron hukumat, ochiq ma’lumotlar, aqlli shahar va GIS texnologiyalari» (12 soat). Bu darsga bog‘liq qismi — elektron hujjat aylanishi va ochiq ma’lumotlarning formatlari.
+Kompyuteringizda ushbu darsdagi andoza bo‘yicha o‘z kichik tadqiqotingiz uchun papka tuzilmasini yarating va README.txt faylini yozing. Ekran rasmini saqlang.
+my.gov.uz yoki boshqa davlat portalidan olinadigan istalgan elektron hujjat (ma’lumotnoma) namunasini tahlil qiling: qanday rekvizitlari bor, haqiqiyligi qanday tekshiriladi (QR-kod, ERI)?
+Davlat ochiq ma’lumotlar portalidan (data.gov.uz) ijtimoiy mavzudagi bitta ma’lumotlar to‘plamini toping: u qaysi formatlarda berilgan, metama’lumotlari (manba, yangilanish sanasi) bormi?
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Topshiriq to‘liq va to‘g‘ri bajarilgan 2 
+ Fayl nomlash, format tanlash va tuzilma qoidalariga amal qilingan 1 
+ Hujjat rasmiylashtirish talablariga mos (rekvizitlar, sarlavhalar, jadval/rasm nomlari) 1 
+ Maxfiylik va xavfsiz almashish masalalari hisobga olingan, ekran rasmlari ilova qilingan 1 
+Xulosa
+ Elektron hujjat Axborot + rekvizitlar; rasmiysi ERI bilan tasdiqlanadi.
+ Format — vazifaga qarab DOCX tahrir, PDF yuborish, PDF/A arxiv, XLSX hisob, CSV almashish.
+ Hujjatlar zanjiri Dastur → anketa → ma’lumotlar → kodlash daftari → hisobot → taqdimot.
+ Rasmiylashtirish A4, hoshiyalar, shrift, interval; jadval nomi ustida, rasm nomi ostida, manba bilan.
+ Papka tuzilmasi Raqamlangan ichki papkalar, README, xom ma’lumot alohida.
+ Nomlash YYYY-MM-DD_loyiha_hujjat_v01 — «final» yo‘q.
+ Zaxira 3-2-1: uch nusxa, ikki tashuvchi, bittasi boshqa joyda.
+ Xavfsiz almashish Minimal kerakli huquq; shaxsiy ma’lumot — ID va cheklangan kirish.

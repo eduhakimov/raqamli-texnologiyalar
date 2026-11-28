@@ -1,0 +1,495 @@
+<!--meta
+{
+  "lead": "Excel 12 ta anketa bilan ajoyib ishlaydi. 3000 ta anketa, 80 ta savol, «hududlar kesimida jins va yosh guruhlari bo‘yicha qoniqish» kabi kesishma jadvallar va «bu farq tasodifmi?» degan savol paydo bo‘lganda esa sotsiologlar <b>statistik dasturlarga</b> o‘tadi. Bu darsda SPSS, PSPP, Jamovi, JASP, R va Python kabi vositalarning imkoniyatlarini, ma’lumotni dasturga kiritish va o‘zgaruvchilarni belgilashni, eng muhimi — dastur chiqargan natija jadvallarini <b>o‘qish va xulosaga aylantirish</b>ni o‘rganasiz.",
+  "goals": [
+    "sotsiologik ma’lumotlarni qayta ishlashga mo‘ljallangan statistik dasturlarning vazifalari, afzalliklari va cheklovlarini taqqoslay olasiz",
+    "vazifa va sharoitga qarab mos statistik dasturni tanlay olasiz",
+    "kodlash kitobi asosida o‘zgaruvchilarni belgilay olasiz: nomi, turi, yorlig‘i, qiymat yorliqlari, yo‘q qiymatlar, o‘lchov shkalasi",
+    "ma’lumotni kiritish yoki import qilishdan natijagacha bo‘lgan tahlil jarayonini tashkil eta olasiz",
+    "chastotalar, tavsifiy statistika va kesishma jadval chiqishlarini o‘qiy olasiz",
+    "p-qiymat va bog‘liqlik kuchini to‘g‘ri talqin qilib, tadqiqot xulosasini shakllantira olasiz"
+  ],
+  "z": "Dastur hisoblaydi — sotsiolog o‘ylaydi",
+  "pyto": "Statistik dastur — juda kuchli kalkulyator, lekin u savol bermaydi. «Bu o‘zgaruvchi qaysi shkalada?», «99 — bu yosh emas, javobsizlik-ku!» — bularni faqat siz bilasiz. Shuning uchun bugun ko‘proq <b>sozlash</b> va <b>o‘qish</b>ni mashq qilamiz."
+}
+-->
+<div class="hook"><b class="q">99 yoshli respondentlar qayerdan paydo bo‘ldi?</b><p>Talaba sotsiolog 600 anketani dasturga kiritdi va «o‘rtacha yosh — 31,4» degan natija oldi. Lekin so‘rov faqat talabalar orasida o‘tkazilgan edi! Sabab oddiy: anketada «yoshingizni aytishni xohlamasangiz, 99 yozing» degan kod bor edi va dasturga buni «yo‘q qiymat» deb aytish unutilgan. Dastur 99 ni haqiqiy yosh deb hisobladi. Statistik dastur aqlli, lekin <b>siz unga nimani bergan bo‘lsangiz, o‘shani hisoblaydi</b>. Bugun dasturga «to‘g‘ri gapirish»ni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"SPSS","d":"IBM SPSS Statistics — ijtimoiy fanlarda eng keng tarqalgan pullik statistik dastur. Fayl kengaytmasi — <code>.sav</code>."},
+   {"t":"PSPP","d":"GNU loyihasining bepul dasturi, SPSS’ga juda o‘xshash interfeys va sintaksisga ega; <code>.sav</code> fayllarini ochadi."},
+   {"t":"Jamovi / JASP","d":"Bepul, zamonaviy, menyu orqali ishlaydigan statistik dasturlar; natijalar tahrir paytida «jonli» yangilanadi."},
+   {"t":"Data View","d":"Ma’lumotlar oynasi: satrlar — holatlar (respondentlar), ustunlar — o‘zgaruvchilar. Excel jadvaliga o‘xshaydi."},
+   {"t":"Variable View","d":"O‘zgaruvchilar oynasi: har bir o‘zgaruvchining nomi, turi, yorlig‘i, qiymat yorliqlari, yo‘q qiymatlari va shkalasi belgilanadi."},
+   {"t":"Qiymat yorlig‘i (value label)","d":"Kodning ma’nosi: 1 = «Erkak», 2 = «Ayol». Ma’lumot kod bilan saqlanadi, chiqishda esa yorliq ko‘rinadi."},
+   {"t":"Yo‘q qiymat (missing value)","d":"Javob yo‘qligini bildiruvchi maxsus kod (masalan, 99 yoki 98 «bilmayman»). Belgilansa, hisob-kitobdan chiqariladi."},
+   {"t":"Sintaksis (syntax)","d":"Tahlil buyruqlarining matnli yozuvi: <code>FREQUENCIES VARIABLES=jins.</code> Takrorlanuvchanlikni ta’minlaydi."},
+   {"t":"Kesishma jadval (crosstab)","d":"Ikki kategorial o‘zgaruvchining birgalikdagi taqsimoti: hudud × onlayn xarid. Guruhlar farqini ko‘rsatadi."},
+   {"t":"p-qiymat (Sig.)","d":"Agar haqiqatda bog‘liqlik bo‘lmasa, kuzatilgandek yoki undan katta farq tasodifan chiqish ehtimoli. Odatda p &lt; 0,05 — «statistik ahamiyatli»."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Statistik dasturlar" data-sub="9.1-mavzu">
+  <h2>Sotsiologik ma’lumotlarni qayta ishlashga mo‘ljallangan statistik dasturiy vositalarning vazifalari va imkoniyatlari</h2>
+  <p class="lead-p">Elektron jadval — «universal pichoq»: hamma ishni qila oladi, lekin murakkab statistik tahlilga mo‘ljallanmagan. Statistik dasturlar esa aynan shu ish uchun yaratilgan: ular o‘zgaruvchilarning metama’lumotlarini saqlaydi, yuzlab testlarni bir necha bosishda bajaradi va natijani standart jadvallarda chiqaradi.</p>
+
+  <h3>Statistik dasturlarning asosiy vazifalari</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">🗂</div><h4>Ma’lumotlarni boshqarish</h4><p>Import (CSV, Excel, Google Forms eksporti), o‘zgaruvchilarni belgilash, qayta kodlash, yangi o‘zgaruvchi hisoblash, holatlarni tanlash, fayllarni birlashtirish.</p></div>
+    <div class="feature"><div class="ic">📊</div><h4>Tavsifiy statistika</h4><p>Chastotalar, foizlar, o‘rtacha, mediana, SD, kesishma jadvallar, grafiklar — bir necha bosishda.</p></div>
+    <div class="feature"><div class="ic">🔬</div><h4>Analitik statistika</h4><p>Xi-kvadrat, t-test, dispersion tahlil (ANOVA), korrelyatsiya, regressiya, omilli tahlil, shkala ishonchliligi (Kronbax alfasi).</p></div>
+  </div>
+
+  <h3>Eng ko‘p ishlatiladigan dasturlar</h3>
+  <div class="table-wrap"><div class="cap">9.1-jadval. Sotsiologik tadqiqotlar uchun statistik dasturiy vositalar</div>
+  <table><thead><tr><th>Dastur</th><th>Litsenziya</th><th>Ishlash usuli</th><th>Kuchli tomoni</th><th>Cheklovi</th></tr></thead><tbody>
+    <tr><td><b>IBM SPSS Statistics</b></td><td>pullik (obuna)</td><td>menyu + sintaksis</td><td>ijtimoiy fanlarda «standart», ko‘p darslik va qo‘llanmalar</td><td>narxi yuqori</td></tr>
+    <tr><td><b>PSPP</b></td><td>bepul (GNU GPL)</td><td>menyu + SPSS’ga o‘xshash sintaksis</td><td>SPSS o‘rniga o‘quv maqsadida, <code>.sav</code> fayllarni ochadi</td><td>murakkab usullar kamroq</td></tr>
+    <tr><td><b>Jamovi</b></td><td>bepul, ochiq kodli</td><td>menyu, natijalar jonli yangilanadi</td><td>zamonaviy, o‘rganish oson, R asosida</td><td>juda katta ma’lumotda sekinroq</td></tr>
+    <tr><td><b>JASP</b></td><td>bepul, ochiq kodli</td><td>menyu</td><td>klassik va Bayes statistikasi, chiroyli jadvallar</td><td>ma’lumotni tahrirlash imkoniyati cheklangan</td></tr>
+    <tr><td><b>R (+ RStudio)</b></td><td>bepul</td><td>kod (skript)</td><td>imkoniyatlari deyarli cheksiz, minglab paketlar, grafika</td><td>dasturlashni o‘rganish talab etiladi</td></tr>
+    <tr><td><b>Python</b> (pandas, statsmodels)</td><td>bepul</td><td>kod</td><td>katta ma’lumot, ijtimoiy tarmoq matnlari, avtomatlashtirish</td><td>dasturlash talab etiladi</td></tr>
+    <tr><td><b>Stata</b>, <b>SAS</b></td><td>pullik</td><td>buyruq + menyu</td><td>ekonometrika, katta davlat statistikasi</td><td>narx, o‘rganish murakkabligi</td></tr>
+    <tr><td><b>Excel / Google Sheets</b></td><td>keng tarqalgan</td><td>formula</td><td>kichik ma’lumot, tez hisob, diagramma</td><td>testlar va metama’lumot cheklangan</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>SPSS nomi dastlab «Statistical Package for the Social Sciences» — <b>ijtimoiy fanlar uchun statistik paket</b> degan ma’noni anglatgan. Dastur 1968-yilda Stenford universiteti tadqiqotchilari tomonidan yaratilgan va 2009-yildan IBM kompaniyasiga tegishli. Ya’ni u boshidanoq aynan sotsiologlar uchun o‘ylab topilgan.</p></div>
+
+  <h3>Qaysi dasturni tanlash kerak?</h3>
+  <p>To‘g‘ri tanlov uchta savolga bog‘liq: <b>byudjet</b>, <b>kod yozishga tayyorlik</b> va <b>vazifa turi</b>. Quyidagi «maslahatchi»ga javob bering.</p>
+  <div class="card" id="m09-pick">
+    <style>
+      #m09-pick .m09-q{margin:10px 0}
+      #m09-pick .m09-q b{display:block;margin-bottom:6px}
+      #m09-pick .m09-q button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+      #m09-pick .m09-r{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent)}
+      #m09-pick .m09-r h5{margin:0 0 4px;font-size:1.05rem}
+    </style>
+    <h4 style="margin-top:0">🧭 Dastur tanlash maslahatchisi</h4>
+    <div class="m09-q" data-k="b"><b>1. Litsenziya uchun pul to‘lash imkoni bormi?</b><button type="button" class="btn sm" data-v="0">Yo‘q, faqat bepul</button> <button type="button" class="btn sm" data-v="1">Ha (yoki tashkilotda bor)</button></div>
+    <div class="m09-q" data-k="k"><b>2. Kod (skript) yozishga tayyormisiz?</b><button type="button" class="btn sm" data-v="0">Yo‘q, menyu bilan ishlayman</button> <button type="button" class="btn sm" data-v="1">Ha, o‘rganaman</button></div>
+    <div class="m09-q" data-k="v"><b>3. Asosiy vazifa?</b><button type="button" class="btn sm" data-v="0">Anketa so‘rovi (bir necha yuz–ming respondent)</button> <button type="button" class="btn sm" data-v="1">Ijtimoiy tarmoq matnlari / juda katta ma’lumot</button> <button type="button" class="btn sm" data-v="2">Tez hisob, kichik jadval</button></div>
+    <div class="m09-r">Savollarga javob bering — tavsiya shu yerda chiqadi.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m09-pick'); if(!w) return; var st={};
+    var R={
+      a:['Jamovi yoki PSPP','Bepul, menyu orqali ishlaydi, anketa ma’lumotlari uchun barcha asosiy tahlillar bor. PSPP — SPSS’ga eng yaqin interfeys, Jamovi — zamonaviy va jonli natijalar. Bugungi amaliyot ham shu tamoyilda.'],
+      b:['IBM SPSS Statistics','Sotsiologik markazlar va universitetlarda eng ko‘p ishlatiladi; ish beruvchilar uni bilishni kutishi mumkin. Menyu + sintaksis — qulay va takrorlanuvchan.'],
+      c:['R yoki Python','Kod yozish — boshlang‘ich to‘siq, lekin katta ma’lumot, matnlar, avtomatlashtirish va bepul imkoniyatlar bo‘yicha tengsiz. Python sahifadagi <b>w-py</b> bloklarida darhol sinab ko‘riladi.'],
+      d:['Excel yoki Google Sheets','Kichik hajm va tezkor hisob uchun yetarli (7-ma’ruza). Statistik testlar kerak bo‘lsa, keyin Jamovi/PSPP’ga o‘tasiz.'],
+      e:['Python (pandas) + Jamovi','Katta ma’lumotni Python bilan tozalab, jadval ko‘rinishiga keltirasiz; keyingi standart tahlilni menyuli dasturda bajarish mumkin. Lekin uzoq muddatda kod o‘rganish baribir kerak bo‘ladi.']
+    };
+    function go(){
+      if(st.b==null||st.k==null||st.v==null) return;
+      var k;
+      if(st.v===2) k='d'; else if(st.v===1) k=(st.k===1?'c':'e'); else if(st.k===1) k='c'; else k=(st.b===1?'b':'a');
+      w.querySelector('.m09-r').innerHTML='<h5>Tavsiya: '+R[k][0]+'</h5>'+R[k][1];
+    }
+    w.querySelectorAll('.m09-q').forEach(function(q){ q.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ q.querySelectorAll('button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); st[q.getAttribute('data-k')]=+b.getAttribute('data-v'); go(); }); }); });
+  })();
+  </script>
+  <div class="w-tf" data-title="Tez tekshiruv: 9.1-mavzu"><script type="application/json">
+  [{"s":"PSPP — SPSS’ning bepul muqobili bo‘lib, <code>.sav</code> fayllarni ocha oladi.","a":true,"e":"PSPP GNU loyihasi doirasida ishlab chiqilgan va SPSS fayl formatini qo‘llab-quvvatlaydi."},
+   {"s":"Statistik dastur sotsiologning o‘rniga to‘g‘ri tahlil usulini o‘zi tanlab beradi.","a":false,"e":"Dastur faqat buyurilgan hisobni bajaradi; shkala, usul va talqin — tadqiqotchining mas’uliyati."},
+   {"s":"Sintaksis bilan ishlash tahlilni boshqa odam aynan takrorlashiga imkon beradi.","a":true,"e":"Buyruqlar matni saqlanadi — bu ilmiy takrorlanuvchanlikning asosi."},
+   {"s":"Excel’da xi-kvadrat yoki t-test umuman bajarib bo‘lmaydi.","a":false,"e":"Excel’da <code>CHISQ.TEST</code>, <code>T.TEST</code> funksiyalari va Analysis ToolPak qo‘shimchasi bor, lekin ish noqulayroq va metama’lumot (yorliqlar, shkalalar) saqlanmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Kiritish va o‘zgaruvchilar" data-sub="9.2-mavzu">
+  <h2>Ma’lumotlarni dasturga kiritish, o‘zgaruvchilarni belgilash va statistik tahlil jarayonini tashkil etish</h2>
+  <p class="lead-p">Statistik dasturda ma’lumot ikki qavatdan iborat: <b>qiymatlarning o‘zi</b> (Data View) va <b>ular haqidagi ma’lumot — metama’lumot</b> (Variable View). Ikkinchi qavat to‘g‘ri to‘ldirilmasa, birinchisidan to‘g‘ri xulosa chiqmaydi.</p>
+
+  <h3>Ishni kodlash kitobidan boshlang</h3>
+  <p><b>Kodlash kitobi (codebook)</b> — har bir savol qaysi o‘zgaruvchiga aylanishi, qanday kodlanishi va yo‘q javoblar qanday belgilanishini ko‘rsatuvchi hujjat. U anketa tayyorlanayotgan paytda tuziladi (4–5-ma’ruzalar) va tahlil davomida «xarita» vazifasini bajaradi.</p>
+  <div class="table-wrap"><div class="cap">9.2-jadval. Kodlash kitobidan parcha</div>
+  <table><thead><tr><th>Savol</th><th>O‘zgaruvchi nomi</th><th>Qiymatlar (kodlar)</th><th>Yo‘q qiymat</th><th>Shkala</th></tr></thead><tbody>
+    <tr><td>Jinsingiz?</td><td><code>jins</code></td><td>1 = Erkak, 2 = Ayol</td><td>—</td><td>Nominal</td></tr>
+    <tr><td>Yoshingiz?</td><td><code>yosh</code></td><td>to‘liq yillar</td><td>99 = aytishni xohlamadi</td><td>Scale (miqdoriy)</td></tr>
+    <tr><td>Ma’lumotingiz?</td><td><code>malumot</code></td><td>1 = o‘rta, 2 = o‘rta maxsus, 3 = oliy</td><td>9 = javob yo‘q</td><td>Ordinal</td></tr>
+    <tr><td>Hayotingizdan qoniqasizmi?</td><td><code>qoniqish</code></td><td>1 = umuman yo‘q … 5 = to‘liq</td><td>8 = bilmayman, 9 = javob yo‘q</td><td>Ordinal</td></tr>
+  </tbody></table></div>
+
+  <h3>O‘zgaruvchi xossalari (Variable View ustunlari)</h3>
+  <div class="table-wrap"><div class="cap">9.3-jadval. SPSS/PSPP’da o‘zgaruvchi xossalari</div>
+  <table><thead><tr><th>Xossa</th><th>Ma’nosi</th><th>Qoida / misol</th></tr></thead><tbody>
+    <tr><td><b>Name</b></td><td>qisqa nom</td><td>harf bilan boshlanadi, bo‘sh joysiz: <code>q5_qoniqish</code></td></tr>
+    <tr><td><b>Type</b></td><td>turi</td><td>Numeric (son), String (matn), Date (sana). Kategoriyalarni ham son kod bilan saqlash qulay</td></tr>
+    <tr><td><b>Label</b></td><td>to‘liq nom</td><td>«Hayotdan qoniqish darajasi» — chiqish jadvallarida shu ko‘rinadi</td></tr>
+    <tr><td><b>Values</b></td><td>qiymat yorliqlari</td><td>1 = «Erkak», 2 = «Ayol»</td></tr>
+    <tr><td><b>Missing</b></td><td>yo‘q qiymatlar</td><td>98, 99 — hisob-kitobdan chiqariladi</td></tr>
+    <tr><td><b>Measure</b></td><td>o‘lchov shkalasi</td><td>Nominal / Ordinal / Scale — dastur qaysi tahlilni taklif qilishini belgilaydi</td></tr>
+  </tbody></table></div>
+
+  <p>Quyida PSPP/SPSS uslubidagi mini-dastur. <b>1-qadam:</b> Variable View’da har bir o‘zgaruvchi uchun to‘g‘ri <b>Measure</b> ni tanlang va «Tekshirish» ni bosing. <b>2-qadam:</b> <code>daromad</code> uchun yo‘q qiymat 99 ni belgilang va «Analyze ▸ Descriptives» natijasi qanday o‘zgarishini kuzating. <b>3-qadam:</b> Data View’da «Value Labels» tugmasini bosib, kodlar yorliqqa aylanishini ko‘ring.</p>
+
+  <div class="card" id="m09-app">
+    <style>
+      #m09-app .m09-win{border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:var(--surface)}
+      #m09-app .m09-tb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;background:#C8102E;color:#fff;font-weight:700;font-size:.9rem}
+      #m09-app .m09-tb .sp{flex:1}
+      #m09-app .m09-tb button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:4px 10px;font:600 .82rem var(--f-body);cursor:pointer}
+      #m09-app .m09-tb button.on{background:#fff;color:#C8102E}
+      #m09-app .m09-body{overflow-x:auto;padding:0}
+      #m09-app table{border-collapse:collapse;width:100%;font:.84rem var(--f-mono)}
+      #m09-app th,#m09-app td{border:1px solid var(--line);padding:5px 7px;text-align:left;white-space:nowrap}
+      #m09-app th{background:var(--surface-2);font-weight:600}
+      #m09-app td.n{text-align:right}
+      #m09-app select,#m09-app input{font:.82rem var(--f-mono);padding:3px 5px;border:1px solid var(--line-2);border-radius:6px;background:var(--bg);color:var(--text)}
+      #m09-app td.ok{background:rgba(5,150,105,.12)}
+      #m09-app td.no{background:rgba(220,38,38,.12)}
+      #m09-app .m09-tabs{display:flex;border-top:1px solid var(--line)}
+      #m09-app .m09-tabs button{flex:1;padding:7px;border:0;background:var(--surface-2);color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+      #m09-app .m09-tabs button.on{background:var(--surface);color:var(--text);box-shadow:inset 0 3px 0 #C8102E}
+      #m09-app .m09-out{margin-top:12px;padding:12px;border-radius:12px;border:1px dashed var(--line-2);background:var(--surface)}
+      #m09-app .m09-out h5{margin:0 0 6px;font-size:.95rem}
+      #m09-app .m09-msg{margin-top:8px;font-size:.92rem}
+      #m09-app td.miss{color:var(--bad);font-weight:700}
+    </style>
+    <h4 style="margin-top:0">🧪 Mini-PSPP: «Mahalla aholisining turmush darajasi» (8 respondent)</h4>
+    <div class="m09-win">
+      <div class="m09-tb"><span>📁 mahalla.sav</span><span class="sp"></span><button type="button" class="m09-vl">🏷 Value Labels</button><button type="button" class="m09-chk">✔ Measure’ni tekshirish</button><button type="button" class="m09-an">Analyze ▸ Descriptives (daromad)</button></div>
+      <div class="m09-body"></div>
+      <div class="m09-tabs"><button type="button" class="m09-dv">Data View</button><button type="button" class="m09-vv on">Variable View</button></div>
+    </div>
+    <div class="m09-msg"></div>
+    <div class="m09-out"><h5>Output (natijalar oynasi)</h5><div class="m09-res" style="color:var(--muted)">Hali tahlil bajarilmadi.</div></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m09-app'); if(!w) return;
+    var VARS=[
+      {n:'id',l:'Respondent raqami',v:null,ok:'Nominal',m:''},
+      {n:'jins',l:'Jinsi',v:{1:'Erkak',2:'Ayol'},ok:'Nominal',m:''},
+      {n:'yosh',l:'Yoshi',v:null,ok:'Scale',m:''},
+      {n:'hudud',l:'Yashash joyi',v:{1:'Shahar',2:'Qishloq'},ok:'Nominal',m:''},
+      {n:'malumot',l:'Ma’lumoti',v:{1:'O‘rta',2:'O‘rta maxsus',3:'Oliy'},ok:'Ordinal',m:''},
+      {n:'qoniqish',l:'Turmushdan qoniqish',v:{1:'Umuman yo‘q',2:'Qisman yo‘q',3:'O‘rtacha',4:'Qisman ha',5:'To‘liq'},ok:'Ordinal',m:''},
+      {n:'daromad',l:'Oylik daromad, mln so‘m',v:{99:'Javob bermadi'},ok:'Scale',m:''}];
+    var D=[[1,2,19,1,2,4,3.5],[2,1,24,2,3,5,6],[3,2,31,1,3,3,99],[4,1,22,1,2,4,4.2],[5,2,45,2,1,2,2.8],[6,1,28,1,3,5,99],[7,2,36,2,2,3,5.1],[8,1,19,1,1,4,2.4]];
+    var meas=VARS.map(function(){return 'Scale';}), view='vv', lab=false, checked=false;
+    var body=w.querySelector('.m09-body'), msg=w.querySelector('.m09-msg');
+    function vals(v){ if(!v.v) return 'None'; return Object.keys(v.v).map(function(k){return k+' = '+v.v[k];}).join(', '); }
+    function draw(){
+      var h;
+      if(view==='vv'){
+        h='<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Values</th><th>Missing</th><th>Measure</th></tr></thead><tbody>';
+        VARS.forEach(function(v,i){
+          var cls=checked?(meas[i]===v.ok?'ok':'no'):'';
+          h+='<tr><td>'+(i+1)+'</td><td>'+v.n+'</td><td>Numeric</td><td>'+v.l+'</td><td style="max-width:260px;white-space:normal">'+vals(v)+'</td><td>'+(v.n==='daromad'?'<input class="m09-mis" size="5" placeholder="None" value="'+v.m+'" aria-label="daromad uchun yo‘q qiymat">':'None')+'</td>'+
+            '<td class="'+cls+'"><select data-i="'+i+'" aria-label="'+v.n+' shkalasi">'+['Nominal','Ordinal','Scale'].map(function(o){return '<option'+(meas[i]===o?' selected':'')+'>'+o+'</option>';}).join('')+'</select></td></tr>';
+        });
+        h+='</tbody></table>';
+      } else {
+        h='<table><thead><tr>'+VARS.map(function(v){return '<th>'+v.n+'</th>';}).join('')+'</tr></thead><tbody>';
+        D.forEach(function(r){ h+='<tr>'+r.map(function(x,j){var v=VARS[j],t=x,miss=(v.n==='daromad'&&String(x)===String(VARS[6].m));if(lab&&v.v&&v.v[x])t=v.v[x];return '<td class="'+(typeof t==='number'?'n ':'')+(miss?'miss':'')+'">'+t+'</td>';}).join('')+'</tr>'; });
+        h+='</tbody></table>';
+      }
+      body.innerHTML=h;
+      body.querySelectorAll('select').forEach(function(s){ s.addEventListener('change',function(){ meas[+s.getAttribute('data-i')]=s.value; checked=false; draw(); }); });
+      var mi=body.querySelector('.m09-mis'); if(mi) mi.addEventListener('change',function(){ VARS[6].m=mi.value.trim(); msg.innerHTML=VARS[6].m?'✅ <b>daromad</b> uchun yo‘q qiymat: '+VARS[6].m+'. Endi Descriptives’ni qayta bajaring.':'Yo‘q qiymat olib tashlandi.'; });
+      w.querySelector('.m09-dv').classList.toggle('on',view==='dv'); w.querySelector('.m09-vv').classList.toggle('on',view==='vv');
+      w.querySelector('.m09-vl').classList.toggle('on',lab);
+    }
+    w.querySelector('.m09-dv').onclick=function(){view='dv';draw();};
+    w.querySelector('.m09-vv').onclick=function(){view='vv';draw();};
+    w.querySelector('.m09-vl').onclick=function(){lab=!lab; if(view!=='dv'){view='dv';} draw(); msg.innerHTML=lab?'🏷 Qiymat yorliqlari yoqildi: ma’lumot o‘zgarmadi (hamon 1, 2…), faqat ko‘rinishi o‘zgardi.':'Kodlar ko‘rsatilmoqda.';};
+    w.querySelector('.m09-chk').onclick=function(){ checked=true; view='vv'; draw(); var n=0; VARS.forEach(function(v,i){ if(meas[i]===v.ok) n++; });
+      var hint={id:'id — identifikator: uning o‘rtachasi ma’nosiz, shuning uchun Nominal.',malumot:'ma’lumot darajalari tartiblangan → Ordinal.',qoniqish:'1–5 baholar tartiblangan → Ordinal.',jins:'jins — nomlar, tartib yo‘q → Nominal.',hudud:'shahar/qishloq — Nominal.',yosh:'yosh — miqdoriy, tabiiy nol bor → Scale.',daromad:'daromad — Scale.'};
+      var bad=VARS.filter(function(v,i){return meas[i]!==v.ok;}).map(function(v){return hint[v.n];});
+      msg.innerHTML=(n===VARS.length?'🎉 Barcha 7 ta shkala to‘g‘ri!':'To‘g‘ri: <b>'+n+' / '+VARS.length+'</b>. Maslahat: '+bad.join(' '));
+      if(window.KG&&window.KG.setScore) window.KG.setScore('m09-app',n,VARS.length,'Mini-PSPP: o‘lchov shkalalari'); };
+    w.querySelector('.m09-an').onclick=function(){
+      var mv=VARS[6].m, xs=D.map(function(r){return r[6];}).filter(function(x){return String(x)!==String(mv);});
+      var n=xs.length, s=0; xs.forEach(function(x){s+=x;}); var mu=s/n, q=0; xs.forEach(function(x){q+=(x-mu)*(x-mu);}); var sd=Math.sqrt(q/(n-1));
+      var res='<table><thead><tr><th>Descriptive Statistics</th><th>N</th><th>Minimum</th><th>Maximum</th><th>Mean</th><th>Std. Deviation</th></tr></thead><tbody><tr><td>Oylik daromad, mln so‘m</td><td class="n">'+n+'</td><td class="n">'+Math.min.apply(null,xs).toFixed(2)+'</td><td class="n">'+Math.max.apply(null,xs).toFixed(2)+'</td><td class="n">'+mu.toFixed(2)+'</td><td class="n">'+sd.toFixed(2)+'</td></tr><tr><td>Valid N (listwise)</td><td class="n">'+n+'</td><td></td><td></td><td></td><td></td></tr></tbody></table>';
+      res+='<p style="margin:.6em 0 0;font-size:.9rem">'+(n===8?'⚠ O‘rtacha daromad <b>'+mu.toFixed(2)+' mln</b>, maksimum <b>99</b>! Ikki respondentning «javob bermadi» kodi haqiqiy daromad sifatida hisoblandi. Variable View’da Missing = 99 deb belgilang.':'✅ Endi N = 6: «javob bermadi» kodlari chiqarildi, o‘rtacha daromad <b>'+mu.toFixed(2)+' mln so‘m</b> — real manzara.')+'</p>';
+      w.querySelector('.m09-res').innerHTML=res;
+      if(n===6&&window.KG&&window.KG.toast) window.KG.toast('Yo‘q qiymat to‘g‘ri belgilandi!');
+    };
+    draw();
+  })();
+  </script>
+
+  <h3>Ma’lumotni kiritish yoki import qilish</h3>
+  <div class="table-wrap"><div class="cap">9.4-jadval. Ma’lumotni statistik dasturga olib kirish usullari</div>
+  <table><thead><tr><th>Manba</th><th>Usul</th><th>Nimaga e’tibor berish kerak</th></tr></thead><tbody>
+    <tr><td>Qog‘oz anketalar</td><td>Data View’ga qo‘lda kiritish</td><td>ikki kishi kiritib solishtirish (ikki marta kiritish), kodlash kitobiga qat’iy amal qilish</td></tr>
+    <tr><td>Google Forms (3-amaliyot)</td><td>CSV/XLSX eksport → File ▸ Import Data</td><td>savol matnlari ustun nomiga aylanadi — qisqa nomlar bering; matnli javoblarni kodlang</td></tr>
+    <tr><td>Excel jadvali</td><td>File ▸ Import Data ▸ Excel</td><td>birinchi qator — o‘zgaruvchi nomlari; birlashtirilgan kataklar, bo‘sh sarlavhalar bo‘lmasin</td></tr>
+    <tr><td>Boshqa dastur fayli</td><td><code>.sav</code>, <code>.dta</code>, <code>.csv</code> ochish</td><td>kodirovka (UTF-8) — o‘zbek harflari «buzilmasligi» uchun</td></tr>
+  </tbody></table></div>
+
+  <h3>Tahlil jarayonini tashkil etish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Kodlash kitobi va bo‘sh fayl</div><p>O‘zgaruvchilarni Variable View’da oldindan yaratib, yorliq va shkalalarni belgilang.</p></li>
+    <li><div class="st-title">Kiritish / import</div><p>Ma’lumotni kiriting yoki import qiling; asl faylni o‘zgartirmasdan saqlang (<code>xom_2026.sav</code>).</p></li>
+    <li><div class="st-title">Tozalash</div><p>Har bir o‘zgaruvchi bo‘yicha Frequencies: mumkin bo‘lmagan qiymatlar (yosh 190), noto‘g‘ri kodlar (qoniqish 7) bormi? Yo‘q qiymatlarni belgilang.</p></li>
+    <li><div class="st-title">Qayta kodlash va hisoblash</div><p>Transform ▸ Recode (yosh → yosh guruhi), Transform ▸ Compute (indeks, yig‘indi ball).</p></li>
+    <li><div class="st-title">Tahlil</div><p>Analyze ▸ Descriptive Statistics (Frequencies, Descriptives, Crosstabs), Compare Means, Correlate…</p></li>
+    <li><div class="st-title">Sintaksis va hujjatlashtirish</div><p>Har bir menyu oynasida «Paste» tugmasi buyruqni sintaksis oynasiga yozadi — uni saqlang. Natijalar (Output) faylini ham saqlang.</p></li>
+  </ol>
+  <pre class="code"><span class="code-cap">SPSS / PSPP sintaksisi</span><span class="tc">* Yo‘q qiymatlar va yorliqlar.</span>
+<span class="tk">MISSING VALUES</span> yosh daromad (<span class="tn">99</span>).
+<span class="tk">VALUE LABELS</span> jins <span class="tn">1</span> <span class="ts">'Erkak'</span> <span class="tn">2</span> <span class="ts">'Ayol'</span>.
+<span class="tc">* Yosh guruhlari.</span>
+<span class="tk">RECODE</span> yosh (<span class="tn">14</span> thru <span class="tn">30</span>=<span class="tn">1</span>) (<span class="tn">31</span> thru <span class="tn">59</span>=<span class="tn">2</span>) (<span class="tn">60</span> thru <span class="tb">HI</span>=<span class="tn">3</span>) <span class="tk">INTO</span> yosh_guruh.
+<span class="tc">* Tavsifiy tahlil.</span>
+<span class="tk">FREQUENCIES</span> VARIABLES=jins hudud qoniqish.
+<span class="tk">DESCRIPTIVES</span> VARIABLES=yosh daromad /STATISTICS=MEAN STDDEV MIN MAX.
+<span class="tk">CROSSTABS</span> /TABLES=hudud <span class="tk">BY</span> qoniqish /CELLS=COUNT ROW /STATISTICS=CHISQ.</pre>
+
+  <h3>Python — bepul «statistik laboratoriya»</h3>
+  <p>Statistik dastur o‘rnatilmagan bo‘lsa ham, xuddi shu hisoblarni Python’da bajarish mumkin. Quyidagi kod CSV ko‘rinishidagi ma’lumotni o‘qiydi, 99 ni yo‘q qiymat sifatida chiqaradi, chastotalar va tavsifiy statistikani hisoblaydi. ▶ tugmasini bosing (birinchi marta Python yuklanishi bir necha soniya oladi), keyin <code>MISSING</code> qiymatini <code>None</code> ga o‘zgartirib natijani solishtiring.</p>
+  <div class="w-py" data-title="Python’da «Frequencies» va «Descriptives»" data-rows="22">
+  <script type="text/plain" class="kod">
+import csv, io, statistics
+from collections import Counter
+
+ma_lumot = """id,jins,yosh,hudud,qoniqish,daromad
+1,2,19,1,4,3.5
+2,1,24,2,5,6
+3,2,31,1,3,99
+4,1,22,1,4,4.2
+5,2,45,2,2,2.8
+6,1,28,1,5,99
+7,2,36,2,3,5.1
+8,1,19,1,4,2.4"""
+
+JINS = {"1": "Erkak", "2": "Ayol"}      # qiymat yorliqlari
+MISSING = 99                            # yo‘q qiymat kodi
+
+qatorlar = list(csv.DictReader(io.StringIO(ma_lumot)))
+
+print("FREQUENCIES: jins")
+f = Counter(JINS[q["jins"]] for q in qatorlar)
+for nom, son in f.most_common():
+    print(f"  {nom:6} {son:3} {son / len(qatorlar) * 100:6.1f}%")
+
+daromad = [float(q["daromad"]) for q in qatorlar if float(q["daromad"]) != MISSING]
+print("\nDESCRIPTIVES: daromad")
+print(f"  N = {len(daromad)}, min = {min(daromad)}, max = {max(daromad)}")
+print(f"  o‘rtacha = {statistics.mean(daromad):.2f}, mediana = {statistics.median(daromad):.2f}")
+print(f"  SD = {statistics.stdev(daromad):.2f}")
+  </script></div>
+  <div class="callout tip"><span class="ct">Professional usul</span><p>Haqiqiy loyihalarda Python’da <code>pandas</code> kutubxonasi ishlatiladi: <code>df = pd.read_csv("anketa.csv", na_values=[99])</code>, <code>df["jins"].value_counts(normalize=True)</code>, <code>pd.crosstab(df.hudud, df.qoniqish)</code> — SPSS’dagi Frequencies va Crosstabs’ning bir qatorli muqobillari. Bu haqda 9-amaliyotda.</p></div>
+</section>
+
+<section class="sec" data-toc="Natijalarni talqin qilish" data-sub="9.3-mavzu">
+  <h2>Statistik dasturlar yordamida olingan natijalarni talqin qilish va tadqiqot xulosalarini shakllantirish</h2>
+  <p class="lead-p">Statistik dastur natijani <b>Output</b> oynasida standart jadvallar ko‘rinishida beradi. Ularda o‘nlab son bor, lekin xulosa uchun faqat bir nechtasi kerak. Muhimi — qaysi son nima deyayotganini bilish.</p>
+
+  <h3>Chastotalar jadvali (Frequencies)</h3>
+  <div class="table-wrap"><div class="cap">9.5-jadval. «Asosiy yangilik manbai» — dastur chiqishi (n = 200)</div>
+  <table><thead><tr><th></th><th>Frequency</th><th>Percent</th><th>Valid Percent</th><th>Cumulative Percent</th></tr></thead><tbody>
+    <tr><td>Telegram</td><td>96</td><td>48,0</td><td>50,5</td><td>50,5</td></tr>
+    <tr><td>Instagram</td><td>44</td><td>22,0</td><td>23,2</td><td>73,7</td></tr>
+    <tr><td>Televizor</td><td>32</td><td>16,0</td><td>16,8</td><td>90,5</td></tr>
+    <tr><td>Boshqa</td><td>18</td><td>9,0</td><td>9,5</td><td>100,0</td></tr>
+    <tr><td>Total (valid)</td><td>190</td><td>95,0</td><td>100,0</td><td></td></tr>
+    <tr><td>Missing (99)</td><td>10</td><td>5,0</td><td></td><td></td></tr>
+    <tr><td><b>Total</b></td><td><b>200</b></td><td><b>100,0</b></td><td></td><td></td></tr>
+  </tbody></table></div>
+  <p><b>Qanday o‘qiladi:</b> hisobotda odatda <b>Valid Percent</b> keltiriladi: «Javob berganlarning yarmi (50,5%) yangiliklarni asosan Telegram’dan oladi». Javobsizlar ulushi (5%) alohida aytiladi. Cumulative Percent bu yerda nominal savol bo‘lgani uchun ishlatilmaydi.</p>
+
+  <h3>Kesishma jadval va xi-kvadrat testi</h3>
+  <p>«Shahar va qishloq yoshlari onlayn xarid qilish bo‘yicha farq qiladimi?» — bu savolga kesishma jadval (Crosstabs) javob beradi. Quyidagi chiqishdagi kataklarni bosing — har biri nimani anglatishi pastda tushuntiriladi.</p>
+
+  <div class="card" id="m09-out">
+    <style>
+      #m09-out table{border-collapse:collapse;width:100%;font:.85rem var(--f-mono);margin-bottom:10px}
+      #m09-out th,#m09-out td{border:1px solid var(--line);padding:6px 8px;text-align:right}
+      #m09-out th:first-child,#m09-out td:first-child{text-align:left}
+      #m09-out th{background:var(--surface-2)}
+      #m09-out td.c{cursor:pointer;transition:background .15s}
+      #m09-out td.c:hover{background:rgba(37,99,235,.10)}
+      #m09-out td.c.on{background:rgba(251,191,36,.35);font-weight:700}
+      #m09-out .m09-cap{font:700 .88rem var(--f-body);margin:4px 0}
+      #m09-out .m09-ex{padding:12px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent-2);min-height:3em}
+      #m09-out .m09-cnt{font-size:.85rem;color:var(--muted);margin-top:6px}
+    </style>
+    <div class="m09-cap">hudud * onlayn_xarid Crosstabulation</div>
+    <table>
+      <thead><tr><th></th><th></th><th>Ha</th><th>Yo‘q</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="2">Shahar</td><td>Count</td><td class="c" data-k="c1">78</td><td class="c" data-k="c2">42</td><td class="c" data-k="t1">120</td></tr>
+        <tr><td>% within hudud</td><td class="c" data-k="p1">65,0%</td><td>35,0%</td><td>100,0%</td></tr>
+        <tr><td rowspan="2">Qishloq</td><td>Count</td><td class="c" data-k="c3">38</td><td>42</td><td>80</td></tr>
+        <tr><td>% within hudud</td><td class="c" data-k="p2">47,5%</td><td>52,5%</td><td>100,0%</td></tr>
+        <tr><td rowspan="2">Total</td><td>Count</td><td>116</td><td>84</td><td class="c" data-k="n">200</td></tr>
+        <tr><td>% within hudud</td><td class="c" data-k="p3">58,0%</td><td>42,0%</td><td>100,0%</td></tr>
+      </tbody>
+    </table>
+    <div class="m09-cap">Chi-Square Tests</div>
+    <table>
+      <thead><tr><th></th><th>Value</th><th>df</th><th>Asymp. Sig. (2-sided)</th></tr></thead>
+      <tbody><tr><td>Pearson Chi-Square</td><td class="c" data-k="chi">6,034</td><td class="c" data-k="df">1</td><td class="c" data-k="p">,014</td></tr><tr><td>N of Valid Cases</td><td>200</td><td></td><td></td></tr></tbody>
+    </table>
+    <div class="m09-cap">Symmetric Measures</div>
+    <table>
+      <thead><tr><th></th><th>Value</th><th>Approx. Sig.</th></tr></thead>
+      <tbody><tr><td>Cramer’s V</td><td class="c" data-k="v">,174</td><td>,014</td></tr></tbody>
+    </table>
+    <div class="m09-ex">Kataklardan birini bosing.</div>
+    <div class="m09-cnt"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m09-out'); if(!w) return;
+    var X={
+      c1:'<b>Count = 78</b> — shaharda yashovchi va onlayn xarid qiladigan respondentlar soni (mutlaq ko‘rsatkich). Guruhlar hajmi har xil (120 va 80), shuning uchun sonlarni emas, foizlarni solishtiramiz.',
+      c2:'<b>42</b> — shaharliklardan onlayn xarid qilmaydiganlar.',
+      t1:'<b>120</b> — shahar guruhining jami (satr yig‘indisi). Satr foizlari shu songa nisbatan hisoblanadi.',
+      c3:'<b>38</b> — qishloqda yashab, onlayn xarid qiladiganlar.',
+      p1:'<b>65,0%</b> — <i>% within hudud</i>: shaharliklarning 65 foizi onlayn xarid qiladi (78 / 120). Mustaqil o‘zgaruvchi (hudud) satrda bo‘lgani uchun satr foizlari solishtiriladi.',
+      p2:'<b>47,5%</b> — qishloq yoshlarining 47,5 foizi onlayn xarid qiladi. Farq: 65,0 − 47,5 = <b>17,5 foiz punkti</b>. Bu farq tasodifmi? — xi-kvadrat testi javob beradi.',
+      p3:'<b>58,0%</b> — butun tanlanma bo‘yicha onlayn xarid qiluvchilar ulushi.',
+      n:'<b>N = 200</b> — tahlilga kirgan barcha holatlar. Hisobotda albatta keltiriladi.',
+      chi:'<b>χ² = 6,034</b> — kuzatilgan sonlar «agar bog‘liqlik bo‘lmaganda kutiladigan» sonlardan qanchalik farq qilishini ko‘rsatadi. Kutilgan son, masalan, shahar×Ha uchun: 120 × 116 / 200 = 69,6; kuzatilgani 78.',
+      df:'<b>df = 1</b> — erkinlik darajasi: (satrlar − 1) × (ustunlar − 1) = (2 − 1) × (2 − 1) = 1.',
+      p:'<b>p = 0,014</b> (dasturlar boshidagi nolni yozmaydi: ,014). Agar haqiqatda hudud va onlayn xarid o‘zaro bog‘liq bo‘lmaganida, bunday farq tasodifan chiqish ehtimoli 1,4%. p &lt; 0,05 bo‘lgani uchun bog‘liqlik <b>statistik ahamiyatli</b>. Lekin p — «farq qanchalik katta» yoki «nima sabab» degan savollarga javob bermaydi.',
+      v:'<b>Kramer V = 0,174</b> — bog‘liqlik <b>kuchi</b> (0 — yo‘q, 1 — to‘liq). 0,1–0,3 oralig‘idagi qiymat odatda <b>kuchsiz</b> bog‘liqlik deb talqin qilinadi. Xulosa: farq tasodif emas, lekin hudud onlayn xaridni tushuntiruvchi asosiy omil ham emas.'
+    };
+    var seen={};
+    w.querySelectorAll('td.c').forEach(function(td){ td.addEventListener('click',function(){
+      w.querySelectorAll('td.c').forEach(function(x){x.classList.remove('on');}); td.classList.add('on');
+      var k=td.getAttribute('data-k'); w.querySelector('.m09-ex').innerHTML=X[k]; seen[k]=1;
+      var n=Object.keys(seen).length, t=Object.keys(X).length;
+      w.querySelector('.m09-cnt').textContent='O‘rganilgan kataklar: '+n+' / '+t+(n===t?' — butun chiqishni o‘qiy olasiz! 🎉':'');
+    }); });
+  })();
+  </script>
+
+  <h3>Natijadan xulosaga: shablon</h3>
+  <p>Dastur chiqishini hisobot matniga aylantirishda quyidagi tartibga amal qiling: <b>(1) savol → (2) asosiy foizlar/o‘rtachalar → (3) test natijasi → (4) kuchi → (5) sotsiologik ma’no va cheklovlar</b>.</p>
+  <div class="callout def"><span class="ct">Namuna xulosa</span><p>«Shaharda yashovchi respondentlarning 65,0 foizi, qishloqda yashovchilarning esa 47,5 foizi onlayn xarid qilishini bildirgan (n = 200). Farq statistik ahamiyatli: χ²(1, N = 200) = 6,03; p = 0,014, biroq bog‘liqlik kuchsiz (Kramer V = 0,17). Bu shahar va qishloq o‘rtasidagi raqamli infratuzilma va yetkazib berish xizmatlari darajasidagi tafovut bilan izohlanishi mumkin; sababni aniqlash uchun daromad va internet sifati kabi omillarni ham hisobga olish lozim.»</p></div>
+  <div class="table-wrap"><div class="cap">9.6-jadval. Boshqa ko‘p uchraydigan chiqishlar va ularning asosiy ko‘rsatkichlari</div>
+  <table><thead><tr><th>Tahlil</th><th>Qachon</th><th>Nimaga qarash kerak</th></tr></thead><tbody>
+    <tr><td>Descriptives</td><td>miqdoriy o‘zgaruvchi tavsifi</td><td>N, Mean, Std. Deviation, Min, Max</td></tr>
+    <tr><td>Independent-Samples T Test</td><td>ikki guruh o‘rtachasini solishtirish (erkak/ayol daromadi)</td><td>guruh o‘rtachalari, Sig. (2-tailed)</td></tr>
+    <tr><td>One-Way ANOVA</td><td>uch va undan ko‘p guruh o‘rtachasi (ma’lumot darajasi bo‘yicha daromad)</td><td>F, Sig.</td></tr>
+    <tr><td>Correlations</td><td>ikki miqdoriy o‘zgaruvchi bog‘liqligi (yosh va ijtimoiy tarmoq soati)</td><td>Pearson r (−1…+1), Sig., N</td></tr>
+    <tr><td>Reliability (Cronbach’s α)</td><td>bir nechta savoldan iborat shkalaning ichki izchilligi</td><td>α ≥ 0,7 — odatda qoniqarli</td></tr>
+  </tbody></table></div>
+
+  <div class="w-quiz" data-title="Chiqishni o‘qish"><script type="application/json">
+  [{"q":"Ikki guruh o‘rtacha qoniqishi solishtirildi: Sig. (2-tailed) = 0,38. To‘g‘ri xulosa?","o":["Farq statistik ahamiyatli emas — tasodif bo‘lishi mumkin","Farq juda katta","Guruhlar 38% farq qiladi","Bog‘liqlik kuchli"],"a":0,"e":"p = 0,38 &gt; 0,05 — farqni tasodifdan ajratib bo‘lmaydi."},
+   {"q":"Yosh va ijtimoiy tarmoqdagi soat o‘rtasida Pearson r = −0,42, p &lt; 0,001. Ma’nosi?","o":["Yosh oshgan sari ijtimoiy tarmoqdagi vaqt kamayish tendensiyasi bor (o‘rtacha kuchli bog‘liqlik)","Yosh ijtimoiy tarmoq vaqtini kamaytirishi isbotlandi","Bog‘liqlik yo‘q","42% respondent yosh"],"a":0,"e":"Manfiy r — teskari yo‘nalish; |r| ≈ 0,4 — o‘rtacha kuch; sababiyat isbotlanmagan."},
+   {"q":"Kesishma jadvalda hudud satrlarda, javob ustunlarda. Guruhlarni solishtirish uchun qaysi foizlar olinadi?","o":["% within hudud (satr foizlari)","Ustun foizlari","Umumiy foizlar","Count"],"a":0,"e":"Mustaqil o‘zgaruvchi bo‘yicha foizlanadi: har bir hudud ichida javoblar taqsimoti."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Yo‘q qiymat (99) belgilanmagan</td><td>o‘rtacha yosh 31 ga «sakraydi»</td><td>Variable View ▸ Missing</td></tr>
+    <tr><td>Kategoriyalar matn (String) sifatida kiritilgan: «ayol», «Ayol», «AYOL»</td><td>dastur ularni 3 xil guruh deb biladi</td><td>son kod + qiymat yorlig‘i</td></tr>
+    <tr><td>Barcha o‘zgaruvchilar Scale qoldirilgan</td><td>jins va hudud uchun «o‘rtacha» chiqariladi, mos testlar taklif qilinmaydi</td><td>Measure’ni to‘g‘ri belgilash</td></tr>
+    <tr><td>Asl faylni ustidan qayta kodlash</td><td>xom ma’lumot yo‘qoladi</td><td>RECODE … INTO yangi o‘zgaruvchi</td></tr>
+    <tr><td>p &lt; 0,05 ni «kuchli bog‘liqlik» deb talqin qilish</td><td>katta tanlanmada juda kuchsiz farq ham «ahamiyatli» chiqadi</td><td>bog‘liqlik kuchini (V, r) ham keltirish</td></tr>
+    <tr><td>Chiqishdan son ko‘chirishda kontekstni tashlab yuborish</td><td>«48%» — foizmi, valid foizmi?</td><td>N va qaysi foiz ekanini yozish</td></tr>
+  </tbody></table></div>
+  <div class="w-trials" data-title="Bashorat qiling: dastur nima qiladi?" data-desc="Mini-PSPP’da yoki fikran sinab ko‘ring: avval natijani taxmin qiling, keyin izohni oching."><script type="application/json">
+  [{"t":"Yorliq va ma’lumot","task":"<p>Mini-PSPP’da «Value Labels» ni yoqing. Data View’dagi <code>jins</code> ustunida endi «Ayol», «Erkak» ko‘rinadi.</p>","predict":{"q":"Fayldagi qiymatlar o‘zgardimi?","o":["Ha, endi matn saqlanadi","Yo‘q, hamon 1 va 2 saqlanadi, faqat ko‘rinishi o‘zgardi","Faqat birinchi qator o‘zgardi","Fayl buzildi"],"a":1},"result":"Qiymatlar o‘zgarmadi","why":"Qiymat yorlig‘i — metama’lumot: kod va uning ma’nosi alohida saqlanadi.","more":"Shuning uchun tahlil tez va xatosiz: «ayol/Ayol» kabi yozuv farqlari bo‘lmaydi."},
+   {"t":"Missing belgilangach","task":"<p>Mini-PSPP’da <code>daromad</code> uchun Missing = 99 deb yozing va Descriptives’ni bajaring.</p>","predict":{"q":"N qanday o‘zgaradi?","o":["8 qoladi","6 bo‘ladi","0 bo‘ladi","10 bo‘ladi"],"a":1},"result":"N = 6, o‘rtacha 4,00 mln","why":"99 kodli ikki holat hisobdan chiqarildi; o‘rtacha 27,75 dan 4,00 ga tushdi.","more":"Bu — «listwise» chiqarish: shu o‘zgaruvchida qiymati yo‘q holatlar tahlilga kirmaydi."},
+   {"t":"Katta tanlanma","task":"<p>10 000 respondentli so‘rovda erkak va ayollarning o‘rtacha qoniqishi 3,52 va 3,49; t-test p = 0,03.</p>","predict":{"q":"Bu farq jamiyat uchun muhimmi?","o":["Ha, p &lt; 0,05 — demak, muhim","Statistik ahamiyatli, lekin amaliy jihatdan juda kichik","Test xato","Ayollar baxtsizroq"],"a":1},"result":"Statistik ahamiyatli, amaliy ahamiyati kichik","why":"Katta n da 0,03 ballik farq ham «tasodif emas» bo‘ladi, lekin u sotsiologik jihatdan sezilarsiz.","more":"Shuning uchun har doim farq hajmini (effekt o‘lchamini) ham baholang."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Statistik dasturlar: SPSS (pullik), PSPP, Jamovi, JASP (bepul, menyu), R va Python (bepul, kod).</li>
+    <li>Ikki oyna: Data View (qiymatlar) va Variable View (Name, Type, Label, Values, Missing, Measure).</li>
+    <li>Kategoriyalar — son kod + qiymat yorlig‘i; javobsizlik — Missing (98, 99).</li>
+    <li>Jarayon: kodlash kitobi → kiritish/import → tozalash → qayta kodlash → tahlil → sintaksis saqlash.</li>
+    <li>Kesishma jadvalda mustaqil o‘zgaruvchi bo‘yicha foizlang; χ² — tasodifmi?, Kramer V — qanchalik kuchli?</li>
+    <li>p &lt; 0,05 — statistik ahamiyatli, lekin «kuchli» yoki «sabab» degani emas.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">🏛</span><b>Ijtimoiy tadqiqot markazlari</b>Respublika miqyosidagi jamoatchilik fikri so‘rovlari minglab respondent bilan o‘tkaziladi — bunday hajmni statistik dasturlarsiz qayta ishlab bo‘lmaydi.</div>
+    <div><span class="e">🎓</span><b>Bitiruv ishi</b>Sotsiologiya bakalavriatining bitiruv ishida 150–300 anketa va kesishma jadvallar — SPSS/PSPP/Jamovi bilan bir kunlik ish.</div>
+    <div><span class="e">📱</span><b>Kompaniyalar</b>Telekom va bank kompaniyalari mijozlar so‘rovlarini Python/R da avtomatik qayta ishlaydi: har hafta yangi hisobot bir tugma bilan.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Variable View’da Measure ustuni dasturga o‘zgaruvchining o‘lchov shkalasini bildiradi.","a":true,"e":"Nominal / Ordinal / Scale — dastur shu asosda mos tahlil va grafiklarni taklif qiladi."},
+   {"s":"Javob bermagan respondent uchun 0 yozish 99 yozib Missing deb belgilashdan yaxshiroq.","a":false,"e":"0 — haqiqiy qiymat bo‘lishi mumkin (0 bola, 0 soat). Maxsus kod va Missing belgisi xavfsiz."},
+   {"s":"Xi-kvadrat testi p = 0,014 bo‘lsa, hudud onlayn xaridning sababi ekani isbotlanadi.","a":false,"e":"Test faqat bog‘liqlik tasodif emasligini ko‘rsatadi; sababiyat haqida gapirmaydi."},
+   {"s":"Kramer V = 0,17 kuchsiz bog‘liqlikni bildiradi.","a":true,"e":"0,1–0,3 — odatda kuchsiz bog‘liqlik deb qaraladi."},
+   {"s":"Menyu orqali bajarilgan tahlilni «Paste» tugmasi bilan sintaksisga aylantirish mumkin.","a":true,"e":"SPSS/PSPP dialog oynalarida Paste buyruqni sintaksis oynasiga yozadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="9-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Quyidagilardan qaysi biri bepul statistik dastur?","o":["PSPP","IBM SPSS Statistics","Stata","SAS"],"a":0,"e":"PSPP — GNU loyihasining bepul dasturi; qolganlari pullik."},
+   {"q":"SPSS’da o‘zgaruvchi nomi, turi, yorlig‘i va shkalasi qaysi oynada belgilanadi?","o":["Variable View","Data View","Output","Syntax"],"a":0,"e":"Variable View — metama’lumotlar oynasi."},
+   {"q":"«Jins: 1 = Erkak, 2 = Ayol» yozuvi qaysi xossaga kiritiladi?","o":["Values (qiymat yorliqlari)","Label","Missing","Type"],"a":0,"e":"Values — har bir kodning ma’nosi."},
+   {"q":"«Ma’lumoti: o‘rta / o‘rta maxsus / oliy» o‘zgaruvchisi uchun to‘g‘ri Measure?","o":["Ordinal","Nominal","Scale","String"],"a":0,"e":"Darajalar tartiblangan."},
+   {"q":"Anketada «bilmayman» javobi 98 bilan kodlangan. Uni o‘rtachaga qo‘shmaslik uchun nima qilinadi?","o":["98 ni Missing qiymat sifatida belgilash","98 ni 0 ga almashtirish","Ustunni o‘chirish","Type ni String qilish"],"a":0,"e":"Foydalanuvchi belgilagan yo‘q qiymatlar tahlildan chiqariladi."},
+   {"q":"Google Forms natijalarini statistik dasturga olib kirishning odatiy yo‘li?","o":["CSV/XLSX ga eksport qilib, Import Data orqali ochish","Skrinshot olib, qo‘lda terish","Faqat Word’ga ko‘chirish","Bunday imkon yo‘q"],"a":0,"e":"Forms → Sheets → CSV/XLSX → dasturga import."},
+   {"q":"Kesishma jadvalda p = 0,014. Bu nimani bildiradi?","o":["Bog‘liqlik yo‘q bo‘lganda bunday farq tasodifan chiqish ehtimoli 1,4%","Bog‘liqlik kuchi 1,4%","Respondentlarning 1,4% i farq qiladi","Test noto‘g‘ri bajarilgan"],"a":0,"e":"p-qiymat ta’rifi."},
+   {"q":"Bog‘liqlik kuchini kesishma jadvalda qaysi ko‘rsatkich bildiradi?","o":["Kramer V","df","N","Count"],"a":0,"e":"Kramer V: 0 dan 1 gacha."},
+   {"q":"Sintaksis bilan ishlashning asosiy afzalligi?","o":["Tahlilni aynan takrorlash va hujjatlashtirish mumkin","Dastur bepul bo‘ladi","Natija har doim ahamiyatli chiqadi","Ma’lumot kiritish shart emas"],"a":0,"e":"Takrorlanuvchanlik — ilmiy ishning asosiy talabi."},
+   {"q":"Qaysi holat R yoki Python tanlashga eng ko‘p asos bo‘ladi?","o":["Ijtimoiy tarmoqlardan yig‘ilgan juda katta matnli ma’lumot","20 ta anketaning o‘rtachasi","Bitta foizni hisoblash","Word’da jadval chizish"],"a":0,"e":"Katta va murakkab ma’lumotlar, avtomatlashtirish — kodli vositalar kuchli tomoni."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Statistik dasturlarning elektron jadvaldan asosiy farqlari nimada?</summary><p>Ular o‘zgaruvchilarning metama’lumotlarini (yorliqlar, shkalalar, yo‘q qiymatlar) saqlaydi, statistik testlarni standart tarzda bajaradi, sintaksis orqali takrorlanuvchanlikni ta’minlaydi va katta hajmli ma’lumot bilan ishlashga mo‘ljallangan.</p></details>
+    <details class="qa"><summary>Sotsiologiyada ishlatiladigan 5 ta statistik dasturni ayting va farqlang.</summary><p>SPSS (pullik, menyu+sintaksis), PSPP (bepul, SPSS’ga o‘xshash), Jamovi va JASP (bepul, zamonaviy menyuli), R va Python (bepul, kod asosida, eng keng imkoniyat).</p></details>
+    <details class="qa"><summary>Kodlash kitobi nima va u nima uchun kerak?</summary><p>Savollar, o‘zgaruvchi nomlari, kodlar, yo‘q qiymatlar va shkalalar ro‘yxati. U kiritish, tahlil va talqinda yagona «xarita» vazifasini bajaradi.</p></details>
+    <details class="qa"><summary>Variable View’dagi asosiy xossalarni tushuntiring.</summary><p>Name, Type, Label, Values, Missing, Measure (va boshqalar: Width, Decimals, Role).</p></details>
+    <details class="qa"><summary>Nima uchun kategoriyalar son kodlar bilan saqlanadi?</summary><p>Yozuvdagi farqlar (ayol/Ayol) xatosi bo‘lmaydi, kiritish tez, tahlil va saralash qulay; ma’no qiymat yorliqlarida saqlanadi.</p></details>
+    <details class="qa"><summary>Statistik tahlil jarayoni dasturda qanday tashkil etiladi?</summary><p>Kodlash kitobi → o‘zgaruvchilarni yaratish → kiritish/import → tozalash va yo‘q qiymatlar → qayta kodlash/hisoblash → tahlil → sintaksis va natijalarni saqlash.</p></details>
+    <details class="qa"><summary>Frequencies jadvalidagi Percent va Valid Percent farqi?</summary><p>Percent — barcha holatlarga, Valid Percent — faqat haqiqiy javob berganlarga nisbatan.</p></details>
+    <details class="qa"><summary>Kesishma jadvalda qaysi foizlarni solishtirish kerak?</summary><p>Mustaqil o‘zgaruvchi (masalan, hudud) bo‘yicha hisoblangan foizlarni: har bir guruh ichidagi taqsimotni.</p></details>
+    <details class="qa"><summary>p-qiymat va Kramer V ni qanday talqin qilasiz?</summary><p>p &lt; 0,05 — bog‘liqlik tasodif emas (statistik ahamiyatli); Kramer V — bog‘liqlik kuchi (0,1–0,3 kuchsiz, 0,3–0,5 o‘rtacha, 0,5 dan yuqori kuchli deb qaraladi).</p></details>
+    <details class="qa"><summary>Dastur chiqishidan tadqiqot xulosasini qanday shakllantirasiz?</summary><p>Savol → asosiy foiz/o‘rtachalar → test natijasi (χ², df, N, p) → bog‘liqlik kuchi → sotsiologik ma’no, mumkin bo‘lgan izohlar va cheklovlar.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Raqamli ma’lumotlarni qayta ishlash, Big Data va hisoblash sotsiologiyasi»</b> (12 soat). Bu darsga oid qismi — statistik dasturlar va hisoblash sotsiologiyasi vositalari (R, Python) bilan tanishish.</p>
+  <ol class="num-list">
+    <li>Kompyuteringizga PSPP yoki Jamovi’ni (ikkalasi ham bepul) o‘rnating. O‘rnatish va birinchi ishga tushirish ekran rasmlarini saqlang.</li>
+    <li>Variantingiz bo‘yicha kamida 15 holat va 5 o‘zgaruvchidan iborat ma’lumotni kiriting; Variable View’ni to‘liq to‘ldiring (yorliqlar, qiymat yorliqlari, yo‘q qiymatlar, shkalalar).</li>
+    <li>Frequencies, Descriptives va bitta Crosstabs tahlilini bajaring, chiqish jadvallarini saqlang.</li>
+    <li>Natijalar asosida «Natijadan xulosaga» shabloni bo‘yicha 5–7 gaplik xulosa yozing. Qo‘shimcha: «Hisoblash sotsiologiyasi» (computational social science) nima ekanini va u qanday ma’lumotlar bilan ishlashini 1 sahifada yoritib bering.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Hudud (shahar/qishloq) × onlayn ta’limdan foydalanish (ha/yo‘q); qo‘shimcha: yosh, kunlik internet soati.","Jins × sport bilan shug‘ullanish (muntazam/ba’zan/yo‘q); qo‘shimcha: haftalik mashg‘ulotlar soni.","Kurs × ish bilan bandlik (ha/yo‘q); qo‘shimcha: haftalik ish soati, GPA.","Yashash joyi (TTJ/ijara/uy) × xarajatlardan qoniqish (1–5); qo‘shimcha: oylik xarajat.","Jins × asosiy yangilik manbai; qo‘shimcha: yangiliklarga ishonch (1–5).","Hudud × my.gov.uz xizmatlaridan foydalanish (ha/yo‘q); qo‘shimcha: qoniqish (1–5).","Ma’lumot darajasi × kitob o‘qish (oyiga kitoblar soni guruhlari); qo‘shimcha: yosh.","Jins × volontyorlikda ishtirok (ha/yo‘q); qo‘shimcha: yil davomidagi tadbirlar soni.","Yosh guruhi × afzal ko‘rilgan ijtimoiy tarmoq; qo‘shimcha: kunlik soat.","Kurs × uyqu yetarliligi (ha/yo‘q); qo‘shimcha: kunlik uyqu soati.","Hudud × chet tilini o‘rganish (ha/yo‘q); qo‘shimcha: haftalik o‘qish soati.","Jins × onlayn xarid chastotasi (hech qachon/ba’zan/tez-tez); qo‘shimcha: oylik xarid summasi."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Dastur o‘rnatilgan, ma’lumot kiritilgan (≥ 15 × 5)</td><td>1</td></tr>
+    <tr><td>Variable View to‘liq va to‘g‘ri (yorliqlar, Missing, Measure)</td><td>1</td></tr>
+    <tr><td>Frequencies, Descriptives, Crosstabs bajarilgan, chiqishlar saqlangan</td><td>1</td></tr>
+    <tr><td>Xulosa shablon bo‘yicha, p va bog‘liqlik kuchi to‘g‘ri talqin qilingan</td><td>1</td></tr>
+    <tr><td>Hisoblash sotsiologiyasi haqidagi matn mustaqil va asosli</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Vosita tanlash</b>SPSS — standart; PSPP, Jamovi, JASP — bepul menyuli; R, Python — kod, katta ma’lumot.</div>
+    <div><b>Ikki qavat</b>Data View — qiymatlar, Variable View — metama’lumot.</div>
+    <div><b>Kod + yorliq</b>Kategoriyalar son bilan, ma’nosi Values’da.</div>
+    <div><b>Missing</b>98/99 belgilanmasa, o‘rtacha «yolg‘on gapiradi».</div>
+    <div><b>Measure</b>Nominal / Ordinal / Scale — to‘g‘ri tahlil kaliti.</div>
+    <div><b>Jarayon</b>Kodlash kitobi → import → tozalash → recode → tahlil → sintaksis.</div>
+    <div><b>Chiqishni o‘qish</b>Valid Percent, satr foizlari, χ², p, Kramer V.</div>
+    <div><b>Xulosa</b>Savol → raqam → test → kuch → sotsiologik ma’no va cheklov.</div>
+  </div>
+</section>

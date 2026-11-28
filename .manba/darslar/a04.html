@@ -1,0 +1,461 @@
+<!--meta
+{
+  "lead": "Ma’ruzada Word’ning «aqlli» vositalarini ko‘rdingiz. Bugun — qo‘l bilan ishlash kuni: sahifani kafedra talablariga sozlaysiz, titul varag‘ini yig‘asiz, sotsiologik anketa va tadqiqot dasturi skeletini yaratasiz, jadval va rasmlarni talab bo‘yicha rasmiylashtirasiz va topshirishdan oldingi «texnik ko‘rik»dan o‘tkazasiz. Brauzerdagi simulyatorlarda mashq qilib, keyin xuddi shuni kompyuteringizdagi Word’da takrorlaysiz.",
+  "goals": [
+    "sahifa parametrlarini (hoshiya, shrift, interval, chekinish, tekislash) berilgan talablarga sozlay olasiz",
+    "titul varag‘i, tadqiqot dasturi va anketa skeletini uslublar va ro‘yxatlar yordamida yarata olasiz",
+    "jadval, rasm va diagrammalarni taglavha, manba va tekislash talablariga muvofiq rasmiylashtira olasiz",
+    "tayyor hujjatni navigatsiya paneli, ¶ rejimi, mundarija yangilash va hujjat tekshiruvi orqali tahrirlay olasiz",
+    "hujjatni PDF shaklida to‘g‘ri eksport qilib, topshirishga tayyorlay olasiz"
+  ],
+  "z": "Talab — ro‘yxat, ro‘yxat — belgi",
+  "pyto": "Amaliyot qoidasi: <b>avval sahifa va uslublar, keyin matn</b>. Yozib bo‘lgach formatlashga urinish — kiyimni tikib bo‘lgach o‘lcham olishga o‘xshaydi."
+}
+-->
+<div class="hook"><b class="q">Hujjatingiz kafedra talablariga 60 soniyada mos keladimi?</b><p>Kafedra yo‘riqnomasida 10 ta band: A4, chap hoshiya 3 sm, o‘ng 1,5 sm, Times New Roman 14, interval 1,5, abzats 1,25 sm, sahifa raqami pastda… Ko‘pchilik talabalar bu bandlarni 30 sahifali ish tugagach, har bir sahifada qo‘lda «tuzatadi» — va baribir nimadir chetda qoladi. Bugun teskarisini qilamiz: talablarni <b>bir marta</b> sozlaymiz, keyin matn o‘zi to‘g‘ri chiqadi.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Sahifa parametrlari (Page Setup)","d":"Qog‘oz o‘lchami, yo‘nalishi va hoshiyalar. Maket (Layout / Макет) tabida."},
+   {"t":"Hoshiya (Margin / Поля)","d":"Sahifa cheti bilan matn orasidagi bo‘sh joy. Chap hoshiya keng — muqovalash uchun."},
+   {"t":"Abzats chekinishi (Indent / Отступ)","d":"Abzats birinchi qatorining ichkariga surilishi (1,25 sm). Tab yoki bo‘sh joy bilan emas, abzats sozlamasi bilan beriladi."},
+   {"t":"Qatorlar oralig‘i (Line spacing / Интервал)","d":"Qatorlar orasidagi masofa: 1,0 — zich, 1,5 — ilmiy ishlar uchun odatiy."},
+   {"t":"Taglavha (Caption / Название)","d":"Jadval yoki rasmning avtomatik raqamlangan nomi: «1-jadval. …» (ustida), «1-rasm. …» (ostida)."},
+   {"t":"Matn bilan joylashuv (Wrap Text / Обтекание)","d":"Rasmning matnga nisbatan joylashuvi. Ilmiy hujjatda odatda «Matn qatorida» — rasm alohida abzatsda."},
+   {"t":"Bo‘lim uzilishi (Section break)","d":"Hujjatning bir qismini boshqa parametrlar bilan (albom sahifa, boshqa kolontitul) ajratish."},
+   {"t":"Hujjatni tekshirish (Inspect Document)","d":"Yashirin metama’lumotlar, izohlar va shaxsiy ma’lumotlarni topib tozalovchi vosita (Fayl → Ma’lumotlar)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">4.1-jadval. Talab → Word’dagi yo‘li</div>
+  <table><thead><tr><th>Talab</th><th>Qayerda sozlanadi</th></tr></thead><tbody>
+    <tr><td>Hoshiyalar 3 / 1,5 / 2 / 2 sm</td><td><span class="menu">Maket → Hoshiyalar → Maxsus hoshiyalar</span></td></tr>
+    <tr><td>Times New Roman, 14 pt, interval 1,5, chekinish 1,25 sm</td><td>«Oddiy» uslubi: o‘ng tugma → <span class="menu">O‘zgartirish → Format → Shrift / Abzats</span></td></tr>
+    <tr><td>Sarlavhalar bir xil, mundarijada</td><td>«Sarlavha 1», «Sarlavha 2» uslublari</td></tr>
+    <tr><td>Sahifa raqami pastda markazda, titulda yo‘q</td><td><span class="menu">Qo‘yish → Sahifa raqami</span> + «Birinchi sahifa boshqacha»</td></tr>
+    <tr><td>Jadval va rasm nomlari raqamlangan</td><td><span class="menu">Havolalar → Taglavha qo‘yish</span></td></tr>
+    <tr><td>Har bob yangi sahifadan</td><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd> yoki «Sarlavha 1» uslubida «Sahifadan oldin uzilish»</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Abzats chekinishini Tab tugmasi bilan berish ham to‘g‘ri usul.","a":false,"e":"Chekinish abzats sozlamasi bilan beriladi — shunda u barcha abzatslarda bir xil va avtomatik."},
+   {"s":"«Oddiy» uslubini o‘zgartirsangiz, unga bog‘liq barcha matn yangilanadi.","a":true,"e":"Asosiy matn shu uslubda — talablarni bir marta shu yerda sozlang."},
+   {"s":"Rasm nomi rasmning ustiga yoziladi.","a":false,"e":"Rasm nomi — ostida, jadval nomi — ustida."},
+   {"s":"Titul varag‘ida sahifa raqami ko‘rsatilmaydi, lekin u hisobga kiradi.","a":true,"e":"Titul — 1-sahifa; raqam yashiriladi, keyingi sahifa 2 bo‘ladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Hujjat tayyorlash" data-sub="4.1-mavzu">
+  <h2>Microsoft Word dasturida sotsiologik tadqiqot hujjatlarini tayyorlash</h2>
+  <p class="lead-p">Bugungi ishning «xaritasi». Avval maqsad va vositalar, keyin hujjatning poydevori — sahifa sozlamalari.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">🎯 Ish maqsadi</h4><p>Sotsiologik tadqiqotning uchta asosiy hujjati — tadqiqot dasturi, anketa va hisobot — uchun kafedra talablariga mos, uslublar asosida qurilgan Word hujjatlarini yaratish.</p></div>
+    <div class="card"><h4 style="margin-top:0">🧰 Jihozlar va dasturlar</h4><p>Microsoft Word (2016 yoki undan yangi / Microsoft 365). Muqobil: LibreOffice Writer yoki Google Docs — menyu nomlari biroz farq qiladi, tamoyillar bir xil. Ushbu sahifadagi simulyatorlar — mashq uchun.</p></div>
+  </div>
+
+  <h3>Bajarish tartibi</h3>
+  <div class="w-order" data-title="Ish ketma-ketligini tiklang" data-desc="Professional hujjat qanday tartibda tayyorlanadi? Qadamlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Yangi hujjat yaratish va darhol to‘g‘ri nom bilan saqlash","Sahifa parametrlarini (hoshiya, o‘lcham) sozlash","«Oddiy» va sarlavha uslublarini talablarga moslash","Titul varag‘i va hujjat skeletini (sarlavhalar) yaratish","Matn, jadval va rasmlarni to‘ldirish","Mundarija, taglavhalar va sahifa raqamlarini qo‘yish","Texnik ko‘rik: ¶, navigatsiya, F9, imlo, hujjat tekshiruvi","PDF shaklida eksport qilish"]
+  </script></div>
+
+  <h3>1-topshiriq. Sahifa va asosiy uslubni sozlang</h3>
+  <p>Simulyatorda Word yangi hujjatining odatiy sozlamalari turibdi. Ularni o‘ngdagi talablarga moslang: ko‘rinish jonli o‘zgaradi. Tayyor bo‘lgach — <b>🧪 Tekshirish</b>.</p>
+  <div class="card" id="a04-sahifa">
+    <style>
+      #a04-sahifa .a04-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+      @media (max-width:720px){#a04-sahifa .a04-g{grid-template-columns:1fr}}
+      #a04-sahifa .a04-f{display:grid;grid-template-columns:1fr 120px;gap:6px 10px;align-items:center;font-size:.9rem}
+      #a04-sahifa .a04-f input,#a04-sahifa .a04-f select{padding:5px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;width:100%}
+      #a04-sahifa .a04-f h5{grid-column:1/-1;margin:8px 0 0;font-size:.85rem;color:var(--accent)}
+      #a04-sahifa .a04-pw{display:flex;justify-content:center;align-items:flex-start;padding:10px;background:var(--surface-2);border-radius:12px}
+      #a04-sahifa .a04-page{position:relative;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18);transition:all .25s}
+      #a04-sahifa .a04-txt{position:absolute;overflow:hidden;outline:1px dashed #9db4d6;color:#222;transition:all .25s}
+      #a04-sahifa .a04-txt p{margin:0}
+      #a04-sahifa .a04-req{font-size:.88rem;margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--surface-2)}
+      #a04-sahifa ul.a04-res{list-style:none;padding:0;margin:8px 0 0;font-size:.9rem}
+      #a04-sahifa ul.a04-res li{padding:2px 0}
+    </style>
+    <div class="a04-g">
+      <div>
+        <div class="a04-f">
+          <h5>Maket → Hoshiyalar (sm)</h5>
+          <label>Chap</label><input type="number" step="0.01" min="0" max="6" data-k="L" value="2.54">
+          <label>O‘ng</label><input type="number" step="0.01" min="0" max="6" data-k="R" value="2.54">
+          <label>Yuqori</label><input type="number" step="0.01" min="0" max="6" data-k="T" value="2.54">
+          <label>Pastki</label><input type="number" step="0.01" min="0" max="6" data-k="B" value="2.54">
+          <label>Yo‘nalish</label><select data-k="O"><option value="p">Kitob (portret)</option><option value="l">Albom (landshaft)</option></select>
+          <h5>«Oddiy» uslubi → Shrift</h5>
+          <label>Shrift</label><select data-k="F"><option>Calibri</option><option>Aptos</option><option>Arial</option><option>Times New Roman</option></select>
+          <label>O‘lcham (pt)</label><select data-k="S"><option>11</option><option>12</option><option>14</option><option>16</option></select>
+          <h5>«Oddiy» uslubi → Abzats</h5>
+          <label>Qatorlar oralig‘i</label><select data-k="I"><option value="1.08">Ko‘paytiruvchi 1,08</option><option value="1">Bittalik (1,0)</option><option value="1.5">1,5 qator</option><option value="2">Ikkilik (2,0)</option></select>
+          <label>Birinchi qator chekinishi (sm)</label><select data-k="N"><option value="0">yo‘q</option><option value="1">1,0</option><option value="1.25">1,25</option><option value="1.5">1,5</option></select>
+          <label>Tekislash</label><select data-k="A"><option value="left">Chapga</option><option value="center">Markazga</option><option value="justify">Ikki chet bo‘yicha</option></select>
+        </div>
+        <div class="a04-req"><b>Talablar:</b> A4 kitob; hoshiyalar: chap 3, o‘ng 1,5, yuqori 2, pastki 2 sm; Times New Roman 14; interval 1,5; chekinish 1,25 sm; ikki chet bo‘yicha.</div>
+        <div class="row" style="margin-top:10px"><button class="btn sm primary a04-chk" type="button">🧪 Tekshirish</button><button class="btn sm a04-rs" type="button">↻ Standart holat</button></div>
+        <ul class="a04-res"></ul>
+      </div>
+      <div class="a04-pw"><div class="a04-page"><div class="a04-txt"><p>Tadqiqot 2026-yil oktyabr–noyabr oylarida Andijon davlat universiteti talabalari orasida onlayn anketa usulida o‘tkazildi. Tanlanma hajmi 312 nafar respondentni tashkil etdi.</p><p>Respondentlarning yarmidan ko‘pi raqamli kutubxonadan haftada bir martadan kam foydalanishini ma’lum qildi. Asosiy sabab sifatida saytning telefonda noqulayligi ko‘rsatildi.</p><p>Natijalar kutubxona xizmatlarini raqamlashtirishda talabalar fikrini inobatga olish zarurligini ko‘rsatadi.</p></div></div></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a04-sahifa'); if(!w) return;
+    var pg=w.querySelector('.a04-page'), tx=w.querySelector('.a04-txt');
+    function g(k){ return w.querySelector('[data-k="'+k+'"]').value; }
+    function n(k){ return parseFloat(String(g(k)).replace(',','.'))||0; }
+    function draw(){ var land=g('O')==='l';
+      pg.style.width=(land?29.7:21)*10+'px'; pg.style.height=(land?21:29.7)*10+'px';
+      tx.style.left=n('L')*10+'px'; tx.style.right=n('R')*10+'px'; tx.style.top=n('T')*10+'px'; tx.style.bottom=n('B')*10+'px';
+      var f=g('F'); tx.style.fontFamily=f==='Times New Roman'?'"Times New Roman",Georgia,serif':f+',"Segoe UI",sans-serif';
+      var s=+g('S'); tx.style.fontSize=(s*0.62)+'px'; tx.style.lineHeight=(1.15*parseFloat(g('I')))+'';
+      tx.querySelectorAll('p').forEach(function(p){ p.style.textIndent=(parseFloat(g('N'))*10)+'px'; p.style.textAlign=g('A'); }); }
+    w.querySelectorAll('[data-k]').forEach(function(e){ e.addEventListener('input',draw); e.addEventListener('change',draw); });
+    var T=[['Chap hoshiya 3 sm',function(){return Math.abs(n('L')-3)<0.01;}],['O‘ng hoshiya 1,5 sm',function(){return Math.abs(n('R')-1.5)<0.01;}],['Yuqori hoshiya 2 sm',function(){return Math.abs(n('T')-2)<0.01;}],['Pastki hoshiya 2 sm',function(){return Math.abs(n('B')-2)<0.01;}],['Kitob yo‘nalishi',function(){return g('O')==='p';}],['Times New Roman',function(){return g('F')==='Times New Roman';}],['14 pt',function(){return g('S')==='14';}],['Interval 1,5',function(){return g('I')==='1.5';}],['Chekinish 1,25 sm',function(){return g('N')==='1.25';}],['Ikki chet bo‘yicha tekislash',function(){return g('A')==='justify';}]];
+    w.querySelector('.a04-chk').addEventListener('click',function(){ var ul=w.querySelector('.a04-res'), ok=0; ul.innerHTML=''; T.forEach(function(t){ var r=t[1](); if(r) ok++; var li=document.createElement('li'); li.textContent=(r?'✅ ':'❌ ')+t[0]; ul.appendChild(li); }); var li=document.createElement('li'); li.style.fontWeight='800'; li.style.marginTop='6px'; li.textContent=ok+' / '+T.length+(ok===T.length?' — hujjat poydevori tayyor! Endi xuddi shuni Word’da bajaring 🏆':' — yana biroz sozlang'); ul.appendChild(li); });
+    w.querySelector('.a04-rs').addEventListener('click',function(){ var d={L:'2.54',R:'2.54',T:'2.54',B:'2.54',O:'p',F:'Calibri',S:'11',I:'1.08',N:'0',A:'left'}; for(var k in d) w.querySelector('[data-k="'+k+'"]').value=d[k]; w.querySelector('.a04-res').innerHTML=''; draw(); });
+    draw();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Word’da shunday bajaring</span><p>Hoshiyalar: <span class="menu">Maket → Hoshiyalar → Maxsus hoshiyalar</span>. Shrift va abzats: «Uslublar» galereyasida «Oddiy» ustida o‘ng tugma → <span class="menu">O‘zgartirish</span> → pastdagi <span class="menu">Format → Shrift…</span> va <span class="menu">Format → Abzats…</span>. Oxirida «Ushbu shablon asosidagi yangi hujjatlarda» belgisini qo‘ysangiz, keyingi hujjatlar ham shunday ochiladi.</p></div>
+
+  <h3>Hisobot shakli (amaliyot yakunida topshiriladi)</h3>
+  <ul class="checklist">
+    <li data-pts="1">Sahifa parametrlari va «Oddiy» uslubi talablarga mos (ekran rasmi: «Abzats» oynasi)</li>
+    <li data-pts="1">Titul varag‘i to‘g‘ri rasmiylashtirilgan, unda sahifa raqami yo‘q</li>
+    <li data-pts="1">Tadqiqot dasturi skeleti sarlavha uslublari bilan, avtomatik mundarija bor</li>
+    <li data-pts="1">Anketa: avtomatik raqamlangan savollar, kodli variantlar, kamida bitta matritsa-jadval</li>
+    <li data-pts="1">Kamida bitta jadval va bitta diagramma/rasm taglavha va manba bilan</li>
+    <li data-pts="1">Hujjat PDF shaklida eksport qilingan, fayl nomi qoidaga mos</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Anketa, dastur, hisobot" data-sub="4.2-mavzu">
+  <h2>Microsoft Word dasturida sotsiologik anketa, tadqiqot dasturi va hisobot hujjatlarini yaratish</h2>
+  <p class="lead-p">Uchta hujjatni bitta mavzu atrofida quramiz: <b>«Talabalarning raqamli kutubxonadan foydalanishi»</b>. Har biri uchun — namunaviy topshiriq qadamma-qadam.</p>
+
+  <h3>Namunaviy topshiriq A. Titul varag‘i</h3>
+  <ol class="steps">
+    <li><div class="st-title">Elementlarni yozing</div><p>Har bir element — alohida abzats: vazirlik va OTM nomi, fakultet va kafedra, hujjat turi, mavzu, bajardi/rahbar, shahar va yil.</p></li>
+    <li><div class="st-title">Tekislang, bo‘sh joy bilan emas</div><p>Yuqori qism va mavzu — markazda (<kbd>Ctrl</kbd>+<kbd>E</kbd>); «Bajardi / Ilmiy rahbar» bloki — o‘ng tomonda (chapdan chekinish bilan, masalan 9 sm); shahar va yil — eng pastda markazda.</p></li>
+    <li><div class="st-title">Vertikal masofani abzats intervali bilan bering</div><p>Enter’ni 10 marta bosish o‘rniga: <span class="menu">Abzats → Interval → Oldidan: 120 pt</span>. Titul oxirida — <kbd>Ctrl</kbd>+<kbd>Enter</kbd>.</p></li>
+    <li><div class="st-title">Raqamni yashiring</div><p>Sahifa raqami qo‘yilgach, kolontitulda «Birinchi sahifa boshqacha» belgisini qo‘ying.</p></li>
+  </ol>
+
+  <h3>2-topshiriq. Titul varag‘ini yig‘ing</h3>
+  <p>Har bir element uchun sahifadagi joyini tanlang — maket jonli yangilanadi.</p>
+  <div class="card" id="a04-titul">
+    <style>
+      #a04-titul .a04-tg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+      @media (max-width:720px){#a04-titul .a04-tg{grid-template-columns:1fr}}
+      #a04-titul .a04-row{display:grid;grid-template-columns:1fr 150px;gap:8px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+      #a04-titul select{padding:5px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;width:100%}
+      #a04-titul .a04-row.ok select{border-color:var(--ok)} #a04-titul .a04-row.no select{border-color:var(--bad)}
+      #a04-titul .a04-pg{background:#fff;color:#222;width:100%;max-width:300px;aspect-ratio:210/297;margin:0 auto;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.18);font-family:"Times New Roman",Georgia,serif;font-size:9.5px;line-height:1.25}
+      #a04-titul .a04-z{position:absolute;left:14%;right:7%;display:flex;flex-direction:column;gap:3px}
+      #a04-titul .a04-z div{padding:2px 3px;border-radius:3px;background:rgba(124,185,232,.18)}
+      #a04-titul .z1{top:5%;text-align:center} #a04-titul .z2{top:38%;text-align:center} #a04-titul .z3{top:62%;text-align:left;left:52%} #a04-titul .z4{bottom:4%;text-align:center} #a04-titul .z5{top:20%;text-align:left}
+      #a04-titul .a04-num{position:absolute;bottom:1.2%;left:0;right:0;text-align:center;color:#B91C1C;font-weight:700}
+      #a04-titul .a04-out{margin-top:10px;font-size:.92rem}
+    </style>
+    <div class="a04-tg"><div class="a04-list"></div><div><div class="a04-pg"><div class="a04-z z1"></div><div class="a04-z z5"></div><div class="a04-z z2"></div><div class="a04-z z3"></div><div class="a04-z z4"></div><div class="a04-num"></div></div></div></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a04-tc" type="button">🧪 Tekshirish</button></div>
+    <div class="a04-out"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a04-titul'); if(!w) return;
+    var Z=[['z1','Yuqori, markazda'],['z5','Yuqori, chapda'],['z2','O‘rtada, markazda'],['z3','O‘rtadan pastroq, o‘ngda'],['z4','Eng pastda, markazda']];
+    var E=[['O‘ZBEKISTON RESPUBLIKASI OLIY TA’LIM, FAN VA INNOVATSIYALAR VAZIRLIGI<br>ANDIJON DAVLAT UNIVERSITETI','Vazirlik va OTM nomi','z1'],
+      ['Ijtimoiy fanlar fakulteti<br>Sotsiologiya kafedrasi','Fakultet va kafedra','z1'],
+      ['<b>TADQIQOT HISOBOTI</b>','Hujjat turi','z2'],
+      ['«Talabalarning raqamli kutubxonadan foydalanishi»','Mavzu','z2'],
+      ['Bajardi: 1-kurs talabasi A. Karimov<br>Ilmiy rahbar: dots. B. Sobirov','Bajardi / Ilmiy rahbar','z3'],
+      ['Andijon — 2026','Shahar va yil','z4']];
+    var L=w.querySelector('.a04-list'), init=['z5','z1','z1','z4','z2','z3'];
+    E.forEach(function(e,i){ var r=document.createElement('div'); r.className='a04-row'; r.innerHTML='<span>'+e[1]+'</span>'; var s=document.createElement('select'); s.setAttribute('aria-label',e[1]); Z.forEach(function(z){ var o=document.createElement('option'); o.value=z[0]; o.textContent=z[1]; s.appendChild(o); }); s.value=init[i]; s.addEventListener('change',draw); r.appendChild(s); L.appendChild(r); });
+    var nr=document.createElement('div'); nr.className='a04-row'; nr.innerHTML='<span>Sahifa raqami (1)</span>'; var ns=document.createElement('select'); ns.setAttribute('aria-label','Sahifa raqami'); ns.innerHTML='<option value="1">Ko‘rsatilsin</option><option value="0">Ko‘rsatilmasin</option>'; ns.addEventListener('change',draw); nr.appendChild(ns); L.appendChild(nr);
+    function draw(){ Z.forEach(function(z){ w.querySelector('.'+z[0]).innerHTML=''; }); w.querySelectorAll('.a04-list select').forEach(function(s,i){ if(i<E.length){ var d=document.createElement('div'); d.innerHTML=E[i][0]; w.querySelector('.'+s.value).appendChild(d); } }); w.querySelector('.a04-num').textContent=ns.value==='1'?'1':''; }
+    w.querySelector('.a04-tc').addEventListener('click',function(){ var ok=0; var rows=w.querySelectorAll('.a04-row'); E.forEach(function(e,i){ var r=rows[i], good=r.querySelector('select').value===e[2]; r.className='a04-row '+(good?'ok':'no'); if(good) ok++; }); var gn=ns.value==='0'; nr.className='a04-row '+(gn?'ok':'no'); if(gn) ok++;
+      w.querySelector('.a04-out').innerHTML='<b>'+ok+' / 7</b> to‘g‘ri. '+(ok===7?'🏆 Titul varag‘i namunaga mos!':'Qizil ramkadagilarni qayta ko‘ring: OTM va kafedra — yuqorida markazda; hujjat turi va mavzu — o‘rtada; muallif va rahbar — o‘ngda; shahar va yil — pastda; titulda raqam ko‘rsatilmaydi.'); });
+    draw();
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq B. Tadqiqot dasturi skeleti</h3>
+  <ol class="steps">
+    <li><div class="st-title">Sarlavhalarni uslub bilan yozing</div><p>«1. Metodologik qism» va «2. Metodik qism» — Sarlavha 1; ichidagi «1.1. Muammoning dolzarbligi», «1.2. Obyekt va predmet», «1.3. Maqsad va vazifalar», «1.4. Asosiy tushunchalar», «1.5. Gipotezalar», «2.1. Tanlanma», «2.2. Ma’lumot yig‘ish usuli», «2.3. Ish rejasi» — Sarlavha 2.</p></li>
+    <li><div class="st-title">Vazifa va gipotezalar — raqamlangan ro‘yxat</div><p>Bosh sahifa → Raqamlash. Ro‘yxatni tugatish uchun bo‘sh qatorda Enter’ni yana bir marta bosing.</p></li>
+    <li><div class="st-title">Ish rejasi — jadval</div><p>Qo‘yish → Jadval (4 ustun): Bosqich | Muddat | Mas’ul | Natija. Sarlavha qatorini qalin qiling va «har sahifada takrorlash»ni yoqing.</p></li>
+    <li><div class="st-title">Mundarija</div><p>Titul ortidan: Havolalar → Mundarija → Avtomatik. Navigatsiya panelida skelet ko‘rinayotganini tekshiring (Ko‘rinish → Navigatsiya paneli).</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq C. Anketa</h3>
+  <ol class="steps">
+    <li><div class="st-title">Murojaat va yo‘riqnoma</div><p>Anketa boshida — kursivda qisqa murojaat: kim, nima maqsadda, anonimlik kafolati, taxminiy vaqt. So‘ng yo‘riqnoma: «Javobingiz raqamini belgilang».</p></li>
+    <li><div class="st-title">Savollar — avtomatik raqamlash</div><p>Savollar raqamlangan ro‘yxat; javob variantlari — ichki daraja (<kbd>Tab</kbd> bilan pastki darajaga tushiriladi) yoki ☐ belgili abzatslar.</p></li>
+    <li><div class="st-title">Matritsa savol — jadval</div><p>Satrlar — fikrlar, ustunlar — shkala («To‘liq qo‘shilaman» … «Umuman qo‘shilmayman»), kataklarda — ☐ va kod.</p></li>
+    <li><div class="st-title">Ajralib qolishdan himoya</div><p>Savol abzatslarida «Keyingisi bilan birga»; har bir blok yangi sahifadan.</p></li>
+    <li><div class="st-title">Pasport qismi va minnatdorchilik</div><p>Jins, yosh, kurs, fakultet — oxirida; so‘ng «Ishtirokingiz uchun rahmat!».</p></li>
+  </ol>
+
+  <div class="w-trials" data-title="Bashorat qiling, keyin Word’da tekshiring"><script type="application/json">
+  [{"t":"Raqamlangan ro‘yxatda Tab","task":"<p>Anketaning «5. Qanchalik tez-tez…» savolidan keyingi qatorda Enter bosing — «6.» paydo bo‘ladi. Endi <kbd>Tab</kbd> bosing.</p>","predict":{"q":"Nima bo‘ladi?","o":["Qator 1,25 sm suriladi, «6.» qoladi","Qator pastki darajaga tushadi (a) yoki 5.1)","Yangi sahifa ochiladi","Ro‘yxat o‘chadi"],"a":1},"result":"Qator ro‘yxatning <b>keyingi darajasiga</b> tushadi.","why":"Ro‘yxat ichida Tab darajani pasaytiradi, <kbd>Shift</kbd>+<kbd>Tab</kbd> — ko‘taradi. Javob variantlarini shunday joylash qulay.","more":"Ro‘yxat formatini «Ko‘p darajali ro‘yxat» tugmasidan tanlang: 1. → a) yoki 1. → 1.1."},
+   {"t":"Bo‘sh raqamli qatorda Enter","task":"<p>Raqamlangan ro‘yxat oxirida bo‘sh «7.» qatorida yana Enter bosing.</p>","predict":{"q":"Natija?","o":["«8.» paydo bo‘ladi","Ro‘yxat tugaydi va oddiy abzats boshlanadi","Hujjat yopiladi","Hamma raqamlar o‘chadi"],"a":1},"result":"Ro‘yxat tugaydi.","why":"Bo‘sh ro‘yxat bandida Enter — «ro‘yxatdan chiqish» buyrug‘i.","more":"Keyingi savol blokida raqamlash davom etsin desangiz — o‘ng tugma → «Raqamlashni davom ettirish»."},
+   {"t":"Jadvalning oxirgi katagida Tab","task":"<p>Matritsa-jadvalning eng pastki o‘ng katagida turib <kbd>Tab</kbd> bosing.</p>","predict":{"q":"Nima bo‘ladi?","o":["Kursor jadvaldan chiqadi","Jadvalga yangi satr qo‘shiladi","Jadval o‘chadi","Hech narsa"],"a":1},"result":"Yangi satr qo‘shiladi.","why":"Word’da Tab jadval bo‘ylab harakatlantiradi, oxirgi katakda esa yangi satr yaratadi — yangi fikr qo‘shish uchun qulay."},
+   {"t":"Shift+Enter va Enter","task":"<p>Titulda «Bajardi: … talabasi A. Karimov» qatoridan keyin <kbd>Shift</kbd>+<kbd>Enter</kbd> bosing va ¶ rejimini yoqing.</p>","predict":{"q":"Qatordan keyin qaysi belgi ko‘rinadi?","o":["¶ — yangi abzats","↵ — qator uzilishi, abzats o‘sha-o‘sha","→ — tabulyatsiya","· — bo‘sh joy"],"a":1},"result":"<b>↵</b> — qator uzilishi.","why":"Shift+Enter yangi qator boshlaydi, lekin abzats (va uning chekinishi, intervali) davom etadi. Bir blok ichidagi satrlar uchun qulay."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Elementlarni rasmiylashtirish" data-sub="4.3-mavzu">
+  <h2>Matn, jadval, rasm va boshqa elementlarni belgilangan talablar asosida rasmiylashtirish</h2>
+  <p class="lead-p">Hujjatdagi har bir element turi uchun «qoidalar kartasi». Ularni bir marta o‘rganib, har bir ishingizda qo‘llang.</p>
+  <div class="table-wrap"><div class="cap">4.2-jadval. Elementlarni rasmiylashtirish qoidalari</div>
+  <table><thead><tr><th>Element</th><th>Qoida</th><th>Word vositasi</th></tr></thead><tbody>
+    <tr><td>Asosiy matn</td><td>«Oddiy» uslubi; atamalar kursivda; inglizcha atama birinchi marta qavsda</td><td>Uslublar, <kbd>Ctrl</kbd>+<kbd>I</kbd></td></tr>
+    <tr><td>Jadval</td><td>Nomi ustida («1-jadval. …»), sarlavha qatori qalin, sonlar o‘ngga, birlik sarlavhada, 12 pt, ostida manba</td><td>Taglavha, Jadval xususiyatlari</td></tr>
+    <tr><td>Rasm, diagramma</td><td>Alohida abzatsda markazda («Matn qatorida»), nomi ostida («1-rasm. …»), sifati aniq, kerak bo‘lsa manba</td><td>Matn bilan joylashuv, Taglavha</td></tr>
+    <tr><td>Formulalar, statistik belgilar</td><td>Formula muharriri bilan; n, %, M (o‘rtacha) belgilari bir xil</td><td>Qo‘yish → Tenglama (<kbd>Alt</kbd>+<kbd>=</kbd>)</td></tr>
+    <tr><td>Iqtibos va manbalar</td><td>Har bir iqtibos manbaga havola bilan; ro‘yxat yagona uslubda (APA yoki GOST)</td><td>Havolalar → Iqtibos qo‘yish</td></tr>
+    <tr><td>Respondent so‘zlari</td><td>Qo‘shtirnoqda, anonim: «(ayol, 19 yosh, 1-kurs)»</td><td>«Iqtibos» uslubi</td></tr>
+  </tbody></table></div>
+
+  <h3>3-topshiriq. Jadvalni talabga keltiring</h3>
+  <p>Chastota jadvali «xom» holatda. Sozlamalarni o‘zgartiring — jadval jonli o‘zgaradi. Barcha 8 talab bajarilishi kerak.</p>
+  <div class="card" id="a04-jadval">
+    <style>
+      #a04-jadval .a04-jg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}
+      @media (max-width:720px){#a04-jadval .a04-jg{grid-template-columns:1fr}}
+      #a04-jadval .a04-c{display:grid;grid-template-columns:1fr 150px;gap:6px 10px;align-items:center;font-size:.88rem}
+      #a04-jadval select{padding:5px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;width:100%}
+      #a04-jadval .a04-pv{background:#fff;color:#222;padding:14px 16px;border-radius:10px;font-family:"Times New Roman",Georgia,serif;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+      #a04-jadval .a04-pv table{border-collapse:collapse;width:100%}
+      #a04-jadval .a04-pv td,#a04-jadval .a04-pv th{border:1px solid #444;padding:3px 7px;font-weight:400}
+      #a04-jadval .a04-cap{margin:4px 0}
+      #a04-jadval .a04-src{font-size:12px;margin-top:4px;font-style:italic}
+      #a04-jadval ul{list-style:none;padding:0;margin:10px 0 0;font-size:.9rem}
+    </style>
+    <div class="a04-jg">
+      <div class="a04-c">
+        <label>Jadval nomi joyi</label><select data-k="cp"><option value="b">Jadval ostida</option><option value="t">Jadval ustida</option><option value="n">Nomsiz</option></select>
+        <label>Nom ko‘rinishi</label><select data-k="cf"><option value="a">Jadval: foydalanish</option><option value="b">1-jadval. Talabalarning raqamli kutubxonadan foydalanish chastotasi</option></select>
+        <label>Sarlavha qatori</label><select data-k="hb"><option value="0">Oddiy</option><option value="1">Qalin</option></select>
+        <label>Sonlarni tekislash</label><select data-k="al"><option value="left">Chapga</option><option value="right">O‘ngga</option></select>
+        <label>Birlik (%)</label><select data-k="un"><option value="c">Har bir katakda</option><option value="h">Sarlavhada: «Ulushi, %»</option></select>
+        <label>Jadval shrifti</label><select data-k="fs"><option value="14">14 pt</option><option value="12">12 pt</option></select>
+        <label>«Jami» qatori</label><select data-k="tt"><option value="0">Yo‘q</option><option value="1">Bor</option></select>
+        <label>Manba izohi</label><select data-k="sr"><option value="0">Yo‘q</option><option value="1">Bor</option></select>
+      </div>
+      <div><div class="a04-pv"></div><ul class="a04-jr"></ul></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a04-jc" type="button">🧪 Tekshirish</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a04-jadval'); if(!w) return;
+    function g(k){ return w.querySelector('[data-k="'+k+'"]').value; }
+    var R=[['Har kuni',41,'13,1'],['Haftada 1–3 marta',98,'31,4'],['Haftada bir martadan kam',173,'55,5']];
+    function draw(){ var hb=g('hb')==='1', al=g('al'), u=g('un'), fs=g('fs')==='12'?13:15.5;
+      var cap=g('cp')==='n'?'':'<div class="a04-cap" style="font-size:'+fs+'px;text-align:'+(g('cf')==='b'?'left':'center')+'">'+(g('cf')==='b'?'<b>1-jadval.</b> Talabalarning raqamli kutubxonadan foydalanish chastotasi':'Jadval: foydalanish')+'</div>';
+      var th='<tr><th style="'+(hb?'font-weight:700;':'')+'text-align:left">Foydalanish chastotasi</th><th style="'+(hb?'font-weight:700':'')+'">Soni</th><th style="'+(hb?'font-weight:700':'')+'">'+(u==='h'?'Ulushi, %':'Ulushi')+'</th></tr>';
+      var rows=R.map(function(r){ return '<tr><td>'+r[0]+'</td><td style="text-align:'+al+'">'+r[1]+'</td><td style="text-align:'+al+'">'+r[2]+(u==='c'?' %':'')+'</td></tr>'; }).join('');
+      if(g('tt')==='1') rows+='<tr><td><b>Jami</b></td><td style="text-align:'+al+'"><b>312</b></td><td style="text-align:'+al+'"><b>100,0'+(u==='c'?' %':'')+'</b></td></tr>';
+      var t='<table style="font-size:'+fs+'px">'+th+rows+'</table>';
+      var src=g('sr')==='1'?'<div class="a04-src">Manba: muallif tadqiqoti, 2026-yil noyabr, n = 312.</div>':'';
+      w.querySelector('.a04-pv').innerHTML=(g('cp')==='t'?cap:'')+t+(g('cp')==='b'?cap:'')+src; }
+    w.querySelectorAll('[data-k]').forEach(function(e){ e.addEventListener('change',draw); });
+    var T=[['Nomi jadval ustida',function(){return g('cp')==='t';}],['Nomi raqamli va mazmunli («1-jadval. …»)',function(){return g('cf')==='b'&&g('cp')!=='n';}],['Sarlavha qatori qalin',function(){return g('hb')==='1';}],['Sonlar o‘ngga tekislangan',function(){return g('al')==='right';}],['Birlik sarlavhada',function(){return g('un')==='h';}],['Jadval shrifti 12 pt',function(){return g('fs')==='12';}],['«Jami» qatori bor',function(){return g('tt')==='1';}],['Manba va n ko‘rsatilgan',function(){return g('sr')==='1';}]];
+    w.querySelector('.a04-jc').addEventListener('click',function(){ var ul=w.querySelector('.a04-jr'), ok=0; ul.innerHTML=''; T.forEach(function(t){ var r=t[1](); if(r) ok++; var li=document.createElement('li'); li.textContent=(r?'✅ ':'❌ ')+t[0]; ul.appendChild(li); }); var li=document.createElement('li'); li.style.fontWeight='800'; li.textContent=ok+' / 8'+(ok===8?' — namunaviy jadval! 🏆':''); ul.appendChild(li); });
+    draw();
+  })();
+  </script>
+
+  <h3>Rasm va diagrammalar</h3>
+  <ol class="steps">
+    <li><div class="st-title">Qo‘yish</div><p><span class="menu">Qo‘yish → Rasm</span> yoki Excel’dan diagrammani nusxalab qo‘yish (Excel bilan bog‘langan holda yoki rasm sifatida).</p></li>
+    <li><div class="st-title">Joylashuv</div><p>Rasmni tanlab, yon tomondagi «Joylashuv parametrlari» tugmasi → <b>Matn qatorida</b>. Abzatsni markazga tekislang, birinchi qator chekinishini olib tashlang (aks holda rasm o‘ngga siljiydi).</p></li>
+    <li><div class="st-title">Taglavha</div><p>Rasmni tanlab: <span class="menu">Havolalar → Taglavha qo‘yish</span>, nishon: «Rasm», joyi: «Tanlangan elementdan pastda».</p></li>
+    <li><div class="st-title">Matnda havola</div><p>«Natijalar 1-rasmda ko‘rsatilgan» — <span class="menu">Havolalar → O‘zaro havola</span> orqali, qo‘lda emas.</p></li>
+  </ol>
+  <div class="callout warn"><span class="ct">Diagramma ustidagi sarlavha</span><p>Excel diagrammasining o‘z sarlavhasi bo‘lsa va pastda yana taglavha qo‘yilsa — nom ikki marta takrorlanadi. Hisobotda diagramma ichidagi sarlavhani o‘chirib, faqat Word taglavhasini qoldiring.</p></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy tahrir" data-sub="4.4-mavzu">
+  <h2>Tayyor hujjatning umumiy tuzilishi va ko‘rinishini tahrirlash</h2>
+  <p class="lead-p">Hujjat yozib bo‘lindi. Endi — «texnik ko‘rik». Uchuvchilar parvozdan oldin nazorat ro‘yxati bo‘yicha tekshiradi; siz ham topshirishdan oldin shunday qiling.</p>
+
+  <h3>Tuzilmani tekshirish</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">🧭 Navigatsiya paneli</h4><p><span class="menu">Ko‘rinish → Navigatsiya paneli</span>. Barcha bob va paragraflar daraxtda bormi? Tartibi to‘g‘rimi? Bo‘limni sudrab, boshqa joyga ko‘chirish mumkin — matni bilan birga ko‘chadi.</p></div>
+    <div class="card"><h4 style="margin-top:0">¶ Rentgen</h4><p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>8</kbd>: ketma-ket ¶¶¶ (bo‘sh Enter’lar), ···· (bo‘sh joy bilan surish), chekinish o‘rnidagi Tab’lar bormi? Ularni olib tashlab, abzats sozlamalari bilan almashtiring.</p></div>
+  </div>
+
+  <h3>Ko‘rinishni tahrirlash</h3>
+  <ul>
+    <li><b>Uslublar bo‘yicha:</b> biror sarlavha boshqacha ko‘rinsa — uni tanlab, <kbd>Ctrl</kbd>+<kbd>Space</kbd> (qo‘lda formatni tozalash) va kerakli uslubni qayta bering.</li>
+    <li><b>«Osilib qolgan» sarlavhalar:</b> sahifa oxirida qolgan sarlavha — «Sarlavha» uslubida «Keyingisi bilan birga» yoqilgan bo‘lishi kerak (sukut bo‘yicha yoqilgan).</li>
+    <li><b>Keng jadval:</b> albom sahifaga — oldidan va keyin <span class="menu">Maket → Uzilishlar → Keyingi sahifa</span>, so‘ng faqat shu bo‘lim yo‘nalishini o‘zgartirish.</li>
+    <li><b>Sahifa raqamlari:</b> barcha sahifada ketma-ket, titulda yo‘q.</li>
+    <li><b>Maydonlarni yangilash:</b> <kbd>Ctrl</kbd>+<kbd>A</kbd> → <kbd>F9</kbd> (mundarija — «Butun jadvalni yangilash»).</li>
+  </ul>
+
+  <h3>Mazmun va xavfsizlik</h3>
+  <ul>
+    <li><b>Imlo:</b> <kbd>F7</kbd>; o‘zbek matnida <code>o'</code> → <code>o‘</code> almashtirish (<kbd>Ctrl</kbd>+<kbd>H</kbd>).</li>
+    <li><b>Rahbar bilan ishlash:</b> <span class="menu">Taqriz → O‘zgarishlarni kuzatish</span> va izohlar; yakunda barcha o‘zgarishlarni qabul qilib, izohlarni o‘chirish.</li>
+    <li><b>Maxfiylik:</b> ilovadagi ro‘yxatlarda respondent ismlari yo‘qmi? <span class="menu">Fayl → Ma’lumotlar → Muammolarni tekshirish → Hujjatni tekshirish</span>.</li>
+    <li><b>Eksport:</b> <span class="menu">Fayl → Boshqacha saqlash → PDF</span>; «Parametrlar»da «Sarlavhalar bo‘yicha xatcho‘plar yaratish» — PDF’da ham mundarija paneli bo‘ladi.</li>
+  </ul>
+
+  <h3>4-topshiriq. Muammo va uning vositasi</h3>
+  <div class="w-match" data-title="Muammo → yechim"><script type="application/json">
+  [["Mundarijada eski sahifa raqamlari","F9 — maydonlarni yangilash"],["Navigatsiya panelida «2. Natijalar» yo‘q","Sarlavhaga «Sarlavha 1» uslubini berish"],["Abzatslar Tab bilan surilgan","Abzats → Birinchi qator chekinishi 1,25 sm"],["Fayl xususiyatlarida boshqa odamning ismi","Hujjatni tekshirish (Inspect Document)"],["Keng jadval sahifaga sig‘maydi","Bo‘lim uzilishi + albom yo‘nalish"],["Rahbarning tahrirlari hali matnda rangli","O‘zgarishlarni qabul qilish"]]
+  </script></div>
+
+  <h3>Topshirishdan oldingi nazorat ro‘yxati</h3>
+  <ul class="checklist">
+    <li data-pts="1">Navigatsiya panelida barcha sarlavhalar bor va tartibi to‘g‘ri</li>
+    <li data-pts="1">¶ rejimida bo‘sh Enter va bo‘sh joy bilan surishlar yo‘q</li>
+    <li data-pts="1">Mundarija, taglavhalar va havolalar F9 bilan yangilangan</li>
+    <li data-pts="1">Sahifa raqamlari to‘g‘ri, titulda raqam yo‘q</li>
+    <li data-pts="1">Imlo tekshirildi, o‘/g‘ belgilari bir xil</li>
+    <li data-pts="1">O‘zgarishlar qabul qilingan, izohlar o‘chirilgan, metama’lumot tozalangan</li>
+    <li data-pts="1">PDF eksport qilingan va ochib tekshirilgan</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">1–4-topshiriqlarni yuqorida bajardingiz (sahifa, titul, jadval, muammo–yechim). Quyida yana to‘rttasi — oson → qiyin. Hammasi avtomatik tekshiriladi.</p>
+
+  <div class="w-quiz" data-title="5. Menyu yo‘lini toping"><script type="application/json">
+  [{"q":"Jadval nomini avtomatik raqam bilan qo‘yish:","o":["Havolalar → Taglavha qo‘yish","Qo‘yish → Jadval → Nom","Maket → Nom","Bosh sahifa → Uslublar → Jadval"],"a":0,"e":"Taglavhalar Havolalar tabida."},
+   {"q":"Hoshiyalarni 3 / 1,5 / 2 / 2 sm qilish:","o":["Maket → Hoshiyalar → Maxsus hoshiyalar","Dizayn → Sahifa chegaralari","Ko‘rinish → Chizg‘ich","Bosh sahifa → Abzats"],"a":0,"e":"Sahifa parametrlari — Maket tabida."},
+   {"q":"Rahbarning tahrirlarini ko‘rib, qabul qilish:","o":["Taqriz → O‘zgarishlar → Qabul qilish","Fayl → Ma’lumotlar","Havolalar → Izoh","Ko‘rinish → O‘qish rejimi"],"a":0,"e":"Taqriz tabi — o‘zgarishlar va izohlar."},
+   {"q":"Hujjatdan yashirin metama’lumotlarni tozalash:","o":["Fayl → Ma’lumotlar → Muammolarni tekshirish → Hujjatni tekshirish","Taqriz → Imlo","Bosh sahifa → Formatni tozalash","Maket → Uzilishlar"],"a":0,"e":"Inspect Document."},
+   {"q":"Hujjatni PDF ko‘rinishida saqlash:","o":["Fayl → Boshqacha saqlash → PDF","Qo‘yish → Obyekt → PDF","Taqriz → Himoyalash","Dizayn → Eksport"],"a":0,"e":"«Boshqacha saqlash» oynasida fayl turi PDF."}]
+  </script></div>
+
+  <div class="w-order" data-title="6. Avtomatik mundarija yaratish qadamlari" data-desc="To‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Barcha bob nomlariga «Sarlavha 1», paragraflarga «Sarlavha 2» uslubini berish","Navigatsiya panelida tuzilmani tekshirish","Kursorni titul varag‘idan keyingi bo‘sh sahifaga qo‘yish","Havolalar → Mundarija → Avtomatik mundarijani tanlash","Matn o‘zgargach, mundarija ustida F9 → «Butun jadvalni yangilash»"]
+  </script></div>
+
+  <h3>7. Hisoblang</h3>
+  <div class="card" id="a04-hisob">
+    <style>
+      #a04-hisob .a04-q{display:grid;grid-template-columns:1fr 110px 90px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+      @media (max-width:640px){#a04-hisob .a04-q{grid-template-columns:1fr 1fr}}
+      #a04-hisob input{padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .95rem var(--f-mono);width:100%}
+      #a04-hisob .fb{grid-column:1/-1;font-size:.88rem;color:var(--text-2)}
+      #a04-hisob .a04-q.ok input{border-color:var(--ok)} #a04-hisob .a04-q.no input{border-color:var(--bad)}
+    </style>
+    <div class="a04-q" data-a="165"><span>a) A4 varaq kengligi 210 mm. Chap hoshiya 30 mm, o‘ng hoshiya 15 mm. Matn maydonining kengligi necha mm?</span><input type="text" inputmode="decimal" aria-label="javob"><button class="btn sm" type="button">Tekshirish</button><div class="fb"></div></div>
+    <div class="a04-q" data-a="257"><span>b) A4 balandligi 297 mm, yuqori va pastki hoshiyalar 20 mm dan. Matn maydonining balandligi necha mm?</span><input type="text" inputmode="decimal" aria-label="javob"><button class="btn sm" type="button">Tekshirish</button><div class="fb"></div></div>
+    <div class="a04-q" data-a="13"><span>c) Anketada 18 ta avtomatik raqamlangan savol bor. 5-savoldan keyin yangi savol qo‘shildi. Avval 12-savol bo‘lgan savol endi nechanchi bo‘ladi?</span><input type="text" inputmode="decimal" aria-label="javob"><button class="btn sm" type="button">Tekshirish</button><div class="fb"></div></div>
+    <div class="a04-q" data-a="3"><span>d) 1-sahifa — titul (raqam yashirilgan), 2-sahifa — mundarija, keyin «Kirish». «Kirish» sahifasi pastida qaysi raqam ko‘rinadi?</span><input type="text" inputmode="decimal" aria-label="javob"><button class="btn sm" type="button">Tekshirish</button><div class="fb"></div></div>
+    <div class="a04-q" data-a="4"><span>e) Hisobotda 3 ta taglavhali jadval bor. 1-jadvaldan oldin yangi jadval qo‘shildi. Avvalgi «3-jadval» endi qaysi raqamni oladi?</span><input type="text" inputmode="decimal" aria-label="javob"><button class="btn sm" type="button">Tekshirish</button><div class="fb"></div></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a04-hisob'); if(!w) return;
+    var izoh={'165':'210 − 30 − 15 = 165 mm.','257':'297 − 20 − 20 = 257 mm.','13':'5-savoldan keyingi barcha savollar bittaga suriladi: 12 → 13. Avtomatik raqamlashda bu o‘zi bo‘ladi.','3':'Titul hisobga kiradi (1), mundarija — 2, Kirish — 3.','4':'Hamma jadvallar bittaga suriladi; taglavha va o‘zaro havolalar F9 dan keyin o‘zi yangilanadi.'};
+    w.querySelectorAll('.a04-q').forEach(function(q){ var inp=q.querySelector('input'), fb=q.querySelector('.fb');
+      function chk(){ var v=parseFloat(inp.value.replace(',','.')), ok=v===+q.dataset.a; q.className='a04-q '+(ok?'ok':'no'); fb.innerHTML=ok?'✅ To‘g‘ri. '+izoh[q.dataset.a]:'❌ Yana o‘ylab ko‘ring.'; }
+      q.querySelector('button').addEventListener('click',chk); inp.addEventListener('keydown',function(e){ if(e.key==='Enter') chk(); }); });
+  })();
+  </script>
+
+  <div class="w-tf" data-title="8. Word xatti-harakatlari"><script type="application/json">
+  [{"s":"Raqamlangan ro‘yxatda Shift+Tab bandni yuqori darajaga ko‘taradi.","a":true,"e":"Tab — pastga, Shift+Tab — yuqoriga."},
+   {"s":"Rasm «Matn qatorida» joylashuvida bo‘lsa, uni abzats tekislash tugmalari bilan markazga qo‘yish mumkin.","a":true,"e":"Bunday rasm o‘zini katta harf kabi tutadi."},
+   {"s":"Mundarija matn o‘zgarishi bilan darhol avtomatik yangilanadi.","a":false,"e":"F9 yoki «Mundarijani yangilash» kerak."},
+   {"s":"Faqat bitta sahifani albom qilish uchun sahifa uzilishi (Ctrl+Enter) yetarli.","a":false,"e":"Yo‘nalish bo‘lim parametri — bo‘lim uzilishlari kerak."},
+   {"s":"PDF eksportida sarlavhalar bo‘yicha xatcho‘plar yaratish mumkin.","a":true,"e":"Boshqacha saqlash → PDF → Parametrlar."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Sahifa sozlamalari ish oxirida o‘zgartirildi</td><td>Jadvallar va rasmlar siljiydi, hamma narsa qayta tekshiriladi</td><td>Hoshiya va uslublar — birinchi qadam</td></tr>
+    <tr><td>Titul elementlari Enter va bo‘sh joylar bilan joylashtirilgan</td><td>Boshqa kompyuterda «suzib ketadi»</td><td>Tekislash, chekinish, abzats intervallari</td></tr>
+    <tr><td>Anketa variantlari raqamsiz</td><td>Kodlash va ma’lumot kiritish qiyinlashadi</td><td>Har bir variantga kod raqam</td></tr>
+    <tr><td>Rasm «Matn oldida» yoki «Matn ortida» joylashgan</td><td>Matn qo‘shilganda rasm boshqa joyga «uchib ketadi»</td><td>«Matn qatorida» + alohida abzats</td></tr>
+    <tr><td>Diagramma sarlavhasi va taglavha ikkalasi bor</td><td>Nom takrorlanadi</td><td>Diagramma ichidagi sarlavhani o‘chirish</td></tr>
+    <tr><td>PDF tekshirilmasdan yuborilgan</td><td>Shriftlar almashgan yoki mundarija eskirgan bo‘lishi mumkin</td><td>PDF’ni ochib, sahifama-sahifa ko‘rib chiqish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Tadqiqot to‘plami» — bitta fayl, uchta hujjat</h3>
+    <p>Kompyuteringizdagi Word’da o‘zingiz tanlagan sotsiologik mavzu bo‘yicha <b>bitta hujjat</b> tayyorlang: titul → avtomatik mundarija → tadqiqot dasturi (skelet va qisqa matn) → anketa (kamida 12 savol, 1 ta matritsa) → hisobot namunasi (bitta jadval va bitta diagramma, uydirma emas — sinfdoshlaringiz orasida 10 ta mini-so‘rov o‘tkazing). Hujjatni PDF ga eksport qiling. <span class="xp">+50 XP</span></p>
+    <ul class="checklist">
+      <li data-pts="2">Sahifa va «Oddiy» uslubi talablarga mos; ¶ rejimida «soxta» formatlash yo‘q</li>
+      <li data-pts="2">Titul namunaga mos, raqamsiz; mundarija avtomatik va yangilangan</li>
+      <li data-pts="2">Dastur: metodologik va metodik qismlar sarlavha uslublari bilan</li>
+      <li data-pts="2">Anketa: murojaat, yo‘riqnoma, avtomatik raqamlash, kodlar, matritsa, pasport qismi</li>
+      <li data-pts="2">Jadval va diagramma: taglavha, manba, n; matnda o‘zaro havola</li>
+      <li data-pts="2">PDF eksport, xatcho‘plar, metama’lumot tozalangan, fayl nomi qoidaga mos</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Abzats chekinishini qanday berish to‘g‘ri?","o":["Abzats sozlamasida «Birinchi qator: 1,25 sm»","Tab tugmasi bilan","Beshta bo‘sh joy bilan","Shriftni kattalashtirib"],"a":0,"e":"Sozlama barcha abzatslarda bir xil ishlaydi."},
+   {"q":"Titul varag‘ida «Bajardi / Ilmiy rahbar» bloki odatda qayerda bo‘ladi?","o":["O‘rtadan pastroq, o‘ng tomonda","Yuqorida markazda","Eng pastda markazda","Chap yuqori burchakda"],"a":0,"e":"OTM nomi — yuqorida, mavzu — o‘rtada, muallif — o‘ngda, shahar va yil — pastda."},
+   {"q":"Jadval ostidagi «Manba: muallif tadqiqoti, 2026, n = 312» nima uchun kerak?","o":["O‘quvchi ma’lumot qayerdan va qancha respondentdan olinganini bilishi uchun","Jadvalni chiroyli qilish uchun","Word talab qilgani uchun","Sahifani to‘ldirish uchun"],"a":0,"e":"Manba va tanlanma hajmi — ishonchlilik belgisi."},
+   {"q":"Rasm matn qo‘shilganda boshqa joyga «uchib ketmasligi» uchun qaysi joylashuv?","o":["Matn qatorida (In Line with Text)","Matn oldida","Matn ortida","Kvadrat bo‘ylab"],"a":0,"e":"Rasm abzatsga bog‘lanadi va matn bilan birga harakatlanadi."},
+   {"q":"Topshirishdan oldin barcha maydonlarni yangilash usuli?","o":["Ctrl+A, keyin F9","Ctrl+S","F7","Ctrl+Enter"],"a":0,"e":"Mundarija, taglavhalar, havolalar bir yo‘la yangilanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Hujjat tayyorlashni nima uchun sahifa va uslub sozlamalaridan boshlash kerak?</summary><p>Keyin yozilgan barcha matn avtomatik talablarga mos chiqadi; oxirida sozlash esa jadval va rasmlarni siljitadi va ko‘p qo‘l mehnati talab qiladi.</p></details>
+    <details class="qa"><summary>«Oddiy» uslubida qaysi parametrlar sozlanadi?</summary><p>Shrift (tur, o‘lcham) va abzats (interval, birinchi qator chekinishi, tekislash, abzatslar orasidagi interval).</p></details>
+    <details class="qa"><summary>Titul varag‘i elementlari qanday joylashtiriladi?</summary><p>Vazirlik, OTM, fakultet va kafedra — yuqorida markazda; hujjat turi va mavzu — o‘rtada; bajaruvchi va rahbar — o‘ngda; shahar va yil — pastda; sahifa raqami ko‘rsatilmaydi.</p></details>
+    <details class="qa"><summary>Tadqiqot dasturi skeleti qanday sarlavhalardan iborat?</summary><p>Metodologik qism (dolzarblik, obyekt va predmet, maqsad va vazifalar, tushunchalar, gipotezalar) va metodik qism (tanlanma, usul, ish rejasi).</p></details>
+    <details class="qa"><summary>Anketani Word’da tayyorlashda qaysi vositalardan foydalanasiz?</summary><p>Raqamlangan va ko‘p darajali ro‘yxatlar, kodli variantlar, ☐ belgisi, matritsa uchun jadval, «Keyingisi bilan birga», sahifa uzilishi.</p></details>
+    <details class="qa"><summary>Jadval qanday rasmiylashtiriladi?</summary><p>Nomi ustida, raqamli; sarlavha qatori qalin; sonlar o‘ngga; birlik sarlavhada; 12 pt; «Jami» qatori; ostida manba va n.</p></details>
+    <details class="qa"><summary>Rasm yoki diagramma qanday joylashtiriladi?</summary><p>«Matn qatorida», alohida markazlangan abzatsda, chekinishsiz; taglavha ostida; matnda o‘zaro havola bilan.</p></details>
+    <details class="qa"><summary>Topshirishdan oldingi texnik ko‘rik nimalardan iborat?</summary><p>Navigatsiya paneli, ¶ rejimi, maydonlarni yangilash, sahifa raqamlari, imlo, o‘zgarishlarni qabul qilish, hujjatni tekshirish, PDF eksport va uni ko‘rib chiqish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Ilmiy axborot, akademik halollik va raqamli media savodxonligi»</b> (12 soat). Variantingiz bo‘yicha Word’da ilmiy-amaliy hujjat tayyorlang: barcha manbalar Havolalar → Iqtibos qo‘yish orqali, bibliografiya avtomatik; respondent so‘zlari anonimlashtirilgan; boshqalarning matni faqat iqtibos ko‘rinishida.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["«Talabalarning ijtimoiy tarmoqlardagi faolligi» — anketa (15 savol, 1 matritsa) va titul.","«Mahalla yoshlarining bo‘sh vaqti» — tadqiqot dasturi (to‘liq skelet, ish rejasi jadvali).","«Raqamli kutubxonadan foydalanish» — 3 sahifali hisobot namunasi (2 jadval, 1 diagramma).","«Talabalarning yarim kunlik ishi» — anketa va kodlash daftari (Word jadvalida).","«Akademik halollik: talabalar fikri» — intervyu yo‘riqnomasi va xabardor rozilik shakli.","«Onlayn ta’lim platformalari» — hisobot: albom sahifadagi keng jadval bilan.","«Yotoqxona sharoiti» — anketa: elektron to‘ldiriladigan shakl (bayroqcha elementlari).","«Kitobxonlik madaniyati» — ilmiy maqola: 5 ta manba, APA bibliografiya, sahifa osti izohlari.","«Shahar transporti va talabalar» — tadqiqot dasturi va anketa bitta faylda, umumiy mundarija bilan.","«Oila va raqamli texnologiyalar» — hisobot: O‘zgarishlarni kuzatish rejimida juftingiz bilan o‘zaro taqriz.","«Talabalarning sport bilan shug‘ullanishi» — kafedra uchun Word shabloni (.dotx) va uning asosida hujjat.","«Kasb tanlash motivlari» — anketa, hisobot namunasi va PDF (xatcho‘plar bilan)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Hujjat mazmuni va tuzilmasi variantga to‘liq mos</td><td>2</td></tr>
+    <tr><td>Sahifa, uslublar, titul, mundarija talablarga mos</td><td>1</td></tr>
+    <tr><td>Jadval/rasm/iqtiboslar to‘g‘ri rasmiylashtirilgan, bibliografiya avtomatik</td><td>1</td></tr>
+    <tr><td>Akademik halollik: iqtiboslar manbali, respondentlar anonim; PDF va fayl nomi to‘g‘ri</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Avval poydevor</b>Hoshiyalar va «Oddiy» uslubi — birinchi qadam, matn — keyin.</div>
+    <div><b>Titul</b>Tekislash va intervallar bilan; raqam yashirilgan.</div>
+    <div><b>Dastur</b>Sarlavha uslublaridagi skelet, ro‘yxatlar, ish rejasi jadvali.</div>
+    <div><b>Anketa</b>Murojaat, avtomatik raqamlar, kodli variantlar, matritsa, pasport qismi.</div>
+    <div><b>Jadval</b>Nomi ustida, qalin sarlavha, sonlar o‘ngda, birlik sarlavhada, manba va n.</div>
+    <div><b>Rasm</b>Matn qatorida, markazda, nomi ostida, o‘zaro havola bilan.</div>
+    <div><b>Texnik ko‘rik</b>Navigatsiya, ¶, F9, imlo, o‘zgarishlar, metama’lumot, PDF.</div>
+  </div>
+</section>

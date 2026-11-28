@@ -1,0 +1,203 @@
+ avval sahifa va uslublar, keyin matn . Yozib bo‘lgach formatlashga urinish — kiyimni tikib bo‘lgach o‘lcham olishga o‘xshaydi."
+}
+-->
+ Hujjatingiz kafedra talablariga 60 soniyada mos keladimi? 
+Kafedra yo‘riqnomasida 10 ta band: A4, chap hoshiya 3 sm, o‘ng 1,5 sm, Times New Roman 14, interval 1,5, abzats 1,25 sm, sahifa raqami pastda… Ko‘pchilik talabalar bu bandlarni 30 sahifali ish tugagach, har bir sahifada qo‘lda «tuzatadi» — va baribir nimadir chetda qoladi. Bugun teskarisini qilamiz: talablarni bir marta sozlaymiz, keyin matn o‘zi to‘g‘ri chiqadi.
+Tayanch iboralar
+Nazariy eslatma
+4.1-jadval. Talab → Word’dagi yo‘li
+ Talab Qayerda sozlanadi 
+ Hoshiyalar 3 / 1,5 / 2 / 2 sm Maket → Hoshiyalar → Maxsus hoshiyalar 
+ Times New Roman, 14 pt, interval 1,5, chekinish 1,25 sm «Oddiy» uslubi: o‘ng tugma → O‘zgartirish → Format → Shrift / Abzats 
+ Sarlavhalar bir xil, mundarijada «Sarlavha 1», «Sarlavha 2» uslublari 
+ Sahifa raqami pastda markazda, titulda yo‘q Qo‘yish → Sahifa raqami + «Birinchi sahifa boshqacha» 
+ Jadval va rasm nomlari raqamlangan Havolalar → Taglavha qo‘yish 
+ Har bob yangi sahifadan Ctrl + Enter yoki «Sarlavha 1» uslubida «Sahifadan oldin uzilish» 
+Microsoft Word dasturida sotsiologik tadqiqot hujjatlarini tayyorlash
+Bugungi ishning «xaritasi». Avval maqsad va vositalar, keyin hujjatning poydevori — sahifa sozlamalari.
+🎯 Ish maqsadi
+Sotsiologik tadqiqotning uchta asosiy hujjati — tadqiqot dasturi, anketa va hisobot — uchun kafedra talablariga mos, uslublar asosida qurilgan Word hujjatlarini yaratish.
+🧰 Jihozlar va dasturlar
+Microsoft Word (2016 yoki undan yangi / Microsoft 365). Muqobil: LibreOffice Writer yoki Google Docs — menyu nomlari biroz farq qiladi, tamoyillar bir xil. Ushbu sahifadagi simulyatorlar — mashq uchun.
+Bajarish tartibi
+1-topshiriq. Sahifa va asosiy uslubni sozlang
+Simulyatorda Word yangi hujjatining odatiy sozlamalari turibdi. Ularni o‘ngdagi talablarga moslang: ko‘rinish jonli o‘zgaradi. Tayyor bo‘lgach — 🧪 Tekshirish .
+Maket → Hoshiyalar (sm)
+ Chap 
+ O‘ng 
+ Yuqori 
+ Pastki 
+ Yo‘nalish Kitob (portret) Albom (landshaft) 
+«Oddiy» uslubi → Shrift
+ Shrift Calibri Aptos Arial Times New Roman 
+ O‘lcham (pt) 11 12 14 16 
+«Oddiy» uslubi → Abzats
+ Qatorlar oralig‘i Ko‘paytiruvchi 1,08 Bittalik (1,0) 1,5 qator Ikkilik (2,0) 
+ Birinchi qator chekinishi (sm) yo‘q 1,0 1,25 1,5 
+ Tekislash Chapga Markazga Ikki chet bo‘yicha 
+ Talablar: A4 kitob; hoshiyalar: chap 3, o‘ng 1,5, yuqori 2, pastki 2 sm; Times New Roman 14; interval 1,5; chekinish 1,25 sm; ikki chet bo‘yicha.
+ 🧪 Tekshirish ↻ Standart holat 
+Tadqiqot 2026-yil oktyabr–noyabr oylarida Andijon davlat universiteti talabalari orasida onlayn anketa usulida o‘tkazildi. Tanlanma hajmi 312 nafar respondentni tashkil etdi.
+Respondentlarning yarmidan ko‘pi raqamli kutubxonadan haftada bir martadan kam foydalanishini ma’lum qildi. Asosiy sabab sifatida saytning telefonda noqulayligi ko‘rsatildi.
+Natijalar kutubxona xizmatlarini raqamlashtirishda talabalar fikrini inobatga olish zarurligini ko‘rsatadi.
+ Word’da shunday bajaring 
+Hoshiyalar: Maket → Hoshiyalar → Maxsus hoshiyalar . Shrift va abzats: «Uslublar» galereyasida «Oddiy» ustida o‘ng tugma → O‘zgartirish → pastdagi Format → Shrift… va Format → Abzats… . Oxirida «Ushbu shablon asosidagi yangi hujjatlarda» belgisini qo‘ysangiz, keyingi hujjatlar ham shunday ochiladi.
+Hisobot shakli (amaliyot yakunida topshiriladi)
+Sahifa parametrlari va «Oddiy» uslubi talablarga mos (ekran rasmi: «Abzats» oynasi)
+Titul varag‘i to‘g‘ri rasmiylashtirilgan, unda sahifa raqami yo‘q
+Tadqiqot dasturi skeleti sarlavha uslublari bilan, avtomatik mundarija bor
+Anketa: avtomatik raqamlangan savollar, kodli variantlar, kamida bitta matritsa-jadval
+Kamida bitta jadval va bitta diagramma/rasm taglavha va manba bilan
+Hujjat PDF shaklida eksport qilingan, fayl nomi qoidaga mos
+Microsoft Word dasturida sotsiologik anketa, tadqiqot dasturi va hisobot hujjatlarini yaratish
+Uchta hujjatni bitta mavzu atrofida quramiz: «Talabalarning raqamli kutubxonadan foydalanishi» . Har biri uchun — namunaviy topshiriq qadamma-qadam.
+Namunaviy topshiriq A. Titul varag‘i
+Elementlarni yozing
+Har bir element — alohida abzats: vazirlik va OTM nomi, fakultet va kafedra, hujjat turi, mavzu, bajardi/rahbar, shahar va yil.
+Tekislang, bo‘sh joy bilan emas
+Yuqori qism va mavzu — markazda ( Ctrl + E ); «Bajardi / Ilmiy rahbar» bloki — o‘ng tomonda (chapdan chekinish bilan, masalan 9 sm); shahar va yil — eng pastda markazda.
+Vertikal masofani abzats intervali bilan bering
+Enter’ni 10 marta bosish o‘rniga: Abzats → Interval → Oldidan: 120 pt . Titul oxirida — Ctrl + Enter .
+Raqamni yashiring
+Sahifa raqami qo‘yilgach, kolontitulda «Birinchi sahifa boshqacha» belgisini qo‘ying.
+2-topshiriq. Titul varag‘ini yig‘ing
+Har bir element uchun sahifadagi joyini tanlang — maket jonli yangilanadi.
+ 🧪 Tekshirish 
+Namunaviy topshiriq B. Tadqiqot dasturi skeleti
+Sarlavhalarni uslub bilan yozing
+«1. Metodologik qism» va «2. Metodik qism» — Sarlavha 1; ichidagi «1.1. Muammoning dolzarbligi», «1.2. Obyekt va predmet», «1.3. Maqsad va vazifalar», «1.4. Asosiy tushunchalar», «1.5. Gipotezalar», «2.1. Tanlanma», «2.2. Ma’lumot yig‘ish usuli», «2.3. Ish rejasi» — Sarlavha 2.
+Vazifa va gipotezalar — raqamlangan ro‘yxat
+Bosh sahifa → Raqamlash. Ro‘yxatni tugatish uchun bo‘sh qatorda Enter’ni yana bir marta bosing.
+Ish rejasi — jadval
+Qo‘yish → Jadval (4 ustun): Bosqich | Muddat | Mas’ul | Natija. Sarlavha qatorini qalin qiling va «har sahifada takrorlash»ni yoqing.
+Mundarija
+Titul ortidan: Havolalar → Mundarija → Avtomatik. Navigatsiya panelida skelet ko‘rinayotganini tekshiring (Ko‘rinish → Navigatsiya paneli).
+Namunaviy topshiriq C. Anketa
+Murojaat va yo‘riqnoma
+Anketa boshida — kursivda qisqa murojaat: kim, nima maqsadda, anonimlik kafolati, taxminiy vaqt. So‘ng yo‘riqnoma: «Javobingiz raqamini belgilang».
+Savollar — avtomatik raqamlash
+Savollar raqamlangan ro‘yxat; javob variantlari — ichki daraja ( Tab bilan pastki darajaga tushiriladi) yoki ☐ belgili abzatslar.
+Matritsa savol — jadval
+Satrlar — fikrlar, ustunlar — shkala («To‘liq qo‘shilaman» … «Umuman qo‘shilmayman»), kataklarda — ☐ va kod.
+Ajralib qolishdan himoya
+Savol abzatslarida «Keyingisi bilan birga»; har bir blok yangi sahifadan.
+Pasport qismi va minnatdorchilik
+Jins, yosh, kurs, fakultet — oxirida; so‘ng «Ishtirokingiz uchun rahmat!».
+Matn, jadval, rasm va boshqa elementlarni belgilangan talablar asosida rasmiylashtirish
+Hujjatdagi har bir element turi uchun «qoidalar kartasi». Ularni bir marta o‘rganib, har bir ishingizda qo‘llang.
+4.2-jadval. Elementlarni rasmiylashtirish qoidalari
+ Element Qoida Word vositasi 
+ Asosiy matn «Oddiy» uslubi; atamalar kursivda; inglizcha atama birinchi marta qavsda Uslublar, Ctrl + I 
+ Jadval Nomi ustida («1-jadval. …»), sarlavha qatori qalin, sonlar o‘ngga, birlik sarlavhada, 12 pt, ostida manba Taglavha, Jadval xususiyatlari 
+ Rasm, diagramma Alohida abzatsda markazda («Matn qatorida»), nomi ostida («1-rasm. …»), sifati aniq, kerak bo‘lsa manba Matn bilan joylashuv, Taglavha 
+ Formulalar, statistik belgilar Formula muharriri bilan; n, %, M (o‘rtacha) belgilari bir xil Qo‘yish → Tenglama ( Alt + = ) 
+ Iqtibos va manbalar Har bir iqtibos manbaga havola bilan; ro‘yxat yagona uslubda (APA yoki GOST) Havolalar → Iqtibos qo‘yish 
+ Respondent so‘zlari Qo‘shtirnoqda, anonim: «(ayol, 19 yosh, 1-kurs)» «Iqtibos» uslubi 
+3-topshiriq. Jadvalni talabga keltiring
+Chastota jadvali «xom» holatda. Sozlamalarni o‘zgartiring — jadval jonli o‘zgaradi. Barcha 8 talab bajarilishi kerak.
+ Jadval nomi joyi Jadval ostida Jadval ustida Nomsiz 
+ Nom ko‘rinishi Jadval: foydalanish 1-jadval. Talabalarning raqamli kutubxonadan foydalanish chastotasi 
+ Sarlavha qatori Oddiy Qalin 
+ Sonlarni tekislash Chapga O‘ngga 
+ Birlik (%) Har bir katakda Sarlavhada: «Ulushi, %» 
+ Jadval shrifti 14 pt 12 pt 
+ «Jami» qatori Yo‘q Bor 
+ Manba izohi Yo‘q Bor 
+ 🧪 Tekshirish 
+Rasm va diagrammalar
+Qo‘yish
+ Qo‘yish → Rasm yoki Excel’dan diagrammani nusxalab qo‘yish (Excel bilan bog‘langan holda yoki rasm sifatida).
+Joylashuv
+Rasmni tanlab, yon tomondagi «Joylashuv parametrlari» tugmasi → Matn qatorida . Abzatsni markazga tekislang, birinchi qator chekinishini olib tashlang (aks holda rasm o‘ngga siljiydi).
+Taglavha
+Rasmni tanlab: Havolalar → Taglavha qo‘yish , nishon: «Rasm», joyi: «Tanlangan elementdan pastda».
+Matnda havola
+«Natijalar 1-rasmda ko‘rsatilgan» — Havolalar → O‘zaro havola orqali, qo‘lda emas.
+ Diagramma ustidagi sarlavha 
+Excel diagrammasining o‘z sarlavhasi bo‘lsa va pastda yana taglavha qo‘yilsa — nom ikki marta takrorlanadi. Hisobotda diagramma ichidagi sarlavhani o‘chirib, faqat Word taglavhasini qoldiring.
+Tayyor hujjatning umumiy tuzilishi va ko‘rinishini tahrirlash
+Hujjat yozib bo‘lindi. Endi — «texnik ko‘rik». Uchuvchilar parvozdan oldin nazorat ro‘yxati bo‘yicha tekshiradi; siz ham topshirishdan oldin shunday qiling.
+Tuzilmani tekshirish
+🧭 Navigatsiya paneli
+ Ko‘rinish → Navigatsiya paneli . Barcha bob va paragraflar daraxtda bormi? Tartibi to‘g‘rimi? Bo‘limni sudrab, boshqa joyga ko‘chirish mumkin — matni bilan birga ko‘chadi.
+¶ Rentgen
+ Ctrl + Shift + 8 : ketma-ket ¶¶¶ (bo‘sh Enter’lar), ···· (bo‘sh joy bilan surish), chekinish o‘rnidagi Tab’lar bormi? Ularni olib tashlab, abzats sozlamalari bilan almashtiring.
+Ko‘rinishni tahrirlash
+ Uslublar bo‘yicha: biror sarlavha boshqacha ko‘rinsa — uni tanlab, Ctrl + Space (qo‘lda formatni tozalash) va kerakli uslubni qayta bering.
+ «Osilib qolgan» sarlavhalar: sahifa oxirida qolgan sarlavha — «Sarlavha» uslubida «Keyingisi bilan birga» yoqilgan bo‘lishi kerak (sukut bo‘yicha yoqilgan).
+ Keng jadval: albom sahifaga — oldidan va keyin Maket → Uzilishlar → Keyingi sahifa , so‘ng faqat shu bo‘lim yo‘nalishini o‘zgartirish.
+ Sahifa raqamlari: barcha sahifada ketma-ket, titulda yo‘q.
+ Maydonlarni yangilash: Ctrl + A → F9 (mundarija — «Butun jadvalni yangilash»).
+Mazmun va xavfsizlik
+ Imlo: F7 ; o‘zbek matnida o' → o‘ almashtirish ( Ctrl + H ).
+ Rahbar bilan ishlash: Taqriz → O‘zgarishlarni kuzatish va izohlar; yakunda barcha o‘zgarishlarni qabul qilib, izohlarni o‘chirish.
+ Maxfiylik: ilovadagi ro‘yxatlarda respondent ismlari yo‘qmi? Fayl → Ma’lumotlar → Muammolarni tekshirish → Hujjatni tekshirish .
+ Eksport: Fayl → Boshqacha saqlash → PDF ; «Parametrlar»da «Sarlavhalar bo‘yicha xatcho‘plar yaratish» — PDF’da ham mundarija paneli bo‘ladi.
+4-topshiriq. Muammo va uning vositasi
+Topshirishdan oldingi nazorat ro‘yxati
+Navigatsiya panelida barcha sarlavhalar bor va tartibi to‘g‘ri
+¶ rejimida bo‘sh Enter va bo‘sh joy bilan surishlar yo‘q
+Mundarija, taglavhalar va havolalar F9 bilan yangilangan
+Sahifa raqamlari to‘g‘ri, titulda raqam yo‘q
+Imlo tekshirildi, o‘/g‘ belgilari bir xil
+O‘zgarishlar qabul qilingan, izohlar o‘chirilgan, metama’lumot tozalangan
+PDF eksport qilingan va ochib tekshirilgan
+Mustaqil topshiriqlar
+1–4-topshiriqlarni yuqorida bajardingiz (sahifa, titul, jadval, muammo–yechim). Quyida yana to‘rttasi — oson → qiyin. Hammasi avtomatik tekshiriladi.
+7. Hisoblang
+ a) A4 varaq kengligi 210 mm. Chap hoshiya 30 mm, o‘ng hoshiya 15 mm. Matn maydonining kengligi necha mm? Tekshirish 
+ b) A4 balandligi 297 mm, yuqori va pastki hoshiyalar 20 mm dan. Matn maydonining balandligi necha mm? Tekshirish 
+ c) Anketada 18 ta avtomatik raqamlangan savol bor. 5-savoldan keyin yangi savol qo‘shildi. Avval 12-savol bo‘lgan savol endi nechanchi bo‘ladi? Tekshirish 
+ d) 1-sahifa — titul (raqam yashirilgan), 2-sahifa — mundarija, keyin «Kirish». «Kirish» sahifasi pastida qaysi raqam ko‘rinadi? Tekshirish 
+ e) Hisobotda 3 ta taglavhali jadval bor. 1-jadvaldan oldin yangi jadval qo‘shildi. Avvalgi «3-jadval» endi qaysi raqamni oladi? Tekshirish 
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘risi 
+ Sahifa sozlamalari ish oxirida o‘zgartirildi Jadvallar va rasmlar siljiydi, hamma narsa qayta tekshiriladi Hoshiya va uslublar — birinchi qadam 
+ Titul elementlari Enter va bo‘sh joylar bilan joylashtirilgan Boshqa kompyuterda «suzib ketadi» Tekislash, chekinish, abzats intervallari 
+ Anketa variantlari raqamsiz Kodlash va ma’lumot kiritish qiyinlashadi Har bir variantga kod raqam 
+ Rasm «Matn oldida» yoki «Matn ortida» joylashgan Matn qo‘shilganda rasm boshqa joyga «uchib ketadi» «Matn qatorida» + alohida abzats 
+ Diagramma sarlavhasi va taglavha ikkalasi bor Nom takrorlanadi Diagramma ichidagi sarlavhani o‘chirish 
+ PDF tekshirilmasdan yuborilgan Shriftlar almashgan yoki mundarija eskirgan bo‘lishi mumkin PDF’ni ochib, sahifama-sahifa ko‘rib chiqish 
+Boss level
+Boss level: «Tadqiqot to‘plami» — bitta fayl, uchta hujjat
+Kompyuteringizdagi Word’da o‘zingiz tanlagan sotsiologik mavzu bo‘yicha bitta hujjat tayyorlang: titul → avtomatik mundarija → tadqiqot dasturi (skelet va qisqa matn) → anketa (kamida 12 savol, 1 ta matritsa) → hisobot namunasi (bitta jadval va bitta diagramma, uydirma emas — sinfdoshlaringiz orasida 10 ta mini-so‘rov o‘tkazing). Hujjatni PDF ga eksport qiling. +50 XP 
+Sahifa va «Oddiy» uslubi talablarga mos; ¶ rejimida «soxta» formatlash yo‘q
+Titul namunaga mos, raqamsiz; mundarija avtomatik va yangilangan
+Dastur: metodologik va metodik qismlar sarlavha uslublari bilan
+Anketa: murojaat, yo‘riqnoma, avtomatik raqamlash, kodlar, matritsa, pasport qismi
+Jadval va diagramma: taglavha, manba, n; matnda o‘zaro havola
+PDF eksport, xatcho‘plar, metama’lumot tozalangan, fayl nomi qoidaga mos
+Mustahkamlash
+Nazorat savollari
+Hujjat tayyorlashni nima uchun sahifa va uslub sozlamalaridan boshlash kerak?
+Keyin yozilgan barcha matn avtomatik talablarga mos chiqadi; oxirida sozlash esa jadval va rasmlarni siljitadi va ko‘p qo‘l mehnati talab qiladi.
+«Oddiy» uslubida qaysi parametrlar sozlanadi?
+Shrift (tur, o‘lcham) va abzats (interval, birinchi qator chekinishi, tekislash, abzatslar orasidagi interval).
+Titul varag‘i elementlari qanday joylashtiriladi?
+Vazirlik, OTM, fakultet va kafedra — yuqorida markazda; hujjat turi va mavzu — o‘rtada; bajaruvchi va rahbar — o‘ngda; shahar va yil — pastda; sahifa raqami ko‘rsatilmaydi.
+Tadqiqot dasturi skeleti qanday sarlavhalardan iborat?
+Metodologik qism (dolzarblik, obyekt va predmet, maqsad va vazifalar, tushunchalar, gipotezalar) va metodik qism (tanlanma, usul, ish rejasi).
+Anketani Word’da tayyorlashda qaysi vositalardan foydalanasiz?
+Raqamlangan va ko‘p darajali ro‘yxatlar, kodli variantlar, ☐ belgisi, matritsa uchun jadval, «Keyingisi bilan birga», sahifa uzilishi.
+Jadval qanday rasmiylashtiriladi?
+Nomi ustida, raqamli; sarlavha qatori qalin; sonlar o‘ngga; birlik sarlavhada; 12 pt; «Jami» qatori; ostida manba va n.
+Rasm yoki diagramma qanday joylashtiriladi?
+«Matn qatorida», alohida markazlangan abzatsda, chekinishsiz; taglavha ostida; matnda o‘zaro havola bilan.
+Topshirishdan oldingi texnik ko‘rik nimalardan iborat?
+Navigatsiya paneli, ¶ rejimi, maydonlarni yangilash, sahifa raqamlari, imlo, o‘zgarishlarni qabul qilish, hujjatni tekshirish, PDF eksport va uni ko‘rib chiqish.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Ilmiy axborot, akademik halollik va raqamli media savodxonligi» (12 soat). Variantingiz bo‘yicha Word’da ilmiy-amaliy hujjat tayyorlang: barcha manbalar Havolalar → Iqtibos qo‘yish orqali, bibliografiya avtomatik; respondent so‘zlari anonimlashtirilgan; boshqalarning matni faqat iqtibos ko‘rinishida.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Hujjat mazmuni va tuzilmasi variantga to‘liq mos 2 
+ Sahifa, uslublar, titul, mundarija talablarga mos 1 
+ Jadval/rasm/iqtiboslar to‘g‘ri rasmiylashtirilgan, bibliografiya avtomatik 1 
+ Akademik halollik: iqtiboslar manbali, respondentlar anonim; PDF va fayl nomi to‘g‘ri 1 
+Xulosa
+ Avval poydevor Hoshiyalar va «Oddiy» uslubi — birinchi qadam, matn — keyin.
+ Titul Tekislash va intervallar bilan; raqam yashirilgan.
+ Dastur Sarlavha uslublaridagi skelet, ro‘yxatlar, ish rejasi jadvali.
+ Anketa Murojaat, avtomatik raqamlar, kodli variantlar, matritsa, pasport qismi.
+ Jadval Nomi ustida, qalin sarlavha, sonlar o‘ngda, birlik sarlavhada, manba va n.
+ Rasm Matn qatorida, markazda, nomi ostida, o‘zaro havola bilan.
+ Texnik ko‘rik Navigatsiya, ¶, F9, imlo, o‘zgarishlar, metama’lumot, PDF.

@@ -1,0 +1,155 @@
+ aniqlik muhim. Tezlik o‘zi keladi."
+}
+-->
+ Bitta savol — to‘rtta ustun? Qanday qilib? 
+«Qaysi ijtimoiy tarmoqlardan foydalanasiz? (bir nechta javob mumkin)» savoliga bitta respondent «Telegram, Instagram», boshqasi «YouTube, TikTok, Telegram» deb javob berdi. Ularni bitta katakka yozsangiz, «Telegram’dan necha foiz talaba foydalanadi?» degan eng oddiy savolga javob topa olmaysiz. To‘g‘ri yechim — har bir tarmoq uchun alohida ustun. Bugun aynan shunday «arxitektura» qarorlarini qabul qilishni o‘rganasiz.
+Tayanch iboralar
+Nazariy eslatma
+5.1-jadval. Savol turi → jadvaldagi tuzilma
+ Savol turi Misol Ustunlar Qiymatlar 
+ Bitta javobli (nominal) Qayerda yashaysiz? 1 ta kodlar 1, 2, 3, 4 
+ Bitta javobli (tartibli, shkala) «…xalaqit beradi»ga munosabat 1 ta 1–4 (+ 9 «bilmayman») 
+ Sonli Yoshingiz? Kuniga necha soat? 1 ta son o‘zi (birliksiz) 
+ Bir nechta javobli Qaysi tarmoqlardan foydalanasiz? variantlar soni har birida 1/0 
+ Ochiq (matnli) Taklifingiz 1 ta matn (keyin kodlanadi) 
+Microsoft Excelda sotsiologik ma’lumotlar jadvalini yaratish
+🎯 Ish maqsadi
+Qog‘oz yoki onlayn anketa javoblarini tahlilga tayyor, xatolardan himoyalangan Excel ishchi kitobiga aylantirish: kodlash daftari, ma’lumotlar jadvali va kiritish qoidalari bilan.
+🧰 Jihozlar
+Microsoft Excel (2016+ / Microsoft 365) yoki Google Sheets, LibreOffice Calc. To‘ldirilgan anketalar (bugun — sahifadagi 3 ta namunaviy anketa va o‘z guruhingizdagi mini-so‘rov).
+Bugungi anketa: «Talabalar va ijtimoiy tarmoqlar»
+ 1. Jinsingiz? ☐ 1. Erkak ☐ 2. Ayol
+ 2. Yoshingiz (to‘liq yillar): ______
+ 3. Kursingiz? ☐ 1 ☐ 2 ☐ 3 ☐ 4
+ 4. Qayerda yashaysiz? ☐ 1. Ota-onam bilan ☐ 2. Talabalar turar joyida ☐ 3. Ijarada ☐ 4. Boshqa
+ 5. Qaysi ijtimoiy tarmoqlardan foydalanasiz? (bir nechta javob mumkin) ☐ Telegram ☐ Instagram ☐ YouTube ☐ TikTok
+ 6. Kuniga taxminan necha soat ijtimoiy tarmoqlarda bo‘lasiz? ______ soat
+ 7. «Ijtimoiy tarmoqlar o‘qishimga xalaqit beradi» fikriga munosabatingiz: ☐ 1. To‘liq qo‘shilaman ☐ 2. Qo‘shilaman ☐ 3. Qo‘shilmayman ☐ 4. Umuman qo‘shilmayman ☐ 9. Bilmayman
+ 8. Universitetga taklifingiz: ______________________
+Bajarish tartibi
+Hisobot shakli
+«Kodlar» varag‘i: o‘zgaruvchi, savol, tur, kodlar, yo‘qolgan qiymat
+«Ma’lumotlar» varag‘i: 1-satr — nomlar, A ustun — ID, kamida 15 respondent
+Bir nechta javobli savol 0/1 ustunlarga ajratilgan
+Kamida 3 ta ustunda ma’lumotlarni tekshirish qoidasi
+Aqlli jadval, muzlatilgan sarlavha, son formatlari
+Fayl nomi qoidaga mos, bulutda yoki 2 joyda saqlangan
+Sotsiologik tadqiqot natijalari uchun Excel ishchi jadvalining tuzilishini shakllantirish
+Arxitektor avval chizma chizadi, keyin g‘isht teradi. Bizning chizmamiz — o‘zgaruvchilar ro‘yxati va kodlash daftari.
+Namunaviy topshiriq: ishchi kitob karkasi
+Varaqlarni yarating va nomlang
+Yorliq ustida ikki marta bosib: README , Kodlar , Malumotlar . Nomlarda bo‘sh joy va apostrof bo‘lmagani ma’qul — keyin formulalarda qulay.
+«Kodlar» varag‘i
+Ustunlar: ozgaruvchi | savol | turi | kodlar | yoqolgan . Har bir savol uchun bitta (bir nechta javobli savol uchun — variantlar soniga teng) qator.
+O‘zgaruvchi nomlari
+Qisqa, kichik harf, bo‘sh joysiz, savol raqami bilan: id, jins, yosh, kurs, yashash, q5_tg, q5_ig, q5_yt, q5_tt, soat, q7_xalaqit, q8_taklif .
+«Malumotlar» varag‘ining 1-satri
+Nomlarni A1 dan boshlab o‘ngga yozing (Tab bilan). Birlashtirilgan katak, ikki qatorli sarlavha — yo‘q.
+5.2-jadval. «Talabalar va ijtimoiy tarmoqlar» kodlash daftari
+ O‘zgaruvchi Savol Turi Kodlar Yo‘qolgan 
+ id — matn R001, R002… — 
+ jins 1 nominal 1 — erkak, 2 — ayol bo‘sh 
+ yosh 2 son to‘liq yillar bo‘sh 
+ kurs 3 tartibli 1–4 bo‘sh 
+ yashash 4 nominal 1 — ota-ona, 2 — TTJ, 3 — ijara, 4 — boshqa bo‘sh 
+ q5_tg … q5_tt 5 ikkilik (4 ustun) 1 — belgilangan, 0 — yo‘q — 
+ soat 6 son soat, kasr vergul bilan bo‘sh 
+ q7_xalaqit 7 tartibli 1–4 9 — bilmayman, bo‘sh — javob yo‘q 
+ q8_taklif 8 matn erkin javob bo‘sh 
+1-topshiriq. Kodlash daftarini loyihalang
+Jadvalni yopib qo‘ying va o‘zingizni sinang: har bir savol uchun o‘zgaruvchi turini va jadvalda nechta ustun egallashini tanlang.
+ Savol Turi Ustunlar 
+ 🧪 Tekshirish 
+Respondentlar va o‘zgaruvchilarga oid ma’lumotlarni satr hamda ustunlarda to‘g‘ri joylashtirish
+Endi — kiritish. Qoida oddiy: bitta anketa — bitta satr , chapdan o‘ngga, savollar tartibida. Klaviaturada: qiymat → Tab (o‘ngga) … satr oxirida Enter — Excel keyingi satrning boshiga qaytadi.
+Namunaviy topshiriq: bitta anketani kiritish
+ID bering va anketaga yozing
+Qog‘oz anketaning yuqori burchagiga ham ID yozing (R001). Keyinchalik shubhali qiymatni asl anketa bilan solishtirasiz.
+Kodlarni kodlash daftaridan oling
+«Ayol» → 2, «TTJ» → 2, «Qo‘shilaman» → 2. Kodlar daftari ekranning yonida ochiq tursin (ikkinchi oyna: Ko‘rinish → Yangi oyna ).
+Bir nechta javob — 1/0
+Belgilangan tarmoq — 1, belgilanmagani — 0 (bo‘sh emas! Bo‘sh «javob yo‘q» degani).
+Yo‘qolgan javob
+Yosh yozilmagan — katak bo‘sh qoladi. «Bilmayman» — 9 (kodlash daftari bo‘yicha).
+2-topshiriq. Uchta anketani kiriting
+Anketalarni o‘qing va jadvalga kodlarni kiriting (kodlash daftari yuqorida). Kasr sonni vergul bilan yozing. «Tekshirish» har bir katakni solishtiradi.
+ Anketa R001 1. ☑ Ayol 2. Yosh: 19 3. Kurs: ☑ 2 4. ☑ Talabalar turar joyida 5. ☑ Telegram ☑ Instagram ☐ YouTube ☐ TikTok 6. 3,5 soat 7. ☑ Qo‘shilaman 
+ Anketa R002 1. ☑ Erkak 2. Yosh: 18 3. Kurs: ☑ 1 4. ☑ Ota-onam bilan 5. ☑ Telegram ☐ Instagram ☑ YouTube ☑ TikTok 6. 5 soat 7. ☑ Bilmayman 
+ Anketa R003 1. ☑ Ayol 2. Yosh: ______ (yozilmagan) 3. Kurs: ☑ 1 4. ☑ Ijarada 5. ☐ Telegram ☑ Instagram ☐ YouTube ☐ TikTok 6. 2 soat 7. ☑ Umuman qo‘shilmayman 
+ id jins yosh kurs yashash q5_tg q5_ig q5_yt q5_tt soat q7_xalaqit 
+ 🧪 Tekshirish ↻ Tozalash 
+Jadvalni formatlash va keyingi tahlil uchun qulay ko‘rinishga keltirish
+Formatlashdan maqsad — ko‘zni quvontirish emas, xatoni qiyinlashtirish va o‘qishni osonlashtirish .
+Namunaviy topshiriq: jadvalni «qurollantirish»
+Aqlli jadval
+Ma’lumotli istalgan katakda Ctrl + T → «Jadvalda sarlavhalar bor» belgisi. Jadvalga nom bering: Jadval konstruktori → Jadval nomi: tbl_javoblar .
+Sarlavhani muzlatish
+ Ko‘rinish → Sohalarni mahkamlash → Yuqori satrni mahkamlash . ID ham ko‘rinib tursin desangiz — B2 katakni tanlab «Sohalarni mahkamlash».
+Son formatlari
+ id va q8_taklif — Matn; soat — Son, 1 o‘nli belgi; kodli ustunlar — Umumiy. Ctrl + 1 .
+Tekshirish qoidalari
+ jins ustunini tanlab: Ma’lumotlar → Ma’lumotlarni tekshirish → Ruxsat: Ro‘yxat → Manba: 1;2 . kurs : Butun son, 1 dan 4 gacha. soat : O‘nli son, 0 dan 24 gacha. «Xato xabari» tabida tushunarli matn yozing.
+Kengliklar va ko‘rinish
+Barcha ustunlarni tanlab, chegarada ikki marta bosish — avtomatik kenglik. Kodli ustunlarni markazga tekislash mumkin.
+Shartli formatlash (ixtiyoriy)
+ soat ustunida 6 dan katta qiymatlar — och qizil fon: Bosh sahifa → Shartli formatlash → Kataklarni ajratish qoidalari → Katta .
+ Ro‘yxat ajratgichi 
+Tekshirish qoidasidagi ro‘yxat manbai hududiy sozlamaga bog‘liq: O‘zbekiston/Rossiya sozlamasida 1;2 (nuqtali vergul), AQSh sozlamasida 1,2 . Bitta yo‘l ishlamasa, ikkinchisini sinang yoki ro‘yxatni «Kodlar» varag‘idagi diapazondan oling.
+Mustaqil topshiriqlar
+1–4-topshiriqlar yuqorida (kodlash daftari, kiritish, tuzilma xatolari, formatlar). Quyida yana to‘rttasi — avtomatik tekshiriladi.
+6. Hisoblang
+ a) Anketada 10 ta bitta javobli savol va 7 variantli bitta «bir nechta javob» savoli bor. ID bilan birga jadvalda nechta ustun bo‘ladi? Tekshirish 
+ b) O‘sha jadvalda oxirgi (18-) ustun qaysi harf bilan belgilanadi? Tekshirish 
+ c) 250 ta respondent kiritildi, 1-satr — sarlavha. Oxirgi respondent nechanchi satrda? Tekshirish 
+ d) Ma’lumotlar A2:L301 diapazonida (sarlavha 1-satrda). Nechta respondent bor? Tekshirish 
+ e) 2-topshiriqdagi uchta anketada «yosh» ustunida bo‘sh katak o‘rniga 0 yozilsa, o‘rtacha yosh nechta qiymatdan hisoblanadi? Tekshirish 
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘risi 
+ So‘zlar bilan kiritish («ayol», «Ayol», «A») Bir toifa uch xil yoziladi, sanash noto‘g‘ri Kodlar + ro‘yxatli tekshiruv 
+ Bir nechta javob bitta katakda Har bir variant ulushini hisoblab bo‘lmaydi Variantlar soniga teng 0/1 ustunlar 
+ Belgilanmagan variant — bo‘sh katak «Tanlamadi» va «javob bermadi» chalkashadi Tanlamadi — 0 
+ Yo‘qolgan javob — 0 O‘rtacha va foizlar buziladi Bo‘sh katak yoki 9/99 
+ ID’siz jadval Satrni asl anketa bilan bog‘lab bo‘lmaydi A ustun — R001… 
+ Kodlash daftari yo‘q Bir oydan keyin «q7 dagi 3» nimaligini hech kim eslamaydi «Kodlar» varag‘i 
+Boss level
+Boss level: guruh so‘rovi — haqiqiy ma’lumotlar bazasi
+Bugungi «Talabalar va ijtimoiy tarmoqlar» anketasini guruhingizdagi kamida 15 nafar talabaga (qog‘ozda yoki ovozli so‘rab) to‘ldiring. Excel’da to‘liq ishchi kitob yarating va keyingi amaliyotda (saralash, filtr, guruhlash) aynan shu fayl bilan ishlaysiz. +50 XP 
+README, Kodlar, Malumotlar varaqlari; kodlash daftari to‘liq
+12 ta ustun nomlari qoidaga mos; har bir satr — bitta respondent, ID bilan
+Bir nechta javob — 0/1; yo‘qolgan qiymatlar to‘g‘ri; birliklar katakda yo‘q
+jins, kurs, yashash, soat, q7 ustunlarida tekshiruv qoidalari; «Noto‘g‘ri ma’lumotlarni belgilash» natijasi — 0 ta
+Aqlli jadval (nomlangan), muzlatilgan sarlavha, son formatlari
+Respondent ismlari faylda yo‘q; fayl nomi qoidaga mos va zaxira nusxa bor
+Mustahkamlash
+Nazorat savollari
+Anketadan o‘zgaruvchilar ro‘yxatini qanday tuzasiz?
+Har bir savol turini aniqlayman: bitta javobli — 1 ustun, sonli — 1 ustun, ochiq — 1 ustun, bir nechta javobli — variantlar soniga teng 0/1 ustunlar; boshiga ID qo‘shaman.
+Kodlash daftarida qanday ma’lumotlar bo‘ladi?
+O‘zgaruvchi nomi, savol raqami yoki matni, turi (nominal, tartibli, son, ikkilik, matn), kodlar va ularning ma’nosi, yo‘qolgan qiymat belgisi.
+Nominal va tartibli o‘zgaruvchilarning farqi nimada?
+Nominal toifalar tartibsiz (jins, yashash joyi); tartibli toifalar tartibga ega (kurs, Likert shkala).
+Bir nechta javobli savolda 0 va bo‘sh katakning farqi nima?
+0 — variant tanlanmagan; bo‘sh — respondent savolga umuman javob bermagan.
+Nima uchun yo‘qolgan qiymatni 0 bilan belgilab bo‘lmaydi?
+0 haqiqiy son sifatida o‘rtacha va boshqa ko‘rsatkichlarga kiradi va ularni buzadi.
+Ma’lumotlarni tekshirish qoidasining qanday turlarini bilasiz?
+Butun son (oraliq), o‘nli son, ro‘yxat, sana, matn uzunligi; har biriga kiritish va xato xabari qo‘shiladi.
+Aqlli jadvalning afzalliklari nimada?
+Avtomatik filtr, chiziqli bezak, nom bilan murojaat, yangi satrlarga format, formula va tekshiruvlarning tarqalishi.
+Jadvalni keyingi tahlilga tayyorlashning yakuniy qadamlari qaysilar?
+Muzlatish, son formatlari, kengliklarni moslash, noto‘g‘ri ma’lumotlarni belgilash, dublikatlarni tekshirish, faylni to‘g‘ri nom bilan va zaxira nusxa bilan saqlash.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Raqamli sotsiologik tadqiqot metodlari va onlayn ma’lumot yig‘ish» (12 soat). Variantingiz bo‘yicha 8–10 savollik anketa tuzing, kamida 20 respondentdan ma’lumot yig‘ing (onlayn yoki qog‘ozda) va Excel’da ushbu darsdagi talablar asosida ishchi kitob yarating. Hisobotda ma’lumot qanday yig‘ilgani va qanday kodlangani qisqacha yozilsin.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Jadval tuzilmasi to‘g‘ri (satr — respondent, ustun — o‘zgaruvchi, ID, 0/1 ustunlar) 2 
+ Kodlash daftari to‘liq va jadval bilan mos 1 
+ Tekshiruv qoidalari, formatlash, muzlatish, aqlli jadval 1 
+ Ma’lumot yig‘ish jarayoni tavsiflangan, shaxsiy ma’lumotlar himoyalangan 1 
+Xulosa
+ Avval chizma O‘zgaruvchilar ro‘yxati va kodlash daftari — kiritishdan oldin.
+ Savol turi → tuzilma Bitta javob — 1 ustun; bir nechta javob — har variant 0/1 ustun.
+ Satr = anketa ID bilan, chapdan o‘ngga, Tab va Enter bilan.
+ 0 ≠ bo‘sh 0 — tanlanmagan; bo‘sh — javob yo‘q; 9 — bilmayman.
+ Tekshiruv qoidalari Ro‘yxat va oraliqlar xatoni kiritish paytida to‘xtatadi.
+ Tahlilga tayyor Ctrl+T, muzlatish, son formatlari, noto‘g‘ri ma’lumotlarni belgilash.

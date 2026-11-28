@@ -1,0 +1,419 @@
+<!--meta
+{
+  "lead": "Microsoft Word’ni hamma «biladi» — lekin ko‘pchilik undan yozuv mashinkasi kabi foydalanadi: sarlavhani qo‘lda kattalashtiradi, mundarijani qo‘lda yozadi, jadval raqamini qo‘lda qo‘yadi. Bu darsda Word’ning «aqlli» tomonini ochamiz: <b>uslublar</b>, avtomatik mundarija, taglavhalar, havolalar — sotsiologik anketa va hisobotni bir necha daqiqada professional ko‘rinishga keltiradigan vositalar.",
+  "goals": [
+    "Word interfeysi (lenta, tablar, guruhlar, holat qatori) elementlarini topib, vazifasini tushuntira olasiz",
+    "matnni yaratish, tahrirlash (izlash va almashtirish, imlo tekshiruvi) va formatlashning belgi, abzats, sahifa darajalarini farqlay olasiz",
+    "sotsiologik anketa uchun raqamlangan savollar, javob variantlari va matritsa-jadval tayyorlash usullarini qo‘llay olasiz",
+    "hisobotda sarlavha uslublari, avtomatik mundarija, taglavha, izoh va iqtiboslardan foydalana olasiz",
+    "qo‘lda formatlash o‘rniga uslublar orqali yagona rasmiylashtirish tamoyilini asoslab bera olasiz",
+    "eng zarur tezkor tugmalarni yodda saqlab, ishni tezlashtira olasiz"
+  ],
+  "z": "Uslub — sizning avtopilotingiz",
+  "pyto": "Bugungi asosiy sir: <b>matnni ko‘rinishi bilan emas, vazifasi bilan belgilang</b>. «Bu qator katta va qalin bo‘lsin» emas, «bu — 1-darajali sarlavha». Qolganini Word o‘zi qiladi."
+}
+-->
+<div class="hook"><b class="q">Mundarijani qo‘lda yozdingizmi? Endi 2-bobga bitta sahifa qo‘shing…</b><p>Kurs ishini topshirishga bir soat qoldi. Rahbar «kirishga yana bir abzats qo‘shing» dedi. Natijada barcha boblar bir sahifaga siljidi — qo‘lda yozilgan mundarijadagi 15 ta raqam endi noto‘g‘ri. Jadvallarni ham qayta raqamlash kerak: «3-jadval» endi aslida 4-jadval… Word’da bularning hammasi <b>bitta tugma</b> bilan yangilanadi — faqat hujjat boshidanoq to‘g‘ri tuzilgan bo‘lsa.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Atamalarda Word’ning inglizcha va ruscha interfeys nomlari ham berilgan — kompyuteringizda qaysi til o‘rnatilgan bo‘lsa, shunisini toping.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Lenta (Ribbon / Лента)","d":"Oyna yuqorisidagi buyruqlar paneli. Tablar (Home, Insert…) va ularning ichidagi guruhlardan iborat."},
+   {"t":"Uslub (Style / Стиль)","d":"Nomlangan formatlash to‘plami: shrift, o‘lcham, rang, interval, chekinish. Bir marta o‘zgartirilsa — shu uslubdagi barcha matn o‘zgaradi."},
+   {"t":"Sarlavha uslubi (Heading 1, 2…)","d":"Bo‘lim va bo‘limcha nomlari uchun maxsus uslublar. Mundarija va navigatsiya paneli aynan shularga tayanadi."},
+   {"t":"Avtomatik mundarija (Table of Contents)","d":"Sarlavha uslublaridan avtomatik yig‘iladigan mundarija. Sahifa raqamlari bitta tugma (F9) bilan yangilanadi."},
+   {"t":"Taglavha (Caption / Название)","d":"Jadval yoki rasmga avtomatik raqamlanadigan nom: «1-jadval. …», «2-rasm. …»."},
+   {"t":"O‘zaro havola (Cross-reference)","d":"Matndan jadval, rasm yoki bo‘limga yangilanadigan havola: «(3-jadvalga qarang)»."},
+   {"t":"Kolontitul (Header/Footer)","d":"Har sahifaning yuqori yoki pastki qismida takrorlanadigan matn: sahifa raqami, hujjat nomi."},
+   {"t":"Bo‘lim uzilishi (Section break)","d":"Hujjatni turli sahifa parametrlariga ega qismlarga ajratadi: masalan, keng jadval uchun bitta albom sahifa."},
+   {"t":"O‘zgarishlarni kuzatish (Track Changes)","d":"Har bir tahrir rangli belgilanadigan rejim: rahbar o‘zgarishlarni qabul qiladi yoki rad etadi."},
+   {"t":"Qo‘lda formatlash","d":"Uslubsiz, to‘g‘ridan-to‘g‘ri berilgan formatlash (B, 16 pt, rang). Kichik joylarda qulay, lekin hujjat tuzilmasini «ko‘rmaydi»."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Word imkoniyatlari" data-sub="5.1-mavzu">
+  <h2>Microsoft Word dasturining matnli hujjatlarni yaratish, tahrirlash va formatlash imkoniyatlari</h2>
+  <p class="lead-p">Microsoft Word — Microsoft 365 (Office) paketining matn muharriri. Uning bepul muqobillari ham bor: Google Docs (brauzerda), LibreOffice Writer. Bu darsdagi tamoyillar uchalasida ham bir xil ishlaydi — faqat menyu nomlari biroz farq qiladi.</p>
+
+  <h3>Interfeys bilan tanishuv</h3>
+  <p>Raqamli nuqtalarni bosing — har bir element vazifasi pastda chiqadi.</p>
+  <div class="w-hotspot" data-title="5.1-rasm. Microsoft Word oynasi" data-desc="Maket Microsoft 365 versiyasiga asoslangan; eski versiyalarda joylashuv biroz farq qilishi mumkin.">
+    <svg viewBox="0 0 1000 560" role="img" aria-label="Microsoft Word oynasi maketi">
+      <rect width="1000" height="560" fill="#F3F2F1"/>
+      <rect width="1000" height="34" fill="#185ABD"/>
+      <g font-family="Segoe UI,sans-serif" font-size="13" fill="#fff"><text x="14" y="22">💾 ↶ ↷</text><text x="400" y="22">2026-11-10_hisobot_v03.docx — Word</text><text x="860" y="22">─   ▢   ✕</text></g>
+      <rect y="34" width="1000" height="30" fill="#fff"/>
+      <g font-family="Segoe UI,sans-serif" font-size="13" fill="#323130"><text x="14" y="54">Fayl</text><text x="60" y="54" font-weight="700" fill="#185ABD">Bosh sahifa</text><text x="148" y="54">Qo‘yish</text><text x="210" y="54">Dizayn</text><text x="268" y="54">Maket</text><text x="322" y="54">Havolalar</text><text x="400" y="54">Xatlar</text><text x="455" y="54">Taqriz</text><text x="512" y="54">Ko‘rinish</text></g>
+      <rect x="60" y="60" width="80" height="3" fill="#185ABD"/>
+      <rect y="64" width="1000" height="78" fill="#fff" stroke="#E1DFDD"/>
+      <g font-family="Segoe UI,sans-serif" font-size="12" fill="#605E5C">
+        <rect x="10" y="72" width="80" height="52" rx="4" fill="#F8F8F8"/><text x="22" y="104">📋 Qo‘yish</text><text x="28" y="136">Bufer</text>
+        <rect x="100" y="72" width="230" height="52" rx="4" fill="#F8F8F8"/><text x="110" y="92">Times New Roman ▾  14 ▾</text><text x="110" y="114" font-weight="700">B  I  U  ab  x₂  x²  A▾</text><text x="200" y="136">Shrift</text>
+        <rect x="340" y="72" width="200" height="52" rx="4" fill="#F8F8F8"/><text x="350" y="92">☰ 1.  ⇤ ⇥  ↕  ¶</text><text x="350" y="114">≡  ≡  ≡  ≣</text><text x="415" y="136">Abzats</text>
+        <rect x="550" y="72" width="300" height="52" rx="4" fill="#F8F8F8"/><rect x="558" y="78" width="66" height="40" fill="#fff" stroke="#C8C6C4"/><text x="563" y="102">Oddiy</text><rect x="630" y="78" width="70" height="40" fill="#fff" stroke="#C8C6C4"/><text x="634" y="102" fill="#185ABD">Sarlavha 1</text><rect x="706" y="78" width="70" height="40" fill="#fff" stroke="#C8C6C4"/><text x="710" y="102" fill="#2B7CD3">Sarlavha 2</text><rect x="782" y="78" width="60" height="40" fill="#fff" stroke="#C8C6C4"/><text x="792" y="102">Nom</text><text x="672" y="136">Uslublar</text>
+        <rect x="860" y="72" width="130" height="52" rx="4" fill="#F8F8F8"/><text x="870" y="92">🔍 Izlash</text><text x="870" y="112">⇄ Almashtirish</text><text x="890" y="136">Tahrirlash</text>
+      </g>
+      <rect x="0" y="142" width="200" height="390" fill="#FAF9F8" stroke="#E1DFDD"/>
+      <g font-family="Segoe UI,sans-serif" font-size="12" fill="#323130"><text x="12" y="166" font-weight="700">Navigatsiya</text><text x="12" y="192">▸ Kirish</text><text x="12" y="214">▸ 1. Metodologiya</text><text x="26" y="236">1.1. Tanlanma</text><text x="26" y="258">1.2. Anketa</text><text x="12" y="280">▸ 2. Natijalar</text><text x="12" y="302">▸ Xulosa</text></g>
+      <rect x="200" y="142" width="800" height="18" fill="#fff"/><g fill="#A19F9D" font-size="10" font-family="Segoe UI"><text x="330" y="155">· 1 · 2 · 3 · 4 · 5 · 6 · 7 · 8 · 9 · 10 · 11 · 12 · 13 · 14 · 15 · 16 ·</text></g>
+      <rect x="320" y="170" width="560" height="362" fill="#fff" stroke="#D2D0CE"/>
+      <g font-family="Times New Roman,serif" font-size="14" fill="#323130"><text x="520" y="206" font-weight="700" fill="#185ABD">1. METODOLOGIYA</text><text x="360" y="236">Tadqiqot 2026-yil oktyabr–noyabr oylarida Andijon</text><text x="360" y="258">davlat universitetining 1–2-kurs talabalari orasida</text><text x="360" y="280">onlayn anketa usulida o‘tkazildi. Tanlanma hajmi —</text><text x="360" y="302">312 nafar…</text><text x="360" y="340" font-weight="700" fill="#2B7CD3">1.1. Tanlanma</text><text x="360" y="370">Respondentlar kvota usulida tanlandi…</text></g>
+      <rect y="532" width="1000" height="28" fill="#F3F2F1" stroke="#E1DFDD"/>
+      <g font-family="Segoe UI,sans-serif" font-size="12" fill="#605E5C"><text x="12" y="551">Sahifa 4 / 12    So‘zlar: 2 345    O‘zbek (lotin)</text><text x="700" y="551">📖 ▤ 🌐    ─────●──── 100%</text></g>
+    </svg>
+    <script type="application/json">
+    [{"x":3,"y":3,"t":"Tezkor kirish paneli (Quick Access Toolbar)","d":"Saqlash (<kbd>Ctrl</kbd>+<kbd>S</kbd>), bekor qilish (<kbd>Ctrl</kbd>+<kbd>Z</kbd>), qaytarish (<kbd>Ctrl</kbd>+<kbd>Y</kbd>). O‘zingizga kerak tugmalarni qo‘shish mumkin."},
+     {"x":50,"y":3,"t":"Sarlavha qatori","d":"Fayl nomi. Bu yerda nom to‘g‘ri bo‘lsa (4-ma’ruzadagi nomlash qoidasi), qaysi versiya ustida ishlayotganingiz doim ko‘rinib turadi."},
+     {"x":2,"y":9.5,"t":"Fayl (File / Файл) — Backstage","d":"Yaratish, ochish, saqlash, «Boshqacha saqlash» (PDF ham shu yerda), chop etish, hujjat xususiyatlari va <b>Hujjatni tekshirish</b> (metama’lumotlarni tozalash)."},
+     {"x":10,"y":9.5,"t":"Tablar (Home, Insert, Design, Layout, References, Review, View)","d":"Bosh sahifa — shrift, abzats, uslublar; Qo‘yish — jadval, rasm, belgi, sahifa raqami; Maket — hoshiya, yo‘nalish, uzilishlar; Havolalar — mundarija, izoh, taglavha, iqtibos; Taqriz — imlo, izohlar, o‘zgarishlarni kuzatish; Ko‘rinish — navigatsiya paneli, masshtab."},
+     {"x":21,"y":20,"t":"Shrift guruhi (Font)","d":"Belgi darajasidagi formatlash: shrift turi, o‘lchami, qalin (B), kursiv (I), tagiga chizilgan (U), indekslar, rang. Kengaytirilgan oyna — <kbd>Ctrl</kbd>+<kbd>D</kbd>."},
+     {"x":44,"y":20,"t":"Abzats guruhi (Paragraph)","d":"Ro‘yxatlar, chekinishlar, tekislash, qatorlar oralig‘i va ¶ tugmasi — yashirin belgilarni ko‘rsatish (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>8</kbd>)."},
+     {"x":70,"y":20,"t":"Uslublar galereyasi (Styles)","d":"Darsning eng muhim qismi! Oddiy, Sarlavha 1, Sarlavha 2, Nom… Uslubni o‘zgartirish uchun uning ustida o‘ng tugma → «O‘zgartirish» (Modify)."},
+     {"x":92,"y":20,"t":"Tahrirlash (Editing)","d":"Izlash (<kbd>Ctrl</kbd>+<kbd>F</kbd>) va almashtirish (<kbd>Ctrl</kbd>+<kbd>H</kbd>): masalan, «respondend» xatosini butun hujjatda bir yo‘la tuzatish."},
+     {"x":10,"y":45,"t":"Navigatsiya paneli (View → Navigation Pane)","d":"Sarlavha uslubidagi barcha qatorlar daraxt ko‘rinishida. Bosib — o‘sha bo‘limga o‘tasiz, sudrab — bo‘limni joyini almashtirasiz. Sarlavha bu yerda ko‘rinmasa, unga uslub berilmagan!"},
+     {"x":60,"y":27.5,"t":"Chizg‘ich (Ruler)","d":"Hoshiya va abzats chekinishlarini ko‘rsatadi. Ko‘rinish → Chizg‘ich orqali yoqiladi."},
+     {"x":60,"y":55,"t":"Hujjat maydoni","d":"Matn yoziladigan sahifa. «Sahifa maketi» rejimida u chop etilgandagidek ko‘rinadi."},
+     {"x":15,"y":98,"t":"Holat qatori (Status bar)","d":"Joriy sahifa, sahifalar soni, <b>so‘zlar soni</b> (insho va maqola talablari uchun!), imlo tili. O‘ng tugma bilan qo‘shimcha ko‘rsatkichlar yoqiladi."},
+     {"x":80,"y":98,"t":"Ko‘rinish rejimlari va masshtab","d":"O‘qish rejimi, sahifa maketi, veb-hujjat; masshtab slayderi (<kbd>Ctrl</kbd>+g‘ildirak)."}]
+    </script>
+  </div>
+
+  <h3>Yaratish va tahrirlash</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">📄 Yaratish</h4><p><span class="menu">Fayl → Yaratish</span>: bo‘sh hujjat yoki shablon (hisobot, rezyume, xat). Kafedra shabloni bo‘lsa — har doim shundan boshlang. Hujjatni darhol to‘g‘ri nom bilan saqlang va <b>avtosaqlash</b>ni yoqing (OneDrive’da).</p></div>
+    <div class="card"><h4 style="margin-top:0">✏ Tahrirlash</h4><p>Izlash va almashtirish (<kbd>Ctrl</kbd>+<kbd>H</kbd>), imlo va grammatika (<kbd>F7</kbd>), so‘zlar soni, <b>O‘zgarishlarni kuzatish</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>) va izohlar (<span class="menu">Taqriz → Yangi izoh</span>) — rahbar bilan ishlash uchun.</p></div>
+  </div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Word’ning o‘zbek tili imlo lug‘ati har doim ham o‘rnatilmagan bo‘ladi — shunda butun matn qizil chiziq bilan to‘lib ketadi. <span class="menu">Taqriz → Til → Tekshirish tilini o‘rnatish</span> orqali tilni to‘g‘ri belgilang yoki imlo tekshiruvini shu matn uchun o‘chiring. Lotin yozuvida <b>o‘</b>, <b>g‘</b> harflaridagi belgi bir xil bo‘lishi uchun «Almashtirish» bilan <code>o'</code> ni <code>o‘</code> ga almashtirib chiqish foydali.</p></div>
+
+  <h3>Formatlashning to‘rt darajasi</h3>
+  <p>Word’da har bir formatlash buyrug‘i ma’lum <b>darajaga</b> tegishli. Darajani tushunish — «nega abzats o‘rtasidagi so‘zni tanlab, markazga tekislasam, butun abzats markazga ketdi?» degan savolga javob.</p>
+  <div class="table-wrap"><div class="cap">5.1-jadval. Formatlash darajalari</div>
+  <table><thead><tr><th>Daraja</th><th>Nimaga ta’sir qiladi</th><th>Misollar</th><th>Qayerda</th></tr></thead><tbody>
+    <tr><td><b>Belgi</b> (character)</td><td>Tanlangan harf va so‘zlarga</td><td>Shrift, o‘lcham, qalin, kursiv, rang, indeks (m²)</td><td>Bosh sahifa → Shrift</td></tr>
+    <tr><td><b>Abzats</b> (paragraph)</td><td>Butun abzatsga (Enter’gacha)</td><td>Tekislash, chekinish, qatorlar oralig‘i, oldidan/keyin interval, ro‘yxat</td><td>Bosh sahifa → Abzats</td></tr>
+    <tr><td><b>Sahifa / bo‘lim</b> (section)</td><td>Bo‘limdagi barcha sahifalarga</td><td>Qog‘oz o‘lchami, yo‘nalish, hoshiyalar, ustunlar, kolontitullar</td><td>Maket</td></tr>
+    <tr><td><b>Hujjat</b> (document)</td><td>Butun faylga</td><td>Mavzu (tema), uslublar to‘plami, standart shrift</td><td>Dizayn</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">¶ tugmasi — rentgen</span><p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>8</kbd> yashirin belgilarni ko‘rsatadi: ¶ — abzats oxiri, · — bo‘sh joy, → — tabulyatsiya. Agar matnni bo‘sh joylar bilan «markazga surgan» yoki Enter bilan keyingi sahifaga o‘tgan bo‘lsangiz — rentgen hammasini fosh qiladi. To‘g‘ri yo‘l: markaz uchun <kbd>Ctrl</kbd>+<kbd>E</kbd>, yangi sahifa uchun <kbd>Ctrl</kbd>+<kbd>Enter</kbd>.</p></div>
+
+  <div class="w-kbd" data-title="Word: eng zarur tezkor tugmalar"><script type="application/json">
+  [{"k":"Ctrl+B","d":"Qalin (bold) shrift"},{"k":"Ctrl+I","d":"Kursiv (italic)"},{"k":"Ctrl+U","d":"Tagiga chizish"},{"k":"Ctrl+E","d":"Markazga tekislash"},{"k":"Ctrl+J","d":"Ikki chet bo‘yicha (kenglik) tekislash"},{"k":"Ctrl+L","d":"Chapga tekislash"},{"k":"Ctrl+Enter","d":"Yangi sahifadan boshlash (sahifa uzilishi)"},{"k":"Ctrl+H","d":"Izlash va almashtirish"},{"k":"Ctrl+Shift+8","d":"Yashirin belgilarni (¶) ko‘rsatish"},{"k":"Ctrl+Alt+1","d":"«Sarlavha 1» uslubini qo‘llash"},{"k":"Ctrl+Shift+N","d":"«Oddiy» (Normal) uslubga qaytarish"},{"k":"F7","d":"Imlo va grammatika tekshiruvi"},{"k":"Ctrl+Z","d":"Oxirgi amalni bekor qilish"},{"k":"Ctrl+Shift+C","d":"Formatni nusxalash (formatlash cho‘tkasi)"}]
+  </script></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 5.1-mavzu"><script type="application/json">
+  [{"s":"Qatorlar oralig‘i (interval) — belgi darajasidagi formatlash.","a":false,"e":"Interval butun abzatsga tegishli — bu abzats darajasi."},
+   {"s":"Sahifa yo‘nalishini (kitob/albom) butun hujjat uchun emas, faqat bitta bo‘lim uchun o‘zgartirish mumkin.","a":true,"e":"Bo‘lim uzilishi (Maket → Uzilishlar → Keyingi sahifa) qo‘yib, faqat shu bo‘limni albom qilish mumkin."},
+   {"s":"Matnni markazga keltirish uchun bo‘sh joy tugmasini bir necha marta bosish to‘g‘ri usul.","a":false,"e":"Shrift yoki matn o‘zgarsa, «markaz» siljiydi. Ctrl+E ishlating."},
+   {"s":"Navigatsiya panelida faqat sarlavha uslubi berilgan qatorlar ko‘rinadi.","a":true,"e":"Panel hujjat tuzilmasini uslublar orqali «o‘qiydi»."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Anketa va hisobot tayyorlash" data-sub="5.2-mavzu">
+  <h2>Sotsiologik anketa, tadqiqot hisoboti, jadval va boshqa ilmiy-amaliy hujjatlarni tayyorlash usullari</h2>
+  <p class="lead-p">Endi nazariyani sotsiologning uchta asosiy hujjatiga qo‘llaymiz: anketa (respondent uchun), hisobot (o‘quvchi uchun) va jadval (ma’lumot uchun).</p>
+
+  <h3>Anketa: respondentga qulay, kodlashga tayyor</h3>
+  <p>Qog‘oz anketa ko‘pincha Word’da tayyorlanadi (onlayn variant esa keyingi amaliyotlarda Google Forms’da). Uning namunaviy bo‘lagi:</p>
+  <div class="card" style="background:#fff;color:#1A2233;font-family:'Times New Roman',Georgia,serif;max-width:640px;margin:10px auto">
+    <p style="margin:0 0 .4em"><b>5. Raqamli kutubxonadan qanchalik tez-tez foydalanasiz?</b> <i>(bitta javobni belgilang)</i></p>
+    <p style="margin:0 0 0 1.2em">☐ 1. Har kuni<br>☐ 2. Haftada 1–3 marta<br>☐ 3. Haftada bir martadan kam<br>☐ 4. Umuman foydalanmayman</p>
+    <p style="margin:.8em 0 .4em"><b>6. Quyidagi fikrlarga qanchalik qo‘shilasiz?</b> <i>(har bir qatorda bitta katakni belgilang)</i></p>
+    <table style="border-collapse:collapse;width:100%;font-size:14px">
+      <tr><th style="border:1px solid #555;padding:4px;text-align:left">Fikr</th><th style="border:1px solid #555;padding:4px">To‘liq qo‘shilaman</th><th style="border:1px solid #555;padding:4px">Qo‘shilaman</th><th style="border:1px solid #555;padding:4px">Qo‘shilmayman</th><th style="border:1px solid #555;padding:4px">Umuman qo‘shilmayman</th></tr>
+      <tr><td style="border:1px solid #555;padding:4px">6.1. Kerakli kitobni tez topaman</td><td style="border:1px solid #555;text-align:center">☐ 1</td><td style="border:1px solid #555;text-align:center">☐ 2</td><td style="border:1px solid #555;text-align:center">☐ 3</td><td style="border:1px solid #555;text-align:center">☐ 4</td></tr>
+      <tr><td style="border:1px solid #555;padding:4px">6.2. Sayt telefonda qulay ishlaydi</td><td style="border:1px solid #555;text-align:center">☐ 1</td><td style="border:1px solid #555;text-align:center">☐ 2</td><td style="border:1px solid #555;text-align:center">☐ 3</td><td style="border:1px solid #555;text-align:center">☐ 4</td></tr>
+    </table>
+  </div>
+  <ol class="steps">
+    <li><div class="st-title">Savollarni avtomatik raqamlang</div><p>Raqamlangan ro‘yxat (<span class="menu">Bosh sahifa → Raqamlash</span>) yoki ko‘p darajali ro‘yxat (5, 5.1, 5.2). Savol qo‘shsangiz yoki o‘chirsangiz — raqamlar o‘zi to‘g‘rilanadi.</p></li>
+    <li><div class="st-title">Javob variantlariga kod raqam bering</div><p>«☐ 1. Har kuni» — keyin ma’lumot kiritishda aynan shu raqam (kod) yoziladi. Katakcha belgisi: <span class="menu">Qo‘yish → Belgi</span> (☐) yoki Dasturchi tabidagi «Bayroqcha» boshqaruv elementi (elektron to‘ldirish uchun).</p></li>
+    <li><div class="st-title">Matritsa savollar — jadvalda</div><p>Bir xil shkala (Likert) bilan baholanadigan bir nechta fikr — jadval: satrlar — fikrlar, ustunlar — javoblar. Bu joyni tejaydi va respondent adashmaydi.</p></li>
+    <li><div class="st-title">Savol va variantlarini ajratmang</div><p>Savol bir sahifada, variantlari keyingisida qolmasligi uchun: savol abzatsida <span class="menu">Abzats → Sahifadagi joylashuv → Keyingisi bilan birga</span> (Keep with next).</p></li>
+    <li><div class="st-title">Bloklarni sahifa uzilishi bilan ajrating</div><p>Yangi blok yangi sahifadan — <kbd>Ctrl</kbd>+<kbd>Enter</kbd>, Enter’ni ko‘p bosish emas.</p></li>
+  </ol>
+
+  <h3>Hisobot: tuzilma, mundarija, havolalar</h3>
+  <div class="table-wrap"><div class="cap">5.2-jadval. Hisobot uchun Word vositalari</div>
+  <table><thead><tr><th>Vazifa</th><th>Vosita</th><th>Yo‘l</th></tr></thead><tbody>
+    <tr><td>Bo‘lim nomlari</td><td>Sarlavha 1, Sarlavha 2 uslublari</td><td>Bosh sahifa → Uslublar</td></tr>
+    <tr><td>Mundarija</td><td>Avtomatik mundarija</td><td>Havolalar → Mundarija; yangilash — <kbd>F9</kbd></td></tr>
+    <tr><td>Jadval va rasm nomlari</td><td>Taglavha (avtomatik raqam)</td><td>Havolalar → Taglavha qo‘yish</td></tr>
+    <tr><td>«(2-jadvalga qarang)»</td><td>O‘zaro havola</td><td>Havolalar → O‘zaro havola</td></tr>
+    <tr><td>Manba yoki izoh sahifa ostida</td><td>Sahifa osti izohi (footnote)</td><td>Havolalar → Izoh qo‘yish (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd>)</td></tr>
+    <tr><td>Adabiyotlar ro‘yxati</td><td>Iqtiboslar va bibliografiya (APA, GOST uslublari)</td><td>Havolalar → Iqtibos qo‘yish → Bibliografiya</td></tr>
+    <tr><td>Sahifa raqami (titulda yo‘q)</td><td>Kolontitul + «Birinchi sahifa boshqacha»</td><td>Qo‘yish → Sahifa raqami</td></tr>
+    <tr><td>Keng jadval uchun albom sahifa</td><td>Bo‘lim uzilishi</td><td>Maket → Uzilishlar → Keyingi sahifa</td></tr>
+  </tbody></table></div>
+
+  <h3>Jadval: ma’lumotni toza ko‘rsatish</h3>
+  <ul>
+    <li>Jadval qo‘yish: <span class="menu">Qo‘yish → Jadval</span>; Excel’dan nusxalangan jadval uchun «Manba formatini saqlash» yoki «Faqat matn» tanlovlari.</li>
+    <li>Tab bilan ajratilgan matnni bir zumda jadvalga aylantirish: <span class="menu">Qo‘yish → Jadval → Matnni jadvalga aylantirish</span>.</li>
+    <li>Uzun jadvalda sarlavha qatori har sahifada takrorlansin: <span class="menu">Jadval xususiyatlari → Satr → Sarlavha qatori sifatida takrorlash</span>.</li>
+    <li>Sonlar — o‘ngga yoki o‘nli belgi bo‘yicha tekislanadi; birliklar sarlavhada («Ulushi, %»), har katakda emas.</li>
+    <li>Bo‘sh katak qoldirmang: ma’lumot yo‘q bo‘lsa — «–» belgisi va izoh.</li>
+  </ul>
+
+  <h3>Simulyator: «aqlli hisobot» quring</h3>
+  <p>Quyida hisobot qoralamasi. Hamma qatorlar hozircha «Oddiy» uslubda, bittasi esa <b>qo‘lda</b> sarlavhaga o‘xshatib bezatilgan. Vazifa: qatorni bosing, lentadan uslubni tanlang. Navigatsiya paneli va mundarija qanday o‘zgarishini kuzating. Keyin «Sarlavha 1» uslubining rangini o‘zgartirib ko‘ring — bitta bosish butun hujjatni yangilaydi!</p>
+  <div class="card" id="m05-sim">
+    <style>
+      #m05-sim .m05-rib{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+      #m05-sim .m05-rib button{min-width:0}
+      #m05-sim .m05-rib .sep{width:1px;height:26px;background:var(--line-2);margin:0 4px}
+      #m05-sim .m05-rib select{padding:5px 7px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;font-size:.85rem}
+      #m05-sim .m05-main{display:grid;grid-template-columns:190px 1fr;gap:12px;margin-top:10px}
+      @media (max-width:680px){#m05-sim .m05-main{grid-template-columns:1fr}}
+      #m05-sim .m05-nav{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:.88rem}
+      #m05-sim .m05-nav b{display:block;margin-bottom:6px}
+      #m05-sim .m05-nav div{padding:2px 0;cursor:pointer}
+      #m05-sim .m05-nav .l2{padding-left:14px;color:var(--text-2)}
+      #m05-sim .m05-doc{background:#fff;color:#222;border-radius:10px;padding:18px 22px;font-family:"Times New Roman",Georgia,serif;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+      #m05-sim .m05-doc p{margin:.25em 0;padding:2px 6px;border-radius:5px;cursor:pointer;border-left:3px solid transparent;font-size:15px;line-height:1.45}
+      #m05-sim .m05-doc p:hover{background:rgba(124,185,232,.15)}
+      #m05-sim .m05-doc p.sel{background:rgba(124,185,232,.28);border-left-color:#2563EB}
+      #m05-sim .m05-doc p .tag{float:right;font:600 10px var(--f-mono);color:#7A8296;margin-left:8px}
+      #m05-sim .m05-doc p.t{font-size:20px;font-weight:700;text-align:center}
+      #m05-sim .m05-doc p.h1{font-weight:700;text-transform:uppercase;margin-top:.7em}
+      #m05-sim .m05-doc p.h2{font-weight:700;font-style:italic;margin-top:.5em}
+      #m05-sim .m05-doc p.man{font-size:19px;font-weight:700}
+      #m05-sim .m05-toc{border:1px dashed #9aa4b5;border-radius:8px;padding:8px 12px;margin:6px 0 10px;font-size:14px;background:#FAFAF7}
+      #m05-sim .m05-toc .r{display:flex;gap:6px}
+      #m05-sim .m05-toc .r span.d{flex:1;border-bottom:1px dotted #888;transform:translateY(-4px)}
+      #m05-sim .m05-toc .r.l2{padding-left:18px}
+      #m05-sim .m05-old{color:#B45309;font:600 12px var(--f-body)}
+      #m05-sim .m05-res{margin-top:10px;font-size:.92rem;color:var(--text-2)}
+      #m05-sim .m05-res b{color:var(--text)}
+    </style>
+    <div class="m05-rib">
+      <b style="font-size:.85rem">Uslublar:</b>
+      <button class="btn sm" type="button" data-s="n">Oddiy</button>
+      <button class="btn sm" type="button" data-s="t">Nom</button>
+      <button class="btn sm" type="button" data-s="h1">Sarlavha 1</button>
+      <button class="btn sm" type="button" data-s="h2">Sarlavha 2</button>
+      <span class="sep"></span>
+      <button class="btn sm" type="button" data-s="man" title="Qo‘lda formatlash: 19 pt, qalin, lekin uslub — Oddiy">Qo‘lda: 19pt B</button>
+      <span class="sep"></span>
+      <label style="font-size:.85rem">«Sarlavha 1» rangi: <select class="m05-col" aria-label="Sarlavha 1 rangi"><option value="#1F3864">To‘q ko‘k</option><option value="#222222">Qora</option><option value="#8B1A1A">To‘q qizil</option><option value="#0F6E4F">Yashil</option></select></label>
+      <label style="font-size:.85rem">o‘lchami: <select class="m05-sz" aria-label="Sarlavha 1 o‘lchami"><option>16</option><option>15</option><option>18</option></select></label>
+    </div>
+    <div class="m05-main">
+      <div class="m05-nav"><b>🧭 Navigatsiya paneli</b><div class="m05-navl"></div></div>
+      <div class="m05-doc">
+        <div class="m05-toc"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--f-body);font-size:13px"><b>MUNDARIJA</b><span class="m05-old"></span><button class="btn sm primary m05-upd" type="button">↻ Mundarijani yangilash (F9)</button></div><div class="m05-tocl" style="margin-top:6px"></div></div>
+        <div class="m05-pars"></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m05-chk" type="button">🧪 Tekshirish</button><button class="btn sm m05-rs" type="button">↻ Qaytadan</button></div>
+    <div class="m05-res">Vazifa: hisobot nomiga — «Nom»; Kirish, Metodologiya, Natijalar, Xulosa — «Sarlavha 1»; Tanlanma, So‘rovnoma vositasi — «Sarlavha 2» uslubini bering. Keyin mundarijani yangilang.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m05-sim'); if(!w) return;
+    var P=[['Talabalarning raqamli kutubxonadan foydalanishi: so‘rovnoma natijalari','t',1],
+      ['Kirish','h1',2],['Raqamli kutubxonalar talabalarning mustaqil ta’limida tobora muhim o‘rin egallamoqda…','n',2],
+      ['1. Tadqiqot metodologiyasi','h1',3],['1.1. Tanlanma','h2',3],['So‘rovnomada 1–2-kurslarning 312 nafar talabasi ishtirok etdi…','n',3],
+      ['1.2. So‘rovnoma vositasi','h2',4],['Anketa 18 ta savoldan iborat bo‘lib, Google Forms’da tarqatildi…','n',4],
+      ['2. Natijalar','h1',5],['Respondentlarning 55,5 foizi raqamli kutubxonadan haftada bir martadan kam foydalanadi…','n',5],
+      ['Xulosa','h1',8],['Tadqiqot natijalari kutubxona saytining mobil versiyasini yaxshilash zarurligini ko‘rsatdi…','n',8]];
+    var init=['n','n','n','n','n','n','n','n','man','n','n','n'];
+    var st=init.slice(), sel=-1, tocSnap=null;
+    var pars=w.querySelector('.m05-pars'), nav=w.querySelector('.m05-navl'), toc=w.querySelector('.m05-tocl'), old=w.querySelector('.m05-old'), res=w.querySelector('.m05-res');
+    var nomi={n:'Oddiy',t:'Nom',h1:'Sarlavha 1',h2:'Sarlavha 2',man:'Oddiy + qo‘lda'};
+    function css(){ var c=w.querySelector('.m05-col').value, z=w.querySelector('.m05-sz').value; w.querySelectorAll('.m05-doc p.h1').forEach(function(p){ p.style.color=c; p.style.fontSize=z+'px'; }); w.querySelectorAll('.m05-doc p:not(.h1)').forEach(function(p){ p.style.color=''; p.style.fontSize=''; }); }
+    function heads(){ var a=[]; st.forEach(function(s,i){ if(s==='h1'||s==='h2') a.push([i,s]); }); return a; }
+    function render(){
+      pars.innerHTML=''; P.forEach(function(p,i){ var e=document.createElement('p'); e.className=st[i]+(i===sel?' sel':''); e.innerHTML='<span class="tag">'+nomi[st[i]]+'</span>'+p[0]; e.addEventListener('click',function(){ sel=i; render(); }); pars.appendChild(e); });
+      nav.innerHTML=''; var h=heads(); if(!h.length) nav.innerHTML='<div style="color:var(--muted);cursor:default">Sarlavhalar yo‘q. Navigatsiya paneli hujjat tuzilmasini ko‘rmayapti.</div>';
+      h.forEach(function(x){ var d=document.createElement('div'); d.className=x[1]==='h2'?'l2':''; d.textContent=(x[1]==='h2'?'· ':'▸ ')+P[x[0]][0]; d.addEventListener('click',function(){ sel=x[0]; render(); }); nav.appendChild(d); });
+      var cur=JSON.stringify(h); old.textContent=(tocSnap!==null&&tocSnap!==cur)?'⚠ Mundarija eskirgan':''; css();
+    }
+    function buildToc(){ var h=heads(); tocSnap=JSON.stringify(h); toc.innerHTML=h.length?'':'<i style="color:#888">Mundarija uchun sarlavhalar topilmadi.</i>';
+      h.forEach(function(x){ var r=document.createElement('div'); r.className='r'+(x[1]==='h2'?' l2':''); r.innerHTML='<span>'+P[x[0]][0]+'</span><span class="d"></span><span>'+P[x[0]][2]+'</span>'; toc.appendChild(r); }); render(); }
+    w.querySelectorAll('.m05-rib button[data-s]').forEach(function(b){ b.addEventListener('click',function(){ if(sel<0){ res.innerHTML='Avval hujjatdagi qatorni bosib tanlang.'; return; } st[sel]=b.dataset.s; render(); }); });
+    w.querySelector('.m05-col').addEventListener('change',css); w.querySelector('.m05-sz').addEventListener('change',css);
+    w.querySelector('.m05-upd').addEventListener('click',buildToc);
+    w.querySelector('.m05-rs').addEventListener('click',function(){ st=init.slice(); sel=-1; tocSnap=null; toc.innerHTML=''; res.textContent='Qaytadan boshlang.'; render(); });
+    w.querySelector('.m05-chk').addEventListener('click',function(){ var ok=0, xs=[]; P.forEach(function(p,i){ if(st[i]===p[1]) ok++; else xs.push('«'+p[0].slice(0,38)+'…» — kerak: <b>'+nomi[p[1]]+'</b>, hozir: '+nomi[st[i]]); });
+      var tocOk=tocSnap!==null&&tocSnap===JSON.stringify(heads());
+      res.innerHTML='<b>'+ok+' / '+P.length+'</b> qator to‘g‘ri uslubda. Mundarija: '+(tocOk?'✅ yangilangan':'❌ yangilanmagan')+'.'+(xs.length?'<br>'+xs.join('<br>'):'')+(ok===P.length&&tocOk?'<br>🏆 Ajoyib! Endi hujjat tuzilmasi «aqlli»: bo‘lim qo‘shilsa ham, mundarija bitta tugma bilan yangilanadi.':'')+(st[8]==='man'?'<br>💡 «2. Natijalar» qatori qalin va katta ko‘rinsa ham, uning uslubi — <b>Oddiy</b>. Shuning uchun u navigatsiya va mundarijada yo‘q!':''); });
+    render();
+  })();
+  </script>
+
+  <div class="w-trials" data-title="Bashorat qiling, keyin simulyatorda yoki Word’da tekshiring"><script type="application/json">
+  [{"t":"Qo‘lda bezatilgan sarlavha","task":"<p>Simulyatorda «2. Natijalar» qatoriga hech qanday uslub bermay, mundarijani yangilang.</p>","predict":{"q":"Mundarijada «2. Natijalar» bo‘ladimi?","o":["Ha, u qalin va katta","Yo‘q, chunki uning uslubi — Oddiy","Faqat sahifa raqamisiz bo‘ladi","Word xato beradi"],"a":1},"result":"Mundarijada <b>yo‘q</b>.","why":"Mundarija ko‘rinishga emas, <b>uslubga</b> qaraydi. 19 pt qalin «Oddiy» matn Word uchun oddiy abzats.","more":"Shuning uchun sarlavhalarni hech qachon qo‘lda bezamang — uslub bering."},
+   {"t":"Uslubni o‘zgartirish","task":"<p>Simulyatorda 4 ta qatorga «Sarlavha 1» bering, keyin rangini «To‘q qizil»ga o‘zgartiring.</p>","predict":{"q":"Nechta qatorning rangi o‘zgaradi?","o":["Faqat oxirgi tanlangan qator","Hamma «Sarlavha 1» qatorlari","Butun hujjat","Hech qaysi"],"a":1},"result":"Barcha 4 ta «Sarlavha 1» qatori bir zumda o‘zgaradi.","why":"Uslub — markaziy qoida. Uni o‘zgartirsangiz, shu uslubga bog‘langan hamma matn yangilanadi.","more":"Kafedra talabi o‘zgarsa (masalan, sarlavhalar 16 emas, 14 pt bo‘lsin) — 50 sahifali ishni 10 soniyada to‘g‘rilaysiz."},
+   {"t":"Sarlavhadan keyin Enter","task":"<p>Word’da «Sarlavha 1» uslubidagi qator oxirida Enter bosing va yozishni davom ettiring.</p>","predict":{"q":"Yangi abzats qaysi uslubda bo‘ladi?","o":["Sarlavha 1","Oddiy (Normal)","Nom","Ro‘yxat"],"a":1},"result":"«Oddiy» uslubda.","why":"Sarlavha uslubining sozlamasida «Keyingi abzats uslubi: Oddiy» deb belgilangan — sarlavhadan keyin odatda oddiy matn keladi.","more":"Bu sozlamani uslubni o‘zgartirish oynasida (Modify Style) ko‘rasiz."},
+   {"t":"Mundarija va yangi sahifa","task":"<p>Avtomatik mundarijali hujjatda Kirishga yarim sahifa matn qo‘shing.</p>","predict":{"q":"Mundarijadagi sahifa raqamlari?","o":["O‘zi darhol yangilanadi","Yangilash bosilmaguncha eski qoladi","O‘chib ketadi","Hammasi 1 bo‘ladi"],"a":1},"result":"Raqamlar eskicha qoladi, toki <b>Mundarijani yangilash</b> (F9) bosilmaguncha.","why":"Mundarija — maydon (field). Maydonlar qo‘lda yoki chop etish oldidan yangilanadi.","more":"Topshirishdan oldin: <kbd>Ctrl</kbd>+<kbd>A</kbd>, keyin <kbd>F9</kbd> — barcha maydonlar (mundarija, taglavhalar, havolalar) yangilanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yagona uslub tamoyillari" data-sub="5.3-mavzu">
+  <h2>Hujjatlarning tarkibiy elementlarini yagona uslubda rasmiylashtirish tamoyillari</h2>
+  <p class="lead-p">Brendlar — Uzum, Payme, Telegram — dizaynida qat’iy «uslub qo‘llanmasi»ga amal qiladi: bitta shrift, cheklangan ranglar, bir xil tugmalar. Ilmiy hujjat ham shunday: <b>bir xil elementlar bir xil ko‘rinishda</b> bo‘lsa, o‘quvchi mazmunga e’tibor beradi, bezakka emas.</p>
+
+  <h3>Tarkibiy elementlar va ularning uslublari</h3>
+  <div class="table-wrap"><div class="cap">5.3-jadval. Hisobotning tarkibiy elementlari uchun namunaviy uslublar xaritasi</div>
+  <table><thead><tr><th>Element</th><th>Uslub</th><th>Namunaviy parametrlar</th></tr></thead><tbody>
+    <tr><td>Asosiy matn</td><td>Oddiy (Normal)</td><td>Times New Roman 14, interval 1,5, chekinish 1,25 sm, ikki chet bo‘yicha</td></tr>
+    <tr><td>Bob nomi</td><td>Sarlavha 1</td><td>14–16 pt, qalin, BOSH HARFLAR, markazda, yangi sahifadan</td></tr>
+    <tr><td>Paragraf nomi</td><td>Sarlavha 2</td><td>14 pt, qalin, chapdan chekinish bilan</td></tr>
+    <tr><td>Jadval/rasm nomi</td><td>Taglavha (Caption)</td><td>12 pt; jadval nomi ustida, rasm nomi ostida</td></tr>
+    <tr><td>Jadval ichi</td><td>Jadval matni (o‘z uslubingiz)</td><td>12 pt, interval 1,0, chekinishsiz</td></tr>
+    <tr><td>Iqtibos</td><td>Iqtibos (Quote)</td><td>Kursiv, chapdan chekinish</td></tr>
+    <tr><td>Ro‘yxatlar</td><td>Ro‘yxat abzatsi</td><td>Bir xil belgi yoki raqam formati butun hujjatda</td></tr>
+  </tbody></table></div>
+
+  <h3>Yagona uslubning 7 qoidasi</h3>
+  <ol class="num-list">
+    <li><b>Avval uslub, keyin matn.</b> Hujjatni boshlashdan oldin «Oddiy» va sarlavha uslublarini talablarga moslang (o‘ng tugma → O‘zgartirish).</li>
+    <li><b>Qo‘lda formatlashni minimal qiling.</b> Faqat alohida so‘zni ajratish (kursiv atama) uchun. Butun abzats yoki sarlavha — faqat uslub orqali.</li>
+    <li><b>Nusxalangan matnni «tozalang».</b> Internetdan yoki boshqa fayldan qo‘yishda — <span class="menu">Qo‘yish → Faqat matnni saqlash</span> (Keep Text Only) yoki qo‘ygandan keyin <kbd>Ctrl</kbd>+<kbd>Space</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>.</li>
+    <li><b>Raqamlashni avtomatlashtiring.</b> Bob raqamlari ko‘p darajali ro‘yxatni sarlavha uslublariga bog‘lab, jadval va rasm raqamlari — taglavhalar orqali.</li>
+    <li><b>Bir xil elementlar — bir xil formatda.</b> Barcha jadvallar bir xil chiziq va shriftda, barcha diagrammalar bir xil rang palitrasida.</li>
+    <li><b>Formatlash cho‘tkasidan foydalaning.</b> Bitta to‘g‘ri bezatilgan elementni tanlab, «Formatlash cho‘tkasi» (Format Painter) tugmasini bosing va boshqa elementga suring. Ikki marta bossangiz — cho‘tka bir nechta joyga qo‘llanadi (Esc — to‘xtatish).</li>
+    <li><b>Shablonga aylantiring.</b> Tayyor sozlamalarni .dotx shablon qilib saqlang — keyingi kurs ishi, anketa va hisobot avtomatik bir xil chiqadi.</li>
+  </ol>
+  <div class="callout tip"><span class="ct">Formatni «tekshirish»</span><p>Biror matn nega boshqacha ko‘rinayotganini bilish uchun uni tanlab, <kbd>Shift</kbd>+<kbd>F1</kbd> bosing — «Formatlashni ko‘rsatish» paneli uslub va qo‘lda qo‘shilgan formatlashni alohida ko‘rsatadi.</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 190" role="img" aria-label="Qo‘lda formatlash va uslub orqali formatlash solishtirmasi">
+      <g font-family="Nunito, Segoe UI, sans-serif" font-size="13">
+        <rect x="10" y="10" width="330" height="170" rx="16" fill="#FDE2DF" stroke="#FF8A80"/>
+        <text x="175" y="36" text-anchor="middle" font-weight="800" fill="#1A2233">✕ Qo‘lda formatlash</text>
+        <rect x="30" y="52" width="80" height="28" rx="6" fill="#fff"/><text x="70" y="71" text-anchor="middle" fill="#8B1A1A" font-weight="700">16 B</text>
+        <rect x="125" y="52" width="80" height="28" rx="6" fill="#fff"/><text x="165" y="71" text-anchor="middle" fill="#1F3864" font-weight="700">15 B</text>
+        <rect x="220" y="52" width="100" height="28" rx="6" fill="#fff"/><text x="270" y="71" text-anchor="middle" fill="#222" font-weight="700">16 B I</text>
+        <text x="175" y="110" text-anchor="middle" fill="#465068">3 ta sarlavha — 3 xil ko‘rinish</text>
+        <text x="175" y="132" text-anchor="middle" fill="#465068">Mundarija ularni ko‘rmaydi</text>
+        <text x="175" y="154" text-anchor="middle" fill="#465068">O‘zgartirish = har birini qayta bezash</text>
+        <rect x="380" y="10" width="330" height="170" rx="16" fill="#DDF3EA" stroke="#34D399"/>
+        <text x="545" y="36" text-anchor="middle" font-weight="800" fill="#1A2233">✓ Uslub orqali</text>
+        <rect x="490" y="48" width="110" height="30" rx="8" fill="#fff" stroke="#34D399"/><text x="545" y="68" text-anchor="middle" fill="#0F6E4F" font-weight="700">Sarlavha 1</text>
+        <path d="M545 78 L430 104 M545 78 L545 104 M545 78 L660 104" stroke="#34D399" stroke-width="2"/>
+        <rect x="395" y="104" width="70" height="24" rx="6" fill="#fff"/><text x="430" y="121" text-anchor="middle" fill="#0F6E4F" font-weight="700">Kirish</text>
+        <rect x="505" y="104" width="80" height="24" rx="6" fill="#fff"/><text x="545" y="121" text-anchor="middle" fill="#0F6E4F" font-weight="700">Natijalar</text>
+        <rect x="625" y="104" width="70" height="24" rx="6" fill="#fff"/><text x="660" y="121" text-anchor="middle" fill="#0F6E4F" font-weight="700">Xulosa</text>
+        <text x="545" y="152" text-anchor="middle" fill="#465068">Bitta qoida → hammasi bir xil,</text>
+        <text x="545" y="170" text-anchor="middle" fill="#465068">mundarijada bor, bitta joyda o‘zgaradi</text>
+      </g>
+    </svg>
+    <figcaption><b>5.2-rasm.</b> Qo‘lda formatlash va uslub orqali formatlash: farq hujjat qanchalik uzun bo‘lsa, shunchalik katta</figcaption>
+  </figure>
+
+  <div class="w-match" data-title="Element va uni avtomatlashtiruvchi vosita"><script type="application/json">
+  [["Bob nomlari bir xil va mundarijada","Sarlavha 1 uslubi"],["«3-jadval» raqami o‘zi yangilansin","Taglavha (Caption)"],["Matndagi «(3-jadvalga qarang)» to‘g‘ri qolsin","O‘zaro havola"],["Har sahifa pastida raqam, titulda yo‘q","Kolontitul + «Birinchi sahifa boshqacha»"],["Bitta keng jadval albom sahifada","Bo‘lim uzilishi"],["Keyingi kurs ishi ham shu ko‘rinishda","Shablon (.dotx)"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="Vaziyatli savollar: 5.3-mavzu"><script type="application/json">
+  [{"q":"Kafedra «barcha bob nomlari 14 pt bo‘lsin» dedi, sizda 12 ta bob 16 pt. Eng tez yo‘l?","o":["«Sarlavha 1» uslubini o‘zgartirish","Har bir bobni tanlab, o‘lchamni qo‘lda o‘zgartirish","Butun hujjatni tanlab, 14 pt qilish","Yangi hujjatga qayta yozish"],"a":0,"e":"Uslub o‘zgarishi barcha 12 ta bobga bir zumda ta’sir qiladi. Butun hujjatni 14 pt qilish esa boshqa elementlarni ham buzadi."},
+   {"q":"Internetdan nusxalangan iqtibos boshqa shriftda chiqdi. Nima qilasiz?","o":["«Faqat matnni saqlash» bilan qo‘yaman yoki formatni tozalayman","Shu shriftni butun hujjatga qo‘llayman","Iqtibosni rasmga aylantiraman","Hech narsa — farqi sezilmaydi"],"a":0,"e":"Nusxalangan formatlash yagona uslubni buzadi; uni tozalash kerak."},
+   {"q":"Jadval raqamlarini qo‘lda yozganingizning xavfi nima?","o":["Jadval qo‘shilsa yoki o‘chirilsa, raqamlar va matndagi havolalar noto‘g‘ri bo‘lib qoladi","Jadval chop etilmaydi","Word faylni ochmaydi","Hech qanday xavfi yo‘q"],"a":0,"e":"Taglavha va o‘zaro havola bu ishni avtomatlashtiradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Sarlavhalar qo‘lda kattalashtirilgan</td><td>Mundarija va navigatsiya ishlamaydi</td><td>Sarlavha 1, 2 uslublari</td></tr>
+    <tr><td>Mundarija qo‘lda yozilgan</td><td>Har o‘zgarishda raqamlar noto‘g‘ri</td><td>Havolalar → Mundarija, keyin F9</td></tr>
+    <tr><td>Enter bilan keyingi sahifaga o‘tish</td><td>Matn qo‘shilsa, hamma narsa siljiydi</td><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd> (sahifa uzilishi)</td></tr>
+    <tr><td>Bo‘sh joylar bilan tekislash yoki chekinish</td><td>Notekis, shrift o‘zgarsa buziladi</td><td>Tekislash tugmalari, chekinish, tabulyatsiya</td></tr>
+    <tr><td>Jadval va rasm raqamlari qo‘lda</td><td>Qo‘shimcha jadvaldan keyin raqamlar chalkashadi</td><td>Taglavha + o‘zaro havola</td></tr>
+    <tr><td>Titul varag‘ida sahifa raqami</td><td>Rasmiylashtirish talabi buzilgan</td><td>«Birinchi sahifa boshqacha» belgisi</td></tr>
+    <tr><td>Topshirishdan oldin maydonlar yangilanmagan</td><td>Mundarijada eski sahifa raqamlari</td><td><kbd>Ctrl</kbd>+<kbd>A</kbd> → <kbd>F9</kbd>, keyin PDF</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Formatlash darajalari: belgi → abzats → sahifa (bo‘lim) → hujjat.</li>
+    <li>Sarlavha = uslub, qo‘lda bezak emas. Mundarija va navigatsiya uslublarga tayanadi.</li>
+    <li>Havolalar tabi: mundarija, taglavha, o‘zaro havola, izoh, iqtibos va bibliografiya.</li>
+    <li>Anketa: avtomatik raqamlash, kodli variantlar, matritsa — jadvalda, «Keyingisi bilan birga».</li>
+    <li>Topshirishdan oldin: ¶ bilan tekshirish, <kbd>Ctrl</kbd>+<kbd>A</kbd> → <kbd>F9</kbd>, PDF.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">🎓</span><b>Kurs ishi</b>Uslublar bilan yozilgan 30 sahifalik ish rahbar talabiga 5 daqiqada moslashadi.</div>
+    <div><span class="e">🏢</span><b>Ish joyida</b>Hokimlik yoki kompaniya hisobotlari ham korporativ shablon asosida tayyorlanadi.</div>
+    <div><span class="e">📝</span><b>Grant arizasi</b>Belgilangan hajm (so‘zlar soni) va formatga qat’iy rioya qilinmasa, ariza ko‘rib chiqilmasligi mumkin.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Avtomatik mundarija sarlavha uslublaridan yig‘iladi.","a":true,"e":"Sarlavha 1, 2, 3 uslublaridagi matn mundarijaga tushadi."},
+   {"s":"Jadval nomini «Taglavha qo‘yish» bilan qo‘ysangiz, raqam avtomatik beriladi.","a":true,"e":"Taglavha — maydon; jadval qo‘shilsa yoki o‘chirilsa, raqamlar yangilanadi."},
+   {"s":"Kolontitulga yozilgan matn faqat birinchi sahifada ko‘rinadi.","a":false,"e":"Kolontitul har sahifada takrorlanadi (sozlamaga qarab birinchi sahifa istisno bo‘lishi mumkin)."},
+   {"s":"Sahifa osti izohi (footnote) Havolalar tabida qo‘yiladi.","a":true,"e":"Havolalar → Izoh qo‘yish (Ctrl+Alt+F)."},
+   {"s":"Matritsa savollarni Word’da bo‘sh joylar bilan tekislab yozish jadvaldan qulayroq.","a":false,"e":"Jadval ustun va satrlarni aniq tekislaydi va respondent adashmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="5-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Avtomatik mundarija qaysi tabda yaratiladi?","o":["Havolalar (References)","Qo‘yish (Insert)","Maket (Layout)","Taqriz (Review)"],"a":0,"e":"Havolalar → Mundarija."},
+   {"q":"Qaysi formatlash abzats darajasiga tegishli?","o":["Qatorlar oralig‘i","Shrift rangi","Qalin shrift","Yuqori indeks"],"a":0,"e":"Interval butun abzatsga ta’sir qiladi."},
+   {"q":"Mundarijadagi sahifa raqamlarini yangilash tugmasi?","o":["F9","F7","F5","F1"],"a":0,"e":"F9 — maydonlarni yangilash; F7 — imlo tekshiruvi."},
+   {"q":"Yangi sahifadan boshlashning to‘g‘ri usuli?","o":["Ctrl+Enter","Enter’ni ko‘p marta bosish","Bo‘sh joy tugmasini bosib turish","Tab tugmasi"],"a":0,"e":"Sahifa uzilishi matn qo‘shilganda ham to‘g‘ri ishlaydi."},
+   {"q":"Hujjatdagi barcha «respondend» so‘zini «respondent» ga almashtirish uchun?","o":["Ctrl+H — Izlash va almashtirish","Ctrl+F — faqat izlash","F7 — imlo","Ctrl+Z"],"a":0,"e":"Almashtirish oynasida «Hammasini almashtirish»."},
+   {"q":"Jadval raqami («3-jadval») avtomatik yangilanishi uchun nima ishlatiladi?","o":["Taglavha (Caption)","Kolontitul","Sahifa osti izohi","Formatlash cho‘tkasi"],"a":0,"e":"Taglavha — raqamli maydon."},
+   {"q":"Faqat bitta sahifani albom (landshaft) qilish uchun nima kerak?","o":["Bo‘lim uzilishlari","Sahifa uzilishi","Jadvalni kichraytirish","Yangi hujjat ochish"],"a":0,"e":"Yo‘nalish bo‘lim parametri; bo‘lim uzilishi qo‘yiladi."},
+   {"q":"Uslubdan foydalanishning asosiy afzalligi?","o":["Bir xil elementlar bir xil ko‘rinadi va bitta joyda o‘zgartiriladi","Fayl hajmi kamayadi","Matn tezroq yoziladi","Imlo xatolari yo‘qoladi"],"a":0,"e":"Uslub — markaziy qoida."},
+   {"q":"Anketada savol va javob variantlari turli sahifalarga bo‘linib ketmasligi uchun?","o":["«Keyingisi bilan birga» (Keep with next) sozlamasi","Shriftni kichraytirish","Savolni qalin qilish","Kolontitul"],"a":0,"e":"Abzats sozlamasi savolni variantlari bilan bir sahifada ushlaydi."},
+   {"q":"Rahbar matnga kiritgan o‘zgarishlarni qabul qilish yoki rad etish rejimi?","o":["O‘zgarishlarni kuzatish (Track Changes)","Navigatsiya paneli","O‘qish rejimi","Formatlash cho‘tkasi"],"a":0,"e":"Taqriz → O‘zgarishlarni kuzatish."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Word lentasi qanday tuzilgan? Asosiy tablarni ayting.</summary><p>Lenta tablar va guruhlardan iborat: Fayl, Bosh sahifa, Qo‘yish, Dizayn, Maket, Havolalar, Xatlar, Taqriz, Ko‘rinish. Har bir tab ichida buyruqlar guruhlarga (Shrift, Abzats, Uslublar…) ajratilgan.</p></details>
+    <details class="qa"><summary>Formatlashning qanday darajalari bor?</summary><p>Belgi (shrift, rang), abzats (tekislash, interval, chekinish), sahifa/bo‘lim (hoshiya, yo‘nalish, kolontitul), hujjat (tema, uslublar to‘plami).</p></details>
+    <details class="qa"><summary>Uslub nima va u qo‘lda formatlashdan nimasi bilan afzal?</summary><p>Nomlangan formatlash to‘plami. Bir xil elementlar bir xil ko‘rinadi, mundarija va navigatsiya ishlaydi, o‘zgartirish bitta joyda bajariladi.</p></details>
+    <details class="qa"><summary>Avtomatik mundarija qanday yaratiladi va yangilanadi?</summary><p>Sarlavhalarga Sarlavha 1, 2 uslublari beriladi; Havolalar → Mundarija; o‘zgarishdan keyin mundarija ustida F9 yoki «Mundarijani yangilash».</p></details>
+    <details class="qa"><summary>Sotsiologik anketani Word’da tayyorlashda qanday vositalardan foydalaniladi?</summary><p>Raqamlangan ro‘yxat, kodli javob variantlari, ☐ belgisi yoki bayroqcha boshqaruv elementi, matritsa savollar uchun jadval, «Keyingisi bilan birga» sozlamasi, sahifa uzilishi.</p></details>
+    <details class="qa"><summary>Taglavha va o‘zaro havola nima uchun kerak?</summary><p>Taglavha jadval va rasmlarni avtomatik raqamlaydi, o‘zaro havola matndan ularga yangilanadigan havola beradi — jadval qo‘shilsa ham raqamlar to‘g‘ri qoladi.</p></details>
+    <details class="qa"><summary>Titul varag‘ida sahifa raqamini qanday yashirish mumkin?</summary><p>Kolontitulni ochib, «Birinchi sahifa boshqacha» (Different First Page) belgisini qo‘yish orqali.</p></details>
+    <details class="qa"><summary>Nusxalangan matn formatini qanday tozalash mumkin?</summary><p>«Faqat matnni saqlash» bilan qo‘yish yoki qo‘ygandan keyin «Formatlashni tozalash», <kbd>Ctrl</kbd>+<kbd>Space</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>.</p></details>
+    <details class="qa"><summary>Yashirin belgilar (¶) nimani ko‘rsatadi va nega foydali?</summary><p>Abzats oxiri, bo‘sh joylar, tabulyatsiya va uzilishlarni. Ortiqcha bo‘sh joy va Enter’lar bilan qilingan «soxta» formatlashni topishga yordam beradi.</p></details>
+    <details class="qa"><summary>Shablon (.dotx) sotsiolog uchun qanday foyda beradi?</summary><p>Uslublar, sahifa parametrlari, titul va tuzilma bir marta sozlanadi; barcha anketa va hisobotlar bir xil, talablarga mos chiqadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Ilmiy axborot, akademik halollik va raqamli media savodxonligi»</b> (12 soat). Bu darsga bog‘liq qismi — ilmiy matnni to‘g‘ri rasmiylashtirish, manbalarga havola va adabiyotlar ro‘yxatini Word vositalari bilan yuritish.</p>
+  <ol class="num-list">
+    <li>Kafedra talablariga mos Word shablonini (.dotx) tayyorlang: «Oddiy», «Sarlavha 1», «Sarlavha 2», «Taglavha» uslublari sozlangan, titul varag‘i bilan.</li>
+    <li>Variantingiz bo‘yicha hujjat tayyorlang: avtomatik mundarija, kamida bitta taglavhali jadval va unga o‘zaro havola, kamida 3 ta manba Havolalar → Iqtibos orqali va avtomatik bibliografiya.</li>
+    <li>Ish yakunida ¶ rejimidagi va navigatsiya panelidagi ekran rasmlarini ilova qiling.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["«Talabalarning ijtimoiy tarmoqlardagi faolligi» mavzusida 15–20 savollik anketa: kodli variantlar va kamida bitta matritsa-jadval.","«Mahalla yoshlarining bo‘sh vaqti» tadqiqot dasturi: metodologik va metodik qismlar sarlavha uslublari bilan, avtomatik mundarija.","«Raqamli kutubxonadan foydalanish» bo‘yicha 4–5 sahifali hisobot: 2 ta taglavhali jadval va o‘zaro havolalar.","«Talabalarning yarim kunlik ishi» mavzusida anketa: pasport qismi, «Keyingisi bilan birga» sozlamasi qo‘llangan.","«Oila byudjeti va onlayn xaridlar» intervyu yo‘riqnomasi: ko‘p darajali raqamlangan savollar.","«Akademik halollik: talabalar fikri» mavzusida qisqa ilmiy maqola: kamida 5 ta manba, APA uslubidagi bibliografiya.","«Shahar transporti va talabalar» hisobotida keng jadvalni bitta albom sahifaga joylashtiring (bo‘lim uzilishlari bilan).","«Talabalar yotoqxonasidagi turmush sharoiti» anketasi: Dasturchi tabidagi bayroqcha elementlari bilan elektron to‘ldiriladigan shakl.","Kafedra uchun «Kurs ishi» shablonini tayyorlang: titul, mundarija, boblar, adabiyotlar va ilovalar uchun joylar bilan.","«Yoshlar va kitobxonlik» hisobotida O‘zgarishlarni kuzatish rejimida juftingiz bilan o‘zaro taqriz o‘tkazing; izohlar va qabul qilingan o‘zgarishlarni ko‘rsating.","«Raqamli savodxonlik darajasi» anketasi uchun kodlash daftarini Word jadvalida tayyorlang (o‘zgaruvchi, savol, kodlar).","Bir xil matnni avval qo‘lda, keyin uslublar bilan formatlang; talablar o‘zgarganda har ikkisini moslashtirishga ketgan vaqtni solishtiring."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Hujjat mazmuni va tuzilmasi topshiriqqa to‘liq mos</td><td>2</td></tr>
+    <tr><td>Sarlavhalar uslublar bilan, mundarija avtomatik va yangilangan</td><td>1</td></tr>
+    <tr><td>Jadval/rasm taglavhalari, o‘zaro havolalar, manbalar to‘g‘ri rasmiylashtirilgan</td><td>1</td></tr>
+    <tr><td>Qo‘lda formatlash va «bo‘sh joy bilan tekislash» yo‘q (¶ ekran rasmi bilan isbotlangan)</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Interfeys</b>Lenta → tablar → guruhlar; holat qatorida so‘zlar soni, navigatsiya paneli — hujjat xaritasi.</div>
+    <div><b>To‘rt daraja</b>Belgi, abzats, sahifa (bo‘lim), hujjat — har buyruq o‘z darajasiga ta’sir qiladi.</div>
+    <div><b>Uslublar</b>Sarlavha — uslub; uslub o‘zgarsa, hamma joy o‘zgaradi.</div>
+    <div><b>Avtomatika</b>Mundarija, taglavha, o‘zaro havola, bibliografiya — F9 bilan yangilanadi.</div>
+    <div><b>Anketa</b>Avtomatik raqam, kodli variantlar, matritsa — jadval, savol variantlaridan ajralmasin.</div>
+    <div><b>Hisobot</b>Titul (raqamsiz), mundarija, boblar, jadval nomi ustida, rasm nomi ostida.</div>
+    <div><b>Toza hujjat</b>¶ bilan tekshiring: bo‘sh joylar va Enter’lar bilan formatlash yo‘q.</div>
+    <div><b>Shablon</b>Bir marta sozlang — har safar to‘g‘ri chiqadi.</div>
+  </div>
+</section>

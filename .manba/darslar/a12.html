@@ -1,0 +1,466 @@
+<!--meta
+{
+  "lead": "So‘rovnoma yopildi, Google Sheets’da 60 qatorli javoblar jadvali turibdi. Endi asosiy ish boshlanadi: javoblarni <b>guruhlash</b>, <b>umumlashtiruvchi jadvallar</b> (svodnaya tablitsa) tuzish, asosiy ko‘rsatkichlarni <b>diagrammalarda</b> ko‘rsatish va raqamlar bilan rasmlarni solishtirib, <b>asosli xulosa</b> chiqarish. Bu darsda yig‘ma jadval simulyatori, Likert shkalasi diagrammasi va «xulosa hakami» bilan ishlaysiz.",
+  "goals": [
+    "tadqiqot savollaridan kelib chiqib so‘rovnoma tahlil rejasini (savol → o‘zgaruvchi → jadval → diagramma) tuza olasiz",
+    "javoblarni kategoriyalarga qayta kodlay olasiz (yosh guruhlari, Likert shkalasini 3 guruhga)",
+    "Excel va Google Sheets’da yig‘ma jadval (PivotTable) yordamida chastota va kross-jadvallar, o‘rtacha qiymatlar jadvalini tuza olasiz",
+    "Likert shkalasidagi javoblarni ikki tomonlama (diverging) yig‘ma diagrammada ko‘rsata olasiz",
+    "vizual va sonli natijalarni solishtirib, asosli, asossiz va ehtiyotkorlik talab qiladigan xulosalarni ajrata olasiz",
+    "kamida 6 ta topshiriqni avtomatik tekshiruv bilan bajara olasiz"
+  ],
+  "z": "Javoblardan xulosagacha",
+  "pyto": "Har bir xulosa yonida uchta savolni so‘rang: <b>Necha kishi?</b> (n), <b>Kimlar orasida?</b> (tanlanma), <b>Bu bog‘liqlikmi yoki sabab?</b> Uchtasiga javob bo‘lsa — xulosa tayyor."
+}
+-->
+<div class="hook"><b class="q">«Talabalarning 80 % i rozi» — bu kuchli natijami?</b><p>Agar bu 300 talabadan 240 tasi bo‘lsa — ha. Agar 5 talabadan 4 tasi bo‘lsa — bu shunchaki suhbat. Agar savol «Siz ham rozimisiz, to‘g‘rimi?» deb tuzilgan bo‘lsa — bu natija emas, savolning ta’siri. So‘rovnoma tahlili jadval va grafik chizishdan iborat emas: bu raqamlar ortidagi <b>kim, qancha va qanday</b> savollariga javob topish san’ati.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Tahlil rejasi","d":"Har bir tadqiqot savoli uchun qaysi o‘zgaruvchilar, qaysi jadval va diagramma ishlatilishini oldindan belgilovchi hujjat."},
+   {"t":"Kodlar kitobi (codebook)","d":"Har bir savol (o‘zgaruvchi) nomi, javob variantlari va ularning kodlari (1 — Ayol, 2 — Erkak) ro‘yxati."},
+   {"t":"Qayta kodlash (recoding)","d":"Javoblarni yangi, yiriklashgan toifalarga o‘tkazish: aniq yosh → yosh guruhi, Likert 1–5 → 3 guruh."},
+   {"t":"Yig‘ma jadval (PivotTable, сводная таблица)","d":"Katta jadvaldan qator, ustun va qiymat maydonlarini tanlab, avtomatik umumlashtiruvchi jadval yaratish vositasi."},
+   {"t":"Likert shkalasi","d":"Fikrga rozilik darajasini o‘lchovchi tartibli shkala: 1 — mutlaqo rozi emasman … 5 — to‘liq roziman."},
+   {"t":"Diverging (ikki tomonlama) diagramma","d":"Likert javoblarini markazdan chapga (rozi emas) va o‘ngga (rozi) yoyib ko‘rsatuvchi 100 % li yig‘ma ustun."},
+   {"t":"Netto-ko‘rsatkich (net score)","d":"Rozi bo‘lganlar ulushidan rozi bo‘lmaganlar ulushining ayirmasi: +30 — umumiy rozilik ustun."},
+   {"t":"Triangulyatsiya","d":"Xulosani bir nechta manba yoki usul (jadval, diagramma, ochiq javoblar) bilan tekshirish."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">12.1-jadval. So‘rovnoma tahlilining asosiy jadvallari</div>
+  <table><thead><tr><th>Jadval</th><th>Javob beradigan savol</th><th>Diagramma</th></tr></thead><tbody>
+    <tr><td>Chastota jadvali (bitta o‘zgaruvchi)</td><td>«Qancha?», «Qaysi variant ko‘p?»</td><td>Ustunli / gorizontal / doira</td></tr>
+    <tr><td>Kross-jadval (ikki o‘zgaruvchi, % guruh bo‘yicha)</td><td>«Guruhlar farq qiladimi?»</td><td>Guruhlangan yoki 100 % li yig‘ma ustun</td></tr>
+    <tr><td>O‘rtachalar jadvali (guruh × miqdoriy o‘zgaruvchi)</td><td>«Qaysi guruhda ko‘rsatkich yuqori?»</td><td>Ustunli (o‘rtachalar), quti-mo‘ylov</td></tr>
+    <tr><td>Likert jadvali (bir nechta fikr × 5 daraja)</td><td>«Qaysi fikrga ko‘proq rozi?»</td><td>Ikki tomonlama yig‘ma ustun</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Kross-jadvalda guruhlarni solishtirish uchun foiz guruh bo‘yicha hisoblanadi.","a":true,"e":"Guruh hajmlari teng bo‘lmasa, mutlaq sonlar aldaydi."},
+   {"s":"Likert shkalasidagi javoblar uchun doiraviy diagramma eng yaxshi tanlov.","a":false,"e":"Bir nechta fikrni solishtirish uchun ikki tomonlama yig‘ma ustun ancha qulay."},
+   {"s":"60 kishilik so‘rov natijasi «O‘zbekiston talabalari» haqida xulosa chiqarish uchun yetarli.","a":false,"e":"Natija faqat so‘ralgan tanlanma haqida; umumlashtirish uchun reprezentativ tanlanma kerak."},
+   {"s":"Yig‘ma jadval (PivotTable) xom ma’lumotni o‘zgartirmaydi, faqat uni umumlashtiradi.","a":true,"e":"Asl jadval o‘zgarmaydi; yig‘ma jadval alohida joyda yaratiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tahlil rejasi" data-sub="12.1-mavzu">
+  <h2>So‘rovnoma natijalarini jadval va grafiklar orqali tahlil qilish</h2>
+  <p class="lead-p">Ish maqsadi — «Talabalar va raqamli muhit» o‘quv so‘rovnomasi (60 respondent, shartli ma’lumot) natijalarini guruhlash, umumlashtirish, vizuallashtirish va xulosa chiqarish. Kerak bo‘ladi: Excel yoki Google Sheets, shu sahifadagi simulyatorlar.</p>
+
+  <h3>Namunaviy topshiriq 1. Kodlar kitobi va tahlil rejasi</h3>
+  <div class="table-wrap"><div class="cap">12.2-jadval. Kodlar kitobi (qisqa)</div>
+  <table><thead><tr><th>O‘zgaruvchi</th><th>Savol</th><th>Javoblar / kodlar</th><th>Shkala</th></tr></thead><tbody>
+    <tr><td>jins</td><td>Jinsingiz</td><td>Ayol, Erkak</td><td>Nominal</td></tr>
+    <tr><td>kurs</td><td>Nechanchi kursda o‘qiysiz?</td><td>1, 2, 3, 4</td><td>Tartibli</td></tr>
+    <tr><td>hudud</td><td>Doimiy yashash joyingiz</td><td>Shahar, Qishloq</td><td>Nominal</td></tr>
+    <tr><td>soat</td><td>Kuniga necha soat onlayn bo‘lasiz?</td><td>1 … 9 (soat)</td><td>Miqdoriy</td></tr>
+    <tr><td>platforma</td><td>Eng ko‘p foydalanadigan platformangiz</td><td>Telegram, Instagram, YouTube, TikTok</td><td>Nominal</td></tr>
+    <tr><td>xalaqit</td><td>«Ijtimoiy tarmoqlar o‘qishimga xalaqit beradi»</td><td>1 — mutlaqo rozi emasman … 5 — to‘liq roziman</td><td>Tartibli (Likert)</td></tr>
+  </tbody></table></div>
+  <div class="table-wrap"><div class="cap">12.3-jadval. Tahlil rejasi</div>
+  <table><thead><tr><th>Tadqiqot savoli</th><th>O‘zgaruvchilar</th><th>Jadval</th><th>Diagramma</th></tr></thead><tbody>
+    <tr><td>T1. Talabalar qaysi platformani ko‘proq tanlaydi?</td><td>platforma</td><td>Chastota</td><td>Gorizontal ustun</td></tr>
+    <tr><td>T2. Kurs oshgani sari onlayn vaqt o‘zgaradimi?</td><td>kurs × soat</td><td>O‘rtachalar</td><td>Ustunli (kurs tartibida)</td></tr>
+    <tr><td>T3. Ayol va erkaklar platforma tanlovida farq qiladimi?</td><td>jins × platforma</td><td>Kross-jadval, qator %</td><td>Guruhlangan ustun</td></tr>
+    <tr><td>T4. Talabalar ijtimoiy tarmoqni o‘qishga xalaqit deb hisoblaydimi?</td><td>xalaqit (qayta kodlangan)</td><td>Chastota, guruhlar bo‘yicha</td><td>Ikki tomonlama yig‘ma ustun</td></tr>
+  </tbody></table></div>
+  <div class="w-order" data-title="1. Tahlil bosqichlari" data-desc="So‘rovnoma natijalarini tahlil qilish bosqichlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Tadqiqot savollari asosida tahlil rejasini tuzish","Javoblarni eksport qilib, to‘liqligi va xatolarini tekshirish","Kerakli o‘zgaruvchilarni qayta kodlash (guruhlash)","Yig‘ma jadvallar: chastota, kross-jadval, o‘rtachalar","Asosiy ko‘rsatkichlarni diagrammada ko‘rsatish","Raqam va rasmni solishtirib, n va cheklovlarni hisobga olgan holda xulosa yozish"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Guruhlash va yig‘ma jadval" data-sub="12.2-mavzu">
+  <h2>So‘rovnoma javoblarini kategoriyalar bo‘yicha guruhlash va umumlashtiruvchi jadvallar yaratish</h2>
+  <p class="lead-p">Ikki qadam: avval <b>qayta kodlash</b> (javoblarni yiriklashtirish), keyin <b>yig‘ma jadval</b> (avtomatik umumlashtirish).</p>
+
+  <h3>Qayta kodlash</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">Likert 1–5 → 3 guruh</h4><p style="margin:0">1–2 → «Rozi emas», 3 → «Neytral», 4–5 → «Rozi». Excel: <code>=IF(F2&lt;=2;"Rozi emas";IF(F2=3;"Neytral";"Rozi"))</code></p></div>
+    <div class="card"><h4 style="margin-top:0">Soat → guruh</h4><p style="margin:0">≤ 2 → «2 soatgacha», 3–4 → «3–4 soat», ≥ 5 → «5+ soat». Excel: <code>=IF(D2&lt;=2;"2 soatgacha";IF(D2&lt;=4;"3–4 soat";"5+ soat"))</code></p></div>
+  </div>
+  <div class="callout note"><span class="ct">Eslatma</span><p>Excel’ning o‘zbek/rus mintaqaviy sozlamalarida formulada argumentlar <b>nuqtali vergul</b> (<code>;</code>) bilan, ingliz sozlamalarida <b>vergul</b> (<code>,</code>) bilan ajratiladi. Google Sheets ham hisob sozlamasidagi mintaqaga qarab ishlaydi.</p></div>
+
+  <div class="w-py" data-title="2. Likert javoblarini qayta kodlash" data-stdin="8\n1\n4\n5\n3\n2\n4\n4\n5" data-desc="Birinchi qatorda javoblar soni n, keyin n ta ball (1–5). 1–2 «Rozi emas», 3 «Neytral», 4–5 «Rozi». Uch qatorda «Guruh: soni (P%)» chiqaring (P — butun songa yaxlitlangan), tartib: Rozi emas, Neytral, Rozi. So‘ng «Netto: X» — Rozi % minus Rozi emas % (yaxlitlangan foizlar ayirmasi, ishorasi bilan: +25, -10, +0).">
+  <script type="text/plain" class="kod">
+n = int(input())
+guruh = {"Rozi emas": 0, "Neytral": 0, "Rozi": 0}
+for i in range(n):
+    ball = int(input())
+    # ballni guruhga qo‘shing
+
+# natijani chiqaring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"8\n1\n4\n5\n3\n2\n4\n4\n5","out":"Rozi emas: 2 (25%)\nNeytral: 1 (12%)\nRozi: 5 (62%)\nNetto: +37","nom":"8 javob"},{"in":"4\n1\n2\n2\n4","out":"Rozi emas: 3 (75%)\nNeytral: 0 (0%)\nRozi: 1 (25%)\nNetto: -50","nom":"salbiy netto"},{"in":"2\n3\n3","out":"Rozi emas: 0 (0%)\nNeytral: 2 (100%)\nRozi: 0 (0%)\nNetto: +0","nom":"hammasi neytral"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+guruh = {"Rozi emas": 0, "Neytral": 0, "Rozi": 0}
+for i in range(n):
+    ball = int(input())
+    if ball <= 2:
+        guruh["Rozi emas"] += 1
+    elif ball == 3:
+        guruh["Neytral"] += 1
+    else:
+        guruh["Rozi"] += 1
+foiz = {}
+for nom, soni in guruh.items():
+    foiz[nom] = round(soni / n * 100)
+    print(f"{nom}: {soni} ({foiz[nom]}%)")
+print(f"Netto: {foiz['Rozi'] - foiz['Rozi emas']:+d}")
+  </script></div>
+  <div class="callout warn"><span class="ct">Diqqat: Python’da yaxlitlash</span><p>Python’ning <code>round()</code> funksiyasi «.5» ni eng yaqin <b>juft</b> songa yaxlitlaydi (bank yaxlitlashi): <code>round(12.5) = 12</code>, <code>round(62.5) = 62</code>. Excel’ning <code>ОКРУГЛ/ROUND</code> esa <code>13</code> va <code>63</code> beradi. Shuning uchun dasturda va Excel’da natija 1 birlikka farq qilishi mumkin — hisobotda qaysi usul ishlatilganini bilish muhim.</p></div>
+
+  <h3>Yig‘ma jadval (PivotTable): qadamma-qadam</h3>
+  <div class="tabs">
+    <div class="tab" data-label="Microsoft Excel">
+      <ol class="steps">
+        <li><div class="st-title">Ma’lumotni belgilang</div><p>Jadval ichidagi istalgan katakni bosing (sarlavhalar birinchi qatorda, bo‘sh qator yo‘q).</p></li>
+        <li><div class="st-title">Yig‘ma jadval qo‘shing</div><p><b>Вставка → Сводная таблица</b> (Insert → PivotTable) → «На новый лист».</p></li>
+        <li><div class="st-title">Maydonlarni torting</div><p>O‘ng paneldagi maydonlarni <b>Строки</b> (Rows), <b>Столбцы</b> (Columns), <b>Значения</b> (Values), <b>Фильтры</b> (Filters) sohalariga sudrang.</p></li>
+        <li><div class="st-title">Hisob turini tanlang</div><p>Values’dagi maydon → <b>Параметры полей значений</b>: Количество (Count), Среднее (Average); «Дополнительные вычисления» → <b>% от суммы по строке</b>.</p></li>
+        <li><div class="st-title">Yig‘ma diagramma</div><p>Анализ → <b>Сводная диаграмма</b> (PivotChart) — jadval bilan bog‘langan diagramma.</p></li>
+      </ol>
+    </div>
+    <div class="tab" data-label="Google Sheets">
+      <ol class="steps">
+        <li><div class="st-title">Diapazon</div><p>Ma’lumot diapazonini belgilang (masalan, <code>A1:G61</code>).</p></li>
+        <li><div class="st-title">Insert → Pivot table</div><p>«New sheet» → Create.</p></li>
+        <li><div class="st-title">Rows / Columns / Values / Filters</div><p>O‘ngdagi muharrirda «Add» tugmalari orqali maydonlarni qo‘shing.</p></li>
+        <li><div class="st-title">Summarize by va Show as</div><p>Values: <b>Summarize by</b> — COUNTA yoki AVERAGE; <b>Show as</b> — «% of row».</p></li>
+        <li><div class="st-title">Diagramma</div><p>Yig‘ma jadvalni belgilab, Insert → Chart.</p></li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>Mustaqil topshiriqlar: yig‘ma jadval simulyatori</h3>
+  <p>Quyida 60 respondentlik ma’lumot (shartli). Qatorlar, ustunlar, qiymat va filtrni tanlang — jadval va diagramma darhol yangilanadi. Uchta missiyani bajaring <span class="xp">+15 XP har biri</span></p>
+
+  <div class="card" id="a12-pv">
+    <style>
+      #a12-pv .a12-ms{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+      #a12-pv .a12-ms button{font:inherit;font-size:.88rem;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--text)}
+      #a12-pv .a12-ms button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+      #a12-pv .a12-ms button.ok:after{content:" ✓";font-weight:800}
+      #a12-pv .a12-task{padding:10px 14px;border-radius:12px;background:var(--surface-2);margin-bottom:8px}
+      #a12-pv .a12-f{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:8px 0}
+      #a12-pv .a12-f label{display:flex;flex-direction:column;gap:2px;font-size:.88rem;font-weight:700}
+      #a12-pv select{font:inherit;font-weight:400;padding:6px 8px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text)}
+      #a12-pv table{width:100%;border-collapse:collapse;font-size:.92rem}
+      #a12-pv th,#a12-pv td{border:1px solid var(--line);padding:5px 8px;text-align:center}
+      #a12-pv th{background:var(--surface-2)}
+      #a12-pv td:first-child,#a12-pv th:first-child{text-align:left}
+      #a12-pv .a12-res{margin-top:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--line-2)}
+      #a12-pv .a12-res.ok{border-color:var(--ok)} #a12-pv .a12-res.no{border-color:var(--bad)}
+      #a12-pv details{margin:6px 0}
+      #a12-pv pre{max-height:160px;overflow:auto;font-size:11px}
+    </style>
+    <h4 style="margin-top:0">🧮 Yig‘ma jadval (PivotTable) simulyatori</h4>
+    <div class="a12-ms"></div>
+    <div class="a12-task"></div>
+    <details><summary>Xom ma’lumotni ko‘rish (60 qator)</summary><pre class="code a12-raw"></pre></details>
+    <div class="a12-f">
+      <label>Qatorlar (Rows)<select class="a12-r"></select></label>
+      <label>Ustunlar (Columns)<select class="a12-c"></select></label>
+      <label>Qiymatlar (Values)<select class="a12-v"><option value="cnt">Soni (Count)</option><option value="row">% qator bo‘yicha</option><option value="col">% ustun bo‘yicha</option><option value="avg">O‘rtacha soat (Average)</option></select></label>
+      <label>Filtr (Filters)<select class="a12-fl"></select></label>
+    </div>
+    <div class="a12-tab"></div>
+    <div class="a12-ch"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a12-chk" type="button">✓ Missiyani tekshirish</button></div>
+    <div class="a12-res">Missiyani tanlang va sozlang.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a12-pv'); if(!w) return;
+    var seed=2026; function rnd(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }
+    function pick(o,p){ var r=rnd(),s=0; for(var i=0;i<o.length;i++){ s+=p[i]; if(r<s) return o[i]; } return o[o.length-1]; }
+    var D=[];
+    for(var i=0;i<60;i++){
+      var j=i%2?'Erkak':'Ayol',k=(i%4)+1,h=rnd()<0.55?'Shahar':'Qishloq';
+      var soat=Math.max(1,Math.min(9,Math.round((k===1?5.4:k===2?4.6:k===3?4.0:3.4)+(rnd()-0.5)*4)));
+      var p=j==='Ayol'?pick(['Telegram','Instagram','YouTube','TikTok'],[.38,.36,.12,.14]):pick(['Telegram','Instagram','YouTube','TikTok'],[.42,.14,.3,.14]);
+      var x=Math.max(1,Math.min(5,Math.round(1+soat*0.45+(rnd()-0.5)*2.2)));
+      D.push({jins:j,kurs:k+'-kurs',hudud:h,soat:soat,platforma:p,xalaqit:x,sg:soat<=2?'2 soatgacha':soat<=4?'3–4 soat':'5+ soat',lg:x<=2?'Rozi emas':x===3?'Neytral':'Rozi'});
+    }
+    var F={jins:['Jins',['Ayol','Erkak']],kurs:['Kurs',['1-kurs','2-kurs','3-kurs','4-kurs']],hudud:['Hudud',['Shahar','Qishloq']],platforma:['Platforma',['Telegram','Instagram','YouTube','TikTok']],sg:['Onlayn vaqt (guruh)',['2 soatgacha','3–4 soat','5+ soat']],lg:['«Xalaqit beradi» (guruh)',['Rozi emas','Neytral','Rozi']]};
+    w.querySelector('.a12-raw').textContent='№ | jins | kurs | hudud | soat | platforma | xalaqit\n'+D.map(function(d,i){return (i+1)+' | '+d.jins+' | '+d.kurs+' | '+d.hudud+' | '+d.soat+' | '+d.platforma+' | '+d.xalaqit;}).join('\n');
+    var rs=w.querySelector('.a12-r'),cs=w.querySelector('.a12-c'),fl=w.querySelector('.a12-fl');
+    Object.keys(F).forEach(function(k){ rs.add(new Option(F[k][0],k)); cs.add(new Option(F[k][0],k)); });
+    cs.add(new Option('(yo‘q)','none'));
+    fl.add(new Option('(hammasi)','none')); Object.keys(F).forEach(function(k){ F[k][1].forEach(function(v){ fl.add(new Option(F[k][0]+' = '+v,k+'|'+v)); }); });
+    var M=[
+      {n:'1. Kurs va onlayn vaqt',t:'T2 savoli: <b>kurslar bo‘yicha o‘rtacha onlayn soat</b> jadvalini tuzing (qatorlar — kurs, ustunlar — yo‘q, qiymat — o‘rtacha soat, filtrsiz). Keyin jadvalga qarab tendensiyani ayting.',c:function(s){var e=[]; if(s.r!=='kurs') e.push('qatorlar — Kurs'); if(s.c!=='none') e.push('ustunlar — (yo‘q)'); if(s.v!=='avg') e.push('qiymat — o‘rtacha soat'); if(s.f!=='none') e.push('filtrni olib tashlang'); return e;}},
+      {n:'2. Jins va platforma',t:'T3 savoli: <b>ayol va erkaklarning platforma tanlovi</b>ni solishtiring: qatorlar — Jins, ustunlar — Platforma, qiymat — <b>guruhlarni solishtirishga mos foiz</b>.',c:function(s){var e=[]; if(s.r!=='jins') e.push('qatorlar — Jins'); if(s.c!=='platforma') e.push('ustunlar — Platforma'); if(s.v!=='row') e.push('qiymat — % qator bo‘yicha (guruh qatorlarda!)'); if(s.f!=='none') e.push('filtrsiz'); return e;}},
+      {n:'3. Faqat 1-kurs',t:'1-kurs talabalarining <b>onlayn vaqt guruhi</b> va <b>«xalaqit beradi» fikri</b> bog‘liqligini ko‘ring: qatorlar — Onlayn vaqt (guruh), ustunlar — «Xalaqit beradi» (guruh), qiymat — % qator bo‘yicha, <b>filtr — Kurs = 1-kurs</b>.',c:function(s){var e=[]; if(s.r!=='sg') e.push('qatorlar — Onlayn vaqt (guruh)'); if(s.c!=='lg') e.push('ustunlar — «Xalaqit beradi» (guruh)'); if(s.v!=='row') e.push('qiymat — % qator bo‘yicha'); if(s.f!=='kurs|1-kurs') e.push('filtr — Kurs = 1-kurs'); return e;}}
+    ];
+    var cur=0,done={},msb=w.querySelector('.a12-ms');
+    M.forEach(function(m,i){ var b=document.createElement('button'); b.type='button'; b.textContent=m.n; b.onclick=function(){cur=i;sel();}; msb.appendChild(b); });
+    function sel(){ w.querySelector('.a12-task').innerHTML='<b>'+M[cur].n+'</b> — '+M[cur].t; msb.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('on',i===cur);b.classList.toggle('ok',!!done[i]);}); var r=w.querySelector('.a12-res'); r.className='a12-res'; r.textContent='Sozlang va tekshiring.'; }
+    function st(){ return {r:rs.value,c:cs.value,v:w.querySelector('.a12-v').value,f:fl.value}; }
+    function f1(x){ return (Math.round(x*10)/10).toFixed(1).replace('.',','); }
+    var PAL=['#4A90D9','#F2994A','#7CC4B0','#C3A6F0'];
+    function draw(){
+      var s=st(),X=D; if(s.f!=='none'){ var p=s.f.split('|'); X=D.filter(function(d){return d[p[0]]===p[1];}); }
+      var R=F[s.r][1],C=s.c==='none'||s.c===s.r?['Jami']:F[s.c][1],cnt={},sum={},rt={},ct={},N=X.length;
+      R.forEach(function(a){cnt[a]={};sum[a]={};rt[a]=0;C.forEach(function(b){cnt[a][b]=0;sum[a][b]=0;});}); C.forEach(function(b){ct[b]=0;});
+      X.forEach(function(d){ var a=d[s.r],b=C.length===1?'Jami':d[s.c]; cnt[a][b]++; sum[a][b]+=d.soat; rt[a]++; ct[b]++; });
+      function val(a,b){ var n=cnt[a][b]; if(s.v==='cnt') return n; if(s.v==='row') return rt[a]?f1(100*n/rt[a])+' %':'–'; if(s.v==='col') return ct[b]?f1(100*n/ct[b])+' %':'–'; return n?f1(sum[a][b]/n):'–'; }
+      function num(a,b){ var n=cnt[a][b]; if(s.v==='cnt') return n; if(s.v==='row') return rt[a]?100*n/rt[a]:0; if(s.v==='col') return ct[b]?100*n/ct[b]:0; return n?sum[a][b]/n:0; }
+      var h='<p style="margin:4px 0;color:var(--text-2)">n = '+N+(s.f!=='none'?' (filtr: '+s.f.replace('|',' = ')+')':'')+'</p><div class="table-wrap"><table><thead><tr><th>'+F[s.r][0]+'</th>'+C.map(function(b){return '<th>'+b+'</th>';}).join('')+(C.length>1?'<th>n</th>':'<th>n</th>')+'</tr></thead><tbody>';
+      R.forEach(function(a){ h+='<tr><td>'+a+'</td>'+C.map(function(b){return '<td>'+val(a,b)+'</td>';}).join('')+'<td>'+rt[a]+'</td></tr>'; });
+      h+='</tbody></table></div>';
+      w.querySelector('.a12-tab').innerHTML=h;
+      var W=600,H=250,X0=50,X1=W-130,Y0=20,Y1=H-40,mx=0;
+      R.forEach(function(a){C.forEach(function(b){mx=Math.max(mx,num(a,b));});}); mx=mx||1; var top=s.v==='avg'?Math.ceil(mx+0.5):(s.v==='cnt'?Math.ceil(mx/5)*5:Math.min(100,Math.ceil(mx/20)*20));
+      var o='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;color:var(--text)"><g font-family="Nunito, sans-serif" font-size="11" fill="currentColor">';
+      for(var t=0;t<=4;t++){ var gy=Y1-(Y1-Y0)*t/4; o+='<line x1="'+X0+'" x2="'+X1+'" y1="'+gy+'" y2="'+gy+'" stroke="currentColor" stroke-opacity=".12"/><text x="'+(X0-6)+'" y="'+(gy+4)+'" text-anchor="end" fill-opacity=".7">'+f1(top*t/4).replace(',0','')+'</text>'; }
+      var gw=(X1-X0)/R.length,bw=gw*0.75/C.length;
+      R.forEach(function(a,i){ C.forEach(function(b,k){ var v=num(a,b),bh=(Y1-Y0)*v/top,x=X0+gw*i+gw*0.125+k*bw; o+='<rect x="'+x.toFixed(1)+'" y="'+(Y1-bh).toFixed(1)+'" width="'+(bw-2).toFixed(1)+'" height="'+bh.toFixed(1)+'" fill="'+PAL[k%4]+'"/>'; }); o+='<text x="'+(X0+gw*(i+.5))+'" y="'+(Y1+16)+'" text-anchor="middle">'+a+'</text>'; });
+      if(C.length>1) C.forEach(function(b,k){ o+='<rect x="'+(X1+14)+'" y="'+(24+k*20)+'" width="12" height="12" fill="'+PAL[k%4]+'"/><text x="'+(X1+30)+'" y="'+(34+k*20)+'">'+b+'</text>'; });
+      w.querySelector('.a12-ch').innerHTML=o+'</g></svg>';
+    }
+    [rs,cs,fl,w.querySelector('.a12-v')].forEach(function(x){x.addEventListener('change',draw);});
+    w.querySelector('.a12-chk').onclick=function(){ var e=M[cur].c(st()),r=w.querySelector('.a12-res');
+      if(!e.length){ done[cur]=1; r.className='a12-res ok'; r.textContent='✅ Missiya bajarildi! '+(cur===0?'Jadvalga qarang: kurs oshgani sari o‘rtacha onlayn vaqt kamaymoqdami?':cur===1?'Ayollarda qaysi platforma ulushi yuqori, erkaklarda-chi?':'Ko‘p soat onlayn bo‘lganlar orasida «Rozi» ulushi yuqorimi? Lekin n kichik — ehtiyot bo‘ling!'); }
+      else { r.className='a12-res no'; r.textContent='Hali: '+e.join('; ')+'.'; }
+      msb.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('ok',!!done[i]);});
+      if(Object.keys(done).length===3) r.textContent+=' 🏆 3 / 3 missiya!';
+    };
+    rs.value='platforma'; cs.value='none'; sel(); draw();
+  })();
+  </script>
+</section>
+
+<section class="sec" data-toc="Diagrammalarda aks ettirish" data-sub="12.3-mavzu">
+  <h2>Asosiy ko‘rsatkichlarni diagramma va grafiklarda aks ettirish</h2>
+  <p class="lead-p">Hisobotga hamma jadvalni emas, faqat tadqiqot savollariga javob beradigan <b>asosiy ko‘rsatkichlarni</b> diagramma qilib qo‘yasiz. Odatda 4–6 ta diagramma yetarli.</p>
+
+  <div class="w-match" data-title="3. Ko‘rsatkich → diagramma" data-desc="Tahlil rejasidagi har bir natijaga mos diagrammani juftlang."><script type="application/json">
+  [["Platformalar reytingi (bitta javob, %)","Saralangan gorizontal ustun"],["Kurslar bo‘yicha o‘rtacha onlayn soat","Ustunli (kurs tartibida)"],["Ayol/erkak × platforma (qator %)","Guruhlangan yoki 100 % li yig‘ma ustun"],["5 ta fikrga rozilik darajasi (Likert)","Ikki tomonlama (diverging) yig‘ma ustun"],["Kunlik onlayn soat taqsimoti (1–9 soat)","Gistogramma"]]
+  </script></div>
+
+  <h3>Simulyator: Likert diagrammasi</h3>
+  <p>Likert javoblarini ko‘rsatishning eng qulay usuli — <b>ikki tomonlama yig‘ma ustun</b>: «rozi emas» chapga, «rozi» o‘ngga, neytral markazda. Bir qarashda qaysi fikr qo‘llab-quvvatlanishi va qaysi biri rad etilishi ko‘rinadi. Sozlamalarni o‘zgartirib ko‘ring (raqamlar shartli, n = 120).</p>
+  <div class="card" id="a12-lk">
+    <style>
+      #a12-lk .a12-c{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0}
+      #a12-lk .a12-c label{display:inline-flex;gap:6px;align-items:center}
+      #a12-lk .a12-o{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+    </style>
+    <h4 style="margin-top:0">📊 Likert: ikki tomonlama diagramma</h4>
+    <div class="a12-c">
+      <label><input type="radio" name="a12m" value="div" checked> Ikki tomonlama</label>
+      <label><input type="radio" name="a12m" value="stk"> Oddiy 100 % yig‘ma</label>
+      <label><input type="checkbox" class="a12-srt"> «Rozi» bo‘yicha saralash</label>
+      <label><input type="checkbox" class="a12-net"> Netto-ko‘rsatkichni ko‘rsatish</label>
+    </div>
+    <div class="a12-sv"></div>
+    <div class="a12-o"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a12-lk'); if(!w) return;
+    var S=[['Ijtimoiy tarmoqlar o‘qishimga xalaqit beradi',[10,18,24,30,18]],['O‘qishda onlayn manbalardan foydalanaman',[4,8,16,40,32]],['Yangiliklarni tekshirmasdan ulashaman',[30,32,20,12,6]],['Telefonimdan kamroq foydalanishni xohlayman',[6,12,22,34,26]],['Onlayn do‘stlik real do‘stlikni almashtira oladi',[28,30,22,14,6]]];
+    var C=['#C0392B','#F1948A','#D5D8DC','#7FB3D5','#1F618D'],L=['Mutlaqo rozi emas','Rozi emas','Neytral','Rozi','To‘liq rozi'];
+    function draw(){
+      var m=w.querySelector('input[name=a12m]:checked').value,srt=w.querySelector('.a12-srt').checked,net=w.querySelector('.a12-net').checked;
+      var A=S.slice(); if(srt) A.sort(function(a,b){return (b[1][3]+b[1][4])-(a[1][3]+a[1][4]);});
+      var W=700,H=60+A.length*46,LX=250,o='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;color:var(--text)" role="img" aria-label="Likert diagrammasi"><g font-family="Nunito, sans-serif" font-size="12" fill="currentColor">';
+      var cx=m==='div'?(LX+(W-LX-60)/2):LX, sc=(W-LX-60)/(m==='div'?140:100);
+      L.forEach(function(l,i){ o+='<rect x="'+(10+i*136)+'" y="6" width="12" height="12" fill="'+C[i]+'"/><text x="'+(26+i*136)+'" y="16" font-size="11">'+l+'</text>'; });
+      A.forEach(function(s,r){ var y=34+r*46,v=s[1],x;
+        o+='<text x="'+(LX-8)+'" y="'+(y+20)+'" text-anchor="end" font-size="11.5">'+s[0]+'</text>';
+        if(m==='div'){ x=cx-(v[0]+v[1]+v[2]/2)*sc; } else x=LX;
+        v.forEach(function(p,i){ var wd=p*sc; o+='<rect x="'+x.toFixed(1)+'" y="'+y+'" width="'+wd.toFixed(1)+'" height="28" fill="'+C[i]+'"/>'; if(p>=8) o+='<text x="'+(x+wd/2).toFixed(1)+'" y="'+(y+18)+'" text-anchor="middle" font-size="11" fill="'+(i===2?'#1A2233':'#fff')+'">'+p+'</text>'; x+=wd; });
+        if(net){ var n=(v[3]+v[4])-(v[0]+v[1]); o+='<text x="'+(W-8)+'" y="'+(y+19)+'" text-anchor="end" font-weight="800" fill="'+(n>0?'#1F618D':'#C0392B')+'">'+(n>0?'+':'')+n+'</text>'; }
+      });
+      if(m==='div') o+='<line x1="'+cx+'" x2="'+cx+'" y1="28" y2="'+(H-6)+'" stroke="currentColor" stroke-opacity=".6" stroke-dasharray="4 3"/>';
+      w.querySelector('.a12-sv').innerHTML=o+'</g></svg>';
+      var t=m==='div'?'Markaziy chiziq — neytral javoblar o‘rtasi. O‘ngga cho‘zilgan qatorlar — qo‘llab-quvvatlangan fikrlar, chapga — rad etilganlar. «Onlayn manbalardan foydalanaman» (72 % rozi) va «Yangiliklarni tekshirmasdan ulashaman» (62 % rozi emas) keskin farq qiladi.':'Oddiy 100 % li yig‘mada «rozi» qismlari turli joydan boshlanadi — qatorlarni solishtirish qiyinroq. Ikki tomonlama variant bilan solishtiring.';
+      if(net) t+=' Netto = (rozi + to‘liq rozi) − (rozi emas + mutlaqo rozi emas), foiz punktda.';
+      if(srt) t+=' Saralash eng qo‘llab-quvvatlangan fikrni tepaga chiqardi — taqdimot uchun qulay.';
+      w.querySelector('.a12-o').textContent=t;
+    }
+    w.addEventListener('change',draw); draw();
+  })();
+  </script>
+
+  <div class="w-trials" data-title="Sinov ishlari: avval bashorat, keyin tekshiruv"><script type="application/json">
+  [{"t":"Likert va o‘rtacha","task":"<p>«Xalaqit beradi» fikri bo‘yicha o‘rtacha ball 3,0. Javoblarning yarmi 1, yarmi 5.</p>","predict":{"q":"O‘rtacha ball nimani yashiradi?","o":["Hech narsani — hamma neytral","Talabalar ikki qutbga bo‘lingan (qutblanish)","Ko‘pchilik rozi","Ma’lumot xato"],"a":1},"result":"Qutblanish: o‘rtacha 3, lekin hech kim «3» demagan","why":"Likert uchun faqat o‘rtachaga qaramang — taqsimotni (diagrammani) ko‘ring.","more":"Hisobotda o‘rtacha bilan birga «rozi/neytral/rozi emas» ulushlarini bering."},
+   {"t":"Kichik guruh","task":"<p>4-kursda 15 kishidan 3 tasi «5+ soat» onlayn (20 %). 1-kursda 15 kishidan 7 tasi (47 %).</p>","predict":{"q":"Qaysi xulosa to‘g‘ri?","o":["1-kursda ulush yuqoriroq, lekin guruhlar kichik (n = 15) — natija taxminiy","4-kurs talabalari telefondan foydalanmaydi","Farq aniq isbotlangan","Farq yo‘q"],"a":0},"result":"Tendensiya bor, lekin ehtiyotkorlik bilan","why":"Har bir guruhda 15 kishi: bitta odam 6–7 foiz punktga o‘zgartiradi.","more":"Statistik ahamiyatlilikni tekshirish usullari 8–9-mavzulardagi statistik tahlilda ko‘riladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Xulosa shakllantirish" data-sub="12.4-mavzu">
+  <h2>Vizual va sonli natijalarni solishtirish orqali sotsiologik xulosalar shakllantirish</h2>
+  <p class="lead-p">Diagramma «nima ko‘rinayotgani»ni, jadval esa «aniq qancha ekani»ni aytadi. Xulosa ikkalasi bir-biriga mos kelganda va cheklovlar hisobga olinganda ishonchli bo‘ladi.</p>
+
+  <h3>Namunaviy topshiriq 2. Xulosani qurish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Diagrammadan naqshni ko‘ring</div><p>«1-kursdan 4-kursgacha ustunlar pasaymoqda».</p></li>
+    <li><div class="st-title">Jadvaldan raqam bilan tasdiqlang</div><p>«O‘rtacha 5,2 soatdan 3,5 soatgacha» va har bir guruh n ini yozing.</p></li>
+    <li><div class="st-title">Farq hajmini baholang</div><p>2 p.p. farq — deyarli farq yo‘q; 20 p.p. — sezilarli. Kichik n bo‘lsa — «taxminiy».</p></li>
+    <li><div class="st-title">Tanlanma chegarasi</div><p>«Ushbu so‘rov ishtirokchilari orasida…» — 60 kishi «barcha talabalar» emas.</p></li>
+    <li><div class="st-title">Sabab emas, bog‘liqlik</div><p>«Kurs oshgani sari kamayish kuzatiladi; buni o‘quv yuklamasi, ish yoki boshqa omillar bilan izohlash mumkin, ammo tekshirish kerak».</p></li>
+  </ol>
+
+  <h3>Mustaqil topshiriq: xulosa hakami</h3>
+  <p>Quyidagi jadval va unga asoslangan 7 ta xulosa. Har birini <b>Asosli</b>, <b>Ehtiyot kerak</b> yoki <b>Asossiz</b> deb baholang <span class="xp">+20 XP</span></p>
+  <div class="card" id="a12-hakam">
+    <style>
+      #a12-hakam table{width:100%;border-collapse:collapse;font-size:.92rem;margin-bottom:10px}
+      #a12-hakam th,#a12-hakam td{border:1px solid var(--line);padding:5px 8px;text-align:center}
+      #a12-hakam td:first-child,#a12-hakam th:first-child{text-align:left}
+      #a12-hakam .a12-s{padding:8px 10px;border-radius:12px;background:var(--surface-2);margin:6px 0}
+      #a12-hakam .a12-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+      #a12-hakam .a12-b button{font:inherit;font-size:.85rem;cursor:pointer;padding:4px 10px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--text)}
+      #a12-hakam .a12-b button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+      #a12-hakam .a12-e{font-size:.88rem;margin-top:4px}
+      #a12-hakam .a12-tot{font:700 1rem var(--f-mono);margin-top:8px}
+    </style>
+    <h4 style="margin-top:0">⚖️ Xulosa hakami</h4>
+    <div class="table-wrap"><table><thead><tr><th>Ko‘rsatkich</th><th>1-kurs (n=15)</th><th>2-kurs (n=15)</th><th>3-kurs (n=15)</th><th>4-kurs (n=15)</th></tr></thead><tbody>
+      <tr><td>O‘rtacha onlayn vaqt, soat</td><td>5,2</td><td>4,6</td><td>4,1</td><td>3,5</td></tr>
+      <tr><td>«5+ soat» ulushi, %</td><td>47</td><td>40</td><td>27</td><td>20</td></tr>
+      <tr><td>«Xalaqit beradi» — rozi, %</td><td>53</td><td>47</td><td>40</td><td>33</td></tr>
+      <tr><td>Asosiy platforma — Telegram, %</td><td>40</td><td>40</td><td>47</td><td>47</td></tr>
+    </tbody></table></div>
+    <p style="margin:0 0 6px;color:var(--text-2);font-size:.88rem">Bundan tashqari: ayollarning 37 % i, erkaklarning 13 % i asosiy platforma sifatida Instagram’ni ko‘rsatgan (har birida n = 30). Manba: o‘quv so‘rovnomasi, shartli ma’lumot.</p>
+    <div class="a12-list"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a12-hk" type="button">✓ Baholarni tekshirish</button></div>
+    <div class="a12-tot"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a12-hakam'); if(!w) return;
+    var O=['Asosli','Ehtiyot kerak','Asossiz'];
+    var S=[['So‘rov ishtirokchilari orasida kurs oshgani sari o‘rtacha onlayn vaqt kamayish tendensiyasi kuzatiladi (5,2 → 3,5 soat).',0,'Diagramma ham, jadval ham bir yo‘nalishni ko‘rsatadi; tanlanma doirasi aniq aytilgan.'],
+           ['Universitetda o‘qish talabalarning ijtimoiy tarmoqqa qaramligini davolaydi.',2,'Bu — sababiy da’vo. Kesim so‘rovi turli kurslardagi turli odamlarni solishtiradi; vaqt o‘tishi bilan bir xil odamlarni kuzatmagan.'],
+           ['O‘zbekistondagi barcha talabalarning 47 % i kuniga 5 soatdan ko‘p onlayn bo‘ladi.',2,'47 % — faqat 15 kishilik 1-kurs guruhi ulushi; butun mamlakatga umumlashtirib bo‘lmaydi.'],
+           ['4-kursda «5+ soat» ulushi 20 % — ya’ni 15 kishidan 3 tasi; kichik guruh bo‘lgani uchun bu ulush taxminiy.',1,'To‘g‘ri hisob, lekin n = 15 — bitta odam 7 p.p. ga ta’sir qiladi. Ehtiyotkor ifoda to‘g‘ri tanlangan, biroq kuchli xulosa chiqarib bo‘lmaydi.'],
+           ['Ishtirokchi ayollar Instagram’ni asosiy platforma sifatida erkaklarga qaraganda ancha ko‘p ko‘rsatgan (37 % ga 13 %).',0,'Farq katta (24 p.p.), guruhlar teng (n = 30), ifoda tanlanma doirasida.'],
+           ['3- va 4-kurslarda Telegram 1–2-kurslarga qaraganda aniq mashhurroq (47 % ga 40 %).',1,'Farq 7 p.p., ya’ni 15 kishilik guruhda bor-yo‘g‘i 1 kishi. «Aniq» deyish uchun asos yetarli emas.'],
+           ['Onlayn vaqti ko‘p kurslarda «xalaqit beradi» fikriga rozilik ham yuqori — bu ikki ko‘rsatkich birga o‘zgaradi.',0,'Bu bog‘liqlik haqida ehtiyotkor, kuzatuvga asoslangan ifoda (sabab haqida gapirilmagan).']];
+    var a={},list=w.querySelector('.a12-list');
+    S.forEach(function(s,i){ var d=document.createElement('div'); d.className='a12-s'; d.innerHTML='<b>'+(i+1)+'.</b> '+s[0]+'<div class="a12-b">'+O.map(function(o,k){return '<button type="button" data-i="'+i+'" data-k="'+k+'">'+o+'</button>';}).join('')+'</div><div class="a12-e"></div>'; list.appendChild(d); });
+    list.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; var i=+b.dataset.i; a[i]=+b.dataset.k; b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);}); });
+    w.querySelector('.a12-hk').onclick=function(){ var ok=0;
+      S.forEach(function(s,i){ var e=list.children[i].querySelector('.a12-e'); if(a[i]===undefined){ e.textContent='— baholanmagan'; return; } if(a[i]===s[1]){ ok++; e.innerHTML='✅ <b>'+O[s[1]]+'.</b> '+s[2]; } else e.innerHTML='❌ To‘g‘ri javob: <b>'+O[s[1]]+'.</b> '+s[2]; });
+      w.querySelector('.a12-tot').textContent='Natija: '+ok+' / '+S.length+(ok===S.length?' 🎉 Siz xulosalarning «hakami» bo‘la olasiz!':ok>=5?' — yaxshi!':''); };
+  })();
+  </script>
+
+  <div class="w-quiz" data-title="4. Xulosa yozish qoidalari"><script type="application/json">
+  [{"q":"Qaysi ibora tanlanma chegarasini to‘g‘ri ko‘rsatadi?","o":["«Ushbu so‘rov ishtirokchilari orasida…»","«Barcha yoshlar…»","«Hamma biladiki…»","«O‘zbekiston jamiyatida…»"],"a":0,"e":"Natija faqat so‘ralganlar haqida."},
+   {"q":"Diagrammada farq katta ko‘rinyapti, jadvalda esa u 2 p.p. Nima qilish kerak?","o":["O‘q chegarasini tekshirish: ehtimol, o‘q 0 dan boshlanmagan","Diagrammaga ishonish","Jadvalni o‘chirish","Farqni «keskin» deb yozish"],"a":0,"e":"Vizual va sonli natija mos kelishi kerak; nomuvofiqlik — xato belgisi."},
+   {"q":"Xulosa nima uchun n bilan birga yoziladi?","o":["O‘quvchi natijaning ishonchliligini baholashi uchun","Matn uzunroq bo‘lishi uchun","Talab shunday, ma’nosi yo‘q","Foizni yashirish uchun"],"a":0,"e":"60 % — 3 kishidan 5 tasimi yoki 300 dan 500 tasimi — katta farq."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Har bir savol uchun avtomatik diagramma (Google Forms «Summary»)ni hisobotga to‘g‘ridan-to‘g‘ri qo‘yish</td><td>Guruhlar farqi yo‘q, doiralar ko‘p, xulosa yo‘q</td><td>Tahlil rejasi bo‘yicha kross-jadval va tanlangan diagrammalar</td></tr>
+    <tr><td>Kross-jadvalda noto‘g‘ri yo‘nalishdagi foiz</td><td>Boshqa savolga javob olinadi</td><td>Guruh qatorlarda bo‘lsa — % qator bo‘yicha</td></tr>
+    <tr><td>Likert uchun faqat o‘rtacha ball</td><td>Qutblanish yashiriladi</td><td>Taqsimot + netto-ko‘rsatkich</td></tr>
+    <tr><td>Kichik guruh (n &lt; 30) foizlarini kuchli xulosaga aylantirish</td><td>Tasodifiy farq «kashfiyot» bo‘lib qoladi</td><td>n ni ko‘rsatish, «taxminiy» deb yozish</td></tr>
+    <tr><td>60 kishilik so‘rovni «jamiyat fikri» deb umumlashtirish</td><td>Reprezentativlik buziladi</td><td>«Ushbu so‘rov ishtirokchilari orasida…»</td></tr>
+    <tr><td>Yig‘ma jadval yangilanmagan (yangi javoblar qo‘shilgan)</td><td>Eski natijalar</td><td>PivotTable → Обновить (Refresh)</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: kross-jadval generatori</h3>
+    <p>Dastur birinchi qatorda javoblar soni n ni, keyin n ta qatorda «guruh javob» juftini o‘qiydi (masalan, <code>Ayol Instagram</code>). Har bir guruh uchun (alifbo tartibida) bitta qator chiqaring: guruh nomi, n va <b>barcha</b> javob variantlari (alifbo tartibida, shu guruhda uchramagan bo‘lsa ham 0.0%) qator bo‘yicha foizda, 1 xonali kasr bilan, « | » bilan ajratilgan. <span class="xp">+50 XP</span></p>
+    <pre class="code"><span class="code-cap">namuna chiqish</span>Ayol (n=4): Instagram 50.0% | Telegram 50.0% | YouTube 0.0%
+Erkak (n=2): Instagram 0.0% | Telegram 50.0% | YouTube 50.0%</pre>
+    <div class="w-py" data-title="Kross-jadval generatori" data-stdin="6\nAyol Instagram\nErkak YouTube\nAyol Telegram\nAyol Instagram\nErkak Telegram\nAyol Telegram" data-rows="14">
+    <script type="text/plain" class="kod">
+n = int(input())
+juftlar = []
+for i in range(n):
+    g, j = input().split()
+    juftlar.append((g, j))
+guruhlar = sorted(set(g for g, j in juftlar))
+javoblar = sorted(set(j for g, j in juftlar))
+# har bir guruh uchun qator foizlarini chiqaring
+    </script>
+    <script type="application/json" class="testlar">[{"in":"6\nAyol Instagram\nErkak YouTube\nAyol Telegram\nAyol Instagram\nErkak Telegram\nAyol Telegram","out":"Ayol (n=4): Instagram 50.0% | Telegram 50.0% | YouTube 0.0%\nErkak (n=2): Instagram 0.0% | Telegram 50.0% | YouTube 50.0%","nom":"namuna"},{"in":"5\nShahar Rozi\nQishloq Neytral\nShahar Rozi\nShahar Neytral\nQishloq Rozi","out":"Qishloq (n=2): Neytral 50.0% | Rozi 50.0%\nShahar (n=3): Neytral 33.3% | Rozi 66.7%","nom":"hudud × fikr"},{"in":"3\n1-kurs TikTok\n1-kurs TikTok\n1-kurs Telegram","out":"1-kurs (n=3): Telegram 33.3% | TikTok 66.7%","nom":"bitta guruh"}]</script>
+    <script type="text/plain" class="yechim">
+n = int(input())
+juftlar = []
+for i in range(n):
+    g, j = input().split()
+    juftlar.append((g, j))
+guruhlar = sorted(set(g for g, j in juftlar))
+javoblar = sorted(set(j for g, j in juftlar))
+for g in guruhlar:
+    ichida = [j for gg, j in juftlar if gg == g]
+    qism = []
+    for j in javoblar:
+        qism.append(f"{j} {ichida.count(j) / len(ichida) * 100:.1f}%")
+    print(f"{g} (n={len(ichida)}): " + " | ".join(qism))
+    </script></div>
+    <p><b>Keyingi qadam:</b> xuddi shu jadvalni Google Sheets’da Pivot table bilan tuzing («Show as: % of row») va natijalar mosligini tekshiring.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Excel’da yig‘ma jadvalda «qator bo‘yicha foiz» qayerda tanlanadi?","o":["Параметры полей значений → Дополнительные вычисления → % от суммы по строке","Вставка → Диаграмма","Данные → Фильтр","Главная → Шрифт"],"a":0,"e":"Values maydoni sozlamalarida."},
+   {"q":"Likert 1–5 javoblari 3 guruhga qanday qayta kodlanadi?","o":["1–2 rozi emas, 3 neytral, 4–5 rozi","1 rozi emas, 2–4 neytral, 5 rozi","1–3 rozi emas, 4–5 rozi","Qayta kodlanmaydi"],"a":0,"e":"Standart simmetrik guruhlash."},
+   {"q":"Netto-ko‘rsatkich +40 nimani bildiradi?","o":["Rozilar ulushi rozi emaslardan 40 p.p. ko‘p","40 kishi rozi","40 % neytral","O‘rtacha ball 4,0"],"a":0,"e":"Netto = rozi % − rozi emas %."},
+   {"q":"Yig‘ma jadvalda «Filtr» maydoni nima uchun kerak?","o":["Faqat tanlangan guruh (masalan, 1-kurs) bo‘yicha natijani ko‘rish uchun","Ranglarni o‘zgartirish uchun","Ma’lumotni o‘chirish uchun","Diagramma qo‘shish uchun"],"a":0,"e":"Filtr butun jadvalni tanlangan qiymat bilan cheklaydi."},
+   {"q":"Diagramma va jadval natijasi bir-biriga zid ko‘rinsa, birinchi navbatda nimani tekshirasiz?","o":["Diagramma sozlamalari (o‘q chegarasi, foiz yo‘nalishi, diapazon)","Respondentlar ismlarini","Shrift o‘lchamini","Fayl nomini"],"a":0,"e":"Ko‘pincha xato diagramma sozlamalarida bo‘ladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>So‘rovnoma tahlil rejasi nima va u nima uchun kerak?</summary><p>Har bir tadqiqot savoli uchun o‘zgaruvchilar, jadval va diagrammani oldindan belgilovchi hujjat; tahlilni tartibli va maqsadli qiladi, keraksiz jadvallardan saqlaydi.</p></details>
+    <details class="qa"><summary>Kodlar kitobida nimalar ko‘rsatiladi?</summary><p>O‘zgaruvchi nomi, savol matni, javob variantlari va kodlari, o‘lchov shkalasi.</p></details>
+    <details class="qa"><summary>Qayta kodlash nima? Misol keltiring.</summary><p>Javoblarni yiriklashtirilgan toifalarga o‘tkazish: aniq yosh → yosh guruhi; Likert 1–5 → «rozi emas / neytral / rozi».</p></details>
+    <details class="qa"><summary>Yig‘ma jadval (PivotTable) qanday maydonlardan iborat?</summary><p>Qatorlar (Rows), ustunlar (Columns), qiymatlar (Values — soni, o‘rtacha, foiz) va filtrlar (Filters).</p></details>
+    <details class="qa"><summary>Likert javoblari qanday vizuallashtiriladi?</summary><p>Ikki tomonlama yig‘ma ustun: «rozi emas» chapga, «rozi» o‘ngga, neytral markazda; qo‘shimcha ravishda netto-ko‘rsatkich.</p></details>
+    <details class="qa"><summary>Faqat o‘rtacha ballga tayanish nima uchun xavfli?</summary><p>O‘rtacha qutblanishni yashiradi: yarmi 1, yarmi 5 bo‘lsa ham o‘rtacha 3 chiqadi.</p></details>
+    <details class="qa"><summary>Asosli xulosaning belgilari qanday?</summary><p>Vizual va sonli natija mos; farq hajmi yetarli; guruhlar n i ko‘rsatilgan; tanlanma chegarasi aniq; sabab emas, bog‘liqlik haqida gapiriladi.</p></details>
+    <details class="qa"><summary>Kichik guruhlar natijalarini qanday izohlash kerak?</summary><p>n ni ko‘rsatish, foiz bilan birga mutlaq sonni berish va «taxminiy», «tendensiya kuzatiladi» kabi ehtiyotkor iboralardan foydalanish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Raqamli sotsiologik tadqiqot metodlari va onlayn ma’lumot yig‘ish»</b> (12 soat). Variantingiz bo‘yicha 6–8 savolli Google Forms so‘rovnomasi o‘tkazing (kamida 30 respondent) yoki o‘qituvchi bergan tayyor ma’lumotdan foydalaning. Tahlil rejasi, kodlar kitobi, kamida 3 ta yig‘ma jadval (chastota, kross-jadval, o‘rtachalar yoki Likert) va 3 ta diagramma tayyorlang, 5–7 gaplik xulosa yozing. Google Sheets havolasini Discord’dagi dars postiga yuboring.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Talabalarning uyqu rejimi va o‘qish samaradorligi haqidagi fikrlari (kurs va jins bo‘yicha).","Talabalarning yangilik manbalari va ularga ishonch darajasi (Likert).","Onlayn xarid qilish odatlari: platformalar va xarid chastotasi (hudud bo‘yicha).","Kampusdagi xizmatlardan (oshxona, kutubxona, Wi-Fi) qoniqish — Likert shkalasi.","Talabalarning bo‘sh vaqti: faoliyat turlari va jins bo‘yicha farqlar.","Talabalarning qo‘shimcha ishi va o‘qish bilan uyg‘unligi (kurs bo‘yicha).","Kitob o‘qish odati: oyiga kitoblar soni va janrlar (kurs bo‘yicha o‘rtachalar).","Sport va sog‘lom turmush tarzi: haftalik mashg‘ulotlar (jins bo‘yicha).","Kelajakdagi kasbiy rejalar: davlat, xususiy sektor, xorij, o‘z biznesi (hudud bo‘yicha).","Raqamli xavfsizlik odatlari: parol, ikki bosqichli tasdiqlash (Likert).","Sun’iy intellekt vositalaridan o‘qishda foydalanish va unga munosabat.","Jamoat transportidan foydalanish va qoniqish (hudud bo‘yicha)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Tahlil rejasi va kodlar kitobi tuzilgan, qayta kodlash to‘g‘ri</td><td>1</td></tr>
+    <tr><td>3 ta yig‘ma jadval to‘g‘ri (foiz yo‘nalishi, n ko‘rsatilgan)</td><td>2</td></tr>
+    <tr><td>3 ta diagramma mos turda va to‘g‘ri rasmiylashtirilgan</td><td>1</td></tr>
+    <tr><td>Xulosa asosli: raqam bilan, tanlanma chegarasi va cheklovlar bilan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Reja birinchi</b>Savol → o‘zgaruvchi → jadval → diagramma.</div>
+    <div><b>Kodlar kitobi</b>Har bir o‘zgaruvchi, javob va shkala hujjatlashtiriladi.</div>
+    <div><b>Qayta kodlash</b>Likert 1–2 / 3 / 4–5; soat → guruhlar.</div>
+    <div><b>PivotTable</b>Rows, Columns, Values (soni, %, o‘rtacha), Filters.</div>
+    <div><b>Likert</b>Ikki tomonlama yig‘ma ustun + netto; o‘rtachaga aldanmang.</div>
+    <div><b>Raqam + rasm</b>Vizual va sonli natija mos bo‘lishi kerak.</div>
+    <div><b>Ehtiyotkor xulosa</b>n, tanlanma chegarasi, bog‘liqlik ≠ sabab.</div>
+  </div>
+</section>

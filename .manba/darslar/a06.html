@@ -1,0 +1,446 @@
+<!--meta
+{
+  "lead": "O‘tgan amaliyotda «Talabalar va ijtimoiy tarmoqlar» so‘rovi uchun jadval yaratdingiz. Bugun shu jadval bilan «gaplashamiz»: kim eng ko‘p vaqtini tarmoqda o‘tkazadi? TTJda yashovchi qizlar nechta? Qaysi kursda o‘rtacha bal yuqori? Bu savollarga formulasiz — faqat <b>saralash</b>, <b>filtrlash</b> va <b>guruhlash</b> bilan javob topasiz. Mashqlar 20 respondentli o‘quv jadvali simulyatorida, so‘ng xuddi shuni Excel’da bajarasiz.",
+  "goals": [
+    "ma’lumotlarni bir yoki bir necha belgi bo‘yicha o‘sish va kamayish tartibida xavfsiz saralay olasiz",
+    "«tanlovni kengaytirish» qoidasini tushunib, saralashda satrlarni «buzish» xatosidan qochasiz",
+    "avtofiltr, matnli va sonli shartlar orqali kerakli respondentlarni ajratib, ularni sanay olasiz",
+    "ma’lumotlarni kategoriyalar bo‘yicha guruhlab, oraliq jamilar (soni, o‘rtacha) hisoblay olasiz",
+    "sonli belgilarni guruhlarga (yosh guruhlari) ajratib, tahlilga tayyorlay olasiz",
+    "saralash va guruhlash natijalarini sotsiologik mazmunda qisqa talqin qila olasiz"
+  ],
+  "z": "Sarala, ajrat, umumlashtir",
+  "pyto": "Bugungi oltin qoida: <b>saralashdan oldin butun jadvalni tanlang</b> (yoki aqlli jadvaldan foydalaning). Bitta ustunni alohida saralash — har bir respondentga boshqa birovning javobini «yopishtirib» qo‘yish demakdir."
+}
+-->
+<div class="hook"><b class="q">300 ta anketa ichidan «Asakadan kelgan, TTJda yashovchi 1-kurs qizlari»ni qanday topasiz?</b><p>Ko‘z bilan qarab chiqsangiz — yarim soat va baribir xato. Excel’da — uchta bosish va 2 soniya. Instagram’dagi «Saralash: avval yangilari», Uzum’dagi «Narx: arzonidan qimmatiga» va «Filtr: faqat Andijon bo‘yicha yetkazib berish» — siz bu vositalardan har kuni foydalanasiz. Bugun ularni sotsiolog ko‘zi bilan ishlatamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Saralash (Sort / Сортировка)","d":"Satrlarni bir yoki bir necha ustun qiymati bo‘yicha o‘sish (A→Z, 1→9) yoki kamayish (Z→A, 9→1) tartibida joylashtirish."},
+   {"t":"Ko‘p darajali saralash","d":"Avval bir belgi (kurs), uning ichida ikkinchisi (soat) bo‘yicha saralash. Ma’lumotlar → Saralash → Daraja qo‘shish."},
+   {"t":"Tanlovni kengaytirish","d":"Excel ogohlantirishi: bitta ustun tanlangan bo‘lsa, butun jadvalni saralashni taklif qiladi. Doim «kengaytirish»ni tanlang!"},
+   {"t":"Avtofiltr (AutoFilter)","d":"Sarlavhadagi ▼ tugmalari orqali shartga mos satrlarni ko‘rsatish, qolganlarini vaqtincha yashirish (Ctrl+Shift+L)."},
+   {"t":"Filtr sharti","d":"Matnli (teng, o‘z ichiga oladi), sonli (katta, oraliqda, eng yaxshi 10) yoki sana bo‘yicha shart."},
+   {"t":"Guruhlash","d":"Satrlarni bir xil toifa (kurs, hudud) bo‘yicha birlashtirib, har bir guruh uchun umumiy ko‘rsatkich olish."},
+   {"t":"Oraliq jami (Subtotal / Промежуточный итог)","d":"Saralangan jadvalda har bir guruhdan keyin soni, yig‘indi yoki o‘rtachani avtomatik qo‘shuvchi vosita; 1-2-3 tuzilma darajalari bilan."},
+   {"t":"Qayta guruhlash (recoding)","d":"Sonli belgini toifalarga aylantirish: yosh 17–18 → «17–18», 19–20 → «19–20», 21+ → «21 va katta»."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">6.1-jadval. Uch vosita — uch savol</div>
+  <table><thead><tr><th>Vosita</th><th>Qaysi savolga javob beradi</th><th>Ma’lumot o‘zgaradimi?</th><th>Excel’da</th></tr></thead><tbody>
+    <tr><td>Saralash</td><td>«Kim birinchi? Kim oxirgi? Qanday tartib?»</td><td>Satrlar o‘rni o‘zgaradi (mazmuni emas)</td><td>Ma’lumotlar → Saralash</td></tr>
+    <tr><td>Filtrlash</td><td>«Faqat kimlar? Nechta?»</td><td>Yo‘q — mos kelmagan satrlar vaqtincha yashiriladi</td><td>Ma’lumotlar → Filtr (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>)</td></tr>
+    <tr><td>Guruhlash</td><td>«Har bir toifada qancha? O‘rtacha qancha?»</td><td>Oraliq jami qatorlari qo‘shiladi (olib tashlash mumkin)</td><td>Ma’lumotlar → Oraliq jami; yig‘ma jadval</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Filtr mos kelmagan satrlarni o‘chirib tashlaydi.","a":false,"e":"Faqat yashiradi; filtrni olib tashlasangiz, hammasi qaytadi."},
+   {"s":"Oraliq jamidan oldin ma’lumotlar guruhlanadigan ustun bo‘yicha saralanishi kerak.","a":true,"e":"Aks holda bitta toifa bir necha joyda alohida «guruh» bo‘lib chiqadi."},
+   {"s":"Matnli ustunni o‘sish tartibida saralash alifbo tartibini beradi.","a":true,"e":"A → Z (o‘zbek lotin alifbosida o‘ va g‘ kabi harflar standart tartibda kelmasligi mumkin)."},
+   {"s":"Bir ustunda ikki filtr qiymati tanlansa («Asaka» va «Xonobod») — ikkalasidan birini qanoatlantirgan satrlar ko‘rinadi.","a":true,"e":"Bir ustun ichida — «YOKI», turli ustunlar o‘rtasida — «VA»."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Saralash, filtr, guruh" data-sub="6.1-mavzu">
+  <h2>Excelda ma’lumotlarni saralash, filtrlash va guruhlash</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">🎯 Ish maqsadi</h4><p>Sotsiologik so‘rov ma’lumotlarini saralash, filtrlash va guruhlash orqali dastlabki tahlilga tayyorlash va oddiy savollarga formulasiz javob topish.</p></div>
+    <div class="card"><h4 style="margin-top:0">🧰 Jihozlar</h4><p>Microsoft Excel yoki Google Sheets; 5-amaliyotda yaratilgan ishchi kitob (yoki pastdagi o‘quv jadvali). Simulyatordagi ma’lumotlar <b>shartli, o‘quv maqsadida</b> tuzilgan.</p></div>
+  </div>
+
+  <h3>Laboratoriya: so‘rov ma’lumotlari simulyatori</h3>
+  <p>20 respondentli jadval. Kodlar o‘rniga o‘qish qulay bo‘lishi uchun yorliqlar (Erkak/Ayol, TTJ…) ko‘rsatilgan. <b>Ustun sarlavhasini bosing</b> — bir darajali saralash; panellarda — ko‘p darajali saralash, filtrlar va guruhlash. Mustaqil topshiriqlarni aynan shu simulyatorda bajarasiz.</p>
+  <div class="card" id="a06-sim">
+    <style>
+      #a06-sim .a06-pn{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;margin-bottom:8px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:.85rem}
+      #a06-sim .a06-pn b{min-width:86px}
+      #a06-sim select,#a06-sim input{padding:4px 6px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;font-size:.85rem}
+      #a06-sim input[type=number]{width:62px}
+      #a06-sim .a06-tw{overflow:auto;max-height:470px;border:1px solid var(--line-2);border-radius:10px}
+      #a06-sim table{border-collapse:collapse;background:#fff;color:#222;font:13px Calibri,"Segoe UI",sans-serif;width:100%;min-width:680px}
+      #a06-sim th{position:sticky;top:0;background:#E9F3EE;color:#107C41;border:1px solid #CFE3D8;padding:5px 6px;cursor:pointer;user-select:none;font-weight:700;white-space:nowrap}
+      #a06-sim th:hover{background:#D3F0E0}
+      #a06-sim td{border:1px solid #E6E6E6;padding:3px 6px;white-space:nowrap}
+      #a06-sim td.n{text-align:right}
+      #a06-sim tr.bad td{background:#FDE2DF}
+      #a06-sim tr.g td{background:#F3F8F5;font-weight:700;color:#0F6E4F;cursor:pointer}
+      #a06-sim tr.tot td{background:#E1F0E8;font-weight:800;color:#0B5137}
+      #a06-sim .a06-st{display:flex;flex-wrap:wrap;gap:16px;margin-top:6px;padding:6px 10px;border-radius:8px;background:#107C41;color:#fff;font:600 .82rem var(--f-body)}
+      #a06-sim .a06-msg{display:none;margin-top:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--bad);background:rgba(251,113,133,.12);font-size:.9rem}
+      #a06-sim .a06-msg.on{display:block}
+      #a06-sim .bar{display:inline-block;height:9px;border-radius:5px;background:#34D399;vertical-align:middle;margin-left:6px}
+    </style>
+    <div class="a06-pn"><b>⇅ Saralash</b>
+      1-daraja: <select class="s1c"></select><select class="s1o"><option value="1">o‘sish ↑</option><option value="-1">kamayish ↓</option></select>
+      2-daraja: <select class="s2c"></select><select class="s2o"><option value="1">o‘sish ↑</option><option value="-1">kamayish ↓</option></select>
+      <button class="btn sm primary a06-sort" type="button">Saralash</button><button class="btn sm a06-orig" type="button">↺ Asl tartib</button>
+    </div>
+    <div class="a06-pn"><b>⏷ Filtr</b><span class="a06-fl"></span>
+      soat ≥ <input type="number" step="0.5" class="fsmin" aria-label="soat min"> ≤ <input type="number" step="0.5" class="fsmax" aria-label="soat max">
+      ball ≥ <input type="number" class="fbmin" aria-label="ball min"> ≤ <input type="number" class="fbmax" aria-label="ball max">
+      <button class="btn sm a06-fclr" type="button">✕ Filtrlarni tozalash</button>
+    </div>
+    <div class="a06-pn"><b>▤ Guruhlash</b>
+      Har bir o‘zgarishda: <select class="gby"><option value="">— guruhlanmasin —</option><option value="jins">jins</option><option value="kurs">kurs</option><option value="hudud">hudud</option><option value="yashash">yashash</option><option value="platforma">platforma</option><option value="ygr">yosh guruhi</option></select>
+      <label><input type="checkbox" class="gcol"> faqat jamilar (2-daraja)</label>
+      <button class="btn sm a06-danger" type="button">⚠ Faqat «soat» ustunini saralash</button>
+    </div>
+    <div class="a06-tw"><table><thead><tr class="a06-h"></tr></thead><tbody class="a06-b"></tbody></table></div>
+    <div class="a06-st"><span class="a06-s1"></span><span class="a06-s2"></span></div>
+    <div class="a06-msg"><b>💥 Jadval buzildi!</b> Faqat «soat» ustuni saralandi, qolgan ustunlar joyida qoldi. Endi har bir respondentga boshqa birovning soati «yopishdi» (qizil satrlar). Real Excel’da bu xato sezilmay qolishi mumkin — natijalar butunlay soxta bo‘ladi. <button class="btn sm primary a06-undo" type="button">↶ Bekor qilish (Ctrl+Z)</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a06-sim'); if(!w) return;
+    var R=[["R001","Ayol",18,1,"Andijon sh.","Ota-ona","Telegram",3.5,82],["R002","Erkak",19,2,"Asaka","TTJ","YouTube",5.0,71],["R003","Ayol",18,1,"Xonobod","Ijara","Instagram",6.5,64],["R004","Erkak",20,3,"Andijon sh.","Ota-ona","Telegram",2.0,88],["R005","Ayol",21,4,"Shahrixon","TTJ","Instagram",4.0,79],["R006","Erkak",18,1,"Marhamat","TTJ","TikTok",7.0,58],["R007","Ayol",19,2,"Andijon sh.","Ijara","Telegram",3.0,91],["R008","Ayol",20,3,"Asaka","TTJ","Instagram",5.5,67],["R009","Erkak",22,4,"Andijon sh.","Ijara","YouTube",4.5,74],["R010","Ayol",18,1,"Shahrixon","Ota-ona","TikTok",6.0,61],["R011","Erkak",19,2,"Xonobod","Ota-ona","Telegram",2.5,85],["R012","Ayol",19,2,"Marhamat","TTJ","Instagram",4.5,76],["R013","Erkak",21,3,"Andijon sh.","TTJ","YouTube",3.0,80],["R014","Ayol",17,1,"Asaka","Ota-ona","Instagram",5.0,70],["R015","Erkak",20,2,"Shahrixon","Ijara","TikTok",6.0,62],["R016","Ayol",21,4,"Xonobod","TTJ","Telegram",2.0,94],["R017","Erkak",18,1,"Andijon sh.","Ota-ona","YouTube",4.0,73],["R018","Ayol",20,3,"Marhamat","Ijara","Instagram",3.5,83],["R019","Erkak",19,2,"Asaka","TTJ","Telegram",5.5,66],["R020","Ayol",22,4,"Andijon sh.","Ota-ona","YouTube",1.5,97]];
+    var C=['id','jins','yosh','kurs','hudud','yashash','platforma','soat','ball'];
+    var D=R.map(function(r){ var o={}; C.forEach(function(c,i){ o[c]=r[i]; }); o.ygr=o.yosh<=18?'17–18':o.yosh<=20?'19–20':'21 va katta'; return o; });
+    window.a06Data=D.map(function(o){ var c={}; for(var k in o) c[k]=o[k]; return c; });
+    var order=D.slice(), broken=null;
+    var CAT={jins:1,kurs:1,hudud:1,yashash:1,platforma:1};
+    function fmt(c,v){ return c==='soat'?String(v.toFixed(1)).replace('.',','):v; }
+    ['s1c','s2c'].forEach(function(k,j){ var s=w.querySelector('.'+k); s.innerHTML=(j?'<option value="">— yo‘q —</option>':'')+C.map(function(c){return '<option>'+c+'</option>';}).join(''); });
+    w.querySelector('.s1c').value='ball';
+    var fl=w.querySelector('.a06-fl');
+    Object.keys(CAT).forEach(function(c){ var vals=[]; D.forEach(function(d){ if(vals.indexOf(d[c])<0) vals.push(d[c]); }); vals.sort(); var s=document.createElement('select'); s.dataset.c=c; s.setAttribute('aria-label',c+' filtri'); s.innerHTML='<option value="">'+c+': (hammasi)</option>'+vals.map(function(v){return '<option>'+v+'</option>';}).join(''); s.addEventListener('change',draw); fl.appendChild(s); fl.appendChild(document.createTextNode(' ')); });
+    ['fsmin','fsmax','fbmin','fbmax'].forEach(function(k){ w.querySelector('.'+k).addEventListener('input',draw); });
+    function cmp(a,b,c){ var x=a[c], y=b[c]; return (typeof x==='number')?x-y:String(x).localeCompare(String(y)); }
+    function passes(d){ var ok=true; fl.querySelectorAll('select').forEach(function(s){ if(s.value!==''&&String(d[s.dataset.c])!==s.value) ok=false; });
+      function num(k){ var v=w.querySelector('.'+k).value; return v===''?null:parseFloat(v); }
+      var a=num('fsmin'), b=num('fsmax'), e=num('fbmin'), f=num('fbmax');
+      if(a!==null&&d.soat<a) ok=false; if(b!==null&&d.soat>b) ok=false; if(e!==null&&d.ball<e) ok=false; if(f!==null&&d.ball>f) ok=false; return ok; }
+    var collapsed={};
+    function avg(a,k){ return a.length?a.reduce(function(s,d){return s+d[k];},0)/a.length:0; }
+    function r1(x){ return (Math.round(x*10)/10).toString().replace('.',','); }
+    function draw(){
+      var h=w.querySelector('.a06-h'); h.innerHTML=C.map(function(c){ return '<th data-c="'+c+'" title="Bosing — saralash">'+c+' ▾</th>'; }).join('');
+      h.querySelectorAll('th').forEach(function(th){ th.addEventListener('click',function(){ var c=th.dataset.c; var s1=w.querySelector('.s1c'), so=w.querySelector('.s1o'); if(s1.value===c) so.value=so.value==='1'?'-1':'1'; else { s1.value=c; so.value='1'; } w.querySelector('.s2c').value=''; doSort(); }); });
+      var vis=order.filter(passes), b=w.querySelector('.a06-b'), html='';
+      function row(d,i){ var bad=broken&&broken[d.id]!==undefined; return '<tr'+(bad?' class="bad"':'')+'>'+C.map(function(c){ var v=(c==='soat'&&bad)?broken[d.id]:d[c]; return '<td'+(typeof d[c]==='number'?' class="n"':'')+'>'+fmt(c,v)+'</td>'; }).join('')+'</tr>'; }
+      var g=w.querySelector('.gby').value, only=w.querySelector('.gcol').checked;
+      if(!g){ vis.forEach(function(d,i){ html+=row(d,i); }); }
+      else { var keys=[], grp={}; vis.slice().sort(function(a,b){ return cmp(a,b,g); }).forEach(function(d){ if(!grp[d[g]]){ grp[d[g]]=[]; keys.push(d[g]); } grp[d[g]].push(d); });
+        var mx=Math.max.apply(null,keys.map(function(k){return grp[k].length;}).concat([1]));
+        keys.forEach(function(k){ var a=grp[k], cl=only||collapsed[k]; html+='<tr class="g" data-k="'+k+'"><td colspan="9">'+(cl?'⊞':'⊟')+' '+g+' = '+k+' &nbsp;·&nbsp; soni: '+a.length+'<span class="bar" style="width:'+(a.length/mx*80)+'px"></span> &nbsp;·&nbsp; o‘rtacha soat: '+r1(avg(a,'soat'))+' &nbsp;·&nbsp; o‘rtacha ball: '+r1(avg(a,'ball'))+'</td></tr>'; if(!cl) a.forEach(function(d){ html+=row(d); }); });
+        html+='<tr class="tot"><td colspan="9">UMUMIY JAMI · soni: '+vis.length+' · o‘rtacha soat: '+r1(avg(vis,'soat'))+' · o‘rtacha ball: '+r1(avg(vis,'ball'))+'</td></tr>'; }
+      b.innerHTML=html;
+      b.querySelectorAll('tr.g').forEach(function(tr){ tr.addEventListener('click',function(){ var k=tr.dataset.k; collapsed[k]=!collapsed[k]; draw(); }); });
+      w.querySelector('.a06-s1').textContent=D.length+' ta yozuvdan '+vis.length+' tasi ko‘rsatilmoqda';
+      w.querySelector('.a06-s2').textContent=vis.length?('O‘rtacha soat: '+r1(avg(vis,'soat'))+'   O‘rtacha ball: '+r1(avg(vis,'ball'))):'';
+    }
+    function doSort(){ var c1=w.querySelector('.s1c').value, o1=+w.querySelector('.s1o').value, c2=w.querySelector('.s2c').value, o2=+w.querySelector('.s2o').value;
+      order=order.slice().sort(function(a,b){ var r=cmp(a,b,c1)*o1; if(r===0&&c2) r=cmp(a,b,c2)*o2; return r; }); draw(); }
+    w.querySelector('.a06-sort').addEventListener('click',doSort);
+    w.querySelector('.a06-orig').addEventListener('click',function(){ order=D.slice(); draw(); });
+    w.querySelector('.a06-fclr').addEventListener('click',function(){ fl.querySelectorAll('select').forEach(function(s){s.value='';}); ['fsmin','fsmax','fbmin','fbmax'].forEach(function(k){ w.querySelector('.'+k).value=''; }); draw(); });
+    w.querySelector('.gby').addEventListener('change',function(){ collapsed={}; draw(); });
+    w.querySelector('.gcol').addEventListener('change',draw);
+    w.querySelector('.a06-danger').addEventListener('click',function(){ var vis=order.filter(passes); var s=vis.map(function(d){return d.soat;}).sort(function(a,b){return a-b;}); broken={}; vis.forEach(function(d,i){ if(s[i]!==d.soat) broken[d.id]=s[i]; }); w.querySelector('.gby').value=''; w.querySelector('.a06-msg').classList.add('on'); draw(); });
+    w.querySelector('.a06-undo').addEventListener('click',function(){ broken=null; w.querySelector('.a06-msg').classList.remove('on'); draw(); });
+    draw();
+  })();
+  </script>
+
+  <h3>Bajarish tartibi va hisobot shakli</h3>
+  <p>Excel’da: 5-amaliyot faylini oching (yoki simulyatordagi jadvalni qo‘lda kiriting), «Tahlil» degan yangi varaqqa nusxasini oling va quyidagilarni bajaring. Har bir natijani ekran rasmi bilan saqlang.</p>
+  <ul class="checklist">
+    <li data-pts="1">Ko‘p darajali saralash (kurs ↑, soat ↓) — ekran rasmi «Saralash» oynasi bilan</li>
+    <li data-pts="1">Kamida 3 ta filtr so‘rovi va ularning natija sonlari (holat qatorida)</li>
+    <li data-pts="1">Oraliq jamilar: kurs bo‘yicha o‘rtacha soat; 2-daraja ko‘rinishi</li>
+    <li data-pts="1">Yosh guruhlari ustuni (qayta guruhlash) va guruhlar bo‘yicha sonlar</li>
+    <li data-pts="1">3–4 gapli sotsiologik talqin: qaysi guruhlar farq qiladi va nima uchun bo‘lishi mumkin</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Saralash" data-sub="6.2-mavzu">
+  <h2>Sotsiologik ma’lumotlarni berilgan belgilar asosida o‘sish yoki kamayish tartibida saralash</h2>
+  <p class="lead-p">Saralash — «reyting» qilish: eng yuqori balli, eng ko‘p vaqt sarflaydigan, eng yosh respondentlar. Lekin u faqat butun satrlar birga ko‘chgandagina to‘g‘ri ishlaydi.</p>
+
+  <h3>Namunaviy topshiriq: ko‘p darajali saralash</h3>
+  <p><b>Shart:</b> respondentlarni avval kurs bo‘yicha (1 → 4), har bir kurs ichida esa ijtimoiy tarmoqdagi kunlik soat bo‘yicha (ko‘pdan → kamga) tartiblang.</p>
+  <ol class="steps">
+    <li><div class="st-title">Jadval ichidagi istalgan katakni tanlang</div><p>Aqlli jadval bo‘lsa — Excel chegarani o‘zi biladi. Oddiy diapazon bo‘lsa — butun jadvalni (sarlavha bilan) tanlang.</p></li>
+    <li><div class="st-title">Saralash oynasini oching</div><p><span class="menu">Ma’lumotlar → Saralash</span> (Data → Sort). «Ma’lumotlarimda sarlavhalar bor» belgisi qo‘yilganini tekshiring.</p></li>
+    <li><div class="st-title">1-daraja</div><p>Ustun: <code>kurs</code>; Saralash asosi: Qiymatlar; Tartib: O‘sish bo‘yicha.</p></li>
+    <li><div class="st-title">2-daraja</div><p>«Daraja qo‘shish» → Ustun: <code>soat</code>; Tartib: Kamayish bo‘yicha. OK.</p></li>
+    <li><div class="st-title">Tekshiring</div><p>Simulyatorda xuddi shunday sozlab ko‘ring: 1-kurslar tepada, ular ichida 7,0 soatlik respondent birinchi.</p></li>
+  </ol>
+
+  <div class="callout bad"><span class="ct">Eng xavfli xato</span><p>Faqat bitta ustunni tanlab saralasangiz, Excel «Saralash ogohlantirishi»ni chiqaradi: <i>«Tanlangan sohani kengaytirish»</i> yoki <i>«Joriy tanlov bilan davom etish»</i>. Ikkinchisi — falokat: faqat shu ustun qiymatlari tartiblanadi va respondentlar javoblari aralashib ketadi. Simulyatordagi <b>«⚠ Faqat «soat» ustunini saralash»</b> tugmasi aynan shu holatni ko‘rsatadi. Xato bo‘lsa — darhol <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</p></div>
+
+  <div class="table-wrap"><div class="cap">6.2-jadval. Saralash turlari</div>
+  <table><thead><tr><th>Tur</th><th>Misol</th><th>Qayerda</th></tr></thead><tbody>
+    <tr><td>Son bo‘yicha</td><td>ball: 97, 94, 91… (kamayish)</td><td>Saralash oynasi yoki ⇅ tugmalari</td></tr>
+    <tr><td>Matn bo‘yicha</td><td>hudud: Andijon sh., Asaka, Marhamat… (A → Z)</td><td>Shu yerda</td></tr>
+    <tr><td>Maxsus ro‘yxat bo‘yicha</td><td>«To‘liq qo‘shilaman, Qo‘shilaman, Qo‘shilmayman…» — alifbo emas, mazmun tartibi</td><td>Tartib → Maxsus ro‘yxat</td></tr>
+    <tr><td>Rang yoki belgi bo‘yicha</td><td>Shartli formatlash bilan bo‘yalgan kataklar tepaga</td><td>Saralash asosi → Katak rangi</td></tr>
+    <tr><td>Ko‘p darajali</td><td>kurs ↑, keyin soat ↓</td><td>Daraja qo‘shish</td></tr>
+  </tbody></table></div>
+
+  <div class="w-trials" data-title="Bashorat qiling, keyin simulyatorda tekshiring"><script type="application/json">
+  [{"t":"Matnli kurs","task":"<p>Agar kurs «1-kurs», «2-kurs»… emas, «birinchi», «ikkinchi», «uchinchi», «to‘rtinchi» so‘zlari bilan kiritilgan bo‘lsa va o‘sish bo‘yicha saralansa…</p>","predict":{"q":"Qaysi so‘z birinchi turadi?","o":["birinchi","ikkinchi","to‘rtinchi","uchinchi"],"a":0,"e":""},"result":"Alifbo tartibi: <b>birinchi</b>, ikkinchi, to‘rtinchi, uchinchi.","why":"Matn alifbo bo‘yicha saralanadi, mazmun bo‘yicha emas — «to‘rtinchi» «uchinchi»dan oldin keladi!","more":"Shuning uchun tartibli belgilarni <b>kod</b> (1–4) bilan kiritamiz yoki maxsus ro‘yxat ishlatamiz."},
+   {"t":"Bir darajali saralash","task":"<p>Simulyatorda <code>ball</code> sarlavhasini ikki marta bosing (kamayish).</p>","predict":{"q":"Birinchi satrdagi respondent qaysi platformani ko‘proq ishlatadi?","o":["TikTok","YouTube","Instagram","Telegram"],"a":1},"result":"R020 — YouTube, 97 ball.","why":"Eng yuqori ballli respondent — R020.","more":"Eslatma: bu shartli o‘quv ma’lumoti; 20 kishilik jadvaldan umumiy xulosa chiqarib bo‘lmaydi."},
+   {"t":"Teng qiymatlar","task":"<p>Simulyatorda faqat <code>kurs</code> bo‘yicha saralang (2-daraja — yo‘q). 1-kurs ichidagi tartibga qarang.</p>","predict":{"q":"1-kurs respondentlari o‘zaro qaysi tartibda turadi?","o":["Tasodifiy","Saralashdan oldingi tartibini saqlaydi","Ball bo‘yicha","Alifbo bo‘yicha"],"a":1},"result":"Avvalgi tartibi saqlanadi.","why":"Excel saralashi «barqaror»: teng qiymatlilar o‘zaro joyini o‘zgartirmaydi. Ichki tartib kerak bo‘lsa — 2-daraja qo‘shiladi."}]
+  </script></div>
+
+  <div class="w-order" data-title="Ko‘p darajali saralash qadamlari" data-desc="To‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Jadval ichidagi katakni tanlash (yoki butun jadvalni)","Ma’lumotlar → Saralash","«Ma’lumotlarimda sarlavhalar bor» belgisini tekshirish","1-daraja: kurs, o‘sish bo‘yicha","Daraja qo‘shish: soat, kamayish bo‘yicha","OK bosib, natijani tekshirish"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Filtrlash" data-sub="6.3-mavzu">
+  <h2>Filtrlash vositalari yordamida kerakli respondentlar yoki ko‘rsatkichlarni ajratib olish</h2>
+  <p class="lead-p">Filtr — «faqat …larni ko‘rsat» buyrug‘i. Sotsiologda u ikki vazifani bajaradi: <b>kichik guruhni tahlil qilish</b> (masalan, faqat TTJ talabalari) va <b>xatolarni topish</b> (yoshi 60 dan katta «talabalar»).</p>
+
+  <h3>Namunaviy topshiriq: TTJda yashovchi qizlar</h3>
+  <ol class="steps">
+    <li><div class="st-title">Filtrni yoqing</div><p>Jadvaldagi katakda turib <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> (yoki <span class="menu">Ma’lumotlar → Filtr</span>). Sarlavhalarda ▼ paydo bo‘ladi. Aqlli jadvalda ular allaqachon bor.</p></li>
+    <li><div class="st-title">Birinchi shart</div><p><code>jins</code> ▼ → faqat «Ayol» belgisini qoldiring.</p></li>
+    <li><div class="st-title">Ikkinchi shart</div><p><code>yashash</code> ▼ → faqat «TTJ». Turli ustunlardagi shartlar «VA» bilan birlashadi.</p></li>
+    <li><div class="st-title">Natijani o‘qing</div><p>Holat qatorida: «20 ta yozuvdan 4 tasi topildi». Satr raqamlari ko‘k rangga kiradi — filtr yoqilganining belgisi.</p></li>
+    <li><div class="st-title">Filtrni tozalang</div><p><span class="menu">Ma’lumotlar → Tozalash</span> — barcha satrlar qaytadi.</p></li>
+  </ol>
+
+  <div class="table-wrap"><div class="cap">6.3-jadval. Filtr shartlari</div>
+  <table><thead><tr><th>Shart turi</th><th>Misol</th><th>Sotsiologik savol</th></tr></thead><tbody>
+    <tr><td>Qiymatlar ro‘yxati</td><td>hudud = Asaka yoki Xonobod</td><td>Tuman talabalari shahar talabalaridan farq qiladimi?</td></tr>
+    <tr><td>Sonli: katta/kichik</td><td>soat &gt; 5</td><td>«Og‘ir foydalanuvchilar» kimlar?</td></tr>
+    <tr><td>Sonli: oraliqda</td><td>yosh 17 dan 19 gacha</td><td>Eng yosh talabalar guruhi</td></tr>
+    <tr><td>Eng yaxshi 10 (Top 10)</td><td>ball bo‘yicha eng yuqori 5 ta</td><td>A’lochilar qaysi platformalarni ishlatadi?</td></tr>
+    <tr><td>Matnli: o‘z ichiga oladi</td><td>taklif *wi-fi*</td><td>Necha kishi internet haqida yozgan?</td></tr>
+    <tr><td>Kengaytirilgan filtr</td><td>alohida shartlar diapazoni, «YOKI» turli ustunlarda</td><td>(TTJ va 1-kurs) yoki (Ijara va 4-kurs)</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Slaycer (Slicer)</span><p>Aqlli jadval yoki yig‘ma jadvalda <span class="menu">Qo‘yish → Slaycer</span> — katta tugmalar ko‘rinishidagi filtr. Natijani taqdimotda «jonli» ko‘rsatish uchun juda qulay: «Endi faqat qizlarni ko‘ramiz…».</p></div>
+  <div class="callout warn"><span class="ct">Filtrlangan jadvaldan nusxa</span><p>Filtrlangan ko‘rinishni nusxalasangiz, odatda faqat ko‘rinib turgan satrlar nusxalanadi. Lekin yashirilgan satrlar <b>yo‘qolmaydi</b> — ular jadvalda bor. Hisob-kitobda buni unutmang: oddiy SUM yashirilgan satrlarni ham qo‘shadi (7-ma’ruzada SUBTOTAL/AGGREGATE funksiyalari bilan farqini ko‘rasiz).</p></div>
+
+  <div class="w-quiz" data-title="Filtr mantig‘i"><script type="application/json">
+  [{"q":"jins = Ayol VA yashash = TTJ filtri. Turli ustunlardagi shartlar qanday birlashadi?","o":["VA — ikkala shart ham bajarilishi kerak","YOKI — bittasi yetarli","Faqat oxirgisi ishlaydi","Faqat birinchisi ishlaydi"],"a":0,"e":"Avtofiltrda turli ustunlar shartlari doim «VA»."},
+   {"q":"hudud ustunida «Asaka» va «Xonobod» ikkalasi belgilandi. Bu qanday shart?","o":["hudud = Asaka YOKI hudud = Xonobod","hudud = Asaka VA hudud = Xonobod (hech kim chiqmaydi)","Xato","Faqat Asaka"],"a":0,"e":"Bir ustun ichidagi bir nechta qiymat — «YOKI»."},
+   {"q":"(1-kurs VA TTJ) YOKI (4-kurs VA Ijara) — bunday shart uchun qaysi vosita kerak?","o":["Kengaytirilgan filtr (Advanced Filter)","Oddiy avtofiltr","Saralash","Muzlatish"],"a":0,"e":"Turli ustunlar o‘rtasidagi «YOKI» — kengaytirilgan filtrning shartlar diapazoni orqali."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Guruhlash" data-sub="6.4-mavzu">
+  <h2>Ma’lumotlarni kategoriyalar bo‘yicha guruhlash va tahlil uchun tayyorlash</h2>
+  <p class="lead-p">Saralash va filtr alohida respondentlarni ko‘rsatadi. Sotsiologni esa ko‘pincha <b>guruhlar</b> qiziqtiradi: «1-kurslar o‘rtacha necha soat?», «Qaysi hududdan ko‘p respondent?». Bu — umumlashtirish, ya’ni tahlilning birinchi qadami.</p>
+
+  <h3>Namunaviy topshiriq: oraliq jamilar</h3>
+  <p><b>Shart:</b> har bir kurs bo‘yicha respondentlar soni va o‘rtacha kunlik soatni toping.</p>
+  <ol class="steps">
+    <li><div class="st-title">Guruh ustuni bo‘yicha saralang</div><p><code>kurs</code> bo‘yicha o‘sish tartibida. Bu shart! Saralanmasa, bir kurs bir necha alohida guruhga bo‘linib ketadi.</p></li>
+    <li><div class="st-title">Aqlli jadvalni oddiy diapazonga aylantiring</div><p>Oraliq jami aqlli jadvalda ishlamaydi: <span class="menu">Jadval konstruktori → Diapazonga aylantirish</span>. (Yoki nusxa varaqda ishlang.)</p></li>
+    <li><div class="st-title">Oraliq jami oynasi</div><p><span class="menu">Ma’lumotlar → Oraliq jami</span>: «Har bir o‘zgarishda: kurs», «Funksiya: O‘rtacha», «Jamini qo‘shish: soat». OK.</p></li>
+    <li><div class="st-title">Tuzilma darajalari</div><p>Chap tomondagi <b>1 2 3</b> tugmalari: 1 — faqat umumiy jami, 2 — faqat guruh jamilari, 3 — barcha satrlar. ⊟/⊞ — alohida guruhni yig‘ish/yoyish.</p></li>
+    <li><div class="st-title">Simulyatorda takrorlang</div><p>«Guruhlash: kurs» va «faqat jamilar (2-daraja)» — xuddi Excel’ning 2-darajasi.</p></li>
+  </ol>
+
+  <h3>Sonli belgini guruhlarga ajratish (qayta guruhlash)</h3>
+  <p>Yosh — son. Har bir yosh uchun alohida guruh (17, 18, 19…) mayda va tushunarsiz. Sotsiologik tahlilda yosh <b>guruhlarga</b> birlashtiriladi. Excel’da buning uchun yangi yordamchi ustun yaratiladi (formulasi 7-ma’ruzada; hozircha qo‘lda yoki filtr orqali to‘ldirish mumkin):</p>
+  <div class="table-wrap"><div class="cap">6.4-jadval. Yosh guruhlari (simulyatorda «yosh guruhi»)</div>
+  <table><thead><tr><th>yosh</th><th>ygr (yosh guruhi)</th></tr></thead><tbody>
+    <tr><td>17, 18</td><td>17–18</td></tr><tr><td>19, 20</td><td>19–20</td></tr><tr><td>21 va undan katta</td><td>21 va katta</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Guruh chegaralari</span><p>Guruhlar bir-birini <b>kesmasligi</b> (18 yoshli ikki guruhga tushmasligi) va <b>hammani qamrashi</b> kerak (biror yosh chetda qolmasin). Chegaralarni tadqiqot mantiqidan tanlang: masalan, «voyaga yetmaganlar» (17) alohida tahlil qilinishi mumkin.</p></div>
+
+  <h3>Yig‘ma jadval — guruhlashning «turbo» rejimi</h3>
+  <p><span class="menu">Qo‘yish → Yig‘ma jadval</span> (PivotTable / Сводная таблица): maydonlarni sichqoncha bilan sudrab, bir necha soniyada «kurs × platforma» kesishma jadvali olinadi. Uni statistik ko‘rsatkichlar mavzusida (8–9-darslar) batafsil ishlatamiz; bugun faqat bilib qo‘ying: oraliq jami — bitta o‘lchov bo‘yicha guruhlash, yig‘ma jadval — ikki va undan ko‘p o‘lchov.</p>
+
+  <h3>Python’da guruhlash (ixtiyoriy, qiziquvchilar uchun)</h3>
+  <p>Katta ma’lumotlar (minglab respondent, ijtimoiy tarmoq postlari) bilan ishlovchi sotsiologlar guruhlashni dastur bilan bajaradi. Mantiqi Excel bilan bir xil: har bir toifaga «quti» ochib, ichiga respondentlarni sanaymiz. Ishga tushiring:</p>
+  <div class="w-py" data-title="Platformalar bo‘yicha o‘rtacha ball" data-desc="▶ tugmasini bosing. Birinchi yuklash 5–15 soniya oladi.">
+  <script type="text/plain" class="kod">
+# (id, jins, yosh, kurs, hudud, yashash, platforma, soat, ball)
+D = [("R001","Ayol",18,1,"Andijon sh.","Ota-ona","Telegram",3.5,82),("R002","Erkak",19,2,"Asaka","TTJ","YouTube",5.0,71),
+     ("R003","Ayol",18,1,"Xonobod","Ijara","Instagram",6.5,64),("R004","Erkak",20,3,"Andijon sh.","Ota-ona","Telegram",2.0,88),
+     ("R005","Ayol",21,4,"Shahrixon","TTJ","Instagram",4.0,79),("R006","Erkak",18,1,"Marhamat","TTJ","TikTok",7.0,58),
+     ("R007","Ayol",19,2,"Andijon sh.","Ijara","Telegram",3.0,91),("R008","Ayol",20,3,"Asaka","TTJ","Instagram",5.5,67),
+     ("R009","Erkak",22,4,"Andijon sh.","Ijara","YouTube",4.5,74),("R010","Ayol",18,1,"Shahrixon","Ota-ona","TikTok",6.0,61),
+     ("R011","Erkak",19,2,"Xonobod","Ota-ona","Telegram",2.5,85),("R012","Ayol",19,2,"Marhamat","TTJ","Instagram",4.5,76),
+     ("R013","Erkak",21,3,"Andijon sh.","TTJ","YouTube",3.0,80),("R014","Ayol",17,1,"Asaka","Ota-ona","Instagram",5.0,70),
+     ("R015","Erkak",20,2,"Shahrixon","Ijara","TikTok",6.0,62),("R016","Ayol",21,4,"Xonobod","TTJ","Telegram",2.0,94),
+     ("R017","Erkak",18,1,"Andijon sh.","Ota-ona","YouTube",4.0,73),("R018","Ayol",20,3,"Marhamat","Ijara","Instagram",3.5,83),
+     ("R019","Erkak",19,2,"Asaka","TTJ","Telegram",5.5,66),("R020","Ayol",22,4,"Andijon sh.","Ota-ona","YouTube",1.5,97)]
+
+guruh = {}                       # platforma -> ballar ro‘yxati
+for r in D:
+    guruh.setdefault(r[6], []).append(r[8])
+
+for p in sorted(guruh):
+    b = guruh[p]
+    print(f"{p:10} soni: {len(b):2}   o‘rtacha ball: {sum(b)/len(b):.1f}")
+  </script></div>
+  <div class="callout warn"><span class="ct">Talqinda ehtiyot bo‘ling</span><p>Natijada TikTok’ni asosiy platforma deb ko‘rsatganlarning o‘rtacha bali pastroq chiqadi. Bu «TikTok bahoni tushiradi» degani <b>emas</b>: birinchidan, ma’lumot shartli va atigi 20 kishi; ikkinchidan, bog‘liqlik sababiyat emas (balki boshqa omil — masalan, bo‘sh vaqt yoki kurs — ikkalasiga ta’sir qilayotgandir). Sotsiolog xulosani ehtiyotkor so‘zlar bilan yozadi: «…kuzatildi», «…ga qaraganda pastroq».</p></div>
+
+  <div class="w-match" data-title="Savol → vosita"><script type="application/json">
+  [["Eng yuqori ballli 3 respondent kim?","Saralash (kamayish)"],["Asakadan nechta qiz qatnashgan?","Filtr (ikki ustun)"],["Har bir kurs bo‘yicha o‘rtacha soat","Oraliq jami (guruhlash)"],["Kurs × platforma kesishma jadvali","Yig‘ma jadval"],["Yoshni 3 guruhga ajratish","Yordamchi ustun (qayta guruhlash)"],["«Qo‘shilaman…» shkalasini mazmun tartibida tizish","Maxsus ro‘yxat bo‘yicha saralash"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">1–7-topshiriqlarni <a href="#a06-sim">yuqoridagi simulyatorda</a> bajaring va javobni kiriting — darhol tekshiriladi. 8-topshiriq — Python’da. Oson → qiyin.</p>
+  <div class="card" id="a06-tasks">
+    <style>
+      #a06-tasks .a06-q{display:grid;grid-template-columns:1fr 120px 90px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+      @media (max-width:640px){#a06-tasks .a06-q{grid-template-columns:1fr 1fr}}
+      #a06-tasks input{padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .95rem var(--f-mono);width:100%}
+      #a06-tasks .fb{grid-column:1/-1;font-size:.88rem;color:var(--text-2)}
+      #a06-tasks .a06-q.ok input{border-color:var(--ok)} #a06-tasks .a06-q.no input{border-color:var(--bad)}
+      #a06-tasks .tg{display:inline-block;font:700 .7rem var(--f-mono);padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--accent);margin-right:6px}
+      #a06-tasks .a06-sum{margin-top:10px;font-weight:800}
+    </style>
+    <div class="a06-ql"></div>
+    <div class="a06-sum"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a06-tasks'); if(!w) return;
+    var D=window.a06Data||[];
+    function avg(a,k){ return a.reduce(function(s,d){return s+d[k];},0)/a.length; }
+    function by(k){ var g={}; D.forEach(function(d){ (g[d[k]]=g[d[k]]||[]).push(d); }); return g; }
+    var T=[
+      ['saralash','1. ball bo‘yicha kamayish tartibida saralang. 3-o‘rindagi respondent ID si?',function(){ return D.slice().sort(function(a,b){return b.ball-a.ball;})[2].id; },'s'],
+      ['saralash','2. Avval kurs (o‘sish), keyin soat (kamayish) bo‘yicha saralang. 1-kurslar ichida ikkinchi turgan respondent ID si?',function(){ return D.filter(function(d){return d.kurs===1;}).sort(function(a,b){return b.soat-a.soat;})[1].id; },'s'],
+      ['filtr','3. Talabalar turar joyida (TTJ) yashovchi ayollar nechta?',function(){ return D.filter(function(d){return d.jins==='Ayol'&&d.yashash==='TTJ';}).length; },'n'],
+      ['filtr','4. Kuniga 5 soatdan KO‘P (5 ning o‘zi kirmaydi) ijtimoiy tarmoqda bo‘ladiganlar nechta?',function(){ return D.filter(function(d){return d.soat>5;}).length; },'n'],
+      ['filtr','5. Asosiy platformasi Instagram bo‘lgan ayollarning o‘rtacha bali (0,1 gacha yaxlitlang)?',function(){ return Math.round(avg(D.filter(function(d){return d.jins==='Ayol'&&d.platforma==='Instagram';}),'ball')*10)/10; },'n'],
+      ['guruhlash','6. Qaysi kurs talabalari kuniga o‘rtacha eng ko‘p vaqt ijtimoiy tarmoqda o‘tkazadi? (kurs raqami)',function(){ var g=by('kurs'), best=null, bv=-1; for(var k in g){ var v=avg(g[k],'soat'); if(v>bv){bv=v;best=k;} } return +best; },'n'],
+      ['guruhlash','7. «19–20» yosh guruhida nechta respondent bor?',function(){ return D.filter(function(d){return d.ygr==='19–20';}).length; },'n']
+    ];
+    var L=w.querySelector('.a06-ql'), done={};
+    T.forEach(function(t,i){ var q=document.createElement('div'); q.className='a06-q'; q.innerHTML='<span><span class="tg">'+t[0]+'</span>'+t[1]+'</span><input type="text" aria-label="javob"><button class="btn sm" type="button">Tekshirish</button><div class="fb"></div>'; L.appendChild(q);
+      var inp=q.querySelector('input'), fb=q.querySelector('.fb');
+      function chk(){ var a=t[2](), v=inp.value.trim(); var ok=t[3]==='s'?v.toUpperCase()===String(a).toUpperCase():(v!==''&&Math.abs(parseFloat(v.replace(',','.'))-a)<0.051);
+        q.className='a06-q '+(ok?'ok':'no'); fb.innerHTML=ok?'✅ To‘g‘ri!':'❌ Simulyatorda qayta tekshiring.'+(t[3]==='n'?' Maslahat: holat qatoridagi son va o‘rtacha qiymatlarga qarang.':''); if(ok) done[i]=1; var n=Object.keys(done).length; w.querySelector('.a06-sum').textContent=n+' / '+T.length+' topshiriq bajarildi'+(n===T.length?' 🏆':''); }
+      q.querySelector('button').addEventListener('click',chk); inp.addEventListener('keydown',function(e){ if(e.key==='Enter') chk(); }); });
+  })();
+  </script>
+
+  <div class="w-py" data-title="8. Har qanday ustun bo‘yicha sanash" data-stdin="platforma" data-desc="Dastur ustun nomini (platforma, yashash, hudud yoki jins) o‘qiydi va shu ustun toifalari bo‘yicha respondentlar sonini alifbo tartibida «Toifa: son» ko‘rinishida chiqaradi. input() ni taklif matnisiz ishlating.">
+  <script type="text/plain" class="kod">
+D = [("R001","Ayol",18,1,"Andijon sh.","Ota-ona","Telegram",3.5,82),("R002","Erkak",19,2,"Asaka","TTJ","YouTube",5.0,71),
+     ("R003","Ayol",18,1,"Xonobod","Ijara","Instagram",6.5,64),("R004","Erkak",20,3,"Andijon sh.","Ota-ona","Telegram",2.0,88),
+     ("R005","Ayol",21,4,"Shahrixon","TTJ","Instagram",4.0,79),("R006","Erkak",18,1,"Marhamat","TTJ","TikTok",7.0,58),
+     ("R007","Ayol",19,2,"Andijon sh.","Ijara","Telegram",3.0,91),("R008","Ayol",20,3,"Asaka","TTJ","Instagram",5.5,67),
+     ("R009","Erkak",22,4,"Andijon sh.","Ijara","YouTube",4.5,74),("R010","Ayol",18,1,"Shahrixon","Ota-ona","TikTok",6.0,61),
+     ("R011","Erkak",19,2,"Xonobod","Ota-ona","Telegram",2.5,85),("R012","Ayol",19,2,"Marhamat","TTJ","Instagram",4.5,76),
+     ("R013","Erkak",21,3,"Andijon sh.","TTJ","YouTube",3.0,80),("R014","Ayol",17,1,"Asaka","Ota-ona","Instagram",5.0,70),
+     ("R015","Erkak",20,2,"Shahrixon","Ijara","TikTok",6.0,62),("R016","Ayol",21,4,"Xonobod","TTJ","Telegram",2.0,94),
+     ("R017","Erkak",18,1,"Andijon sh.","Ota-ona","YouTube",4.0,73),("R018","Ayol",20,3,"Marhamat","Ijara","Instagram",3.5,83),
+     ("R019","Erkak",19,2,"Asaka","TTJ","Telegram",5.5,66),("R020","Ayol",22,4,"Andijon sh.","Ota-ona","YouTube",1.5,97)]
+USTUN = {"jins": 1, "hudud": 4, "yashash": 5, "platforma": 6}
+
+nom = input()
+k = USTUN[nom]          # ustun raqami (tuple ichidagi o‘rni)
+# 1) bo‘sh lug‘at yarating; 2) har bir r uchun r[k] toifasini sanang;
+# 3) toifalarni alifbo bo‘yicha aylanib, f"{toifa}: {son}" chiqaring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"platforma","out":"Instagram: 6\nTelegram: 6\nTikTok: 3\nYouTube: 5","nom":"platforma"},{"in":"yashash","out":"Ijara: 5\nOta-ona: 7\nTTJ: 8","nom":"yashash"},{"in":"hudud","out":"Andijon sh.: 7\nAsaka: 4\nMarhamat: 3\nShahrixon: 3\nXonobod: 3","nom":"hudud"},{"in":"jins","out":"Ayol: 11\nErkak: 9","nom":"jins"}]</script>
+  <script type="text/plain" class="yechim">
+D = [("R001","Ayol",18,1,"Andijon sh.","Ota-ona","Telegram",3.5,82),("R002","Erkak",19,2,"Asaka","TTJ","YouTube",5.0,71),
+     ("R003","Ayol",18,1,"Xonobod","Ijara","Instagram",6.5,64),("R004","Erkak",20,3,"Andijon sh.","Ota-ona","Telegram",2.0,88),
+     ("R005","Ayol",21,4,"Shahrixon","TTJ","Instagram",4.0,79),("R006","Erkak",18,1,"Marhamat","TTJ","TikTok",7.0,58),
+     ("R007","Ayol",19,2,"Andijon sh.","Ijara","Telegram",3.0,91),("R008","Ayol",20,3,"Asaka","TTJ","Instagram",5.5,67),
+     ("R009","Erkak",22,4,"Andijon sh.","Ijara","YouTube",4.5,74),("R010","Ayol",18,1,"Shahrixon","Ota-ona","TikTok",6.0,61),
+     ("R011","Erkak",19,2,"Xonobod","Ota-ona","Telegram",2.5,85),("R012","Ayol",19,2,"Marhamat","TTJ","Instagram",4.5,76),
+     ("R013","Erkak",21,3,"Andijon sh.","TTJ","YouTube",3.0,80),("R014","Ayol",17,1,"Asaka","Ota-ona","Instagram",5.0,70),
+     ("R015","Erkak",20,2,"Shahrixon","Ijara","TikTok",6.0,62),("R016","Ayol",21,4,"Xonobod","TTJ","Telegram",2.0,94),
+     ("R017","Erkak",18,1,"Andijon sh.","Ota-ona","YouTube",4.0,73),("R018","Ayol",20,3,"Marhamat","Ijara","Instagram",3.5,83),
+     ("R019","Erkak",19,2,"Asaka","TTJ","Telegram",5.5,66),("R020","Ayol",22,4,"Andijon sh.","Ota-ona","YouTube",1.5,97)]
+USTUN = {"jins": 1, "hudud": 4, "yashash": 5, "platforma": 6}
+
+nom = input()
+k = USTUN[nom]
+son = {}
+for r in D:
+    son[r[k]] = son.get(r[k], 0) + 1
+for toifa in sorted(son):
+    print(f"{toifa}: {son[toifa]}")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Bitta ustunni «joriy tanlov bilan» saralash</td><td>Respondentlar javoblari aralashadi — ma’lumot buziladi</td><td>«Tanlovni kengaytirish» yoki aqlli jadval; xato bo‘lsa — Ctrl+Z</td></tr>
+    <tr><td>Sarlavha satri ham saralanib ketgan</td><td>«yosh» so‘zi jadval o‘rtasiga tushadi</td><td>«Ma’lumotlarimda sarlavhalar bor» belgisi</td></tr>
+    <tr><td>Jadval o‘rtasida bo‘sh satr</td><td>Excel jadvalni ikki qism deb tushunadi, pastki qism saralanmaydi</td><td>Bo‘sh satrlarni olib tashlang</td></tr>
+    <tr><td>Saralanmagan ma’lumotda oraliq jami</td><td>Bir kurs bir necha marta alohida guruh bo‘lib chiqadi</td><td>Avval guruh ustuni bo‘yicha saralash</td></tr>
+    <tr><td>Filtr yoqilganini unutish</td><td>«Ma’lumot yo‘qolib qoldi» degan vahima; hisob qisman ma’lumotda</td><td>Ko‘k satr raqamlari va ▼ belgisiga qarang; Tozalash</td></tr>
+    <tr><td>Tartibli belgini so‘zlar bilan saralash</td><td>«to‘rtinchi» «uchinchi»dan oldin</td><td>Kodlar yoki maxsus ro‘yxat</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Bir sahifalik dastlabki tahlil»</h3>
+    <p>5-amaliyotda guruhingizdan yig‘gan haqiqiy ma’lumotlaringiz (kamida 15 respondent) bilan Excel’da ishlang va bir sahifalik Word hisobot tayyorlang. Unda faqat bugungi vositalar natijalari bo‘lsin. <span class="xp">+50 XP</span></p>
+    <ul class="checklist">
+      <li data-pts="2">Ko‘p darajali saralash natijasi: «eng faol 5 foydalanuvchi» jadvali (ID bilan, ismsiz)</li>
+      <li data-pts="2">3 ta filtr so‘rovi: savol → shart → natija soni (jadvalda)</li>
+      <li data-pts="2">Oraliq jamilar: kurs bo‘yicha soni va o‘rtacha soat (2-daraja ekran rasmi)</li>
+      <li data-pts="2">Yosh guruhlari ustuni va har bir guruh soni</li>
+      <li data-pts="2">Ehtiyotkor sotsiologik talqin: 4–5 gap, «sabab» emas, «kuzatildi» so‘zlari bilan; tanlanma kichikligi qayd etilgan</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Avtofiltrni yoqish/o‘chirish tezkor tugmasi?","o":["Ctrl+Shift+L","Ctrl+T","Ctrl+F","Alt+Enter"],"a":0,"e":"Ctrl+T — aqlli jadval, Ctrl+F — izlash."},
+   {"q":"Oraliq jami qo‘yishdan oldin nima qilinishi shart?","o":["Guruhlanadigan ustun bo‘yicha saralash","Filtrni yoqish","Jadvalni rangli qilish","Barcha formulalarni o‘chirish"],"a":0,"e":"Toifalar ketma-ket tursa, har biri bitta guruh bo‘ladi."},
+   {"q":"Filtr qo‘llanganda mos kelmagan satrlar bilan nima bo‘ladi?","o":["Vaqtincha yashiriladi","O‘chiriladi","Boshqa varaqqa ko‘chadi","Qizil rangga bo‘yaladi"],"a":0,"e":"Filtr tozalansa, hammasi qaytadi."},
+   {"q":"Bitta ustunni tanlab saralashda Excel ogohlantirsa, qaysi variant xavfsiz?","o":["Tanlangan sohani kengaytirish","Joriy tanlov bilan davom etish","Bekor qilib, ustunni o‘chirish","Faylni yopish"],"a":0,"e":"Butun satrlar birga ko‘chadi."},
+   {"q":"Yoshni «17–18», «19–20», «21 va katta» guruhlariga ajratish nima deyiladi?","o":["Qayta guruhlash (recoding)","Saralash","Filtrlash","Muzlatish"],"a":0,"e":"Sonli belgini toifali belgiga aylantirish."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Saralash, filtrlash va guruhlash qaysi savollarga javob beradi?</summary><p>Saralash — tartib va reyting; filtrlash — kerakli kichik guruhni ajratish va sanash; guruhlash — toifalar bo‘yicha umumiy ko‘rsatkichlar (soni, o‘rtacha).</p></details>
+    <details class="qa"><summary>Ko‘p darajali saralash qanday bajariladi?</summary><p>Ma’lumotlar → Saralash; 1-daraja (masalan, kurs ↑), «Daraja qo‘shish» bilan 2-daraja (soat ↓); sarlavha belgisi tekshiriladi.</p></details>
+    <details class="qa"><summary>«Tanlovni kengaytirish» ogohlantirishi nimani anglatadi?</summary><p>Faqat bitta ustun tanlangan; kengaytirilmasa, faqat shu ustun qiymatlari tartiblanib, satrlar mazmuni aralashadi.</p></details>
+    <details class="qa"><summary>Avtofiltrda turli ustunlar va bitta ustun ichidagi shartlar qanday birlashadi?</summary><p>Turli ustunlar o‘rtasida — «VA»; bitta ustun ichida bir nechta qiymat — «YOKI».</p></details>
+    <details class="qa"><summary>Kengaytirilgan filtr qachon kerak bo‘ladi?</summary><p>Turli ustunlardagi shartlarni «YOKI» bilan birlashtirish yoki natijani boshqa joyga ko‘chirish kerak bo‘lganda.</p></details>
+    <details class="qa"><summary>Oraliq jami qanday ishlaydi va uning tuzilma darajalari nima?</summary><p>Saralangan jadvalda har bir toifa o‘zgarishida tanlangan funksiya natijasini qo‘shadi; 1 — umumiy jami, 2 — guruh jamilari, 3 — barcha satrlar.</p></details>
+    <details class="qa"><summary>Sonli belgini qayta guruhlashda nimalarga e’tibor beriladi?</summary><p>Guruhlar kesishmasligi, barcha qiymatlarni qamrashi va tadqiqot mantiqiga mos bo‘lishi kerak.</p></details>
+    <details class="qa"><summary>Guruhlash natijalarini talqin qilishda qanday ehtiyot choralari kerak?</summary><p>Tanlanma hajmini hisobga olish, bog‘liqlikni sababiyat deb e’lon qilmaslik, «kuzatildi», «nisbatan» kabi ehtiyotkor iboralar ishlatish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Raqamli ma’lumotlarni qayta ishlash, Big Data va hisoblash sotsiologiyasi»</b> (12 soat). Variantingizdagi savollarga o‘z ma’lumotlaringiz (5-amaliyot yoki mustaqil yig‘ilgan, kamida 20 respondent) asosida saralash, filtr va guruhlash bilan javob toping. Har bir javob: vosita, sozlamalar, ekran rasmi, natija va 1–2 gapli talqin.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Eng ko‘p vaqt sarflaydigan 5 respondent kimlar (ID)? Ular qaysi kursda va qayerda yashaydi? Kurs bo‘yicha o‘rtacha soat.","Qizlar va yigitlar bo‘yicha asosiy platformalar taqsimoti (filtr + sanash). Qaysi platforma farqi eng katta?","Yashash joyi (ota-ona/TTJ/ijara) bo‘yicha o‘rtacha soat va o‘rtacha ball — oraliq jamilar bilan.","Yosh guruhlarini tuzing (3 guruh) va har bir guruhda eng mashhur platformani aniqlang.","Kuniga 5 soatdan ko‘p tarmoqdagi «og‘ir foydalanuvchilar»ning ijtimoiy-demografik portreti (jins, kurs, yashash).","Hudud bo‘yicha respondentlar soni va o‘rtacha ball; eng ko‘p respondent bergan hudud.","Ko‘p darajali saralash: hudud ↑, keyin ball ↓. Har bir hududning «eng yaxshi» respondenti.","Eng yaxshi 10 % ball (Top 10 filtri) egalari va eng past 10 % ball egalari: platformalarni solishtiring.","1-kurs va 4-kurs talabalarini filtr bilan solishtiring: o‘rtacha soat, o‘rtacha ball, platformalar.","Shartli formatlash + rang bo‘yicha saralash: kuniga 6 soatdan ko‘p qiymatlarni tepaga chiqaring.","Kengaytirilgan filtr: (TTJ va 1-kurs) yoki (Ijara va 4-kurs) respondentlarini alohida joyga chiqaring.","Python’da (8-topshiriq kodini kengaytirib) har bir toifa bo‘yicha sanash bilan birga o‘rtacha soatni ham chiqaring."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Vositalar to‘g‘ri tanlangan va qo‘llangan, natijalar to‘g‘ri</td><td>2</td></tr>
+    <tr><td>Saralashda satrlar buzilmagan, guruhlash oldidan saralash bajarilgan</td><td>1</td></tr>
+    <tr><td>Ekran rasmlari va natijalar jadvali tushunarli</td><td>1</td></tr>
+    <tr><td>Sotsiologik talqin ehtiyotkor va asosli (tanlanma hajmi, sababiyat emas)</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Saralash</b>O‘sish/kamayish, ko‘p darajali; tartibli so‘zlar uchun — kod yoki maxsus ro‘yxat.</div>
+    <div><b>Kengaytirish!</b>Bitta ustunni alohida saralash — ma’lumotni buzish. Ctrl+Z — qutqaruvchi.</div>
+    <div><b>Filtr</b>Yashiradi, o‘chirmaydi; ustunlar orasida VA, ustun ichida YOKI.</div>
+    <div><b>Kengaytirilgan filtr</b>Turli ustunlar o‘rtasidagi YOKI shartlar uchun.</div>
+    <div><b>Oraliq jami</b>Avval saralash; 1-2-3 darajalar; soni va o‘rtacha.</div>
+    <div><b>Qayta guruhlash</b>Yosh → yosh guruhlari: kesishmaydigan va to‘liq qamrovli.</div>
+    <div><b>Talqin</b>Kichik tanlanma, bog‘liqlik ≠ sabab, ehtiyotkor iboralar.</div>
+  </div>
+</section>

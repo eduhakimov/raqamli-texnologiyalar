@@ -1,0 +1,190 @@
+ to‘g‘ri yig‘ish , tozalash va cheklovlarini bilish kerak. Bu darsda raqamli iz, onlayn ma’lumot yig‘ish usullari, reprezentativlik va etika masalalarini simulyatorlarda o‘rganasiz.",
+ "goals": [
+ "internet va ijtimoiy tarmoqlarning sotsiologik axborot manbai sifatidagi xususiyatlarini (raqamli iz, «topilgan» ma’lumot, tezlik, hajm) tushuntira olasiz",
+ "onlayn ma’lumot turlarini (kontent, o‘zaro ta’sir, tarmoq, metama’lumot, qidiruv statistikasi) ajrata olasiz",
+ "tadqiqot savoliga mos ravishda postlar va izohlarni izlash, tanlash va kodlash varag‘iga yig‘ish bosqichlarini bajara olasiz",
+ "yig‘ilgan ma’lumotni dastlabki baholash: reklama, takror, bot va spamni ajrata olasiz",
+ "ijtimoiy tarmoq ma’lumotlarining reprezentativlik muammosini va uning natijaga ta’sirini baholay olasiz",
+ "ochiq ma’lumotdan foydalanishdagi etik talablarni (anonimlashtirish, rozilik, zararsizlik) qo‘llay olasiz"
+ ],
+ "z": "Ochiq — hali ruxsat emas",
+ "pyto": "Ijtimoiy tarmoq — jamiyatning ko‘zgusi emas, egri ko‘zgusi . Unda kim ko‘p yozsa, o‘sha ko‘rinadi. Har bir onlayn xulosa oldidan so‘rang: «Bu yerda kim yo‘q?»"
+}
+-->
+ Telegram izohlari asosida «xalq fikri»ni bilsa bo‘ladimi? 
+Tasavvur qiling: shaharda yangi avtobus yo‘nalishlari ochildi. Mahalliy kanaldagi postga 300 ta izoh tushdi, ularning 80 foizi norozilik. Jurnalist ertasiga «Aholining 80 foizi yangi tizimdan norozi» deb yozdi. To‘g‘rimi? Izoh yozganlar kim edi? Avtobusdan mamnun bo‘lganlar izoh yozishga vaqt topdimi? Ba’zi izohlar bitta odamning bir nechta akkauntidan emasmidi? Sotsiolog uchun internet — ulkan imkoniyat, lekin faqat to‘g‘ri savollar berilsa.
+Tayanch iboralar
+Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.
+Internet va ijtimoiy tarmoqlarning sotsiologik axborot manbai sifatidagi xususiyatlari
+An’anaviy sotsiologiyada tadqiqotchi savol beradi, respondent javob beradi. Internetda esa odamlar so‘ralmasdan gapiradi: muhokama qiladi, baholaydi, bahslashadi. Tadqiqotchi bu tabiiy oqimga «quloq soladi».
+ Ta’rif 
+ Onlayn sotsiologik ma’lumot — internet va ijtimoiy tarmoqlarda insonlarning faoliyati, munosabati va o‘zaro aloqasi natijasida paydo bo‘ladigan hamda ijtimoiy hodisalarni o‘rganish uchun yig‘ilishi mumkin bo‘lgan matn, tasvir, son va tarmoq ma’lumotlari.
+Anketa va ijtimoiy tarmoq: ikki xil ma’lumot
+12.1-jadval. «Loyihalangan» va «topilgan» ma’lumotlar
+ Belgi So‘rovnoma (anketa) Ijtimoiy tarmoq ma’lumoti 
+ Kim yaratadi Tadqiqotchi savolni tuzadi Foydalanuvchilar o‘zi yozadi 
+ Hajm Yuzlab – minglab javob Minglab – millionlab birlik 
+ Tezlik Haftalar, oylar Real vaqt rejimida 
+ Tabiiylik Respondent «to‘g‘ri» javob berishga intilishi mumkin Tabiiy nutq, lekin o‘zini ko‘rsatish (self-presentation) bor 
+ Tuzilma Tayyor ustunlar, kodlangan javoblar Tartibsiz matn, emoji, rasm — avval tozalash va kodlash kerak 
+ Reprezentativlik Tanlanma loyihalanadi Faqat faol foydalanuvchilar — jiddiy siljish 
+ Ijtimoiy-demografik belgilar So‘raladi (yosh, jins, hudud) Ko‘pincha noma’lum 
+Onlayn ma’lumotlar turlari
+📝
+Kontent
+Postlar, izohlar, sharhlar, video va rasmlar. Nima haqida va qanday ohangda gapirilmoqda?
+❤️
+O‘zaro ta’sir
+Ko‘rishlar, reaksiyalar, ulashishlar. Qaysi mavzu ko‘proq e’tibor tortmoqda?
+🕸
+Tarmoq
+Kim kimga obuna, kim kimni tilga oladi. Fikr yetakchilari va guruhlar.
+🕒
+Metama’lumot
+Vaqt, til, joylashuv (agar ochiq bo‘lsa). Muhokama qachon va qayerda avj oldi?
+🔎
+Qidiruv statistikasi
+Google Trends kabi xizmatlar: odamlar nimani qidirmoqda (agregatsiyalangan, anonim).
+🌐
+Ochiq ma’lumotlar
+Davlat portallari (masalan, data.egov.uz), statistika saytlari — rasmiy jadvallar.
+O‘zbekiston raqamli muhitining o‘ziga xosligi
+O‘zbekistonda Telegram eng ommabop messenjer va yangilik platformalaridan biri: rasmiy idoralar, hokimliklar, OTMlar, nashrlar va mahalla guruhlari kanal va chatlar yuritadi. Instagram va TikTok yoshlar orasida, YouTube — keng auditoriyada mashhur, Facebook’da esa ko‘proq kattaroq yoshdagi va kasbiy auditoriya faol. Bu sotsiolog uchun muhim: qaysi platformani tanlasangiz, shu platformaning auditoriyasini o‘rganasiz. 
+ Bilasizmi? 
+«90–9–1 qoidasi» (Ya. Nilsen ta’riflagan «ishtirokdagi notenglik»): ko‘plab onlayn hamjamiyatlarda foydalanuvchilarning taxminan 90 foizi faqat o‘qiydi, 9 foizi vaqti-vaqti bilan yozadi, 1 foizi esa kontentning asosiy qismini yaratadi. Demak, izohlar — bu «jim ko‘pchilik»ning emas, faol ozchilikning ovozi.
+Simulyator: mening raqamli izim
+Bir kunlik odatiy faoliyatingizni belgilang. Simulyator har bir harakat qanday iz qoldirishini va bu iz tadqiqotchi uchun ochiq , faqat agregat (umumlashgan) yoki yopiq ekanini ko‘rsatadi.
+👣 Raqamli iz xaritasi
+Raqamli muhitdan ma’lumotlarni izlash, tanlash, yig‘ish va dastlabki baholash usullari
+Onlayn ma’lumot yig‘ish — «hamma narsani ko‘chirib olish» emas. Bu ham anketa kabi rejalashtiriladigan jarayon: savol → manba → tanlash qoidasi → yig‘ish → tozalash → kodlash.
+ [svg]
+ 12.1-rasm. Onlayn ma’lumot yig‘ishning olti bosqichi
+Yig‘ish usullari
+12.2-jadval. Onlayn ma’lumot yig‘ish usullari
+ Usul Qanday Afzalligi Cheklovi 
+ Qo‘lda yig‘ish Postlar va izohlarni kodlash varag‘iga (Excel/Sheets) ko‘chirish, skrinshot Hech qanday dastur kerak emas, kontekstni yaxshi tushunasiz Sekin, katta hajmga yaramaydi 
+ Platforma eksporti Masalan, Telegram Desktop’da «Export chat history» (HTML yoki JSON) To‘liq, tartibli, sanalari bilan Faqat siz a’zo bo‘lgan kanal/guruh; etik ruxsat masalasi 
+ API Platformaning rasmiy interfeysi (masalan, YouTube Data API) orqali dastur bilan olish Katta hajm, tuzilgan format Ro‘yxatdan o‘tish, kalit, limitlar, platforma qoidalari 
+ Veb-skreyping Sahifalardan ma’lumotni dastur bilan avtomatik ajratish API bo‘lmasa ham ishlaydi Sayt qoidalari (robots.txt, foydalanish shartlari), huquqiy xavf 
+ Qidiruv statistikasi Google Trends: mavzuga qiziqishning vaqt va hudud bo‘yicha indeksi Bepul, anonim, dinamikani ko‘rsatadi Mutlaq son emas, nisbiy indeks (0–100) 
+ Onlayn kuzatuv (netnografiya) Hamjamiyatda uzoq muddat kuzatib, kundalik yozish Chuqur, sifatiy tushuncha Subyektivlik, ko‘p vaqt 
+ Onlayn so‘rov va intervyu Google Forms, video-intervyu, onlayn fokus-guruh Demografik belgilarni so‘rash mumkin Faqat internetdagi respondentlar 
+Tanlash qoidalari: nima kiradi, nima kirmaydi?
+Tadqiqot boshlanishidan oldin kiritish mezonlari yoziladi, aks holda tadqiqotchi o‘ziga «yoqqan» postlarni tanlab qo‘yadi. Misol:
+ tanlash protokoli Savol: Andijon aholisi yangi avtobus yo‘nalishlarini qanday baholaydi?
+Manba: 3 ta ochiq shahar Telegram kanali (obunachilar soni ko‘rsatiladi)
+Davr: 2026-yil 1-mart — 30-aprel
+Kalit so‘z: «avtobus», «yo‘nalish», «bekat», «transport»
+Kiritiladi: shu mavzudagi postlar va ularning barcha izohlari
+Chiqariladi: reklama, takroriy (repost) postlar, bot/spam izohlar
+Birlik: bitta post (yoki bitta izoh) = bitta qator
+Simulyator: Telegram lentasi tahlilchisi
+Quyida shartli shahar kanalining 12 ta posti. 1) Kalit so‘z va davrni tanlang; 2) tozalash filtrlarini yoqing; 3) tanlanmaga tushgan har bir postning ohangini kodlang (ijobiy / salbiy / neytral). Oxirida kodlashingiz «tajribali tadqiqotchi» kodlashi bilan solishtiriladi — bu kodlovchilar orasidagi kelishuv deyiladi.
+📰 Telegram lentasi tahlilchisi
+ Kalit so‘z: 
+ Davr: Faqat mart Mart–aprel Hammasi (fevral–may) 
+ Reklamani chiqarish 
+ Takror postlarni chiqarish 
+ Bot izohlarini chiqarish 
+ 📊 Natijani hisoblash 
+Postlarni kodlang, keyin «Natijani hisoblash»ni bosing.
+Dastlabki baholash: nimani tekshirish kerak?
+ Mosligi: post haqiqatan tadqiqot mavzusigami (kalit so‘z tasodifan uchramaganmi)?
+ To‘liqligi: davr to‘liq qamralganmi, o‘chirilgan postlar bormi?
+ Takrorlar: repost, nusxa postlar bir marta hisoblanganmi?
+ Bot va spam: bir xil matnli izohlar, yangi ochilgan nomsiz akkauntlar ajratilganmi?
+ Kontekst: kinoya, hazil, emoji to‘g‘ri tushunilganmi?
+ Hujjatlashtirish: manba, sana va yig‘ish usuli yozib qo‘yilganmi?
+Kichik avtomatlashtirish: izohlarda kalit so‘zni sanash
+Yuzlab izohni qo‘lda o‘qib sanash charchatadi. Oddiy dastur buni soniyalarda qiladi. Pastdagi dastur birinchi qatorda kalit so‘zni, ikkinchisida izohlar sonini, keyin izohlarning o‘zini o‘qiydi va kalit so‘z necha izohda uchraganini (katta-kichik harfdan qat’i nazar) hisoblaydi. Kodni to‘ldiring va 🧪 Tekshirish tugmasini bosing +20 XP 
+Internet ma’lumotlarining ishonchliligi, reprezentativligi va ulardan foydalanishdagi etik masalalar
+Onlayn ma’lumotning uchta «zaif nuqtasi» bor: u kimdir tomonidan buzilgan bo‘lishi mumkin (ishonchlilik), hammani aks ettirmaydi (reprezentativlik) va real odamlarga tegishli (etika).
+Ishonchlilik: ma’lumotni nima buzadi?
+12.3-jadval. Onlayn ma’lumot ishonchliligiga tahdidlar
+ Tahdid Mohiyati Belgilari 
+ Botlar va soxta akkauntlar Avtomatik yoki pullik izohlar Bir xil matn, nomsiz profil, yangi akkaunt, g‘ayritabiiy faollik 
+ Uyushtirilgan kampaniya (astroturfing) Tashkilot o‘z fikrini «oddiy xalq fikri» qilib ko‘rsatadi Bir vaqtda ko‘p o‘xshash postlar, bir xil xeshteg 
+ O‘zini ko‘rsatish (self-presentation) Odamlar o‘zini yaxshiroq ko‘rsatishga intiladi Faqat yutuqlar, «ideal» hayot suratlari 
+ Algoritmik saralash Platforma ba’zi postlarni ko‘proq ko‘rsatadi Ko‘rishlar soni mazmunga emas, algoritmga bog‘liq 
+ Filtr pufagi va «aks-sado xonasi» Bir xil fikrlilar bir-birini kuchaytiradi Guruhda qarama-qarshi fikr deyarli yo‘q 
+ O‘chirish va tahrirlash Post yoki izohlar keyin o‘chiriladi Arxiv va sanani darhol saqlab qo‘ying 
+Reprezentativlik: kim gapiryapti, kim jim?
+Har bir platformaning auditoriyasi o‘ziga xos: yoshi, jinsi, hududi, ta’limi farq qiladi. Agar yoshlar ko‘proq bo‘lgan platformada «aholi masofaviy ishlashni afzal ko‘radimi?» deb o‘rgansangiz, natija aholining emas, platforma auditoriyasining fikrini ko‘rsatadi. Simulyatorda buni o‘zingiz tekshiring.
+⚖️ Reprezentativlik simulyatori
+Savol: «Imkon bo‘lsa, masofaviy (uydan) ishlashni afzal ko‘rasizmi?» Barcha raqamlar — o‘quv maqsadidagi shartli ma’lumot .
+ Yosh bo‘yicha tortish (weighting) qo‘llash 
+Aholidagi haqiqiy ulush 
+Tanlanmadan baho 
+Xato (siljish) 
+Etika: ochiq ma’lumot — hali ruxsat emas
+Post ochiq bo‘lishi uni yozgan odam sizning tadqiqotingizda iqtibos keltirilishiga, jadvalga kiritilishiga yoki tahlil qilinishiga rozilik bergani ni anglatmaydi. Ko‘plab xalqaro tadqiqotchilar assotsiatsiyalari (masalan, Internet tadqiqotchilari assotsiatsiyasi — AoIR) tavsiyalari va O‘zbekistonning «Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonuni (2019) shaxsiy ma’lumotlarga ehtiyotkorlik bilan munosabatni talab qiladi.
+12.4-jadval. Onlayn tadqiqotning asosiy etik tamoyillari
+ Tamoyil Amalda 
+ Zarar yetkazmaslik Natijalar e’lon qilinganda hech kim tahqirlanmasligi, ta’qib qilinmasligi kerak. 
+ Anonimlashtirish Ism va akkaunt nomini olib tashlang; iqtibosni biroz qayta ifodalang — aks holda uni qidiruvda topib, muallifni aniqlash mumkin. 
+ Kutilgan maxfiylik Yopiq guruh yoki chat a’zolari o‘z yozishmalari tadqiq qilinishini kutmaydi — ruxsat va rozilik so‘rang. 
+ Zaif guruhlar Voyaga yetmaganlar, kasallik, din, siyosiy qarash kabi sezgir mavzularda alohida ehtiyotkorlik. 
+ Platforma qoidalari Foydalanish shartlari va robots.txt ga rioya; API limitlarini chetlab o‘tmang. 
+ Ma’lumot xavfsizligi Yig‘ilgan fayllarni parol bilan himoyalangan joyda saqlang, keraksiz bo‘lsa o‘chiring. 
+ Shaffoflik Hisobotda qanday, qachon, qayerdan va qancha ma’lumot yig‘ilganini aniq yozing. 
+ Diqqat 
+Shaxsiy ma’lumotlar himoyasi va tadqiqot etikasi alohida 15- va 16-ma’ruzalarda batafsil ko‘riladi, manbalar ishonchliligini baholash esa — 17-ma’ruzada. Bu yerda asosiy qoidani eslab qoling: «Mumkinmi?» emas, «To‘g‘rimi?» deb so‘rang. 
+Ko‘p uchraydigan xatolar
+ Xato Oqibati To‘g‘risi 
+ «Izohlarning 80 % i — aholining 80 % i» deb yozish Faol ozchilik fikri butun aholiga tarqatiladi «Izoh qoldirgan foydalanuvchilarning 80 % i…» 
+ Tanlash qoidasini oldindan yozmaslik Tadqiqotchi o‘ziga yoqqan postlarni tanlaydi Protokol: manba, davr, kalit so‘zlar, kiritish/chiqarish mezonlari 
+ Reklama, takror va botlarni tozalamaslik Natija sun’iy ravishda buziladi Tozalash bosqichi va uni hisobotda qayd etish 
+ Faqat bitta kalit so‘z bilan qidirish Sinonimlar va boshqa shakllar tushib qoladi Kalit so‘zlar ro‘yxati, sinonimlar, imlo variantlari 
+ Ochiq post muallifini nomi bilan keltirish Shaxsga zarar, etik qoidabuzarlik Anonimlashtirish, qayta ifodalash 
+ Kodlashni bitta odam «ko‘z bilan» qilishi Subyektivlik Kodlash qo‘llanmasi + ikkinchi kodlovchi, kelishuv % 
+Mustahkamlash
+// 1 DAQIQADA ESLAB QOLING
+Ijtimoiy tarmoq ma’lumoti — «topilgan» ma’lumot: katta, tez, tabiiy, lekin tartibsiz va siljigan.
+Ma’lumot turlari: kontent, o‘zaro ta’sir, tarmoq, metama’lumot, qidiruv statistikasi.
+Bosqichlar: savol → manba → tanlash → yig‘ish → tozalash → kodlash.
+Ishonchlilik tahdidlari: botlar, uyushtirilgan kampaniya, algoritm, o‘zini ko‘rsatish.
+Platforma auditoriyasi ≠ aholi; ochiq ma’lumot ≠ rozilik.
+ 🚌 Shahar xizmatlari Hokimliklar va xizmatlar ijtimoiy tarmoqdagi shikoyatlarni kuzatib, muammoli joylarni tezroq aniqlaydi.
+ 🛒 Biznes Uzum yoki do‘kon sharhlarini tahlil qilish — mijoz fikrini bilishning arzon usuli.
+ 📊 Google Trends «Ish qidirish», «grant», «viza» kabi so‘rovlar dinamikasi — ijtimoiy kayfiyat indikatori.
+Yakuniy test
+Nazorat savollari
+Internet va ijtimoiy tarmoqlar sotsiologik axborot manbai sifatida qanday xususiyatlarga ega?
+Katta hajm, real vaqt, tabiiy nutq («topilgan» ma’lumot), raqamli iz, multimodallik (matn, rasm, video), tarmoq tuzilmasi; ammo tartibsizlik, demografik belgilarning yo‘qligi va siljigan auditoriya.
+«Loyihalangan» va «topilgan» ma’lumot qanday farqlanadi?
+Loyihalangan — tadqiqotchi savoli bilan yaratiladi (anketa); topilgan — foydalanuvchilar o‘z ixtiyori bilan yaratgan va tadqiqotchi keyin yig‘adigan ma’lumot.
+Onlayn ma’lumotlarning qanday turlarini bilasiz?
+Kontent, o‘zaro ta’sir (reaksiyalar), tarmoq (obunalar, aloqalar), metama’lumot (vaqt, til, joy), qidiruv statistikasi, ochiq davlat ma’lumotlari.
+Onlayn ma’lumot yig‘ish bosqichlarini sanang.
+Savolni aniqlash → manba tanlash → tanlash qoidalari (davr, kalit so‘z) → yig‘ish → tozalash → kodlash.
+Qanday yig‘ish usullari bor va ularning cheklovlari qanday?
+Qo‘lda (sekin), platforma eksporti (faqat a’zolik bilan), API (ro‘yxatdan o‘tish, limit), skreyping (sayt qoidalari), Google Trends (nisbiy indeks), netnografiya (subyektivlik), onlayn so‘rov (faqat internet foydalanuvchilari).
+Yig‘ilgan ma’lumot dastlab qanday baholanadi?
+Mosligi, to‘liqligi, takrorlar, bot va spam, kontekst (kinoya, emoji), hujjatlashtirilganligi tekshiriladi.
+Ijtimoiy tarmoq ma’lumotlari nima uchun reprezentativ emas?
+Platforma auditoriyasi yosh, ta’lim, hudud bo‘yicha aholidan farq qiladi; kontentni faol ozchilik yaratadi; algoritmlar ko‘rinishni o‘zgartiradi.
+Tortish (weighting) nima va uning cheklovi qanday?
+Tanlanmadagi guruhlar javobiga bosh to‘plamdagi ulushiga mos og‘irlik berish; faqat hisobga olingan belgilar bo‘yicha tuzatadi va kichik guruhlarda tasodifiy xatoni oshiradi.
+Onlayn tadqiqotning asosiy etik tamoyillari qaysilar?
+Zarar yetkazmaslik, anonimlashtirish, kutilgan maxfiylikni hurmat qilish, zaif guruhlarga ehtiyotkorlik, platforma qoidalariga rioya, ma’lumot xavfsizligi, shaffoflik.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Raqamli sotsiologik tadqiqot metodlari va onlayn ma’lumot yig‘ish» (12 soat).
+Variantingiz bo‘yicha tanlash protokolini yozing: savol, manba (kamida 2 ta ochiq kanal yoki sahifa), davr, kalit so‘zlar, kiritish/chiqarish mezonlari.
+Kamida 20 ta post (yoki 50 ta izoh) yig‘ib, Google Sheets’da kodlash varag‘i tuzing: sana, manba, matn (anonimlashtirilgan), mavzu, ohang, reaksiyalar soni.
+Tozalash natijasini yozing: nechta reklama, takror, bot/spam olib tashlandi.
+Ohang taqsimotini diagrammada ko‘rsating va reprezentativlik cheklovlari haqida 3–4 gap yozing.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Tanlash protokoli aniq va to‘liq 1 
+ Kodlash varag‘i to‘g‘ri tuzilgan, ma’lumot anonimlashtirilgan 2 
+ Tozalash bosqichi hujjatlashtirilgan, diagramma to‘g‘ri 1 
+ Reprezentativlik va etik cheklovlar asosli muhokama qilingan 1 
+Xulosa
+ Tirik arxiv Ijtimoiy tarmoqlar — jamoatchilik fikrining real vaqtdagi «topilgan» ma’lumoti.
+ Raqamli iz Ochiq, agregat va yopiq izlar; tadqiqotchiga faqat bir qismi ochiq.
+ Besh tur Kontent, o‘zaro ta’sir, tarmoq, metama’lumot, qidiruv statistikasi.
+ Protokol Savol, manba, davr, kalit so‘zlar, kiritish/chiqarish mezonlari oldindan.
+ Tozalash Reklama, takror, bot va spam ajratiladi va hujjatlashtiriladi.
+ Kodlash Qo‘llanma + kelishuv: xolislik kafolati.
+ Reprezentativlik Platforma auditoriyasi ≠ aholi; «kim jim?» deb so‘rang.
+ Etika Ochiq — rozilik emas; anonimlashtiring, zarar yetkazmang.

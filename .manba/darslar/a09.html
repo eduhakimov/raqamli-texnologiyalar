@@ -1,0 +1,539 @@
+<!--meta
+{
+  "lead": "Google Forms’dagi so‘rovnomangizga 16 kishi javob berdi va siz natijani CSV fayl sifatida yuklab oldingiz. Endi uni <b>statistik dasturga</b> olib kirish, o‘zgaruvchilarni to‘g‘ri belgilash, yoshni guruhlarga ajratish, chastotalar, tavsifiy statistika va kesishma jadval chiqarish — va natijani o‘qib, dastlabki xulosa yozish vaqti. Bularning barchasini sahifadagi <b>«Mini-Stat»</b> simulyatorida (PSPP/Jamovi mantig‘ida) va Python’da bajarasiz, so‘ng uyda haqiqiy bepul dasturda takrorlaysiz.",
+  "goals": [
+    "so‘rovnoma natijalarini CSV ko‘rinishida statistik dasturga import qila olasiz",
+    "o‘zgaruvchilarga qisqa nom, to‘g‘ri o‘lchov shkalasi va yo‘q qiymat kodlarini bera olasiz",
+    "miqdoriy o‘zgaruvchini guruhlarga qayta kodlay olasiz (Recode)",
+    "Frequencies, Descriptives va Crosstabs tahlillarini bajarib, chiqish jadvallarini o‘qiy olasiz",
+    "xuddi shu amallarni Python’da (csv, statistics, Counter) dasturlay olasiz",
+    "natijalarni kichik tanlanma cheklovlarini hisobga olgan holda dastlabki talqin qila olasiz"
+  ],
+  "z": "Import → Belgila → Tahlil → O‘qi",
+  "pyto": "Dasturda tahlil tugmasini bosishdan oldin har doim Variables oynasiga qarang: nomlar qisqami, shkalalar to‘g‘rimi, 99 «yo‘q qiymat» deb belgilanganmi? Bu 1 daqiqalik tekshiruv soatlab xatoni qidirishdan qutqaradi."
+}
+-->
+<div class="hook"><b class="q">Nega «o‘rtacha yosh 28,8» chiqdi, agar respondentlarning deyarli hammasi talaba bo‘lsa?</b><p>Chunki anketada «yoshingizni aytishni xohlamasangiz, 99 yozing» degan qoida bor edi va bir kishi 99 yozdi. Dastur buni haqiqiy yosh deb oldi. 16 kishilik kichik tanlanmada bitta «99» o‘rtachani 24,1 dan 28,8 ga ko‘tarib yuboradi. Statistik dasturda ishlash — tugmalarni bosish emas, balki dasturga <b>ma’lumot haqida to‘g‘ri gapirish</b>: qaysi ustun nima, qaysi kod «javob yo‘q» degani, qaysi shkala. Bugun shuni mashq qilamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"CSV (Comma-Separated Values)","d":"Vergul bilan ajratilgan oddiy matnli jadval. Google Forms, Excel va barcha statistik dasturlar uni o‘qiy oladi."},
+   {"t":"Import","d":"Tashqi faylni dasturga olib kirish: PSPP — File ▸ Import Data, Jamovi — ☰ ▸ Open (CSV, XLSX, SAV)."},
+   {"t":"O‘zgaruvchi nomi","d":"Qisqa, bo‘sh joysiz, harf bilan boshlanadigan identifikator: <code>yosh</code>, <code>q5_qoniqish</code>. To‘liq savol matni — yorliq (label)."},
+   {"t":"O‘lchov turi (Measure)","d":"Nominal, Ordinal, Scale (Jamovi’da Continuous). Dastur qaysi tahlilni taklif qilishini belgilaydi."},
+   {"t":"Yo‘q qiymat","d":"Bo‘sh katak (tizim yo‘q qiymati) yoki maxsus kod (99, 98) — tahlildan chiqariladi."},
+   {"t":"Recode (qayta kodlash)","d":"Mavjud qiymatlardan yangi toifalar yasash: yosh → «18–24», «25–34», «35+». Natija yangi o‘zgaruvchiga yoziladi."},
+   {"t":"Kutilgan chastota","d":"Bog‘liqlik bo‘lmaganda katakda kutiladigan son: satr jami × ustun jami / N. 5 dan kichik bo‘lsa, xi-kvadrat ishonchsizlashadi."},
+   {"t":"Output (chiqish)","d":"Dastur natijalar jadvallarini chiqaradigan oyna. Uni saqlash va hisobotga ko‘chirish mumkin."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">9.1-jadval. Bir xil amal — turli dasturlarda</div>
+  <table><thead><tr><th>Amal</th><th>PSPP / SPSS</th><th>Jamovi</th><th>Python</th></tr></thead><tbody>
+    <tr><td>Import</td><td>File ▸ Import Data ▸ Text (CSV)</td><td>☰ ▸ Open ▸ fayl</td><td><code>csv.DictReader</code>, <code>pd.read_csv</code></td></tr>
+    <tr><td>O‘zgaruvchini belgilash</td><td>Variable View</td><td>Data ▸ Setup</td><td>lug‘at (dict), <code>astype</code></td></tr>
+    <tr><td>Yo‘q qiymat</td><td>Missing ▸ Discrete: 99</td><td>Setup ▸ Missing values: <code>== 99</code></td><td><code>if x != 99</code>, <code>na_values=[99]</code></td></tr>
+    <tr><td>Qayta kodlash</td><td>Transform ▸ Recode into Different Variables</td><td>Data ▸ Transform</td><td><code>if/elif</code> yoki <code>pd.cut</code></td></tr>
+    <tr><td>Chastotalar</td><td>Analyze ▸ Descriptive Statistics ▸ Frequencies</td><td>Exploration ▸ Descriptives (Frequency tables)</td><td><code>Counter</code>, <code>value_counts()</code></td></tr>
+    <tr><td>Kesishma jadval</td><td>Analyze ▸ Descriptive Statistics ▸ Crosstabs</td><td>Frequencies ▸ Independent Samples (χ² test)</td><td><code>pd.crosstab</code></td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"«Yoshingiz (to‘liq yil)» — yaxshi o‘zgaruvchi nomi.","a":false,"e":"Bu — yorliq (label). Nom qisqa va bo‘sh joysiz bo‘lishi kerak: <code>yosh</code>."},
+   {"s":"Recode natijasini asl o‘zgaruvchining o‘rniga yozish tavsiya etiladi.","a":false,"e":"Yangi o‘zgaruvchiga yozing (INTO): asl qiymatlar saqlanib qolsin."},
+   {"s":"Kesishma jadvalda kutilgan chastotalar 5 dan kichik bo‘lsa, xi-kvadrat natijasiga ehtiyotkorlik bilan qarash kerak.","a":true,"e":"Bunday holda Fisher aniq testi yoki kattaroq tanlanma kerak."},
+   {"s":"Dastur import paytida «1, 2, 3, 4, 5» ko‘rinishidagi baholarni avtomatik Ordinal deb belgilaydi.","a":false,"e":"Ko‘pincha ularni oddiy son (Scale/Continuous) deb oladi — shkalani o‘zingiz to‘g‘rilaysiz."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish maqsadi va tartibi" data-sub="9.1-mavzu">
+  <h2>Sotsiologik ma’lumotlarni statistik dastur yordamida qayta ishlash</h2>
+  <p class="lead-p">Bugungi mashg‘ulot — kichik, lekin to‘liq «statistik dastur sikli». Siz uni avval brauzerdagi simulyatorda, keyin (mustaqil ish sifatida) haqiqiy dasturda bajarasiz.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">🎯 Ish maqsadi</h4><p>Onlayn so‘rovnoma natijalarini statistik dasturga import qilish, o‘zgaruvchilarni belgilash, asosiy tahlillarni bajarish va natijalarni dastlabki talqin qilish ko‘nikmasini egallash.</p></div>
+    <div class="card"><h4 style="margin-top:0">🧰 Dasturlar</h4><ul>
+      <li>Sahifadagi «Mini-Stat» simulyatori va Python bloklari (o‘rnatish shart emas).</li>
+      <li>Uy uchun: <b>PSPP</b> (gnu.org/software/pspp) yoki <b>Jamovi</b> (jamovi.org) — ikkalasi ham bepul, Windows/macOS/Linux.</li>
+      <li>Ma’lumot: «Yoshlar va onlayn savdo» shartli so‘rovi, 16 respondent (CSV).</li>
+    </ul></div>
+  </div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Import</div><p>CSV matnni dasturga olib kirish va satr/ustunlar sonini tekshirish (16 × 7).</p></li>
+    <li><div class="st-title">O‘zgaruvchilarni belgilash</div><p>Qisqa nomlar, to‘g‘ri o‘lchov turi, <code>yosh</code> uchun yo‘q qiymat 99.</p></li>
+    <li><div class="st-title">Qayta kodlash</div><p>Yoshni «18–24», «25–34», «35+» guruhlariga ajratish.</p></li>
+    <li><div class="st-title">Tahlil</div><p>Frequencies (onlayn xarid), Descriptives (yosh), Crosstabs (hudud × onlayn xarid).</p></li>
+    <li><div class="st-title">O‘qish va talqin</div><p>Natijalar jadvalidan kerakli raqamlarni topish va 3–4 gapli dastlabki xulosa.</p></li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Import qilingan ma’lumot va to‘ldirilgan Variables oynasining ekran rasmi</li>
+    <li data-pts="1">Recode natijasi (yosh_guruh chastotalari)</li>
+    <li data-pts="1">Frequencies, Descriptives va Crosstabs chiqish jadvallari</li>
+    <li data-pts="1">Python’dagi tahlil natijalari bilan solishtirish</li>
+    <li data-pts="1">3–4 gapli dastlabki talqin (asos, raqamlar, cheklovlar)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Kiritish va import" data-sub="9.2-mavzu">
+  <h2>Sotsiologik ma’lumotlarni statistik dasturiy muhitga kiritish yoki import qilish</h2>
+  <p class="lead-p">Ma’lumotni dasturga ikki yo‘l bilan olib kirish mumkin: <b>qo‘lda kiritish</b> (qog‘oz anketalar) va <b>import</b> (Google Forms, Excel, CSV). Onlayn so‘rovlarda deyarli har doim ikkinchi yo‘l ishlatiladi.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">✍ Qo‘lda kiritish</h4><p>Avval o‘zgaruvchilar (Variables) yaratiladi, keyin Data oynasiga satrma-satr kiritiladi. Xatoni kamaytirish uchun ikki kishi alohida kiritib, natijalar solishtiriladi.</p></div>
+    <div class="card"><h4 style="margin-top:0">📥 Import</h4><p>Google Forms ▸ Javoblar ▸ Sheets ▸ File ▸ Download ▸ CSV. Dasturda: File ▸ Import Data. Ajratuvchi (vergul), birinchi qator — nomlar, kodirovka UTF-8 ekanini tekshiring.</p></div>
+  </div>
+  <div class="callout warn"><span class="ct">CSV tuzoqlari</span><p>1) Savol matni ustun nomi bo‘lib keladi — uzun va bo‘sh joyli; 2) o‘zbekcha «o‘», «g‘» harflari kodirovka noto‘g‘ri bo‘lsa «buziladi»; 3) javob ichida vergul bo‘lsa, u qo‘shtirnoqqa olinadi — oddiy «split» buni buzadi; 4) bo‘sh katak — tizim yo‘q qiymati.</p></div>
+
+  <p>Endi simulyatorda ishlang. <b>Mini-Stat</b> — PSPP va Jamovi mantig‘idagi o‘quv dasturi. Har bir bosqich pastdagi topshiriqlar ro‘yxatida avtomatik belgilanadi. Ishingiz shu brauzerda saqlanadi.</p>
+
+  <div class="card" id="a09-app">
+    <style>
+      #a09-app .a09-win{border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:var(--surface)}
+      #a09-app .a09-top{display:flex;flex-wrap:wrap;gap:4px;padding:6px;background:linear-gradient(135deg,#3E4A9E,#5B6CD6)}
+      #a09-app .a09-top button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:9px;padding:6px 11px;font:600 .84rem var(--f-body);cursor:pointer}
+      #a09-app .a09-top button.on{background:#fff;color:#3E4A9E}
+      #a09-app .a09-top button:disabled{opacity:.45;cursor:not-allowed}
+      #a09-app .a09-p{padding:12px;overflow-x:auto;min-height:120px}
+      #a09-app textarea{width:100%;min-height:170px;font:.8rem/1.45 var(--f-mono);padding:8px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg);color:var(--text);box-sizing:border-box}
+      #a09-app table{border-collapse:collapse;font:.82rem var(--f-mono);margin:6px 0 10px;min-width:60%}
+      #a09-app th,#a09-app td{border:1px solid var(--line);padding:4px 7px;text-align:left;white-space:nowrap}
+      #a09-app th{background:var(--surface-2);font-weight:600}
+      #a09-app td.n{text-align:right}
+      #a09-app td.m{color:var(--bad);font-style:italic}
+      #a09-app input[type=text],#a09-app select{font:.82rem var(--f-mono);padding:3px 6px;border:1px solid var(--line-2);border-radius:6px;background:var(--bg);color:var(--text)}
+      #a09-app input.bad{border-color:var(--bad)}
+      #a09-app .a09-cap{font:700 .9rem var(--f-body);margin:10px 0 2px}
+      #a09-app .a09-note{font-size:.84rem;color:var(--text-2);margin:2px 0 8px}
+      #a09-app .a09-warn{font-size:.85rem;color:var(--warn);margin:2px 0 8px}
+      #a09-app .a09-blk{border-bottom:1px dashed var(--line-2);padding-bottom:8px;margin-bottom:8px}
+      #a09-app .a09-msg{margin:8px 0 0;font-size:.9rem}
+      #a09-app .a09-ts{display:grid;gap:5px;margin-top:12px}
+      #a09-app .a09-ts div{padding:7px 11px;border-radius:9px;background:var(--surface-2);border-left:4px solid var(--line-2);font-size:.9rem}
+      #a09-app .a09-ts div.ok{border-left-color:var(--ok);background:rgba(5,150,105,.08)}
+      #a09-app .a09-ts div.ok:before{content:"✓ ";color:var(--ok);font-weight:800}
+      #a09-app .a09-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+    </style>
+    <h4 style="margin-top:0">📈 Mini-Stat: «Yoshlar va onlayn savdo» (16 respondent)</h4>
+    <div class="a09-win">
+      <div class="a09-top">
+        <button type="button" data-p="imp">📥 Import</button>
+        <button type="button" data-p="dv">🔢 Data</button>
+        <button type="button" data-p="vv">🏷 Variables</button>
+        <button type="button" data-p="rc">🔁 Recode</button>
+        <button type="button" data-p="an">📊 Analyze</button>
+        <button type="button" data-p="out">📄 Output</button>
+      </div>
+      <div class="a09-p"></div>
+    </div>
+    <div class="a09-msg"></div>
+    <div class="a09-ts"></div>
+    <div class="row" style="margin-top:8px"><button type="button" class="btn sm a09-reset">↺ Simulyatorni boshidan boshlash</button></div>
+  </div>
+
+  <h3>Python’da import: CSV ni o‘qish</h3>
+  <p>Statistik dastur importda nima qiladi? Faylni satrlarga, satrlarni vergul bo‘yicha kataklarga ajratadi va birinchi satrni o‘zgaruvchi nomlari sifatida oladi. Buni Python’da o‘zingiz yozing.</p>
+  <div class="w-py" data-title="1. Import tekshiruvi" data-desc="Birinchi qatorda ma’lumot satrlari soni k, ikkinchi qatorda sarlavha (vergul bilan), keyin k ta satr kiritiladi. Uch qator chiqaring: «Satrlar: k», «Ustunlar: m» va «Nomlar: nom1; nom2; …»." data-stdin="3\nid,jins,yosh\n1,Ayol,19\n2,Erkak,22\n3,Ayol,99">
+  <script type="text/plain" class="kod">
+k = int(input())
+sarlavha = input().split(",")
+satrlar = [input().split(",") for _ in range(k)]
+  </script>
+  <script type="application/json" class="testlar">[{"in":"3\nid,jins,yosh\n1,Ayol,19\n2,Erkak,22\n3,Ayol,99","out":"Satrlar: 3\nUstunlar: 3\nNomlar: id; jins; yosh"},{"in":"2\nid,jins,yosh,hudud,onlayn\n1,Ayol,19,Shahar,Ha\n2,Erkak,22,Qishloq,Yo‘q","out":"Satrlar: 2\nUstunlar: 5\nNomlar: id; jins; yosh; hudud; onlayn"},{"in":"1\nq1\n5","out":"Satrlar: 1\nUstunlar: 1\nNomlar: q1"}]</script>
+  <script type="text/plain" class="yechim">
+k = int(input())
+sarlavha = input().split(",")
+satrlar = [input().split(",") for _ in range(k)]
+print(f"Satrlar: {len(satrlar)}")
+print(f"Ustunlar: {len(sarlavha)}")
+print("Nomlar: " + "; ".join(sarlavha))
+  </script></div>
+</section>
+
+<section class="sec" data-toc="O‘zgaruvchilar va amallar" data-sub="9.3-mavzu">
+  <h2>O‘zgaruvchilarni belgilash va asosiy statistik qayta ishlash amallarini bajarish</h2>
+  <p class="lead-p">Import qilingan ma’lumot hali «xom»: nomlar uzun, ba’zi shkalalar noto‘g‘ri, 99 kodi haqiqiy yosh bo‘lib turibdi. Variables oynasida tartib o‘rnating, so‘ng Recode va Analyze bilan ishlang.</p>
+  <div class="table-wrap"><div class="cap">9.2-jadval. Bugungi ma’lumot uchun kodlash kitobi</div>
+  <table><thead><tr><th>Ustun (savol)</th><th>Tavsiya etilgan nom</th><th>O‘lchov turi</th><th>Yo‘q qiymat</th></tr></thead><tbody>
+    <tr><td>№</td><td><code>id</code></td><td>Nominal (identifikator)</td><td>—</td></tr>
+    <tr><td>Jinsingiz</td><td><code>jins</code></td><td>Nominal</td><td>—</td></tr>
+    <tr><td>Yoshingiz (to‘liq yil; aytmasangiz 99)</td><td><code>yosh</code></td><td>Scale</td><td>99</td></tr>
+    <tr><td>Yashash joyingiz</td><td><code>hudud</code></td><td>Nominal</td><td>—</td></tr>
+    <tr><td>Onlayn xarid qilasizmi?</td><td><code>onlayn</code></td><td>Nominal</td><td>—</td></tr>
+    <tr><td>Kuniga internetda necha soat?</td><td><code>soat</code></td><td>Scale</td><td>—</td></tr>
+    <tr><td>Internet sifatidan qoniqish (1–5)</td><td><code>qoniqish</code></td><td>Ordinal</td><td>bo‘sh katak</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Haqiqiy dasturda</span><p><b>PSPP:</b> pastdagi «Variable View» yorlig‘i → Name ustuniga nom, Measure ustunidan shkala, Missing ustunida «Discrete missing values: 99». <b>Jamovi:</b> ustun sarlavhasini ikki marta bosing → Setup: nom, «Measure type», «Missing values» maydoniga <code>== 99</code>.</p></div>
+
+  <h3>Python’da: yo‘q qiymat va qayta kodlash</h3>
+  <div class="w-py" data-title="2. Yo‘q qiymatni chiqarib tashlash" data-desc="Bir qatorda yoshlar (bo‘sh joy bilan) kiritiladi; 99 — «aytmadi». Ikki qator chiqaring: «N = n» (99 lardan tashqari) va «O‘rtacha = x» (2 xonagacha)." data-stdin="19 22 20 18 25 99 31 21 19 35 20 23 28 19 42 20">
+  <script type="text/plain" class="kod">
+yoshlar = [int(t) for t in input().split()]
+  </script>
+  <script type="application/json" class="testlar">[{"in":"19 22 20 18 25 99 31 21 19 35 20 23 28 19 42 20","out":"N = 15\nO‘rtacha = 24.13","nom":"16 respondent"},{"in":"20 99 99 30","out":"N = 2\nO‘rtacha = 25.00"},{"in":"18 19 20","out":"N = 3\nO‘rtacha = 19.00","nom":"99 yo‘q"}]</script>
+  <script type="text/plain" class="yechim">
+yoshlar = [int(t) for t in input().split()]
+haqiqiy = [y for y in yoshlar if y != 99]
+print(f"N = {len(haqiqiy)}")
+print(f"O‘rtacha = {sum(haqiqiy) / len(haqiqiy):.2f}")
+  </script></div>
+
+  <div class="w-py" data-title="3. Recode: yosh guruhlari" data-desc="Bir qatorda yoshlar kiritiladi. Har bir guruh sonini chiqaring: «18–24: a», «25–34: b», «35+: c», «Yo‘q (99): d». (Chiziq — uzun tire «–».) 17 va undan kichik yoshlar bo‘lmaydi deb hisoblang." data-stdin="19 22 20 18 25 99 31 21 19 35 20 23 28 19 42 20">
+  <script type="text/plain" class="kod">
+yoshlar = [int(t) for t in input().split()]
+  </script>
+  <script type="application/json" class="testlar">[{"in":"19 22 20 18 25 99 31 21 19 35 20 23 28 19 42 20","out":"18–24: 10\n25–34: 3\n35+: 2\nYo‘q (99): 1"},{"in":"24 25 34 35","out":"18–24: 1\n25–34: 2\n35+: 1\nYo‘q (99): 0","nom":"chegaraviy yoshlar"},{"in":"99 99 60","out":"18–24: 0\n25–34: 0\n35+: 1\nYo‘q (99): 2"}]</script>
+  <script type="text/plain" class="yechim">
+yoshlar = [int(t) for t in input().split()]
+a = b = c = d = 0
+for y in yoshlar:
+    if y == 99:
+        d += 1
+    elif y <= 24:
+        a += 1
+    elif y <= 34:
+        b += 1
+    else:
+        c += 1
+print(f"18–24: {a}")
+print(f"25–34: {b}")
+print(f"35+: {c}")
+print(f"Yo‘q (99): {d}")
+  </script></div>
+  <div class="callout note"><span class="ct">E’tibor bering</span><p>Recode’dagi tartib — xuddi IF zanjiridagidek: <b>avval yo‘q qiymat</b>, keyin guruhlar. Aks holda 99 «35+» guruhiga tushib qoladi. Simulyatorda buni o‘zingiz sinab ko‘ring: Missing’ni belgilamasdan Recode qiling va natijani solishtiring.</p></div>
+</section>
+
+<section class="sec" data-toc="Natijalarni o‘qish va talqin" data-sub="9.4-mavzu">
+  <h2>Olingan natijalarni jadval shaklida ko‘rish va dastlabki talqin qilish</h2>
+  <p class="lead-p">Mini-Stat’ning Output oynasidagi jadvallardan kerakli raqamlarni toping va kiriting. Bu — statistik dastur bilan ishlashdagi eng muhim ko‘nikma: <b>ko‘p raqamlar ichidan keraklisini topish</b>.</p>
+  <div class="card" id="a09-q">
+    <style>
+      #a09-q .a09-qg{display:grid;gap:8px}
+      #a09-q label{display:grid;grid-template-columns:1fr 120px;gap:10px;align-items:center;font-size:.92rem}
+      @media (max-width:640px){#a09-q label{grid-template-columns:1fr}}
+      #a09-q input{font:.95rem var(--f-mono);padding:6px 8px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg);color:var(--text)}
+      #a09-q input.ok{border-color:var(--ok);background:rgba(5,150,105,.12)}
+      #a09-q input.no{border-color:var(--bad);background:rgba(220,38,38,.10)}
+      #a09-q .a09-qr{margin-top:10px;font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">🔎 Output’ni o‘qish topshiriqlari</h4>
+    <div class="a09-qg">
+      <label>1. Frequencies (onlayn): onlayn xarid qiluvchilarning valid foizi, %<input data-k="1" inputmode="decimal"></label>
+      <label>2. Descriptives (yosh, 99 chiqarilgan): o‘rtacha yosh (2 xona)<input data-k="2" inputmode="decimal"></label>
+      <label>3. Descriptives (yosh): 99 belgilanmaganda o‘rtacha qanchaga «ko‘tarilgan» edi? (2 xona)<input data-k="3" inputmode="decimal"></label>
+      <label>4. Frequencies (qoniqish): nechta javob yo‘q (Missing)?<input data-k="4" inputmode="decimal"></label>
+      <label>5. Crosstabs (hudud × onlayn): shaharliklarning necha foizi onlayn xarid qiladi?<input data-k="5" inputmode="decimal"></label>
+      <label>6. Crosstabs: qishloqdagilarning necha foizi onlayn xarid qiladi?<input data-k="6" inputmode="decimal"></label>
+      <label>7. Crosstabs: kutilgan chastotasi 5 dan kichik kataklar soni<input data-k="7" inputmode="decimal"></label>
+    </div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn sm primary a09-qc">🧪 Tekshirish</button></div>
+    <div class="a09-qr"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a09-q'); if(!w) return;
+    var W={1:56.25,2:24.13,3:4.68,4:1,5:87.5,6:25,7:4}, T={1:0.06,2:0.011,3:0.011,4:0,5:0.06,6:0.06,7:0};
+    var H={1:'9 / 16 = 56,25% (valid foiz; bu savolda javobsizlar yo‘q).',2:'99 Missing bo‘lganda N = 15, o‘rtacha 24,13.',3:'28,81 − 24,13 = 4,68 yil.',4:'Qoniqish ustunida bitta bo‘sh katak bor.',5:'Shahar: 7 / 8.',6:'Qishloq: 2 / 8.',7:'Kutilgan chastotalar: 4,5 va 3,5 — to‘rttala katak ham 5 dan kichik.'};
+    w.querySelector('.a09-qc').onclick=function(){ var ok=0, bad=[]; w.querySelectorAll('input').forEach(function(i){ var k=i.getAttribute('data-k'), v=parseFloat(String(i.value).replace(',','.').replace('%','')); var g=!isNaN(v)&&Math.abs(v-W[k])<=T[k]+1e-9; i.className=g?'ok':'no'; if(g) ok++; else bad.push(k); });
+      w.querySelector('.a09-qr').innerHTML=ok===7?'🎉 Output’ni a’lo o‘qiysiz! Endi dastlabki talqinga o‘ting.':'To‘g‘ri: <b>'+ok+' / 7</b>. Simulyatorda tegishli tahlilni bajaring va jadvalga qarang. '+(bad.length<=2?'Maslahat: '+bad.map(function(k){return k+') '+H[k];}).join(' '):'');
+      if(window.KG&&window.KG.setScore) window.KG.setScore('a09-q',ok,7,'Output’ni o‘qish'); };
+  })();
+  </script>
+
+  <h3>Dastlabki talqin</h3>
+  <div class="callout def"><span class="ct">Namuna</span><p>«So‘rovda 16 nafar respondent ishtirok etdi (o‘rtacha yoshi 24,1; bir kishi yoshini ko‘rsatmagan). Ularning 56 foizi onlayn xarid qilishini bildirgan. Shaharda yashovchilarning 8 nafaridan 7 tasi, qishloqda yashovchilarning esa 8 nafaridan 2 tasi onlayn xarid qiladi. Farq katta ko‘rinsa-da, tanlanma juda kichik (n = 16) va barcha kataklarda kutilgan chastota 5 dan kam, shuning uchun xi-kvadrat natijasi (χ² = 6,35; p ≈ 0,012) taxminiy hisoblanadi. Xulosani tekshirish uchun kattaroq tanlanma kerak.»</p></div>
+  <div class="w-order" data-title="Talqin gaplarini tartiblang" data-desc="Dastlabki talqin quyidagi tartibda tuziladi: asos → umumiy raqam → guruhlar → test → cheklov. Gaplarni tartiblang."><script type="application/json">
+  ["So‘rovda 16 nafar respondent ishtirok etdi.","Ularning 56 foizi onlayn xarid qilishini bildirgan.","Shaharliklarning 87,5 foizi, qishloqdagilarning 25 foizi onlayn xarid qiladi.","Xi-kvadrat testi farqni ahamiyatli ko‘rsatdi (p ≈ 0,012).","Biroq tanlanma kichik va kutilgan chastotalar 5 dan kam — natija taxminiy."]
+  </script></div>
+  <div class="w-py" data-title="4. Satr foizlari" data-desc="Birinchi qatorda k, keyin k ta satr: «hudud,onlayn». Har bir hudud uchun (alifbo tartibida) «Ha» javoblari foizini chiqaring: «Qishloq: 25.0%»." data-stdin="4\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha">
+  <script type="text/plain" class="kod">
+k = int(input())
+juftlar = [input().split(",") for _ in range(k)]
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha","out":"Qishloq: 50.0%\nShahar: 100.0%"},{"in":"16\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Yo‘q\nQishloq,Ha\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Yo‘q\nShahar,Yo‘q","out":"Qishloq: 25.0%\nShahar: 87.5%","nom":"16 respondent"},{"in":"3\nMarkaz,Yo‘q\nMarkaz,Yo‘q\nChekka,Ha","out":"Chekka: 100.0%\nMarkaz: 0.0%"}]</script>
+  <script type="text/plain" class="yechim">
+k = int(input())
+juftlar = [input().split(",") for _ in range(k)]
+hududlar = sorted(set(h for h, _ in juftlar))
+for h in hududlar:
+    jami = sum(1 for x, _ in juftlar if x == h)
+    ha = sum(1 for x, j in juftlar if x == h and j == "Ha")
+    print(f"{h}: {ha / jami * 100:.1f}%")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Uzun savol matni nom bo‘lib qolgan</td><td>sintaksis va formulalarda ishlatib bo‘lmaydi, jadvallar o‘qilmaydi</td><td>qisqa nom + yorliq</td></tr>
+    <tr><td>99 Missing deb belgilanmagan</td><td>o‘rtacha yosh 24,1 o‘rniga 28,8; Recode’da 99 → «35+»</td><td>tahlildan oldin Missing</td></tr>
+    <tr><td>Baholar (1–5) Scale qoldirilgan</td><td>dastur ularni «sof son» deb, tartibli shkalaga mos bo‘lmagan tahlillarni taklif qiladi</td><td>Ordinal</td></tr>
+    <tr><td>Kesishma jadvalda ustun foizlarini solishtirish</td><td>noto‘g‘ri savolga javob</td><td>mustaqil o‘zgaruvchi (hudud) bo‘yicha satr foizlari</td></tr>
+    <tr><td>Kichik tanlanmada p-qiymatga «ko‘r-ko‘rona» ishonish</td><td>kutilgan chastotalar &lt; 5 — test noaniq</td><td>ogohlantirishni hisobotda yozing, kattaroq n</td></tr>
+    <tr><td>CSV’ni Excel’da ochib, saqlab, qayta import qilish</td><td>sanalar va kasr ajratuvchilari o‘zgarib ketishi mumkin</td><td>asl CSV’ni bevosita import qiling</td></tr>
+  </tbody></table></div>
+  <div class="w-trials" data-title="Bashorat qiling, keyin Mini-Stat’da tekshiring"><script type="application/json">
+  [{"t":"Missing’siz Recode","task":"<p>Variables’da <code>yosh</code> uchun Missing’ni bo‘sh qoldiring va Recode bajaring.</p>","predict":{"q":"«35+» guruhida nechta odam bo‘ladi?","o":["2","3","1","0"],"a":1},"result":"<b>3</b> (to‘g‘risi 2)","why":"99 «aytmadi» kodi 35 dan katta son sifatida «35+» guruhiga tushdi.","more":"Avval Missing = 99, keyin Recode — shunda 35+ da 2 kishi va 1 ta yo‘q qiymat."},
+   {"t":"Nominal o‘zgaruvchining Descriptives’i","task":"<p>Analyze ▸ Descriptives’da <code>hudud</code> ni tanlab ko‘ring.</p>","predict":{"q":"Nima bo‘ladi?","o":["O‘rtacha hudud hisoblanadi","Dastur matnli o‘zgaruvchi uchun o‘rtacha hisoblay olmasligini bildiradi","Kesishma jadval chiqadi","Dastur yopiladi"],"a":1},"result":"Ogohlantirish: o‘rtacha faqat Scale o‘zgaruvchilar uchun","why":"«Shahar»/«Qishloq» — nominal kategoriyalar, ular ustida arifmetika ma’nosiz.","more":"Nominal o‘zgaruvchi uchun Frequencies ishlating."},
+   {"t":"Kesishma jadvalni aylantirish","task":"<p>Crosstabs’da satr va ustunni almashtiring: onlayn × hudud.</p>","predict":{"q":"χ² qiymati o‘zgaradimi?","o":["Ha, ikki baravar","Yo‘q, bir xil qoladi","Ha, 0 bo‘ladi","Hisoblab bo‘lmaydi"],"a":1},"result":"χ² = 6,35 — o‘zgarmaydi","why":"Xi-kvadrat jadval yo‘nalishiga bog‘liq emas; faqat foizlar (satr/ustun) ma’nosi o‘zgaradi.","more":"Shuning uchun foizlarni qaysi yo‘nalishda hisoblaganingizni doim tekshiring."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: o‘z «Crosstabs»ingizni yozing</h3>
+    <p>Statistik dasturning kesishma jadvali va xi-kvadrat hisobini Python’da takrorlang. Birinchi qatorda k, keyin k ta satr «satr_kategoriya,ustun_kategoriya». <span class="xp">+70 XP</span></p>
+    <ul>
+      <li>Har bir satr kategoriyasi uchun (alifbo tartibida) bitta qator: <code>Qishloq: Ha 2 (25.0%), Yo‘q 6 (75.0%)</code> — ustun kategoriyalari ham alifbo tartibida, foiz — satr foizi.</li>
+      <li>Oxirgi qator: <code>Xi-kvadrat = 6.35, df = 1</code> (χ² 2 xonagacha; df = (satrlar − 1)(ustunlar − 1)).</li>
+      <li>χ² = Σ (kuzatilgan − kutilgan)² / kutilgan, kutilgan = satr jami × ustun jami / N.</li>
+    </ul>
+    <div class="w-py" data-title="Mini-Crosstabs" data-stdin="4\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha" data-rows="20">
+    <script type="text/plain" class="kod">
+k = int(input())
+juftlar = [input().split(",") for _ in range(k)]
+satrlar = sorted(set(s for s, _ in juftlar))
+ustunlar = sorted(set(u for _, u in juftlar))
+# kesishma jadval va xi-kvadratni hisoblang
+    </script>
+    <script type="application/json" class="testlar">[{"in":"16\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Yo‘q\nQishloq,Ha\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Yo‘q\nShahar,Yo‘q","out":"Qishloq: Ha 2 (25.0%), Yo‘q 6 (75.0%)\nShahar: Ha 7 (87.5%), Yo‘q 1 (12.5%)\nXi-kvadrat = 6.35, df = 1","nom":"16 respondent"},{"in":"4\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha","out":"Qishloq: Ha 1 (50.0%), Yo‘q 1 (50.0%)\nShahar: Ha 2 (100.0%), Yo‘q 0 (0.0%)\nXi-kvadrat = 1.33, df = 1"},{"in":"6\nA,x\nA,y\nB,z\nB,x\nC,y\nC,z","out":"A: x 1 (50.0%), y 1 (50.0%), z 0 (0.0%)\nB: x 1 (50.0%), y 0 (0.0%), z 1 (50.0%)\nC: x 0 (0.0%), y 1 (50.0%), z 1 (50.0%)\nXi-kvadrat = 3.00, df = 4","nom":"3 × 3 jadval"}]</script>
+    <script type="text/plain" class="yechim">
+k = int(input())
+juftlar = [input().split(",") for _ in range(k)]
+satrlar = sorted(set(s for s, _ in juftlar))
+ustunlar = sorted(set(u for _, u in juftlar))
+n = len(juftlar)
+son = {(s, u): 0 for s in satrlar for u in ustunlar}
+for s, u in juftlar:
+    son[(s, u)] += 1
+satr_jami = {s: sum(son[(s, u)] for u in ustunlar) for s in satrlar}
+ustun_jami = {u: sum(son[(s, u)] for s in satrlar) for u in ustunlar}
+for s in satrlar:
+    qism = [f"{u} {son[(s, u)]} ({son[(s, u)] / satr_jami[s] * 100:.1f}%)" for u in ustunlar]
+    print(f"{s}: " + ", ".join(qism))
+xi = 0
+for s in satrlar:
+    for u in ustunlar:
+        kut = satr_jami[s] * ustun_jami[u] / n
+        xi += (son[(s, u)] - kut) ** 2 / kut
+df = (len(satrlar) - 1) * (len(ustunlar) - 1)
+print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Google Forms natijalarini statistik dasturga olib kirishning to‘g‘ri yo‘li?","o":["Sheets’dan CSV yuklab olib, File ▸ Import Data orqali ochish","Natijalar sahifasining skrinshotini olish","Har bir javobni qo‘lda qayta yozish","Faqat diagrammalarni nusxalash"],"a":0,"e":"CSV — dasturlararo universal format."},
+   {"q":"Qaysi o‘zgaruvchi nomi to‘g‘ri?","o":["<code>q5_qoniqish</code>","<code>5-savol</code>","<code>Internet sifati</code>","<code>qoniqish(1-5)</code>"],"a":0,"e":"Harf bilan boshlanadi, bo‘sh joy va maxsus belgilarsiz."},
+   {"q":"16 respondentdan biri yoshini 99 deb ko‘rsatgan (aytmagan). Missing belgilangach Descriptives’da N nechaga teng?","o":["15","16","99","1"],"a":0,"e":"Yo‘q qiymat tahlildan chiqariladi."},
+   {"q":"Kesishma jadvalda kutilgan chastota qanday hisoblanadi?","o":["satr jami × ustun jami / N","kuzatilgan / N","satr jami + ustun jami","N / kataklar soni"],"a":0,"e":"Bog‘liqlik bo‘lmagandagi kutilgan son."},
+   {"q":"Barcha kataklarda kutilgan chastota 5 dan kichik. To‘g‘ri yo‘l?","o":["Natijani taxminiy deb ko‘rsatish, kattaroq tanlanma yoki Fisher testi","p &lt; 0,05 bo‘lgani uchun xulosani qat’iy deb yozish","Jadvalni o‘chirish","Kutilgan chastotalarni qo‘lda 5 ga o‘zgartirish"],"a":0,"e":"Xi-kvadratning qo‘llanish sharti buzilgan — ehtiyotkorlik kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Ma’lumotni statistik dasturga olib kirishning qanday usullari bor?</summary><p>Qo‘lda kiritish (Data View) va import (CSV, XLSX, SAV fayllar). Onlayn so‘rovlar natijasi odatda CSV orqali import qilinadi.</p></details>
+    <details class="qa"><summary>CSV import qilishda nimalarga e’tibor berish kerak?</summary><p>Ajratuvchi, birinchi qator nomlar ekani, kodirovka (UTF-8), javob ichidagi vergullar, bo‘sh kataklar.</p></details>
+    <details class="qa"><summary>O‘zgaruvchi nomi va yorlig‘ining farqi?</summary><p>Nom — qisqa identifikator (<code>yosh</code>), yorliq — to‘liq savol matni (chiqish jadvallarida ko‘rinadi).</p></details>
+    <details class="qa"><summary>Import paytida dastur shkalalarni qanday aniqlaydi va nima uchun ularni tekshirish kerak?</summary><p>Ko‘pincha sonli ustunlarni Scale, matnlilarni Nominal deb oladi. Identifikator va baholar (1–5) noto‘g‘ri belgilanishi mumkin — qo‘lda to‘g‘rilanadi.</p></details>
+    <details class="qa"><summary>Yo‘q qiymat (99) belgilanmasa qanday xatolar yuzaga keladi?</summary><p>O‘rtacha va SD buziladi, Recode’da noto‘g‘ri guruhga tushadi, chastota jadvalida «99 yosh» paydo bo‘ladi.</p></details>
+    <details class="qa"><summary>Recode qanday bajariladi va natija qayerga yoziladi?</summary><p>Qiymat oraliqlari yangi kodlarga moslanadi (18–24 → 1 …); natija yangi o‘zgaruvchiga (INTO) yoziladi, asl o‘zgaruvchi saqlanadi.</p></details>
+    <details class="qa"><summary>Frequencies, Descriptives va Crosstabs qaysi o‘zgaruvchilar uchun ishlatiladi?</summary><p>Frequencies — kategorial (va kam qiymatli) o‘zgaruvchilar; Descriptives — Scale; Crosstabs — ikki kategorial o‘zgaruvchi bog‘liqligi.</p></details>
+    <details class="qa"><summary>Kichik tanlanmada kesishma jadval natijalarini talqin qilishda nimani hisobga olasiz?</summary><p>Kutilgan chastotalar 5 dan kichikligi, foizlarning beqarorligi; natija dastlabki/taxminiy deb ko‘rsatiladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Raqamli ma’lumotlarni qayta ishlash, Big Data va hisoblash sotsiologiyasi»</b> (12 soat). Bugungi ish — shu mavzuning amaliy yadrosi: import, tozalash, kodlash, tahlil. Big Data loyihalarida ham aynan shu bosqichlar bor, faqat ular dastur kodi bilan avtomatlashtiriladi.</p>
+  <ol class="num-list">
+    <li>PSPP yoki Jamovi’ni o‘rnating. Bugungi 16 respondentli CSV’ni (simulyatordagi Import oynasidan nusxa oling, <code>onlayn.csv</code> nomi bilan UTF-8 da saqlang) import qiling va simulyatordagi barcha bosqichlarni haqiqiy dasturda takrorlang.</li>
+    <li>Variantingiz bo‘yicha kamida 20 javobli kichik Google Forms so‘rovi o‘tkazing, CSV’ni import qiling, o‘zgaruvchilarni belgilang.</li>
+    <li>Frequencies, Descriptives, bitta Recode va bitta Crosstabs bajaring; Output’ni saqlang.</li>
+    <li>3–4 gapli dastlabki talqin yozing va kichik tanlanma cheklovlarini ko‘rsating.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Jins × kitob o‘qish (ha/yo‘q); miqdoriy: oyiga kitoblar soni; Recode: 0, 1–2, 3+.","Hudud × sport bilan shug‘ullanish; miqdoriy: haftalik soat; Recode: 0–2, 3–5, 6+.","Kurs × ishlash (ha/yo‘q); miqdoriy: haftalik ish soati; Recode: 0, 1–20, 21+.","Yashash joyi (TTJ/ijara/uy) × xarajatdan qoniqish; miqdoriy: oylik xarajat; Recode: 3 guruh.","Jins × asosiy yangilik manbai; miqdoriy: kunlik daqiqa; Recode: 0–30, 31–60, 61+.","Hudud × my.gov.uz’dan foydalanish; miqdoriy: yil davomidagi murojaatlar soni; Recode: 0, 1–3, 4+.","Jins × volontyorlik; miqdoriy: tadbirlar soni; Recode: 0, 1–2, 3+.","Yosh guruhi × afzal ijtimoiy tarmoq; miqdoriy: kunlik soat; Recode yoshdan.","Kurs × uyqu yetarliligi; miqdoriy: uyqu soati; Recode: &lt;6, 6–8, &gt;8.","Hudud × chet tili o‘rganish; miqdoriy: haftalik soat; Recode: 0, 1–4, 5+.","Jins × onlayn xarid chastotasi; miqdoriy: oylik summa; Recode: 3 guruh.","Kurs × kutubxonadan foydalanish; miqdoriy: oyiga tashriflar; Recode: 0, 1–3, 4+."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Dastur o‘rnatilgan, CSV to‘g‘ri import qilingan</td><td>1</td></tr>
+    <tr><td>Variables: nomlar, shkalalar, Missing to‘g‘ri</td><td>1</td></tr>
+    <tr><td>Recode, Frequencies, Descriptives, Crosstabs bajarilgan</td><td>2</td></tr>
+    <tr><td>Talqin: raqamlar to‘g‘ri o‘qilgan, cheklovlar ko‘rsatilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Import</b>Google Forms → CSV → File ▸ Import; satr/ustun sonini tekshiring.</div>
+    <div><b>Nom + yorliq</b>Qisqa nom tahlil uchun, savol matni — yorliqda.</div>
+    <div><b>Shkalalar</b>Avtomatik aniqlashga ishonmang: id — Nominal, 1–5 baho — Ordinal.</div>
+    <div><b>Missing</b>99 belgilanmasa, o‘rtacha ham, Recode ham buziladi.</div>
+    <div><b>Recode</b>Avval yo‘q qiymat, keyin guruhlar; natija yangi o‘zgaruvchida.</div>
+    <div><b>Uch tahlil</b>Frequencies — kategoriyalar, Descriptives — sonlar, Crosstabs — bog‘liqlik.</div>
+    <div><b>Talqin</b>Raqamlarni Output’dan aniq oling, kichik n va kutilgan chastotalar haqida ogohlantiring.</div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var w=document.getElementById('a09-app'); if(!w) return;
+  var CSV='№,Jinsingiz,Yoshingiz (to‘liq yil; aytmasangiz 99),Yashash joyingiz,Onlayn xarid qilasizmi?,Kuniga internetda necha soat?,Internet sifatidan qoniqish (1–5)\n'+
+   '1,Ayol,19,Shahar,Ha,5,4\n2,Erkak,22,Qishloq,Yo‘q,3,2\n3,Ayol,20,Shahar,Ha,6,4\n4,Ayol,18,Qishloq,Ha,4,3\n5,Erkak,25,Shahar,Ha,7,5\n6,Ayol,99,Qishloq,Yo‘q,2,2\n7,Erkak,31,Shahar,Ha,4,4\n8,Ayol,21,Qishloq,Yo‘q,3,\n'+
+   '9,Erkak,19,Shahar,Ha,5,3\n10,Ayol,35,Qishloq,Yo‘q,1,1\n11,Erkak,20,Qishloq,Ha,4,3\n12,Ayol,23,Shahar,Ha,6,5\n13,Erkak,28,Qishloq,Yo‘q,2,2\n14,Ayol,19,Shahar,Ha,5,4\n15,Erkak,42,Qishloq,Yo‘q,2,3\n16,Ayol,20,Shahar,Yo‘q,3,4';
+  var OKM=['Nominal','Nominal','Scale','Nominal','Nominal','Scale','Ordinal'];
+  var KEY='rt26:A09:a09-app', S={vars:[],rows:[],did:{}}, panel='imp', outs=[];
+  try{var sv=JSON.parse(localStorage.getItem(KEY)||'null'); if(sv&&sv.vars) S=sv;}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var P=w.querySelector('.a09-p'), msg=w.querySelector('.a09-msg');
+  function say(t){msg.innerHTML=t||'';}
+  function missSet(v){return String(v.miss||'').split(/[,;\s]+/).filter(function(x){return x!=='';});}
+  function isMiss(v,x){return x===null||x===''||missSet(v).indexOf(String(x))>=0;}
+  function col(i){return S.rows.map(function(r){return r[i];});}
+  function f2(x){return (Math.round(x*100)/100).toFixed(2);}
+  function f1(x){return (Math.round(x*10)/10).toFixed(1);}
+  function gln(x){var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5],y=x,t=x+5.5;t-=(x+0.5)*Math.log(t);var s=1.000000000190015;for(var j=0;j<6;j++)s+=c[j]/++y;return -t+Math.log(2.5066282746310005*s/x);}
+  function gammq(a,x){if(x<=0)return 1;var i;if(x<a+1){var ap=a,sum=1/a,del=sum;for(i=0;i<300;i++){ap++;del*=x/ap;sum+=del;if(Math.abs(del)<Math.abs(sum)*1e-12)break;}return 1-sum*Math.exp(-x+a*Math.log(x)-gln(a));}
+    var b=x+1-a,c=1e300,d=1/b,h=d;for(i=1;i<300;i++){var an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;var dl=d*c;h*=dl;if(Math.abs(dl-1)<1e-12)break;}return Math.exp(-x+a*Math.log(x)-gln(a))*h;}
+  function cats(i){var v=S.vars[i],u=[];col(i).forEach(function(x){if(!isMiss(v,x)&&u.indexOf(x)<0)u.push(x);});return u.sort(function(a,b){return (typeof a==='number'&&typeof b==='number')?a-b:String(a).localeCompare(String(b));});}
+  function nameOk(n){return /^[A-Za-z][A-Za-z0-9_]{0,15}$/.test(n);}
+  /* ---- tasks ---- */
+  var T=[
+    ['Import: 16 satr va 7 ustun olib kirildi',function(){return S.rows.length===16&&S.vars.length>=7;}],
+    ['Variables: barcha 7 ta asl ustunga qisqa, to‘g‘ri va takrorlanmas nom berildi',function(){if(S.vars.length<7)return false;var seen={};for(var i=0;i<7;i++){var n=S.vars[i].name;if(!nameOk(n)||seen[n.toLowerCase()])return false;seen[n.toLowerCase()]=1;}return true;}],
+    ['Variables: o‘lchov turlari kodlash kitobiga mos (id va qoniqish e’tibor bilan!)',function(){if(S.vars.length<7)return false;for(var i=0;i<7;i++)if(S.vars[i].meas!==OKM[i])return false;return true;}],
+    ['Variables: yosh uchun yo‘q qiymat 99 belgilandi',function(){return S.vars.length>=7&&missSet(S.vars[2]).indexOf('99')>=0;}],
+    ['Recode: yoshdan «18–24 / 25–34 / 35+» guruhlari to‘g‘ri yaratildi (35+ da 2 kishi)',function(){return !!S.did.rc;}],
+    ['Analyze: onlayn xarid o‘zgaruvchisi bo‘yicha Frequencies',function(){return !!S.did.fr;}],
+    ['Analyze: yosh bo‘yicha Descriptives (N = 15)',function(){return !!S.did.de;}],
+    ['Analyze: hudud × onlayn xarid Crosstabs',function(){return !!S.did.ct;}]
+  ];
+  var lastN=-1;
+  function tasks(){var h='',n=0;T.forEach(function(t){var ok=false;try{ok=t[1]();}catch(e){}if(ok)n++;h+='<div class="'+(ok?'ok':'')+'">'+t[0]+'</div>';});
+    w.querySelector('.a09-ts').innerHTML='<b>Topshiriqlar: '+n+' / '+T.length+'</b>'+h;
+    if(n!==lastN){lastN=n;if(window.KG&&window.KG.setScore&&n>0)window.KG.setScore('a09-app',n,T.length,'Mini-Stat topshiriqlari');}}
+  /* ---- panels ---- */
+  function show(p){panel=p;w.querySelectorAll('.a09-top button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-p')===p);});draw();}
+  function need(){if(!S.rows.length){P.innerHTML='<p class="a09-note">Avval 📥 Import oynasida ma’lumotni olib kiring.</p>';return true;}return false;}
+  function draw(){
+    var h='';
+    if(panel==='imp'){
+      h='<p class="a09-note">Google Forms’dan yuklab olingan CSV matni (o‘zgartirmang yoki o‘z ma’lumotingizni qo‘ying). «Import» ni bosing.</p><textarea class="a09-csv" spellcheck="false" aria-label="CSV matni">'+esc(CSV)+'</textarea><div class="a09-row"><button type="button" class="btn sm primary a09-do">📥 Import</button><span class="a09-note">Ajratuvchi: vergul · Birinchi qator: nomlar · Kodirovka: UTF-8</span></div>';
+      P.innerHTML=h;
+      P.querySelector('.a09-do').onclick=function(){
+        var lines=P.querySelector('.a09-csv').value.replace(/\r/g,'').split('\n').filter(function(l){return l.trim()!=='';});
+        if(lines.length<2){say('CSV bo‘sh yoki faqat sarlavhadan iborat.');return;}
+        var head=lines[0].split(','), rows=lines.slice(1).map(function(l){var a=l.split(',');while(a.length<head.length)a.push('');return a.slice(0,head.length).map(function(x){x=x.trim();return x===''?null:(isNaN(x)?x:parseFloat(x));});});
+        S.vars=head.map(function(t,i){var num=rows.every(function(r){return r[i]===null||typeof r[i]==='number';});return {lab:t.trim(),name:t.trim(),meas:num?'Scale':'Nominal',miss:''};});
+        S.rows=rows; S.did={}; save(); outs=[];
+        say('✅ Import tugadi: <b>'+rows.length+'</b> satr, <b>'+head.length+'</b> ustun. Dastur sonli ustunlarni avtomatik «Scale», matnlilarni «Nominal» deb belgiladi — 🏷 Variables oynasida tekshiring.');
+        tasks(); show('dv');
+      };
+      return;
+    }
+    if(need())return;
+    if(panel==='dv'){
+      h='<table><thead><tr><th></th>'+S.vars.map(function(v){return '<th title="'+esc(v.lab)+'">'+esc(v.name.length>18?v.name.slice(0,17)+'…':v.name)+'</th>';}).join('')+'</tr></thead><tbody>';
+      S.rows.forEach(function(r,j){h+='<tr><th>'+(j+1)+'</th>'+r.map(function(x,i){var m=isMiss(S.vars[i],x);return '<td class="'+(typeof x==='number'?'n ':'')+(m?'m':'')+'">'+(x===null?'':esc(x))+'</td>';}).join('')+'</tr>';});
+      P.innerHTML=h+'</tbody></table><p class="a09-note">Qizil kursiv — yo‘q qiymat deb belgilangan kataklar.</p>';
+      return;
+    }
+    if(panel==='vv'){
+      h='<table><thead><tr><th>#</th><th>Name</th><th>Label (savol)</th><th>Measure</th><th>Missing</th><th>Qiymatlar</th></tr></thead><tbody>';
+      S.vars.forEach(function(v,i){var u=cats(i);h+='<tr><td>'+(i+1)+'</td><td><input type="text" data-i="'+i+'" data-f="name" value="'+esc(v.name)+'" size="14" class="'+(nameOk(v.name)?'':'bad')+'" aria-label="nom"></td><td style="white-space:normal;max-width:240px">'+esc(v.lab)+'</td><td><select data-i="'+i+'" data-f="meas" aria-label="shkala">'+['Nominal','Ordinal','Scale'].map(function(o){return '<option'+(v.meas===o?' selected':'')+'>'+o+'</option>';}).join('')+'</select></td><td><input type="text" data-i="'+i+'" data-f="miss" value="'+esc(v.miss||'')+'" size="6" placeholder="None" aria-label="yo‘q qiymat"></td><td style="white-space:normal;max-width:200px">'+esc(u.slice(0,6).join(', ')+(u.length>6?' …':''))+'</td></tr>';});
+      P.innerHTML=h+'</tbody></table><p class="a09-note">Nom: harf bilan boshlanadi, faqat lotin harflari, raqam va _ (bo‘sh joysiz, ≤ 16 belgi). Bir nechta yo‘q qiymat: «98, 99».</p>';
+      P.querySelectorAll('input,select').forEach(function(el){el.addEventListener('change',function(){var i=+el.getAttribute('data-i'),f=el.getAttribute('data-f');S.vars[i][f]=el.value.trim();if(f==='name'){el.className=nameOk(S.vars[i].name)?'':'bad';if(!nameOk(S.vars[i].name))say('⚠ «'+esc(S.vars[i].name)+'» — yaroqsiz nom.');else say('');}save();tasks();});});
+      return;
+    }
+    if(panel==='rc'){
+      var sc=S.vars.map(function(v,i){return [v,i];}).filter(function(p){return p[0].meas==='Scale';});
+      h='<p class="a09-note">Transform ▸ Recode into Different Variables. Qoidalar: 18–24 → «18–24», 25–34 → «25–34», 35 va undan katta → «35+». Yo‘q qiymatlar → yo‘q qiymat.</p><div class="a09-row">Manba: <select class="a09-src">'+sc.map(function(p){return '<option value="'+p[1]+'">'+esc(p[0].name)+'</option>';}).join('')+'</select> → Yangi o‘zgaruvchi: <input type="text" class="a09-nn" value="yosh_guruh" size="12"><button type="button" class="btn sm primary a09-rc">▶ Bajarish</button></div>';
+      P.innerHTML=h;
+      if(P.querySelector('.a09-src option[value="2"]')) P.querySelector('.a09-src').value='2';
+      P.querySelector('.a09-rc').onclick=function(){
+        var src=+P.querySelector('.a09-src').value, nn=P.querySelector('.a09-nn').value.trim(), v=S.vars[src];
+        if(!nameOk(nn)){say('Yangi o‘zgaruvchi nomi yaroqsiz.');return;}
+        var j=-1;S.vars.forEach(function(x,i){if(i>=7&&x.name.toLowerCase()===nn.toLowerCase())j=i;});
+        var vals=S.rows.map(function(r){var x=r[src];if(isMiss(v,x))return null;return x<=24?'18–24':(x<=34?'25–34':'35+');});
+        if(j<0){j=S.vars.length;S.vars.push({lab:v.lab+' (guruhlar)',name:nn,meas:'Ordinal',miss:''});S.rows.forEach(function(r){r.push(null);});}
+        S.rows.forEach(function(r,k){r[j]=vals[k];});
+        var c={'18–24':0,'25–34':0,'35+':0,'yo‘q':0};vals.forEach(function(x){c[x===null?'yo‘q':x]++;});
+        var good=(src===2&&c['35+']===2&&c['18–24']===10&&c['25–34']===3);
+        if(good)S.did.rc=1; save(); tasks();
+        say((good?'✅ ':'⚠ ')+'Recode tayyor: 18–24 — <b>'+c['18–24']+'</b>, 25–34 — <b>'+c['25–34']+'</b>, 35+ — <b>'+c['35+']+'</b>, yo‘q — <b>'+c['yo‘q']+'</b>.'+(src===2&&c['35+']===3?' 35+ guruhida 3 kishi — 99 «aytmadi» kodi ham shu yerga tushdi! Avval Variables’da Missing = 99 qiling.':''));
+      };
+      return;
+    }
+    if(panel==='an'){
+      var opts=S.vars.map(function(v,i){return '<option value="'+i+'">'+esc(v.name)+' ('+v.meas+')</option>';}).join('');
+      h='<div class="a09-row"><b>Frequencies:</b> <select class="a09-fv">'+opts+'</select><button type="button" class="btn sm primary a09-fr">▶</button></div>'+
+        '<div class="a09-row"><b>Descriptives:</b> <select class="a09-dv">'+opts+'</select><button type="button" class="btn sm primary a09-de">▶</button></div>'+
+        '<div class="a09-row"><b>Crosstabs:</b> satr <select class="a09-cr">'+opts+'</select> × ustun <select class="a09-cc">'+opts+'</select><button type="button" class="btn sm primary a09-ct">▶</button></div>'+
+        '<p class="a09-note">Natijalar 📄 Output oynasiga yoziladi.</p>';
+      P.innerHTML=h;
+      P.querySelector('.a09-cr').value='3'; P.querySelector('.a09-cc').value='4'; P.querySelector('.a09-fv').value='4'; P.querySelector('.a09-dv').value='2';
+      P.querySelector('.a09-fr').onclick=function(){freq(+P.querySelector('.a09-fv').value);};
+      P.querySelector('.a09-de').onclick=function(){desc(+P.querySelector('.a09-dv').value);};
+      P.querySelector('.a09-ct').onclick=function(){cross(+P.querySelector('.a09-cr').value,+P.querySelector('.a09-cc').value);};
+      return;
+    }
+    if(panel==='out'){
+      P.innerHTML=outs.length?outs.join(''):'<p class="a09-note">Output bo‘sh. 📊 Analyze oynasida tahlil bajaring.</p>';
+      return;
+    }
+  }
+  function emit(html){outs.unshift('<div class="a09-blk">'+html+'</div>');save();tasks();show('out');}
+  function freq(i){
+    var v=S.vars[i], xs=col(i), N=xs.length, miss=xs.filter(function(x){return isMiss(v,x);}).length, V=N-miss, u=cats(i), cum=0;
+    var h='<div class="a09-cap">Frequencies: '+esc(v.name)+'</div><div class="a09-note">'+esc(v.lab)+'</div><table><thead><tr><th></th><th>Frequency</th><th>Percent</th><th>Valid Percent</th><th>Cumulative Percent</th></tr></thead><tbody>';
+    u.forEach(function(c){var f=xs.filter(function(x){return x===c;}).length, vp=f/V*100; cum+=vp; h+='<tr><td>'+esc(c)+'</td><td class="n">'+f+'</td><td class="n">'+f1(f/N*100)+'</td><td class="n">'+f1(vp)+'</td><td class="n">'+(v.meas==='Nominal'?'':f1(cum))+'</td></tr>';});
+    h+='<tr><td><b>Total (valid)</b></td><td class="n">'+V+'</td><td class="n">'+f1(V/N*100)+'</td><td class="n">100.0</td><td></td></tr><tr><td class="m">Missing</td><td class="n">'+miss+'</td><td class="n">'+f1(miss/N*100)+'</td><td></td><td></td></tr><tr><td><b>Total</b></td><td class="n">'+N+'</td><td class="n">100.0</td><td></td><td></td></tr></tbody></table>';
+    if(v.meas==='Scale'&&u.length>8) h+='<div class="a09-warn">⚠ Scale o‘zgaruvchida noyob qiymatlar ko‘p — Descriptives yoki Recode qulayroq.</div>';
+    if(v.meas==='Nominal') h+='<div class="a09-note">Nominal o‘zgaruvchi — kumulyativ foiz ko‘rsatilmadi.</div>';
+    if(i===4) S.did.fr=1;
+    emit(h);
+  }
+  function desc(i){
+    var v=S.vars[i], xs=col(i), N=xs.length;
+    if(v.meas!=='Scale'||xs.some(function(x){return x!==null&&!isMiss(v,x)&&typeof x!=='number';})){emit('<div class="a09-cap">Descriptives: '+esc(v.name)+'</div><div class="a09-warn">⚠ '+esc(v.name)+' — '+v.meas+(xs.some(function(x){return typeof x==='string';})?', matnli':'')+' o‘zgaruvchi. O‘rtacha va SD faqat Scale (miqdoriy) o‘zgaruvchilar uchun ma’noli. Kategoriyalar uchun Frequencies ishlating.</div>');return;}
+    var a=xs.filter(function(x){return !isMiss(v,x);}), n=a.length, s=0; a.forEach(function(x){s+=x;}); var mu=s/n, q=0; a.forEach(function(x){q+=(x-mu)*(x-mu);}); var b=a.slice().sort(function(p,r){return p-r;}), me=n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2;
+    var h='<div class="a09-cap">Descriptives: '+esc(v.name)+'</div><div class="a09-note">'+esc(v.lab)+'</div><table><thead><tr><th>N (valid)</th><th>Missing</th><th>Mean</th><th>Median</th><th>Std. Deviation</th><th>Minimum</th><th>Maximum</th></tr></thead><tbody><tr><td class="n">'+n+'</td><td class="n">'+(N-n)+'</td><td class="n">'+f2(mu)+'</td><td class="n">'+f2(me)+'</td><td class="n">'+f2(Math.sqrt(q/(n-1)))+'</td><td class="n">'+b[0]+'</td><td class="n">'+b[n-1]+'</td></tr></tbody></table>';
+    if(i===2&&n===16) h+='<div class="a09-warn">⚠ Maximum = 99! «Aytmadi» kodi yosh sifatida hisoblandi. Variables’da Missing = 99 qiling.</div>';
+    if(i===2&&n===15) S.did.de=1;
+    emit(h);
+  }
+  function cross(r,c){
+    if(r===c){say('Satr va ustun uchun turli o‘zgaruvchi tanlang.');return;}
+    var vr=S.vars[r], vc=S.vars[c], R=cats(r), C=cats(c);
+    if(vr.meas==='Scale'||vc.meas==='Scale'){emit('<div class="a09-cap">Crosstabs</div><div class="a09-warn">⚠ Kesishma jadval kategorial (Nominal/Ordinal) o‘zgaruvchilar uchun. Scale o‘zgaruvchini avval Recode qiling.</div>');return;}
+    var O=R.map(function(){return C.map(function(){return 0;});}), N=0;
+    S.rows.forEach(function(row){var a=row[r],b=row[c];if(isMiss(vr,a)||isMiss(vc,b))return;O[R.indexOf(a)][C.indexOf(b)]++;N++;});
+    var rt=O.map(function(x){return x.reduce(function(p,q){return p+q;},0);}), ctot=C.map(function(_,j){return O.reduce(function(p,x){return p+x[j];},0);});
+    var h='<div class="a09-cap">'+esc(vr.name)+' * '+esc(vc.name)+' Crosstabulation</div><table><thead><tr><th></th><th></th>'+C.map(function(x){return '<th>'+esc(x)+'</th>';}).join('')+'<th>Total</th></tr></thead><tbody>';
+    R.forEach(function(x,i){h+='<tr><td rowspan="2">'+esc(x)+'</td><td>Count</td>'+O[i].map(function(k){return '<td class="n">'+k+'</td>';}).join('')+'<td class="n">'+rt[i]+'</td></tr><tr><td>% within '+esc(vr.name)+'</td>'+O[i].map(function(k){return '<td class="n">'+f1(rt[i]?k/rt[i]*100:0)+'%</td>';}).join('')+'<td class="n">100.0%</td></tr>';});
+    h+='<tr><td>Total</td><td>Count</td>'+ctot.map(function(k){return '<td class="n">'+k+'</td>';}).join('')+'<td class="n">'+N+'</td></tr></tbody></table>';
+    var x2=0, low=0;
+    R.forEach(function(_,i){C.forEach(function(_,j){var e=rt[i]*ctot[j]/N; if(e<5) low++; if(e>0) x2+=(O[i][j]-e)*(O[i][j]-e)/e;});});
+    var df=(R.length-1)*(C.length-1), p=df>0?gammq(df/2,x2/2):1;
+    h+='<div class="a09-cap">Chi-Square Tests</div><table><thead><tr><th></th><th>Value</th><th>df</th><th>Asymp. Sig. (2-sided)</th></tr></thead><tbody><tr><td>Pearson Chi-Square</td><td class="n">'+f2(x2)+'</td><td class="n">'+df+'</td><td class="n">'+(p<0.001?'&lt;.001':p.toFixed(3).replace(/^0/,''))+'</td></tr><tr><td>N of Valid Cases</td><td class="n">'+N+'</td><td></td><td></td></tr></tbody></table>';
+    h+='<div class="a09-note">'+low+' cells ('+f1(low/(R.length*C.length)*100)+'%) have expected count less than 5.</div>';
+    if(low>0) h+='<div class="a09-warn">⚠ Kutilgan chastotasi 5 dan kichik kataklar bor — xi-kvadrat natijasi taxminiy. Kattaroq tanlanma yoki Fisher aniq testi kerak.</div>';
+    if((r===3&&c===4)||(r===4&&c===3)) S.did.ct=1;
+    emit(h);
+  }
+  w.querySelectorAll('.a09-top button').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-p'));});});
+  w.querySelector('.a09-reset').onclick=function(){if(!confirm('Simulyatordagi barcha ishingiz o‘chiriladi. Davom etasizmi?'))return;S={vars:[],rows:[],did:{}};outs=[];save();say('');tasks();show('imp');};
+  tasks(); show(S.rows.length?'vv':'imp');
+})();
+</script>

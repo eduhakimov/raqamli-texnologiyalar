@@ -1,0 +1,436 @@
+<!--meta
+{
+  "lead": "Anketa tarqatildi, 300 ta javob keldi. Endi ular bilan nima qilasiz? Word jadvalida sanaysizmi? Sotsiologning asosiy «ish stoli» — <b>elektron jadval</b>. Bu darsda Microsoft Excel qanday tuzilganini, respondentlar javoblarini qanday qilib tahlilga tayyor jadvalga aylantirishni va Excel’ning ma’lumotlarni boshqarish vositalarini o‘rganasiz. Formulalar esa — keyingi darsda.",
+  "goals": [
+    "ishchi kitob, ishchi varaq, katak, katak manzili va diapazon tushunchalarini farqlay olasiz",
+    "Excel ma’lumot turlarini (son, matn, sana) taniy olasiz va kiritishdagi tipik tuzoqlardan qochasiz",
+    "sotsiologik ma’lumotlarni «bitta satr — bitta respondent, bitta ustun — bitta o‘zgaruvchi» tamoyili asosida tashkil eta olasiz",
+    "kodlash, yo‘qolgan qiymatlar va kodlash daftari tushunchalarini qo‘llay olasiz",
+    "jadvalni formatlash (son formatlari, aqlli jadval, muzlatish, shartli formatlash) va dastlabki tozalash usullarini qo‘llay olasiz",
+    "ma’lumotlarni tekshirish (Data Validation), dublikatlarni o‘chirish va holat qatori ko‘rsatkichlaridan foydalana olasiz"
+  ],
+  "z": "Bitta satr — bitta inson",
+  "pyto": "Excel’da eng qimmat xato — formulada emas, <b>jadval tuzilmasida</b>. Noto‘g‘ri tuzilgan jadvalni hech qanday formula qutqarmaydi. Shuning uchun bugun formulalarsiz, «arxitektura» bilan shug‘ullanamiz."
+}
+-->
+<div class="hook"><b class="q">«Andijon», «andijon», «Andijon sh.», «Andijan» — nechta shahar?</b><p>Excel uchun — to‘rtta! Respondentlar o‘z hududini erkin yozgan anketada bitta shahar o‘nlab ko‘rinishda uchraydi. Yosh ustunida «18 yosh», «o‘n sakkiz», «18,5» aralash; jins ustunida «E», «erkak», «M»… Bunday jadvalda «Andijonlik talabalarning o‘rtacha yoshi» degan oddiy savolga ham javob berib bo‘lmaydi. Elektron jadval kuchli vosita, lekin faqat ma’lumot <b>to‘g‘ri kiritilgan va tartiblangan</b> bo‘lsa.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Atamalar yonida Excel’ning inglizcha va ruscha interfeys nomlari berilgan.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Ishchi kitob (Workbook / Книга)","d":"Bitta Excel fayli (.xlsx). Bir nechta ishchi varaqdan iborat bo‘lishi mumkin."},
+   {"t":"Ishchi varaq (Worksheet / Лист)","d":"Kitob ichidagi bitta jadval sahifasi. Pastdagi yorliqlar orqali almashtiriladi: «Xom_ma’lumot», «Kodlar», «Tahlil»."},
+   {"t":"Katak (Cell / Ячейка)","d":"Ustun va satr kesishmasi. Ma’lumotning eng kichik «uyasi»: bitta katakda — bitta qiymat."},
+   {"t":"Katak manzili (Address)","d":"Ustun harfi + satr raqami: C7 — C ustun, 7-satr. Nom maydonida ko‘rinadi."},
+   {"t":"Diapazon (Range / Диапазон)","d":"Kataklar to‘plami: A2:F301 — A2 dan F301 gacha to‘rtburchak soha."},
+   {"t":"Formula satri (Formula bar)","d":"Tanlangan katakning haqiqiy tarkibi ko‘rinadigan va tahrirlanadigan qator. Katakda ko‘rinish boshqa, ichida qiymat boshqa bo‘lishi mumkin!"},
+   {"t":"O‘zgaruvchi (variable)","d":"Sotsiologik ma’noda: respondentlar bo‘yicha o‘zgaradigan belgi (jins, yosh, hudud, javob). Jadvalda — bitta ustun."},
+   {"t":"Kodlash (coding)","d":"Javob variantlarini raqamlar bilan ifodalash: 1 — «Erkak», 2 — «Ayol». Raqamlarni sanash va tahlil qilish oson."},
+   {"t":"Ma’lumotlarni tekshirish (Data Validation)","d":"Katakka faqat ruxsat etilgan qiymat (masalan, 1–4 kurs) kiritilishini ta’minlovchi Excel vositasi."},
+   {"t":"Aqlli jadval (Format as Table, Ctrl+T)","d":"Diapazonni nomlangan jadvalga aylantirish: avtomatik filtr, chiziqli bezak, yangi satrlarga formatning o‘zi tarqalishi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Elektron jadval tuzilishi" data-sub="6.1-mavzu">
+  <h2>Elektron jadvallarning tuzilishi, ishchi varaqlar va ma’lumotlarni kiritish tamoyillari</h2>
+  <p class="lead-p">Elektron jadval — kataklar to‘ri. Har bir katakning o‘z «manzili» bor, xuddi Andijon metrosi bo‘lmasa ham, shaxmat taxtasidagi «e4» kabi. Microsoft Excel, Google Sheets, LibreOffice Calc — hammasi shu tamoyil asosida ishlaydi.</p>
+
+  <h3>Excel oynasi</h3>
+  <div class="w-hotspot" data-title="6.1-rasm. Microsoft Excel oynasi" data-desc="Raqamli nuqtalarni bosing — elementning vazifasi pastda chiqadi.">
+    <svg viewBox="0 0 1000 540" role="img" aria-label="Microsoft Excel oynasi maketi">
+      <rect width="1000" height="540" fill="#F3F2F1"/>
+      <rect width="1000" height="34" fill="#107C41"/>
+      <g font-family="Segoe UI,sans-serif" font-size="13" fill="#fff"><text x="14" y="22">💾 ↶ ↷</text><text x="380" y="22">2026-11-03_RaqamliKutubxona_javoblar_v01.xlsx — Excel</text></g>
+      <rect y="34" width="1000" height="30" fill="#fff"/>
+      <g font-family="Segoe UI,sans-serif" font-size="13" fill="#323130"><text x="14" y="54">Fayl</text><text x="60" y="54">Bosh sahifa</text><text x="148" y="54">Qo‘yish</text><text x="210" y="54">Maket</text><text x="268" y="54">Formulalar</text><text x="350" y="54" font-weight="700" fill="#107C41">Ma’lumotlar</text><text x="445" y="54">Taqriz</text><text x="500" y="54">Ko‘rinish</text></g>
+      <rect x="350" y="60" width="86" height="3" fill="#107C41"/>
+      <rect y="64" width="1000" height="60" fill="#fff" stroke="#E1DFDD"/>
+      <g font-family="Segoe UI,sans-serif" font-size="12" fill="#605E5C"><text x="16" y="90">📥 Ma’lumot olish</text><text x="16" y="110">(CSV, veb)</text><text x="150" y="90">⇅ Saralash   ⏷ Filtr</text><text x="330" y="90">⫼ Matnni ustunlarga</text><text x="330" y="110">⧉ Dublikatlarni o‘chirish</text><text x="510" y="90">✔ Ma’lumotlarni tekshirish</text><text x="700" y="90">▤ Guruhlash   Σ Oraliq jami</text></g>
+      <rect y="124" width="1000" height="28" fill="#fff" stroke="#E1DFDD"/>
+      <rect x="6" y="128" width="70" height="20" fill="#fff" stroke="#8A8886"/><text x="20" y="143" font-family="Segoe UI" font-size="12" fill="#323130">C3</text>
+      <text x="90" y="143" font-family="Segoe UI" font-size="13" fill="#605E5C">✕ ✓ 𝑓x</text><text x="150" y="143" font-family="Segoe UI" font-size="13" fill="#323130">19</text>
+      <rect y="152" width="1000" height="22" fill="#F3F2F1"/>
+      <g font-family="Segoe UI,sans-serif" font-size="12" fill="#605E5C" text-anchor="middle"><text x="20" y="167"> </text><text x="85" y="167">A</text><text x="205" y="167">B</text><text x="325" y="167" font-weight="700" fill="#107C41">C</text><text x="445" y="167">D</text><text x="565" y="167">E</text><text x="685" y="167">F</text><text x="805" y="167">G</text><text x="925" y="167">H</text></g>
+      <g font-family="Segoe UI,sans-serif" font-size="12" fill="#605E5C" text-anchor="middle"><text x="20" y="192">1</text><text x="20" y="216">2</text><text x="20" y="240" font-weight="700" fill="#107C41">3</text><text x="20" y="264">4</text><text x="20" y="288">5</text><text x="20" y="312">6</text><text x="20" y="336">7</text></g>
+      <rect x="40" y="174" width="960" height="168" fill="#fff"/>
+      <g stroke="#E1DFDD"><path d="M40 198H1000M40 222H1000M40 246H1000M40 270H1000M40 294H1000M40 318H1000M40 342H1000"/><path d="M145 174V342M265 174V342M385 174V342M505 174V342M625 174V342M745 174V342M865 174V342"/></g>
+      <g font-family="Calibri,Segoe UI,sans-serif" font-size="13" fill="#323130"><text x="48" y="191" font-weight="700">ID</text><text x="150" y="191" font-weight="700">jins</text><text x="270" y="191" font-weight="700">yosh</text><text x="390" y="191" font-weight="700">kurs</text><text x="510" y="191" font-weight="700">hudud</text><text x="630" y="191" font-weight="700">soat</text>
+        <text x="48" y="215">R001</text><text x="150" y="215">1</text><text x="378" y="215" text-anchor="end">18</text><text x="498" y="215" text-anchor="end">1</text><text x="510" y="215">Andijon sh.</text><text x="738" y="215" text-anchor="end">3,5</text>
+        <text x="48" y="239">R002</text><text x="150" y="239">2</text><text x="378" y="239" text-anchor="end">19</text><text x="498" y="239" text-anchor="end">2</text><text x="510" y="239">Asaka</text><text x="738" y="239" text-anchor="end">2</text></g>
+      <rect x="265" y="222" width="120" height="24" fill="none" stroke="#107C41" stroke-width="2.5"/><rect x="380" y="241" width="6" height="6" fill="#107C41"/>
+      <rect y="342" width="1000" height="170" fill="#fff"/>
+      <rect y="490" width="1000" height="24" fill="#F3F2F1"/>
+      <g font-family="Segoe UI,sans-serif" font-size="12" fill="#323130"><rect x="30" y="490" width="110" height="24" fill="#fff"/><text x="40" y="506" font-weight="700" fill="#107C41">Xom_ma’lumot</text><text x="160" y="506">Kodlar</text><text x="230" y="506">Tozalangan</text><text x="320" y="506">⊕</text></g>
+      <rect y="514" width="1000" height="26" fill="#107C41"/>
+      <g font-family="Segoe UI,sans-serif" font-size="12" fill="#fff"><text x="12" y="531">Tayyor</text><text x="560" y="531">O‘rtacha: 18,5    Soni: 2    Yig‘indi: 37</text><text x="860" y="531">▦ ▤ ─●─ 100%</text></g>
+    </svg>
+    <script type="application/json">
+    [{"x":36,"y":10,"t":"Ma’lumotlar tabi (Data / Данные)","d":"Sotsiolog uchun eng muhim tab: CSV va boshqa manbalardan ma’lumot olish, saralash, filtr, matnni ustunlarga ajratish, dublikatlarni o‘chirish, ma’lumotlarni tekshirish, guruhlash."},
+     {"x":4,"y":25,"t":"Nom maydoni (Name Box)","d":"Tanlangan katak manzili (C3) yoki diapazon nomi. Unga <code>F300</code> deb yozib Enter bossangiz — darhol o‘sha katakka o‘tasiz."},
+     {"x":15,"y":25,"t":"Formula satri (Formula bar)","d":"Katakning haqiqiy tarkibi. Katakda «19» ko‘rinib, ichida formula yoki «19 » (bo‘sh joyli matn) bo‘lishi mumkin — shubha bo‘lsa, formula satriga qarang."},
+     {"x":32.5,"y":31,"t":"Ustun sarlavhasi (A, B, C…)","d":"Ustunlar harf bilan belgilanadi: A…Z, AA…AZ… oxirgisi — XFD (16 384-ustun). Sotsiologik jadvalda har bir ustun — bitta o‘zgaruvchi."},
+     {"x":2,"y":44.5,"t":"Satr raqami (1, 2, 3…)","d":"Satrlar 1 dan 1 048 576 gacha raqamlanadi. Sotsiologik jadvalda 1-satr — sarlavhalar, qolganlari — har biri bitta respondent."},
+     {"x":32.5,"y":43.5,"t":"Faol katak","d":"Yashil ramkali katak — hozir ishlayotgan joyingiz. O‘ng pastki burchakdagi kvadrat — avtoto‘ldirish markeri: sudrasangiz, qiymat yoki ketma-ketlik davom etadi."},
+     {"x":5,"y":47,"t":"Matn chapda, son o‘ngda","d":"Sukut bo‘yicha Excel matnni chapga, son va sanani o‘ngga tekislaydi. Agar son chapga «yopishib» qolsa — demak, Excel uni <b>matn</b> deb tushungan!"},
+     {"x":5,"y":93.5,"t":"Ishchi varaq yorliqlari","d":"Bitta kitobda bir nechta varaq: xom ma’lumot, kodlar ro‘yxati, tozalangan nusxa, tahlil. ⊕ — yangi varaq; ikki marta bosib — nomini o‘zgartirish."},
+     {"x":62,"y":98,"t":"Holat qatori (Status bar)","d":"Bir nechta sonli katak tanlansa, Excel formulasiz ham o‘rtacha, soni va yig‘indini ko‘rsatadi — tezkor tekshiruv uchun juda qulay."}]
+    </script>
+  </div>
+
+  <div class="table-wrap"><div class="cap">6.1-jadval. Elektron jadval tuzilmasi raqamlarda (Excel 2007 va undan keyingi versiyalar)</div>
+  <table><thead><tr><th>Element</th><th>Miqdor</th><th>Sotsiolog uchun ma’nosi</th></tr></thead><tbody>
+    <tr><td>Satrlar</td><td>1 048 576</td><td>Millionga yaqin respondent — yirik so‘rovlar uchun ham yetadi</td></tr>
+    <tr><td>Ustunlar</td><td>16 384 (A … XFD)</td><td>Minglab o‘zgaruvchi (savol) — hatto eng uzun anketa ham sig‘adi</td></tr>
+    <tr><td>Bitta katakdagi belgilar</td><td>32 767 gacha</td><td>Ochiq savolga uzun javob ham sig‘adi (lekin katakda hammasi ko‘rinmaydi)</td></tr>
+    <tr><td>Varaqlar soni</td><td>Kompyuter xotirasi bilan cheklangan</td><td>Har bir bosqich uchun alohida varaq</td></tr>
+  </tbody></table></div>
+
+  <h3>Ma’lumot turlari: Excel nimani qanday «tushunadi»</h3>
+  <p>Katakka biror narsa yozib Enter bossangiz, Excel uni avtomatik ravishda <b>son</b>, <b>matn</b>, <b>sana</b> yoki <b>mantiqiy qiymat</b> deb taniydi. Noto‘g‘ri tanilgan qiymat — kelajakdagi xato hisob-kitob.</p>
+  <div class="table-wrap"><div class="cap">6.2-jadval. Kiritish tuzoqlari</div>
+  <table><thead><tr><th>Kiritildi</th><th>Excel tushundi</th><th>Muammo</th><th>Yechim</th></tr></thead><tbody>
+    <tr><td><code>18</code></td><td>son</td><td>—</td><td>—</td></tr>
+    <tr><td><code>18 yosh</code></td><td>matn</td><td>O‘rtacha yoshni hisoblab bo‘lmaydi</td><td>Birlik — sarlavhada («yosh, yil»), katakda faqat son</td></tr>
+    <tr><td><code>3.5</code> (O‘zbekiston/Rossiya sozlamasida)</td><td>matn yoki sana!</td><td>Hududiy sozlamada kasr ajratgichi — vergul</td><td><code>3,5</code> deb yozing yoki sozlamani tekshiring</td></tr>
+    <tr><td><code>007</code> (ID)</td><td>son 7</td><td>Boshidagi nollar yo‘qoladi</td><td>ID’ni matn qiling: <code>'007</code> yoki <code>R007</code></td></tr>
+    <tr><td><code>+998901234567</code></td><td>son, ko‘pincha <code>9,98901E+11</code></td><td>Telefon raqam buziladi</td><td>Ustun formatini oldindan «Matn» qiling</td></tr>
+    <tr><td><code>10.11.2026</code></td><td>sana (ichida 46336 soni)</td><td>Sozlamaga qarab sana yoki matn</td><td>Sanalarni bir xil formatda kiriting; ISO <code>2026-11-10</code> ishonchli</td></tr>
+    <tr><td><code>1/2</code></td><td>sana (2-yanvar yoki 1-fevral)!</td><td>Kasr o‘rniga sana</td><td><code>0,5</code> yoki <code>0 1/2</code></td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Excel sanalarni aslida <b>son</b> sifatida saqlaydi: 1900-yil 1-yanvardan boshlab kunlar soni. 2026-yil 10-noyabr — ichkarida <code>46336</code>. Shuning uchun ikki sanani ayirib, kunlar farqini olish mumkin. Sana katagi formatini «Umumiy»ga o‘zgartirsangiz, shu sonni ko‘rasiz.</p></div>
+
+  <h3>Ma’lumot kiritish tamoyillari</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">✅ Qiling</h4><ul>
+      <li>Bitta katakka — bitta qiymat.</li>
+      <li>Bitta ustunda — bitta turdagi ma’lumot.</li>
+      <li>Kiritish: Enter — pastga, Tab — o‘ngga.</li>
+      <li>Ro‘yxatli javoblarni kod bilan (1, 2, 3) kiriting.</li>
+      <li>Avtoto‘ldirish markeri bilan ID’larni yarating: R001, R002…</li>
+    </ul></div>
+    <div class="card"><h4 style="margin-top:0">❌ Qilmang</h4><ul>
+      <li>Birlashtirilgan kataklar (Merge) — saralash va filtr buziladi.</li>
+      <li>Bo‘sh satr va ustunlar bilan «ajratish».</li>
+      <li>Rang bilan ma’lumot berish («qizil — rad etgan»): rang hisoblanmaydi.</li>
+      <li>Bitta katakda ikki qiymat: «18, 1-kurs».</li>
+      <li>Izohlarni son yonidan yozish: «19?».</li>
+    </ul></div>
+  </div>
+
+  <h3>Simulyator: mini-Excel</h3>
+  <p>Katakni bosing — nom maydoni va formula satri o‘zgaradi. Formula satriga qiymat yozib <b>Enter</b> bosing. Turli qiymatlarni sinang: <code>3,5</code>, <code>3.5</code>, <code>007</code>, <code>'007</code>, <code>18 yosh</code>, <code>2026-11-10</code>, <code>+998901234567</code>. Keyin <b>«Ma’lumotlarni tekshirish»</b>ni yoqib, F ustuniga <code>30</code> yoki B ustuniga <code>erkak</code> kiritib ko‘ring. Ustun harfini bossangiz, holat qatori shu ustun bo‘yicha ko‘rsatkichlarni chiqaradi.</p>
+  <div class="card" id="m06-sheet">
+    <style>
+      #m06-sheet .m06-bar{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+      #m06-sheet .m06-nb{width:64px;padding:6px 8px;border:1px solid var(--line-2);border-radius:8px;font:700 .9rem var(--f-mono);background:var(--surface);color:var(--text);text-align:center}
+      #m06-sheet .m06-fx{flex:1;display:flex;align-items:center;gap:6px;border:1px solid var(--line-2);border-radius:8px;padding:0 8px;background:var(--surface)}
+      #m06-sheet .m06-fx i{font-style:italic;color:var(--muted);font-weight:700}
+      #m06-sheet .m06-fx input{flex:1;border:0;outline:0;background:transparent;color:var(--text);font:500 .95rem var(--f-mono);padding:7px 0;min-width:0}
+      #m06-sheet .m06-wrap{overflow-x:auto;border:1px solid var(--line-2);border-radius:10px}
+      #m06-sheet table{border-collapse:collapse;font:14px Calibri,"Segoe UI",sans-serif;background:#fff;color:#222;min-width:560px;width:100%}
+      #m06-sheet th{background:#F0F2F1;color:#555;font-weight:600;border:1px solid #D4D4D4;padding:3px 6px;cursor:pointer;user-select:none}
+      #m06-sheet th.on{background:#D3F0E0;color:#107C41}
+      #m06-sheet td{border:1px solid #E1E1E1;padding:3px 6px;height:24px;min-width:72px;cursor:cell;white-space:nowrap}
+      #m06-sheet td.sel{outline:2px solid #107C41;outline-offset:-2px}
+      #m06-sheet td.colsel{background:#E8F5EE}
+      #m06-sheet td.num{text-align:right}
+      #m06-sheet td.hd{font-weight:700;background:#F7FBF9}
+      #m06-sheet td.bad{background:#FDE2DF;box-shadow:inset 0 0 0 2px #E11D48;border-radius:40%}
+      #m06-sheet .m06-st{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px;padding:6px 10px;border-radius:8px;background:#107C41;color:#fff;font:600 .82rem var(--f-body)}
+      #m06-sheet .m06-info{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:.92rem;min-height:2.6em}
+      #m06-sheet .m06-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;font-size:.9rem}
+      #m06-sheet .m06-alert{display:none;margin-top:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--bad);background:rgba(251,113,133,.12)}
+      #m06-sheet .m06-alert.on{display:block}
+    </style>
+    <div class="m06-bar"><input class="m06-nb" value="A1" aria-label="Nom maydoni" readonly><div class="m06-fx"><i>fx</i><input class="m06-in" aria-label="Formula satri" spellcheck="false"></div><button class="btn sm primary m06-ok" type="button" title="Kiritish (Enter)">✓</button></div>
+    <div class="m06-wrap"><table><thead><tr class="m06-h"></tr></thead><tbody class="m06-b"></tbody></table></div>
+    <div class="m06-st"><span class="m06-s1">Tayyor</span></div>
+    <div class="m06-alert"><b>⛔ Ruxsat etilmagan qiymat</b><div class="m06-am"></div></div>
+    <div class="m06-ctl">
+      <label><input type="checkbox" class="m06-dv"> Ma’lumotlarni tekshirish yoqilgan (Data Validation)</label>
+      <button class="btn sm m06-circ" type="button">⭕ Noto‘g‘ri ma’lumotlarni belgilash</button>
+      <button class="btn sm m06-rs" type="button">↻ Asl holat</button>
+    </div>
+    <div class="m06-info">Katakni tanlang…</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m06-sheet'); if(!w) return;
+    var C=['A','B','C','D','E','F'], R=9;
+    var INIT=[['ID','jins','yosh','kurs','hudud','soat'],['R001','1','18','1','Andijon sh.','3,5'],['R002','2','19','2','Asaka','2'],['R003','2','18','1','Xonobod','4,5'],['R004','1','20','3','Andijon sh.','1,5'],['R005','2','21','4','Shahrixon','5'],['','','','','',''],['','','','','',''],['','','','','','']];
+    var D, sr=1, sc=0, col=-1;
+    var RULE={1:{t:'ro‘yxat: 1 (erkak) yoki 2 (ayol)',f:function(v){return v.n!==null&&(v.n===1||v.n===2);}},2:{t:'butun son, 16 dan 60 gacha',f:function(v){return v.n!==null&&v.n%1===0&&v.n>=16&&v.n<=60;}},3:{t:'butun son, 1 dan 4 gacha',f:function(v){return v.n!==null&&v.n%1===0&&v.n>=1&&v.n<=4;}},5:{t:'son, 0 dan 24 gacha (soat)',f:function(v){return v.n!==null&&v.n>=0&&v.n<=24;}}};
+    function parse(s){ var r={raw:s,n:null,type:'bo‘sh',show:s,note:''};
+      if(s===''){ return r; }
+      if(s.charAt(0)==='='){ r.type='formula'; r.note='Formulalar bilan 7-ma’ruzada ishlaymiz. Bu simulyator ularni hisoblamaydi.'; return r; }
+      if(s.charAt(0)==='\''){ r.type='matn'; r.show=s.slice(1); r.note='Apostrof (\') — «buni matn deb saqla» degan belgi. Katakda ko‘rinmaydi, boshidagi nollar saqlanadi.'; return r; }
+      var m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/)||null, m2=s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+      if(m||m2){ var y=m?+m[1]:+m2[3], mo=m?+m[2]:+m2[2], d=m?+m[3]:+m2[1]; var dt=Date.UTC(y,mo-1,d), base=Date.UTC(1899,11,30); if(mo>=1&&mo<=12&&d>=1&&d<=31){ r.type='sana'; r.n=Math.round((dt-base)/864e5); r.show=(d<10?'0':'')+d+'.'+(mo<10?'0':'')+mo+'.'+y; r.note='Excel sanani son sifatida saqlaydi: ichkarida '+r.n+' (1900-yildan beri kunlar). Shuning uchun u o‘ngga tekislangan.'; return r; } }
+      if(/^[+-]?\d+(,\d+)?$/.test(s)){ var t=s.replace(',','.'); r.n=parseFloat(t); r.type='son'; r.show=String(r.n).replace('.',',');
+        if(/^\+?\d{11,}$/.test(s)){ r.show=(r.n/Math.pow(10,String(Math.floor(r.n)).length-1)).toFixed(5).replace('.',',')+'E+'+(String(Math.floor(r.n)).length-1); r.note='12 xonali son — Excel uni eksponensial ko‘rinishda ko‘rsatadi va «+» belgisini yo‘qotadi. Telefon raqam — matn bo‘lishi kerak!'; }
+        else if(/^0\d/.test(s)){ r.note='Boshidagi nol(lar) yo‘qoldi: «'+s+'» → '+r.show+'. ID yoki kod uchun bu xato! Apostrof qo‘ying: \''+s; }
+        else r.note='Son — o‘ngga tekislanadi va hisob-kitoblarda qatnashadi.'; return r; }
+      if(/^\d+\.\d+$/.test(s)){ r.type='matn'; r.note='O‘zbekiston/Rossiya hududiy sozlamasida kasr ajratgichi — <b>vergul</b>. «'+s+'» son emas, matn bo‘lib qoldi (ba’zan sana bo‘lib ketadi!). Chapga tekislanganiga qarang.'; return r; }
+      if(/^\d+\s*\/\s*\d+$/.test(s)){ r.type='sana'; r.note='Excel «'+s+'» ni kasr emas, <b>sana</b> deb tushunadi! Kasr uchun 0,5 yozing.'; return r; }
+      r.type='matn'; if(/\d/.test(s)) r.note='Raqam va harf aralash — bu <b>matn</b>. Hisoblashda qatnashmaydi. Birlikni sarlavhaga yozing, katakda faqat son qoldiring.'; else if(s!==s.trim()) r.note='Oxirida/boshida bo‘sh joy bor — «Andijon» va «Andijon » Excel uchun ikki xil qiymat!'; else r.note='Matn — chapga tekislanadi.'; return r; }
+    function draw(){
+      var h=w.querySelector('.m06-h'); h.innerHTML='<th></th>'; C.forEach(function(c,j){ var th=document.createElement('th'); th.textContent=c; if(j===col) th.className='on'; th.addEventListener('click',function(){ col=(col===j?-1:j); draw(); stat(); }); h.appendChild(th); });
+      var b=w.querySelector('.m06-b'); b.innerHTML='';
+      for(var i=0;i<R;i++){ var tr=document.createElement('tr'); var th=document.createElement('th'); th.textContent=i+1; tr.appendChild(th);
+        for(var j=0;j<C.length;j++){ (function(i,j){ var td=document.createElement('td'); var v=parse(D[i][j]); td.textContent=v.show; var cl=[]; if(i===0&&D[i][j]) cl.push('hd'); if(v.type==='son'||v.type==='sana') cl.push('num'); if(i===sr&&j===sc) cl.push('sel'); if(j===col) cl.push('colsel'); if(D.bad&&D.bad[i+'_'+j]) cl.push('bad'); td.className=cl.join(' '); td.addEventListener('click',function(){ sr=i; sc=j; draw(); info(); }); tr.appendChild(td); })(i,j); }
+        b.appendChild(tr); } }
+    function info(r,c,pre){ w.querySelector('.m06-nb').value=C[sc]+(sr+1); w.querySelector('.m06-in').value=D[sr][sc]; if(r===undefined){r=sr;c=sc;} var v=parse(D[r][c]); var t=r===0?'Sarlavha (o‘zgaruvchi nomi)':'Turi: <b>'+v.type+'</b>'; w.querySelector('.m06-info').innerHTML=(pre||'')+'<b>'+C[c]+(r+1)+'</b> · '+t+(v.note?' — '+v.note:''); }
+    function stat(){ var s=w.querySelector('.m06-s1'); if(col<0){ s.textContent='Tayyor'; return; } var n=0,k=0,sum=0; for(var i=1;i<R;i++){ var v=parse(D[i][col]); if(D[i][col]!=='') k++; if(v.type==='son'){ n++; sum+=v.n; } }
+      s.textContent=n?('O‘rtacha: '+(Math.round(sum/n*100)/100).toString().replace('.',',')+'    Soni: '+k+'    Yig‘indi: '+(Math.round(sum*100)/100).toString().replace('.',',')):('Soni: '+k+'   (sonli qiymat yo‘q — o‘rtacha hisoblanmaydi)'); }
+    function commit(){ var val=w.querySelector('.m06-in').value, al=w.querySelector('.m06-alert'); al.classList.remove('on');
+      if(sr>0&&RULE[sc]&&w.querySelector('.m06-dv').checked&&val!==''&&!RULE[sc].f(parse(val))){ al.classList.add('on'); w.querySelector('.m06-am').innerHTML='«'+val.replace(/</g,'&lt;')+'» qiymati '+C[sc]+' ustun qoidasiga mos emas: <b>'+RULE[sc].t+'</b>. Qayta kiriting.'; return; }
+      D[sr][sc]=val; if(D.bad) delete D.bad[sr+'_'+sc]; var pr=sr; if(sr<R-1) sr++; draw(); info(pr,sc,'Kiritildi → '); stat(); }
+    w.querySelector('.m06-in').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); commit(); } });
+    w.querySelector('.m06-ok').addEventListener('click',commit);
+    w.querySelector('.m06-circ').addEventListener('click',function(){ D.bad={}; var n=0; for(var i=1;i<R;i++) for(var j in RULE){ if(D[i][j]!==''&&!RULE[j].f(parse(D[i][j]))){ D.bad[i+'_'+j]=1; n++; } } draw(); w.querySelector('.m06-info').innerHTML=n?('⭕ '+n+' ta katak qoidaga mos emas (qizil doira). Ular kiritilganda tekshiruv o‘chiq bo‘lgan yoki nusxalab qo‘yilgan.'):'✅ Barcha qiymatlar qoidalarga mos.'; });
+    w.querySelector('.m06-rs').addEventListener('click',reset);
+    function reset(){ D=INIT.map(function(r){return r.slice();}); sr=1; sc=0; col=-1; w.querySelector('.m06-alert').classList.remove('on'); draw(); info(); stat(); }
+    reset();
+  })();
+  </script>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 6.1-mavzu"><script type="application/json">
+  [{"s":"D15 — D ustun va 15-satr kesishmasidagi katak.","a":true,"e":"Manzil: avval ustun harfi, keyin satr raqami."},
+   {"s":"Katakdagi son chapga tekislangan bo‘lsa, Excel uni matn deb tushungan bo‘lishi mumkin.","a":true,"e":"Sukut bo‘yicha sonlar o‘ngga, matn chapga tekislanadi."},
+   {"s":"ID raqam «007» ni oddiy kiritsangiz, Excel uni o‘zgarishsiz saqlaydi.","a":false,"e":"Son sifatida 7 ga aylanadi. Matn sifatida saqlash uchun '007 yoki ustun formatini «Matn» qiling."},
+   {"s":"Bitta Excel faylida bir nechta ishchi varaq bo‘lishi mumkin.","a":true,"e":"Kitob — varaqlar to‘plami: xom ma’lumot, kodlar, tahlil va h.k."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Jadvalni tashkil etish" data-sub="6.2-mavzu">
+  <h2>Sotsiologik ma’lumotlarni jadval ko‘rinishida tashkil etish, formatlash va dastlabki qayta ishlash usullari</h2>
+  <p class="lead-p">Statistiklar «tartibli ma’lumot» (tidy data) degan tamoyilni ishlatadi. U uchta oddiy qoidadan iborat — va sotsiologik ma’lumotlar bazasining poydevori.</p>
+
+  <div class="grid c3">
+    <div class="feature"><div class="ic">👤</div><h4>Bitta satr = bitta respondent</h4><p>Har bir anketa — bitta satr. Birinchi ustun — noyob ID (R001…).</p></div>
+    <div class="feature"><div class="ic">❓</div><h4>Bitta ustun = bitta o‘zgaruvchi</h4><p>Har bir savol (yoki savol varianti) — alohida ustun; 1-satrda qisqa nomi.</p></div>
+    <div class="feature"><div class="ic">🔢</div><h4>Bitta katak = bitta qiymat</h4><p>Katakda faqat bitta javob kodi yoki son. Izoh — alohida ustunda.</p></div>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 740 200" role="img" aria-label="Anketadan jadvalga o‘tish">
+      <g font-family="Nunito, Segoe UI, sans-serif" font-size="12">
+        <rect x="10" y="20" width="200" height="160" rx="12" fill="#fff" stroke="#7CB9E8"/>
+        <text x="110" y="42" text-anchor="middle" font-weight="800" fill="#1A2233">Anketa № 17</text>
+        <text x="22" y="66" fill="#465068">1. Jinsingiz?  ☑ 2. Ayol</text>
+        <text x="22" y="88" fill="#465068">2. Yoshingiz?  19</text>
+        <text x="22" y="110" fill="#465068">3. Kursingiz?  ☑ 1-kurs</text>
+        <text x="22" y="132" fill="#465068">4. Qaysi tarmoqlar? (bir nechta)</text>
+        <text x="30" y="152" fill="#465068">☑ Telegram  ☐ Instagram  ☑ YouTube</text>
+        <path d="M218 100 H268" stroke="#7C889A" stroke-width="2.5"/><path d="M262 94 L272 100 L262 106" fill="none" stroke="#7C889A" stroke-width="2.5"/>
+        <text x="245" y="88" text-anchor="middle" fill="#7C889A" font-weight="700">kodlash</text>
+        <rect x="280" y="40" width="450" height="120" rx="10" fill="#fff" stroke="#34D399"/>
+        <g fill="#1A2233" font-family="JetBrains Mono, monospace" font-size="12">
+          <text x="290" y="64" font-weight="700">ID   jins yosh kurs  tg  ig  yt</text>
+          <text x="290" y="88">R016  1    18   1    1   1   0</text>
+          <text x="290" y="112" style="font-weight:700" fill="#0F6E4F">R017  2    19   1    1   0   1</text>
+          <text x="290" y="136">R018  2    20   2    0   1   1</text>
+        </g>
+        <text x="505" y="186" text-anchor="middle" style="fill:var(--text-2)">bir nechta javobli savol → har varianti alohida 0/1 ustun</text>
+      </g>
+    </svg>
+    <figcaption><b>6.2-rasm.</b> Qog‘oz anketadagi javoblar jadvalning bitta satriga aylanadi</figcaption>
+  </figure>
+
+  <h3>Kodlash va kodlash daftari</h3>
+  <p>Javoblarni so‘z bilan emas, <b>kod</b> bilan kiritish tezroq, xatosiz va tahlilga qulay. Lekin «2» nimani anglatishini unutmaslik uchun alohida varaqda <b>kodlash daftari</b> (codebook) yuritiladi:</p>
+  <div class="table-wrap"><div class="cap">6.3-jadval. «Kodlar» varag‘idan parcha</div>
+  <table><thead><tr><th>O‘zgaruvchi</th><th>Savol</th><th>Turi</th><th>Kodlar / birlik</th><th>Yo‘qolgan qiymat</th></tr></thead><tbody>
+    <tr><td><code>id</code></td><td>—</td><td>matn</td><td>R001, R002…</td><td>—</td></tr>
+    <tr><td><code>jins</code></td><td>1. Jinsingiz?</td><td>nominal</td><td>1 — erkak, 2 — ayol</td><td>99</td></tr>
+    <tr><td><code>yosh</code></td><td>2. Yoshingiz?</td><td>son</td><td>to‘liq yillar</td><td>bo‘sh katak</td></tr>
+    <tr><td><code>kurs</code></td><td>3. Kursingiz?</td><td>tartibli</td><td>1–4</td><td>99</td></tr>
+    <tr><td><code>tg</code>, <code>ig</code>, <code>yt</code></td><td>4. Qaysi tarmoqlardan foydalanasiz?</td><td>bir nechta javob</td><td>1 — belgilangan, 0 — belgilanmagan</td><td>—</td></tr>
+    <tr><td><code>baho_kutub</code></td><td>6.1. Kerakli kitobni tez topaman</td><td>tartibli (Likert)</td><td>1 — to‘liq qo‘shilaman … 4 — umuman qo‘shilmayman</td><td>9 — bilmayman</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Yo‘qolgan qiymat ≠ 0</span><p>Respondent yoshini yozmagan bo‘lsa, katakka <b>0</b> qo‘ymang — o‘rtacha yosh «kichrayib» ketadi. Yo bo‘sh qoldiring, yo kodlash daftarida belgilangan maxsus kodni (99) yozing va tahlilda uni hisobdan chiqaring. «Bilmayman» va «javob bermadi» — ham sotsiologik jihatdan turli ma’lumotlar, ularni farqlang.</p></div>
+
+  <h3>O‘zgaruvchi nomlari</h3>
+  <p>1-satrdagi sarlavhalar — qisqa, bo‘sh joysiz va noyob: <code>yosh</code>, <code>hudud</code>, <code>q5_chastota</code>. To‘liq savol matni kodlash daftarida turadi. Bu nomlar keyin statistik dasturlarga (SPSS, Python) muammosiz o‘tadi.</p>
+
+  <h3>Formatlash: chiroy uchun emas, o‘qish uchun</h3>
+  <div class="table-wrap"><div class="cap">6.4-jadval. Sotsiologik jadvalni formatlash vositalari</div>
+  <table><thead><tr><th>Vosita</th><th>Yo‘li</th><th>Nima beradi</th></tr></thead><tbody>
+    <tr><td>Son formatlari</td><td><kbd>Ctrl</kbd>+<kbd>1</kbd> → Son</td><td>Foiz (%), o‘nli belgilar soni, sana, matn — qiymat o‘zgarmaydi, faqat ko‘rinishi</td></tr>
+    <tr><td>Aqlli jadval</td><td><kbd>Ctrl</kbd>+<kbd>T</kbd> (Qo‘yish → Jadval)</td><td>Chiziqli bezak, avtomatik filtr, yangi satrlarga format va formulalar tarqaladi</td></tr>
+    <tr><td>Sarlavhani muzlatish</td><td>Ko‘rinish → Sohalarni mahkamlash → Yuqori satr</td><td>300-satrda ham ustun nomlari ko‘rinib turadi</td></tr>
+    <tr><td>Ustun kengligi</td><td>Ustun chegarasini ikki marta bosish</td><td>Avtomatik moslash</td></tr>
+    <tr><td>Shartli formatlash</td><td>Bosh sahifa → Shartli formatlash</td><td>Masalan, kunlik 6 soatdan ko‘p tarmoqdagi respondentlarni rang bilan ajratish; rang shart bo‘yicha, qo‘lda emas</td></tr>
+    <tr><td>Satr/ustunni tanlash</td><td><kbd>Shift</kbd>+<kbd>Space</kbd> / <kbd>Ctrl</kbd>+<kbd>Space</kbd></td><td>Tez tanlash va formatlash</td></tr>
+  </tbody></table></div>
+
+  <h3>Dastlabki qayta ishlash (tozalash)</h3>
+  <p>«Xom» ma’lumot deyarli hech qachon tahlilga tayyor bo‘lmaydi. Tozalash — har doim <b>nusxada</b> (4-ma’ruzadagi oltin qoida!):</p>
+  <ol class="steps">
+    <li><div class="st-title">Dublikatlarni toping</div><p>Bir respondent anketani ikki marta yuborgan bo‘lishi mumkin. <span class="menu">Ma’lumotlar → Dublikatlarni o‘chirish</span> — qaysi ustunlar bo‘yicha solishtirishni tanlang.</p></li>
+    <li><div class="st-title">Yozilishni bir xillashtiring</div><p>«andijon», «Andijon sh.», «Andijan» → bitta «Andijon sh.»: <kbd>Ctrl</kbd>+<kbd>H</kbd> (Izlash va almashtirish) yoki filtr orqali ko‘rib chiqib tuzatish. Ortiqcha bo‘sh joylar — TRIM (СЖПРОБЕЛЫ) funksiyasi bilan (7-ma’ruzada).</p></li>
+    <li><div class="st-title">Matnni ustunlarga ajrating</div><p>«Karimova Dilnoza» bitta katakda bo‘lsa — <span class="menu">Ma’lumotlar → Matnni ustunlarga</span> yoki tezkor to‘ldirish (<kbd>Ctrl</kbd>+<kbd>E</kbd>, Flash Fill).</p></li>
+    <li><div class="st-title">Mantiqiy chegaralarni tekshiring</div><p>Yosh 190? Kurs 7? Kunlik 30 soat? — holat qatori (min/maks), filtr va «Noto‘g‘ri ma’lumotlarni belgilash» orqali toping.</p></li>
+    <li><div class="st-title">Matnli javoblarni kodlang</div><p>Ochiq javoblarni guruhlarga ajratib, kod bering; kodlash daftariga yozing.</p></li>
+  </ol>
+
+  <div class="w-quiz" data-title="Qaysi jadval to‘g‘ri tuzilgan?"><script type="application/json">
+  [{"q":"Uch respondentning jinsi va yoshi. Qaysi tuzilma tahlil uchun to‘g‘ri?","o":["Satrlar: R001, R002, R003; ustunlar: id | jins | yosh","Satrlar: jins, yosh; ustunlar: R001, R002, R003","Bitta katakda: «R001: erkak, 18; R002: ayol, 19…»","Har respondent alohida varaqda"],"a":0,"e":"Satr — respondent, ustun — o‘zgaruvchi. Bu tuzilmani saralash, filtrlash va tahlil qilish mumkin."},
+   {"q":"«Qaysi tarmoqlardan foydalanasiz? (bir nechta javob)» savoli qanday kiritiladi?","o":["Har bir tarmoq — alohida ustun, 1/0","Bitta katakda «Telegram, YouTube»","Faqat birinchi belgilangan javob","Har bir javob uchun yangi satr"],"a":0,"e":"Har variant alohida ikkilik (1/0) o‘zgaruvchi — keyin har bir tarmoq foizini oson hisoblash mumkin."},
+   {"q":"Respondent «oylik daromad» savoliga javob bermagan. Katakka nima yoziladi?","o":["Bo‘sh qoldiriladi yoki kodlash daftaridagi maxsus kod (masalan, 99)","0","«yo‘q» so‘zi","O‘rtacha daromad"],"a":0,"e":"0 haqiqiy qiymat sifatida hisoblanib, natijani buzadi. Yo‘qolgan qiymat alohida belgilanadi."},
+   {"q":"Sarlavha qatorida qaysi o‘zgaruvchi nomi eng qulay?","o":["q5_chastota","5. Raqamli kutubxonadan qanchalik tez-tez foydalanasiz?","Savol 5 (chastota) — muhim!","(birlashtirilgan katak) 5-savol"],"a":0,"e":"Qisqa, bo‘sh joysiz, noyob nom. To‘liq matn — kodlash daftarida."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Excel vositalari" data-sub="6.3-mavzu">
+  <h2>Excel vositalaridan sotsiologik tadqiqot ma’lumotlarini boshqarishda foydalanish imkoniyatlari</h2>
+  <p class="lead-p">Excel — shunchaki «katakchali daftar» emas. U ma’lumotlarni olib kelish, tekshirish, saralash, guruhlash, xulosalash va vizuallashtirish uchun to‘liq vositalar to‘plamiga ega. Bu vositalarning ko‘pi bilan keyingi amaliyot va ma’ruzalarda chuqur ishlaymiz.</p>
+
+  <div class="table-wrap"><div class="cap">6.5-jadval. Excel vositalari va ularning sotsiologik vazifalari</div>
+  <table><thead><tr><th>Vosita</th><th>Nima qiladi</th><th>Sotsiologik misol</th><th>Batafsil</th></tr></thead><tbody>
+    <tr><td>Ma’lumot olish (Get Data, Power Query)</td><td>CSV, veb-sahifa, boshqa fayldan ma’lumot import qiladi va tozalash qadamlarini eslab qoladi</td><td>Google Forms eksportini har kuni yangilab turish</td><td>3-amaliy</td></tr>
+    <tr><td>Ma’lumotlarni tekshirish</td><td>Kiritishni cheklaydi: ro‘yxat, son oralig‘i, sana</td><td>Qog‘oz anketalarni kirituvchi operator xato qilmasin</td><td>5-amaliy</td></tr>
+    <tr><td>Saralash va filtr</td><td>Tartiblaydi va kerakli satrlarni ko‘rsatadi</td><td>Faqat 1-kurs qizlari javoblari</td><td>6-amaliy</td></tr>
+    <tr><td>Guruhlash, oraliq jamilar</td><td>Toifalar bo‘yicha yig‘indilar</td><td>Har bir hudud bo‘yicha respondentlar soni</td><td>6-amaliy</td></tr>
+    <tr><td>Formulalar va funksiyalar</td><td>Hisob-kitob: SUM, AVERAGE, COUNTIF, IF…</td><td>O‘rtacha yosh, «Ha» javoblari ulushi</td><td>7-ma’ruza</td></tr>
+    <tr><td>Yig‘ma jadval (PivotTable)</td><td>Bir necha bosishda kesishma jadvallar</td><td>Jins × kurs bo‘yicha foydalanish chastotasi</td><td>8–9-mavzular</td></tr>
+    <tr><td>Diagrammalar</td><td>Ma’lumotni vizual ko‘rsatadi</td><td>Javoblar taqsimoti ustunli diagrammada</td><td>10-ma’ruza</td></tr>
+    <tr><td>Varaqni himoyalash, izohlar, versiyalar</td><td>Tasodifiy o‘zgartirishdan himoya, jamoaviy ish</td><td>Kodlar varag‘ini qulflash</td><td>13-ma’ruza</td></tr>
+  </tbody></table></div>
+
+  <h3>Ishchi kitobni tashkil etish</h3>
+  <p>Yaxshi tashkil etilgan tadqiqot kitobi bir qarashda tushunarli bo‘ladi:</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">📑 Varaqlar tartibi</h4><ol>
+      <li><b>README</b> — loyiha, sana, tanlanma, kim kiritgan.</li>
+      <li><b>Xom_ma’lumot</b> — eksport, o‘zgarmaydi (himoyalangan).</li>
+      <li><b>Kodlar</b> — kodlash daftari.</li>
+      <li><b>Tozalangan</b> — tahlil uchun asosiy jadval.</li>
+      <li><b>Tahlil</b> — jadvallar va diagrammalar.</li>
+    </ol></div>
+    <div class="card"><h4 style="margin-top:0">🧷 Ishonchlilik uchun</h4><ul>
+      <li>Xom varaqni himoyalash: <span class="menu">Taqriz → Varaqni himoyalash</span>.</li>
+      <li>Kodlar ustunlarida — ro‘yxatli tekshiruv.</li>
+      <li>Har bir tozalash qadami README’da yozib boriladi.</li>
+      <li>Fayl bulutda bo‘lsa — versiyalar tarixi avtomatik.</li>
+    </ul></div>
+  </div>
+
+  <h3>Ma’lumotlarni tekshirish: xatoning oldini olish</h3>
+  <p>Tekshirish (<span class="menu">Ma’lumotlar → Ma’lumotlarni tekshirish</span>) uch qismdan iborat: <b>shart</b> (qaysi qiymatlar ruxsat etilgan), <b>kiritish xabari</b> (katakka kelganda chiqadigan maslahat) va <b>xato xabari</b> (noto‘g‘ri qiymatda — «To‘xtatish», «Ogohlantirish» yoki «Ma’lumot»). Simulyatorda ko‘rganingizdek, tekshiruv yoqilmasdan oldin kiritilgan noto‘g‘ri qiymatlarni «Noto‘g‘ri ma’lumotlarni belgilash» buyrug‘i qizil doira bilan ko‘rsatadi.</p>
+
+  <div class="w-match" data-title="Vazifa va Excel vositasi"><script type="application/json">
+  [["Kurs ustuniga faqat 1–4 kiritilsin","Ma’lumotlarni tekshirish"],["300-satrda ham sarlavhalar ko‘rinsin","Sohalarni mahkamlash"],["Bir anketa ikki marta kiritilgan","Dublikatlarni o‘chirish"],["Faqat Asaka tumani javoblarini ko‘rish","Filtr"],["Jins × kurs bo‘yicha jadval bir necha bosishda","Yig‘ma jadval (PivotTable)"],["Kunlik 6 soatdan ko‘p qiymatlar avtomatik rangda","Shartli formatlash"],["Google Forms CSV faylini import qilish","Ma’lumot olish (Power Query)"]]
+  </script></div>
+
+  <div class="w-kbd" data-title="Excel: ma’lumot bilan ishlash tugmalari"><script type="application/json">
+  [{"k":"Ctrl+T","d":"Diapazonni aqlli jadvalga aylantirish"},{"k":"Ctrl+Shift+L","d":"Filtrni yoqish/o‘chirish"},{"k":"Ctrl+1","d":"Katak formati oynasi"},{"k":"Ctrl+Down","d":"Ma’lumot oxirigacha pastga sakrash"},{"k":"Ctrl+Home","d":"A1 katakka qaytish"},{"k":"F2","d":"Katakni tahrirlash rejimi"},{"k":"Alt+Enter","d":"Katak ichida yangi qator"},{"k":"Ctrl+;","d":"Bugungi sanani qo‘yish"},{"k":"Ctrl+E","d":"Tezkor to‘ldirish (Flash Fill)"},{"k":"Ctrl+Space","d":"Butun ustunni tanlash"},{"k":"Shift+Space","d":"Butun satrni tanlash"},{"k":"Ctrl+D","d":"Yuqoridagi katakni pastga nusxalash"}]
+  </script></div>
+
+  <div class="callout info"><span class="ct">Faqat Excel emasmi?</span><p>Google Sheets bepul, brauzerda ishlaydi va jamoaviy tahrirni qo‘llab-quvvatlaydi; Google Forms javoblari to‘g‘ridan-to‘g‘ri unga tushadi. LibreOffice Calc — bepul o‘rnatiladigan muqobil. Katta hajmdagi va murakkab statistik tahlil uchun esa SPSS, jamovi, R yoki Python ishlatiladi (9-ma’ruza). Lekin «bitta satr — bitta respondent» tamoyili hamma joyda bir xil.</p></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Birlashtirilgan (merge) sarlavha kataklari</td><td>Saralash va filtr ishlamaydi yoki satrlar aralashadi</td><td>Bitta satrli oddiy sarlavha; bezak uchun «Tanlov markazida» tekislash</td></tr>
+    <tr><td>Birlik katakda: «18 yosh», «3 soat»</td><td>Qiymat matnga aylanadi, hisoblanmaydi</td><td>Birlik sarlavhada: <code>yosh</code>, <code>soat_kun</code></td></tr>
+    <tr><td>Kasrni nuqta bilan (O‘zbekiston sozlamasida)</td><td>Matn yoki sana bo‘lib qoladi</td><td>Vergul, yoki hududiy sozlamani tekshiring</td></tr>
+    <tr><td>Yo‘qolgan javob o‘rniga 0</td><td>O‘rtacha va foizlar noto‘g‘ri</td><td>Bo‘sh katak yoki maxsus kod (99)</td></tr>
+    <tr><td>Bir nechta javob bitta katakda</td><td>Har bir variantni sanab bo‘lmaydi</td><td>Har variant — alohida 0/1 ustun</td></tr>
+    <tr><td>Rang bilan ma’lumot berish</td><td>Rang filtrlash/hisoblashda yo‘qoladi, boshqa dasturga o‘tmaydi</td><td>Alohida ustun: <code>holat = 1/0</code></td></tr>
+    <tr><td>Xom ma’lumot ustida tozalash</td><td>Asl javoblarga qaytib bo‘lmaydi</td><td>Alohida «Tozalangan» varaq</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Kitob → varaqlar → kataklar; manzil = ustun harfi + satr raqami (C7); diapazon A2:F301.</li>
+    <li>Son o‘ngda, matn chapda: chapga «yopishgan» son — xato belgisi.</li>
+    <li>Satr — respondent, ustun — o‘zgaruvchi, katak — bitta qiymat; birinchi ustun — ID.</li>
+    <li>Kodlar + kodlash daftari; yo‘qolgan qiymat ≠ 0; bir nechta javob → 0/1 ustunlar.</li>
+    <li>Ctrl+T, muzlatish, son formatlari, tekshirish, dublikatlar — tozalash nusxada.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">🏫</span><b>Dekanat</b>Talabalar kontingenti jadvali: satr — talaba, ustunlar — guruh, kurs, to‘lov shakli.</div>
+    <div><span class="e">🏘</span><b>Mahalla</b>Xonadonlar ro‘yxati va ijtimoiy holat bo‘yicha jadvallar — tartibli bo‘lsa, yordam to‘g‘ri yetadi.</div>
+    <div><span class="e">📈</span><b>Statistika qo‘mitasi</b>Ochiq ma’lumotlar XLSX shaklida — siz ularni o‘z tadqiqotingizga ulashingiz mumkin.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Excel sanani ichkarida son sifatida saqlaydi.","a":true,"e":"1900-yildan beri o‘tgan kunlar soni: 2026-11-10 → 46336."},
+   {"s":"«Bilmayman» javobini 0 bilan kodlash eng yaxshi usul.","a":false,"e":"0 son sifatida hisobga kiradi. Maxsus kod (9 yoki 99) va kodlash daftarida izoh."},
+   {"s":"Aqlli jadval (Ctrl+T) avtomatik filtr tugmalarini qo‘shadi.","a":true,"e":"Sarlavha qatorida filtr tugmalari paydo bo‘ladi."},
+   {"s":"Ma’lumotlarni tekshirish qoidasi o‘rnatilishidan oldin kiritilgan qiymatlarni ham avtomatik o‘chiradi.","a":false,"e":"Eski qiymatlar qoladi; ularni «Noto‘g‘ri ma’lumotlarni belgilash» bilan topish mumkin."},
+   {"s":"Holat qatori bir nechta son tanlanganda o‘rtacha va yig‘indini formulasiz ko‘rsatadi.","a":true,"e":"Tezkor tekshiruv uchun qulay."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="6-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"B12 manzili nimani bildiradi?","o":["B ustun va 12-satr kesishmasidagi katak","12-ustun va B satr","B dan 12 gacha diapazon","12-varaqdagi B katak"],"a":0,"e":"Avval ustun harfi, keyin satr raqami."},
+   {"q":"A2:F301 diapazonida nechta satr bor?","o":["300","301","6","299"],"a":0,"e":"2 dan 301 gacha: 301 − 2 + 1 = 300."},
+   {"q":"Sotsiologik ma’lumotlar jadvalida bitta satr nimani ifodalaydi?","o":["Bitta respondentni (bitta anketani)","Bitta savolni","Bitta javob variantini","Bitta hududni"],"a":0,"e":"Satr — kuzatish birligi (respondent), ustun — o‘zgaruvchi."},
+   {"q":"Katakdagi son chapga tekislangan. Bu nimani anglatishi mumkin?","o":["Excel uni matn deb tanigan","Son juda katta","Katak himoyalangan","Bu sana"],"a":0,"e":"Sukut bo‘yicha sonlar o‘ngga, matn chapga tekislanadi."},
+   {"q":"ID raqam «0045» boshidagi nollar bilan saqlanishi uchun?","o":["Matn sifatida kiritish ('0045 yoki ustun formati «Matn»)","Shunchaki 0045 yozish","Shriftni o‘zgartirish","Katakni birlashtirish"],"a":0,"e":"Son sifatida 45 bo‘lib qoladi."},
+   {"q":"«Bir nechta javob mumkin» savoli jadvalda qanday ifodalanadi?","o":["Har bir variant alohida 0/1 ustun","Bitta ustunda vergul bilan","Faqat birinchi javob","Har javob uchun alohida varaq"],"a":0,"e":"Ikkilik (dummy) o‘zgaruvchilar."},
+   {"q":"Kodlash daftari nima?","o":["O‘zgaruvchilar, ularning savollari va kodlari ro‘yxati","Respondentlar ismlari ro‘yxati","Excel parollari daftari","Formulalar ro‘yxati"],"a":0,"e":"Har bir kod nimani anglatishini tushuntiradi."},
+   {"q":"300-satrga tushganda ham sarlavha ko‘rinib turishi uchun?","o":["Ko‘rinish → Sohalarni mahkamlash","Filtr","Shartli formatlash","Varaqni himoyalash"],"a":0,"e":"Yuqori satrni mahkamlash."},
+   {"q":"Kurs ustuniga faqat 1–4 qiymatlar kiritilishini qaysi vosita ta’minlaydi?","o":["Ma’lumotlarni tekshirish (Data Validation)","Dublikatlarni o‘chirish","Saralash","Aqlli jadval"],"a":0,"e":"Shart: butun son, 1 dan 4 gacha."},
+   {"q":"Birlashtirilgan (merge) kataklarning sotsiologik jadvaldagi asosiy zarari?","o":["Saralash va filtrlashni buzadi","Faylni og‘irlashtiradi","Rangni o‘zgartiradi","Chop etilmaydi"],"a":0,"e":"Merge — tahlil jadvalining dushmani."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Ishchi kitob, ishchi varaq va katak o‘rtasida qanday farq bor?</summary><p>Kitob — bitta Excel fayli; varaq — kitob ichidagi jadval sahifasi; katak — ustun va satr kesishmasidagi eng kichik ma’lumot birligi.</p></details>
+    <details class="qa"><summary>Katak manzili va diapazon qanday yoziladi?</summary><p>Manzil: ustun harfi + satr raqami (C7). Diapazon: birinchi va oxirgi katak ikki nuqta bilan (A2:F301).</p></details>
+    <details class="qa"><summary>Excel qanday ma’lumot turlarini ajratadi? Ularni qanday tanish mumkin?</summary><p>Son, matn, sana/vaqt, mantiqiy qiymat, formula. Sukut bo‘yicha son va sana o‘ngga, matn chapga tekislanadi; aniq tarkib formula satrida ko‘rinadi.</p></details>
+    <details class="qa"><summary>Kiritishdagi qanday tipik tuzoqlarni bilasiz?</summary><p>Kasr ajratgichi (vergul/nuqta), boshidagi nollarning yo‘qolishi, uzun sonlarning eksponensial ko‘rinishi, 1/2 ning sanaga aylanishi, birlik bilan yozilgan sonlar.</p></details>
+    <details class="qa"><summary>«Tartibli ma’lumot» tamoyilining uch qoidasi qanday?</summary><p>Bitta satr — bitta respondent, bitta ustun — bitta o‘zgaruvchi, bitta katak — bitta qiymat.</p></details>
+    <details class="qa"><summary>Kodlash nima va kodlash daftariga nimalar yoziladi?</summary><p>Javob variantlarini raqamlar bilan ifodalash. Daftarda o‘zgaruvchi nomi, savol matni, turi, kodlar va yo‘qolgan qiymat kodi yoziladi.</p></details>
+    <details class="qa"><summary>Yo‘qolgan qiymatni nega 0 bilan belgilab bo‘lmaydi?</summary><p>0 haqiqiy qiymat sifatida hisob-kitobga qo‘shiladi va o‘rtacha, foizlarni buzadi. Bo‘sh katak yoki maxsus kod ishlatiladi.</p></details>
+    <details class="qa"><summary>Dastlabki qayta ishlash qanday qadamlardan iborat?</summary><p>Dublikatlarni o‘chirish, yozilishni bir xillashtirish, matnni ustunlarga ajratish, mantiqiy chegaralarni tekshirish, ochiq javoblarni kodlash — barchasi xom ma’lumotning nusxasida.</p></details>
+    <details class="qa"><summary>Ma’lumotlarni tekshirish (Data Validation) qanday ishlaydi?</summary><p>Ustun yoki katakka ruxsat etilgan qiymatlar sharti beriladi; noto‘g‘ri qiymat kiritilganda xato xabari chiqadi; eski noto‘g‘ri qiymatlarni «Noto‘g‘ri ma’lumotlarni belgilash» ko‘rsatadi.</p></details>
+    <details class="qa"><summary>Tadqiqot ishchi kitobini qanday varaqlarga ajratish tavsiya etiladi?</summary><p>README, Xom_ma’lumot (himoyalangan), Kodlar, Tozalangan, Tahlil.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Raqamli ma’lumotlarni qayta ishlash, Big Data va hisoblash sotsiologiyasi»</b> (12 soat). Bu darsga bog‘liq qismi — sotsiologik ma’lumotlarni qayta ishlashga tayyor tuzilmada saqlash: kichik jadvaldan boshlanadigan «katta ma’lumot» madaniyati.</p>
+  <ol class="num-list">
+    <li>Variantingizdagi mavzu bo‘yicha 6–8 savollik qisqa anketa tuzing va kodlash daftarini Excel’ning «Kodlar» varag‘ida yozing.</li>
+    <li>Kamida 15 ta respondent (sinfdoshlar, oila a’zolari) javoblarini «Xom_ma’lumot» varag‘iga kiriting; ID, kodlar, yo‘qolgan qiymatlar qoidaga mos bo‘lsin.</li>
+    <li>«Tozalangan» varaqda: aqlli jadval, muzlatilgan sarlavha, son formatlari, kamida 2 ustunda ma’lumotlarni tekshirish. README’da bajargan tozalash qadamlaringizni yozing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Talabalarning ijtimoiy tarmoqlarda o‘tkazadigan vaqti (kunlik soat, asosiy platforma, kurs, jins).","Talabalarning yarim kunlik ishi (ishlaydimi, soha, haftalik soat, daromad oralig‘i).","Talabalar yotoqxonasidagi turmush sharoiti (qoniqish darajasi Likert shkalasida).","Kitobxonlik odati (oyiga o‘qilgan kitoblar, janr — bir nechta javob, format: qog‘oz/elektron).","Shahar jamoat transportidan foydalanish (marshrut turi, haftalik safarlar, qoniqish).","Onlayn xaridlar (platformalar — bir nechta javob, oylik xaridlar soni, to‘lov usuli).","Talabalarning sport bilan shug‘ullanishi (tur, haftalik mashg‘ulotlar, sabablar).","Ota-onalar bilan muloqotda messenjerlardan foydalanish (platforma, kunlik xabarlar, til).","Raqamli kutubxonadan foydalanish chastotasi va qoniqish (Likert matritsa, 4 ta fikr).","Talabalarning bo‘sh vaqti (mashg‘ulotlar — bir nechta javob, haftalik soat).","Ovqatlanish odatlari (kunlik ovqatlar soni, fast-fud chastotasi, oshxona bahosi).","Kasb tanlash motivlari (5 ta motiv bo‘yicha Likert baholash, kurs, jins)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Jadval «satr — respondent, ustun — o‘zgaruvchi» tamoyiliga to‘liq mos, ID bor</td><td>2</td></tr>
+    <tr><td>Kodlash daftari to‘liq (nom, savol, tur, kodlar, yo‘qolgan qiymat)</td><td>1</td></tr>
+    <tr><td>Formatlash va ma’lumotlarni tekshirish qo‘llangan, merge va «birlik katakda» xatolari yo‘q</td><td>1</td></tr>
+    <tr><td>Varaqlar tartibli, README va tozalash qadamlari yozilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Tuzilma</b>Kitob → varaq → katak; manzil C7, diapazon A2:F301.</div>
+    <div><b>Turlar</b>Son o‘ngda, matn chapda, sana — ichkarida son; formula satri haqiqatni ko‘rsatadi.</div>
+    <div><b>Tuzoqlar</b>Vergul/nuqta, boshidagi nollar, telefon raqamlar, «18 yosh», 1/2 → sana.</div>
+    <div><b>Tartibli ma’lumot</b>Satr — respondent, ustun — o‘zgaruvchi, katak — bitta qiymat.</div>
+    <div><b>Kodlash</b>Kodlar + kodlash daftari; yo‘qolgan qiymat ≠ 0; bir nechta javob → 0/1.</div>
+    <div><b>Formatlash</b>Son formatlari, Ctrl+T, muzlatish, shartli formatlash — o‘qish uchun.</div>
+    <div><b>Tozalash</b>Dublikatlar, bir xil yozilish, chegaralar — faqat nusxada.</div>
+    <div><b>Vositalar</b>Tekshirish, filtr, guruhlash, PivotTable, diagramma — keyingi darslarda chuqurroq.</div>
+  </div>
+</section>

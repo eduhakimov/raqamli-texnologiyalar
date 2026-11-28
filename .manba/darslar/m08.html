@@ -1,0 +1,421 @@
+<!--meta
+{
+  "lead": "«Yoshlarning 70 foizi kitob o‘qimaydi!» — bunday sarlavhani ko‘rganda birinchi savol: <b>70 foiz kimdan? Nechta odam so‘ralgan? Qanday so‘ralgan?</b> Statistika — sotsiologning raqamlar orqali haqiqatni ko‘rish va boshqalarni chalg‘itmaslik vositasi. Bu darsda statistik tahlilning maqsadi va bosqichlarini, mutlaq va nisbiy ko‘rsatkichlarni, foiz, o‘rtacha, mediana, moda va tarqoqlik ko‘rsatkichlarini, eng muhimi — ularni <b>to‘g‘ri talqin qilish</b>ni o‘rganasiz.",
+  "goals": [
+    "sotsiologik tadqiqotlarda statistik tahlilning maqsadi, vazifalari va bosqichlarini tushuntira olasiz",
+    "o‘zgaruvchining o‘lchov shkalasini (nominal, tartibli, interval, nisbat) aniqlab, unga mos statistik ko‘rsatkichni tanlay olasiz",
+    "chastotalar jadvalini tuzib, foiz, valid foiz va kumulyativ foizni hisoblay olasiz",
+    "o‘rtacha arifmetik, mediana va modani hisoblab, qaysi biri qachon to‘g‘ri ekanini asoslay olasiz",
+    "oraliq va standart chetlanish orqali javoblarning tarqoqligini baholay olasiz",
+    "tanlanma xatosini taxminan baholab, statistik natijalarni sotsiologik mazmunda to‘g‘ri talqin qila olasiz"
+  ],
+  "z": "Raqam gapiradi — to‘g‘ri tinglang",
+  "pyto": "Bugungi asosiy savol: «Bu son nimaga nisbatan?» Har qanday foiz, o‘rtacha yoki farqni ko‘rganingizda shu savolni bering — va siz allaqachon yarim sotsiologsiz."
+}
+-->
+<div class="hook"><b class="q">O‘rtacha maosh oshdi — lekin hech kim boyimadi. Qanday qilib?</b><p>Bir korxonada 9 ishchi oyiga 4 mln so‘mdan, direktor esa 60 mln so‘m oladi. «O‘rtacha maosh» — (9×4 + 60) / 10 = <b>9,6 mln so‘m</b>. Hisobot ajoyib ko‘rinadi, lekin 10 kishidan 9 tasi bu summani tushida ham ko‘rmagan. Mediana esa — <b>4 mln</b>, ya’ni tipik ishchining haqiqiy maoshi. Bitta ko‘rsatkichni noto‘g‘ri tanlash butun jamiyat haqidagi xulosani buzib yuboradi. Statistik tahlil asoslari — aynan shunday tuzoqlardan himoya.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Bosh to‘plam (population)","d":"Tadqiqot xulosalari tegishli bo‘lgan barcha obyektlar: «Andijon viloyatidagi barcha 1-kurs talabalari»."},
+   {"t":"Tanlanma (sample)","d":"Bosh to‘plamdan so‘rov uchun tanlangan qism: «shu talabalardan tasodifiy tanlangan 400 nafari». Hajmi <b>n</b> bilan belgilanadi."},
+   {"t":"Reprezentativlik","d":"Tanlanmaning bosh to‘plam tarkibini (jins, yosh, hudud…) to‘g‘ri aks ettirishi. Reprezentativ bo‘lmasa, xulosani umumlashtirib bo‘lmaydi."},
+   {"t":"O‘lchov shkalasi","d":"O‘zgaruvchi qiymatlarining turi: nominal, tartibli (ordinal), interval, nisbat. Qaysi statistikani hisoblash mumkinligini shkala belgilaydi."},
+   {"t":"Mutlaq ko‘rsatkich","d":"Natural birlikdagi son: 230 respondent, 48 ta «Ha» javobi, 4 soat. Alohida o‘zi ko‘p narsa aytmaydi."},
+   {"t":"Nisbiy ko‘rsatkich","d":"Ikki sonning nisbati: ulush, foiz, indeks, 1000 kishiga to‘g‘ri keladigan miqdor. Guruhlarni solishtirish imkonini beradi."},
+   {"t":"Chastota (frequency)","d":"Har bir javob varianti necha marta uchragani. Chastotalar jadvali — tavsifiy statistikaning birinchi qadami."},
+   {"t":"Mediana","d":"Tartiblangan qatorning o‘rtasidagi qiymat: respondentlarning yarmi undan kam, yarmi undan ko‘p. Chetki qiymatlarga sezgir emas."},
+   {"t":"Moda","d":"Eng ko‘p uchraydigan qiymat yoki javob varianti. Nominal o‘zgaruvchilar uchun yagona markaziy ko‘rsatkich."},
+   {"t":"Standart chetlanish (SD)","d":"Qiymatlarning o‘rtachadan o‘rtacha qanchalik uzoqligi. Kichik SD — javoblar bir-biriga yaqin, katta SD — fikrlar tarqoq."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Maqsad, vazifa, bosqichlar" data-sub="8.1-mavzu">
+  <h2>Sotsiologik tadqiqotlarda statistik tahlilning maqsadi, vazifalari va asosiy bosqichlari</h2>
+  <p class="lead-p">Anketalar yig‘ildi, jadvalga kiritildi (2–7-darslar). Endi bu minglab katakchalardan <b>jamiyat haqida ma’noli xulosa</b> chiqarish kerak. Bu ishni statistik tahlil bajaradi.</p>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Sotsiologik ma’lumotlarni statistik tahlil qilish</strong> — empirik ma’lumotlarni miqdoriy usullar yordamida tavsiflash, guruhlar o‘rtasidagi farqlar va o‘zgaruvchilar orasidagi bog‘liqliklarni aniqlash hamda tanlanma natijalarini bosh to‘plamga asosli umumlashtirish jarayoni.</p></div>
+
+  <h3>Maqsad va vazifalar</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">🎯 Maqsad</h4><p>Ijtimoiy hodisalar (fikrlar, xulq-atvor, turmush sharoiti) haqida <b>ishonchli, tekshirib bo‘ladigan va solishtirib bo‘ladigan</b> bilim olish; tadqiqot gipotezalarini raqamlar bilan tasdiqlash yoki rad etish.</p></div>
+    <div class="card"><h4 style="margin-top:0">📋 Vazifalar</h4><ul>
+      <li><b>Tavsiflash:</b> «Qancha? Qanday taqsimlangan?» — chastotalar, foizlar, o‘rtachalar.</li>
+      <li><b>Solishtirish:</b> «Guruhlar farq qiladimi?» — erkak/ayol, shahar/qishloq.</li>
+      <li><b>Bog‘liqlikni aniqlash:</b> «Bir belgi ikkinchisi bilan bog‘liqmi?» — yosh va internetdan foydalanish.</li>
+      <li><b>Umumlashtirish:</b> «Tanlanmadagi natija butun aholiga qanchalik to‘g‘ri?» — tanlanma xatosi, ishonch oralig‘i.</li>
+    </ul></div>
+  </div>
+
+  <h3>Statistik tahlilning asosiy bosqichlari</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 700 150" role="img" aria-label="Statistik tahlil bosqichlari">
+      <defs><marker id="m08ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#7A8296"/></marker></defs>
+      <g font-family="Nunito, sans-serif" text-anchor="middle">
+        <rect x="5" y="25" width="125" height="80" rx="14" fill="#E8F1FB" stroke="#2563EB"/><text x="67" y="52" font-size="14" font-weight="700" fill="#1A2233">1. Tayyorlash</text><text x="67" y="72" font-size="11.5" fill="#465068">tekshirish, kodlash,</text><text x="67" y="88" font-size="11.5" fill="#465068">tozalash</text>
+        <rect x="145" y="25" width="125" height="80" rx="14" fill="#E7F6EE" stroke="#107C41"/><text x="207" y="52" font-size="14" font-weight="700" fill="#1A2233">2. Tavsifiy</text><text x="207" y="72" font-size="11.5" fill="#465068">chastota, %, o‘rtacha,</text><text x="207" y="88" font-size="11.5" fill="#465068">mediana, SD</text>
+        <rect x="285" y="25" width="125" height="80" rx="14" fill="#F3E8FF" stroke="#9333EA"/><text x="347" y="52" font-size="14" font-weight="700" fill="#1A2233">3. Analitik</text><text x="347" y="72" font-size="11.5" fill="#465068">kesishma jadval,</text><text x="347" y="88" font-size="11.5" fill="#465068">guruhlar, bog‘liqlik</text>
+        <rect x="425" y="25" width="125" height="80" rx="14" fill="#FEF3C7" stroke="#B45309"/><text x="487" y="52" font-size="14" font-weight="700" fill="#1A2233">4. Umumlashtirish</text><text x="487" y="72" font-size="11.5" fill="#465068">tanlanma xatosi,</text><text x="487" y="88" font-size="11.5" fill="#465068">ahamiyatlilik</text>
+        <rect x="565" y="25" width="130" height="80" rx="14" fill="#FFE4E6" stroke="#E11D48"/><text x="630" y="52" font-size="14" font-weight="700" fill="#1A2233">5. Talqin</text><text x="630" y="72" font-size="11.5" fill="#465068">sotsiologik ma’no,</text><text x="630" y="88" font-size="11.5" fill="#465068">hisobot</text>
+        <g stroke="#7A8296" stroke-width="2" marker-end="url(#m08ar)"><line x1="130" y1="65" x2="143" y2="65"/><line x1="270" y1="65" x2="283" y2="65"/><line x1="410" y1="65" x2="423" y2="65"/><line x1="550" y1="65" x2="563" y2="65"/></g>
+        <text x="350" y="135" font-size="12" fill="#7A8296">Har bir bosqich oldingisiga tayanadi: «iflos» ma’lumotdan to‘g‘ri xulosa chiqmaydi</text>
+      </g>
+    </svg>
+    <figcaption><b>8.1-rasm.</b> Sotsiologik ma’lumotlarni statistik tahlil qilish bosqichlari</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">8.1-jadval. Bosqichlar mazmuni va raqamli vositalari</div>
+  <table><thead><tr><th>Bosqich</th><th>Nima qilinadi</th><th>Vosita (Excel misolida)</th></tr></thead><tbody>
+    <tr><td>1. Ma’lumotni tayyorlash</td><td>to‘liqlikni tekshirish, mantiqiy xatolarni topish, javoblarni kodlash (Ayol = 1, Erkak = 2), yo‘q javoblarni belgilash</td><td>COUNTBLANK, IF+OR, Find &amp; Replace, filtr</td></tr>
+    <tr><td>2. Tavsifiy tahlil</td><td>har bir o‘zgaruvchi bo‘yicha chastotalar, foizlar, markaziy tendensiya va tarqoqlik</td><td>COUNTIF, AVERAGE, MEDIAN, STDEV.S</td></tr>
+    <tr><td>3. Analitik tahlil</td><td>guruhlarni solishtirish, kesishma jadvallar, bog‘liqlik koeffitsientlari</td><td>COUNTIFS, AVERAGEIF, PivotTable, CORREL</td></tr>
+    <tr><td>4. Umumlashtirish</td><td>natijaning tasodif emasligini va bosh to‘plamga tegishliligini baholash</td><td>tanlanma xatosi, statistik testlar (9-ma’ruzada — maxsus dasturlarda)</td></tr>
+    <tr><td>5. Talqin va taqdimot</td><td>raqamlarni sotsiologik tilga o‘girish, cheklovlarni ko‘rsatish</td><td>jadval, diagramma (10–11-ma’ruzalar), hisobot</td></tr>
+  </tbody></table></div>
+
+  <h3>O‘lchov shkalalari: qaysi statistikani hisoblash mumkin?</h3>
+  <p>Statistikaning eng muhim qoidasi: <b>hisob-kitob o‘zgaruvchining turiga mos bo‘lishi kerak</b>. «Jinsning o‘rtachasi 1,4» — Excel buni bemalol hisoblaydi (Ayol=1, Erkak=2 kodlangan bo‘lsa), lekin bu son hech qanday ma’noga ega emas.</p>
+  <div class="table-wrap"><div class="cap">8.2-jadval. O‘lchov shkalalari va ruxsat etilgan ko‘rsatkichlar</div>
+  <table><thead><tr><th>Shkala</th><th>Xususiyati</th><th>Sotsiologik misol</th><th>Markaziy ko‘rsatkich</th></tr></thead><tbody>
+    <tr><td><b>Nominal</b></td><td>faqat nomlar, tartib yo‘q</td><td>jins, millat, hudud, asosiy yangilik manbai</td><td>moda, foizlar</td></tr>
+    <tr><td><b>Tartibli (ordinal)</b></td><td>tartib bor, oraliqlar teng emas</td><td>ma’lumot darajasi; «umuman qoniqmayman … to‘liq qoniqaman»</td><td>mediana, moda (o‘rtacha — ehtiyotkorlik bilan)</td></tr>
+    <tr><td><b>Interval</b></td><td>teng oraliqlar, tabiiy nol yo‘q</td><td>harorat (°C), tug‘ilgan yil</td><td>o‘rtacha, mediana, moda</td></tr>
+    <tr><td><b>Nisbat (ratio)</b></td><td>teng oraliqlar va tabiiy nol</td><td>yosh, daromad, oila a’zolari soni, kunlik soat</td><td>o‘rtacha, mediana, moda; «2 marta ko‘p» deyish mumkin</td></tr>
+  </tbody></table></div>
+  <div class="w-match" data-title="O‘zgaruvchi ↔ shkala"><script type="application/json">
+  [["Respondentning millati","Nominal"],["Hayotdan qoniqish: 1–5 ball","Tartibli (ordinal)"],["Oylik daromad, so‘m","Nisbat (ratio)"],["Ma’lumoti: o‘rta / o‘rta maxsus / oliy","Tartibli (ordinal)"],["Tug‘ilgan yili","Interval"],["Oiladagi bolalar soni","Nisbat (ratio)"]]
+  </script></div>
+  <div class="w-order" data-title="Tahlil bosqichlarini tartiblang" data-desc="So‘rovnoma natijalari bilan ishlash bosqichlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Anketalarning to‘liqligi va mantiqiy xatolarini tekshirish","Javoblarni kodlash va yo‘q javoblarni belgilash","Har bir savol bo‘yicha chastotalar va foizlarni hisoblash","Guruhlarni solishtirish va bog‘liqliklarni izlash","Natijaning tasodif emasligini va tanlanma xatosini baholash","Sotsiologik talqin yozib, hisobot tayyorlash"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tavsifiy ko‘rsatkichlar" data-sub="8.2-mavzu">
+  <h2>Mutlaq va nisbiy ko‘rsatkichlar, foiz, o‘rtacha qiymat va boshqa tavsifiy statistik ko‘rsatkichlarni aniqlash</h2>
+  <p class="lead-p">Tavsifiy statistika «nima bor?» degan savolga javob beradi. U uch guruh ko‘rsatkichdan iborat: <b>chastotalar va foizlar</b>, <b>markaziy tendensiya</b> (o‘rtacha, mediana, moda) va <b>tarqoqlik</b> (oraliq, standart chetlanish).</p>
+
+  <h3>Mutlaq va nisbiy ko‘rsatkichlar</h3>
+  <p>«Andijonda 1200 nafar, Namanganda 900 nafar yosh so‘rovda “ishsizman” deb javob berdi» — mutlaq sonlar. Qayerda vaziyat og‘irroq? Bilmaymiz, chunki har viloyatda nechta odam so‘ralganini bilmaymiz. Nisbiy ko‘rsatkich bu muammoni hal qiladi.</p>
+  <div class="table-wrap"><div class="cap">8.3-jadval. Nisbiy ko‘rsatkich turlari</div>
+  <table><thead><tr><th>Turi</th><th>Formula</th><th>Sotsiologik misol</th></tr></thead><tbody>
+    <tr><td>Tuzilma (struktura)</td><td>qism / butun × 100</td><td>respondentlarning 58% i — ayollar</td></tr>
+    <tr><td>Taqqoslash</td><td>A guruh / B guruh</td><td>shahar yoshlari qishloqdagilarga nisbatan 1,3 marta ko‘p onlayn xarid qiladi</td></tr>
+    <tr><td>Dinamika (indeks)</td><td>joriy davr / bazis davr × 100</td><td>volontyorlar soni 2024-yilga nisbatan 125% (25% o‘sish)</td></tr>
+    <tr><td>Intensivlik</td><td>hodisa soni / aholi × 1000</td><td>1000 aholiga to‘g‘ri keladigan nikohlar soni</td></tr>
+    <tr><td>Koordinatsiya</td><td>bir qism / boshqa qism</td><td>har 100 erkakka to‘g‘ri keladigan ayollar soni</td></tr>
+  </tbody></table></div>
+
+  <h3>Chastotalar jadvali: foiz, valid foiz, kumulyativ foiz</h3>
+  <p>Har bir savolning tahlili chastotalar jadvalidan boshlanadi. Unda to‘rt ustun bo‘ladi:</p>
+  <ul>
+    <li><b>Chastota (f)</b> — variant necha marta tanlangani.</li>
+    <li><b>Foiz</b> — barcha respondentlarga (javob bermaganlar ham) nisbatan: f / N × 100.</li>
+    <li><b>Valid (haqiqiy) foiz</b> — faqat javob berganlarga nisbatan: f / (N − javobsizlar) × 100. Hisobotlarda odatda shu ishlatiladi.</li>
+    <li><b>Kumulyativ (to‘plangan) foiz</b> — shu va undan oldingi variantlar valid foizlari yig‘indisi. Tartibli shkalada mazmunli: «talabalarning 75% i kuniga 3 soatgacha…».</li>
+  </ul>
+  <p>Quyidagi laboratoriyada «Yangiliklarni asosan qayerdan bilasiz?» savoliga javoblarni o‘zingiz qo‘shing. Jadval va diagramma darhol o‘zgaradi. «Javob yo‘q» qo‘shib, foiz va valid foiz qanday ajralishini kuzating.</p>
+
+  <div class="card" id="m08-freq">
+    <style>
+      #m08-freq .m08-b{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+      #m08-freq table{width:100%;border-collapse:collapse;font-size:.9rem}
+      #m08-freq th,#m08-freq td{border:1px solid var(--line);padding:6px 8px;text-align:right}
+      #m08-freq th:first-child,#m08-freq td:first-child{text-align:left}
+      #m08-freq th{background:var(--surface-2)}
+      #m08-freq tr.m08-miss td{color:var(--muted);font-style:italic}
+      #m08-freq tr.m08-tot td{font-weight:700}
+      #m08-freq .m08-bars{margin-top:12px;display:grid;gap:6px}
+      #m08-freq .m08-bar{display:grid;grid-template-columns:110px 1fr 58px;align-items:center;gap:8px;font-size:.88rem}
+      #m08-freq .m08-bar i{display:block;height:18px;border-radius:6px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .3s}
+      #m08-freq .m08-note{margin-top:10px;font-size:.92rem;padding:10px 12px;border-radius:10px;background:var(--surface-2)}
+    </style>
+    <h4 style="margin-top:0">📋 Chastotalar laboratoriyasi: «Yangiliklarni asosan qayerdan bilasiz?»</h4>
+    <div class="m08-b"></div>
+    <div class="m08-b"><button type="button" class="btn sm m08-r">🎲 +20 tasodifiy javob</button><button type="button" class="btn sm m08-u">↶ Oxirgisini o‘chirish</button><button type="button" class="btn sm m08-c">✕ Tozalash</button></div>
+    <div class="table-wrap" style="margin:0"><table><thead><tr><th>Javob</th><th>f</th><th>Foiz</th><th>Valid foiz</th><th>Kumulyativ %</th></tr></thead><tbody></tbody></table></div>
+    <div class="m08-bars"></div>
+    <div class="m08-note"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m08-freq'); if(!w) return;
+    var V=['Telegram','Instagram','YouTube','Televizor','Do‘stlar/oila'], MISS='Javob yo‘q', W=[38,22,18,14,8];
+    var log=[], init=[0,0,0,1,0,2,1,0,4,2,0,1,3,0,'m',0,2,1,0,3];
+    init.forEach(function(x){log.push(x==='m'?-1:x);});
+    var bx=w.querySelectorAll('.m08-b')[0];
+    V.concat([MISS]).forEach(function(v,i){var b=document.createElement('button');b.type='button';b.className='btn sm'+(i===V.length?'':' primary');b.textContent='+ '+v;b.onclick=function(){log.push(i===V.length?-1:i);draw();};bx.appendChild(b);});
+    w.querySelector('.m08-r').onclick=function(){for(var k=0;k<20;k++){var r=Math.random()*105,s=0,p=-1;for(var j=0;j<W.length;j++){s+=W[j];if(r<s){p=j;break;}}log.push(p);}draw();};
+    w.querySelector('.m08-u').onclick=function(){log.pop();draw();};
+    w.querySelector('.m08-c').onclick=function(){log=[];draw();};
+    function f1(x){return (Math.round(x*10)/10).toFixed(1);}
+    function draw(){
+      var N=log.length, f=V.map(function(){return 0;}), m=0;
+      log.forEach(function(x){if(x<0)m++;else f[x]++;});
+      var val=N-m, cum=0, h='', bars='', max=Math.max.apply(null,f), modeI=max?f.indexOf(max):-1, mN=max?V[modeI]:'—', mf=max?f[modeI]:0;
+      V.forEach(function(v,i){var p=N?f[i]/N*100:0, vp=val?f[i]/val*100:0; cum+=vp;
+        h+='<tr><td>'+v+'</td><td>'+f[i]+'</td><td>'+f1(p)+'</td><td>'+f1(vp)+'</td><td>'+f1(cum)+'</td></tr>';
+        bars+='<div class="m08-bar"><span>'+v+'</span><i style="width:'+(val?vp:0)+'%"></i><b>'+f1(vp)+'%</b></div>';});
+      h+='<tr class="m08-miss"><td>'+MISS+'</td><td>'+m+'</td><td>'+f1(N?m/N*100:0)+'</td><td>—</td><td>—</td></tr>';
+      h+='<tr class="m08-tot"><td>Jami</td><td>'+N+'</td><td>'+(N?'100.0':'0.0')+'</td><td>'+(val?'100.0':'—')+'</td><td></td></tr>';
+      w.querySelector('tbody').innerHTML=h; w.querySelector('.m08-bars').innerHTML=bars;
+      w.querySelector('.m08-note').innerHTML=N?('N = <b>'+N+'</b>, javob berganlar = <b>'+val+'</b>. Moda — <b>'+mN+'</b>. '+(m&&!max?'Hozircha faqat «Javob yo‘q» bor — valid foizni hisoblab bo‘lmaydi.':'')+(m&&max?'«Javob yo‘q» bor bo‘lgani uchun foiz va valid foiz farq qiladi: masalan, '+mN+' — '+f1(N?mf/N*100:0)+'% (barchadan) va '+f1(val?mf/val*100:0)+'% (javob berganlardan).':(m?'':'Javobsizlar yo‘q — foiz va valid foiz bir xil.'))+(N<30?' <br>⚠ N 30 dan kichik: foizlar beqaror, bitta javob ham bir necha foizga ta’sir qiladi.':'')+' <br>Diqqat: bu savol nominal — kumulyativ foiz bu yerda mazmun kasb etmaydi (variantlar tartibi ixtiyoriy).'):'Javob qo‘shing.';
+    }
+    draw();
+  })();
+  </script>
+
+  <h3>Markaziy tendensiya: o‘rtacha, mediana, moda</h3>
+  <div class="table-wrap"><div class="cap">8.4-jadval. Markaziy tendensiya ko‘rsatkichlari</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Qanday topiladi</th><th>Excel</th><th>Qachon to‘g‘ri</th></tr></thead><tbody>
+    <tr><td>O‘rtacha arifmetik (x̄)</td><td>yig‘indi / soni</td><td><code>AVERAGE</code></td><td>nisbat/interval shkala, chetki qiymatlar yo‘q, taqsimot simmetrik</td></tr>
+    <tr><td>Mediana (Me)</td><td>tartiblangan qatorning o‘rtasi (juft sonda — ikki o‘rtadagining o‘rtachasi)</td><td><code>MEDIAN</code></td><td>daromad, narx kabi «qiyshiq» taqsimotlar; tartibli shkala</td></tr>
+    <tr><td>Moda (Mo)</td><td>eng ko‘p uchraydigan qiymat</td><td><code>MODE.SNGL</code>, COUNTIF bilan</td><td>nominal shkala; «eng ommabop javob»</td></tr>
+  </tbody></table></div>
+  <p><b>Misol.</b> 7 talabaning kunlik ijtimoiy tarmoq soati: 2, 3, 3, 4, 5, 6, 12. O‘rtacha = 35 / 7 = <b>5</b>; mediana (4-o‘rindagi) = <b>4</b>; moda = <b>3</b>. Bitta «12 soatlik» talaba o‘rtachani mediana va modadan yuqoriga tortdi. Laboratoriyada buni o‘zingiz ko‘ring: oxirgi respondentning daromadini sudrab, o‘rtacha va mediana qanday harakatlanishini kuzating.</p>
+
+  <div class="card" id="m08-mm">
+    <style>
+      #m08-mm svg{width:100%;height:auto;display:block}
+      #m08-mm input[type=range]{width:100%;accent-color:var(--accent-2)}
+      #m08-mm .m08-st{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+      @media (max-width:640px){#m08-mm .m08-st{grid-template-columns:repeat(2,1fr)}}
+      #m08-mm .m08-st div{padding:8px 10px;border-radius:10px;background:var(--surface-2);text-align:center;font-size:.85rem}
+      #m08-mm .m08-st b{display:block;font:800 1.25rem var(--f-mono)}
+      #m08-mm .m08-t{margin-top:10px;font-size:.93rem}
+    </style>
+    <h4 style="margin-top:0">⚖ O‘rtacha va mediana: «direktor effekti»</h4>
+    <p style="margin:.2em 0">Mahalladagi 9 oilaning oylik daromadi (mln so‘m). 9-oila daromadini o‘zgartiring:</p>
+    <input type="range" min="5" max="120" value="9" aria-label="9-oila daromadi">
+    <svg viewBox="0 0 700 120" aria-label="Sonlar o‘qi"></svg>
+    <div class="m08-st"><div>O‘rtacha<b class="m08-a">–</b></div><div>Mediana<b class="m08-m">–</b></div><div>Moda<b class="m08-o">–</b></div><div>Standart chetlanish<b class="m08-s">–</b></div></div>
+    <div class="m08-t"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m08-mm'); if(!w) return;
+    var base=[3,4,4,4,5,6,7,8], sl=w.querySelector('input'), sv=w.querySelector('svg');
+    function stats(a){var n=a.length,s=0,i;for(i=0;i<n;i++)s+=a[i];var mu=s/n,b=a.slice().sort(function(x,y){return x-y;}),me=n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2,c={},mo=null,bc=1;for(i=0;i<n;i++){c[a[i]]=(c[a[i]]||0)+1;if(c[a[i]]>bc){bc=c[a[i]];mo=a[i];}}var q=0;for(i=0;i<n;i++)q+=(a[i]-mu)*(a[i]-mu);return {mu:mu,me:me,mo:mo,sd:Math.sqrt(q/(n-1))};}
+    function draw(){
+      var x=+sl.value, a=base.concat([x]), s=stats(a), mx=Math.max(20,x+5);
+      function X(v){return 30+v/mx*640;}
+      var h='<line x1="30" y1="70" x2="670" y2="70" stroke="#7A8296" stroke-width="2"/>';
+      for(var t=0;t<=mx;t+=(mx>60?20:5)){h+='<line x1="'+X(t)+'" y1="66" x2="'+X(t)+'" y2="74" stroke="#7A8296"/><text x="'+X(t)+'" y="92" font-size="11" text-anchor="middle" fill="#7A8296">'+t+'</text>';}
+      var cnt={};a.forEach(function(v,i){cnt[v]=(cnt[v]||0)+1;var y=58-(cnt[v]-1)*13;h+='<circle cx="'+X(v)+'" cy="'+y+'" r="6" fill="'+(i===8?'#F2706A':'#2563EB')+'"/>';});
+      h+='<line x1="'+X(s.mu)+'" y1="14" x2="'+X(s.mu)+'" y2="80" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="5 3"/><text x="'+X(s.mu)+'" y="12" font-size="12" text-anchor="middle" fill="#DC2626" font-weight="700">o‘rtacha</text>';
+      h+='<line x1="'+X(s.me)+'" y1="24" x2="'+X(s.me)+'" y2="80" stroke="#059669" stroke-width="2.5"/><text x="'+X(s.me)+'" y="112" font-size="12" text-anchor="middle" fill="#059669" font-weight="700">mediana</text>';
+      sv.innerHTML=h;
+      w.querySelector('.m08-a').textContent=s.mu.toFixed(2); w.querySelector('.m08-m').textContent=s.me; w.querySelector('.m08-o').textContent=s.mo===null?'yo‘q':s.mo; w.querySelector('.m08-s').textContent=s.sd.toFixed(2);
+      var below=a.filter(function(v){return v<s.mu;}).length;
+      w.querySelector('.m08-t').innerHTML='9 oiladan <b>'+below+'</b> tasining daromadi o‘rtachadan past. '+(s.mu-s.me>2?'O‘rtacha medianadan '+(s.mu-s.me).toFixed(1)+' mln yuqori — bitta boy oila o‘rtachani «tortib» ketdi. Bu holda <b>mediana</b> tipik oilani to‘g‘riroq tasvirlaydi.':'O‘rtacha va mediana yaqin — taqsimot taxminan simmetrik, ikkalasidan ham foydalanish mumkin.');
+    }
+    sl.addEventListener('input',draw); draw();
+  })();
+  </script>
+
+  <h3>Tarqoqlik: javoblar qanchalik bir xil?</h3>
+  <p>Ikki guruhning o‘rtacha qoniqishi bir xil — 3,0. Lekin birinchi guruhda hamma «3» degan, ikkinchisida yarmi «1», yarmi «5». Jamiyat uchun bu butunlay boshqa manzara: ikkinchi guruh <b>qutblashgan</b>. Buni tarqoqlik ko‘rsatkichlari ko‘rsatadi.</p>
+  <div class="table-wrap"><div class="cap">8.5-jadval. Tarqoqlik ko‘rsatkichlari</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Ma’nosi</th><th>Excel</th></tr></thead><tbody>
+    <tr><td>Oraliq (range)</td><td>max − min</td><td><code>=MAX(…)-MIN(…)</code></td></tr>
+    <tr><td>Kvartillar, kvartillararo oraliq</td><td>o‘rtadagi 50% respondentlar qaysi oraliqda</td><td><code>=QUARTILE.INC(…;3)-QUARTILE.INC(…;1)</code></td></tr>
+    <tr><td>Dispersiya (s²)</td><td>o‘rtachadan chetlanishlar kvadratlarining o‘rtachasi (tanlanmada n−1 ga bo‘linadi)</td><td><code>=VAR.S(…)</code></td></tr>
+    <tr><td>Standart chetlanish (s)</td><td>dispersiyaning kvadrat ildizi, o‘zgaruvchi birligida</td><td><code>=STDEV.S(…)</code></td></tr>
+    <tr><td>Variatsiya koeffitsienti</td><td>s / x̄ × 100%; 33% dan katta bo‘lsa, to‘plam bir jinsli emas deb hisoblanadi</td><td><code>=STDEV.S(…)/AVERAGE(…)*100</code></td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Hisoblab ko‘ring</span><p>Qiymatlar: 2, 4, 6. O‘rtacha = 4. Chetlanishlar: −2, 0, +2; kvadratlari: 4, 0, 4; yig‘indi = 8; dispersiya = 8 / (3 − 1) = 4; standart chetlanish = √4 = <b>2</b>. Ya’ni javoblar o‘rtachadan taxminan 2 birlik uzoqlikda tarqalgan.</p></div>
+
+  <div class="w-quiz" data-title="8.2-mavzu bo‘yicha savollar"><script type="application/json">
+  [{"q":"200 respondentdan 20 tasi savolga javob bermagan, 90 tasi «Ha» degan. «Ha» ning valid foizi?","o":["50%","45%","90%","55%"],"a":0,"e":"Valid foiz = 90 / (200 − 20) × 100 = 90 / 180 × 100 = 50%. Oddiy foiz esa 45%."},
+   {"q":"Qiymatlar: 1, 2, 2, 3, 7. Mediana va moda?","o":["Me = 2, Mo = 2","Me = 3, Mo = 2","Me = 2, Mo = 7","Me = 3, Mo = 3"],"a":0,"e":"Tartiblangan qatorning 3-elementi — 2; eng ko‘p uchraydigan ham 2."},
+   {"q":"«Respondentlarning millati» uchun qaysi markaziy ko‘rsatkich to‘g‘ri?","o":["Moda","O‘rtacha arifmetik","Mediana","Standart chetlanish"],"a":0,"e":"Nominal shkala — faqat moda va foizlar."},
+   {"q":"Volontyorlar soni 2024-yilda 400, 2025-yilda 500 nafar. Dinamika indeksi?","o":["125%","25%","80%","100 nafar"],"a":0,"e":"500/400 × 100 = 125% (ya’ni 25% ga o‘sgan; mutlaq o‘sish — 100 nafar)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Natijalarni talqin qilish" data-sub="8.3-mavzu">
+  <h2>Statistik natijalarni sotsiologik mazmunda talqin qilish tamoyillari</h2>
+  <p class="lead-p">Raqam o‘zi hech narsani isbotlamaydi — uni <b>sotsiolog gapirtiradi</b>. Talqin — eng mas’uliyatli bosqich: aynan shu yerda to‘g‘ri hisoblangan son noto‘g‘ri xulosaga aylanishi mumkin.</p>
+
+  <h3>Talqinning 7 tamoyili</h3>
+  <ol class="num-list">
+    <li><b>Asosni ko‘rsating.</b> «60%» emas, «so‘ralgan 400 nafar talabaning 60 foizi (n = 400)». Foiz kimga nisbatan hisoblanganini yozing: barcha respondentlarmi yoki faqat javob berganlarmi?</li>
+    <li><b>Kichik tanlanmadan ehtiyot bo‘ling.</b> 10 kishidan 6 tasi — «60%», lekin bitta odam fikrini o‘zgartirsa, 50% yoki 70% bo‘ladi. n &lt; 30 bo‘lsa, foizlar o‘rniga sonlarni ham bering.</li>
+    <li><b>Tanlanma xatosini hisobga oling.</b> Tasodifiy tanlanmadagi natija bosh to‘plamdagi haqiqiy qiymatdan farq qilishi mumkin. 52% va 48% farqi n = 400 da tasodif bo‘lishi mumkin.</li>
+    <li><b>Bog‘liqlik ≠ sabab.</b> «Ko‘p kitob o‘qiydiganlarning baholari yuqori» — kitob baho sababimi? Yoki ikkalasining sababi — oilaviy muhit? Korrelyatsiya sababiyatni isbotlamaydi.</li>
+    <li><b>Umumlashtirish chegarasini biling.</b> Telegram-kanal obunachilari orasidagi so‘rov natijasini «O‘zbekiston yoshlari» deb umumlashtirib bo‘lmaydi — tanlanma reprezentativ emas.</li>
+    <li><b>Savol matniga e’tibor bering.</b> «Davlat xizmatlari sifatidan qoniqasizmi?» va «Davlat xizmatlarida qanday muammolarga duch keldingiz?» savollari bir xil mavzuda turlicha natija beradi.</li>
+    <li><b>Ortiqcha aniqlikdan qoching.</b> «47,3829%» — soxta aniqlik. 1 xonagacha yaxlitlash yetarli, n kichik bo‘lsa — butun songacha.</li>
+  </ol>
+
+  <h3>Tanlanma xatosi: «±3%» qayerdan keladi?</h3>
+  <p>Jamoatchilik fikri so‘rovlarida «xatolik chegarasi ±3,1%» degan yozuvni ko‘rgansiz. Oddiy tasodifiy tanlanmada 95% ishonchlilik darajasi uchun u taxminan quyidagicha hisoblanadi:</p>
+  <pre class="code"><span class="code-cap">tanlanma xatosi (95%)</span>Δ = 1,96 × √( p × (1 − p) / n )
+
+p — ulush (masalan, 0,5), n — tanlanma hajmi
+n = 1000, p = 0,5  →  Δ ≈ 1,96 × √(0,25 / 1000) ≈ 0,031 = ±3,1%</pre>
+  <p>Kalkulyatorda tanlanma hajmi va natijani o‘zgartiring. E’tibor bering: xatoni 2 marta kamaytirish uchun tanlanmani <b>4 marta</b> oshirish kerak.</p>
+
+  <div class="card" id="m08-moe">
+    <style>
+      #m08-moe label{display:block;margin-top:8px;font-weight:600}
+      #m08-moe input[type=range]{width:100%;accent-color:var(--accent)}
+      #m08-moe .m08-big{font:800 2rem var(--f-mono);color:var(--accent)}
+      #m08-moe .m08-ci{position:relative;height:46px;margin:14px 0 4px;border-radius:10px;background:var(--surface-2)}
+      #m08-moe .m08-ci i{position:absolute;top:8px;height:30px;border-radius:8px;background:rgba(37,99,235,.25);border:2px solid var(--accent)}
+      #m08-moe .m08-ci b{position:absolute;top:2px;width:3px;height:42px;background:var(--accent-2)}
+      #m08-moe .m08-ax{display:flex;justify-content:space-between;font:.75rem var(--f-mono);color:var(--muted)}
+    </style>
+    <h4 style="margin-top:0">🎯 Tanlanma xatosi kalkulyatori</h4>
+    <label>Tanlanma hajmi n = <span class="m08-n"></span></label>
+    <input type="range" class="m08-in" min="0" max="100" value="62" aria-label="Tanlanma hajmi">
+    <label>So‘rovdagi natija p = <span class="m08-p"></span>% («Ha» deganlar)</label>
+    <input type="range" class="m08-ip" min="1" max="99" value="55" aria-label="Natija foizi">
+    <div style="margin-top:10px">Xatolik chegarasi: <span class="m08-big"></span></div>
+    <div class="m08-ci"><i></i><b></b></div>
+    <div class="m08-ax"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+    <p class="m08-txt" style="margin:.6em 0 0"></p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m08-moe'); if(!w) return;
+    var a=w.querySelector('.m08-in'), b=w.querySelector('.m08-ip');
+    function n(){var t=+a.value/100;return Math.round(Math.pow(10,1.3+t*2.4)/10)*10||20;}
+    function draw(){
+      var N=n(), p=+b.value/100, d=1.96*Math.sqrt(p*(1-p)/N)*100, lo=Math.max(0,p*100-d), hi=Math.min(100,p*100+d);
+      w.querySelector('.m08-n').textContent=N; w.querySelector('.m08-p').textContent=Math.round(p*100);
+      w.querySelector('.m08-big').textContent='±'+d.toFixed(1)+'%';
+      var i=w.querySelector('.m08-ci i'); i.style.left=lo+'%'; i.style.width=(hi-lo)+'%'; w.querySelector('.m08-ci b').style.left='calc('+(p*100)+'% - 1px)';
+      var t='95% ishonch bilan aytish mumkin: bosh to‘plamdagi haqiqiy ulush taxminan <b>'+lo.toFixed(1)+'% – '+hi.toFixed(1)+'%</b> oralig‘ida. ';
+      if(lo<50&&hi>50) t+='Oraliq 50% ni o‘z ichiga oladi — «ko‘pchilik qo‘llab-quvvatlaydi» deb aniq aytib bo‘lmaydi!';
+      else t+=(p>0.5?'Oraliq to‘liq 50% dan yuqori — «ko‘pchilik» degan xulosa asosli.':'Oraliq to‘liq 50% dan past — «ozchilik» degan xulosa asosli.');
+      w.querySelector('.m08-txt').innerHTML=t+' <span style="color:var(--muted)">(Formula faqat tasodifiy tanlanma uchun to‘g‘ri; onlayn «kim xohlasa — javob bersin» so‘rovida xato bundan ancha katta va uni baholab bo‘lmaydi.)</span>';
+    }
+    a.addEventListener('input',draw); b.addEventListener('input',draw); draw();
+  })();
+  </script>
+
+  <h3>Talqin namunasi: «raqam» → «jumla»</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Quruq yoki noto‘g‘ri</h4><p>«Natija: 63,2479%. Ayollar 3,8, erkaklar 3,6. Demak, ayollar baxtliroq. Ijtimoiy tarmoq odamlarni baxtsiz qiladi, chunki korrelyatsiya manfiy.»</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Sotsiologik talqin</h4><p>«So‘ralgan 312 talabaning 63% i hayotidan qoniqishini bildirgan (4–5 ball). Ayollar (o‘rtacha 3,8) va erkaklar (3,6) o‘rtasidagi farq kichik va tanlanma xatosi doirasida bo‘lishi mumkin. Ijtimoiy tarmoqlarda ko‘p vaqt o‘tkazadiganlarda qoniqish biroz pastroq, ammo bu bog‘liqlik sabab-oqibatni isbotlamaydi va qo‘shimcha tadqiqot talab qiladi.»</p></div>
+  </div>
+
+  <div class="w-tf" data-title="Talqin detektori: to‘g‘rimi?"><script type="application/json">
+  [{"s":"Instagram’dagi 5000 obunachisi bo‘lgan sahifada 800 kishi javob bergan so‘rov natijasi butun shahar aholisining fikrini ifodalaydi.","a":false,"e":"Tanlanma o‘z-o‘zidan tanlangan (faqat shu sahifa obunachilari, faqat xohlaganlar) — reprezentativ emas."},
+   {"s":"«Kitob o‘qiydiganlar orasida yuqori baholilar ko‘p, demak kitob o‘qish baholarni oshiradi» — bu xulosa statistik bog‘liqlikdan to‘g‘ridan-to‘g‘ri kelib chiqadi.","a":false,"e":"Bog‘liqlik sababiyatni isbotlamaydi: uchinchi omil (oilaviy muhit, motivatsiya) ikkalasiga ham ta’sir qilishi mumkin."},
+   {"s":"n = 1000 tasodifiy tanlanmada 51% va 49% natijasi bo‘yicha «aholining aniq ko‘pchiligi qarshi» deb bo‘lmaydi.","a":true,"e":"Xatolik ±3,1% — 2 foizlik farq tasodif doirasida."},
+   {"s":"Daromad haqida hisobotda o‘rtacha bilan birga medianani ham keltirish tavsiya etiladi.","a":true,"e":"Daromad taqsimoti odatda qiyshiq; ikkala ko‘rsatkich farqi tengsizlik haqida ham ma’lumot beradi."},
+   {"s":"Foizni hisobotda 4 xonali kasr bilan berish natijani ishonchliroq qiladi.","a":false,"e":"Bu — soxta aniqlik. Tanlanma xatosi ±3% bo‘lganda 0,0001% aniqlik ma’nosiz."}]
+  </script></div>
+  <div class="callout info"><span class="ct">Keyingi qadam</span><p>Bu darsdagi ko‘rsatkichlarni Excel’da qo‘lda hisoblash mumkin. Lekin minglab respondent, o‘nlab o‘zgaruvchi va kesishma jadvallar, statistik testlar uchun sotsiologlar maxsus <b>statistik dasturlardan</b> foydalanadi — SPSS, PSPP, Jamovi, R. Ular haqida 9-ma’ruzada.</p></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Nima uchun xato</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Kodlangan nominal o‘zgaruvchining o‘rtachasini hisoblash («hudud o‘rtachasi 2,3»)</td><td>kodlar — shunchaki yorliq, ular ustida arifmetika ma’nosiz</td><td>chastota, foiz, moda</td></tr>
+    <tr><td>Foizni valid foiz bilan aralashtirish</td><td>javobsizlar ko‘p bo‘lsa, ko‘rsatkichlar sezilarli farq qiladi</td><td>qaysi asosdan hisoblanganini yozing</td></tr>
+    <tr><td>Bir nechta javob mumkin bo‘lgan savolda foizlar yig‘indisini 100 deb kutish</td><td>har respondent 2–3 variant tanlashi mumkin</td><td>foiz respondentlar soniga nisbatan, yig‘indi &gt; 100% bo‘lishi normal</td></tr>
+    <tr><td>Daromad bo‘yicha faqat o‘rtachani berish</td><td>chetki qiymatlar o‘rtachani «tortadi»</td><td>mediana + o‘rtacha</td></tr>
+    <tr><td>Foiz va foiz punktini chalkashtirish</td><td>40% → 50%: 10 foiz punkti, lekin 25% ga o‘sish</td><td>ikkalasini aniq nomlash</td></tr>
+    <tr><td>Kichik guruhdan katta xulosa</td><td>«Qishloqdagi 4 ayoldan 3 tasi…» → «75%»</td><td>n kichik bo‘lsa, sonlarni bering</td></tr>
+  </tbody></table></div>
+  <div class="w-trials" data-title="Bashorat qiling: qaysi ko‘rsatkich nima beradi?" data-desc="Har bir vaziyatda natijani avval taxmin qiling, keyin javobni oching. Hisoblashni yuqoridagi laboratoriyalarda yoki kalkulyatorda tekshirishingiz mumkin."><script type="application/json">
+  [{"t":"Yangi «boy» respondent","task":"<p>5 oila daromadi (mln): 4, 5, 5, 6, 10. Ro‘yxatga daromadi 100 mln bo‘lgan oila qo‘shildi.</p>","predict":{"q":"Mediana qanday o‘zgaradi?","o":["5 dan 5,5 ga","5 dan 21,7 ga","o‘zgarmaydi","5 dan 100 ga"],"a":0},"result":"Mediana 5 → <b>5,5</b>; o‘rtacha esa 6 → <b>21,7</b>","why":"6 ta qiymatda mediana — 3- va 4-elementlar o‘rtachasi: (5+6)/2 = 5,5. O‘rtacha esa (30+100)/6 ≈ 21,7 ga sakradi.","more":"Shuning uchun daromad, uy-joy narxi kabi ko‘rsatkichlarda mediana afzal."},
+   {"t":"Tanlanmani 4 marta oshirish","task":"<p>n = 400 da xatolik ±4,9%. Tanlanma 1600 gacha oshirildi.</p>","predict":{"q":"Xatolik qancha bo‘ladi?","o":["±1,2%","±2,5%","±4,9%","±0,3%"],"a":1},"result":"≈ <b>±2,5%</b>","why":"Xato √n ga teskari proporsional: n 4 marta oshsa, xato 2 marta kamayadi.","more":"Shu sabab respublika so‘rovlari ko‘pincha 1000–2000 respondent bilan cheklanadi: undan keyin aniqlik juda sekin oshadi, xarajat esa tez."},
+   {"t":"Bir nechta javobli savol","task":"<p>«Qaysi ijtimoiy tarmoqlardan foydalanasiz? (bir nechtasini belgilang)» — 100 respondent: Telegram 92, Instagram 71, YouTube 64.</p>","predict":{"q":"Foizlar yig‘indisi nechaga teng?","o":["100%","227%","Hisoblab bo‘lmaydi","92%"],"a":1},"result":"<b>227%</b> — va bu xato emas","why":"Har bir respondent bir nechta variant tanlagan. Foiz respondentlarga nisbatan hisoblanadi, shuning uchun yig‘indi 100 dan oshadi.","more":"Hisobotda «bir nechta javob berish mumkin edi, shu sabab yig‘indi 100% dan oshadi» deb izoh yozing."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Statistik tahlil: tayyorlash → tavsifiy → analitik → umumlashtirish → talqin.</li>
+    <li>Shkala ko‘rsatkichni belgilaydi: nominal — moda/%; tartibli — mediana; nisbat/interval — o‘rtacha ham.</li>
+    <li>Foiz = f / N; valid foiz = f / javob berganlar; kumulyativ — to‘plangan valid foiz.</li>
+    <li>O‘rtacha chetki qiymatlarga sezgir, mediana — yo‘q. Daromadda — mediana.</li>
+    <li>Tarqoqlik: oraliq, standart chetlanish, variatsiya koeffitsienti.</li>
+    <li>Talqin: asos (n), tanlanma xatosi (≈ ±1,96√(p(1−p)/n)), bog‘liqlik ≠ sabab.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">📰</span><b>Yangiliklar</b>«Aholining 80% i qo‘llab-quvvatlaydi» — n qancha? Kim so‘ralgan? Savol qanday? Uchta savol — uchta filtr.</div>
+    <div><span class="e">🏠</span><b>Uy-joy narxi</b>Ko‘chmas mulk saytlari ko‘pincha «o‘rtacha narx»ni ko‘rsatadi; bir nechta hashamatli kvartira o‘rtachani ko‘tarib yuboradi — mediana halolroq.</div>
+    <div><span class="e">🎓</span><b>Reyting</b>Guruh GPA o‘rtachasi 3,5, lekin standart chetlanish katta — guruhda «a’lochilar» va «qarzdorlar» qutblari bor.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Mediana har doim o‘rtacha arifmetikdan kichik bo‘ladi.","a":false,"e":"Simmetrik taqsimotda ular teng; chapga qiyshiq taqsimotda mediana o‘rtachadan katta bo‘lishi ham mumkin."},
+   {"s":"Nominal o‘zgaruvchi uchun moda hisoblash mumkin.","a":true,"e":"Moda — eng ko‘p uchraydigan kategoriya; nominal shkala uchun asosiy markaziy ko‘rsatkich."},
+   {"s":"Tanlanma hajmi 2 marta oshirilsa, tanlanma xatosi 2 marta kamayadi.","a":false,"e":"√2 ≈ 1,41 marta kamayadi. 2 marta kamayishi uchun n ni 4 marta oshirish kerak."},
+   {"s":"Standart chetlanish 0 ga teng bo‘lsa, barcha respondentlar bir xil javob bergan.","a":true,"e":"Hech qanday chetlanish yo‘q — barcha qiymatlar o‘rtachaga teng."},
+   {"s":"Kumulyativ foiz nominal shkaladagi savollar uchun ham eng muhim ko‘rsatkich.","a":false,"e":"Kumulyativ foiz faqat tartibli va miqdoriy shkalalarda mazmunli, chunki variantlarning tartibi bo‘lishi kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="8-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Statistik tahlilning birinchi bosqichi qaysi?","o":["Ma’lumotlarni tayyorlash: tekshirish, kodlash, tozalash","Gipotezani tekshirish","Diagramma chizish","Hisobot yozish"],"a":0,"e":"«Iflos» ma’lumot bilan keyingi bosqichlarning barchasi xato bo‘ladi."},
+   {"q":"«Hayotdan qoniqish: 1 — umuman qoniqmayman … 5 — to‘liq qoniqaman» qaysi shkala?","o":["Tartibli (ordinal)","Nominal","Nisbat","Interval"],"a":0,"e":"Variantlar tartiblangan, lekin «1 va 2» orasidagi masofa «4 va 5» orasidagiga tengligi kafolatlanmagan."},
+   {"q":"Qiymatlar: 3, 5, 7, 9. Mediana?","o":["6","5","7","24"],"a":0,"e":"Juft sonli qatorda: (5 + 7) / 2 = 6."},
+   {"q":"300 respondentdan 60 tasi javob bermagan, 120 tasi «Ha». Oddiy foiz va valid foiz?","o":["40% va 50%","50% va 40%","40% va 40%","20% va 50%"],"a":0,"e":"120/300 = 40%; 120/240 = 50%."},
+   {"q":"Qaysi ko‘rsatkich chetki qiymatlarga eng ko‘p sezgir?","o":["O‘rtacha arifmetik","Mediana","Moda","Kvartillararo oraliq"],"a":0,"e":"O‘rtacha barcha qiymatlarning yig‘indisiga bog‘liq — bitta katta qiymat uni kuchli siljitadi."},
+   {"q":"Viloyatda 2024-yilda 800, 2025-yilda 1000 ta nikoh qayd etildi. Bu qanday ko‘rsatkich: 1000/800 × 100 = 125%?","o":["Dinamika nisbiy ko‘rsatkichi (indeks)","Tuzilma ko‘rsatkichi","Intensivlik ko‘rsatkichi","Mutlaq ko‘rsatkich"],"a":0,"e":"Joriy davr bazis davrga nisbatan — dinamika indeksi."},
+   {"q":"Standart chetlanish nimani ko‘rsatadi?","o":["Qiymatlarning o‘rtachadan qanchalik tarqoqligini","Eng ko‘p uchraydigan qiymatni","Javob bermaganlar sonini","Tanlanma hajmini"],"a":0,"e":"SD — tarqoqlik (variatsiya) ko‘rsatkichi."},
+   {"q":"Tasodifiy tanlanma n = 1000, p = 50%. 95% ishonchlilikdagi xatolik taxminan?","o":["±3,1%","±1%","±10%","±0,5%"],"a":0,"e":"1,96 × √(0,25/1000) ≈ 0,031."},
+   {"q":"«Ko‘p sport bilan shug‘ullanadiganlar kamroq kasal bo‘ladi» degan bog‘liqlik topildi. To‘g‘ri talqin?","o":["Bog‘liqlik bor, lekin sabab-oqibatni tasdiqlash uchun qo‘shimcha tahlil kerak","Sport kasallikni kamaytirishi isbotlandi","Kasallik sportni kamaytirishi isbotlandi","Bog‘liqlik ma’nosiz"],"a":0,"e":"Korrelyatsiya ≠ sababiyat; teskari ta’sir yoki uchinchi omil bo‘lishi mumkin."},
+   {"q":"Telegram-kanal orqali o‘tkazilgan 5000 javobli ixtiyoriy so‘rov haqida nima deyish to‘g‘ri?","o":["Katta hajm reprezentativlikni kafolatlamaydi","5000 ta javob bo‘lgani uchun natija aniq","Xatolik ±1,4%","Natija butun aholiga tegishli"],"a":0,"e":"Tanlanma o‘z-o‘zidan shakllangan; tanlanma xatosi formulasi faqat tasodifiy tanlanmaga qo‘llanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Sotsiologiyada statistik tahlilning maqsadi va asosiy vazifalari nimalardan iborat?</summary><p>Maqsad — ijtimoiy hodisalar haqida ishonchli, tekshiriladigan miqdoriy bilim olish. Vazifalar: tavsiflash, guruhlarni solishtirish, bog‘liqliklarni aniqlash, tanlanma natijalarini bosh to‘plamga umumlashtirish.</p></details>
+    <details class="qa"><summary>Statistik tahlil bosqichlarini sanab bering.</summary><p>Ma’lumotlarni tayyorlash; tavsifiy tahlil; analitik tahlil; umumlashtirish (tanlanma xatosi, testlar); talqin va taqdimot.</p></details>
+    <details class="qa"><summary>Bosh to‘plam va tanlanma farqi nimada? Reprezentativlik nima?</summary><p>Bosh to‘plam — xulosa tegishli barcha obyektlar, tanlanma — so‘ralgan qism. Reprezentativlik — tanlanma tarkibi bosh to‘plamnikiga mos kelishi.</p></details>
+    <details class="qa"><summary>To‘rtta o‘lchov shkalasini misollar bilan ayting.</summary><p>Nominal (jins, hudud), tartibli (ma’lumot darajasi, qoniqish bahosi), interval (tug‘ilgan yil, harorat), nisbat (yosh, daromad, bolalar soni).</p></details>
+    <details class="qa"><summary>Mutlaq va nisbiy ko‘rsatkichlarning farqi va nisbiy ko‘rsatkich turlari?</summary><p>Mutlaq — natural birlikdagi son; nisbiy — ikki son nisbati. Turlari: tuzilma, taqqoslash, dinamika, intensivlik, koordinatsiya.</p></details>
+    <details class="qa"><summary>Foiz, valid foiz va kumulyativ foiz qanday hisoblanadi?</summary><p>Foiz = f/N×100; valid foiz = f/(javob berganlar)×100; kumulyativ foiz — shu va oldingi variantlar valid foizlari yig‘indisi.</p></details>
+    <details class="qa"><summary>O‘rtacha, mediana va modadan qaysi biri qachon ishlatiladi?</summary><p>O‘rtacha — miqdoriy, simmetrik ma’lumotlarda; mediana — qiyshiq taqsimot va tartibli shkalada; moda — nominal shkalada va «eng ommabop javob» uchun.</p></details>
+    <details class="qa"><summary>Standart chetlanish va variatsiya koeffitsienti nimani ko‘rsatadi?</summary><p>SD — qiymatlarning o‘rtachadan o‘rtacha chetlanishi; variatsiya koeffitsienti (SD/x̄×100%) — nisbiy tarqoqlik, 33% dan yuqori bo‘lsa to‘plam bir jinsli emas.</p></details>
+    <details class="qa"><summary>Tanlanma xatosi qanday hisoblanadi va u nimaga bog‘liq?</summary><p>95% uchun taxminan 1,96×√(p(1−p)/n). U tanlanma hajmiga (√n ga teskari) va ulushga bog‘liq; faqat tasodifiy tanlanmada qo‘llanadi.</p></details>
+    <details class="qa"><summary>Statistik natijalarni talqin qilishning asosiy tamoyillarini ayting.</summary><p>Asosni (n) ko‘rsatish, kichik tanlanmadan ehtiyot bo‘lish, tanlanma xatosini hisobga olish, bog‘liqlikni sabab deb bilmaslik, umumlashtirish chegarasini bilish, savol matnini hisobga olish, soxta aniqlikdan qochish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Raqamli ma’lumotlarni qayta ishlash, Big Data va hisoblash sotsiologiyasi»</b> (12 soat). Bu darsga oid qismi — tavsifiy statistika va uning talqini. Big Data davrida ham asosiy savollar o‘zgarmaydi: «Ma’lumot kimni ifodalaydi? Qaysi ko‘rsatkich to‘g‘ri? Bog‘liqlik sababmi?»</p>
+  <ol class="num-list">
+    <li>Variantingiz bo‘yicha guruhdoshlaringiz orasida (kamida 20 kishi) mini so‘rov o‘tkazing yoki ochiq manbadagi (stat.uz, data.egov.uz) jadvaldan foydalaning.</li>
+    <li>Har bir o‘zgaruvchining o‘lchov shkalasini aniqlang va jadvalda ko‘rsating.</li>
+    <li>Nominal o‘zgaruvchi uchun chastotalar jadvali (f, foiz, valid foiz), miqdoriy o‘zgaruvchi uchun o‘rtacha, mediana, moda, oraliq va standart chetlanishni hisoblang.</li>
+    <li>Natijalarni 7 tamoyil asosida talqin qiling (6–8 gap) va «Big Data» ma’lumotlarida (masalan, ijtimoiy tarmoq postlari) shu tamoyillardan qaysi biri eng ko‘p buziladi — degan savolga qisqa javob yozing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Talabalarning kunlik uyqu vaqti (soat) va uyqudan qoniqish (1–5).","Oylik telefon/internet xarajati (so‘m) va asosiy operator.","Haftalik sport mashg‘ulotlari soni va sport turi.","Universitetgacha yo‘l vaqti (daqiqa) va transport turi.","Oyiga o‘qilgan kitoblar soni va sevimli janr.","Kunlik ijtimoiy tarmoq vaqti (soat) va asosiy platforma.","Oiladagi farzandlar soni va yashash joyi (shahar/qishloq).","Haftalik qo‘shimcha ish soati va ish turi.","Yangiliklar manbai va yangiliklarga ishonch darajasi (1–5).","Onlayn xaridlar soni (oyiga) va eng ko‘p ishlatiladigan platforma.","Til o‘rganishga haftalik soat va o‘rganilayotgan til.","Talabalik hayotidan qoniqish (1–5) va kurs/fakultet."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Ma’lumot yig‘ilgan (n ≥ 20), shkalalar to‘g‘ri aniqlangan</td><td>1</td></tr>
+    <tr><td>Chastotalar jadvali va tavsifiy ko‘rsatkichlar xatosiz</td><td>2</td></tr>
+    <tr><td>Talqin: asos, cheklovlar, bog‘liqlik ≠ sabab tamoyili hisobga olingan</td><td>1</td></tr>
+    <tr><td>Big Data haqidagi mulohaza mustaqil va asosli</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Maqsad</b>Tavsiflash, solishtirish, bog‘liqlikni aniqlash, umumlashtirish.</div>
+    <div><b>5 bosqich</b>Tayyorlash → tavsifiy → analitik → umumlashtirish → talqin.</div>
+    <div><b>Shkala — qoida</b>Nominal: moda, %; tartibli: mediana; miqdoriy: o‘rtacha ham.</div>
+    <div><b>Nisbiy ko‘rsatkichlar</b>Tuzilma, taqqoslash, dinamika, intensivlik — guruhlarni solishtirish kaliti.</div>
+    <div><b>Chastotalar jadvali</b>f, foiz, valid foiz, kumulyativ foiz.</div>
+    <div><b>O‘rtacha vs mediana</b>Chetki qiymatlar bo‘lsa — mediana; ikkalasini berish — eng halol yo‘l.</div>
+    <div><b>Tarqoqlik</b>Oraliq va SD bir xil o‘rtachali guruhlarni farqlaydi.</div>
+    <div><b>Talqin</b>n ni ko‘rsating, ±xatoni unutmang, bog‘liqlikni sabab deb bilmang.</div>
+  </div>
+</section>

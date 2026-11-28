@@ -1,0 +1,516 @@
+<!--meta
+{
+  "lead": "Sotsiolog ishining katta qismi — hujjatlar: tadqiqot dasturi, anketa, ma’lumotlar fayli, kodlash daftari, hisobot, taqdimot. Ular qog‘ozda emas, <b>elektron shaklda</b> yaratiladi, saqlanadi va jamoa bilan almashiladi. Bu darsda elektron hujjat nima ekanini, qaysi formatni qachon tanlashni, tadqiqot materiallarini qanday talablar asosida rasmiylashtirishni va «final_oxirgi_2.docx» betartibligidan qanday qutulishni o‘rganasiz.",
+  "goals": [
+    "elektron hujjat tushunchasini, uning rekvizitlari va turlarini izohlab bera olasiz",
+    "vazifaga qarab mos fayl formatini (DOCX, PDF, PDF/A, XLSX, CSV, ODT) tanlay olasiz",
+    "sotsiologik tadqiqotning har bir bosqichida qaysi hujjatlar yaratilishini ayta olasiz",
+    "tadqiqot dasturi, anketa va hisobotga qo‘yiladigan asosiy rasmiylashtirish talablarini qo‘llay olasiz",
+    "fayllarni tizimli nomlash, papkalarga joylash va versiyalarni boshqarish qoidalariga amal qila olasiz",
+    "hujjatlarni xavfsiz saqlash (3-2-1 qoidasi) va almashish (kirish huquqlari) usullarini tanlay olasiz"
+  ],
+  "z": "Tartibli fayl — tartibli fikr",
+  "pyto": "Bugungi darsdan keyin kompyuteringizdagi «Yuklanmalar» papkasini ochib ko‘ring. Agar u yerda «Документ1.docx», «Новый документ (3).docx» va «скан0001.pdf» bo‘lsa — bu dars aynan siz uchun 🙂"
+}
+-->
+<div class="hook"><b class="q">«hisobot_final_OXIRGISI_2_tuzatilgan.docx» — tanishmi?</b><p>Guruh bilan kurs ishi yozyapsiz. Bir kishi Telegram’ga fayl tashladi, ikkinchisi uni tahrirlab qayta yubordi, uchinchisi eski nusxani o‘zgartirdi… Topshirishdan bir kecha oldin qaysi fayl oxirgisi ekanini hech kim bilmaydi, anketa javoblari esa kimningdir telefonida qolib ketgan. Bu — texnologiya muammosi emas, <b>hujjatlarni boshqarish madaniyati</b> muammosi. Professional sotsiolog uchun bu ko‘nikma kompyuterda tez yozishdan ham muhimroq.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Elektron hujjat","d":"Elektron shaklda qayd etilgan, uni identifikatsiya qilish imkonini beruvchi rekvizitlarga ega axborot. Rasmiy hujjat elektron raqamli imzo (ERI) bilan tasdiqlanadi."},
+   {"t":"Rekvizit","d":"Hujjatning majburiy «pasport» elementlari: nomi, muallif, sana, raqam, imzo, tashkilot nomi va h.k."},
+   {"t":"Metama’lumot (metadata)","d":"Fayl haqidagi ma’lumot: muallif, yaratilgan va o‘zgartirilgan sana, sahifalar soni, dastur nomi. Fayl xususiyatlarida (Properties) ko‘rinadi."},
+   {"t":"Fayl formati","d":"Ma’lumot faylda qanday tartibda yozilganini belgilaydigan qoida. Nuqtadan keyingi kengaytma (.docx, .pdf, .csv) formatga ishora qiladi."},
+   {"t":"PDF/A","d":"Uzoq muddatli arxiv saqlash uchun mo‘ljallangan PDF turi (ISO 19005): shriftlar faylning ichiga joylanadi, tashqi havolalarga tayanmaydi."},
+   {"t":"ERI (elektron raqamli imzo)","d":"Elektron hujjatning kim tomonidan imzolanganini va imzodan keyin o‘zgarmaganini tasdiqlovchi kriptografik rekvizit. O‘zbekistonda E-IMZO tizimi keng qo‘llanadi."},
+   {"t":"Elektron hujjat aylanishi","d":"Hujjatlarni yaratish, kelishish, imzolash, yuborish va arxivlashning to‘liq elektron jarayoni (rus. ЭДО — электронный документооборот)."},
+   {"t":"Versiya nazorati","d":"Hujjatning ketma-ket o‘zgartirilgan nusxalarini tartibli kuzatish: v01, v02… yoki bulut xizmatidagi «Versiyalar tarixi»."},
+   {"t":"Shablon (template)","d":"Tayyor tuzilma va uslublarga ega bo‘sh hujjat. Word’da .dotx, Excel’da .xltx formatida saqlanadi."},
+   {"t":"Zaxira nusxa (backup)","d":"Asl ma’lumot yo‘qolganda tiklash uchun alohida joyda saqlanadigan nusxa. Mashhur qoida: 3-2-1."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Elektron hujjat va turlari" data-sub="4.1-mavzu">
+  <h2>Elektron hujjat tushunchasi, uning turlari va sotsiologik tadqiqot jarayonidagi vazifalari</h2>
+  <p class="lead-p">my.gov.uz’dan olgan ma’lumotnomangiz, HEMIS’dagi baholar qaydnomasi, Payme’dagi to‘lov cheki, Telegram’da yuborilgan PDF — barchasi elektron hujjatlar. Lekin ularning hammasi bir xil «kuchga» ega emas.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Elektron hujjat</strong> — elektron shaklda qayd etilgan, elektron raqamli imzo bilan tasdiqlangan hamda uni identifikatsiya qilish imkonini beradigan boshqa rekvizitlarga ega bo‘lgan axborot. O‘zbekistonda bu tushuncha «Elektron hujjat aylanishi to‘g‘risida»gi Qonun bilan tartibga solinadi (to‘liq matni — <b>lex.uz</b> da).</p></div>
+
+  <p>Kundalik hayotda «elektron hujjat» deganda har qanday faylni (Word, PDF, Excel) tushunamiz. Huquqiy ma’noda esa uning <b>rekvizitlari</b> bo‘lishi va kim tomonidan yaratilgani tasdiqlanishi kerak. Shuning uchun ikki toifani farqlash foydali:</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">📝 Ishchi elektron hujjat</h4><p>Anketa qoralamasi, tahlil jadvali, hisobot loyihasi. Ichki foydalanish uchun, imzosiz. Tadqiqotdagi hujjatlarning 90 % i aynan shunday.</p></div>
+    <div class="card"><h4 style="margin-top:0">🔏 Rasmiy elektron hujjat</h4><p>ERI bilan imzolangan buyruq, shartnoma, ma’lumotnoma, tashkilotga yuborilgan xat. Qog‘oz hujjat bilan teng yuridik kuchga ega.</p></div>
+  </div>
+
+  <h3>Elektron hujjatning rekvizitlari</h3>
+  <p>Rekvizit — hujjatning «pasporti». Har qanday jiddiy hujjatda (hatto ishchi hujjatda ham) quyidagilar bo‘lishi uni topish va ishonishni osonlashtiradi:</p>
+  <div class="table-wrap"><div class="cap">4.1-jadval. Rekvizitlar va ularning sotsiologik tadqiqotdagi ko‘rinishi</div>
+  <table><thead><tr><th>Rekvizit</th><th>Vazifasi</th><th>Tadqiqotdagi misol</th></tr></thead><tbody>
+    <tr><td>Hujjat nomi</td><td>Mazmunini bildiradi</td><td>«Talabalarning raqamli kutubxonadan foydalanishi» tadqiqot dasturi</td></tr>
+    <tr><td>Muallif / tashkilot</td><td>Mas’uliyatni belgilaydi</td><td>ADU, Ijtimoiy fanlar fakulteti, 1-kurs talabasi A. Karimov</td></tr>
+    <tr><td>Sana</td><td>Dolzarblik va versiyani ko‘rsatadi</td><td>2026-yil 10-noyabr</td></tr>
+    <tr><td>Versiya / raqam</td><td>Nusxalarni farqlaydi</td><td>v03, «Ilmiy rahbar izohlaridan keyin»</td></tr>
+    <tr><td>Imzo (ERI yoki qo‘l imzo skani)</td><td>Haqiqiyligini tasdiqlaydi</td><td>Hamkor tashkilotga yuborilgan rasmiy xat</td></tr>
+    <tr><td>Metama’lumotlar</td><td>Avtomatik yoziladigan xizmat ma’lumoti</td><td>Fayl xususiyatlari: muallif, so‘zlar soni, tahrir vaqti</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Diqqat: yashirin metama’lumot</span><p>Word fayl xususiyatlarida kompyuter egasining ismi, tashkilot nomi va hatto o‘chirilgan izohlar qolishi mumkin. Respondentlar bilan bog‘liq hujjatni tashqariga yuborishdan oldin <span class="menu">Fayl → Ma’lumotlar → Muammolarni tekshirish → Hujjatni tekshirish</span> (File → Info → Check for Issues → Inspect Document) orqali ularni tozalang.</p></div>
+
+  <h3>Elektron hujjat turlari</h3>
+  <p>Hujjatlarni bir necha mezon bo‘yicha turlarga ajratish mumkin. Sotsiolog uchun eng amaliy ajratish — <b>mazmun shakli</b> va <b>fayl formati</b> bo‘yicha.</p>
+  <div class="tabs">
+    <div class="tab" data-label="Mazmun shakli bo‘yicha">
+      <ul>
+        <li><b>Matnli</b> — tadqiqot dasturi, anketa, intervyu yo‘riqnomasi, hisobot, maqola (Word, Google Docs).</li>
+        <li><b>Jadvalli</b> — respondentlar javoblari bazasi, kodlash daftari, chastota jadvallari (Excel, Google Sheets, CSV).</li>
+        <li><b>Taqdimot</b> — natijalarni himoya qilish slaydlari (PowerPoint, Google Slides).</li>
+        <li><b>Grafik</b> — diagrammalar, infografikalar, xaritalar (PNG, SVG).</li>
+        <li><b>Audio va video</b> — intervyu va fokus-guruh yozuvlari (MP3, M4A, MP4).</li>
+        <li><b>Ma’lumotlar to‘plami</b> — statistik dastur fayli (SPSS uchun .sav, umumiy .csv).</li>
+      </ul>
+    </div>
+    <div class="tab" data-label="Kelib chiqishi bo‘yicha">
+      <ul>
+        <li><b>Dastlab elektron yaratilgan</b> (born-digital) — kompyuterda yozilgan anketa, Google Forms javoblari.</li>
+        <li><b>Raqamlashtirilgan</b> — qog‘oz anketaning skani yoki fotosurati. Matnni ajratish uchun OCR (matnni tanib olish) kerak bo‘ladi.</li>
+      </ul>
+      <p>Qog‘oz anketalarni skanerlab saqlash — ma’lumot kiritishda xato topilganda asl javobga qaytish imkonini beradi.</p>
+    </div>
+    <div class="tab" data-label="Huquqiy maqomi bo‘yicha">
+      <ul>
+        <li><b>Rasmiy</b> — ERI bilan imzolangan, ro‘yxatga olingan (raqam, sana).</li>
+        <li><b>Ishchi / ichki</b> — qoralamalar, eslatmalar, ichki jadvallar.</li>
+        <li><b>Ochiq</b> — hamma uchun e’lon qilingan (ochiq ma’lumotlar portali, nashr etilgan hisobot).</li>
+        <li><b>Maxfiy</b> — shaxsga doir ma’lumotlar bor fayllar (respondent ismi, telefoni bilan to‘ldirilgan ro‘yxat).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="table-wrap"><div class="cap">4.2-jadval. Sotsiologga kerak bo‘ladigan asosiy formatlar</div>
+  <table><thead><tr><th>Format</th><th>Nima</th><th>Qachon tanlanadi</th><th>Ehtiyot bo‘ling</th></tr></thead><tbody>
+    <tr><td><code>.docx</code></td><td>Word hujjati (Office Open XML)</td><td>Tahrir davom etayotgan matn: dastur, anketa, hisobot loyihasi</td><td>Boshqa kompyuterda shrift almashib, sahifalar «ko‘chishi» mumkin</td></tr>
+    <tr><td><code>.odt</code></td><td>OpenDocument matni (LibreOffice)</td><td>Bepul ofis paketida ishlaganda</td><td>Word’da ochilganda murakkab formatlash buzilishi mumkin</td></tr>
+    <tr><td><code>.pdf</code></td><td>Qat’iy ko‘rinishli hujjat</td><td>Yakuniy variantni yuborish, chop etish, respondentga anketa namunasini ko‘rsatish</td><td>Tahrirlash qiyin — asl .docx ni ham saqlang</td></tr>
+    <tr><td><code>PDF/A</code></td><td>Arxiv PDF</td><td>Hisobotni uzoq muddat (yillab) saqlash, repozitoriyga topshirish</td><td>Video, tashqi havola, shifrlash cheklanadi</td></tr>
+    <tr><td><code>.xlsx</code></td><td>Excel ishchi kitobi</td><td>Javoblar bazasi, hisob-kitob, diagrammalar</td><td>Formulalar va bir nechta varaq faqat shu formatda saqlanadi</td></tr>
+    <tr><td><code>.csv</code></td><td>Vergul (yoki nuqtali vergul) bilan ajratilgan oddiy matn jadval</td><td>Dasturlar o‘rtasida almashish: Google Forms → Excel → SPSS/Python</td><td>Formatlash, formulalar, bir nechta varaq yo‘qoladi; kodirovka (UTF-8) muhim</td></tr>
+    <tr><td><code>.pptx</code></td><td>Taqdimot</td><td>Natijalarni himoya qilish</td><td>Yuborishda PDF nusxasini ham qo‘shing</td></tr>
+  </tbody></table></div>
+
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>DOCX va XLSX aslida… ZIP arxivlar! Fayl kengaytmasini <code>.zip</code> ga o‘zgartirib ochsangiz, ichida XML fayllar va rasmlar papkasini ko‘rasiz. Bu formatlar ISO/IEC 29500 xalqaro standarti bilan tavsiflangan; OpenDocument (ODT) esa ISO/IEC 26300 standartiga ega.</p></div>
+
+  <h3>Tadqiqot jarayonida qaysi hujjat qachon tug‘iladi?</h3>
+  <p>Sotsiologik tadqiqot — hujjatlar zanjiri. Har bir bosqich oldingi bosqich hujjatiga tayanadi va yangi hujjat yaratadi:</p>
+  <figure class="fig">
+    <svg viewBox="0 0 760 210" role="img" aria-label="Tadqiqot bosqichlari va ularning hujjatlari">
+      <defs><marker id="m04ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7C889A"/></marker></defs>
+      <g font-family="Nunito, Segoe UI, sans-serif" font-size="13" text-anchor="middle">
+        <rect x="8" y="30" width="130" height="62" rx="14" fill="#DCEBFA" stroke="#7CB9E8"/><text x="73" y="56" fill="#1A2233" font-weight="700">1. Rejalashtirish</text><text x="73" y="76" fill="#465068">Tadqiqot dasturi</text>
+        <rect x="160" y="30" width="130" height="62" rx="14" fill="#FDE2DF" stroke="#FF8A80"/><text x="225" y="56" fill="#1A2233" font-weight="700">2. Vosita</text><text x="225" y="76" fill="#465068">Anketa, yo‘riqnoma</text>
+        <rect x="312" y="30" width="130" height="62" rx="14" fill="#DDF3EA" stroke="#34D399"/><text x="377" y="56" fill="#1A2233" font-weight="700">3. Yig‘ish</text><text x="377" y="76" fill="#465068">Javoblar (CSV/XLSX)</text>
+        <rect x="464" y="30" width="130" height="62" rx="14" fill="#FFF1D6" stroke="#FBBF24"/><text x="529" y="56" fill="#1A2233" font-weight="700">4. Tahlil</text><text x="529" y="76" fill="#465068">Kodlash daftari, jadval</text>
+        <rect x="616" y="30" width="136" height="62" rx="14" fill="#ECE4FB" stroke="#A78BFA"/><text x="684" y="56" fill="#1A2233" font-weight="700">5. Taqdimot</text><text x="684" y="76" fill="#465068">Hisobot, slaydlar</text>
+        <path d="M138 61 H158" stroke="#7C889A" stroke-width="2" marker-end="url(#m04ar)"/><path d="M290 61 H310" stroke="#7C889A" stroke-width="2" marker-end="url(#m04ar)"/><path d="M442 61 H462" stroke="#7C889A" stroke-width="2" marker-end="url(#m04ar)"/><path d="M594 61 H614" stroke="#7C889A" stroke-width="2" marker-end="url(#m04ar)"/>
+        <rect x="160" y="130" width="440" height="56" rx="14" fill="none" stroke="#7C889A" stroke-dasharray="6 5"/>
+        <text x="380" y="153" style="fill:var(--text)" font-weight="700">Hamma bosqichda: papka tuzilmasi, versiyalar, zaxira nusxa</text>
+        <text x="380" y="173" style="fill:var(--text-2)">(4.3-mavzu — elektron hujjatlarni boshqarish)</text>
+      </g>
+    </svg>
+    <figcaption><b>4.1-rasm.</b> Sotsiologik tadqiqot bosqichlari va har bir bosqichda yaratiladigan elektron hujjatlar</figcaption>
+  </figure>
+
+  <p>Elektron hujjatlarning tadqiqotdagi <b>vazifalari</b>ni beshta fe’l bilan eslab qoling:</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">📌</div><h4>Qayd etish</h4><p>Nima rejalashtirilgani va nima qilingani yozib qo‘yiladi — xotiraga ishonilmaydi.</p></div>
+    <div class="feature"><div class="ic">🔁</div><h4>Takrorlash</h4><p>Boshqa tadqiqotchi sizning anketa va metodikangiz bo‘yicha tadqiqotni qaytara oladi.</p></div>
+    <div class="feature"><div class="ic">🤝</div><h4>Muvofiqlashtirish</h4><p>Jamoa a’zolari, ilmiy rahbar va hamkor tashkilot bitta hujjat atrofida ishlaydi.</p></div>
+    <div class="feature"><div class="ic">✅</div><h4>Isbotlash</h4><p>Natijalar xom ma’lumot va hisob-kitoblar bilan tasdiqlanadi (akademik halollik).</p></div>
+    <div class="feature"><div class="ic">📣</div><h4>Yetkazish</h4><p>Hisobot va taqdimot natijani qaror qabul qiluvchilarga yetkazadi.</p></div>
+    <div class="feature"><div class="ic">🗄</div><h4>Arxivlash</h4><p>Yillar o‘tib qiyosiy (takroriy) tadqiqot uchun asos bo‘ladi.</p></div>
+  </div>
+
+  <div class="w-match" data-title="Bosqich va uning hujjati"><script type="application/json">
+  [["Tadqiqot maqsadi, vazifalari, gipotezalari yoziladi","Tadqiqot dasturi"],["Respondentga beriladigan savollar ro‘yxati","Anketa"],["Har bir javob qanday raqam bilan kodlanishi","Kodlash daftari"],["300 ta respondentning javoblari","Ma’lumotlar fayli (XLSX/CSV)"],["Natijalar, diagrammalar va xulosalar","Tadqiqot hisoboti"],["Ilmiy kengashda 7 daqiqalik chiqish","Taqdimot (PPTX/PDF)"]]
+  </script></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 4.1-mavzu"><script type="application/json">
+  [{"s":"Telegram’da yuborilgan har qanday PDF fayl yuridik kuchga ega rasmiy elektron hujjat hisoblanadi.","a":false,"e":"Rasmiy elektron hujjat uchun rekvizitlar va ERI kerak. Oddiy PDF — ishchi hujjat yoki nusxa."},
+   {"s":"CSV formatida saqlangan Excel jadvalda ranglar va formulalar saqlanib qoladi.","a":false,"e":"CSV — oddiy matn: faqat qiymatlar saqlanadi, formatlash va formulalar yo‘qoladi."},
+   {"s":"Hisobotni uzoq yillar arxivda saqlash uchun PDF/A formati mos keladi.","a":true,"e":"PDF/A arxiv uchun yaratilgan: shriftlar faylga joylanadi va hujjat mustaqil ochiladi."},
+   {"s":"Qog‘oz anketalarni skanerlab saqlash ma’lumot kiritishdagi xatolarni tekshirishga yordam beradi.","a":true,"e":"Bazadagi shubhali qiymatni asl javob bilan solishtirish mumkin bo‘ladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Rasmiylashtirish talablari" data-sub="4.2-mavzu">
+  <h2>Tadqiqot dasturi, anketa, hisobot va boshqa materiallarni elektron shaklda tayyorlash hamda rasmiylashtirish talablari</h2>
+  <p class="lead-p">Instagram’da post chiroyli bo‘lishi uchun yagona uslub, shrift va rang kerak. Ilmiy hujjatda ham shunday — faqat bu yerda «chiroylilik» o‘rniga <b>tushunarlilik, ishonchlilik va takrorlanuvchanlik</b> baholanadi.</p>
+
+  <h3>Umumiy texnik talablar</h3>
+  <p>Har bir OTM va jurnalning o‘z talablari bor (ularni har doim kafedra yo‘riqnomasidan tekshiring). Ammo ko‘plab o‘zbek OTMlarida kurs ishi va hisobotlar uchun quyidagiga yaqin talablar qo‘yiladi:</p>
+  <div class="table-wrap"><div class="cap">4.3-jadval. Matnli hujjatlar uchun odatiy texnik talablar</div>
+  <table><thead><tr><th>Parametr</th><th>Odatiy qiymat</th><th>Nima uchun</th></tr></thead><tbody>
+    <tr><td>Qog‘oz o‘lchami</td><td>A4 (210 × 297 mm), kitob (portret) yo‘nalishi</td><td>Chop etish va arxiv standarti</td></tr>
+    <tr><td>Hoshiyalar</td><td>chap 3 sm, o‘ng 1,5 sm, yuqori va pastki 2 sm</td><td>Chap tomonda tikish (muqovalash) uchun joy</td></tr>
+    <tr><td>Shrift</td><td>Times New Roman, 14 pt (jadvallarda 12 pt)</td><td>Hamma kompyuterda bor, o‘qish oson</td></tr>
+    <tr><td>Qatorlar oralig‘i</td><td>1,5 interval</td><td>Rahbar izoh yozishi uchun joy, ko‘z charchamaydi</td></tr>
+    <tr><td>Abzats chekinishi</td><td>1,25 sm (birinchi qator)</td><td>Abzatslar aniq ajraladi</td></tr>
+    <tr><td>Tekislash</td><td>Matn — ikki chet bo‘yicha (kenglik), sarlavhalar — markazda</td><td>Toza «blok» ko‘rinish</td></tr>
+    <tr><td>Sahifa raqami</td><td>Pastda, markazda; titul varag‘ida ko‘rsatilmaydi</td><td>Navigatsiya va mundarija uchun</td></tr>
+  </tbody></table></div>
+
+  <h3>Uchta asosiy hujjat va ularning tuzilmasi</h3>
+  <div class="tabs">
+    <div class="tab" data-label="Tadqiqot dasturi">
+      <p>Tadqiqot dasturi — tadqiqotning «konstitutsiyasi»: hamma keyingi qadamlar shunga tayanadi. Odatda ikki qismdan iborat:</p>
+      <ol>
+        <li><b>Metodologik qism:</b> muammo va uning dolzarbligi; tadqiqot obyekti va predmeti; maqsad va vazifalar; asosiy tushunchalar talqini (operatsionalizatsiya); gipotezalar.</li>
+        <li><b>Metodik (protsedura) qism:</b> tanlanma (kim va qancha respondent, qanday tanlanadi); ma’lumot yig‘ish usuli (anketa, intervyu, kontent-tahlil); vositalar; tahlil usullari; ish rejasi va muddatlar.</li>
+      </ol>
+      <p><b>Elektron rasmiylashtirish:</b> har bir bo‘lim — «Sarlavha 1» uslubida, ichki bandlar — «Sarlavha 2»; vazifalar va gipotezalar — raqamlangan ro‘yxat; ish rejasi — jadval (bosqich | muddat | mas’ul | natija).</p>
+    </div>
+    <div class="tab" data-label="Anketa">
+      <p>Anketa respondent qo‘liga tushadigan yagona hujjat — u tadqiqotchining «yuzi». Tuzilmasi:</p>
+      <ol>
+        <li><b>Murojaat (preambula):</b> kim o‘tkazmoqda, maqsad, anonimlik kafolati, to‘ldirish vaqti (masalan, «7–10 daqiqa»).</li>
+        <li><b>Yo‘riqnoma:</b> javob qanday belgilanadi («bitta variantni belgilang», «bir nechta javob mumkin»).</li>
+        <li><b>Asosiy qism:</b> mavzu bloklari bo‘yicha savollar — oddiydan murakkabga, umumiydan shaxsiyga.</li>
+        <li><b>Pasport qismi (ijtimoiy-demografik):</b> jins, yosh, kurs, yashash joyi — odatda oxirida.</li>
+        <li><b>Minnatdorchilik.</b></li>
+      </ol>
+      <p><b>Elektron rasmiylashtirish:</b> savollar uzluksiz raqamlanadi (1, 2, 3…, bloklarda qayta boshlanmaydi); javob variantlari bir xil belgida (☐ yoki ○); matritsa (jadval) savollar sahifa bo‘linmasidan uzilmasin; har bir savol variantlari raqamlangan — bu keyin <b>kodlash</b>ni osonlashtiradi.</p>
+    </div>
+    <div class="tab" data-label="Hisobot">
+      <p>Tadqiqot hisoboti — natijalarni yetkazuvchi hujjat. Tavsiya etilgan tuzilma:</p>
+      <ol>
+        <li>Titul varag‘i (tashkilot, mavzu, muallif, rahbar, shahar, yil).</li>
+        <li>Annotatsiya — 5–7 gapda asosiy natija.</li>
+        <li>Mundarija (avtomatik).</li>
+        <li>Kirish: muammo, maqsad, vazifalar.</li>
+        <li>Metodologiya: tanlanma, usul, vosita, muddatlar.</li>
+        <li>Natijalar: jadval va diagrammalar izohi bilan.</li>
+        <li>Xulosa va tavsiyalar.</li>
+        <li>Foydalanilgan adabiyotlar.</li>
+        <li>Ilovalar: anketa nusxasi, kodlash daftari, qo‘shimcha jadvallar.</li>
+      </ol>
+      <p><b>Qoida:</b> jadval nomi jadval <b>ustida</b> («1-jadval. …»), rasm (diagramma) nomi rasm <b>ostida</b> («1-rasm. …») yoziladi; har bir jadval va rasmga matnda havola bo‘ladi; manbasi ko‘rsatiladi («Manba: muallif tadqiqoti, 2026, n = 312»).</p>
+    </div>
+  </div>
+
+  <div class="w-order" data-title="Hisobot bo‘limlarini tartiblang" data-desc="Tadqiqot hisobotining bo‘limlarini to‘g‘ri ketma-ketlikka keltiring."><script type="application/json">
+  ["Titul varag‘i","Annotatsiya","Mundarija","Kirish","Metodologiya","Natijalar","Xulosa va tavsiyalar","Foydalanilgan adabiyotlar","Ilovalar (anketa, kodlash daftari)"]
+  </script></div>
+
+  <h3>«Boshqa materiallar»: kichik, lekin muhim hujjatlar</h3>
+  <div class="table-wrap"><table><thead><tr><th>Material</th><th>Mazmuni</th><th>Format</th></tr></thead><tbody>
+    <tr><td>Kodlash daftari (codebook)</td><td>Har bir o‘zgaruvchi nomi, savol matni, kodlar (1 — «Ha», 2 — «Yo‘q», 99 — «Javob yo‘q»)</td><td>XLSX (alohida varaq) yoki DOCX jadval</td></tr>
+    <tr><td>Intervyu yo‘riqnomasi (guide)</td><td>Savollar ketma-ketligi va qo‘shimcha (aniqlashtiruvchi) savollar</td><td>DOCX / PDF</td></tr>
+    <tr><td>Xabardor rozilik shakli</td><td>Respondent tadqiqot maqsadi bilan tanishib, ishtirokga rozilik beradi (16-ma’ruzada batafsil)</td><td>PDF yoki onlayn shaklning birinchi sahifasi</td></tr>
+    <tr><td>Dala kundaligi</td><td>Qachon, qayerda, nechta anketa olindi; muammolar</td><td>Google Sheets / DOCX</td></tr>
+    <tr><td>Transkript</td><td>Audio yozuvning matnga o‘girilgan nusxasi (ismlar anonimlashtirilgan)</td><td>DOCX / TXT</td></tr>
+  </tbody></table></div>
+
+  <h3>Laboratoriya: «Xato ovchisi»</h3>
+  <p>Quyida kurs ishi hisobotidan olingan sahifa parchasi. Unda <b>6 ta</b> rasmiylashtirish xatosi yashiringan. Xato deb o‘ylagan joyni bosing — to‘g‘ri topsangiz, izoh chiqadi. Noto‘g‘ri bosish ham hisoblanadi!</p>
+  <div class="card" id="m04-xato">
+    <style>
+      #m04-xato .m04-page{background:#fff;color:#1A2233;border-radius:12px;padding:22px 26px;font-family:"Times New Roman",Georgia,serif;font-size:15px;line-height:1.55;box-shadow:0 2px 12px rgba(0,0,0,.12);max-width:640px;margin:0 auto}
+      #m04-xato .m04-page p{margin:.45em 0;text-align:justify}
+      #m04-xato .m04-h{text-align:center;font-weight:700;margin:.3em 0 .6em}
+      #m04-xato .hz{cursor:pointer;border-radius:4px;transition:background .2s}
+      #m04-xato .hz:hover{background:rgba(124,185,232,.25)}
+      #m04-xato .hz.found{background:rgba(52,211,153,.35);outline:2px solid #34D399}
+      #m04-xato .ok-part{cursor:pointer}
+      #m04-xato table{border-collapse:collapse;width:100%;font-size:14px;margin:.3em 0}
+      #m04-xato td,#m04-xato th{border:1px solid #444;padding:3px 8px}
+      #m04-xato .m04-st{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 6px;font-weight:700}
+      #m04-xato .m04-log{font-size:.92rem;color:var(--text-2);min-height:1.4em}
+      #m04-xato .m04-log b{color:var(--text)}
+    </style>
+    <h4 style="margin-top:0">🔎 6 ta xatoni toping</h4>
+    <div class="m04-page">
+      <div class="m04-h ok-part">2. TADQIQOT NATIJALARI</div>
+      <p class="ok-part">So‘rovnomada jami 312 nafar talaba ishtirok etdi. <span class="hz" data-i="0">Respondentlarning ko‘pchiligi raqamli kutubxonadan haftada bir martadan kam foydalanadi (pastdagi jadvalga qarang).</span> Bu ko‘rsatkich fakultetlar kesimida sezilarli farq qiladi.</p>
+      <table class="ok-part"><thead><tr><th>Foydalanish chastotasi</th><th>Soni</th><th>Ulushi, %</th></tr></thead>
+        <tbody><tr><td>Har kuni</td><td>41</td><td>13,1</td></tr><tr><td>Haftada 1–3 marta</td><td>98</td><td><span class="hz" data-i="1">31.4</span></td></tr><tr><td>Haftada bir martadan kam</td><td>173</td><td>55,5</td></tr><tr><td><b>Jami</b></td><td><b>312</b></td><td><span class="hz" data-i="2"><b>101,0</b></span></td></tr></tbody></table>
+      <p class="ok-part" style="text-align:center"><span class="hz" data-i="3">1-jadval. Talabalarning raqamli kutubxonadan foydalanish chastotasi</span></p>
+      <p class="ok-part"><span class="hz" data-i="4" style="font-family:Comic Sans MS,cursive;font-size:17px">Qizig‘i shundaki, ikkinchi kurs talabalari birinchi kurslarga nisbatan kutubxonaga kamroq murojaat qiladi.</span> Buni o‘quv yuklamasining tuzilishi bilan izohlash mumkin.</p>
+      <p class="ok-part">Respondentlardan biri — <span class="hz" data-i="5">Iqtisodiyot fakulteti 2-kurs talabasi Dilnoza Rahimova (tel. +998 90 123-45-67)</span> — «kutubxona sayti telefonda ochilmaydi» deb yozgan.</p>
+    </div>
+    <div class="m04-st"><span>Topildi: <span class="m04-f">0</span> / 6</span><span>Xato bosishlar: <span class="m04-m">0</span></span></div>
+    <div class="m04-log">Matn ustidagi shubhali joyni bosing…</div>
+    <div class="row" style="margin-top:8px"><button class="btn sm m04-rs" type="button">↻ Qaytadan</button><button class="btn sm m04-sh" type="button">Javoblarni ko‘rsatish</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m04-xato'); if(!w) return;
+    var izoh=[
+      'Havola noaniq: «pastdagi jadvalga» emas, <b>«(1-jadval)»</b> deb raqam bilan havola qilinadi — sahifa ko‘chsa ham to‘g‘ri qoladi.',
+      'O‘nli kasr belgisi aralash: boshqa qatorlarda vergul (13,1), bu yerda nuqta (31.4). Bitta hujjatda <b>bitta ajratgich</b>.',
+      'Foizlar yig‘indisi 101,0 — yaxlitlash xatosi yoki hisob xatosi. 13,1 + 31,4 + 55,5 = <b>100,0</b>. Jami har doim tekshiriladi.',
+      'Jadval nomi jadval <b>ostida</b> yozilgan. Qoida: jadval nomi — <b>ustida</b>, rasm nomi — ostida. Shuningdek, manba (n = 312) ko‘rsatilmagan.',
+      'Shrift va o‘lcham boshqa — matn boshqa joydan nusxalanganda uslub ham «ko‘chib» kelgan. Yagona uslub buzilgan (5-ma’ruzada — uslublar).',
+      'Respondentning ismi va telefon raqami oshkor qilingan! Hisobotda faqat <b>anonimlashtirilgan</b> ma’lumot: «2-kurs talabasi (ayol)». Bu etik va huquqiy xato.'
+    ];
+    var f=0,m=0, log=w.querySelector('.m04-log');
+    function upd(){ w.querySelector('.m04-f').textContent=f; w.querySelector('.m04-m').textContent=m; if(f===6){ log.innerHTML='🏆 <b>Barcha 6 ta xato topildi!</b> Xato bosishlar: '+m+'. '+(m===0?'Mukammal — muharrir ko‘zi!':'Keyingi safar shoshilmang.'); } }
+    w.querySelectorAll('.hz').forEach(function(s){ s.addEventListener('click',function(e){ e.stopPropagation(); if(s.classList.contains('found')) return; s.classList.add('found'); f++; log.innerHTML='✅ <b>'+f+'-topilma.</b> '+izoh[+s.dataset.i]; upd(); }); });
+    w.querySelectorAll('.ok-part').forEach(function(p){ p.addEventListener('click',function(e){ if(e.target.closest('.hz')) return; m++; log.innerHTML='❌ Bu joyda rasmiylashtirish xatosi yo‘q. Diqqat bilan qarang: raqamlar, belgilar, shriftlar, havolalar, shaxsiy ma’lumotlar.'; upd(); }); });
+    w.querySelector('.m04-rs').addEventListener('click',function(){ f=0;m=0; w.querySelectorAll('.hz').forEach(function(s){s.classList.remove('found');}); log.textContent='Matn ustidagi shubhali joyni bosing…'; upd(); });
+    w.querySelector('.m04-sh').addEventListener('click',function(){ w.querySelectorAll('.hz').forEach(function(s){s.classList.add('found');}); f=6; log.innerHTML=izoh.map(function(t,i){return (i+1)+') '+t;}).join('<br>'); upd(); });
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">Maslahat</span><p>Hujjatni tayyorlashni <b>shablon</b>dan boshlang: kafedra talablariga mos uslublar, titul varag‘i va sahifa parametrlari bir marta sozlansa, keyingi barcha ishlar avtomatik to‘g‘ri chiqadi. Word’da: <span class="menu">Fayl → Boshqacha saqlash → Word shabloni (*.dotx)</span>.</p></div>
+</section>
+
+<section class="sec" data-toc="Saqlash va boshqarish" data-sub="4.3-mavzu">
+  <h2>Elektron hujjatlarni saqlash, almashish va tizimli boshqarish tamoyillari</h2>
+  <p class="lead-p">Hujjatni yaratish — ishning yarmi. Qolgan yarmi: uni <b>keyin topa olish</b>, <b>yo‘qotmaslik</b>, <b>to‘g‘ri odam bilan to‘g‘ri huquqda ulashish</b> va <b>qaysi versiya oxirgisi ekanini bilish</b>.</p>
+
+  <h3>1-tamoyil. Papka tuzilmasi: loyihaning «xaritasi»</h3>
+  <p>Har bir tadqiqot uchun bitta asosiy papka va uning ichida <b>raqamlangan</b> ichki papkalar yarating. Raqam papkalarni ish bosqichlari tartibida saralaydi:</p>
+  <pre class="code"><span class="code-cap">tadqiqot papkasi tuzilmasi</span>📁 2026_RaqamliKutubxona/
+ ├─ 📁 01_Dastur/          <span class="tc"># tadqiqot dasturi, ish rejasi</span>
+ ├─ 📁 02_Vositalar/       <span class="tc"># anketa, intervyu yo‘riqnomasi, rozilik shakli</span>
+ ├─ 📁 03_Malumotlar/
+ │   ├─ 📁 xom/            <span class="tc"># eksport qilingan asl fayl — HECH QACHON tahrirlanmaydi</span>
+ │   └─ 📁 tozalangan/     <span class="tc"># tozalangan, kodlangan nusxa</span>
+ ├─ 📁 04_Tahlil/          <span class="tc"># hisob-kitoblar, diagrammalar</span>
+ ├─ 📁 05_Hisobot/         <span class="tc"># hisobot va taqdimot</span>
+ ├─ 📁 99_Arxiv/           <span class="tc"># eski versiyalar</span>
+ └─ 📄 README.txt          <span class="tc"># loyiha haqida: kim, nima, qachon, qaysi fayl nima</span></pre>
+  <div class="callout warn"><span class="ct">Oltin qoida</span><p><b>Xom ma’lumot muqaddas.</b> Google Forms yoki boshqa manbadan olingan asl faylni hech qachon to‘g‘ridan-to‘g‘ri tahrirlamang. Uning nusxasini oling va nusxa ustida ishlang. Xato qilsangiz, har doim boshiga qaytish imkoni qoladi.</p></div>
+
+  <h3>2-tamoyil. Fayllarni nomlash qoidasi</h3>
+  <p>Yaxshi fayl nomi faylni ochmasdan nima ekanini aytadi va saralaganda to‘g‘ri tartibda turadi. Tavsiya etilgan andoza:</p>
+  <pre class="code"><span class="code-cap">andoza</span><span class="tn">YYYY-MM-DD</span>_<span class="ts">loyiha</span>_<span class="tb">hujjat</span>_<span class="tk">v01</span>.kengaytma
+<span class="tc"># misol:</span> 2026-11-10_RaqamliKutubxona_anketa_v03.docx</pre>
+  <ul>
+    <li><b>Sana ISO 8601 ko‘rinishida</b> (yil-oy-kun): fayllar alifbo bo‘yicha saralanganda xronologik tartib ham to‘g‘ri chiqadi.</li>
+    <li><b>Bo‘sh joy o‘rniga</b> pastki chiziq <code>_</code> yoki defis <code>-</code>: havolalarda va ba’zi dasturlarda bo‘sh joy muammo tug‘diradi.</li>
+    <li><b>Maxsus belgilarsiz</b>: <code>/ \ : * ? " &lt; &gt; |</code> Windows’da umuman taqiqlangan; <code>ʻ</code>, <code>’</code> kabi belgilar va kirill harflar ham ba’zi tizimlarda buziladi.</li>
+    <li><b>Versiya raqami ikki xonali</b>: <code>v01, v02 … v10</code> — aks holda <code>v10</code> saralashda <code>v2</code> dan oldin turadi.</li>
+    <li><b>«final», «oxirgi», «yangi»</b> so‘zlaridan voz keching — har doim undan «yangiroq»i paydo bo‘ladi.</li>
+  </ul>
+
+  <p>Quyidagi «nom tekshirgich»ga fayl nomini yozing — u har bir qoidani jonli tekshiradi:</p>
+  <div class="card" id="m04-nom">
+    <style>
+      #m04-nom input[type=text]{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 1rem var(--f-mono)}
+      #m04-nom ul{list-style:none;padding:0;margin:12px 0 0}
+      #m04-nom li{padding:5px 0;border-bottom:1px dashed var(--line)}
+      #m04-nom li:before{content:"⬜ ";}
+      #m04-nom li.ok:before{content:"✅ ";}
+      #m04-nom li.no:before{content:"❌ ";}
+      #m04-nom .m04-ball{font:800 1.3rem var(--f-display);color:var(--accent);margin-top:10px}
+      #m04-nom .m04-ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+      #m04-nom .m04-ex button{font:500 .8rem var(--f-mono)}
+    </style>
+    <h4 style="margin-top:0">🏷 Fayl nomi tekshirgichi</h4>
+    <input type="text" value="hisobot final OXIRGISI(2).docx" aria-label="Fayl nomi" spellcheck="false">
+    <div class="m04-ex"><span style="color:var(--text-2);font-size:.85rem">Misollar:</span>
+      <button class="btn sm" type="button">Документ1.docx</button>
+      <button class="btn sm" type="button">anketa yangi.docx</button>
+      <button class="btn sm" type="button">2026-11-10_RaqamliKutubxona_anketa_v03.docx</button>
+      <button class="btn sm" type="button">10.11.2026_javoblar_v1.xlsx</button>
+    </div>
+    <ul></ul>
+    <div class="m04-ball"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m04-nom'); if(!w) return;
+    var inp=w.querySelector('input'), ul=w.querySelector('ul'), sc=w.querySelector('.m04-ball');
+    var Q=[
+      ['Boshida ISO sana: YYYY-MM-DD',function(s){var m=s.match(/^(\d{4})-(\d{2})-(\d{2})[_-]/); return !!m && +m[2]>=1 && +m[2]<=12 && +m[3]>=1 && +m[3]<=31;}],
+      ['Bo‘sh joy yo‘q',function(s){return !/\s/.test(s);}],
+      ['Taqiqlangan va maxsus belgilar yo‘q ( / \\ : * ? " < > | ( ) ’ ʻ ‘ )',function(s){return !/[\/\\:*?"<>|()’ʻ‘']/.test(s);}],
+      ['Faqat lotin harflari (kirill yo‘q)',function(s){return !/[Ѐ-ӿ]/.test(s);}],
+      ['Ikki xonali versiya: _v01, _v02…',function(s){return /_v\d{2}\.[a-z0-9]+$/i.test(s);}],
+      ['«final», «oxirgi», «yangi», «новый» so‘zlari yo‘q',function(s){return !/final|oxirgi|yangi|новый|последн|копия|copy/i.test(s);}],
+      ['Mazmunli nom: kamida 3 qism (_ bilan ajratilgan)',function(s){return s.replace(/\.[^.]+$/,'').split('_').filter(Boolean).length>=3;}],
+      ['Kengaytma bor (.docx, .xlsx, .pdf…)',function(s){return /\.(docx|xlsx|pdf|csv|pptx|odt|txt|sav|png|jpg)$/i.test(s);}]
+    ];
+    function upd(){ var s=inp.value.trim(), n=0; ul.innerHTML='';
+      Q.forEach(function(q){ var ok=s.length>0&&q[1](s); if(ok)n++; var li=document.createElement('li'); li.className=ok?'ok':'no'; li.textContent=q[0]; ul.appendChild(li); });
+      sc.textContent=n+' / '+Q.length+(n===Q.length?' — namunali nom! 🏆':n>=6?' — yaxshi, ozgina qoldi':' — qayta nomlang'); }
+    inp.addEventListener('input',upd);
+    w.querySelectorAll('.m04-ex button').forEach(function(b){ b.addEventListener('click',function(){ inp.value=b.textContent; upd(); }); });
+    upd();
+  })();
+  </script>
+
+  <h3>3-tamoyil. Versiyalarni boshqarish</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">💻 Lokal fayllarda</h4><p>Har bir muhim o‘zgarishdan keyin «Boshqacha saqlash» bilan versiya raqamini oshiring (<code>_v03</code> → <code>_v04</code>). Eski versiyalar <code>99_Arxiv</code> ga ko‘chiriladi. README faylida qisqa jurnal yuriting: «v04 — rahbar izohlari bo‘yicha 2-bob qayta yozildi».</p></div>
+    <div class="card"><h4 style="margin-top:0">☁ Bulut xizmatlarida</h4><p>Google Docs, OneDrive, Yandex Disk versiyalarni o‘zi saqlaydi: <span class="menu">Fayl → Versiyalar tarixi</span>. Muhim nuqtalarga nom bering («Rahbarga yuborilgan variant»). Bitta faylni hamma bir joyda tahrirlaydi — nusxalar ko‘paymaydi.</p></div>
+  </div>
+
+  <h3>4-tamoyil. Zaxira nusxa: 3-2-1 qoidasi</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">3</div><h4>Uchta nusxa</h4><p>Asl fayl + ikkita zaxira nusxa.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Ikki xil tashuvchi</h4><p>Masalan, noutbuk diski va tashqi disk (fleshka).</p></div>
+    <div class="feature"><div class="ic">1</div><h4>Bittasi boshqa joyda</h4><p>Bulut xizmati yoki uyda saqlanadigan disk — o‘g‘irlik va yong‘indan himoya.</p></div>
+  </div>
+
+  <h3>5-tamoyil. Xavfsiz almashish</h3>
+  <p>Fayl ulashishda o‘zingizga ikki savol bering: <b>kimga</b> va <b>qanday huquq bilan</b>?</p>
+  <div class="table-wrap"><div class="cap">4.4-jadval. Bulutda kirish huquqlari</div>
+  <table><thead><tr><th>Huquq</th><th>Nima qila oladi</th><th>Kimga beriladi</th></tr></thead><tbody>
+    <tr><td>Ko‘ruvchi (Viewer)</td><td>Faqat o‘qiydi</td><td>Hisobotni tanishish uchun olgan hamkor</td></tr>
+    <tr><td>Izohlovchi (Commenter)</td><td>O‘qiydi va izoh qoldiradi</td><td>Ilmiy rahbar, taqrizchi</td></tr>
+    <tr><td>Muharrir (Editor)</td><td>To‘liq tahrirlaydi, ulashadi</td><td>Faqat jamoa a’zolari</td></tr>
+  </tbody></table></div>
+  <div class="callout bad"><span class="ct">Hech qachon</span><p>Respondentlarning ismi, telefoni yoki pasport ma’lumoti bor faylni «havolasi bor har kim ko‘ra oladi» rejimida yoki ochiq Telegram guruhiga yubormang. Bunday ma’lumotlar «Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonun bilan himoyalangan (15-ma’ruzada batafsil). Iloji bo‘lsa, tahlil faylida ism o‘rniga <b>ID raqam</b> (R001, R002…) ishlating, ID–ism bog‘lanishini esa alohida, parolli faylda saqlang.</p></div>
+
+  <h3>6-tamoyil. Elektron hujjat aylanishi va rasmiy hujjatlar</h3>
+  <p>Tashkilotlarda hujjatlar maxsus tizimlarda harakatlanadi: hujjat <b>ro‘yxatga olinadi</b> (raqam, sana) → <b>kelishiladi</b> → <b>ERI bilan imzolanadi</b> → <b>ijroga yuboriladi</b> → <b>arxivlanadi</b>. Siz bunga allaqachon duch kelgansiz: my.gov.uz orqali ariza berish, HEMIS’dan ma’lumotnoma olish yoki E-IMZO kaliti bilan hujjat imzolash. Masalan, tadqiqot o‘tkazish uchun maktab yoki mahallaga rasmiy xat ham shunday yo‘l bilan yuboriladi.</p>
+
+  <h3>Mashq: fayllarni o‘z papkasiga joylang</h3>
+  <p>Har bir fayl uchun papkani tanlang va «Tekshirish»ni bosing.</p>
+  <div class="card" id="m04-papka">
+    <style>
+      #m04-papka .m04-r{display:grid;grid-template-columns:1fr 210px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+      @media (max-width:620px){#m04-papka .m04-r{grid-template-columns:1fr}}
+      #m04-papka code{word-break:break-all}
+      #m04-papka select{padding:7px 9px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+      #m04-papka .m04-r.ok select{border-color:var(--ok);box-shadow:0 0 0 2px rgba(52,211,153,.3)}
+      #m04-papka .m04-r.no select{border-color:var(--bad);box-shadow:0 0 0 2px rgba(251,113,133,.3)}
+      #m04-papka .m04-res{margin-top:10px;font-weight:700}
+    </style>
+    <h4 style="margin-top:0">🗂 Papkalarga saralash</h4>
+    <div class="m04-list"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m04-chk" type="button">Tekshirish</button></div>
+    <div class="m04-res"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m04-papka'); if(!w) return;
+    var P=['— papkani tanlang —','01_Dastur','02_Vositalar','03_Malumotlar/xom','03_Malumotlar/tozalangan','04_Tahlil','05_Hisobot','99_Arxiv'];
+    var F=[['2026-10-02_RaqamliKutubxona_dastur_v02.docx',1,'Tadqiqot dasturi — 01_Dastur.'],
+      ['2026-10-20_RaqamliKutubxona_rozilik-shakli_v01.pdf',2,'Rozilik shakli — respondentga beriladigan vosita.'],
+      ['2026-11-01_GoogleForms_javoblar_eksport.csv',3,'Google Forms’dan olingan asl eksport — xom ma’lumot, tahrirlanmaydi.'],
+      ['2026-11-03_RaqamliKutubxona_javoblar_kodlangan_v01.xlsx',4,'Kodlangan, tozalangan nusxa.'],
+      ['2026-11-05_RaqamliKutubxona_chastota-jadvallari_v02.xlsx',5,'Hisob-kitob va jadvallar — tahlil.'],
+      ['2026-11-12_RaqamliKutubxona_hisobot_v04.docx',6,'Hisobotning joriy versiyasi.'],
+      ['2026-11-08_RaqamliKutubxona_hisobot_v03.docx',7,'v04 paydo bo‘lgach, v03 arxivga ko‘chadi.'],
+      ['2026-10-15_RaqamliKutubxona_anketa_v05.docx',2,'Anketa — ma’lumot yig‘ish vositasi.']];
+    var L=w.querySelector('.m04-list');
+    F.forEach(function(f,i){ var r=document.createElement('div'); r.className='m04-r'; r.innerHTML='<code>📄 '+f[0]+'</code>'; var s=document.createElement('select'); s.setAttribute('aria-label','Papka'); P.forEach(function(p,j){ var o=document.createElement('option'); o.value=j; o.textContent=p; s.appendChild(o); }); r.appendChild(s); L.appendChild(r); });
+    w.querySelector('.m04-chk').addEventListener('click',function(){ var ok=0, xs=[]; w.querySelectorAll('.m04-r').forEach(function(r,i){ var v=+r.querySelector('select').value; r.className='m04-r '+(v===F[i][1]?'ok':'no'); if(v===F[i][1]) ok++; else xs.push('• '+F[i][2]); });
+      w.querySelector('.m04-res').innerHTML=ok+' / '+F.length+' to‘g‘ri'+(ok===F.length?' — loyiha arxivi namunali! 🏆':'<div style="font-weight:400;color:var(--text-2);margin-top:6px">'+xs.join('<br>')+'</div>'); });
+  })();
+  </script>
+
+  <div class="w-quiz" data-title="Vaziyatli savollar: 4.3-mavzu"><script type="application/json">
+  [{"q":"Ilmiy rahbar hisobotingizni o‘qib, izoh qoldirishi kerak, lekin matnni o‘zgartirmasligi kerak. Google Docs’da qaysi huquqni berasiz?","o":["Izohlovchi (Commenter)","Muharrir (Editor)","Ko‘ruvchi (Viewer)","Egasi (Owner)"],"a":0,"e":"Izohlovchi matnni o‘zgartira olmaydi, lekin izoh va takliflar qoldira oladi."},
+   {"q":"Noutbukingiz o‘g‘irlandi. Qaysi zaxira strategiyasi ishingizni saqlab qoladi?","o":["3-2-1: nusxalardan biri bulutda yoki boshqa joyda","Faylning ikkinchi nusxasi shu noutbukdagi boshqa papkada","Fayl ish stolida saqlangan","Faylni hech qachon yopmaslik"],"a":0,"e":"Bitta qurilmadagi barcha nusxalar qurilma bilan birga yo‘qoladi. Kamida bitta nusxa boshqa joyda bo‘lishi shart."},
+   {"q":"Qaysi fayl nomi eng to‘g‘ri tuzilgan?","o":["2026-11-10_Mahalla_intervyu-transkript_v02.docx","intervyu mahalla oxirgi.docx","10.11.26 Transkript (2).docx","Новый документ.docx"],"a":0,"e":"ISO sana, bo‘sh joysiz, mazmunli qismlar, ikki xonali versiya."},
+   {"q":"Google Forms’dan javoblarni CSV ko‘rinishida yuklab oldingiz. Birinchi navbatda nima qilasiz?","o":["Asl faylni 03_Malumotlar/xom ga saqlab, nusxasi bilan ishlayman","Darhol keraksiz ustunlarni o‘chirib, ustidan saqlayman","Faylni sinfdoshlar guruhiga tashlayman","Faylni PDF ga aylantiraman"],"a":0,"e":"Xom ma’lumot o‘zgartirilmaydi — tozalash nusxada bajariladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Fayllar «Yuklanmalar» va ish stolida sochilib yotadi</td><td>Kerakli fayl topilmaydi, eski versiya topshiriladi</td><td>Loyiha papkasi + raqamlangan ichki papkalar</td></tr>
+    <tr><td>«final», «final2», «oxirgisi» nomlari</td><td>Qaysi fayl yangiligini bilib bo‘lmaydi</td><td>Sana + v01, v02… nomlash</td></tr>
+    <tr><td>Xom ma’lumot ustida to‘g‘ridan-to‘g‘ri tozalash</td><td>Xato qilinsa, asl javoblar qaytarib bo‘lmaydigan bo‘lib yo‘qoladi</td><td>Asl faylni muzlating, nusxa bilan ishlang</td></tr>
+    <tr><td>Yakuniy hujjatni faqat .docx ko‘rinishida yuborish</td><td>Boshqa kompyuterda shrift va sahifalar siljiydi</td><td>Yuborishda PDF, tahrir uchun DOCX</td></tr>
+    <tr><td>Jadval nomi ostida, rasm nomi ustida</td><td>Rasmiylashtirish talablari buzilgan</td><td>Jadval — ustida, rasm — ostida</td></tr>
+    <tr><td>Respondent ismi bor fayl ochiq havola bilan ulashilgan</td><td>Maxfiylik buzilishi, huquqiy javobgarlik</td><td>ID raqamlar, cheklangan kirish huquqi</td></tr>
+    <tr><td>Yagona nusxa — faqat fleshkada</td><td>Fleshka yo‘qolsa, butun tadqiqot yo‘qoladi</td><td>3-2-1 qoidasi</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Elektron hujjat = axborot + rekvizitlar; rasmiysi ERI bilan tasdiqlanadi.</li>
+    <li>DOCX — tahrir uchun, PDF — yuborish uchun, PDF/A — arxiv uchun, XLSX — hisob uchun, CSV — almashish uchun.</li>
+    <li>Tadqiqot zanjiri: dastur → anketa → ma’lumotlar → kodlash daftari → hisobot → taqdimot.</li>
+    <li>Jadval nomi — ustida, rasm nomi — ostida; har biriga matnda havola va manba.</li>
+    <li>Fayl nomi: <code>YYYY-MM-DD_loyiha_hujjat_v01.ext</code>; xom ma’lumot tahrirlanmaydi; zaxira — 3-2-1.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">🏛</span><b>my.gov.uz</b>Olgan ma’lumotnomangiz — QR-kodli va elektron imzoli rasmiy elektron hujjat.</div>
+    <div><span class="e">🎓</span><b>HEMIS</b>Baholar qaydnomasi va buyruqlar elektron hujjat aylanishi orqali harakatlanadi.</div>
+    <div><span class="e">📊</span><b>Ochiq ma’lumotlar</b>Davlat statistikasi ko‘pincha XLSX va CSV formatida e’lon qilinadi — sotsiolog uchun tayyor manba.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Fayl nomida sanani «10.11.2026» ko‘rinishida yozish saralash uchun eng qulay.","a":false,"e":"Alifbo bo‘yicha saralashda kun birinchi bo‘lib qoladi. ISO ko‘rinish (2026-11-10) xronologik tartibni saqlaydi."},
+   {"s":"Anketaning ijtimoiy-demografik (pasport) qismi odatda anketa oxirida joylashtiriladi.","a":true,"e":"Respondent avval mavzuga kirishadi; shaxsiy savollar oxirida kamroq qarshilik uyg‘otadi."},
+   {"s":"Kodlash daftari faqat tahlilchi uchun kerak, uni hisobotga qo‘shish shart emas.","a":false,"e":"Kodlash daftari ilovada beriladi — boshqa tadqiqotchi natijalarni tekshira va takrorlay olishi uchun."},
+   {"s":"Bulut xizmatidagi «Versiyalar tarixi» eski holatga qaytish imkonini beradi.","a":true,"e":"Google Docs, OneDrive kabi xizmatlar o‘zgarishlarni avtomatik saqlaydi."},
+   {"s":"Hujjatni tashqariga yuborishdan oldin metama’lumotlarni tekshirish ortiqcha ish.","a":false,"e":"Yashirin metama’lumotlarda muallif ismi, izohlar va o‘chirilgan matn qolishi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="4-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Elektron hujjatni oddiy fayldan farqlovchi asosiy belgi nima?","o":["Uni identifikatsiya qilish imkonini beruvchi rekvizitlar (rasmiysida — ERI)","Hajmining kattaligi","Faqat PDF formatida bo‘lishi","Internetga joylanganligi"],"a":0,"e":"Rekvizitlar (nomi, muallif, sana, imzo) hujjatni identifikatsiya qiladi."},
+   {"q":"Respondentlarning javoblarini Google Forms’dan SPSS yoki Excel’ga o‘tkazish uchun eng universal format qaysi?","o":["CSV","PDF","PPTX","DOCX"],"a":0,"e":"CSV — oddiy matn jadval, deyarli barcha dasturlar o‘qiydi."},
+   {"q":"Yakuniy hisobotni rahbarga yuborishda ko‘rinish buzilmasligi uchun qaysi format afzal?","o":["PDF","CSV","TXT","ODT"],"a":0,"e":"PDF ko‘rinishni qat’iy saqlaydi."},
+   {"q":"Tadqiqot dasturining metodik (protsedura) qismiga nima kiradi?","o":["Tanlanma, ma’lumot yig‘ish usuli, ish rejasi","Muammo va gipotezalar","Diagrammalar va xulosalar","Foydalanilgan adabiyotlar"],"a":0,"e":"Muammo va gipotezalar — metodologik qism; tanlanma va usullar — metodik qism."},
+   {"q":"Hisobotda jadval nomi qayerda yoziladi?","o":["Jadval ustida","Jadval ostida","Sahifa oxirida","Ilovada"],"a":0,"e":"Jadval — ustida, rasm — ostida."},
+   {"q":"Qaysi fayl nomi tavsiyalarga to‘liq mos?","o":["2026-03-15_Mahalla_anketa_v02.docx","Mahalla anketa (final).docx","15-03-2026 anketa.docx","anketa_v2_YANGI.docx"],"a":0,"e":"ISO sana, bo‘sh joysiz, mazmunli, ikki xonali versiya."},
+   {"q":"3-2-1 qoidasidagi «1» nimani bildiradi?","o":["Bitta nusxa boshqa joyda (masalan, bulutda) saqlanadi","Bitta asl fayl","Bitta parol","Bir kunda bir marta saqlash"],"a":0,"e":"Kamida bitta nusxa jismonan boshqa joyda bo‘lishi kerak."},
+   {"q":"Xom ma’lumot fayli bilan qanday ishlash kerak?","o":["O‘zgartirmasdan saqlab, nusxasi bilan ishlash","Darhol tozalab, ustidan saqlash","O‘chirib, faqat hisobotni qoldirish","Faqat bulutda tahrirlash"],"a":0,"e":"Asl fayl muzlatiladi — xato bo‘lsa, unga qaytiladi."},
+   {"q":"Anketaning murojaat (preambula) qismida nima bo‘lishi shart?","o":["Tadqiqot maqsadi, kim o‘tkazayotgani va anonimlik kafolati","Respondentning ismi va telefoni","Natijalar diagrammasi","Gipotezalar ro‘yxati"],"a":0,"e":"Preambula respondentni xabardor qiladi va ishonch uyg‘otadi."},
+   {"q":"Hamkasbingiz anketa faylini tahrirlashi kerak. Bulutda unga qaysi huquq beriladi?","o":["Muharrir (Editor)","Ko‘ruvchi (Viewer)","Izohlovchi (Commenter)","Hech qanday — fayl Telegram’da yuboriladi"],"a":0,"e":"Tahrirlash huquqi faqat jamoa a’zolariga beriladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Elektron hujjat nima? Uning oddiy fayldan farqi nimada?</summary><p>Elektron shaklda qayd etilgan, uni identifikatsiya qiluvchi rekvizitlarga ega axborot. Rasmiy elektron hujjat ERI bilan tasdiqlanadi va qog‘oz hujjat bilan teng kuchga ega; oddiy fayl esa ishchi material bo‘lishi mumkin.</p></details>
+    <details class="qa"><summary>Elektron hujjatning qanday rekvizitlarini bilasiz?</summary><p>Nomi, muallif yoki tashkilot, sana, raqam yoki versiya, imzo (ERI), shuningdek avtomatik metama’lumotlar.</p></details>
+    <details class="qa"><summary>Elektron hujjatlar qaysi mezonlar bo‘yicha turlarga ajratiladi?</summary><p>Mazmun shakli (matnli, jadvalli, taqdimot, grafik, audio-video, ma’lumotlar to‘plami), kelib chiqishi (dastlab elektron yoki raqamlashtirilgan), huquqiy maqomi (rasmiy, ishchi, ochiq, maxfiy).</p></details>
+    <details class="qa"><summary>DOCX, PDF va PDF/A formatlari qachon ishlatiladi?</summary><p>DOCX — tahrir davom etayotganda; PDF — yakuniy variantni yuborish va chop etish uchun; PDF/A — uzoq muddatli arxiv saqlash uchun.</p></details>
+    <details class="qa"><summary>CSV formatining afzalligi va kamchiligi nimada?</summary><p>Afzalligi — universal, deyarli barcha dasturlar o‘qiydi. Kamchiligi — formatlash, formulalar va bir nechta varaq saqlanmaydi; kodirovka va ajratgich muammosi bo‘lishi mumkin.</p></details>
+    <details class="qa"><summary>Sotsiologik tadqiqotning har bir bosqichida qanday hujjatlar yaratiladi?</summary><p>Rejalashtirish — tadqiqot dasturi; vosita — anketa, yo‘riqnoma, rozilik shakli; yig‘ish — ma’lumotlar fayli; tahlil — kodlash daftari va jadvallar; taqdimot — hisobot va slaydlar.</p></details>
+    <details class="qa"><summary>Anketa qanday qismlardan tashkil topadi?</summary><p>Murojaat (preambula), yo‘riqnoma, asosiy qism (savollar bloklari), pasport (ijtimoiy-demografik) qismi, minnatdorchilik.</p></details>
+    <details class="qa"><summary>Hisobotdagi jadval va rasmlar qanday rasmiylashtiriladi?</summary><p>Jadval nomi ustida, rasm nomi ostida, ikkalasi ham raqamlanadi; matnda havola qilinadi; manba va tanlanma hajmi ko‘rsatiladi.</p></details>
+    <details class="qa"><summary>Fayllarni nomlashning asosiy qoidalarini ayting.</summary><p>ISO sana (YYYY-MM-DD), bo‘sh joy va maxsus belgilarsiz, mazmunli qismlar, ikki xonali versiya raqami, «final» kabi so‘zlarsiz.</p></details>
+    <details class="qa"><summary>3-2-1 qoidasi nima va u nima uchun kerak?</summary><p>Uch nusxa, ikki xil tashuvchida, bittasi boshqa joyda. Qurilma buzilishi, o‘g‘irlik yoki tasodifiy o‘chirishdan himoya qiladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Elektron hukumat, ochiq ma’lumotlar, aqlli shahar va GIS texnologiyalari»</b> (12 soat). Bu darsga bog‘liq qismi — elektron hujjat aylanishi va ochiq ma’lumotlarning formatlari.</p>
+  <ol class="num-list">
+    <li>Kompyuteringizda ushbu darsdagi andoza bo‘yicha o‘z kichik tadqiqotingiz uchun papka tuzilmasini yarating va README.txt faylini yozing. Ekran rasmini saqlang.</li>
+    <li>my.gov.uz yoki boshqa davlat portalidan olinadigan istalgan elektron hujjat (ma’lumotnoma) namunasini tahlil qiling: qanday rekvizitlari bor, haqiqiyligi qanday tekshiriladi (QR-kod, ERI)?</li>
+    <li>Davlat ochiq ma’lumotlar portalidan (data.gov.uz) ijtimoiy mavzudagi bitta ma’lumotlar to‘plamini toping: u qaysi formatlarda berilgan, metama’lumotlari (manba, yangilanish sanasi) bormi?</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["«Talabalarning raqamli kutubxonadan foydalanishi» tadqiqoti uchun papka tuzilmasi, 8 ta fayl nomi va README yozing.","«Mahalladagi yoshlarning bo‘sh vaqti» tadqiqoti uchun tadqiqot dasturining elektron shablonini (bo‘limlar sarlavhalari bilan) tuzing.","Ochiq ma’lumotlar portalidan aholi soniga oid to‘plamni toping, uni XLSX va CSV formatida saqlab, farqlarini jadvalda yozing.","«Ijtimoiy tarmoqlar va o‘qish odati» anketasi uchun murojaat (preambula) va yo‘riqnoma matnini yozing, PDF ko‘rinishda saqlang.","5 ta qog‘oz anketani skanerlab (telefonda), ularni nomlash qoidasi bo‘yicha nomlang va papkaga joylang; jarayonni tavsiflang.","Google Docs’da hujjat yarating, 3 ta nomlangan versiya hosil qiling va «Versiyalar tarixi» ekran rasmlari bilan hisobot tuzing.","Word hujjatini tekshiring (Hujjatni tekshirish — Inspect Document): qanday yashirin metama’lumotlar topildi? Ularni tozalash jarayonini yozing.","«Elektron hujjat aylanishi to‘g‘risida»gi Qonundan (lex.uz) elektron hujjat ta’rifi va rekvizitlariga oid moddalarni topib, o‘z so‘zingiz bilan izohlang.","Bir hisobotni DOCX, PDF va PDF/A ko‘rinishida saqlang; hajmi va xususiyatlarini solishtiruvchi jadval tuzing.","Kichik tadqiqot uchun kodlash daftari shablonini (o‘zgaruvchi, savol, kodlar, yo‘qolgan qiymat) Excel’da tuzing.","O‘z kompyuteringiz uchun 3-2-1 zaxira rejasini tuzing: nima, qayerga, qanchalik tez-tez nusxalanadi.","Respondentlar ro‘yxatini anonimlashtirish rejasini tuzing: ID tizimi, alohida parolli fayl, kirish huquqlari jadvali."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Topshiriq to‘liq va to‘g‘ri bajarilgan</td><td>2</td></tr>
+    <tr><td>Fayl nomlash, format tanlash va tuzilma qoidalariga amal qilingan</td><td>1</td></tr>
+    <tr><td>Hujjat rasmiylashtirish talablariga mos (rekvizitlar, sarlavhalar, jadval/rasm nomlari)</td><td>1</td></tr>
+    <tr><td>Maxfiylik va xavfsiz almashish masalalari hisobga olingan, ekran rasmlari ilova qilingan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Elektron hujjat</b>Axborot + rekvizitlar; rasmiysi ERI bilan tasdiqlanadi.</div>
+    <div><b>Format — vazifaga qarab</b>DOCX tahrir, PDF yuborish, PDF/A arxiv, XLSX hisob, CSV almashish.</div>
+    <div><b>Hujjatlar zanjiri</b>Dastur → anketa → ma’lumotlar → kodlash daftari → hisobot → taqdimot.</div>
+    <div><b>Rasmiylashtirish</b>A4, hoshiyalar, shrift, interval; jadval nomi ustida, rasm nomi ostida, manba bilan.</div>
+    <div><b>Papka tuzilmasi</b>Raqamlangan ichki papkalar, README, xom ma’lumot alohida.</div>
+    <div><b>Nomlash</b>YYYY-MM-DD_loyiha_hujjat_v01 — «final» yo‘q.</div>
+    <div><b>Zaxira</b>3-2-1: uch nusxa, ikki tashuvchi, bittasi boshqa joyda.</div>
+    <div><b>Xavfsiz almashish</b>Minimal kerakli huquq; shaxsiy ma’lumot — ID va cheklangan kirish.</div>
+  </div>
+</section>

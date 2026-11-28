@@ -1,0 +1,451 @@
+<!--meta
+{
+  "lead": "Siz 600 talabadan so‘rov o‘tkazdingiz. Javoblar Telegram’da, ikkita Excel faylda va daftarda. Bir oydan keyin rahbar so‘raydi: «Asakalik 2-kurs qizlar haftasiga necha soat ijtimoiy tarmoqda o‘tiradi?» Javob topish bir kun oladimi yoki bir soniya — bu ma’lumotlar qanday <b>saqlanganiga</b> bog‘liq. Bu darsda ma’lumotlar bazasi nima ekanini, uning elementlarini, ma’lumotlarni kiritish, tartiblash, izlash, yangilash va boshqarish tamoyillarini hamda sotsiologlar mashhur bazalardan qanday foydalanishini o‘rganasiz.",
+  "goals": [
+    "ma’lumotlar bazasi, MBBT, jadval, yozuv, maydon va kalit tushunchalarini izohlay olasiz",
+    "sotsiologik ma’lumotlar uchun to‘g‘ri tuzilgan jadval (bir qator — bir respondent, bir ustun — bir o‘zgaruvchi) loyihasini chiza olasiz",
+    "birlamchi kalitni tanlab, respondentlar va javoblar jadvallarini bog‘lay olasiz",
+    "ma’lumotlarni kiritish, tartiblash, izlash, yangilash va o‘chirish (CRUD) amallarini simulyatorda va oddiy SQL so‘rovlarida bajara olasiz",
+    "xalqaro va milliy sotsiologik ma’lumotlar manbalaridan (ESS, WVS, ochiq ma’lumotlar portallari) foydalanish imkoniyatlarini tushuntira olasiz",
+    "baza bilan ishlashda anonimlik, zaxira nusxa va kirish huquqlari qoidalarini qo‘llay olasiz"
+  ],
+  "z": "Tartibli ma’lumot — tezkor javob",
+  "pyto": "Bugun siz birinchi marta haqiqiy ma’lumotlar bazasi tili — <b>SQL</b> bilan tanishasiz. Qo‘rqmang: bu dasturlash emas, balki bazaga inglizcha jumla bilan savol berish: «SELECT … FROM … WHERE …» = «ko‘rsat … qayerdan … qaysi shartda»."
+}
+-->
+<div class="hook"><b class="q">HEMIS sizni qanday «taniydi»?</b><p>Universitet tizimiga kirsangiz, u bir zumda ismingizni, guruhingizni, baholaringizni va davomatingizni ko‘rsatadi. Minglab talabalar orasidan aynan sizning ma’lumotlaringiz qanday topiladi? Javob — <b>ma’lumotlar bazasi</b>: har bir talaba noyob <b>ID</b> raqamiga ega, baholar alohida jadvalda shu ID ga bog‘langan. Sotsiolog ham xuddi shunday ishlaydi: har bir respondent — noyob kod, javoblari esa jadvalda shu kod bilan saqlanadi. Ism esa umuman kerak emas!</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Ma’lumotlar bazasi (database)","d":"Muayyan mavzuga oid, tartibli tuzilgan va o‘zaro bog‘langan ma’lumotlar to‘plami: respondentlar, javoblar, savollar."},
+   {"t":"MBBT (DBMS)","d":"Ma’lumotlar bazasini boshqarish tizimi: bazani yaratish, to‘ldirish, so‘rov berish va himoyalash dasturi (MS Access, MySQL, PostgreSQL, SQLite)."},
+   {"t":"Jadval (table)","d":"Relyatsion bazaning asosiy elementi: satrlar va ustunlardan iborat tuzilma."},
+   {"t":"Yozuv (record)","d":"Jadvaldagi bitta satr — bitta obyekt haqidagi ma’lumot. Sotsiologiyada odatda bitta respondent."},
+   {"t":"Maydon (field)","d":"Jadvaldagi ustun — bitta xususiyat (o‘zgaruvchi): yosh, jins, hudud."},
+   {"t":"Birlamchi kalit (primary key)","d":"Har bir yozuvni noyob aniqlovchi maydon: respondent_id. U takrorlanmaydi va bo‘sh bo‘lmaydi."},
+   {"t":"Tashqi kalit (foreign key)","d":"Boshqa jadvalning birlamchi kalitiga ishora qiluvchi maydon: javoblar.respondent_id → respondentlar.id."},
+   {"t":"SQL","d":"Structured Query Language — relyatsion bazalar bilan ishlash tili: SELECT, INSERT, UPDATE, DELETE."},
+   {"t":"CRUD","d":"Create, Read, Update, Delete — yaratish, o‘qish (izlash), yangilash, o‘chirish: bazadagi to‘rt asosiy amal."},
+   {"t":"Kodlash kitobi (codebook)","d":"Har bir maydon nimani bildirishi, qanday kodlanganini (1 — erkak, 2 — ayol) tavsiflovchi hujjat; ma’lumotlar lug‘ati."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Baza va elementlari" data-sub="3.1-mavzu">
+  <h2>Ma’lumotlar bazasi tushunchasi, uning asosiy elementlari va sotsiologik ma’lumotlarni tizimli saqlashdagi ahamiyati</h2>
+  <p class="lead-p">Kutubxonani tasavvur qiling: kitoblar tasodifiy uyib tashlangan bo‘lsa, kerakli kitobni topish uchun hammasini varaqlaysiz. Katalog, javonlar va shifrlar bo‘lsa — bir daqiqada topasiz. Ma’lumotlar bazasi — ma’lumotlar uchun shunday «katalogli kutubxona».</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Ma’lumotlar bazasi</strong> — ma’lum predmet sohasiga oid, belgilangan qoidalar asosida tuzilgan, kompyuter xotirasida saqlanadigan va MBBT yordamida boshqariladigan o‘zaro bog‘liq ma’lumotlar majmui. Bugungi kunda eng keng tarqalgan — <b>relyatsion (jadvalli) model</b>; uni 1970-yilda IBM olimi Edgar Codd taklif qilgan.</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 660 230" role="img" aria-label="Jadval elementlari">
+      <g font-family="Nunito, sans-serif" font-size="13">
+        <rect x="40" y="40" width="460" height="34" rx="8" fill="#93C5FD"/>
+        <g font-weight="700" fill="#1A2233"><text x="60" y="62">id 🔑</text><text x="140" y="62">jins</text><text x="220" y="62">yosh</text><text x="300" y="62">hudud</text><text x="410" y="62">soat</text></g>
+        <rect x="40" y="78" width="460" height="30" rx="6" fill="#FDE68A"/>
+        <g fill="#1A2233"><text x="60" y="98">1</text><text x="140" y="98">ayol</text><text x="220" y="98">19</text><text x="300" y="98">Andijon</text><text x="410" y="98">3.5</text></g>
+        <rect x="40" y="112" width="460" height="30" rx="6" fill="#F7F5F0" stroke="#D6D3CC"/>
+        <g fill="#1A2233"><text x="60" y="132">2</text><text x="140" y="132">erkak</text><text x="220" y="132">21</text><text x="300" y="132">Asaka</text><text x="410" y="132">2.0</text></g>
+        <rect x="40" y="146" width="460" height="30" rx="6" fill="#F7F5F0" stroke="#D6D3CC"/>
+        <g fill="#1A2233"><text x="60" y="166">3</text><text x="140" y="166">ayol</text><text x="220" y="166">20</text><text x="300" y="166">Xonobod</text><text x="410" y="166">4.0</text></g>
+        <rect x="206" y="34" width="62" height="148" rx="10" fill="none" stroke="#F2706A" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <g fill="#465068" font-size="12">
+          <text x="520" y="62">← maydonlar (ustunlar)</text>
+          <text x="520" y="98">← yozuv (satr) = 1 respondent</text>
+          <text x="520" y="132">← yozuv</text>
+          <text x="180" y="206" fill="#F2706A">maydon «yosh» = bitta o‘zgaruvchi</text>
+          <text x="40" y="26">jadval: respondentlar</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption><b>3.1-rasm.</b> Relyatsion jadval elementlari: maydon (ustun), yozuv (satr), birlamchi kalit (🔑)</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">3.1-jadval. Baza atamalari va sotsiologik «tarjimasi»</div>
+  <table><thead><tr><th>Baza atamasi</th><th>Sinonimi</th><th>Sotsiologiyada</th></tr></thead><tbody>
+    <tr><td>Jadval</td><td>relation, table</td><td>so‘rov natijalari ma’lumotlar massivi</td></tr>
+    <tr><td>Yozuv</td><td>satr, record, row</td><td>bitta respondent (yoki bitta oila, mahalla, post)</td></tr>
+    <tr><td>Maydon</td><td>ustun, field, column, atribut</td><td>o‘zgaruvchi (variable): yosh, jins, fikr</td></tr>
+    <tr><td>Maydon turi</td><td>data type</td><td>o‘lchov turi: son (yosh), matn (izoh), sana</td></tr>
+    <tr><td>Birlamchi kalit</td><td>primary key</td><td>respondent kodi (R-001), anketa raqami</td></tr>
+    <tr><td>Ma’lumotlar lug‘ati</td><td>codebook, metadata</td><td>kodlash kitobi: «1 = erkak, 2 = ayol, 9 = javob yo‘q»</td></tr>
+  </tbody></table></div>
+
+  <h3>Elektron jadval (Excel) va ma’lumotlar bazasi: farqi nimada?</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">📗 Excel / Google Sheets</h4><ul class="clean"><li>har katakka xohlagan narsa yozish mumkin</li><li>yuz minglab qatorlarda sekinlashadi</li><li>bir vaqtda ko‘p kishi tahrirlasa, chalkashlik</li><li>kichik so‘rovlar va tez tahlil uchun ideal</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">🗄 Ma’lumotlar bazasi</h4><ul class="clean"><li>har maydonning turi va cheklovlari bor (yosh — faqat son)</li><li>millionlab yozuvlar bilan tez ishlaydi</li><li>ko‘p foydalanuvchi, kirish huquqlari</li><li>jadvallar kalitlar orqali bog‘lanadi</li></ul></div>
+  </div>
+
+  <h3>Bitta jadvalmi yoki bir nechta?</h3>
+  <p>Agar bir respondentga bir nechta to‘lqinda (masalan, har yili) so‘rov o‘tkazilsa yoki ko‘plab ochiq javoblar bo‘lsa, ma’lumotni <b>bog‘langan jadvallar</b>ga ajratish qulay. Shunda respondent haqidagi ma’lumot faqat bir marta yoziladi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 660 200" role="img" aria-label="Bog‘langan jadvallar">
+      <defs><marker id="m03-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#465068"/></marker></defs>
+      <g font-family="Nunito, sans-serif" font-size="13">
+        <rect x="20" y="30" width="180" height="140" rx="14" fill="#99F6E4"/><text x="110" y="54" text-anchor="middle" font-weight="700" fill="#1A2233">respondentlar</text>
+        <g fill="#1A2233"><text x="36" y="82">🔑 id</text><text x="36" y="104">jins</text><text x="36" y="126">tug_yil</text><text x="36" y="148">hudud</text></g>
+        <rect x="240" y="30" width="180" height="140" rx="14" fill="#FDE68A"/><text x="330" y="54" text-anchor="middle" font-weight="700" fill="#1A2233">javoblar</text>
+        <g fill="#1A2233"><text x="256" y="82">🔑 javob_id</text><text x="256" y="104">🔗 respondent_id</text><text x="256" y="126">🔗 savol_id</text><text x="256" y="148">qiymat</text></g>
+        <rect x="460" y="30" width="180" height="140" rx="14" fill="#C4B5FD"/><text x="550" y="54" text-anchor="middle" font-weight="700" fill="#1A2233">savollar</text>
+        <g fill="#1A2233"><text x="476" y="82">🔑 id</text><text x="476" y="104">matn</text><text x="476" y="126">turi</text><text x="476" y="148">shkala</text></g>
+        <path d="M252,100 C215,100 100,100 70,82" fill="none" stroke="#465068" stroke-width="2" marker-end="url(#m03-ar)"/>
+        <path d="M400,122 C440,122 470,100 488,84" fill="none" stroke="#465068" stroke-width="2" marker-end="url(#m03-ar)"/>
+        <text x="330" y="192" text-anchor="middle" fill="#465068" font-size="12">bitta respondent — ko‘p javob (1 : N);  bitta savol — ko‘p javob (1 : N)</text>
+      </g>
+    </svg>
+    <figcaption><b>3.2-rasm.</b> Sotsiologik so‘rov bazasining oddiy sxemasi: tashqi kalitlar (🔗) jadvallarni bog‘laydi</figcaption>
+  </figure>
+
+  <h3>Mashq: birlamchi kalitni toping</h3>
+  <p>Quyidagi jadvalda qaysi ustun birlamchi kalit bo‘la oladi? Ustun sarlavhasini bosing — simulyator qiymatlar takrorlanadimi yoki bo‘shmi, tekshiradi.</p>
+  <div class="card" id="m03-pk">
+    <style>
+      #m03-pk table{width:100%;border-collapse:collapse;font-size:.92rem}
+      #m03-pk th,#m03-pk td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+      #m03-pk th{cursor:pointer;background:var(--surface-2);transition:.15s}
+      #m03-pk th:hover{background:rgba(var(--accent-rgb),.15)}
+      #m03-pk td.dup{background:rgba(251,113,133,.22)}
+      #m03-pk td.emp{background:rgba(251,191,36,.25)}
+      #m03-pk td.uni{background:rgba(52,211,153,.18)}
+      #m03-pk .m03-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+    </style>
+    <h4 style="margin-top:0">🔑 Kalit qidiruvchi</h4>
+    <div class="table-wrap" style="margin:0"><table><thead><tr></tr></thead><tbody></tbody></table></div>
+    <div class="m03-fb">Ustun nomini bosing.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m03-pk'); if(!w) return;
+    var C=['anketa_kodi','ism','yosh','telefon','hudud'];
+    var R=[['A-101','Dilnoza','19','+998 90 …12','Andijon'],['A-102','Jasur','20','','Asaka'],['A-103','Dilnoza','19','+998 93 …45','Andijon'],['A-104','Sardor','21','+998 90 …12','Xonobod'],['A-105','Malika','20','+998 97 …78','Asaka']];
+    var M={0:'✅ <b>anketa_kodi</b> — to‘g‘ri tanlov! Har bir qiymat noyob va bo‘sh emas. Bundan tashqari u respondentni oshkor qilmaydi — sotsiolog uchun ideal kalit.',1:'❌ <b>ism</b> takrorlanadi (ikkita «Dilnoza»). Bundan tashqari ism — shaxsiy ma’lumot: uni kalit qilib, butun bazaga tarqatish maxfiylikni buzadi.',2:'❌ <b>yosh</b> ko‘p takrorlanadi — kalit bo‘la olmaydi.',3:'❌ <b>telefon</b>: bitta qiymat bo‘sh, bittasi takrorlanadi (bir oila telefoni). Shaxsiy ma’lumot ham.',4:'❌ <b>hudud</b> — kategoriya, ko‘p respondent bir hududdan.'};
+    var tr=w.querySelector('thead tr'), tb=w.querySelector('tbody');
+    C.forEach(function(c,i){ var th=document.createElement('th'); th.textContent=c; th.addEventListener('click',function(){ chk(i); }); tr.appendChild(th); });
+    R.forEach(function(r){ var t=document.createElement('tr'); r.forEach(function(v){ var td=document.createElement('td'); td.textContent=v||'(bo‘sh)'; t.appendChild(td); }); tb.appendChild(t); });
+    function chk(i){
+      var cnt={}; R.forEach(function(r){ cnt[r[i]]=(cnt[r[i]]||0)+1; });
+      [].forEach.call(tb.rows,function(row,k){ [].forEach.call(row.cells,function(td,j){ td.className=''; if(j===i){ var v=R[k][i]; td.className= !v?'emp':(cnt[v]>1?'dup':'uni'); } }); });
+      w.querySelector('.m03-fb').innerHTML=M[i];
+      if(window.KG && window.KG.setScore && i===0) window.KG.setScore('m03-pk',1,1,'Birlamchi kalit');
+    }
+  })();
+  </script>
+
+  <h3>Sotsiologik ma’lumotlarni tizimli saqlash nima uchun muhim?</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">🔎</div><h4>Tezkor javob</h4><p>«Asakalik 2-kurs qizlar» kabi murakkab savolga soniyalarda javob.</p></div>
+    <div class="feature"><div class="ic">🧹</div><h4>Toza ma’lumot</h4><p>Maydon turlari va cheklovlar xatoni kiritish paytidayoq to‘xtatadi.</p></div>
+    <div class="feature"><div class="ic">🔁</div><h4>Takrorlanuvchanlik</h4><p>Boshqa tadqiqotchi xuddi shu bazada natijani qayta tekshira oladi.</p></div>
+    <div class="feature"><div class="ic">📆</div><h4>Dinamika</h4><p>Har yilgi so‘rov to‘lqinlarini bir bazada solishtirish — o‘zgarishni ko‘rish.</p></div>
+    <div class="feature"><div class="ic">🔒</div><h4>Himoya</h4><p>Kirish huquqlari: anketachi faqat kiritadi, tahlilchi faqat o‘qiydi.</p></div>
+    <div class="feature"><div class="ic">🤝</div><h4>Ikkilamchi tahlil</h4><p>Bir marta yig‘ilgan ma’lumotdan boshqa savollar uchun ham foydalanish.</p></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="CRUD tamoyillari" data-sub="3.2-mavzu">
+  <h2>Ma’lumotlarni kiritish, tartiblash, izlash, yangilash va boshqarish tamoyillari</h2>
+  <p class="lead-p">Har qanday bazada — HEMIS’dan tortib Uzum katalogigacha — to‘rtta asosiy amal bor: <b>yaratish, o‘qish, yangilash, o‘chirish</b> (CRUD). Unga tartiblash va boshqarish (zaxira, huquqlar) qo‘shiladi.</p>
+
+  <div class="table-wrap"><div class="cap">3.2-jadval. Asosiy amallar va ularning SQL ko‘rinishi</div>
+  <table><thead><tr><th>Amal</th><th>Ma’nosi</th><th>SQL</th><th>Tamoyil</th></tr></thead><tbody>
+    <tr><td>Kiritish</td><td>yangi yozuv qo‘shish</td><td><code>INSERT INTO … VALUES …</code></td><td>validatsiya: yosh 16–99, majburiy maydonlar to‘ldirilgan</td></tr>
+    <tr><td>Izlash (filtrlash)</td><td>shartga mos yozuvlarni topish</td><td><code>SELECT … WHERE …</code></td><td>aniq shart; matn qiymatlari bir xil yozilgan bo‘lsin</td></tr>
+    <tr><td>Tartiblash</td><td>o‘sish/kamayish bo‘yicha joylash</td><td><code>ORDER BY yosh DESC</code></td><td>asl ma’lumot o‘zgarmaydi, faqat ko‘rinish</td></tr>
+    <tr><td>Yangilash</td><td>mavjud yozuvni o‘zgartirish</td><td><code>UPDATE … SET … WHERE …</code></td><td>WHERE siz UPDATE — butun jadval o‘zgaradi! ⚠</td></tr>
+    <tr><td>O‘chirish</td><td>yozuvni olib tashlash</td><td><code>DELETE FROM … WHERE …</code></td><td>avval zaxira; asl ma’lumotni o‘chirmasdan «chiqarilgan» belgisi qo‘yish afzal</td></tr>
+    <tr><td>Boshqarish</td><td>zaxira, huquqlar, yaxlitlik</td><td><code>GRANT</code>, backup</td><td>kim nimani ko‘ra oladi; muntazam zaxira nusxa</td></tr>
+  </tbody></table></div>
+
+  <h3>Simulyator: «Respondentlar bazasi» ilovasi</h3>
+  <p>Bu — kichik MBBT ilovasining modeli. Har bir tugma bosilganda pastdagi <b>jurnal</b>da shu amalning SQL ko‘rinishi chiqadi. 6 ta topshiriqni bajaring — ular avtomatik belgilanadi.</p>
+  <div class="card" id="m03-db">
+    <style>
+      #m03-db .m03-ms{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px;margin-bottom:12px}
+      #m03-db .m03-ms div{padding:8px 10px;border-radius:12px;background:var(--surface-2);font-size:.88rem}
+      #m03-db .m03-ms div.ok{background:rgba(52,211,153,.18)}
+      #m03-db .m03-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;padding:12px;border-radius:16px;background:linear-gradient(135deg,rgba(153,246,228,.25),rgba(147,197,253,.2))}
+      #m03-db label{font-size:.8rem;color:var(--text-2);display:flex;flex-direction:column;gap:3px}
+      #m03-db input,#m03-db select{padding:7px 8px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;min-width:0}
+      #m03-db .m03-tb{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:12px 0}
+      #m03-db table{width:100%;border-collapse:collapse;font-size:.9rem}
+      #m03-db th,#m03-db td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+      #m03-db th{color:var(--muted);font-weight:700;font-size:.8rem;text-transform:uppercase}
+      #m03-db td button{border:0;background:transparent;cursor:pointer;font-size:1rem;padding:2px 4px}
+      #m03-db tr.ed td{background:rgba(var(--accent-rgb),.12)}
+      #m03-db .m03-log{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--code-bg);color:#E2E8F0;font:13px/1.55 var(--f-mono);max-height:170px;overflow:auto;white-space:pre-wrap}
+      #m03-db .m03-msg{min-height:1.4em;margin-top:8px;font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">🗄 Respondentlar bazasi <small style="color:var(--muted)">(talabalar va ijtimoiy tarmoqlar)</small></h4>
+    <div class="m03-ms"></div>
+    <div class="m03-f">
+      <label>Jins<select class="f-j"><option>ayol</option><option>erkak</option></select></label>
+      <label>Yosh<input class="f-y" type="number" value="19"></label>
+      <label>Hudud<select class="f-h"><option>Andijon</option><option>Asaka</option><option>Xonobod</option><option>Shahrixon</option></select></label>
+      <label>Kurs<select class="f-k"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <label>Tarmoqda soat/kun<input class="f-s" type="number" step="0.5" value="3"></label>
+      <label>&nbsp;<button class="btn primary sm f-go" type="button">➕ Qo‘shish</button></label>
+    </div>
+    <div class="m03-msg"></div>
+    <div class="m03-tb">
+      <label>Izlash: hudud<select class="q-h"><option value="">hammasi</option><option>Andijon</option><option>Asaka</option><option>Xonobod</option><option>Shahrixon</option></select></label>
+      <label>Tartiblash<select class="q-o"><option value="id">id ↑</option><option value="yosh_a">yosh ↑</option><option value="yosh_d">yosh ↓</option><option value="soat_d">soat ↓</option></select></label>
+      <span style="font-size:.88rem;color:var(--text-2)" class="q-n"></span>
+    </div>
+    <div class="table-wrap" style="margin:0"><table><thead><tr><th>id</th><th>jins</th><th>yosh</th><th>hudud</th><th>kurs</th><th>soat</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="m03-log">-- SQL jurnali</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m03-db'); if(!w) return;
+    var D=[{id:1,j:'ayol',y:19,h:'Andijon',k:1,s:3.5},{id:2,j:'erkak',y:21,h:'Asaka',k:3,s:2},{id:3,j:'ayol',y:20,h:'Xonobod',k:2,s:4},{id:4,j:'erkak',y:18,h:'Andijon',k:1,s:5.5},{id:5,j:'ayol',y:22,h:'Asaka',k:4,s:1.5},{id:6,j:'erkak',y:20,h:'Shahrixon',k:2,s:3},{id:7,j:'ayol',y:19,h:'Asaka',k:2,s:6},{id:8,j:'ayol',y:20,h:'Xonobod',k:2,s:4}];
+    var nid=9, edit=null;
+    var MS=[['ins','➕ Yangi respondent qo‘shing (INSERT)'],['val','🛡 Yoshi 150 bo‘lgan yozuvni kiritib ko‘ring — baza nima qiladi?'],['whr','🔎 Faqat Asaka respondentlarini ko‘rsating (WHERE)'],['ord','↕ Yosh bo‘yicha kamayish tartibida saralang (ORDER BY … DESC)'],['upd','✏ Istalgan yozuvni tahrirlang va saqlang (UPDATE)'],['del','🗑 8-yozuv 3-yozuvning takrori — uni o‘chiring (DELETE)']];
+    var done={};
+    var ms=w.querySelector('.m03-ms'); MS.forEach(function(m){ var d=document.createElement('div'); d.dataset.k=m[0]; d.textContent='⬜ '+m[1]; ms.appendChild(d); });
+    function ok(k){ if(done[k]) return; done[k]=1; var d=ms.querySelector('[data-k="'+k+'"]'); d.className='ok'; d.textContent=d.textContent.replace('⬜','✅'); var n=Object.keys(done).length; if(window.KG&&window.KG.setScore) window.KG.setScore('m03-db',n,MS.length,'Respondentlar bazasi topshiriqlari'); }
+    var log=w.querySelector('.m03-log'), msg=w.querySelector('.m03-msg'), tb=w.querySelector('tbody');
+    function L(s){ log.textContent+= '\n'+s; log.scrollTop=log.scrollHeight; }
+    function q(s){ return w.querySelector(s); }
+    function render(){
+      var hv=q('.q-h').value, o=q('.q-o').value;
+      var R=D.filter(function(r){ return !hv || r.h===hv; });
+      R.sort(function(a,b){ return o==='yosh_a'? a.y-b.y || a.id-b.id : o==='yosh_d'? b.y-a.y || a.id-b.id : o==='soat_d'? b.s-a.s || a.id-b.id : a.id-b.id; });
+      tb.innerHTML='';
+      R.forEach(function(r){ var t=document.createElement('tr'); if(edit===r.id) t.className='ed'; t.innerHTML='<td>'+r.id+'</td><td>'+r.j+'</td><td>'+r.y+'</td><td>'+r.h+'</td><td>'+r.k+'</td><td>'+r.s+'</td><td><button type="button" title="Tahrirlash" data-e="'+r.id+'">✏</button><button type="button" title="O‘chirish" data-d="'+r.id+'">🗑</button></td>'; tb.appendChild(t); });
+      q('.q-n').textContent='Topildi: '+R.length+' ta yozuv';
+    }
+    function sqlSel(){ var hv=q('.q-h').value, o=q('.q-o').value; var s='SELECT * FROM respondentlar'; if(hv) s+=" WHERE hudud = '"+hv+"'"; s+= o==='yosh_a'?' ORDER BY yosh':o==='yosh_d'?' ORDER BY yosh DESC':o==='soat_d'?' ORDER BY soat DESC':''; return s+';'; }
+    q('.q-h').addEventListener('change',function(){ render(); L(sqlSel()); if(this.value==='Asaka') ok('whr'); });
+    q('.q-o').addEventListener('change',function(){ render(); L(sqlSel()); if(this.value==='yosh_d') ok('ord'); });
+    q('.f-go').addEventListener('click',function(){
+      var y=parseInt(q('.f-y').value,10), s=parseFloat(q('.f-s').value);
+      if(isNaN(y)||y<16||y>99){ msg.innerHTML='⛔ <b>Rad etildi:</b> yosh 16–99 oralig‘idagi butun son bo‘lishi kerak (maydon cheklovi — CHECK). Xato ma’lumot bazaga kirmadi.'; L("-- XATO: CHECK (yosh BETWEEN 16 AND 99) buzildi, yozuv qo‘shilmadi"); if(y>=100) ok('val'); return; }
+      if(isNaN(s)||s<0||s>24){ msg.innerHTML='⛔ <b>Rad etildi:</b> kuniga soat 0–24 oralig‘ida bo‘ladi.'; L('-- XATO: CHECK (soat BETWEEN 0 AND 24)'); return; }
+      var r={j:q('.f-j').value,y:y,h:q('.f-h').value,k:+q('.f-k').value,s:s};
+      if(edit){ var x=D.filter(function(z){return z.id===edit;})[0]; if(x){ x.j=r.j;x.y=r.y;x.h=r.h;x.k=r.k;x.s=r.s; L("UPDATE respondentlar SET jins='"+r.j+"', yosh="+r.y+", hudud='"+r.h+"', kurs="+r.k+", soat="+r.s+" WHERE id = "+edit+';'); msg.innerHTML='✅ '+edit+'-yozuv yangilandi. <b>WHERE id = '+edit+'</b> bo‘lmaganda butun jadval o‘zgarib ketardi!'; ok('upd'); } edit=null; q('.f-go').textContent='➕ Qo‘shish'; }
+      else { r.id=nid++; D.push(r); L("INSERT INTO respondentlar (jins, yosh, hudud, kurs, soat) VALUES ('"+r.j+"', "+r.y+", '"+r.h+"', "+r.k+", "+r.s+");   -- id = "+r.id+" (avtomatik)"); msg.innerHTML='✅ Yangi yozuv qo‘shildi, id = '+r.id+' avtomatik berildi.'; ok('ins'); }
+      render();
+    });
+    tb.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      if(b.dataset.e){ var id=+b.dataset.e, x=D.filter(function(z){return z.id===id;})[0]; edit=id; q('.f-j').value=x.j; q('.f-y').value=x.y; q('.f-h').value=x.h; q('.f-k').value=x.k; q('.f-s').value=x.s; q('.f-go').textContent='💾 Saqlash (id '+id+')'; msg.textContent='Formada '+id+'-yozuv. O‘zgartirib, «Saqlash»ni bosing.'; render(); }
+      if(b.dataset.d){ var id2=+b.dataset.d; D=D.filter(function(z){return z.id!==id2;}); L('DELETE FROM respondentlar WHERE id = '+id2+';'); msg.innerHTML= id2===8 ? '✅ Takroriy yozuv o‘chirildi. Real loyihada avval zaxira nusxa oling!' : '⚠ '+id2+'-yozuv o‘chirildi. U takror emas edi — haqiqiy respondent javobi yo‘qoldi. Shuning uchun o‘chirishdan oldin tekshiring va zaxira saqlang.'; if(id2===8) ok('del'); if(edit===id2){ edit=null; q('.f-go').textContent='➕ Qo‘shish'; } render(); }
+    });
+    render();
+  })();
+  </script>
+
+  <h3>SQL bilan birinchi tanishuv</h3>
+  <p>Simulyatordagi har bir tugma ortida SQL buyrug‘i turadi. Endi o‘zingiz yozib ko‘ring. Pastdagi oynada so‘rovni o‘zgartirib, ▶ bosing. Bazada 12 respondent bor: <code>id, jins, yosh, hudud, kurs, soat</code> (kuniga ijtimoiy tarmoqda o‘tkaziladigan soat).</p>
+  <div class="w-sql" data-title="1. Izlash va tartiblash" data-desc="Andijonlik respondentlarni yoshi bo‘yicha tartiblab ko‘rsatadi. 'Andijon' ni 'Asaka' ga, ORDER BY yosh ni ORDER BY soat DESC ga almashtirib ko‘ring.">
+  <script type="text/plain" class="baza">
+CREATE TABLE respondentlar (id INTEGER PRIMARY KEY, jins TEXT, yosh INTEGER, hudud TEXT, kurs INTEGER, soat REAL);
+INSERT INTO respondentlar VALUES
+ (1,'ayol',19,'Andijon',1,3.5),(2,'erkak',21,'Asaka',3,2.0),(3,'ayol',20,'Xonobod',2,4.0),
+ (4,'erkak',18,'Andijon',1,5.5),(5,'ayol',22,'Asaka',4,1.5),(6,'erkak',20,'Shahrixon',2,3.0),
+ (7,'ayol',19,'Asaka',2,6.0),(8,'erkak',23,'Andijon',4,2.5),(9,'ayol',21,'Andijon',3,4.5),
+ (10,'erkak',19,'Xonobod',1,7.0),(11,'ayol',18,'Shahrixon',1,5.0),(12,'ayol',20,'Asaka',2,3.5);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT * FROM respondentlar
+WHERE hudud = 'Andijon'
+ORDER BY yosh;
+  </script></div>
+
+  <div class="w-sql" data-title="2. Guruhlash: hududlar bo‘yicha o‘rtacha" data-desc="COUNT — soni, AVG — o‘rtacha. Har bir hudud uchun respondentlar soni va o‘rtacha soat hisoblanadi. GROUP BY hudud ni GROUP BY jins ga almashtiring.">
+  <script type="text/plain" class="baza">
+CREATE TABLE respondentlar (id INTEGER PRIMARY KEY, jins TEXT, yosh INTEGER, hudud TEXT, kurs INTEGER, soat REAL);
+INSERT INTO respondentlar VALUES
+ (1,'ayol',19,'Andijon',1,3.5),(2,'erkak',21,'Asaka',3,2.0),(3,'ayol',20,'Xonobod',2,4.0),
+ (4,'erkak',18,'Andijon',1,5.5),(5,'ayol',22,'Asaka',4,1.5),(6,'erkak',20,'Shahrixon',2,3.0),
+ (7,'ayol',19,'Asaka',2,6.0),(8,'erkak',23,'Andijon',4,2.5),(9,'ayol',21,'Andijon',3,4.5),
+ (10,'erkak',19,'Xonobod',1,7.0),(11,'ayol',18,'Shahrixon',1,5.0),(12,'ayol',20,'Asaka',2,3.5);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT hudud, COUNT(*) AS soni, ROUND(AVG(soat), 2) AS ortacha_soat
+FROM respondentlar
+GROUP BY hudud
+ORDER BY ortacha_soat DESC;
+  </script></div>
+
+  <div class="boss">
+    <h3>Mini-topshiriq: rahbarning savoli</h3>
+    <p>«Kuniga <b>4 soat va undan ko‘p</b> ijtimoiy tarmoqda o‘tiradigan <b>ayol</b> respondentlarni soat bo‘yicha kamayish tartibida ko‘rsating.» Faqat <code>id</code>, <code>hudud</code> va <code>soat</code> ustunlari chiqsin. So‘rovni yozib, <b>🧪 Tekshirish</b>ni bosing. <span class="xp">+30 XP</span></p>
+    <p style="color:var(--text-2)"><b>Maslahat:</b> ikki shart <code>AND</code> bilan bog‘lanadi; «katta yoki teng» — <code>&gt;=</code>.</p>
+    <div class="w-sql" data-title="Ayollar va ijtimoiy tarmoq">
+    <script type="text/plain" class="baza">
+CREATE TABLE respondentlar (id INTEGER PRIMARY KEY, jins TEXT, yosh INTEGER, hudud TEXT, kurs INTEGER, soat REAL);
+INSERT INTO respondentlar VALUES
+ (1,'ayol',19,'Andijon',1,3.5),(2,'erkak',21,'Asaka',3,2.0),(3,'ayol',20,'Xonobod',2,4.0),
+ (4,'erkak',18,'Andijon',1,5.5),(5,'ayol',22,'Asaka',4,1.5),(6,'erkak',20,'Shahrixon',2,3.0),
+ (7,'ayol',19,'Asaka',2,6.0),(8,'erkak',23,'Andijon',4,2.5),(9,'ayol',21,'Andijon',3,4.5),
+ (10,'erkak',19,'Xonobod',1,7.0),(11,'ayol',18,'Shahrixon',1,5.0),(12,'ayol',20,'Asaka',2,3.5);
+    </script>
+    <script type="text/plain" class="kod">
+SELECT id, hudud, soat
+FROM respondentlar
+-- shartni va tartibni yozing
+    </script>
+    <script type="text/plain" class="yechim">
+SELECT id, hudud, soat
+FROM respondentlar
+WHERE jins = 'ayol' AND soat >= 4
+ORDER BY soat DESC;
+    </script></div>
+  </div>
+
+  <div class="w-sql" data-title="3. Yangilash: respondent javobini tuzatish" data-desc="Anketachi 10-respondentning soatini 7.0 deb kiritgan, aslida 1.0 edi. UPDATE bilan tuzating. Diqqat: WHERE ni unutsangiz, hamma respondentning soati 1.0 bo‘lib qoladi!" data-tekshir="SELECT id, soat FROM respondentlar ORDER BY id">
+  <script type="text/plain" class="baza">
+CREATE TABLE respondentlar (id INTEGER PRIMARY KEY, jins TEXT, yosh INTEGER, hudud TEXT, kurs INTEGER, soat REAL);
+INSERT INTO respondentlar VALUES
+ (1,'ayol',19,'Andijon',1,3.5),(2,'erkak',21,'Asaka',3,2.0),(3,'ayol',20,'Xonobod',2,4.0),
+ (4,'erkak',18,'Andijon',1,5.5),(5,'ayol',22,'Asaka',4,1.5),(6,'erkak',20,'Shahrixon',2,3.0),
+ (7,'ayol',19,'Asaka',2,6.0),(8,'erkak',23,'Andijon',4,2.5),(9,'ayol',21,'Andijon',3,4.5),
+ (10,'erkak',19,'Xonobod',1,7.0),(11,'ayol',18,'Shahrixon',1,5.0),(12,'ayol',20,'Asaka',2,3.5);
+  </script>
+  <script type="text/plain" class="kod">
+UPDATE respondentlar
+SET soat = 1.0
+-- qaysi yozuv? WHERE ... ;
+  </script>
+  <script type="text/plain" class="yechim">
+UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
+  </script></div>
+
+  <div class="callout warn"><span class="ct">Boshqarish tamoyillari</span><p><b>1. Yaxlitlik:</b> maydon turlari va cheklovlar (yosh — son, 16–99). <b>2. Kirish huquqlari:</b> anketachi — kiritish, tahlilchi — o‘qish, rahbar — hammasi. <b>3. Zaxira nusxa:</b> muntazam, boshqa joyda. <b>4. O‘zgarishlar jurnali:</b> kim, qachon, nimani o‘zgartirgan. <b>5. Asl ma’lumotga tegmaslik:</b> tozalash va tahlil asl faylning nusxasida bajariladi.</p></div>
+</section>
+
+<section class="sec" data-toc="Bazalardan foydalanish" data-sub="3.3-mavzu">
+  <h2>Sotsiologik tadqiqotlarda ma’lumotlar bazalaridan samarali foydalanish imkoniyatlari</h2>
+  <p class="lead-p">Sotsiolog bazani ikki xil ishlatadi: <b>o‘z ma’lumotlarini</b> tartibli saqlash uchun va <b>boshqalar yig‘gan</b> katta xalqaro yoki davlat bazalarini tahlil qilish uchun (ikkilamchi tahlil — secondary analysis).</p>
+
+  <div class="table-wrap"><div class="cap">3.3-jadval. Sotsiologlar foydalanadigan mashhur ma’lumot manbalari</div>
+  <table><thead><tr><th>Manba</th><th>Nima bor</th><th>Qachondan</th></tr></thead><tbody>
+    <tr><td><b>World Values Survey (WVS)</b></td><td>dunyo mamlakatlarida qadriyatlar, e’tiqod, ishonch bo‘yicha so‘rovlar</td><td>1981-yildan, to‘lqinlar bilan</td></tr>
+    <tr><td><b>European Social Survey (ESS)</b></td><td>Yevropa mamlakatlarida ijtimoiy munosabatlar, ishonch, migratsiya</td><td>2002-yildan, har ikki yilda</td></tr>
+    <tr><td><b>General Social Survey (GSS)</b></td><td>AQSh jamiyatidagi munosabatlar va xulq-atvor</td><td>1972-yildan</td></tr>
+    <tr><td><b>ISSP</b></td><td>xalqaro ijtimoiy so‘rov dasturi: har yili alohida mavzu (oila, ish, din…)</td><td>1980-yillardan</td></tr>
+    <tr><td><b>Rasmiy statistika (stat.uz)</b></td><td>aholi soni, migratsiya, bandlik, daromad ko‘rsatkichlari</td><td>muntazam yangilanadi</td></tr>
+    <tr><td><b>Ochiq ma’lumotlar portali (data.egov.uz)</b></td><td>vazirlik va idoralarning ochiq ma’lumot to‘plamlari (CSV, XLSX, JSON)</td><td>muntazam yangilanadi</td></tr>
+  </tbody></table></div>
+
+  <h3>Samarali foydalanish qoidalari</h3>
+  <ol class="steps">
+    <li><div class="st-title">Kodlash kitobini o‘qing</div><p>Har bir o‘zgaruvchi nimani bildiradi, qanday kodlangan, «−9» yoki «99» kabi maxsus qiymatlar nima? (ko‘pincha «javob yo‘q»). Kodlash kitobisiz bazani tahlil qilish — xaritasiz sayohat.</p></li>
+    <li><div class="st-title">Tanlanma va vaznlarni bilib oling</div><p>Katta so‘rovlarda har bir respondentning «vazni» (weight) bo‘ladi. Uni hisobga olmasangiz, foizlar noto‘g‘ri chiqishi mumkin.</p></li>
+    <li><div class="st-title">Asl faylni saqlang, nusxada ishlang</div><p>Tozalash, qayta kodlash, filtrlash — hammasi nusxada. Har bir o‘zgarishni yozib boring.</p></li>
+    <li><div class="st-title">Anonimlikni ta’minlang</div><p>Ism, telefon, aniq manzil asosiy jadvalda bo‘lmasin. Agar kerak bo‘lsa — ular alohida, himoyalangan «kalit jadval»da, faqat respondent kodi orqali bog‘lanadi.</p></li>
+    <li><div class="st-title">Iqtibos keltiring</div><p>Xalqaro bazalarning foydalanish shartlari bor: manbani va to‘lqin (wave) raqamini ko‘rsatish shart.</p></li>
+  </ol>
+
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Sotsiologlar uchun mashhur statistik dasturlar (SPSS, PSPP, Stata, R) ham aslida «bitta jadvalli baza» mantig‘ida ishlaydi: qator — kuzatuv, ustun — o‘zgaruvchi, alohida «Variable View» oynasida esa kodlash kitobi (o‘zgaruvchi nomi, yorlig‘i, qiymat yorliqlari) saqlanadi. Bu haqda 9-ma’ruzada batafsil gaplashamiz.</p></div>
+
+  <div class="w-match" data-title="Vaziyat va to‘g‘ri yechim"><script type="application/json">
+  [["Bir respondent har yili so‘rovda qatnashadi","Alohida «javoblar» jadvali, respondent_id orqali bog‘lash"],["Ismlar va telefonlar ham yig‘ilgan","Alohida himoyalangan kalit jadvalda saqlash"],["Bazada «99» qiymati ko‘p uchraydi","Kodlash kitobidan ma’nosini tekshirish (odatda «javob yo‘q»)"],["Uch anketachi bir vaqtda kiritadi","MBBT kirish huquqlari va bir umumiy baza"],["Noutbuk buzilishi xavfi","Muntazam zaxira nusxa boshqa joyda"],["Boshqa davlatlar bilan solishtirish kerak","WVS yoki ESS kabi xalqaro bazalar"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Bir katakka ikki ma’lumot: «19, Andijon»</td><td>yosh bo‘yicha saralab ham, hudud bo‘yicha izlab ham bo‘lmaydi</td><td>bitta maydon — bitta o‘zgaruvchi</td></tr>
+    <tr><td>Bir qiymat har xil yozilgan: «Andijon», «andijon», «Andijon sh.»</td><td>izlash va guruhlash noto‘g‘ri — uch xil hudud chiqadi</td><td>tanlov ro‘yxati (select) va yagona yozuv qoidasi</td></tr>
+    <tr><td>Ismni kalit qilish</td><td>takrorlanadi, maxfiylik buziladi</td><td>noyob anonim kod (R-001)</td></tr>
+    <tr><td>WHERE siz UPDATE yoki DELETE</td><td>butun jadval o‘zgaradi yoki o‘chadi</td><td>avval SELECT … WHERE bilan tekshiring, zaxira oling</td></tr>
+    <tr><td>Bo‘sh katakni «0» bilan to‘ldirish</td><td>«javob yo‘q» va «0 soat» aralashib, o‘rtacha buziladi</td><td>bo‘sh (NULL) yoki maxsus kod, kodlash kitobida izoh</td></tr>
+    <tr><td>Yagona nusxa noutbukda</td><td>yo‘qolsa — butun tadqiqot yo‘qoladi</td><td>3-2-1 zaxira qoidasi</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Baza = tartibli bog‘langan ma’lumotlar; MBBT — uni boshqaruvchi dastur.</li>
+    <li>Jadval → yozuv (satr, respondent) → maydon (ustun, o‘zgaruvchi).</li>
+    <li>Birlamchi kalit — noyob va bo‘sh emas; tashqi kalit jadvallarni bog‘laydi.</li>
+    <li>CRUD: INSERT, SELECT (WHERE, ORDER BY), UPDATE, DELETE.</li>
+    <li>Boshqarish: yaxlitlik, huquqlar, zaxira, jurnal, asl faylga tegmaslik.</li>
+    <li>Ikkilamchi tahlil: WVS, ESS, GSS, rasmiy statistika, ochiq ma’lumotlar — kodlash kitobi bilan.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">🎓</span><b>HEMIS</b>Talabalar, fanlar, baholar — kalitlar bilan bog‘langan jadvallar.</div>
+    <div><span class="e">🛒</span><b>Uzum</b>Mahsulotlar, buyurtmalar, xaridorlar — filtr va saralash har qadamda.</div>
+    <div><span class="e">🏥</span><b>Poliklinika</b>Bemor kartasi raqami — birlamchi kalit; tashriflar alohida jadvalda.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Birlamchi kalit qiymatlari takrorlanishi mumkin, lekin bo‘sh bo‘lmasligi kerak.","a":false,"e":"Kalit noyob ham, bo‘sh bo‘lmasligi ham shart."},
+   {"s":"ORDER BY bazadagi ma’lumotlarning o‘zini o‘zgartirib yuboradi.","a":false,"e":"Faqat natijaning ko‘rinish tartibini o‘zgartiradi."},
+   {"s":"Sotsiologik so‘rov jadvalida odatda bir yozuv — bir respondent.","a":true,"e":"Qator — kuzatuv birligi, ustun — o‘zgaruvchi."},
+   {"s":"Kodlash kitobi bazadagi kodlarning ma’nosini tushuntiradi.","a":true,"e":"Masalan, 1 = erkak, 2 = ayol, 99 = javob yo‘q."},
+   {"s":"Relyatsion model XXI asrda paydo bo‘lgan.","a":false,"e":"Edgar Codd uni 1970-yilda taklif qilgan."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="3-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"MBBT nima?","o":["Ma’lumotlar bazasini yaratish va boshqarish dasturi","Bazadagi bitta jadval","Respondentlar ro‘yxati","Statistik formula"],"a":0,"e":"Masalan, MS Access, MySQL, PostgreSQL, SQLite."},
+   {"q":"Sotsiologik so‘rov jadvalida <b>yozuv</b> (satr) odatda nimani bildiradi?","o":["Bitta respondentni","Bitta savolni","Bitta hududni","Butun so‘rovni"],"a":0,"e":"Qator — kuzatuv birligi."},
+   {"q":"Qaysi maydon birlamchi kalit uchun eng mos?","o":["Anonim respondent kodi (R-001)","Ism","Yosh","Hudud"],"a":0,"e":"Noyob, bo‘sh emas va shaxsni oshkor qilmaydi."},
+   {"q":"Tashqi kalit (foreign key) vazifasi?","o":["Bir jadvalni boshqa jadvalning birlamchi kalitiga bog‘lash","Bazani parol bilan himoyalash","Jadvalni tartiblash","Ma’lumotni o‘chirish"],"a":0,"e":"javoblar.respondent_id → respondentlar.id"},
+   {"q":"Faqat Asaka respondentlarini ko‘rsatish uchun SQL’ning qaysi qismi kerak?","o":["WHERE hudud = 'Asaka'","ORDER BY hudud","GROUP BY hudud","INSERT INTO hudud"],"a":0,"e":"WHERE — filtr sharti."},
+   {"q":"<code>UPDATE respondentlar SET soat = 0;</code> buyrug‘ining xavfi nimada?","o":["WHERE yo‘q — barcha yozuvlarda soat 0 bo‘ladi","Hech narsa o‘zgarmaydi","Jadval o‘chadi","Faqat birinchi yozuv o‘zgaradi"],"a":0,"e":"Shuning uchun avval SELECT … WHERE bilan tekshirish kerak."},
+   {"q":"CRUD qisqartmasidagi R harfi nimani bildiradi?","o":["Read — o‘qish (izlash)","Remove","Repeat","Report"],"a":0,"e":"Create, Read, Update, Delete."},
+   {"q":"Relyatsion ma’lumotlar modelini kim taklif qilgan?","o":["Edgar Codd","Jorj Gellap","Bill Geyts","Tim Berners-Li"],"a":0,"e":"1970-yil, IBM."},
+   {"q":"«World Values Survey» qanday ma’lumot bazasi?","o":["Dunyo mamlakatlarida qadriyatlar bo‘yicha xalqaro so‘rovlar bazasi","O‘zbekiston aholisi ro‘yxati","Kutubxona katalogi","Ijtimoiy tarmoq"],"a":0,"e":"1981-yildan to‘lqinlar bilan o‘tkaziladi."},
+   {"q":"Bo‘sh javoblarni «0» bilan to‘ldirishning oqibati?","o":["«Javob yo‘q» va haqiqiy 0 aralashib, o‘rtacha qiymat buziladi","Hech qanday ta’siri yo‘q","Baza tezroq ishlaydi","Kalit avtomatik yaratiladi"],"a":0,"e":"Bo‘sh — NULL yoki maxsus kod bo‘lishi kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Ma’lumotlar bazasi va MBBT tushunchalarini izohlang.</summary><p>Baza — tartibli, bog‘langan ma’lumotlar majmui; MBBT — bazani yaratish, to‘ldirish, so‘rov berish va himoyalash dasturi.</p></details>
+    <details class="qa"><summary>Relyatsion jadvalning asosiy elementlari qaysilar?</summary><p>Jadval, yozuv (satr), maydon (ustun), maydon turi, birlamchi va tashqi kalitlar.</p></details>
+    <details class="qa"><summary>Birlamchi kalitga qanday talablar qo‘yiladi?</summary><p>Noyob (takrorlanmaydi), bo‘sh emas, iloji boricha o‘zgarmas; sotsiologiyada — shaxsni oshkor qilmaydigan kod.</p></details>
+    <details class="qa"><summary>Elektron jadval va ma’lumotlar bazasining uchta farqini ayting.</summary><p>Bazada maydon turlari va cheklovlar bor; millionlab yozuvlar bilan tez ishlaydi; ko‘p foydalanuvchi va kirish huquqlarini qo‘llab-quvvatlaydi; jadvallar kalitlar bilan bog‘lanadi.</p></details>
+    <details class="qa"><summary>CRUD amallarini SQL buyruqlari bilan moslang.</summary><p>Create — INSERT, Read — SELECT, Update — UPDATE, Delete — DELETE.</p></details>
+    <details class="qa"><summary>Izlash va tartiblash qanday farqlanadi?</summary><p>Izlash (WHERE) shartga mos yozuvlarni tanlaydi; tartiblash (ORDER BY) ularni joylashuv tartibini o‘zgartiradi, sonini emas.</p></details>
+    <details class="qa"><summary>Nega UPDATE va DELETE da WHERE juda muhim?</summary><p>WHERE siz amal jadvaldagi barcha yozuvlarga qo‘llanadi — ma’lumotlar buziladi yoki yo‘qoladi.</p></details>
+    <details class="qa"><summary>Bazani boshqarishning asosiy tamoyillari qaysilar?</summary><p>Yaxlitlik (tur va cheklovlar), kirish huquqlari, zaxira nusxa, o‘zgarishlar jurnali, asl ma’lumotni saqlash.</p></details>
+    <details class="qa"><summary>Ikkilamchi tahlil nima? Misol keltiring.</summary><p>Boshqalar yig‘gan ma’lumotni yangi savol uchun tahlil qilish: masalan, WVS bazasidan turli mamlakatlarda ijtimoiy ishonch darajasini solishtirish.</p></details>
+    <details class="qa"><summary>Respondentlar maxfiyligi bazada qanday ta’minlanadi?</summary><p>Asosiy jadvalda faqat anonim kod; shaxsiy ma’lumotlar alohida himoyalangan jadvalda; kirish huquqlari cheklangan.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Raqamli ma’lumotlarni qayta ishlash, Big Data va hisoblash sotsiologiyasi»</b> (12 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi tadqiqot uchun ma’lumotlar bazasi loyihasini chizing: kamida 2 ta jadval, har birida maydonlar, turlari, birlamchi va tashqi kalitlar (qog‘ozda yoki draw.io’da).</li>
+    <li>Kodlash kitobini tuzing: har bir maydon uchun nomi, ma’nosi, qiymatlari va kodlari, «javob yo‘q» kodi.</li>
+    <li>Bazaga oid 3 ta savolni oddiy o‘zbek tilida va SQL ko‘rinishida yozing (masalan, «Asakalik ayollar soni» → <code>SELECT COUNT(*) …</code>).</li>
+    <li>Qisqa esse (1 sahifa): kichik so‘rov bazasi va Big Data (masalan, millionlab postlar) o‘rtasidagi farq; hisoblash sotsiologiyasi qanday savollarga javob bera oladi?</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Talabalarning yotoqxonada yashash sharoiti","Yoshlarning ish qidirish kanallari","Mahalla aholisining davlat xizmatlaridan foydalanishi","Talabalarning kitob o‘qish odatlari","Oilalarning onlayn xarid qilishi","Yoshlarning sport bilan shug‘ullanishi","Talabalarning stipendiya va xarajatlari","Ijtimoiy tarmoqlardagi yangiliklarga ishonch","Talabalarning kasb tanlash motivlari","Keksalar va raqamli xizmatlar","Mehnat migratsiyasi va oila","Universitet tadbirlarida ishtirok"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Baza loyihasi: jadvallar, maydonlar, turlari, kalitlar to‘g‘ri</td><td>2</td></tr>
+    <tr><td>Kodlash kitobi to‘liq, «javob yo‘q» kodi bor</td><td>1</td></tr>
+    <tr><td>3 ta savol so‘z va SQL ko‘rinishida mos</td><td>1</td></tr>
+    <tr><td>Big Data va hisoblash sotsiologiyasi bo‘yicha esse asoslangan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Baza</b>Tartibli, bog‘langan ma’lumotlar; MBBT ularni boshqaradi.</div>
+    <div><b>Jadval tili</b>Yozuv = respondent, maydon = o‘zgaruvchi.</div>
+    <div><b>Kalitlar</b>Birlamchi — noyob anonim kod; tashqi — jadvallarni bog‘laydi.</div>
+    <div><b>CRUD</b>INSERT, SELECT (WHERE, ORDER BY), UPDATE, DELETE — WHERE’ni unutmang!</div>
+    <div><b>Boshqarish</b>Cheklovlar, huquqlar, zaxira nusxa, jurnal.</div>
+    <div><b>Ikkilamchi tahlil</b>WVS, ESS, GSS, stat.uz, ochiq ma’lumotlar — kodlash kitobi bilan.</div>
+    <div><b>Maxfiylik</b>Shaxsiy ma’lumotlar alohida, himoyalangan joyda.</div>
+  </div>
+</section>

@@ -1,0 +1,183 @@
+ 70 foiz kimdan? Nechta odam so‘ralgan? Qanday so‘ralgan? Statistika — sotsiologning raqamlar orqali haqiqatni ko‘rish va boshqalarni chalg‘itmaslik vositasi. Bu darsda statistik tahlilning maqsadi va bosqichlarini, mutlaq va nisbiy ko‘rsatkichlarni, foiz, o‘rtacha, mediana, moda va tarqoqlik ko‘rsatkichlarini, eng muhimi — ularni to‘g‘ri talqin qilish ni o‘rganasiz.",
+ "goals": [
+ "sotsiologik tadqiqotlarda statistik tahlilning maqsadi, vazifalari va bosqichlarini tushuntira olasiz",
+ "o‘zgaruvchining o‘lchov shkalasini (nominal, tartibli, interval, nisbat) aniqlab, unga mos statistik ko‘rsatkichni tanlay olasiz",
+ "chastotalar jadvalini tuzib, foiz, valid foiz va kumulyativ foizni hisoblay olasiz",
+ "o‘rtacha arifmetik, mediana va modani hisoblab, qaysi biri qachon to‘g‘ri ekanini asoslay olasiz",
+ "oraliq va standart chetlanish orqali javoblarning tarqoqligini baholay olasiz",
+ "tanlanma xatosini taxminan baholab, statistik natijalarni sotsiologik mazmunda to‘g‘ri talqin qila olasiz"
+ ],
+ "z": "Raqam gapiradi — to‘g‘ri tinglang",
+ "pyto": "Bugungi asosiy savol: «Bu son nimaga nisbatan?» Har qanday foiz, o‘rtacha yoki farqni ko‘rganingizda shu savolni bering — va siz allaqachon yarim sotsiologsiz."
+}
+-->
+ O‘rtacha maosh oshdi — lekin hech kim boyimadi. Qanday qilib? 
+Bir korxonada 9 ishchi oyiga 4 mln so‘mdan, direktor esa 60 mln so‘m oladi. «O‘rtacha maosh» — (9×4 + 60) / 10 = 9,6 mln so‘m . Hisobot ajoyib ko‘rinadi, lekin 10 kishidan 9 tasi bu summani tushida ham ko‘rmagan. Mediana esa — 4 mln , ya’ni tipik ishchining haqiqiy maoshi. Bitta ko‘rsatkichni noto‘g‘ri tanlash butun jamiyat haqidagi xulosani buzib yuboradi. Statistik tahlil asoslari — aynan shunday tuzoqlardan himoya.
+Tayanch iboralar
+Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.
+Sotsiologik tadqiqotlarda statistik tahlilning maqsadi, vazifalari va asosiy bosqichlari
+Anketalar yig‘ildi, jadvalga kiritildi (2–7-darslar). Endi bu minglab katakchalardan jamiyat haqida ma’noli xulosa chiqarish kerak. Bu ishni statistik tahlil bajaradi.
+ Ta’rif 
+ Sotsiologik ma’lumotlarni statistik tahlil qilish — empirik ma’lumotlarni miqdoriy usullar yordamida tavsiflash, guruhlar o‘rtasidagi farqlar va o‘zgaruvchilar orasidagi bog‘liqliklarni aniqlash hamda tanlanma natijalarini bosh to‘plamga asosli umumlashtirish jarayoni.
+Maqsad va vazifalar
+🎯 Maqsad
+Ijtimoiy hodisalar (fikrlar, xulq-atvor, turmush sharoiti) haqida ishonchli, tekshirib bo‘ladigan va solishtirib bo‘ladigan bilim olish; tadqiqot gipotezalarini raqamlar bilan tasdiqlash yoki rad etish.
+📋 Vazifalar
+ Tavsiflash: «Qancha? Qanday taqsimlangan?» — chastotalar, foizlar, o‘rtachalar.
+ Solishtirish: «Guruhlar farq qiladimi?» — erkak/ayol, shahar/qishloq.
+ Bog‘liqlikni aniqlash: «Bir belgi ikkinchisi bilan bog‘liqmi?» — yosh va internetdan foydalanish.
+ Umumlashtirish: «Tanlanmadagi natija butun aholiga qanchalik to‘g‘ri?» — tanlanma xatosi, ishonch oralig‘i.
+Statistik tahlilning asosiy bosqichlari
+ [svg]
+ 8.1-rasm. Sotsiologik ma’lumotlarni statistik tahlil qilish bosqichlari
+8.1-jadval. Bosqichlar mazmuni va raqamli vositalari
+ Bosqich Nima qilinadi Vosita (Excel misolida) 
+ 1. Ma’lumotni tayyorlash to‘liqlikni tekshirish, mantiqiy xatolarni topish, javoblarni kodlash (Ayol = 1, Erkak = 2), yo‘q javoblarni belgilash COUNTBLANK, IF+OR, Find & Replace, filtr 
+ 2. Tavsifiy tahlil har bir o‘zgaruvchi bo‘yicha chastotalar, foizlar, markaziy tendensiya va tarqoqlik COUNTIF, AVERAGE, MEDIAN, STDEV.S 
+ 3. Analitik tahlil guruhlarni solishtirish, kesishma jadvallar, bog‘liqlik koeffitsientlari COUNTIFS, AVERAGEIF, PivotTable, CORREL 
+ 4. Umumlashtirish natijaning tasodif emasligini va bosh to‘plamga tegishliligini baholash tanlanma xatosi, statistik testlar (9-ma’ruzada — maxsus dasturlarda) 
+ 5. Talqin va taqdimot raqamlarni sotsiologik tilga o‘girish, cheklovlarni ko‘rsatish jadval, diagramma (10–11-ma’ruzalar), hisobot 
+O‘lchov shkalalari: qaysi statistikani hisoblash mumkin?
+Statistikaning eng muhim qoidasi: hisob-kitob o‘zgaruvchining turiga mos bo‘lishi kerak . «Jinsning o‘rtachasi 1,4» — Excel buni bemalol hisoblaydi (Ayol=1, Erkak=2 kodlangan bo‘lsa), lekin bu son hech qanday ma’noga ega emas.
+8.2-jadval. O‘lchov shkalalari va ruxsat etilgan ko‘rsatkichlar
+ Shkala Xususiyati Sotsiologik misol Markaziy ko‘rsatkich 
+ Nominal faqat nomlar, tartib yo‘q jins, millat, hudud, asosiy yangilik manbai moda, foizlar 
+ Tartibli (ordinal) tartib bor, oraliqlar teng emas ma’lumot darajasi; «umuman qoniqmayman … to‘liq qoniqaman» mediana, moda (o‘rtacha — ehtiyotkorlik bilan) 
+ Interval teng oraliqlar, tabiiy nol yo‘q harorat (°C), tug‘ilgan yil o‘rtacha, mediana, moda 
+ Nisbat (ratio) teng oraliqlar va tabiiy nol yosh, daromad, oila a’zolari soni, kunlik soat o‘rtacha, mediana, moda; «2 marta ko‘p» deyish mumkin 
+Mutlaq va nisbiy ko‘rsatkichlar, foiz, o‘rtacha qiymat va boshqa tavsifiy statistik ko‘rsatkichlarni aniqlash
+Tavsifiy statistika «nima bor?» degan savolga javob beradi. U uch guruh ko‘rsatkichdan iborat: chastotalar va foizlar , markaziy tendensiya (o‘rtacha, mediana, moda) va tarqoqlik (oraliq, standart chetlanish).
+Mutlaq va nisbiy ko‘rsatkichlar
+«Andijonda 1200 nafar, Namanganda 900 nafar yosh so‘rovda “ishsizman” deb javob berdi» — mutlaq sonlar. Qayerda vaziyat og‘irroq? Bilmaymiz, chunki har viloyatda nechta odam so‘ralganini bilmaymiz. Nisbiy ko‘rsatkich bu muammoni hal qiladi.
+8.3-jadval. Nisbiy ko‘rsatkich turlari
+ Turi Formula Sotsiologik misol 
+ Tuzilma (struktura) qism / butun × 100 respondentlarning 58% i — ayollar 
+ Taqqoslash A guruh / B guruh shahar yoshlari qishloqdagilarga nisbatan 1,3 marta ko‘p onlayn xarid qiladi 
+ Dinamika (indeks) joriy davr / bazis davr × 100 volontyorlar soni 2024-yilga nisbatan 125% (25% o‘sish) 
+ Intensivlik hodisa soni / aholi × 1000 1000 aholiga to‘g‘ri keladigan nikohlar soni 
+ Koordinatsiya bir qism / boshqa qism har 100 erkakka to‘g‘ri keladigan ayollar soni 
+Chastotalar jadvali: foiz, valid foiz, kumulyativ foiz
+Har bir savolning tahlili chastotalar jadvalidan boshlanadi. Unda to‘rt ustun bo‘ladi:
+ Chastota (f) — variant necha marta tanlangani.
+ Foiz — barcha respondentlarga (javob bermaganlar ham) nisbatan: f / N × 100.
+ Valid (haqiqiy) foiz — faqat javob berganlarga nisbatan: f / (N − javobsizlar) × 100. Hisobotlarda odatda shu ishlatiladi.
+ Kumulyativ (to‘plangan) foiz — shu va undan oldingi variantlar valid foizlari yig‘indisi. Tartibli shkalada mazmunli: «talabalarning 75% i kuniga 3 soatgacha…».
+Quyidagi laboratoriyada «Yangiliklarni asosan qayerdan bilasiz?» savoliga javoblarni o‘zingiz qo‘shing. Jadval va diagramma darhol o‘zgaradi. «Javob yo‘q» qo‘shib, foiz va valid foiz qanday ajralishini kuzating.
+📋 Chastotalar laboratoriyasi: «Yangiliklarni asosan qayerdan bilasiz?»
+ 🎲 +20 tasodifiy javob ↶ Oxirgisini o‘chirish ✕ Tozalash 
+ Javob f Foiz Valid foiz Kumulyativ % 
+Markaziy tendensiya: o‘rtacha, mediana, moda
+8.4-jadval. Markaziy tendensiya ko‘rsatkichlari
+ Ko‘rsatkich Qanday topiladi Excel Qachon to‘g‘ri 
+ O‘rtacha arifmetik (x̄) yig‘indi / soni AVERAGE nisbat/interval shkala, chetki qiymatlar yo‘q, taqsimot simmetrik 
+ Mediana (Me) tartiblangan qatorning o‘rtasi (juft sonda — ikki o‘rtadagining o‘rtachasi) MEDIAN daromad, narx kabi «qiyshiq» taqsimotlar; tartibli shkala 
+ Moda (Mo) eng ko‘p uchraydigan qiymat MODE.SNGL , COUNTIF bilan nominal shkala; «eng ommabop javob» 
+ Misol. 7 talabaning kunlik ijtimoiy tarmoq soati: 2, 3, 3, 4, 5, 6, 12. O‘rtacha = 35 / 7 = 5 ; mediana (4-o‘rindagi) = 4 ; moda = 3 . Bitta «12 soatlik» talaba o‘rtachani mediana va modadan yuqoriga tortdi. Laboratoriyada buni o‘zingiz ko‘ring: oxirgi respondentning daromadini sudrab, o‘rtacha va mediana qanday harakatlanishini kuzating.
+⚖ O‘rtacha va mediana: «direktor effekti»
+Mahalladagi 9 oilaning oylik daromadi (mln so‘m). 9-oila daromadini o‘zgartiring:
+ [svg]
+O‘rtacha – 
+Mediana – 
+Moda – 
+Standart chetlanish – 
+Tarqoqlik: javoblar qanchalik bir xil?
+Ikki guruhning o‘rtacha qoniqishi bir xil — 3,0. Lekin birinchi guruhda hamma «3» degan, ikkinchisida yarmi «1», yarmi «5». Jamiyat uchun bu butunlay boshqa manzara: ikkinchi guruh qutblashgan . Buni tarqoqlik ko‘rsatkichlari ko‘rsatadi.
+8.5-jadval. Tarqoqlik ko‘rsatkichlari
+ Ko‘rsatkich Ma’nosi Excel 
+ Oraliq (range) max − min =MAX(…)-MIN(…) 
+ Kvartillar, kvartillararo oraliq o‘rtadagi 50% respondentlar qaysi oraliqda =QUARTILE.INC(…;3)-QUARTILE.INC(…;1) 
+ Dispersiya (s²) o‘rtachadan chetlanishlar kvadratlarining o‘rtachasi (tanlanmada n−1 ga bo‘linadi) =VAR.S(…) 
+ Standart chetlanish (s) dispersiyaning kvadrat ildizi, o‘zgaruvchi birligida =STDEV.S(…) 
+ Variatsiya koeffitsienti s / x̄ × 100%; 33% dan katta bo‘lsa, to‘plam bir jinsli emas deb hisoblanadi =STDEV.S(…)/AVERAGE(…)*100 
+ Hisoblab ko‘ring 
+Qiymatlar: 2, 4, 6. O‘rtacha = 4. Chetlanishlar: −2, 0, +2; kvadratlari: 4, 0, 4; yig‘indi = 8; dispersiya = 8 / (3 − 1) = 4; standart chetlanish = √4 = 2 . Ya’ni javoblar o‘rtachadan taxminan 2 birlik uzoqlikda tarqalgan.
+Statistik natijalarni sotsiologik mazmunda talqin qilish tamoyillari
+Raqam o‘zi hech narsani isbotlamaydi — uni sotsiolog gapirtiradi . Talqin — eng mas’uliyatli bosqich: aynan shu yerda to‘g‘ri hisoblangan son noto‘g‘ri xulosaga aylanishi mumkin.
+Talqinning 7 tamoyili
+ Asosni ko‘rsating. «60%» emas, «so‘ralgan 400 nafar talabaning 60 foizi (n = 400)». Foiz kimga nisbatan hisoblanganini yozing: barcha respondentlarmi yoki faqat javob berganlarmi?
+ Kichik tanlanmadan ehtiyot bo‘ling. 10 kishidan 6 tasi — «60%», lekin bitta odam fikrini o‘zgartirsa, 50% yoki 70% bo‘ladi. n < 30 bo‘lsa, foizlar o‘rniga sonlarni ham bering.
+ Tanlanma xatosini hisobga oling. Tasodifiy tanlanmadagi natija bosh to‘plamdagi haqiqiy qiymatdan farq qilishi mumkin. 52% va 48% farqi n = 400 da tasodif bo‘lishi mumkin.
+ Bog‘liqlik ≠ sabab. «Ko‘p kitob o‘qiydiganlarning baholari yuqori» — kitob baho sababimi? Yoki ikkalasining sababi — oilaviy muhit? Korrelyatsiya sababiyatni isbotlamaydi.
+ Umumlashtirish chegarasini biling. Telegram-kanal obunachilari orasidagi so‘rov natijasini «O‘zbekiston yoshlari» deb umumlashtirib bo‘lmaydi — tanlanma reprezentativ emas.
+ Savol matniga e’tibor bering. «Davlat xizmatlari sifatidan qoniqasizmi?» va «Davlat xizmatlarida qanday muammolarga duch keldingiz?» savollari bir xil mavzuda turlicha natija beradi.
+ Ortiqcha aniqlikdan qoching. «47,3829%» — soxta aniqlik. 1 xonagacha yaxlitlash yetarli, n kichik bo‘lsa — butun songacha.
+Tanlanma xatosi: «±3%» qayerdan keladi?
+Jamoatchilik fikri so‘rovlarida «xatolik chegarasi ±3,1%» degan yozuvni ko‘rgansiz. Oddiy tasodifiy tanlanmada 95% ishonchlilik darajasi uchun u taxminan quyidagicha hisoblanadi:
+ tanlanma xatosi (95%) Δ = 1,96 × √( p × (1 − p) / n )
+p — ulush (masalan, 0,5), n — tanlanma hajmi
+n = 1000, p = 0,5 → Δ ≈ 1,96 × √(0,25 / 1000) ≈ 0,031 = ±3,1%
+Kalkulyatorda tanlanma hajmi va natijani o‘zgartiring. E’tibor bering: xatoni 2 marta kamaytirish uchun tanlanmani 4 marta oshirish kerak.
+🎯 Tanlanma xatosi kalkulyatori
+ Tanlanma hajmi n = 
+ So‘rovdagi natija p = % («Ha» deganlar) 
+Xatolik chegarasi: 
+ 0% 25% 50% 75% 100% 
+Talqin namunasi: «raqam» → «jumla»
+✕ Quruq yoki noto‘g‘ri
+«Natija: 63,2479%. Ayollar 3,8, erkaklar 3,6. Demak, ayollar baxtliroq. Ijtimoiy tarmoq odamlarni baxtsiz qiladi, chunki korrelyatsiya manfiy.»
+✓ Sotsiologik talqin
+«So‘ralgan 312 talabaning 63% i hayotidan qoniqishini bildirgan (4–5 ball). Ayollar (o‘rtacha 3,8) va erkaklar (3,6) o‘rtasidagi farq kichik va tanlanma xatosi doirasida bo‘lishi mumkin. Ijtimoiy tarmoqlarda ko‘p vaqt o‘tkazadiganlarda qoniqish biroz pastroq, ammo bu bog‘liqlik sabab-oqibatni isbotlamaydi va qo‘shimcha tadqiqot talab qiladi.»
+ Keyingi qadam 
+Bu darsdagi ko‘rsatkichlarni Excel’da qo‘lda hisoblash mumkin. Lekin minglab respondent, o‘nlab o‘zgaruvchi va kesishma jadvallar, statistik testlar uchun sotsiologlar maxsus statistik dasturlardan foydalanadi — SPSS, PSPP, Jamovi, R. Ular haqida 9-ma’ruzada.
+Ko‘p uchraydigan xatolar
+ Xato Nima uchun xato To‘g‘risi 
+ Kodlangan nominal o‘zgaruvchining o‘rtachasini hisoblash («hudud o‘rtachasi 2,3») kodlar — shunchaki yorliq, ular ustida arifmetika ma’nosiz chastota, foiz, moda 
+ Foizni valid foiz bilan aralashtirish javobsizlar ko‘p bo‘lsa, ko‘rsatkichlar sezilarli farq qiladi qaysi asosdan hisoblanganini yozing 
+ Bir nechta javob mumkin bo‘lgan savolda foizlar yig‘indisini 100 deb kutish har respondent 2–3 variant tanlashi mumkin foiz respondentlar soniga nisbatan, yig‘indi > 100% bo‘lishi normal 
+ Daromad bo‘yicha faqat o‘rtachani berish chetki qiymatlar o‘rtachani «tortadi» mediana + o‘rtacha 
+ Foiz va foiz punktini chalkashtirish 40% → 50%: 10 foiz punkti, lekin 25% ga o‘sish ikkalasini aniq nomlash 
+ Kichik guruhdan katta xulosa «Qishloqdagi 4 ayoldan 3 tasi…» → «75%» n kichik bo‘lsa, sonlarni bering 
+Mustahkamlash
+// 1 DAQIQADA ESLAB QOLING
+Statistik tahlil: tayyorlash → tavsifiy → analitik → umumlashtirish → talqin.
+Shkala ko‘rsatkichni belgilaydi: nominal — moda/%; tartibli — mediana; nisbat/interval — o‘rtacha ham.
+Foiz = f / N; valid foiz = f / javob berganlar; kumulyativ — to‘plangan valid foiz.
+O‘rtacha chetki qiymatlarga sezgir, mediana — yo‘q. Daromadda — mediana.
+Tarqoqlik: oraliq, standart chetlanish, variatsiya koeffitsienti.
+Talqin: asos (n), tanlanma xatosi (≈ ±1,96√(p(1−p)/n)), bog‘liqlik ≠ sabab.
+ 📰 Yangiliklar «Aholining 80% i qo‘llab-quvvatlaydi» — n qancha? Kim so‘ralgan? Savol qanday? Uchta savol — uchta filtr.
+ 🏠 Uy-joy narxi Ko‘chmas mulk saytlari ko‘pincha «o‘rtacha narx»ni ko‘rsatadi; bir nechta hashamatli kvartira o‘rtachani ko‘tarib yuboradi — mediana halolroq.
+ 🎓 Reyting Guruh GPA o‘rtachasi 3,5, lekin standart chetlanish katta — guruhda «a’lochilar» va «qarzdorlar» qutblari bor.
+Yakuniy test
+Nazorat savollari
+Sotsiologiyada statistik tahlilning maqsadi va asosiy vazifalari nimalardan iborat?
+Maqsad — ijtimoiy hodisalar haqida ishonchli, tekshiriladigan miqdoriy bilim olish. Vazifalar: tavsiflash, guruhlarni solishtirish, bog‘liqliklarni aniqlash, tanlanma natijalarini bosh to‘plamga umumlashtirish.
+Statistik tahlil bosqichlarini sanab bering.
+Ma’lumotlarni tayyorlash; tavsifiy tahlil; analitik tahlil; umumlashtirish (tanlanma xatosi, testlar); talqin va taqdimot.
+Bosh to‘plam va tanlanma farqi nimada? Reprezentativlik nima?
+Bosh to‘plam — xulosa tegishli barcha obyektlar, tanlanma — so‘ralgan qism. Reprezentativlik — tanlanma tarkibi bosh to‘plamnikiga mos kelishi.
+To‘rtta o‘lchov shkalasini misollar bilan ayting.
+Nominal (jins, hudud), tartibli (ma’lumot darajasi, qoniqish bahosi), interval (tug‘ilgan yil, harorat), nisbat (yosh, daromad, bolalar soni).
+Mutlaq va nisbiy ko‘rsatkichlarning farqi va nisbiy ko‘rsatkich turlari?
+Mutlaq — natural birlikdagi son; nisbiy — ikki son nisbati. Turlari: tuzilma, taqqoslash, dinamika, intensivlik, koordinatsiya.
+Foiz, valid foiz va kumulyativ foiz qanday hisoblanadi?
+Foiz = f/N×100; valid foiz = f/(javob berganlar)×100; kumulyativ foiz — shu va oldingi variantlar valid foizlari yig‘indisi.
+O‘rtacha, mediana va modadan qaysi biri qachon ishlatiladi?
+O‘rtacha — miqdoriy, simmetrik ma’lumotlarda; mediana — qiyshiq taqsimot va tartibli shkalada; moda — nominal shkalada va «eng ommabop javob» uchun.
+Standart chetlanish va variatsiya koeffitsienti nimani ko‘rsatadi?
+SD — qiymatlarning o‘rtachadan o‘rtacha chetlanishi; variatsiya koeffitsienti (SD/x̄×100%) — nisbiy tarqoqlik, 33% dan yuqori bo‘lsa to‘plam bir jinsli emas.
+Tanlanma xatosi qanday hisoblanadi va u nimaga bog‘liq?
+95% uchun taxminan 1,96×√(p(1−p)/n). U tanlanma hajmiga (√n ga teskari) va ulushga bog‘liq; faqat tasodifiy tanlanmada qo‘llanadi.
+Statistik natijalarni talqin qilishning asosiy tamoyillarini ayting.
+Asosni (n) ko‘rsatish, kichik tanlanmadan ehtiyot bo‘lish, tanlanma xatosini hisobga olish, bog‘liqlikni sabab deb bilmaslik, umumlashtirish chegarasini bilish, savol matnini hisobga olish, soxta aniqlikdan qochish.
+Mustaqil ish
+Fan dasturidagi mustaqil ta’lim mavzusi: «Raqamli ma’lumotlarni qayta ishlash, Big Data va hisoblash sotsiologiyasi» (12 soat). Bu darsga oid qismi — tavsifiy statistika va uning talqini. Big Data davrida ham asosiy savollar o‘zgarmaydi: «Ma’lumot kimni ifodalaydi? Qaysi ko‘rsatkich to‘g‘ri? Bog‘liqlik sababmi?»
+Variantingiz bo‘yicha guruhdoshlaringiz orasida (kamida 20 kishi) mini so‘rov o‘tkazing yoki ochiq manbadagi (stat.uz, data.egov.uz) jadvaldan foydalaning.
+Har bir o‘zgaruvchining o‘lchov shkalasini aniqlang va jadvalda ko‘rsating.
+Nominal o‘zgaruvchi uchun chastotalar jadvali (f, foiz, valid foiz), miqdoriy o‘zgaruvchi uchun o‘rtacha, mediana, moda, oraliq va standart chetlanishni hisoblang.
+Natijalarni 7 tamoyil asosida talqin qiling (6–8 gap) va «Big Data» ma’lumotlarida (masalan, ijtimoiy tarmoq postlari) shu tamoyillardan qaysi biri eng ko‘p buziladi — degan savolga qisqa javob yozing.
+Baholash mezonlari (individual topshiriq)
+ Mezon Ball 
+ Ma’lumot yig‘ilgan (n ≥ 20), shkalalar to‘g‘ri aniqlangan 1 
+ Chastotalar jadvali va tavsifiy ko‘rsatkichlar xatosiz 2 
+ Talqin: asos, cheklovlar, bog‘liqlik ≠ sabab tamoyili hisobga olingan 1 
+ Big Data haqidagi mulohaza mustaqil va asosli 1 
+Xulosa
+ Maqsad Tavsiflash, solishtirish, bog‘liqlikni aniqlash, umumlashtirish.
+ 5 bosqich Tayyorlash → tavsifiy → analitik → umumlashtirish → talqin.
+ Shkala — qoida Nominal: moda, %; tartibli: mediana; miqdoriy: o‘rtacha ham.
+ Nisbiy ko‘rsatkichlar Tuzilma, taqqoslash, dinamika, intensivlik — guruhlarni solishtirish kaliti.
+ Chastotalar jadvali f, foiz, valid foiz, kumulyativ foiz.
+ O‘rtacha vs mediana Chetki qiymatlar bo‘lsa — mediana; ikkalasini berish — eng halol yo‘l.
+ Tarqoqlik Oraliq va SD bir xil o‘rtachali guruhlarni farqlaydi.
+ Talqin n ni ko‘rsating, ±xatoni unutmang, bog‘liqlikni sabab deb bilmang.

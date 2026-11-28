@@ -1,0 +1,450 @@
+<!--meta
+{
+  "lead": "Ertalab mahalla chatida e’lon, tushlikda Uzum’dan buyurtma, kechqurun TikTok va guruhdoshlar bilan Telegram’da muhokama… Kunimizning katta qismi <b>raqamli platformalar</b> ichida o‘tadi. Bu darsda ularni sotsiolog ko‘zi bilan ko‘rasiz: platformalar qanday turlarga bo‘linadi, odamlar va guruhlar o‘rtasidagi munosabatlarni qanday o‘zgartiradi, jamiyatga qanday imkoniyat va muammolar olib keladi. Lenta algoritmi va mish-mish tarqalishini o‘zingiz «boshqarib» ko‘rasiz.",
+  "goals": [
+    "raqamli platforma va onlayn kommunikatsiya tushunchalarini ta’riflab, ularning asosiy turlarini O‘zbekistondagi misollar bilan tasniflay olasiz",
+    "kommunikatsiyani sinxron/asinxron va «birdan-birga», «birdan-ko‘pga», «ko‘pdan-ko‘pga» turlariga ajrata olasiz",
+    "tarmoq effekti, zaif aloqalar, axborot pufagi kabi tushunchalar orqali platformalarning shaxs va guruhlarga ta’sirini tushuntira olasiz",
+    "lenta algoritmi va axborot tarqalishi simulyatorlarida ijtimoiy jarayonlarni modellashtira olasiz",
+    "raqamli kommunikatsiyaning ijtimoiy imkoniyatlari va muammolarini dalillar asosida baholay olasiz",
+    "o‘z raqamli muloqotingizni sotsiologik kuzatish obyekti sifatida tahlil qila olasiz"
+  ],
+  "z": "Lenta seni tanlaydimi?",
+  "pyto": "Bu darsda siz o‘zingizni ham kuzatasiz: telefoningizdagi «Ekran vaqti» bo‘limini oching va kecha qaysi ilovada qancha vaqt o‘tkazganingizni yozib qo‘ying. Dars oxirida bu raqam boshqacha ma’no kasb etadi 😉"
+}
+-->
+<div class="hook"><b class="q">Nega do‘stingizning TikTok lentasi siznikidan butunlay boshqacha?</b><p>Siz bir xil ilovani ochasiz, bir xil mahallada yashaysiz, bir guruhda o‘qiysiz. Lekin uning lentasida futbol va avtomobillar, sizda esa retseptlar va kitoblar. Bu tasodif emas: platforma har birimizga «o‘z dunyomiz»ni quradi. Sotsiolog uchun bu juda katta savol: agar har kim o‘z lentasida yashasa, <b>umumiy jamoatchilik fikri</b> qanday shakllanadi?</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Raqamli platforma (digital platform)","d":"Turli foydalanuvchilar guruhlarini (sotuvchi va xaridor, muallif va o‘quvchi, haydovchi va yo‘lovchi) internet orqali bog‘laydigan va ular o‘rtasidagi o‘zaro ta’sir qoidalarini belgilaydigan raqamli muhit."},
+   {"t":"Onlayn kommunikatsiya","d":"Odamlar o‘rtasida axborot, fikr va his-tuyg‘u almashinuvining internet va raqamli qurilmalar orqali amalga oshishi."},
+   {"t":"Sinxron / asinxron muloqot","d":"Sinxron — ishtirokchilar bir vaqtda (videoqo‘ng‘iroq). Asinxron — har kim o‘ziga qulay vaqtda (xabar, izoh, e-pochta)."},
+   {"t":"Tarmoq effekti (network effect)","d":"Platformadan foydalanuvchilar ko‘paygan sari uning har bir foydalanuvchi uchun qiymati oshishi. Hamma Telegram’da bo‘lgani uchun siz ham Telegram’dasiz."},
+   {"t":"Algoritmik lenta","d":"Postlar vaqt tartibida emas, platforma algoritmi sizga «qiziq» deb hisoblagan tartibda ko‘rsatiladigan lenta."},
+   {"t":"Axborot pufagi (filter bubble)","d":"Algoritm foydalanuvchiga faqat uning qarashlariga mos kontentni ko‘rsatishi natijasida yuzaga keladigan axborot izolyatsiyasi (Eli Parayzer atamasi, 2011)."},
+   {"t":"Aks-sado xonasi (echo chamber)","d":"Bir xil fikrdagi odamlar bir-birining fikrini takrorlab, kuchaytiradigan va boshqa qarashlar kirmaydigan onlayn guruh."},
+   {"t":"Zaif aloqalar (weak ties)","d":"Tanishlar, sobiq sinfdoshlar kabi uncha yaqin bo‘lmagan aloqalar. M. Granovetter (1973) ko‘rsatganidek, yangi axborot va imkoniyatlar ko‘pincha aynan ular orqali keladi."},
+   {"t":"Raqamli tafovut (digital divide)","d":"Raqamli texnologiyalarga ega bo‘lish, ulardan foydalanish ko‘nikmasi va undan naf ko‘rishdagi ijtimoiy guruhlar o‘rtasidagi tengsizlik."},
+   {"t":"Kiberbulling","d":"Raqamli vositalar orqali insonni muntazam ravishda kamsitish, qo‘rqitish, masxara qilish yoki ta’qib etish."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Platforma turlari" data-sub="14.1-mavzu">
+  <h2>Raqamli platformalar va onlayn kommunikatsiya vositalarining asosiy turlari hamda xususiyatlari</h2>
+  <p class="lead-p">Bozor ham platforma: u sotuvchi va xaridorni bir joyga yig‘adi, joy beradi, tartib o‘rnatadi. Raqamli platforma — xuddi shu bozor, faqat internetda va million marta kattaroq. U o‘zi deyarli hech narsa ishlab chiqarmaydi, balki <b>odamlarni bir-biri bilan uchrashtiradi</b> va bu uchrashuv qoidalarini yozadi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Raqamli platforma</strong> — ikki yoki undan ortiq foydalanuvchilar guruhini o‘zaro bog‘laydigan, ular o‘rtasidagi aloqa, ayirboshlash va muloqotni texnik jihatdan ta’minlaydigan hamda tartibga soladigan onlayn infratuzilma. <strong>Onlayn kommunikatsiya vositasi</strong> esa platformaning muloqot uchun ishlatiladigan qismi: chat, izoh, ovozli xabar, videoqo‘ng‘iroq, efir va h.k.</p></div>
+
+  <h3>Platformalar tasnifi</h3>
+  <div class="table-wrap"><div class="cap">14.1-jadval. Raqamli platformalarning asosiy turlari</div>
+  <table><thead><tr><th>Tur</th><th>Kimlarni bog‘laydi</th><th>Misollar</th><th>Sotsiolog uchun qiziq jihati</th></tr></thead><tbody>
+    <tr><td>Ijtimoiy tarmoqlar</td><td>Odamlar va ularning auditoriyasi</td><td>Instagram, Facebook, TikTok, X (Twitter), LinkedIn</td><td>O‘zini taqdim etish, ijtimoiy kapital, jamoatchilik fikri</td></tr>
+    <tr><td>Messenjerlar</td><td>Shaxslar va guruhlar</td><td>Telegram, WhatsApp, Signal</td><td>Mahalla, ota-onalar, guruh chatlari — yangi «raqamli jamoalar»</td></tr>
+    <tr><td>Video va kontent platformalari</td><td>Mualliflar (bloggerlar) va tomoshabinlar</td><td>YouTube, TikTok, Twitch</td><td>Yangi kasblar, ta’sir etuvchilar (influencerlar), yoshlar madaniyati</td></tr>
+    <tr><td>Savdo maydonchalari (marketpleys)</td><td>Sotuvchi va xaridor</td><td>Uzum Market, OLX, Wildberries</td><td>Iste’mol xulqi, uydan biznes yuritish</td></tr>
+    <tr><td>Xizmat va «gig» platformalari</td><td>Ijrochi va mijoz</td><td>Yandex Go, kuryer xizmatlari, frilans birjalari</td><td>Mehnatning yangi shakllari, ijtimoiy himoya muammosi</td></tr>
+    <tr><td>To‘lov platformalari</td><td>Foydalanuvchi, do‘kon, bank</td><td>Payme, Click, Uzum Bank</td><td>Naqd pulsiz jamiyatga o‘tish, moliyaviy inklyuziya</td></tr>
+    <tr><td>Davlat platformalari</td><td>Fuqaro va davlat</td><td>my.gov.uz, «Ochiq byudjet» portali</td><td>Fuqarolik ishtiroki, davlatga ishonch</td></tr>
+    <tr><td>Ta’lim platformalari</td><td>O‘qituvchi va o‘quvchi</td><td>HEMIS, Google Classroom, Coursera</td><td>Ta’limga teng kirish imkoniyati</td></tr>
+  </tbody></table></div>
+
+  <h3>Kommunikatsiya turlari</h3>
+  <p>Onlayn muloqotni ikki o‘q bo‘yicha tasniflash qulay: <b>vaqt</b> (bir vaqtdami yoki yo‘q) va <b>yo‘nalish</b> (kim kimga).</p>
+  <div class="table-wrap"><div class="cap">14.2-jadval. Onlayn kommunikatsiya matritsasi</div>
+  <table><thead><tr><th></th><th>Sinxron (bir vaqtda)</th><th>Asinxron (o‘z vaqtida)</th></tr></thead><tbody>
+    <tr><td><b>Birdan-birga</b> (shaxslararo)</td><td>Telegram’da videoqo‘ng‘iroq</td><td>Shaxsiy xabar, ovozli xabar, e-pochta</td></tr>
+    <tr><td><b>Birdan-ko‘pga</b> (ommaviy)</td><td>Instagram yoki YouTube jonli efiri</td><td>Telegram kanal posti, YouTube videosi</td></tr>
+    <tr><td><b>Ko‘pdan-ko‘pga</b> (guruhiy)</td><td>Google Meet’dagi seminar</td><td>Telegram guruh, forum, izohlar bo‘limi</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Sotsiologik ko‘z bilan</span><p>An’anaviy ommaviy axborot vositalari (gazeta, televideniye) faqat «birdan-ko‘pga» ishlardi: auditoriya passiv edi. Raqamli platformalar har bir foydalanuvchini <b>bir vaqtning o‘zida ham tomoshabin, ham muallif</b> qildi. Bu jamoatchilik fikrini shakllantirish jarayonini tubdan o‘zgartirdi.</p></div>
+
+  <h3>Platformalarning umumiy xususiyatlari</h3>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">🕸</div><h4>Tarmoq effekti</h4><p>Foydalanuvchi qancha ko‘p bo‘lsa, platforma shuncha qimmatli. Shu sabab bozorda odatda 1–2 ta yirik platforma «g‘olib» bo‘ladi.</p></div>
+    <div class="feature"><div class="ic">📈</div><h4>Ma’lumotga asoslanganlik</h4><p>Har bir bosish, layk, ko‘rish vaqti yoziladi va algoritmlar uchun «yoqilg‘i» bo‘ladi.</p></div>
+    <div class="feature"><div class="ic">🧮</div><h4>Algoritmik boshqaruv</h4><p>Kimga nima ko‘rinishini inson muharrir emas, algoritm hal qiladi.</p></div>
+    <div class="feature"><div class="ic">📜</div><h4>O‘z qoidalari</h4><p>Foydalanish shartlari, moderatsiya, bloklash — platforma o‘ziga xos «kichik davlat»dek qoida o‘rnatadi.</p></div>
+  </div>
+
+  <h3>Simulyator: tarmoq effekti</h3>
+  <p>Slayderni suring: tarmoqqa yangi foydalanuvchi qo‘shilganda mumkin bo‘lgan <b>aloqalar soni</b> qanday o‘sadi? Bu formula <code>n × (n − 1) / 2</code> — foydalanuvchilar chiziqli ko‘paysa, aloqalar ancha tez (taxminan kvadrat bo‘yicha) o‘sadi.</p>
+  <div class="card" id="m14-tarmoq">
+    <style>
+      #m14-tarmoq .m14t-g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center}
+      @media (max-width:640px){#m14-tarmoq .m14t-g{grid-template-columns:1fr}}
+      #m14-tarmoq svg{width:100%;height:auto;background:var(--surface-2);border-radius:14px}
+      #m14-tarmoq input[type=range]{width:100%;accent-color:var(--accent)}
+      #m14-tarmoq .m14t-big{font:800 2rem var(--f-display);color:var(--accent)}
+      #m14-tarmoq table{font-size:.85rem}
+    </style>
+    <div class="m14t-g">
+      <svg viewBox="0 0 300 300" aria-label="Tarmoq grafi"></svg>
+      <div>
+        <label style="font-size:.9rem;color:var(--text-2)">Foydalanuvchilar soni: <b class="m14t-n">5</b></label>
+        <input type="range" min="2" max="20" value="5" aria-label="foydalanuvchilar soni">
+        <p style="margin:10px 0 0;color:var(--text-2);font-size:.9rem">Mumkin bo‘lgan aloqalar:</p>
+        <div class="m14t-big">10</div>
+        <p class="m14t-t" style="font-size:.9rem;margin:6px 0 0"></p>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m14-tarmoq'); if(!w) return;
+    var sv=w.querySelector('svg'), sl=w.querySelector('input');
+    function upd(){
+      var n=+sl.value, e=n*(n-1)/2, R=120, c=150, pts=[], h='';
+      for(var i=0;i<n;i++){ var a=2*Math.PI*i/n-Math.PI/2; pts.push([c+R*Math.cos(a),c+R*Math.sin(a)]); }
+      for(i=0;i<n;i++) for(var j=i+1;j<n;j++) h+='<line x1="'+pts[i][0].toFixed(1)+'" y1="'+pts[i][1].toFixed(1)+'" x2="'+pts[j][0].toFixed(1)+'" y2="'+pts[j][1].toFixed(1)+'" stroke="#7CB9E8" stroke-opacity="'+(n>12?0.35:0.6)+'" stroke-width="1.2"/>';
+      pts.forEach(function(p,i){ h+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(n>14?7:10)+'" fill="'+(i===n-1?'#F2706A':'#2563EB')+'"/>'; });
+      sv.innerHTML=h; w.querySelector('.m14t-n').textContent=n; w.querySelector('.m14t-big').textContent=e;
+      var oldin=(n-1)*(n-2)/2;
+      w.querySelector('.m14t-t').innerHTML='Oxirgi (qizil) foydalanuvchi qo‘shilishi bilan aloqalar <b>'+oldin+'</b> tadan <b>'+e+'</b> taga oshdi (+'+(n-1)+'). Har bir yangi a’zo hamma uchun platformani biroz «qimmatroq» qiladi — shu sabab odamlar «hamma bor joyga» ketadi.';
+    }
+    sl.addEventListener('input',upd); upd();
+  })();
+  </script>
+
+  <div class="w-match" data-title="Platforma va turini moslang"><script type="application/json">
+  [["Uzum Market","Savdo maydonchasi (marketpleys)"],["Telegram","Messenjer"],["my.gov.uz","Davlat xizmatlari platformasi"],["Yandex Go","Xizmat («gig») platformasi"],["LinkedIn","Kasbiy ijtimoiy tarmoq"],["Payme","To‘lov platformasi"]]
+  </script></div>
+  <div class="w-tf" data-title="Tez tekshiruv: 14.1-mavzu"><script type="application/json">
+  [{"s":"Telegram kanalidagi post — «birdan-ko‘pga» asinxron kommunikatsiya.","a":true,"e":"Bitta muallif ko‘p obunachiga yozadi, ular o‘z vaqtida o‘qiydi."},
+   {"s":"Google Meet’dagi seminar — asinxron muloqot.","a":false,"e":"Ishtirokchilar bir vaqtda ulanadi — bu sinxron muloqot."},
+   {"s":"Tarmoq effekti tufayli foydalanuvchilar ko‘p bo‘lgan platforma yanada jozibador bo‘ladi.","a":true,"e":"Har bir yangi a’zo qolganlar uchun aloqa imkoniyatlarini oshiradi."},
+   {"s":"Raqamli platforma odatda o‘zi tovar ishlab chiqarib, uni sotadi.","a":false,"e":"Platformaning asosiy vazifasi — turli guruhlarni bog‘lash va o‘zaro ta’sirni tartibga solish."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Munosabatlarga ta’siri" data-sub="14.2-mavzu">
+  <h2>Ularning shaxslar, ijtimoiy guruhlar va jamiyat o‘rtasidagi kommunikativ munosabatlarga ta’siri</h2>
+  <p class="lead-p">Sotsiologiyada ta’sirni uch darajada ko‘rish qulay: <b>mikro</b> (shaxs), <b>mezo</b> (guruh va jamoa) va <b>makro</b> (butun jamiyat). Raqamli platformalar uchala darajada ham munosabatlarni o‘zgartirdi.</p>
+
+  <div class="tabs">
+    <div class="tab" data-label="👤 Shaxs (mikro)">
+      <h4>O‘zini taqdim etish va raqamli o‘zlik</h4>
+      <p>Sotsiolog Erving Gofman «Kundalik hayotda o‘zini namoyon etish» (1959) asarida insonni sahnadagi aktyorga o‘xshatgan: biz har bir vaziyatda o‘zimizning ma’lum «obrazimiz»ni ko‘rsatamiz. Instagram profili — bu «sahna oldi»ning eng toza ko‘rinishi: eng yaxshi suratlar, filtrlar, tanlangan lahzalar. Natijada:</p>
+      <ul><li>o‘zini boshqalar bilan doimiy taqqoslash (ijtimoiy taqqoslash) kuchayadi;</li><li>layk va izohlar o‘ziga baho berishga ta’sir qiladi;</li><li>«biror narsani o‘tkazib yuborish qo‘rquvi» (FOMO — fear of missing out) paydo bo‘ladi;</li><li>shu bilan birga, o‘zini ifoda etish, ijod va kasbiy brend yaratish imkoniyati ochiladi.</li></ul>
+    </div>
+    <div class="tab" data-label="👥 Guruh (mezo)">
+      <h4>Raqamli jamoalar</h4>
+      <p>Mahalla Telegram guruhi, ota-onalar chati, guruhdoshlar chati, hobbi hamjamiyatlari — bular an’anaviy jamoalarning raqamli «egizaklari». Ular:</p>
+      <ul><li>tezkor xabardorlik va o‘zaro yordamni ta’minlaydi (masalan, qon topshirish, yo‘qolgan buyum, xayriya);</li><li>norma va qoidalarni (kim qachon yozadi, qanday ohangda) shakllantiradi — guruh «odobi» paydo bo‘ladi;</li><li>geografik chegarani yo‘qotadi: chet eldagi vatandoshlar ham mahalla hayotida qatnashadi;</li><li>lekin guruh ichida bosim, «sukut spirali» (ko‘pchilikka qarshi fikrni aytmaslik) va mojarolar ham paydo bo‘ladi.</li></ul>
+      <p><b>Zaif aloqalar kuchi.</b> Mark Granovetter (1973) ish haqidagi axborot ko‘pincha yaqin do‘stlardan emas, <b>uzoqroq tanishlar</b>dan kelishini ko‘rsatgan. LinkedIn yoki Telegram’dagi «tanishning tanishi» aynan shunday zaif aloqalarni boshqaradi.</p>
+    </div>
+    <div class="tab" data-label="🏙 Jamiyat (makro)">
+      <h4>Tarmoqli jamiyat va jamoatchilik fikri</h4>
+      <p>Manuel Kastels zamonaviy jamiyatni <b>«tarmoqli jamiyat»</b> deb atagan: hokimiyat, iqtisod va madaniyat endi axborot oqimlari tarmoqlari orqali tashkil topadi. Raqamli platformalar:</p>
+      <ul><li>jamoatchilik muhokamasini kengaytirdi: istalgan fuqaro muammoni ko‘tara oladi;</li><li>davlat va fuqaro o‘rtasida yangi muloqot kanallarini ochdi (rasmiy Telegram kanallar, murojaat portallari);</li><li>lekin algoritmik lentalar tufayli jamiyat «pufaklar»ga bo‘linishi, qutblanish kuchayishi mumkin.</li></ul>
+    </div>
+  </div>
+
+  <h3>Simulyator: lenta algoritmi va axborot pufagi</h3>
+  <p>Siz — yangi foydalanuvchisiz. Lentada 6 ta post. Sizga yoqqanlarini ❤ bilan belgilang va «Lentani yangilash»ni bosing. Algoritm sizning tanlovingizni «o‘rganadi». 5–6 marta takrorlang va <b>xilma-xillik indeksi</b>ga qarang. Keyin xuddi shu tajribani «Xronologik lenta» rejimida o‘tkazib, solishtiring.</p>
+  <div class="card" id="m14-lenta">
+    <style>
+      #m14-lenta .m14l-feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:12px 0}
+      #m14-lenta .m14l-post{border-radius:14px;padding:12px;border:1px solid var(--line);background:var(--surface);position:relative;min-height:96px;font-size:.88rem}
+      #m14-lenta .m14l-post .tg{font:700 .72rem var(--f-mono);padding:2px 8px;border-radius:99px;color:#fff;display:inline-block;margin-bottom:6px}
+      #m14-lenta .m14l-post button{position:absolute;right:8px;bottom:6px;border:0;background:transparent;font-size:1.2rem;cursor:pointer;filter:grayscale(1);opacity:.6}
+      #m14-lenta .m14l-post.on{border-color:#F2706A;box-shadow:0 0 0 2px rgba(242,112,106,.25)}
+      #m14-lenta .m14l-post.on button{filter:none;opacity:1}
+      #m14-lenta .m14l-bars{display:flex;height:22px;border-radius:11px;overflow:hidden;border:1px solid var(--line)}
+      #m14-lenta .m14l-bars i{display:block;height:100%;transition:width .4s}
+      #m14-lenta .m14l-stat{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px;font-size:.9rem}
+      #m14-lenta .m14l-div{font:800 1.4rem var(--f-display)}
+    </style>
+    <div class="row" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <div class="seg"><button type="button" class="on" data-m="algo">🤖 Algoritmik lenta</button><button type="button" data-m="xron">🕒 Xronologik lenta</button></div>
+      <span class="chip">Yangilashlar: <b class="m14l-r">0</b></span>
+    </div>
+    <div class="m14l-feed"></div>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm primary m14l-go" type="button">🔄 Lentani yangilash</button><button class="btn sm m14l-reset" type="button">↺ Yangi foydalanuvchi</button></div>
+    <p style="margin:12px 0 4px;font-size:.85rem;color:var(--text-2)">Lentadagi mavzular ulushi (oxirgi yangilash):</p>
+    <div class="m14l-bars"></div>
+    <div class="m14l-stat"><span>Xilma-xillik indeksi: <span class="m14l-div">100%</span></span><span class="m14l-txt" style="color:var(--text-2)"></span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m14-lenta'); if(!w) return;
+    var T=[['Sport','#2563EB',['«Andijon» futbol klubining navbatdagi g‘alabasi ⚽','Ertalabki yugurish uchun 5 maslahat','Futzal turniri yakunlandi']],
+           ['Ta’lim','#059669',['Grant uchun hujjat topshirish muddati','IELTS 7.0: talaba tajribasi','Bepul onlayn kurslar ro‘yxati']],
+           ['Musiqa','#DB2777',['Yangi o‘zbek estrada klipi chiqdi 🎵','Dutor chalishni o‘rganish: 1-dars','Konsert chiptalari sotuvda']],
+           ['Oshxona','#D97706',['Choyxona oshi retsepti 🍚','5 daqiqalik nonushta','Somsa xamiri sirlari']],
+           ['Ekologiya','#16A34A',['Mahallada daraxt ekish aksiyasi 🌳','Plastikdan voz kechish tajribasi','Orol fojiasi haqida hujjatli film']],
+           ['Texnologiya','#7C3AED',['Yangi smartfon sharhi 📱','Sun’iy intellekt bilan referat yozish mumkinmi?','Telefon batareyasini asrash']],
+           ['Sayohat','#0891B2',['Chimyonda qishki dam olish 🏔','Xiva — ochiq osmon ostidagi muzey','Arzon sayohat uchun 7 maslahat']]];
+    var feed=w.querySelector('.m14l-feed'), bars=w.querySelector('.m14l-bars'), mode='algo', wt, round, cur, liked;
+    function reset(){ wt=T.map(function(){return 1;}); round=0; liked={}; draw(pick()); stat(); w.querySelector('.m14l-r').textContent=0; }
+    function rnd(a){ return a[Math.floor(Math.random()*a.length)]; }
+    function pick(){
+      var out=[];
+      for(var i=0;i<6;i++){
+        var t;
+        if(mode==='xron'){ t=Math.floor(Math.random()*T.length); }
+        else { var s=wt.reduce(function(a,b){return a+b;},0), r=Math.random()*s; for(t=0;t<T.length;t++){ r-=wt[t]; if(r<=0) break; } if(t>=T.length) t=T.length-1; }
+        out.push(t);
+      }
+      return out;
+    }
+    function draw(ts){
+      cur=ts; liked={}; feed.innerHTML='';
+      ts.forEach(function(t,i){ var d=document.createElement('div'); d.className='m14l-post'; d.innerHTML='<span class="tg" style="background:'+T[t][1]+'">'+T[t][0]+'</span><div>'+rnd(T[t][2])+'</div><button type="button" aria-label="Yoqdi">❤️</button>';
+        d.querySelector('button').addEventListener('click',function(){ liked[i]=!liked[i]; d.classList.toggle('on',!!liked[i]); }); feed.appendChild(d); });
+      bars.innerHTML=''; var cnt=T.map(function(){return 0;}); ts.forEach(function(t){cnt[t]++;});
+      cnt.forEach(function(c,t){ if(c){ var b=document.createElement('i'); b.style.width=(c/6*100)+'%'; b.style.background=T[t][1]; b.title=T[t][0]+': '+c; bars.appendChild(b);} });
+      return cnt;
+    }
+    function stat(){
+      var cnt=T.map(function(){return 0;}); cur.forEach(function(t){cnt[t]++;});
+      var H=0; cnt.forEach(function(c){ if(c){ var p=c/6; H-=p*Math.log(p);} });
+      var idx=Math.round(H/Math.log(6)*100); var el=w.querySelector('.m14l-div'); el.textContent=idx+'%';
+      el.style.color=idx<40?'var(--bad)':idx<70?'var(--warn)':'var(--ok)';
+      var top=cnt.indexOf(Math.max.apply(null,cnt));
+      w.querySelector('.m14l-txt').textContent= idx<40 ? 'Siz pufak ichidasiz: lentaning katta qismi — «'+T[top][0]+'». Boshqa mavzular deyarli ko‘rinmaydi.' : (idx<70 ? 'Lenta torayib bormoqda — algoritm sizni «tanib» oldi.' : 'Lenta hali xilma-xil.');
+    }
+    w.querySelector('.m14l-go').addEventListener('click',function(){
+      if(mode==='algo'){ cur.forEach(function(t,i){ if(liked[i]) wt[t]*=2.2; else wt[t]=Math.max(0.15,wt[t]*0.8); }); }
+      round++; w.querySelector('.m14l-r').textContent=round; draw(pick()); stat();
+    });
+    w.querySelector('.m14l-reset').addEventListener('click',reset);
+    w.querySelectorAll('.seg button').forEach(function(b){ b.addEventListener('click',function(){ w.querySelectorAll('.seg button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); mode=b.getAttribute('data-m'); reset(); }); });
+    reset();
+  })();
+  </script>
+  <div class="callout warn"><span class="ct">Nimani ko‘rdingiz?</span><p>Algoritmik rejimda bir-ikki mavzuni yoqtirsangiz, bir necha qadamdan keyin lentada boshqa mavzular deyarli qolmaydi. Bu — <b>axborot pufagi</b>ning soddalashtirilgan modeli. Haqiqiy algoritmlar ancha murakkab (ko‘rish vaqti, do‘stlar faolligi, reklama va h.k.), lekin mantiq o‘xshash: <b>yoqqan narsa ko‘proq ko‘rsatiladi</b>. Sotsiolog uchun xulosa: ijtimoiy tarmoq ma’lumotlari jamiyatning «ko‘zgusi» emas, algoritm orqali sinib o‘tgan tasvir.</p></div>
+
+  <div class="table-wrap"><div class="cap">14.3-jadval. Platformalar munosabatlarni qanday o‘zgartirdi</div>
+  <table><thead><tr><th>Jihat</th><th>Raqamli platformalargacha</th><th>Raqamli platformalar davrida</th></tr></thead><tbody>
+    <tr><td>Aloqa doirasi</td><td>Asosan qo‘shnilar, qarindoshlar, hamkasblar</td><td>Geografik chegarasiz, yuzlab «do‘st» va obunachilar</td></tr>
+    <tr><td>Xabar tezligi</td><td>Soatlar, kunlar</td><td>Soniyalar; «viral» tarqalish</td></tr>
+    <tr><td>Kim gapiradi</td><td>Jurnalist, rasmiy shaxs</td><td>Har bir foydalanuvchi (fuqaro jurnalistikasi)</td></tr>
+    <tr><td>Nazorat</td><td>Muharrir, ijtimoiy norma</td><td>Algoritm, moderator, «shikoyat» tugmasi</td></tr>
+    <tr><td>Munosabat izi</td><td>Og‘zaki, tez unutiladi</td><td>Yozma iz qoladi, skrinshot qilinadi, arxivlanadi</td></tr>
+  </tbody></table></div>
+  <div class="callout note"><span class="ct">Bilasizmi?</span><p>Antropolog Robin Danbar inson barqaror ijtimoiy munosabatni taxminan <b>150</b> kishi bilan ushlab tura olishini taxmin qilgan («Danbar soni»). Instagram’da 2000 ta obunachingiz bo‘lishi mumkin, lekin chuqur munosabatlar soni baribir cheklangan bo‘lib qoladi.</p></div>
+</section>
+
+<section class="sec" data-toc="Imkoniyat va muammolar" data-sub="14.3-mavzu">
+  <h2>Raqamli kommunikatsiyaning ijtimoiy imkoniyatlari va yuzaga keltiradigan muammolari</h2>
+  <p class="lead-p">Raqamli kommunikatsiya — pichoq kabi: u bilan non ham kesish, jarohat ham yetkazish mumkin. Sotsiolog vazifasi — ikkala tomonni ham ko‘rish va ularni dalil bilan o‘lchash.</p>
+  <div class="dodont">
+    <div class="do"><h4>✓ Ijtimoiy imkoniyatlar</h4><ul>
+      <li><b>Axborotga kirish:</b> ta’lim, yangiliklar, ilmiy manbalar barchaga ochiq</li>
+      <li><b>Fuqarolik ishtiroki:</b> murojaatlar, onlayn ovoz berish, jamoatchilik nazorati</li>
+      <li><b>Ijtimoiy yordam:</b> xayriya yig‘imlari, volontyorlik, qon donorligi chatlari</li>
+      <li><b>Iqtisodiy faollik:</b> uydan savdo, frilans — ayniqsa uy bekalari va qishloq yoshlari uchun</li>
+      <li><b>Aloqa saqlash:</b> chet eldagi oila a’zolari va migrantlar bilan muntazam muloqot</li>
+      <li><b>Inklyuziya:</b> nogironligi bo‘lgan shaxslar uchun yangi muloqot imkoniyatlari</li>
+    </ul></div>
+    <div class="dont"><h4>✕ Ijtimoiy muammolar</h4><ul>
+      <li><b>Dezinformatsiya:</b> soxta xabar va mish-mishlarning tez tarqalishi</li>
+      <li><b>Qutblanish:</b> axborot pufaklari va aks-sado xonalari</li>
+      <li><b>Kiberbulling</b> va nafrat nutqi</li>
+      <li><b>Raqamli qaramlik:</b> uyqu, diqqat va o‘qishga salbiy ta’sir</li>
+      <li><b>Raqamli tafovut:</b> internet, qurilma va ko‘nikmalardagi tengsizlik</li>
+      <li><b>Maxfiylikning yemirilishi:</b> shaxsiy ma’lumotlarning to‘planishi (15-ma’ruza)</li>
+    </ul></div>
+  </div>
+
+  <h3>Simulyator: mish-mish qanday tarqaladi?</h3>
+  <p>60 kishilik tarmoqda bitta odam tekshirilmagan xabarni (masalan, «Ertaga barcha universitetlarda dars bo‘lmaydi!») ulashdi. <b>Ulashish ehtimoli</b> — odam xabarni do‘stlariga yuborishga qanchalik moyil. <b>Fakt-tekshirish</b> — xabarni ko‘rib, uni tekshiradigan va tarqatmaydigan odamlar ulushi. Parametrlarni o‘zgartirib, bir necha marta ishga tushiring.</p>
+  <div class="card" id="m14-mish">
+    <style>
+      #m14-mish .m14m-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+      @media (max-width:680px){#m14-mish .m14m-g{grid-template-columns:1fr}}
+      #m14-mish svg.net{width:100%;height:auto;background:var(--surface-2);border-radius:14px}
+      #m14-mish label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2)}
+      #m14-mish output{font:600 .85rem var(--f-mono);color:var(--accent)}
+      #m14-mish input[type=range]{width:100%;accent-color:var(--accent)}
+      #m14-mish .m14m-leg{display:flex;flex-wrap:wrap;gap:10px;font-size:.8rem;margin:8px 0}
+      #m14-mish .m14m-leg span:before{content:"●";margin-right:4px;color:var(--c)}
+      #m14-mish .m14m-res{font-size:.92rem;margin-top:8px;min-height:44px}
+      #m14-mish svg.sp{width:100%;height:70px;background:var(--surface-2);border-radius:10px;margin-top:8px}
+    </style>
+    <div class="m14m-g">
+      <svg class="net" viewBox="0 0 400 300" aria-label="Ijtimoiy tarmoq modeli"></svg>
+      <div>
+        <div><label>Ulashish ehtimoli <output class="o-p">55%</output></label><input type="range" class="r-p" min="5" max="90" value="55" aria-label="ulashish ehtimoli"></div>
+        <div style="margin-top:10px"><label>Fakt-tekshiruvchilar ulushi <output class="o-f">0%</output></label><input type="range" class="r-f" min="0" max="60" value="0" aria-label="fakt-tekshiruvchilar ulushi"></div>
+        <div class="m14m-leg"><span style="--c:#94A3B8">xabar yetmagan</span><span style="--c:#F2706A">xabarni ulashgan</span><span style="--c:#FBBF24">ko‘rgan, ulashmagan</span><span style="--c:#059669">tekshirib, rad etgan</span></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm primary m14m-run" type="button">▶ Tarqatish</button><button class="btn sm m14m-step" type="button">⏭ 1 qadam</button><button class="btn sm m14m-new" type="button">↺ Yangi tarmoq</button></div>
+        <svg class="sp" viewBox="0 0 200 70" preserveAspectRatio="none" aria-label="Qamrov grafigi"></svg>
+        <div class="m14m-res">Parametrlarni tanlab, «Tarqatish»ni bosing.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m14-mish'); if(!w) return;
+    var N=60, nodes, edges, adj, st, hist, timer=null, seed;
+    var rp=w.querySelector('.r-p'), rf=w.querySelector('.r-f');
+    function rng(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }
+    function build(){
+      seed=Math.floor(Math.random()*100000)+1; nodes=[]; edges=[]; adj=[];
+      for(var i=0;i<N;i++){ nodes.push([20+rng()*360,20+rng()*260]); adj.push([]); }
+      for(i=0;i<N;i++){
+        var d=nodes.map(function(p,j){ return [Math.hypot(p[0]-nodes[i][0],p[1]-nodes[i][1]),j]; }).sort(function(a,b){return a[0]-b[0];});
+        for(var k=1;k<=3;k++){ var j=d[k][1]; if(adj[i].indexOf(j)<0){ adj[i].push(j); adj[j].push(i); edges.push([i,j]); } }
+        if(rng()<0.08){ var r=Math.floor(rng()*N); if(r!==i&&adj[i].indexOf(r)<0){ adj[i].push(r); adj[r].push(i); edges.push([i,r]); } }
+      }
+      start();
+    }
+    function start(){
+      stop(); st=[]; for(var i=0;i<N;i++) st.push(0);
+      st[Math.floor(Math.random()*N)]=1; hist=[1]; draw();
+      w.querySelector('.m14m-res').textContent='Xabar 1 kishida. «Tarqatish» yoki «1 qadam»ni bosing.';
+    }
+    var COL=['#94A3B8','#F2706A','#FBBF24','#059669'];
+    function draw(){
+      var h='';
+      edges.forEach(function(e){ var a=nodes[e[0]], b=nodes[e[1]]; h+='<line x1="'+a[0].toFixed(0)+'" y1="'+a[1].toFixed(0)+'" x2="'+b[0].toFixed(0)+'" y2="'+b[1].toFixed(0)+'" stroke="#94A3B8" stroke-opacity=".35"/>'; });
+      nodes.forEach(function(p,i){ h+='<circle cx="'+p[0].toFixed(0)+'" cy="'+p[1].toFixed(0)+'" r="7" fill="'+COL[st[i]]+'" stroke="#fff" stroke-width="1.5"/>'; });
+      w.querySelector('svg.net').innerHTML=h;
+      var mx=N, pts=hist.map(function(v,i){ return (hist.length<2?0:i/(hist.length-1)*200).toFixed(1)+','+(68-v/mx*64).toFixed(1); }).join(' ');
+      w.querySelector('svg.sp').innerHTML='<polyline points="'+pts+'" fill="none" stroke="#F2706A" stroke-width="2.5"/>';
+    }
+    function step(){
+      var p=rp.value/100, f=rf.value/100, yangi=st.slice(), oz=false;
+      for(var i=0;i<N;i++){ if(st[i]!==1) continue;
+        adj[i].forEach(function(j){ if(yangi[j]!==0) return; oz=true;
+          if(Math.random()<f) yangi[j]=3; else if(Math.random()<p) yangi[j]=1; else yangi[j]=2; }); }
+      st=yangi; var reach=st.filter(function(x){return x!==0;}).length; hist.push(reach); draw();
+      var ul=st.filter(function(x){return x===1;}).length, rad=st.filter(function(x){return x===3;}).length;
+      w.querySelector('.m14m-res').innerHTML='Qadam '+(hist.length-1)+': xabar <b>'+reach+'</b> / '+N+' kishiga yetdi ('+Math.round(reach/N*100)+'%), <b>'+ul+'</b> kishi ulashdi, <b>'+rad+'</b> kishi tekshirib rad etdi.'+(oz?'':' <b>Tarqalish to‘xtadi.</b>');
+      return oz;
+    }
+    function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+    w.querySelector('.m14m-run').addEventListener('click',function(){ start(); timer=setInterval(function(){ if(!step()) stop(); },450); });
+    w.querySelector('.m14m-step').addEventListener('click',function(){ stop(); step(); });
+    w.querySelector('.m14m-new').addEventListener('click',build);
+    rp.addEventListener('input',function(){ w.querySelector('.o-p').textContent=rp.value+'%'; });
+    rf.addEventListener('input',function(){ w.querySelector('.o-f').textContent=rf.value+'%'; });
+    build();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Tajriba xulosasi</span><p>Ulashish ehtimoli oshgan sari xabar butun tarmoqni «yondiradi». Ammo tarmoqning atigi 20–30% i xabarni tekshirsa ham, tarqalish ko‘pincha keskin sekinlashadi: ular «o‘t o‘chiruvchi» tugunlarga aylanadi. Bu — <b>media savodxonlik</b> nega butun jamiyat uchun muhimligining modeli (17-ma’ruzada manbalarni baholashni chuqur o‘rganasiz).</p></div>
+
+  <h3>Raqamli tafovutning uch darajasi</h3>
+  <div class="table-wrap"><div class="cap">14.4-jadval. Raqamli tafovut darajalari</div>
+  <table><thead><tr><th>Daraja</th><th>Mazmuni</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>1-daraja: kirish</td><td>Internet va qurilmaga ega bo‘lish-bo‘lmaslik</td><td>Tog‘li qishloqda mobil internetning sustligi</td></tr>
+    <tr><td>2-daraja: ko‘nikma</td><td>Texnologiyadan foydalana bilish</td><td>Keksa fuqaro my.gov.uz’dan xizmat ololmasligi</td></tr>
+    <tr><td>3-daraja: natija</td><td>Texnologiyadan real foyda olish</td><td>Bir talaba internetdan grant topadi, boshqasi faqat ko‘ngilochar video ko‘radi</td></tr>
+  </tbody></table></div>
+
+  <div class="w-quiz" data-title="Vaziyatni sotsiologik baholang"><script type="application/json">
+  [{"q":"Mahalla Telegram guruhida bir kunda 300 kishi qo‘shnisiga qon topib berishga yordam berdi. Bu qaysi jihatga misol?","o":["Ijtimoiy kapital va o‘zaro yordam imkoniyati","Raqamli qaramlik","Kiberbulling","Axborot pufagi"],"a":0,"e":"Raqamli jamoa an’anaviy hamjihatlikni kuchaytirmoqda."},
+   {"q":"Talaba faqat bir xil siyosiy qarashdagi kanallarni o‘qiydi va boshqa fikrlar «yolg‘on» deb hisoblaydi. Bu nima?","o":["Aks-sado xonasi","Tarmoq effekti","Zaif aloqalar","Raqamli tafovut"],"a":0,"e":"Bir xil fikrlar o‘zaro kuchayib, boshqa qarashlar kirmaydi."},
+   {"q":"Keksa onaxon telefoni bo‘lsa ham, onlayn to‘lovni amalga oshira olmaydi. Bu raqamli tafovutning qaysi darajasi?","o":["2-daraja: ko‘nikma","1-daraja: kirish","3-daraja: natija","Tafovut emas"],"a":0,"e":"Qurilma bor, lekin foydalanish ko‘nikmasi yetishmaydi."},
+   {"q":"Sotsiolog ijtimoiy tarmoq postlari asosida «butun jamiyat fikri» haqida xulosa qilmoqchi. Asosiy xavf nima?","o":["Tarmoq foydalanuvchilari va algoritm tufayli namuna jamiyatni to‘liq aks ettirmaydi","Postlar juda qisqa","Postlar bepul","Hech qanday xavf yo‘q"],"a":0,"e":"Reprezentativlik muammosi: tarmoqda hamma yo‘q, ko‘rinadigan postlarni esa algoritm tanlaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <p>Raqamli platformalarni o‘rganayotgan sotsiologiya talabalari ko‘p yo‘l qo‘yadigan fikriy xatolar:</p>
+  <div class="table-wrap"><table><thead><tr><th>Xato fikr</th><th>Nega xato</th><th>To‘g‘ri yondashuv</th></tr></thead><tbody>
+    <tr><td>«Ijtimoiy tarmoqdagi fikr = jamiyat fikri»</td><td>Tarmoqda hamma yo‘q, eng faol foydalanuvchilar ovozi baland, lentani algoritm tanlaydi</td><td>Onlayn ma’lumotni an’anaviy so‘rov bilan solishtirish, cheklovlarni yozish</td></tr>
+    <tr><td>«Texnologiya o‘zi yaxshi yoki yomon»</td><td>Ta’sir foydalanish usuli va ijtimoiy kontekstga bog‘liq</td><td>Kim, qanday maqsadda, qanday sharoitda foydalanmoqda — degan savollar</td></tr>
+    <tr><td>«Layklar soni — mashhurlik o‘lchovi»</td><td>Layklar sotib olinadi, botlar qo‘yadi</td><td>Bir nechta ko‘rsatkichni birga tahlil qilish (izoh mazmuni, ulashishlar)</td></tr>
+    <tr><td>«Yoshlarning hammasi internetda bir xil»</td><td>Hudud, jins, daromad bo‘yicha foydalanish keskin farq qiladi</td><td>Raqamli tafovutni hisobga olish, guruhlarni alohida o‘rganish</td></tr>
+    <tr><td>«Messenjer chati — shaxsiy, uni tadqiqotda erkin ishlatsa bo‘ladi»</td><td>Yopiq guruh a’zolari tadqiqotga rozilik bermagan</td><td>Faqat ochiq ma’lumot yoki xabardor rozilik bilan (16-ma’ruza)</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Platforma — guruhlarni bog‘lovchi va o‘zaro ta’sir qoidalarini belgilovchi onlayn infratuzilma.</li>
+    <li>Turlari: ijtimoiy tarmoq, messenjer, kontent, marketpleys, «gig», to‘lov, davlat, ta’lim.</li>
+    <li>Muloqot: sinxron/asinxron × birdan-birga / birdan-ko‘pga / ko‘pdan-ko‘pga.</li>
+    <li>Tarmoq effekti: aloqalar soni n(n−1)/2 — tez o‘sadi.</li>
+    <li>Ta’sir darajalari: shaxs (o‘zini taqdim etish), guruh (raqamli jamoa), jamiyat (tarmoqli jamiyat, qutblanish).</li>
+    <li>Axborot pufagi va mish-mish modeli: algoritm va ulashish odati jamoatchilik fikrini shakllantiradi.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">🏘</span><b>Mahalla chati</b>E’lonlar, to‘y-ma’rakalar, kommunal muammolar — an’anaviy jamoa raqamli shaklda.</div>
+    <div><span class="e">🗳</span><b>«Ochiq byudjet»</b>Fuqarolar mahallasidagi loyihalar uchun onlayn ovoz beradi — raqamli fuqarolik ishtiroki.</div>
+    <div><span class="e">✈️</span><b>Migrant oilalar</b>Videoqo‘ng‘iroqlar chet eldagi ota-ona va farzandlar aloqasini saqlab turadi.</div>
+  </div>
+  <div class="w-order" data-title="Mish-mish zanjirini tartiblang" data-desc="Soxta xabar tarqalishining odatiy ketma-ketligini tiklang."><script type="application/json">
+  ["Kimdir tekshirilmagan xabarni (skrinshot) guruhga tashlaydi","Hissiy reaksiya: qo‘rquv yoki g‘azab paydo bo‘ladi","Odamlar «ehtiyot shart» deb yaqinlariga yuboradi","Xabar bir nechta guruh va kanalga tarqaladi","Rasmiy manba yoki fakt-tekshiruvchi raddiya beradi","Raddiya asl xabardan kamroq odamga yetib boradi"]
+  </script></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Instagram jonli efiri — «birdan-ko‘pga» sinxron kommunikatsiya.","a":true,"e":"Bir muallif ko‘p tomoshabin bilan bir vaqtda."},
+   {"s":"Granovetter bo‘yicha yangi ish imkoniyatlari ko‘pincha eng yaqin do‘stlar orqali keladi.","a":false,"e":"Aksincha, zaif aloqalar (uzoqroq tanishlar) orqali."},
+   {"s":"Xronologik lentada axborot pufagi algoritmik lentadagiga qaraganda sekinroq shakllanadi.","a":true,"e":"Xronologik lenta foydalanuvchining laykiga qarab kontentni saralamaydi."},
+   {"s":"Raqamli tafovut faqat internetga ega bo‘lish yoki bo‘lmaslikdan iborat.","a":false,"e":"Ko‘nikma va undan foyda olish darajalari ham bor."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="14-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Raqamli platformaning asosiy vazifasi nima?","o":["Turli foydalanuvchi guruhlarini bog‘lash va o‘zaro ta’sir qoidalarini belgilash","Faqat reklama joylashtirish","Kompyuter ishlab chiqarish","Internet tezligini oshirish"],"a":0,"e":"Platforma — «raqamli bozor maydoni»."},
+   {"q":"Telegram guruhidagi yozishma qaysi kommunikatsiya turiga kiradi?","o":["Ko‘pdan-ko‘pga, asinxron","Birdan-birga, sinxron","Birdan-ko‘pga, sinxron","Faqat ommaviy axborot"],"a":0,"e":"Ko‘p ishtirokchi, har kim o‘z vaqtida yozadi."},
+   {"q":"10 foydalanuvchili tarmoqda mumkin bo‘lgan juft aloqalar soni?","o":["45","10","20","100"],"a":0,"e":"10 × 9 / 2 = 45."},
+   {"q":"«Axborot pufagi» atamasini kim ommalashtirgan?","o":["Eli Parayzer","Erving Gofman","Mark Granovetter","Robin Danbar"],"a":0,"e":"«The Filter Bubble» kitobi, 2011."},
+   {"q":"Gofman nazariyasiga ko‘ra Instagram profili nimaga o‘xshaydi?","o":["Sahna oldi — o‘zini taqdim etish maydoni","Rasmiy hujjat","Ilmiy maqola","Shaxsiy kundalik"],"a":0,"e":"Inson tanlangan obrazni namoyish etadi."},
+   {"q":"«Tarmoqli jamiyat» tushunchasi kim bilan bog‘liq?","o":["Manuel Kastels","Eli Parayzer","Robin Danbar","Mark Granovetter"],"a":0,"e":"Kastels zamonaviy jamiyatni axborot tarmoqlari asosida tahlil qilgan."},
+   {"q":"Quyidagilardan qaysi biri raqamli kommunikatsiyaning ijtimoiy imkoniyati?","o":["Chet eldagi oila a’zolari bilan muntazam aloqa","Kiberbulling","Dezinformatsiya","Raqamli qaramlik"],"a":0,"e":"Qolganlari — muammolar."},
+   {"q":"Mish-mish simulyatorida fakt-tekshiruvchilar ulushi oshganda nima kuzatiladi?","o":["Tarqalish sekinlashadi va qamrov kamayadi","Xabar tezroq tarqaladi","Hech narsa o‘zgarmaydi","Tarmoq yo‘qoladi"],"a":0,"e":"Tekshirgan odamlar zanjirni uzadi."},
+   {"q":"Keksa fuqaroda smartfon bor, lekin onlayn xizmatdan foydalana olmaydi. Bu?","o":["Raqamli tafovutning ko‘nikma darajasi","Tarmoq effekti","Aks-sado xonasi","Zaif aloqalar"],"a":0,"e":"Kirish bor, ko‘nikma yo‘q."},
+   {"q":"Nega ijtimoiy tarmoq ma’lumotlari bilan ishlayotgan sotsiolog ehtiyot bo‘lishi kerak?","o":["Namuna reprezentativ emas va algoritm ta’sirida","Ma’lumotlar har doim yolg‘on","Postlarni o‘qish taqiqlangan","Raqamlar bo‘lmaydi"],"a":0,"e":"Tarmoq — jamiyatning qiyshiq ko‘zgusi; cheklovlarni hisobga olish shart."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Raqamli platforma deganda nimani tushunasiz? Uning an’anaviy bozordan o‘xshash va farqli tomonlari qanday?</summary><p>Turli foydalanuvchilar guruhlarini internet orqali bog‘laydigan va ularning o‘zaro ta’siri qoidalarini belgilaydigan muhit. Bozor kabi uchrashuv maydoni, lekin geografik chegarasiz, ma’lumotlarga asoslangan va algoritm bilan boshqariladi.</p></details>
+    <details class="qa"><summary>Platformalarning asosiy turlarini O‘zbekistondagi misollar bilan sanang.</summary><p>Ijtimoiy tarmoqlar (Instagram), messenjerlar (Telegram), kontent (YouTube), marketpleyslar (Uzum Market, OLX), xizmat platformalari (Yandex Go), to‘lov (Payme, Click), davlat (my.gov.uz), ta’lim (HEMIS).</p></details>
+    <details class="qa"><summary>Sinxron va asinxron kommunikatsiyaning farqini misol bilan tushuntiring.</summary><p>Sinxron — bir vaqtda (videoqo‘ng‘iroq, jonli efir); asinxron — ishtirokchilar o‘z vaqtida javob beradi (xabar, izoh, e-pochta).</p></details>
+    <details class="qa"><summary>Tarmoq effekti nima va u bozorga qanday ta’sir qiladi?</summary><p>Foydalanuvchilar ko‘payishi bilan platforma qiymati oshishi. Shu sababli odamlar «hamma bor» platformaga o‘tadi va bozorda bir nechta yirik platforma ustunlik qiladi.</p></details>
+    <details class="qa"><summary>Raqamli platformalarning shaxsga ta’sirini Gofman nazariyasi asosida izohlang.</summary><p>Profil — «sahna oldi»: inson eng yaxshi obrazini ko‘rsatadi; bu ijtimoiy taqqoslash, layklarga bog‘liq o‘zini baholash va FOMO’ni kuchaytiradi, shu bilan birga o‘zini ifoda etish imkonini beradi.</p></details>
+    <details class="qa"><summary>Zaif aloqalar nazariyasining raqamli platformalardagi ahamiyati nimada?</summary><p>Granovetter yangi axborot va imkoniyatlar ko‘pincha uzoqroq tanishlar orqali kelishini ko‘rsatgan; LinkedIn, Telegram kabi platformalar aynan shunday aloqalarni ko‘paytiradi va saqlaydi.</p></details>
+    <details class="qa"><summary>Axborot pufagi va aks-sado xonasi o‘rtasidagi farq nima?</summary><p>Pufak — algoritm foydalanuvchiga mos kontentni tanlashi natijasida (texnik sabab); aks-sado xonasi — bir xil fikrdagi odamlar o‘zlari guruhlanib, fikrni kuchaytirishi (ijtimoiy sabab). Ular ko‘pincha birga uchraydi.</p></details>
+    <details class="qa"><summary>Raqamli tafovutning uch darajasini ayting.</summary><p>Kirish (internet va qurilma), ko‘nikma (foydalana bilish), natija (texnologiyadan real foyda olish).</p></details>
+    <details class="qa"><summary>Raqamli kommunikatsiyaning 3 ta imkoniyati va 3 ta muammosini ayting.</summary><p>Imkoniyatlar: axborotga kirish, fuqarolik ishtiroki, o‘zaro yordam. Muammolar: dezinformatsiya, qutblanish, kiberbulling (shuningdek, qaramlik va maxfiylik).</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Ijtimoiy tarmoqlar, raqamli platformalar va onlayn ijtimoiy munosabatlar»</b> (12 soat).</p>
+  <ol class="num-list">
+    <li><b>Raqamli kundalik (3 kun).</b> Telefoningizdagi «Ekran vaqti» ma’lumotlari asosida har kuni qaysi platformada qancha vaqt o‘tkazganingizni jadvalga yozing. Platformalarni 14.1-jadvaldagi turlarga ajratib, ulushlarni foizda hisoblang.</li>
+    <li><b>Kuzatuv.</b> O‘zingiz a’zo bo‘lgan bitta <i>ochiq</i> onlayn jamoani (kanal izohlari yoki ochiq guruh) bir hafta kuzating: qanday mavzular ko‘tariladi, qanday norma va qoidalar bor, kim eng faol? (Shaxslarning ismini yozmang!)</li>
+    <li>Variantingiz bo‘yicha 1,5–2 sahifalik sotsiologik esse yozing: kamida bitta nazariy tushunchadan (Gofman, Granovetter, Kastels, Parayzer) foydalaning va o‘z kuzatuvingizdan misol keltiring.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: esse mavzusi"><script type="application/json">
+  ["Mahalla Telegram guruhlari: an’anaviy jamoaning raqamli shakli","TikTok va o‘zbek yoshlarining bo‘sh vaqti","Ota-onalar chati: maktab va oila o‘rtasidagi yangi muloqot","Marketpleyslar va ayollarning uydan tadbirkorligi","Taksi agregatorlari va «gig» mehnatining ijtimoiy jihatlari","Migrant oilalarda videoqo‘ng‘iroq orqali ota-onalik","«Ochiq byudjet» va raqamli fuqarolik ishtiroki","Instagram va o‘zini taqdim etish: Gofman nazariyasi asosida","Talabalar guruh chatining norma va qoidalari","Keksa avlod va raqamli platformalar: tafovut va yechimlar","Mish-mish va soxta xabarlar mahalla guruhlarida","Onlayn xayriya va volontyorlik tashabbuslari"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Raqamli kundalik jadvali to‘liq, foizlar to‘g‘ri hisoblangan</td><td>1</td></tr>
+    <tr><td>Kuzatuv tizimli, shaxsiy ma’lumotlar oshkor qilinmagan</td><td>1</td></tr>
+    <tr><td>Esseda nazariy tushuncha to‘g‘ri qo‘llangan</td><td>1,5</td></tr>
+    <tr><td>Imkoniyat va muammolar muvozanatli, dalil bilan tahlil qilingan</td><td>1</td></tr>
+    <tr><td>Savodxonlik va rasmiylashtirish</td><td>0,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Platforma</b>Odamlarni bog‘laydi va o‘zaro ta’sir qoidalarini yozadi — «raqamli bozor maydoni».</div>
+    <div><b>Turlar</b>Ijtimoiy tarmoq, messenjer, kontent, marketpleys, gig, to‘lov, davlat, ta’lim platformalari.</div>
+    <div><b>Kommunikatsiya</b>Sinxron/asinxron; birdan-birga, birdan-ko‘pga, ko‘pdan-ko‘pga.</div>
+    <div><b>Tarmoq effekti</b>Har yangi a’zo platformani qimmatroq qiladi; aloqalar n(n−1)/2 bo‘yicha o‘sadi.</div>
+    <div><b>Uch daraja</b>Shaxs — o‘zini taqdim etish; guruh — raqamli jamoalar; jamiyat — tarmoqli jamiyat.</div>
+    <div><b>Algoritm</b>Yoqqan narsa ko‘proq ko‘rinadi → axborot pufagi va qutblanish xavfi.</div>
+    <div><b>Imkoniyat va muammo</b>Ishtirok, yordam, aloqa ↔ dezinformatsiya, bulling, tafovut, qaramlik.</div>
+    <div><b>Sotsiolog qoidasi</b>Tarmoq — jamiyatning qiyshiq ko‘zgusi: cheklovlarni doim hisobga oling.</div>
+  </div>
+</section>
