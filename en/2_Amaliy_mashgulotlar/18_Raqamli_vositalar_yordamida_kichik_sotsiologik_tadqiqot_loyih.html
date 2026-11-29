@@ -1,0 +1,1520 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical class 18. Developing a small sociological research project using digital tools. Defining the problem, aim, tasks and data collection method of a small sociological study. Organizing the process of collecting, storing, processing and visualizing data with digital tools. Summarizing the results and presenting them as a short electronic report or presentation — Digital Information Technologies</title>
+<meta name="description" content="The final class! Everything you learned in 17 classes — search, Google Forms, Excel, statistics, visualization, the cloud, ethics, artificial intelligence — comes together today in one small sociological research project. Starting from the problem, through data collection, cleaning, analysis and visualization, you will finish with a 1-page">
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
+<link rel="canonical" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/2_Amaliy_mashgulotlar/18_Raqamli_vositalar_yordamida_kichik_sotsiologik_tadqiqot_loyih.html">
+<meta name="theme-color" content="#F7F5F0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('rt26:theme')||'light')}catch(e){}</script>
+<script src="../../sayt.js" data-ks-ulangan></script>
+<style>
+/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px;overflow-wrap:anywhere}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.topbar .brand{min-width:0;flex:0 1 auto;overflow:hidden}.topbar .brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.topbar .brand .logo{flex:none}.topbar .actions{flex:none}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:26px}
+.pager a{display:block;min-width:0;overflow-wrap:anywhere;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+@media (max-width:480px){.pager{grid-template-columns:minmax(0,1fr)}.pager .ph{display:none}.pager a.next{text-align:left}}
+.checklist li{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.checklist li>*{min-width:0}.checklist li .pts{min-width:0}.checklist li code{white-space:normal}.checklist li>.ct{flex:1 1 0;min-width:0}
+.pager a b{overflow-wrap:anywhere}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* telefon (375px) uchun himoya — vidjet ichidagi flex/grid bolalari toshmasin */
+.sec-head>div{min-width:0}.sec .card div,.sec .card label{min-width:0}.sec .card select,.sec .card input,.sec .card textarea{min-width:0;max-width:100%}.hook{overflow-wrap:anywhere}
+/* 390px: uzun variant/identifikatorlar katakni kengaytirmasin (tarjima-4 QA) */
+.ord-list{grid-template-columns:minmax(0,1fr)}
+.ord-list li>*{min-width:0}.ord-list li .t{min-width:0;overflow-wrap:anywhere}
+.q-opts{grid-template-columns:minmax(0,1fr)}
+.q-opt{min-width:0;overflow-wrap:anywhere}
+
+:root{--code-bg:#0B1020;--code-line:#1B2440}
+/* --- statik kod bloklari --- */
+pre.code,pre.pe-static{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--code-bg);border:1px solid var(--code-line);color:#E6EAFF;font:14px/1.6 var(--f-mono);overflow:auto;white-space:pre;tab-size:4}
+pre.code .cap,.code-cap{display:block;font:600 11px/1 var(--f-mono);color:#7A84A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.tc{color:#6B7699;font-style:italic}.ts{color:#FDE68A}.tk{color:#C4B5FD;font-weight:600}.tb{color:#5EEAD4}.tn{color:#FDBA74}
+/* terminal ko'rinishidagi natija */
+.term{margin:12px 0;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:#05080F}
+.term .tbar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#0E1426;font:600 12px var(--f-mono);color:#7A84A8}
+.term .tbar i{width:10px;height:10px;border-radius:50%;background:#FF5F57}.term .tbar i:nth-child(2){background:#FEBC2E}.term .tbar i:nth-child(3){background:#28C840}
+.term .tbar span{margin-left:8px}
+.term pre{margin:0;padding:12px 16px;color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap}
+
+/* --- Python vidjeti --- */
+.pyw .pe-wrap{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:var(--code-bg);font:14px/1.55 var(--f-mono)}
+.pe-gut{flex:0 0 auto;padding:.65em .55em;text-align:right;color:#4B5577;background:#080D1C;user-select:none;overflow:hidden;min-width:2.6em}
+.pe-gut span{display:block;line-height:1.55}
+.pe-box{position:relative;flex:1;min-width:0}
+.pe-hl,.pe-ta{position:absolute;inset:0;margin:0;padding:.65em .9em;font:inherit;line-height:1.55;white-space:pre;overflow:auto;tab-size:4;border:0;letter-spacing:0;word-spacing:0}
+.pe-hl{color:#E6EAFF;pointer-events:none}
+.pe-ta{background:transparent;color:transparent;caret-color:var(--accent);resize:none;outline:none;-webkit-text-fill-color:transparent}
+.pe-ta::selection{background:rgba(var(--accent-rgb),.25);-webkit-text-fill-color:#fff}
+.pe-wrap:focus-within{border-color:rgba(var(--accent-rgb),.55);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.12)}
+.pe-stdin{margin-top:10px}
+.pe-stdin label{display:block;font-size:.85rem;color:var(--text-2);margin-bottom:4px}
+.pe-stdin label small{color:var(--muted)}
+.pe-stdin textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:14px/1.5 var(--f-mono);padding:8px 10px;resize:vertical}
+.pe-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 10px}
+.pe-bar .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent));color:var(--bg);border-color:transparent;font-weight:700}
+.py-holat{font-size:.85rem;color:var(--muted);font-family:var(--f-mono)}
+.pe-out{margin:0;min-height:2.6em;max-height:340px;overflow:auto;padding:10px 14px;border-radius:12px;background:#05080F;border:1px solid var(--code-line);color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap;word-break:break-word}
+.pe-out .pe-err{color:#FF8FA3}.pe-out .pe-in{color:#FACC15}.pe-ph{color:#4B5577;font-style:italic}
+.pe-hint{margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.35);font-size:.94rem}
+.pe-hint .pe-q{color:var(--warn);font-weight:600}
+.pe-gui{margin-top:12px}
+.pe-turtle{display:block;margin:12px auto 0;max-width:100%;border-radius:12px;border:1px solid var(--line-2);background:#fff}
+.pe-tests{margin-top:10px}
+.pe-tsum{padding:10px 14px;border-radius:12px;font-weight:600;margin-bottom:8px}
+.pe-tsum.ok{background:rgba(var(--accent-rgb),.10);border:1px solid rgba(var(--accent-rgb),.45);color:var(--ok)}
+.pe-tsum.no{background:rgba(255,92,122,.08);border:1px solid rgba(255,92,122,.4);color:var(--bad)}
+details.pe-t{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--surface)}
+details.pe-t summary{cursor:pointer;padding:8px 12px;font-weight:600}
+details.pe-t.ok summary{color:var(--ok)}details.pe-t.no summary{color:var(--bad)}
+details.pe-t div{padding:0 12px 10px;display:grid;gap:4px}
+details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(--text)}
+/* qadamma-qadam */
+.pe-iz{margin-top:14px;border:1px solid var(--line-2);border-radius:14px;padding:12px;background:var(--surface)}
+.iz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.iz-n{font:600 .85rem var(--f-mono);color:var(--accent)}
+.iz-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+@media (max-width:760px){.iz-grid{grid-template-columns:1fr}}
+.iz-kod{max-height:320px;overflow:auto;border-radius:10px;background:var(--code-bg);padding:8px 0;font:13.5px/1.6 var(--f-mono);color:#E6EAFF}
+.iz-l{display:flex;gap:10px;padding:0 10px;border-left:3px solid transparent;white-space:pre}
+.iz-l code{background:none;padding:0;color:inherit;font:inherit}
+.iz-l.on{background:rgba(var(--accent-rgb),.14);border-left-color:var(--accent)}
+.iz-l.on .iz-no:before{content:"➜ ";color:var(--accent)}
+.iz-no{color:#4B5577;min-width:2.4em;text-align:right;user-select:none}
+.iz-stek{font-size:.85rem;color:var(--text-2);margin-bottom:6px}
+.iz-var{width:100%;border-collapse:collapse;font:13px var(--f-mono)}
+.iz-var th,.iz-var td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.iz-var th{background:var(--surface-2);font-family:var(--f-body);font-size:.8rem}
+.iz-var tr.yangi td{background:rgba(250,204,21,.14);transition:background .3s}
+.iz-var tr.glob td{background:var(--surface-2);color:var(--muted);font-size:.75rem}
+.iz-lab{margin:8px 0 4px;font-size:.8rem;color:var(--muted)}
+.iz-out{margin:0;padding:8px 10px;border-radius:8px;background:#05080F;color:#CFFFE3;font:13px/1.5 var(--f-mono);min-height:2em;max-height:140px;overflow:auto;white-space:pre-wrap}
+.iz-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.iz-nav input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+/* tkinter oynasi */
+.tk-oyna{display:inline-block;max-width:100%;border-radius:10px;overflow:hidden;border:1px solid #9aa3b5;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#f0f0f0;color:#111;font:14px "Segoe UI",system-ui,sans-serif;margin:0 12px 12px 0;vertical-align:top}
+.tk-sarl{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:6px 10px;background:#fff;border-bottom:1px solid #d5d8de;font-size:12.5px}
+.tk-b{display:flex;gap:12px}.tk-b i{display:block;width:10px;height:10px;border-radius:2px;border:1.5px solid #666}.tk-b i:last-child{border-color:#c33}
+.tk-ich{padding:10px;min-width:220px;min-height:60px;box-sizing:border-box;position:relative}
+.tk-ich.tk-grid,.tk-frame.tk-grid{display:grid;align-items:center;justify-items:start}
+.tkw{box-sizing:border-box;font:inherit;color:inherit}
+.tk-label{padding:2px 4px}
+.tk-btn{padding:5px 14px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer}
+.tk-btn:hover{background:#e5f1fb;border-color:#0078d7}.tk-btn:active{background:#cce4f7}
+.tk-entry,.tk-text,.tk-list,.tk-check input{font:inherit}
+.tk-entry{padding:4px 6px;border:1px solid #7a7a7a;background:#fff;color:#111;border-radius:2px}
+.tk-text{border:1px solid #7a7a7a;background:#fff;color:#111;padding:4px;min-width:30ch}
+.tk-list{border:1px solid #7a7a7a;background:#fff;color:#111;min-width:16ch}
+.tk-frame{display:block;padding:2px}
+.tk-lframe{border:1px solid #c6c6c6;border-radius:4px;padding:14px 8px 8px;position:relative;margin-top:8px}
+.tk-lframe:before{content:attr(data-t);position:absolute;top:-9px;left:8px;background:#f0f0f0;padding:0 4px;font-size:12px}
+.tk-check{display:inline-flex;align-items:center;gap:2px;cursor:pointer}
+.tk-canvas{border:1px solid #bbb;background:#fff}
+/* Z-avlod elementlari */
+.hook{position:relative;margin:4px 0 22px;padding:18px 20px 18px 64px;border-radius:18px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.10),rgba(167,139,250,.12));border:1px solid rgba(var(--accent-rgb),.28)}
+.hook:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;left:18px;top:16px;font-size:28px}
+.hook b.q{display:block;font-family:var(--f-display);font-size:1.08rem;margin-bottom:4px}
+.hook p{margin:.2em 0 0}
+.minut{margin:22px 0;padding:18px 20px;border-radius:18px;border:1px dashed rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.05)}
+.minut h4{margin:0 0 8px;font-family:var(--f-mono);color:var(--accent);font-size:.95rem;letter-spacing:.04em}
+.minut ol{margin:0;padding-left:1.3em}.minut li{margin:4px 0}
+.hayot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.hayot>div{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.hayot>div b{display:block;margin-bottom:4px}
+.hayot>div .e{font-size:1.6rem;line-height:1;display:block;margin-bottom:6px}
+.pyto{display:flex;gap:12px;align-items:flex-start;margin:16px 0;padding:12px 16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.pyto:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;font-size:26px;line-height:1}
+.pyto p{margin:0}
+.xp{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--warn);font:700 .8rem var(--f-mono)}
+.boss{margin:26px 0;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,rgba(255,92,122,.12),rgba(167,139,250,.14));border:1px solid rgba(255,92,122,.35)}
+.boss h3{margin-top:0}
+.boss h3:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;margin-right:.35em;}
+.xarita{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.xarita a,.xarita div{display:block;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
+@media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
+
+/* --- SQL va veb vidjetlari --- */
+.sql-out{margin-top:4px}.sql-nat{margin:0}.sql-nat table{font:13.5px var(--f-mono)}.sql-nat td,.sql-nat th{padding:6px 10px}
+.sql-n{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}.nul{color:var(--muted)}
+.sql-jad{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem}
+.web-tab{display:flex;gap:6px;margin-bottom:8px}
+.web-natija{display:block;width:100%;border:1px solid var(--line-2);border-radius:12px;background:#fff}
+.web-t{padding:6px 12px;border-radius:10px;margin:4px 0;font-size:.92rem}.web-t.ok{color:var(--ok);background:rgba(var(--accent-rgb),.06)}.web-t.no{color:var(--bad);background:rgba(255,92,122,.06)}
+/* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
+.minut li{overflow-wrap:anywhere}
+
+/* --- Moslashuvchanlik himoyasi (telefon 360px dan katta monitorgacha) --- */
+img,video,canvas,iframe{max-width:100%}
+img,video{height:auto}
+.sec{min-width:0;overflow-wrap:break-word}
+.sec .widget,.sec .card,.sec figure,.sec .tabs,.sec .grid>*{min-width:0;max-width:100%}
+.sec .widget,.sec figure{overflow-x:auto}
+.sec button,.sec .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sec code,.sec kbd,.sec .menu{overflow-wrap:anywhere}
+.sec table{max-width:100%}
+.sec svg{max-width:100%}
+@media (max-width:820px){.sec [style*="width:"]{max-width:100%}.sec pre{max-width:100%}}
+@media (max-width:480px){.steps .st-check{flex:0 1 auto;white-space:normal;text-align:center}.steps>li{flex-wrap:wrap}.sec select{max-width:100%;min-width:0}}
+
+/* «Smartfon ilovasi — pastel kartochkalar» mavzusi */
+:root{--accent:#7CB9E8;--accent-2:#FF8A80;--accent-rgb:124,185,232;--bg:#10151D;--bg-2:#161D28;--text:#EEF2F8;--text-2:#B4BFCE;--muted:#7C889A;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
+  --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
+  --f-display:"Manrope","Segoe UI",system-ui,sans-serif;--f-body:"Nunito","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--f-mono:"JetBrains Mono",Consolas,Menlo,monospace}
+[data-theme="light"]{--accent:#2563EB;--accent-2:#F2706A;--accent-rgb:37,99,235;--bg:#F7F5F0;--bg-2:#EFEBE2;--text:#1A2233;--text-2:#465068;--muted:#7A8296;--code-bg:#0F172A;--code-line:#1B2440;--surface:#FFFFFF;--surface-2:rgba(0,0,0,.035);--line:rgba(20,30,60,.12);--line-2:rgba(20,30,60,.22);
+  --ok:#059669;--bad:#DC2626;--warn:#B45309;--info:#2563EB}
+body{background-image:radial-gradient(900px 420px at 90% -10%,rgba(124,185,232,.20),transparent 60%),radial-gradient(800px 400px at -10% 20%,rgba(154,219,197,.18),transparent 60%);background-attachment:fixed}
+.brand .logo{background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;color:var(--bg)!important;font-weight:800}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.6rem)!important;line-height:1.15}
+.hero h1.uzun{font-size:clamp(1.35rem,2.6vw,2.05rem)!important}
+code{color:var(--accent)}
+.pyto:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2%22/%3E%3C/svg%3E") center/contain no-repeat}
+.pe-bar .btn.primary{color:#fff}
+[data-theme="dark"] .pe-bar .btn.primary{color:var(--bg)}
+
+
+/* QA: mobil toshishdan himoya (375px) */
+.sec-head>div{min-width:0}.sec h2,.sec h3{overflow-wrap:anywhere}
+.sec select,.sec input,.sec textarea{max-width:100%}
+.checklist li>*{min-width:0;overflow-wrap:anywhere}
+.sec li,.sec p{overflow-wrap:anywhere}
+.sec .card div,.sec .card label{min-width:0}.sec .card select,.sec .card input,.sec .card textarea{min-width:0;max-width:100%}
+.sec .card table{display:block;overflow-x:auto;max-width:100%}.sec div>b{overflow-wrap:anywhere}
+.m06-bar,.m07-row{flex-wrap:wrap}
+.hook,.hook .q{overflow-wrap:anywhere}.sec .card [class$="-fn"]{overflow-wrap:anywhere}
+
+</style>
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/18_Raqamli_vositalar_yordamida_kichik_sotsiologik_tadqiqot_loyih.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/2_Amaliy_mashgulotlar/18_Raqamli_vositalar_yordamida_kichik_sotsiologik_tadqiqot_loyih.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/2_Amaliy_mashgulotlar/18_Raqamli_vositalar_yordamida_kichik_sotsiologik_tadqiqot_loyih.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/18_Raqamli_vositalar_yordamida_kichik_sotsiologik_tadqiqot_loyih.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/18_Raqamli_vositalar_yordamida_kichik_sotsiologik_tadqiqot_loyih.html">
+</head>
+<body data-prog="rat">
+<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "amaliy", "num": 18, "prog": "rat", "title": "Developing a small sociological research project using digital tools. Defining the problem, aim, tasks and data collection method of a small sociological study. Organizing the process of collecting, storing, processing and visualizing data with digital tools. Summarizing the results and presenting them as a short electronic report or presentation", "lead": "The final class! Everything you learned in 17 classes — search, Google Forms, Excel, statistics, visualization, the cloud, ethics, artificial intelligence — comes together today in one <b>small sociological research project</b>. Starting from the problem, through data collection, cleaning, analysis and visualization, you will finish with a 1-page electronic report and a short presentation.", "duration": "2 academic hours (80 minutes)", "goals": ["you can formulate the problem, aim, tasks, object and subject of a small sociological study as a logically connected set", "you can choose and justify a data collection method (online survey, interview, content analysis, observation) and a sample that fit the research question", "you can set up a chain of digital tools (Forms → Sheets → Drive → analysis → chart) and store data safely", "you can clean raw data (duplicates, blanks, incorrect and test responses) and run a frequency analysis", "you can turn the results into a short electronic report or presentation with conclusion-style headings, limitations and recommendations"], "plan": ["Developing a small sociological research project using digital tools", "Defining the problem, aim, tasks and data collection method of a small sociological study", "Organizing the process of collecting, storing, processing and visualizing data with digital tools", "Summarizing the results and presenting them as a short electronic report or presentation"], "file": "18_Raqamli_vositalar_yordamida_kichik_sotsiologik_tadqiqot_loyih.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">◎</span><span>Digital Information Technologies</span></a>
+  <span class="crumb">/ Practical class / Practical class 18</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme" title="Dark / light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Contents">
+  <div class="toc-title">Contents</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">Mastery: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Practical class · Digital literacy</span>
+  <h1 class="uzun">Developing a small sociological research project using digital tools. Defining the problem, aim, tasks and data collection method of a small sociological study. Organizing the process of collecting, storing, processing and visualizing data with digital tools. Summarizing the results and presenting them as a short electronic report or presentation</h1>
+  <p class="lead">The final class! Everything you learned in 17 classes — search, Google Forms, Excel, statistics, visualization, the cloud, ethics, artificial intelligence — comes together today in one <b>small sociological research project</b>. Starting from the problem, through data collection, cleaning, analysis and visualization, you will finish with a 1-page electronic report and a short presentation.</p>
+  <div class="meta">
+    <span class="chip">:ik-kitob: <b>Practical class 18</b></span>
+    <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
+    <span class="chip">📱 <b>Digital skills</b> · simulators</span>
+    <span class="chip">⚡ From problem to conclusion</span>
+  </div>
+  <div class="num">18</div>
+</header>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can formulate the problem, aim, tasks, object and subject of a small sociological study as a logically connected set</li><li>you can choose and justify a data collection method (online survey, interview, content analysis, observation) and a sample that fit the research question</li><li>you can set up a chain of digital tools (Forms → Sheets → Drive → analysis → chart) and store data safely</li><li>you can clean raw data (duplicates, blanks, incorrect and test responses) and run a frequency analysis</li><li>you can turn the results into a short electronic report or presentation with conclusion-style headings, limitations and recommendations</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Developing a small sociological research project using digital tools</li><li>Defining the problem, aim, tasks and data collection method of a small sociological study</li><li>Organizing the process of collecting, storing, processing and visualizing data with digital tools</li><li>Summarizing the results and presenting them as a short electronic report or presentation</li></ol></div></div><div class="pyto"><p>Project rule: <b>everything must serve one research question</b>. For every survey question, every chart and every slide, ask: “Does this help me answer my question?” If not, remove it.</p></div></section>
+<div class="hook"><b class="q">Can you do real research in one week?</b><p>Yes — if it is <b>small and specific</b>. “Youth problems” is a dissertation topic. “What do ADU first-year students spend their free time on?” is a one-week project: a 15-question Google Form, distribution in Telegram groups, 60–100 responses, cleaning in Sheets, 3 charts, a 1-page report. Professional sociologists also run a <b>pilot (trial) study</b> in exactly this way before a big one.</p></div>
+
+<section class="sec" data-toc="Key terms" data-sub="Glossary">
+  <h2>Key terms</h2>
+  <div class="w-flip" data-title="8 terms"><script type="application/json">
+  [
+   {"t":"Tadqiqot muammosi","d":"A contradiction or knowledge gap observed in society that is not yet sufficiently studied and needs to be resolved."},
+   {"t":"Maqsad","d":"What is to be achieved by the end of the research — one sentence, with a verb such as “identify”, “assess” or “study”."},
+   {"t":"Vazifalar","d":"3–5 concrete steps that lead to the aim: “to identify…”, “to compare…”, “to develop a recommendation on…”."},
+   {"t":"Object and subject","d":"Ob’ekt — kim/nima o‘rganiladi (1-kurs talabalari); predmet — ularning qaysi jihati (bo‘sh vaqt tuzilmasi)."},
+   {"t":"Tanlanma (sample)","d":"The group of respondents taken from the general population for the study. Its size (n) and selection method set the limit for generalizing the results."},
+   {"t":"Pilot tadqiqot","d":"Trying out the questionnaire and the process on a small group (5–10 people) before the main study."},
+   {"t":"Data cleaning","d":"Finding and removing or correcting duplicate, blank, logically incorrect and test responses."},
+   {"t":"Annotatsiya (abstract)","d":"A short 80–150-word summary of the report: aim, method and n, main result, conclusion."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
+  <p>The project brings together all parts of the course. The table below is your “map”: which class to look back at for each stage.</p>
+  <div class="table-wrap"><div class="cap">Table 18.1. Project stages and course classes</div>
+  <table><thead><tr><th>Stage</th><th>Digital tool</th><th>Which classes</th></tr></thead><tbody>
+    <tr><td>Finding a topic and literature</td><td>Google, Google Scholar, ZiyoNET, electronic libraries</td><td>Practical 1, Lecture 17 (source reliability)</td></tr>
+    <tr><td>Designing and collecting the survey</td><td>Google Forms, Telegram</td><td>Lecture 2, Practicals 2–3</td></tr>
+    <tr><td>Storage and collaboration</td><td>Google Drive, Google Sheets</td><td>Lecture 13, Practical 14</td></tr>
+    <tr><td>Cleaning and calculation</td><td>Excel / Sheets, Python</td><td>Lectures 6–8, Practicals 5–9</td></tr>
+    <tr><td>Visualization</td><td>Excel, Looker Studio, Canva</td><td>Lectures 10–11, Practicals 10–12, 16</td></tr>
+    <tr><td>Ethics and privacy</td><td>Consent text, anonymization</td><td>Lectures 15–16</td></tr>
+    <tr><td>AI help (optional)</td><td>Chatbots — carefully and openly</td><td>Lecture 18, Practical 17</td></tr>
+    <tr><td>Report and presentation</td><td>Word / Docs, PowerPoint / Slides</td><td>Lectures 4–5, Practical 4, Practical 16</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Warm-up: 4 statements"><script type="application/json">
+  [{"s":"“Youth problems” is a good topic for a one-week student project.","a":false,"e":"Far too broad: define a specific group, place and aspect."},
+   {"s":"A pilot study helps you find unclear questions in the questionnaire in advance.","a":true,"e":"Testing on 5–10 people and fixing the questions is standard practice."},
+   {"s":"The results of a survey shared in Telegram groups can be generalized to all young people in Uzbekistan.","a":false,"e":"Bu — qulaylik bo‘yicha tanlanma; xulosalar faqat shu guruh uchun, cheklov sifatida yoziladi."},
+   {"s":"Respondents’ consent is obtained on the first page of the questionnaire.","a":true,"e":"Xabardor rozilik — 16-ma’ruza; javob berishdan oldin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Project and work procedure" data-sub="Topic 18.1">
+  <h2>Developing a small sociological research project using digital tools</h2>
+  <p class="lead-p">Today’s class is the project’s “road map”. You will do it in a team of 2–3 people: one project, a shared Drive folder, clearly assigned roles.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">🎯 Aim of the work</h4><p>Plan a small sociological study with digital tools, organize the process of collecting, storing, processing and visualizing data, and present the results as a short electronic report or presentation.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">🧰 Tools</h4><ul><li>Google Forms (or Microsoft Forms) — the questionnaire</li><li>Google Sheets / Excel — data and calculations</li><li>Google Drive — storage and teamwork</li><li>Looker Studio, Canva — visualization</li><li>Google Docs / Word, Slides / PowerPoint — report and presentation</li><li>Telegram — sharing the questionnaire (with consent)</li></ul></div>
+  </div>
+  <div class="table-wrap"><div class="cap">Table 18.2. One-week project plan</div>
+  <table><thead><tr><th>Day</th><th>Task</th><th>Result (artifact)</th></tr></thead><tbody>
+    <tr><td>1</td><td>Problem, aim, tasks, method, sample</td><td>Project card (1 page)</td></tr>
+    <tr><td>2</td><td>Anketa (10–15 savol) + rozilik matni; pilot 5–10 kishida</td><td>Forms link, corrected questions</td></tr>
+    <tr><td>3–4</td><td>Ma’lumot yig‘ish; Drive papkalarini tartiblash</td><td>Raw responses in Sheets (60+)</td></tr>
+    <tr><td>5</td><td>Cleaning, frequency tables and cross-tabulations</td><td>A “clean” sheet, tables</td></tr>
+    <tr><td>6</td><td>3–4 charts, dashboard</td><td>Charts, conclusion-style headings</td></tr>
+    <tr><td>7</td><td>Report and presentation</td><td>1–2-page report, 5 slides</td></tr>
+  </tbody></table></div>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">🧭</div><h4>Project leader</h4><p>Plan, deadlines, project card, final report.</p></div>
+    <div class="feature"><div class="ic">📋</div><h4>Data manager</h4><p>Questionnaire, collection, Drive organization, cleaning, privacy.</p></div>
+    <div class="feature"><div class="ic">📊</div><h4>Analyst-designer</h4><p>Tables, charts, dashboard, presentation.</p></div>
+  </div>
+  <h3>Report format</h3>
+  <ul class="checklist">
+    <li data-pts="1">Project card: problem, aim, 3–5 tasks, object/subject, method, sample</li>
+    <li data-pts="1">Questionnaire link and consent text (list of questions in an appendix)</li>
+    <li data-pts="1">Drive folder structure and a “clean” data sheet (with the cleaning steps written down)</li>
+    <li data-pts="1">At least 3 charts with conclusion-style headings and 1 table</li>
+    <li data-pts="1">A 1–2-page report (abstract, results, conclusion, limitations) or a 5-slide presentation</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Problem, aim, method" data-sub="Topic 18.2">
+  <h2>Defining the problem, aim, tasks and data collection method of a small sociological study</h2>
+  <p class="lead-p">The research program is the “foundation of the house”. If the problem is vague, the questionnaire, the charts and the conclusion will all be vague too. Spend the most time on exactly this stage.</p>
+  <div class="table-wrap"><div class="cap">Table 18.3. Elements of a research program (example)</div>
+  <table><thead><tr><th>Element</th><th>Poor</th><th>Good</th></tr></thead><tbody>
+    <tr><td>Topic</td><td>Young people and the internet</td><td>Free time and social networks among ADU first-year students</td></tr>
+    <tr><td>Problem</td><td>Young people play on their phones a lot</td><td>Students’ free time is increasingly spent on social networks, but it is unknown which activities this time is being “taken” from</td></tr>
+    <tr><td>Aim</td><td>To study the internet</td><td>To determine the place of social networks in the free-time structure of first-year students</td></tr>
+    <tr><td>Vazifalar</td><td>Do a survey</td><td>1) kunlik tarmoq vaqtini aniqlash; 2) asosiy platformalarni aniqlash; 3) tarmoq vaqti va kitob o‘qish/sport o‘rtasidagi bog‘liqlikni solishtirish; 4) tavsiyalar ishlab chiqish</td></tr>
+    <tr><td>Object / subject</td><td>Everyone</td><td>Ob’ekt: ADU 1-kurs talabalari; predmet: bo‘sh vaqt tuzilmasi va tarmoq faolligi</td></tr>
+    <tr><td>Method and sample</td><td>Ask friends</td><td>Onlayn anketa (Google Forms, 14 savol), fakultet Telegram guruhlari orqali; maqsad n ≥ 80; qulaylik tanlanmasi — cheklov sifatida qayd etiladi</td></tr>
+  </tbody></table></div>
+
+  <div class="table-wrap"><div class="cap">Table 18.4. Choosing a data collection method</div>
+  <table><thead><tr><th>Usul</th><th>When</th><th>Digital tool</th><th>Watch out for</th></tr></thead><tbody>
+    <tr><td>Online survey (quantitative)</td><td>“How many?”, “how much?”, “what percentage?” questions</td><td>Google/Microsoft Forms</td><td>Sample bias, bots and duplicate responses</td></tr>
+    <tr><td>In-depth interview (qualitative)</td><td>“Why?”, “how does it feel?”</td><td>Voice recorder, Zoom/Meet, transcription</td><td>Consent for audio recording, anonymization</td></tr>
+    <tr><td>Content analysis</td><td>The content of posts, comments, announcements, news</td><td>Social networks, Sheets, codebook</td><td>Even public data has ethical limits (Lecture 16)</td></tr>
+    <tr><td>Observation</td><td>Directly watching behavior (library, bus stop)</td><td>Observation sheet (Forms or Sheets)</td><td>Observer effect, respect for privacy</td></tr>
+  </tbody></table></div>
+
+  <h3>Sample task: the project card</h3>
+  <ol class="steps">
+    <li><div class="st-title">Start from observation</div><p>“The library has empty seats, but dormitory residents don’t go to the library” — a contradiction → a problem.</p></li>
+    <li><div class="st-title">Narrow the question</div><p>Who? (1st–2nd-year students living in the dormitory) Where? (ADU) What? (library use and barriers).</p></li>
+    <li><div class="st-title">Write the aim in one sentence</div><p>“To determine the level of university library use among students living in the dormitory, and the barriers to it.”</p></li>
+    <li><div class="st-title">3–5 tasks</div><p>Each with a verb and measurable: “determine the number of weekly visits”, “assess the barriers (time, distance, Wi-Fi)”…</p></li>
+    <li><div class="st-title">Method and sample</div><p>«Qancha?» → so‘rovnoma; «nima uchun?» → 5 ta qisqa intervyu. Aralash usul (mixed methods).</p></li>
+    <li><div class="st-title">Ethics</div><p>Consent text, anonymity, data retention period.</p></li>
+  </ol>
+
+  <h3>Project builder</h3>
+  <p><b>Task 1:</b> Assemble your own project card. The builder checks that the elements fit together and produces the finished card (you can copy it into your report). <span class="xp">+30 XP</span></p>
+  <div class="card" id="a18-lk">
+    <style>
+      #a18-lk .a18-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      @media (max-width:760px){#a18-lk .a18-g{grid-template-columns:1fr}}
+      #a18-lk label{display:block;font-weight:700;font-size:.9rem;margin:8px 0 3px}
+      #a18-lk input[type=text],#a18-lk textarea,#a18-lk select,#a18-lk input[type=number]{width:100%;box-sizing:border-box;padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.92rem}
+      #a18-lk textarea{min-height:64px;resize:vertical}
+      #a18-lk .a18-ck{display:flex;gap:8px;align-items:center;font-weight:400;font-size:.9rem;margin:6px 0}
+      #a18-lk .a18-ck input{accent-color:var(--accent)}
+      #a18-lk ul.a18-fb{padding-left:18px;margin:6px 0;font-size:.88rem}
+      #a18-lk ul.a18-fb li.ok{color:var(--ok)}
+      #a18-lk ul.a18-fb li.no{color:var(--bad)}
+      #a18-lk .a18-card{margin-top:10px;padding:12px 14px;border-radius:14px;border:2px solid var(--accent);background:rgba(var(--accent-rgb),.06);font-size:.92rem;display:none;white-space:pre-wrap}
+      #a18-lk .a18-sc{font:800 1.3rem var(--f-mono);color:var(--accent)}
+    </style>
+    <h4 style="margin-top:0">🧱 Project builder</h4>
+    <button class="btn sm a18-ex" type="button">📄 Fill in with an example</button>
+    <div class="a18-g">
+      <div>
+        <label for="a18-mv">Topic</label><input type="text" id="a18-mv" placeholder="Who? Where? What?">
+        <label for="a18-mu">Problem (a contradiction or knowledge gap)</label><textarea id="a18-mu" placeholder="…, but … is unknown"></textarea>
+        <label for="a18-mq">Aim (one sentence, with a verb)</label><input type="text" id="a18-mq" placeholder="To determine …">
+        <label for="a18-vz">Tasks (each on a new line)</label><textarea id="a18-vz" placeholder="1) to determine …&#10;2) to compare …&#10;3) to develop a recommendation on …"></textarea>
+      </div>
+      <div>
+        <label for="a18-us">Data collection method</label>
+        <select id="a18-us"><option value="">— choose —</option><option value="sor">Onlayn so‘rovnoma</option><option value="int">Chuqur intervyu</option><option value="kon">Content analysis</option><option value="kuz">Observation</option><option value="ara">Mixed (survey + interview)</option></select>
+        <label for="a18-n">Planned size (n)</label><input type="number" id="a18-n" min="0" placeholder="e.g., 80">
+        <label for="a18-tn">Sampling method</label>
+        <select id="a18-tn"><option value="">— choose —</option><option value="qul">Convenience (through Telegram groups)</option><option value="kv">Quota (equal by year of study)</option><option value="tas">Random (from a list)</option><option value="qor">Snowball (through acquaintances)</option></select>
+        <label>Ethics and storage</label>
+        <label class="a18-ck"><input type="checkbox" class="a18-e1"> There is an informed consent text</label>
+        <label class="a18-ck"><input type="checkbox" class="a18-e2"> Anonymity (name and phone are not asked)</label>
+        <label class="a18-ck"><input type="checkbox" class="a18-e3"> Data is in a private Drive folder, open only to the team</label>
+        <div style="margin-top:10px"><b>Fit score:</b> <span class="a18-sc">0</span> / 100</div>
+        <ul class="a18-fb"></ul>
+      </div>
+    </div>
+    <button class="btn sm primary a18-mk" type="button">🪪 Create the project card</button>
+    <div class="a18-card"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a18-lk'); if(!w) return;
+    function $(s){return w.querySelector(s);}
+    var E={mv:$('#a18-mv'),mu:$('#a18-mu'),mq:$('#a18-mq'),vz:$('#a18-vz'),us:$('#a18-us'),n:$('#a18-n'),tn:$('#a18-tn'),e1:$('.a18-e1'),e2:$('.a18-e2'),e3:$('.a18-e3')};
+    var fb=$('.a18-fb'), sc=$('.a18-sc'), card=$('.a18-card'), US={sor:'Onlayn so‘rovnoma',int:'Chuqur intervyu',kon:'Kontent-tahlil',kuz:'Kuzatuv',ara:'Mixed (survey + interview)'}, TN={qul:'Qulaylik tanlanmasi',kv:'Kvota tanlanmasi',tas:'Tasodifiy tanlanma',qor:'Snowball sample'};
+    var FEL=/(aniqla|o‘rgan|organ|bahola|solishtir|tahlil|ishlab chiq|tavsifla|o‘lcha|olcha)/i;
+    function vaz(){return E.vz.value.split(/\n/).map(function(x){return x.trim();}).filter(function(x){return x.length>5;});}
+    function tekshir(){
+      var r=[],s=0,mv=E.mv.value.trim(),mu=E.mu.value.trim(),mq=E.mq.value.trim(),v=vaz(),us=E.us.value,n=parseInt(E.n.value,10)||0,tn=E.tn.value;
+      function q(ok,p,t){if(ok)s+=p;r.push('<li class="'+(ok?'ok':'no')+'">'+(ok?'✓ ':'✗ ')+t+'</li>');}
+      q(mv.split(/\s+/).length>=5,10,'The topic is specific (who, where, what — at least 5 words)');
+      q(mu.length>=40,10,'The problem is written (a contradiction or gap, at least one sentence)');
+      q(mq.length>=15&&FEL.test(mq),15,'The aim contains a result verb (determine, assess, study…)');
+      q(v.length>=3&&v.length<=5,15,'3–5 ta vazifa');
+      q(v.length>0&&v.every(function(x){return FEL.test(x);}),10,'Every task has a verb');
+      q(!!us,10,'Usul tanlangan');
+      var nok=!us?false:(us==='sor'||us==='ara')?n>=30:(us==='int')?(n>=5&&n<=30):(us==='kon')?n>=50:n>=10;
+      q(nok,15,'The size fits the method ('+(us==='int'?'intervyu: 5–30':us==='kon'?'kontent: 50+ birlik':us==='kuz'?'kuzatuv: 10+':'so‘rovnoma: 30+')+')');
+      q(!!tn,5,'The sampling method is stated');
+      q(E.e1.checked&&E.e2.checked&&E.e3.checked,10,'Ethics: consent, anonymity, safe storage');
+      if(tn==='qul'||tn==='qor') r.push('<li class="no">ℹ Qulaylik/qor ko‘chkisi tanlanmasi — xulosalar faqat shu guruh uchun; buni «Cheklovlar»da yozing.</li>');
+      sc.textContent=s; fb.innerHTML=r.join(''); return s;
+    }
+    Object.keys(E).forEach(function(k){E[k].addEventListener('input',tekshir);E[k].addEventListener('change',tekshir);});
+    $('.a18-ex').addEventListener('click',function(){E.mv.value='Free time and social networks among ADU first-year students';E.mu.value='Students’ free time is increasingly spent on social networks, but it is unknown which activities (books, sports, socializing) this time is being “taken” from.';E.mq.value='To determine the place of social networks in the free-time structure of first-year students';E.vz.value='1) kunlik tarmoq vaqtini aniqlash\n2) asosiy platformalarni aniqlash\n3) tarmoq vaqti va kitob o‘qishni solishtirish\n4) tavsiyalar ishlab chiqish';E.us.value='sor';E.n.value='80';E.tn.value='qul';E.e1.checked=E.e2.checked=E.e3.checked=true;tekshir();});
+    $('.a18-mk').addEventListener('click',function(){var s=tekshir();card.style.display='block';
+      if(s<80){card.textContent='The card is not ready yet (score: '+s+'). Fix the red items — you need a score above 80.';return;}
+      card.textContent='🪪 LOYIHA KARTASI\n\nMavzu: '+E.mv.value.trim()+'\nMuammo: '+E.mu.value.trim()+'\nMaqsad: '+E.mq.value.trim()+'\nVazifalar:\n'+vaz().map(function(x){return '  • '+x.replace(/^\d+[).]\s*/,'');}).join('\n')+'\nUsul: '+US[E.us.value]+'; n = '+E.n.value+'; '+TN[E.tn.value]+'\nEtika: xabardor rozilik, anonimlik, yopiq Drive papkasi'+((E.tn.value==='qul'||E.tn.value==='qor')?'\nCheklov: tanlanma reprezentativ emas — xulosalar faqat ishtirokchilar guruhi uchun.':'')+'\n\n✅ Moslik bahosi: '+s+'/100';});
+    tekshir();
+  })();
+  </script>
+
+  <div class="w-quiz" data-title="Task 2. Aim and tasks"><script type="application/json">
+  [{"q":"Which aim is written best?","o":["To determine the level of satisfaction with public transport among students in Andijan","To study and improve transport and solve all problems","Avtobuslar haqida","To prove that students do not like transport"],"a":0,"e":"Aniq ob’ekt, joy va o‘lchanadigan natija; «isbotlash» — xulosani oldindan belgilash."},
+   {"q":"Which of these is a method rather than a task?","o":["Conducting a questionnaire through Google Forms","Determining waiting time","Comparing satisfaction across years of study","Developing recommendations"],"a":0,"e":"Anketa — vosita/usul; vazifa esa nima aniqlanishini aytadi."},
+   {"q":"Which method best fits the question “Why don’t students go to the library?”","o":["In-depth interview (or a mixed method)","Faqat kuzatuv","Library statistics only","Kontent-tahlil"],"a":0,"e":"«Nima uchun» — sabab va ma’no; sifat usuli kerak."},
+   {"q":"Which answer separates object and subject correctly?","o":["Ob’ekt — TTJ’da yashovchi talabalar; predmet — kutubxonadan foydalanish to‘siqlari","Ob’ekt — kutubxona; predmet — talabalar","Ob’ekt — Google Forms; predmet — anketa","The object and the subject are the same"],"a":0,"e":"Ob’ekt — kim; predmet — uning o‘rganiladigan jihati."}]
+  </script></div>
+
+  <div class="w-match" data-title="Task 3. Research question ↔ method"><script type="application/json">
+  [["What percentage of students work part-time?","Onlayn so‘rovnoma"],["What difficulties do mahalla activists face when working with young people?","Chuqur intervyu"],["What topics do comments about transport in city Telegram channels cover?","Kontent-tahlil"],["How do students spend their time in the library reading room?","Kuzatuv"],["What is the level of reading, and what are the reasons for not reading?","Aralash usul"]]
+  </script></div>
+
+  <div class="w-trials" data-title="Predict: how does a design flaw affect the result?"><script type="application/json">
+  [{"t":"Sharing only on Instagram","task":"<p>The questionnaire “Which social network do students use most?” was shared only on an Instagram page.</p>","predict":{"q":"What will happen as a result?","o":["The Instagram share will come out higher than in reality","The result will be accurate","The Telegram share will increase","There will be no effect"],"a":0},"result":"The Instagram share is “inflated”.","why":"The distribution channel biases the sample (Lecture 17: sample bias).","more":"Share through several channels and note the limitation."},
+   {"t":"Yo‘naltiruvchi savol","task":"<p>Question: <i>“Do you agree that social networks harm your studies?”</i></p>","predict":{"q":"Qanday xato?","o":["It is a leading question — the word “harm” fixes the answer in advance","The question is too short","Savol ochiq","Xato yo‘q"],"a":0},"result":"Yo‘naltiruvchi savol.","why":"The respondent tends toward the “expected” answer.","more":"A neutral version: “How do social networks affect your studies? (positively / no effect / negatively)”."},
+   {"t":"Pilotsiz anketa","task":"<p>The questionnaire has the question “How much time per day?”, but the options are: “1–2 hours”, “2–4 hours”, “4+ hours”.</p>","predict":{"q":"What would a pilot have shown?","o":["The options overlap (2 hours appears twice) and there is no “less than 1 hour”","Hammasi to‘g‘ri","Savol ortiqcha","There are too many options"],"a":0},"result":"Overlapping and incomplete options.","why":"Options must be mutually exclusive and cover all cases.","more":"“Less than 1 hour”, “1–2”, “3–4”, “5 or more”."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Collection, storage, analysis" data-sub="Topic 18.3">
+  <h2>Organizing the process of collecting, storing, processing and visualizing data with digital tools</h2>
+  <p class="lead-p">Data is the lifeblood of the project. It must be clean, stored safely and “flow” from one place to another without loss. This is called a <b>data pipeline</b>.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 660 150" role="img" aria-label="Data pipeline: Forms, Sheets, cleaning, analysis, chart, report">
+      <g font-family="Nunito, sans-serif" font-size="13" text-anchor="middle">
+        <rect x="8" y="40" width="92" height="60" rx="12" fill="rgba(124,185,232,.2)" stroke="#7CB9E8"/><text x="54" y="66" font-weight="700" fill="#2563EB">Forms</text><text x="54" y="84" fill="#64748B" font-size="11">yig‘ish</text>
+        <rect x="118" y="40" width="92" height="60" rx="12" fill="rgba(52,211,153,.18)" stroke="#34D399"/><text x="164" y="66" font-weight="700" fill="#059669">Sheets</text><text x="164" y="84" fill="#64748B" font-size="11">raw sheet</text>
+        <rect x="228" y="40" width="92" height="60" rx="12" fill="rgba(251,191,36,.18)" stroke="#F59E0B"/><text x="274" y="66" font-weight="700" fill="#B45309">Cleaning</text><text x="274" y="84" fill="#64748B" font-size="11">clean sheet</text>
+        <rect x="338" y="40" width="92" height="60" rx="12" fill="rgba(167,139,250,.18)" stroke="#A78BFA"/><text x="384" y="66" font-weight="700" fill="#7C3AED">Analysis</text><text x="384" y="84" fill="#64748B" font-size="11">jadvallar</text>
+        <rect x="448" y="40" width="92" height="60" rx="12" fill="rgba(251,113,133,.16)" stroke="#FB7185"/><text x="494" y="66" font-weight="700" fill="#E11D48">Chart</text><text x="494" y="84" fill="#64748B" font-size="11">dashboard</text>
+        <rect x="558" y="40" width="92" height="60" rx="12" fill="rgba(100,116,139,.16)" stroke="#64748B"/><text x="604" y="66" font-weight="700" fill="#334155">Report</text><text x="604" y="84" fill="#64748B" font-size="11">Docs/Slides</text>
+        <g stroke="#94A3B8" stroke-width="2"><line x1="100" y1="70" x2="116" y2="70"/><line x1="210" y1="70" x2="226" y2="70"/><line x1="320" y1="70" x2="336" y2="70"/><line x1="430" y1="70" x2="446" y2="70"/><line x1="540" y1="70" x2="556" y2="70"/></g>
+        <text x="330" y="130" fill="#64748B" font-size="12">Everything in one private Google Drive folder · the raw sheet is never modified</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 18.1.</b> The data pipeline of a small study</figcaption>
+  </figure>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">📁 Drive folder structure</h4><pre class="code">Project_Dormitory_2026/
+├── 01_Plan/        project card, questionnaire text
+├── 02_Raw/         Forms responses (read only!)
+├── 03_Clean/       cleaned sheet + cleaning log
+├── 04_Analysis/    tables, charts
+└── 05_Report/     report, presentation</pre></div>
+    <div class="card"><h4 style="margin-top:0">🔐 Safe storage rules</h4><ul><li>The folder is open only to team members (not “anyone with the link”)</li><li>Keep the raw data separate and work with a copy of it</li><li>File name: <code>2026-11-28_clean_v2</code> — date and version</li><li>Shaxsiy ma’lumot so‘ralmaydi; so‘ralgan bo‘lsa — alohida faylda, tahlildan oldin olib tashlanadi</li><li>When the project ends, the raw data is deleted by the agreed date</li></ul></div>
+  </div>
+
+  <div class="w-order" data-title="Task 4. Put the data pipeline in order" data-desc="Put the data-handling stages of a small study in the correct order."><script type="application/json">
+  ["Create the questionnaire in Forms with a consent page and run a pilot with 5–10 people","Share the questionnaire in Telegram groups and connect the responses to Sheets","Lock the raw sheet in the “02_Raw” folder and copy it to “03_Clean”","Remove duplicate, blank, incorrect and test responses and write the cleaning log","Calculate frequency tables and cross-tabulations","Prepare charts with conclusion-style headings and a dashboard"]
+  </script></div>
+
+  <h3>Mini research simulator</h3>
+  <p><b>Task 5:</b> Below are 30 raw responses from “Google Forms” (question: <i>“What do you mainly spend your free time on?”</i>). Problems are hidden in them. Switch the cleaning rules on one by one and watch how the table and the result change. <span class="xp">+30 XP</span></p>
+  <div class="card" id="a18-ms">
+    <style>
+      #a18-ms .a18-g2{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+      @media (max-width:760px){#a18-ms .a18-g2{grid-template-columns:1fr}}
+      #a18-ms .a18-tw{max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+      #a18-ms table{width:100%;border-collapse:collapse;font-size:.8rem}
+      #a18-ms td,#a18-ms th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;white-space:nowrap}
+      #a18-ms th{position:sticky;top:0;background:var(--surface-2);backdrop-filter:blur(6px)}
+      #a18-ms tr.off td{text-decoration:line-through;color:var(--muted);background:rgba(251,113,133,.08)}
+      #a18-ms label{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border:1px solid var(--line);border-radius:10px;margin:5px 0;font-size:.88rem;cursor:pointer;background:var(--surface)}
+      #a18-ms label.on{border-color:var(--ok);background:rgba(52,211,153,.1)}
+      #a18-ms input{accent-color:var(--ok);margin-top:3px}
+      #a18-ms .a18-kp{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+      #a18-ms .a18-kp div{flex:1;min-width:90px;text-align:center;padding:8px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+      #a18-ms .a18-kp b{display:block;font:800 1.4rem var(--f-mono);color:var(--accent)}
+      #a18-ms svg{width:100%;height:auto}
+      #a18-ms svg text{fill:var(--text);font-family:var(--f-body)}
+      #a18-ms .a18-msg{font-weight:700;margin-top:6px}
+    </style>
+    <div class="a18-g2">
+      <div class="a18-tw"><table><thead><tr><th>#</th><th>Timestamp</th><th>ID</th><th>Year</th><th>Answer</th></tr></thead><tbody class="a18-tb"></tbody></table></div>
+      <div>
+        <b>Cleaning rules</b>
+        <label><input type="checkbox" data-r="dup"> Duplicate responses from the same ID (keep only the first)</label>
+        <label><input type="checkbox" data-r="bo"> The answer to the main question is blank</label>
+        <label><input type="checkbox" data-r="kurs"> Year is not between 1 and 4 (for example, 7 or 0)</label>
+        <label><input type="checkbox" data-r="test"> Test responses (“test”, “asdf”, the TEST ID from the pilot)</label>
+        <div class="a18-kp"><div><b class="a18-n0">30</b>raw</div><div><b class="a18-n1">30</b>clean</div><div><b class="a18-n2">0</b>removed</div></div>
+        <div class="a18-ch"></div>
+        <div class="a18-msg"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a18-ms'); if(!w) return;
+    var R=[
+      ['09:02','T01','1','Ijtimoiy tarmoqlar'],['09:05','R101','1','Ijtimoiy tarmoqlar'],['09:07','R102','2','Sport'],['09:11','R103','1','Kitob o‘qish'],['09:12','R104','3','Ijtimoiy tarmoqlar'],
+      ['09:15','R105','2','Meeting friends'],['09:16','R105','2','Meeting friends'],['09:20','R106','1','Ijtimoiy tarmoqlar'],['09:23','R107','4','Part-time job'],['09:25','R108','7','Sport'],
+      ['09:31','R109','2',''],['09:33','R110','1','Ijtimoiy tarmoqlar'],['09:40','R111','3','Kitob o‘qish'],['09:41','R112','2','Ijtimoiy tarmoqlar'],['09:44','R113','1','asdf'],
+      ['09:50','R114','4','Part-time job'],['09:52','R115','2','Sport'],['09:55','R116','1','Ijtimoiy tarmoqlar'],['10:01','R116','1','Ijtimoiy tarmoqlar'],['10:03','R117','3','Meeting friends'],
+      ['10:06','R118','0','Kitob o‘qish'],['10:10','R119','2','Ijtimoiy tarmoqlar'],['10:12','R120','1',''],['10:15','R121','3','Sport'],['10:18','R122','4','Ijtimoiy tarmoqlar'],
+      ['10:21','R123','2','Kitob o‘qish'],['10:25','T02','2','test'],['10:30','R124','1','Ijtimoiy tarmoqlar'],['10:32','R125','3','Ijtimoiy tarmoqlar'],['10:36','R116','1','Sport']
+    ];
+    var tb=w.querySelector('.a18-tb'), K={};
+    function holat(){
+      var seen={},out=[];
+      R.forEach(function(r,i){var sabab='';
+        if(K.test&&(/^T\d/.test(r[1])||/^(test|asdf)$/i.test(r[3]))) sabab='sinov';
+        else if(K.bo&&!r[3]) sabab='bo‘sh';
+        else if(K.kurs&&!(+r[2]>=1&&+r[2]<=4)) sabab='kurs';
+        else if(K.dup&&seen[r[1]]) sabab='takror';
+        if(!sabab) seen[r[1]]=1;
+        out.push(sabab);
+      });
+      return out;
+    }
+    function chiz(){
+      var h=holat(), toza=[];
+      tb.innerHTML=R.map(function(r,i){if(!h[i]) toza.push(r); return '<tr class="'+(h[i]?'off':'')+'" title="'+(h[i]||'')+'"><td>'+(i+1)+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+(r[3]||'<i>(bo‘sh)</i>')+'</td></tr>';}).join('');
+      w.querySelector('.a18-n1').textContent=toza.length; w.querySelector('.a18-n2').textContent=R.length-toza.length;
+      var c={}; toza.forEach(function(r){var k=r[3]||'(bo‘sh)'; c[k]=(c[k]||0)+1;});
+      var a=Object.keys(c).map(function(k){return [k,c[k]];}).sort(function(x,y){return y[1]-x[1]||(x[0]<y[0]?-1:1);}), mx=a.length?a[0][1]:1, s='';
+      a.forEach(function(p,i){var bw=Math.round(p[1]/mx*150);s+='<text x="0" y="'+(16+i*22)+'" font-size="11">'+p[0]+'</text><rect x="130" y="'+(5+i*22)+'" width="'+bw+'" height="14" rx="4" fill="'+(i===0?'var(--accent)':'#94A3B8')+'"/><text x="'+(134+bw)+'" y="'+(16+i*22)+'" font-size="11">'+p[1]+' ('+(p[1]/toza.length*100).toFixed(1)+'%)</text>';});
+      w.querySelector('.a18-ch').innerHTML='<svg viewBox="0 0 330 '+(10+a.length*22)+'">'+s+'</svg>';
+      var n=Object.keys(K).filter(function(k){return K[k];}).length, top=a[0];
+      w.querySelector('.a18-msg').textContent=n===4?'🏆 Toza! n = '+toza.length+'. Xulosali sarlavha: «'+top[0]+' — the most common answer ('+(top[1]/toza.length*100).toFixed(1)+'%)». Tozalash jurnalida '+(R.length-toza.length)+' records were removed, and the reasons.':'Yoqilgan qoidalar: '+n+'/4. Jadvaldagi muammoli qatorlarni toping: takror ID, bo‘sh javob, kurs 0 va 7, test yozuvlari.';
+    }
+    w.querySelectorAll('input').forEach(function(i){i.addEventListener('change',function(){K[i.dataset.r]=i.checked;i.parentNode.classList.toggle('on',i.checked);chiz();});});
+    chiz();
+  })();
+  </script>
+  <div class="callout warn"><span class="ct">Note</span><p>R116 answered three times, and the third time with a different answer (“Sport”). Which one should you keep? Set the rule in advance (for example, “the first answer”) and write it in the cleaning log. The key is not to choose the rule by looking at the result: that turns into “fitting the data”.</p></div>
+
+  <h3>Cleaning with Python</h3>
+  <div class="w-py" id="py-1" data-title="Task 6. Cleaning the age column" data-desc="1-qatorda n, keyin n qator «id;yosh». Takroriy ID (birinchisi qoladi) va noto‘g‘ri yoshlar (butun son emas yoki 16–35 oralig‘idan tashqari) chiqariladi. Chiqarish: «Qabul qilindi: k», «Chiqarildi: m», «O‘rtacha yosh: x» (1 xona). Diqqat: takrorlanish faqat qabul qilingan yozuvlar bo‘yicha tekshiriladi." data-stdin="6\nR1;18\nR2;19\nR2;19\nR3;abc\nR4;45\nR5;20">
+  <script type="text/plain" class="kod">
+n = int(input())
+qatorlar = [input().split(';') for i in range(n)]
+# shu yerdan davom ettiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"6\nR1;18\nR2;19\nR2;19\nR3;abc\nR4;45\nR5;20","out":"Qabul qilindi: 3\nChiqarildi: 3\nO‘rtacha yosh: 19.0","nom":"aralash muammolar"},{"in":"4\nA;17\nB;35\nC;16\nD;36","out":"Qabul qilindi: 3\nChiqarildi: 1\nO‘rtacha yosh: 22.7","nom":"chegaralar 16 va 35"},{"in":"5\nX;abc\nX;21\nY;20\nY;22\nZ;18","out":"Qabul qilindi: 3\nChiqarildi: 2\nO‘rtacha yosh: 19.7","nom":"noto‘g‘ri yozuvdan keyingi takror"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+qatorlar = [input().split(';') for i in range(n)]
+korilgan = set()
+yoshlar = []
+for idx, yosh in qatorlar:
+    if idx in korilgan:
+        continue
+    if not yosh.isdigit():
+        continue
+    y = int(yosh)
+    if y < 16 or y > 35:
+        continue
+    korilgan.add(idx)
+    yoshlar.append(y)
+print("Qabul qilindi:", len(yoshlar))
+print("Chiqarildi:", n - len(yoshlar))
+print(f"O‘rtacha yosh: {sum(yoshlar) / len(yoshlar):.1f}")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Report and presentation" data-sub="Topic 18.4">
+  <h2>Summarizing the results and presenting them as a short electronic report or presentation</h2>
+  <p class="lead-p">A study is not finished until the report is written. A short electronic report is 1–2 pages, but it contains all the elements of a sociological work.</p>
+  <div class="table-wrap"><div class="cap">Table 18.5. Structure of a short electronic report</div>
+  <table><thead><tr><th>Section</th><th>Length</th><th>What to write</th></tr></thead><tbody>
+    <tr><td>Title and authors</td><td>2 lines</td><td>Topic, team, group, date</td></tr>
+    <tr><td>Abstract</td><td>80–150 words</td><td>Aim, method and n, main result (with a number), conclusion</td></tr>
+    <tr><td>Introduction</td><td>1 paragraph</td><td>Problem and relevance, aim and tasks</td></tr>
+    <tr><td>Methodology</td><td>1 paragraph</td><td>Method, tool, dates, sample, cleaning rules, ethics, use of AI (if any)</td></tr>
+    <tr><td>Results</td><td>2–4 charts/tables</td><td>Conclusion-style headings, 1–2 sentences of explanation per chart</td></tr>
+    <tr><td>Conclusion and recommendations</td><td>3–5 points</td><td>Answers matching the tasks, practical suggestions</td></tr>
+    <tr><td>Limitations</td><td>2–3 sentences</td><td>Sample, online method, self-reporting</td></tr>
+    <tr><td>Appendix</td><td>—</td><td>Questionnaire, full tables, cleaning log</td></tr>
+  </tbody></table></div>
+
+  <div class="w-order" data-title="Task 7. Order of a 5-slide presentation" data-desc="Put the slides for the project defense in the correct order."><script type="application/json">
+  ["Problem and question: “Why don’t dormitory students go to the library?”","Usul: onlayn so‘rovnoma (n = 84) + 5 ta intervyu, rozilik va anonimlik","Main result: “62 percent of dormitory students visit the library less than once a month”","Reasons: distance and opening hours — a chart and a quotation from the interviews","Tavsiya va cheklov: kechki soatlarda ishlaydigan o‘quv zali; tanlanma faqat bitta fakultet"]
+  </script></div>
+
+  <h3>Abstract checker</h3>
+  <p><b>Task 8:</b> Write an 80–150-word abstract for your own project (or the sample dormitory study). The checker looks for 6 required elements. <span class="xp">+25 XP</span></p>
+  <div class="card" id="a18-an">
+    <style>
+      #a18-an textarea{width:100%;box-sizing:border-box;min-height:150px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;resize:vertical}
+      #a18-an ul{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}
+      #a18-an li{padding:7px 10px;border-radius:10px;border:1px solid var(--line);font-size:.88rem}
+      #a18-an li.ok{border-color:var(--ok);background:rgba(52,211,153,.1)}
+      #a18-an .a18-wc{font:700 .9rem var(--f-mono)}
+      #a18-an .a18-v{font-weight:700;margin-top:6px}
+    </style>
+    <h4 style="margin-top:0">📝 Abstract checker <span class="a18-wc"></span></h4>
+    <textarea aria-label="Abstract text" placeholder="Tadqiqotning maqsadi — … aniqlash. … 2026-yil noyabr oyida Google Forms orqali onlayn so‘rovnoma o‘tkazildi (n = …). Natijalar shuni ko‘rsatdiki, …% … . Xulosa qilib aytganda, … . Tadqiqotning cheklovi — …"></textarea>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn sm a18-nm" type="button">📄 View the sample</button></div>
+    <ul></ul>
+    <div class="a18-v"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a18-an'); if(!w) return;
+    var ta=w.querySelector('textarea'), ul=w.querySelector('ul'), wc=w.querySelector('.a18-wc'), v=w.querySelector('.a18-v');
+    var C=[
+      ['Maqsad',/maqsad/i],
+      ['Method (survey, interview…)',/(so‘rovnoma|sorovnoma|so'rovnoma|intervyu|kontent|kuzatuv|anketa)/i],
+      ['Tanlanma hajmi (n = …)',/(n\s*=\s*\d+|\d+\s*(nafar|ta respondent|kishi|talaba))/i],
+      ['Result with a number (%)',/\d+([.,]\d+)?\s*(%|foiz)/i],
+      ['Summary',/(xulosa|demak|shunday qilib|natijada)/i],
+      ['Cheklov',/(cheklov|faqat bitta|umumlashtirib bo‘lmaydi|umumlashtirib bolmaydi|reprezentativ)/i]
+    ];
+    var NM='Tadqiqotning maqsadi — TTJ’da yashovchi 1–2-kurs talabalarining universitet kutubxonasidan foydalanish darajasi va to‘siqlarini aniqlash. 2026-yil noyabr oyida Google Forms orqali onlayn so‘rovnoma o‘tkazildi (n = 84) va 5 nafar talaba bilan qisqa intervyu olindi. Natijalar shuni ko‘rsatdiki, respondentlarning 62 foizi kutubxonaga oyiga bir martadan kam boradi; asosiy to‘siqlar — masofa (41%) va kutubxonaning ish vaqti (35%). Intervyularda kechki soatlarda o‘qish uchun joy yetishmasligi ta’kidlandi. Xulosa qilib aytganda, kutubxonaning ish vaqtini kechki soatlarga uzaytirish yoki TTJ’da o‘quv zalini tashkil etish tavsiya etiladi. Tadqiqotning cheklovi — qulaylik tanlanmasi va faqat bitta fakultet qamrab olingani, shuning uchun natijalarni barcha talabalarga umumlashtirib bo‘lmaydi.';
+    function upd(){var t=ta.value,n=(t.trim().match(/\S+/g)||[]).length,ok=0;
+      ul.innerHTML=C.map(function(c){var b=c[1].test(t);if(b)ok++;return '<li class="'+(b?'ok':'')+'">'+(b?'✅ ':'⬜ ')+c[0]+'</li>';}).join('');
+      var hj=n>=80&&n<=150; wc.textContent=n+' so‘z'+(hj?' ✓':'');
+      v.textContent=t.trim()?(ok===6&&hj?'🏆 The abstract is complete: all 6 elements are present and the length is fine.':'Elementlar: '+ok+'/6'+(hj?'':' · the length must be 80–150 words')):'';}
+    ta.addEventListener('input',upd);
+    w.querySelector('.a18-nm').addEventListener('click',function(){ta.value=NM;upd();});
+    upd();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Tip for the defense</span><p>Record your 3-minute talk on your phone and listen to it yourself. If there are many “um-um-um”s or it runs over 3 minutes, shorten the text. Prepare for the panel’s questions: “How reliable is your sample?”, “Why this method?”, “Which result surprised you?”</p></div>
+</section>
+
+<section class="sec" data-toc="Common mistakes" data-sub="Warning">
+  <h2>Common mistakes</h2>
+  <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
+    <tr><td>A topic that is too broad</td><td>Nothing comes out clear in one week</td><td>Who? Where? What? — narrowing down</td></tr>
+    <tr><td>The aim and the questionnaire questions are not connected</td><td>The answers do not address the tasks</td><td>A table that “links” each question to a task</td></tr>
+    <tr><td>Pilotsiz anketa</td><td>Overlapping options, unclear questions</td><td>Testing on 5–10 people</td></tr>
+    <tr><td>Working directly on the raw data</td><td>The original answers are lost, and mistakes cannot be undone</td><td>The raw sheet is locked and you work with a copy</td></tr>
+    <tr><td>Choosing the cleaning rule by looking at the result</td><td>Fitting the data is academic misconduct</td><td>Rules set in advance, with a cleaning log</td></tr>
+    <tr><td>Limitations are not written</td><td>Over-generalization</td><td>Sample and method limitations in a separate section</td></tr>
+    <tr><td>The Drive folder is open to “anyone with the link”</td><td>Respondents’ data may be exposed</td><td>Access only for team members</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Project">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: from raw responses to conclusion — in one program</h3>
+    <p>Write a program that cleans raw responses exported from Forms, prints a frequency table and writes one conclusion sentence for the report. <span class="xp">+60 XP</span></p>
+    <p><b>Kiritish:</b> n, keyin n qator <code>id;kurs;javob</code>.<br>
+    <b>Tozalash qoidalari</b> (shu tartibda tekshiriladi): javob bo‘sh — chiqariladi; kurs 1–4 oralig‘idagi butun son emas — chiqariladi; ID oldin qabul qilingan — chiqariladi (birinchisi qoladi).<br>
+    <b>Chiqarish:</b> <code>Toza javoblar: k/n</code>; so‘ng har bir javob uchun <code>javob: c (p%)</code> — soni kamayish, teng bo‘lsa alifbo tartibida, p 1 xona; oxirida <code>Xulosa: eng ko‘p tanlangan javob — X (p%)</code>.</p>
+    <div class="w-py" id="py-2" data-title="From raw responses to conclusion" data-stdin="7\nR1;1;Sport\nR2;2;Kitob\nR2;2;Kitob\nR3;5;Sport\nR4;1;\nR5;3;Sport\nR6;4;Tarmoqlar" data-rows="16">
+    <script type="text/plain" class="kod">
+n = int(input())
+# id, kurs, javob = input().split(';')
+    </script>
+    <script type="application/json" class="testlar">[{"in":"7\nR1;1;Sport\nR2;2;Kitob\nR2;2;Kitob\nR3;5;Sport\nR4;1;\nR5;3;Sport\nR6;4;Tarmoqlar","out":"Toza javoblar: 4/7\nSport: 2 (50.0%)\nKitob: 1 (25.0%)\nTarmoqlar: 1 (25.0%)\nXulosa: eng ko‘p tanlangan javob — Sport (50.0%)","nom":"barcha muammolar"},{"in":"3\nA;1;Tarmoqlar\nB;2;Tarmoqlar\nC;3;Kitob","out":"Toza javoblar: 3/3\nTarmoqlar: 2 (66.7%)\nKitob: 1 (33.3%)\nXulosa: eng ko‘p tanlangan javob — Tarmoqlar (66.7%)","nom":"toza ma’lumot"},{"in":"5\nX;0;Sport\nX;2;Kitob\nY;x;Sport\nZ;3;Kitob\nW;4;Sport","out":"Toza javoblar: 3/5\nKitob: 2 (66.7%)\nSport: 1 (33.3%)\nXulosa: eng ko‘p tanlangan javob — Kitob (66.7%)","nom":"noto‘g‘ri kursdan keyin to‘g‘ri yozuv"},{"in":"4\nA;1;Sport\nB;2;Kitob\nC;3;Sport\nD;4;Kitob","out":"Toza javoblar: 4/4\nKitob: 2 (50.0%)\nSport: 2 (50.0%)\nXulosa: eng ko‘p tanlangan javob — Kitob (50.0%)","nom":"teng soni — alifbo"}]</script>
+    <script type="text/plain" class="yechim">
+n = int(input())
+qabul = set()
+javoblar = []
+for i in range(n):
+    idx, kurs, javob = input().split(';')
+    if javob.strip() == "":
+        continue
+    if kurs not in ("1", "2", "3", "4"):
+        continue
+    if idx in qabul:
+        continue
+    qabul.add(idx)
+    javoblar.append(javob)
+k = len(javoblar)
+print(f"Toza javoblar: {k}/{n}")
+sanoq = {}
+for j in javoblar:
+    sanoq[j] = sanoq.get(j, 0) + 1
+tartib = sorted(sanoq.items(), key=lambda x: (-x[1], x[0]))
+for j, c in tartib:
+    print(f"{j}: {c} ({c / k * 100:.1f}%)")
+eng, c = tartib[0]
+print(f"Xulosa: eng ko‘p tanlangan javob — {eng} ({c / k * 100:.1f}%)")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Reinforcement" data-sub="Exercises">
+  <h2>Reinforcement</h2>
+  <div class="w-quiz" data-title="5 questions"><script type="application/json">
+  [{"q":"Which element of a study answers the question “who is being studied?”","o":["Ob’ekt","Predmet","Maqsad","Usul"],"a":0,"e":"Ob’ekt — kim/nima; predmet — uning qaysi jihati."},
+   {"q":"How do you work with the raw data sheet?","o":["U o‘zgartirilmaydi; nusxasida tozalanadi","It is cleaned immediately and saved","O‘chirib tashlanadi","It is made open to everyone"],"a":0,"e":"The original responses must always be recoverable."},
+   {"q":"What kind of sample are responses collected through Telegram groups?","o":["Qulaylik tanlanmasi","Tasodifiy tanlanma","Kvota tanlanmasi","Bosh to‘plam"],"a":0,"e":"Whoever sees it answers — it is written as a limitation."},
+   {"q":"What is NOT required in an abstract?","o":["All the questions of the questionnaire","Maqsad","Usul va n","The main result with a number"],"a":0,"e":"Savollar — ilovada."},
+   {"q":"10 of 30 raw responses were removed. What is written in the report?","o":["n = 20 va chiqarish sabablari (tozalash jurnali)","n = 30","Only “the data was cleaned”","Hech narsa"],"a":0,"e":"Transparency: the final n and the cleaning rules."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Review questions" data-sub="Q&A">
+  <h2>Review questions</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>How is a research problem formulated?</summary><p>As an observed contradiction or knowledge gap: “…, but … is unknown”. It is narrowed down to a specific group, place and aspect.</p></details>
+    <details class="qa"><summary>What is the difference between the aim and the tasks?</summary><p>Maqsad — yakuniy natija (bitta gap); vazifalar — unga olib boruvchi 3–5 ta aniq, o‘lchanadigan qadam.</p></details>
+    <details class="qa"><summary>Give an example of an object and a subject.</summary><p>Ob’ekt — ADU 1-kurs talabalari; predmet — ularning bo‘sh vaqt tuzilmasi va ijtimoiy tarmoq faolligi.</p></details>
+    <details class="qa"><summary>How do you choose a data collection method?</summary><p>Savol turiga qarab: «qancha?» — so‘rovnoma; «nima uchun?» — intervyu; matnlar mazmuni — kontent-tahlil; xatti-harakat — kuzatuv; ikkalasi kerak bo‘lsa — aralash usul.</p></details>
+    <details class="qa"><summary>Why is a pilot study needed?</summary><p>To find unclear, leading or overlapping-option questions in the questionnaire, the completion time and technical problems before the main collection.</p></details>
+    <details class="qa"><summary>Name the stages of the data pipeline.</summary><p>Forms (collection) → Sheets (raw sheet) → cleaning (clean sheet) → analysis (tables) → chart/dashboard → report/presentation.</p></details>
+    <details class="qa"><summary>What are the main rules of data cleaning?</summary><p>Takroriy, bo‘sh, mantiqan noto‘g‘ri (diapazondan tashqari) va sinov javoblarini chiqarish; qoidalarni oldindan belgilash va tozalash jurnalini yuritish.</p></details>
+    <details class="qa"><summary>What do you do to store research data safely?</summary><p>A private Drive folder, access only for the team, separate raw and clean files, do not ask for personal data or store it separately, delete by the agreed date.</p></details>
+    <details class="qa"><summary>What sections does a short electronic report consist of?</summary><p>Title, abstract, introduction, methodology, results, conclusion and recommendations, limitations, appendix.</p></details>
+    <details class="qa"><summary>What is written in the Limitations section?</summary><p>The type and size of the sample, the effect of the online method, self-reporting (what respondents say is not always the truth), time and regional boundaries.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Independent work" data-sub="Assignment">
+  <h2>Independent work</h2>
+  <p>The independent-study topic in the course syllabus: <b>“Methods of digital sociological research and online data collection”</b> (12 hours). In a team of 2–3 people, complete a full mini-project on your option: project card → questionnaire and pilot → at least 40 responses → cleaning log → 3 charts → a 1–2-page report and a 5-slide presentation. Send the result to the class post on Discord.</p>
+  <div class="w-variant" data-title="Individual (team) project topic"><script type="application/json">
+  ["Library use by dormitory students and the barriers.","Free time and social networks of first-year students.","Students’ part-time work: reasons and effect on studies.","Students’ satisfaction with the city’s public transport.","Students’ online shopping habits and trust factors.","Young people’s reading: frequency and genres.","Students’ participation in sports and the barriers.","Raqamli davlat xizmatlaridan (my.gov.uz) talabalarning foydalanishi.","Students’ use of AI tools in their studies and attitudes toward them.","Participation of mahalla youth in community work.","Students’ self-assessment of sleep, class schedule and academic performance.","Students’ financial literacy: planning a stipend and expenses."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Assessment criteria (project)</div>
+  <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
+    <tr><td>Project card: problem, aim, tasks, object/subject, method and sample are logically connected</td><td>1</td></tr>
+    <tr><td>Questionnaire quality (pilot, neutral questions, consent), data stored safely</td><td>1</td></tr>
+    <tr><td>Cleaning log, correct frequency/cross-tabulations and charts with conclusion-style headings</td><td>1</td></tr>
+    <tr><td>Report: abstract, results, conclusion, recommendations and limitations</td><td>1</td></tr>
+    <tr><td>Presentation and defense: 3–5 minutes, well-grounded answers to questions, teamwork</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Summary" data-sub="Wrap-up">
+  <h2>Summary</h2>
+  <div class="takeaways">
+    <div><b>Small and specific</b>Who? Where? What? — a narrower topic for a one-week project.</div>
+    <div><b>The program is the foundation</b>Problem → aim → 3–5 tasks → object/subject → method → sample.</div>
+    <div><b>Usul savoldan</b>Qancha — so‘rovnoma; nima uchun — intervyu; matn — kontent-tahlil.</div>
+    <div><b>Pilot</b>Testing on 5–10 people saves the questionnaire.</div>
+    <div><b>Data pipeline</b>Forms → Sheets → cleaning → analysis → chart → report, all in a private Drive.</div>
+    <div><b>Tozalash jurnali</b>Qoidalar oldindan; xom varaq o‘zgarmaydi; yakuniy n ko‘rsatiladi.</div>
+    <div><b>Report</b>Abstract, methodology, results, conclusion, recommendation, limitation.</div>
+    <div><b>Kurs yakuni</b>Raqamli vositalar — sotsiologning qo‘lidagi asbob; savol, etika va talqin — sizniki.</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>Your lesson results</h2>
+  <p style="color:var(--text-2);margin:0">Your results are saved in this browser. Read all the sections and complete the exercises and assignments.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>My personal notes</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
+</section>
+<nav class="pager"><a class="prev" href="17_Suniy_intellekt_vositalaridan_sotsiologik_malumotlarni_tahlil.html"><small>← Previous class</small><b>Practical class 17. Using artificial intelligence tools to analyze sociological data. Formulating specific tasks for artificial intelligence tools to analyze sociological data or text. Comparing the results with the original data and identifying errors and limitations. Taking into account the requirements of confidentiality, academic integrity and research ethics when using artificial intelligence results</b></a><span class="ph"></span></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Digital Information Technologies” course syllabus (RAT1106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home page · eduhakimov.github.io</a></footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
+<script>
+/* ===== Dasturlash asoslari — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'rt26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'rt26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('rt26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('rt26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Section'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' sections'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','Test your knowledge');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Question '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>Correct!</b> ':'<b>Incorrect.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Previous'); var nextBtn=el('button','btn sm primary','Next →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Result':'Next →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'Excellent! You have mastered the topic well.':p>=71?'Good result. Review the questions you got wrong.':p>=56?'Satisfactory. Read the topic through once more.':'Reread the topic and take the test again.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' correct answers (out of '+data.length+')</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Try again</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Previous result: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'True / False','Is the statement true?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">True</button><button class="btn sm" type="button" data-v="0">False</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'True':'Incorrect')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'True/False'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Again'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Matching','Find the pair');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Click an item in the left column, then the matching item in the right column.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Pick from the left column first'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Well done!</b> Everything is matched. Mistakes: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Matching'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Sequence','Put in the correct order');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Drag the items or use the ↑ ↓ buttons to put them in the right order, then click “Check”.'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Check'), rs=el('button','btn sm','↻ Shuffle'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>Correct order!</b> Great job.':'<b>'+got+' / '+data.length+'</b> items are in the right place. Rearrange the ones marked in red.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Sequence'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Which key?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>Correct: <b>'+right+'</b> / '+total+'</span><span>Streak: <b>'+streak+'</b></span><span>Best: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Keyboard shortcuts'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Interface map','Click the dots to explore');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Pick a dot</b><p>Click the numbered dots on the image — what each element does will appear here.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' learned'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Individual assignment','Find your variant');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Your number in the class register:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="e.g., 7"><button class="btn primary sm" type="button">Show</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Enter a number');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Your variant — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+' — as the list repeats, this number matches variant '+(k+1)+'.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Done'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Done':'Done'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' pts'):(n+' / '+items.length+' done'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ /* li matnini bitta flex bandga o‘raymiz: ichidagi <code>/<b> alohida flex bo‘lib qolmasin (telefonda toshib ketadi) */
+    var ct=document.createElement('span'); ct.className='ct'; while(li.firstChild) ct.appendChild(li.firstChild); li.appendChild(ct);
+    li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' pts</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- JADVALLAR: .table-wrap siz jadvalni o‘rash (telefonda gorizontal aylantiriladi, sahifa toshmaydi) ---- */
+$$('table').forEach(function(t){ if(t.closest('.table-wrap,.widget,.pyw,pre')) return; var w=el('div','table-wrap',''); t.parentNode.insertBefore(w,t); w.appendChild(t); });
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Start</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Continue';return;} bs[0].textContent='Pause'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Start';toast('⏰ Time’s up!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Start'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Saving…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Saved'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length+$$('.w-py').filter(function(w){return w.querySelector('script.testlar');}).length+$$('.w-sql').filter(function(w){return w.querySelector('script.yechim');}).length+$$('.w-web').filter(function(w){return w.querySelector('script.talablar');}).length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>sections read</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>exercises completed</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>overall exercise score</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>practical steps completed</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd,.w-py,.w-sql,.w-web').forEach(function(w){ if(!w.id) return; var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Delete all results and marks for this lesson?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Done: <b>'+d+' / '+data.length+'</b>'+(p?' · Correct predictions: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Experiment predictions'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Collapse all':'Expand all'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Experiment '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Task — complete it</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Observe</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Predict first</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Result</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Why is that? — explanation</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Try again</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">:ik-qalam: My observations and conclusion</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Show result and explanation</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Done':'Done')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Predicting first makes learning more effective. Open the explanation anyway?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Done':'Done'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+
+</script>
+<script src="../py.js?v=080afe63"></script>
+</body>
+</html>

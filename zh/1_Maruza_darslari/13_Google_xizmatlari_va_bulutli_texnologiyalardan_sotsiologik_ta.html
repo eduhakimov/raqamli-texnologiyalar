@@ -1,0 +1,1479 @@
+<!doctype html>
+<html lang="zh" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>报告13 . 在社会学研究中使用谷歌服务和云技术</title>
+<meta name="description" content="调查结果会自动进入 Google Sheets，报告可以由三个人同时编写，如果你的笔记本电脑丢失了，你不会失去任何文件 - 这一切都是因为云计算. 本课程将介绍什么是云计算，以及谷歌服务如何成为社会学家的&quot;数字实验室&quot;. ">
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
+<link rel="canonical" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/1_Maruza_darslari/13_Google_xizmatlari_va_bulutli_texnologiyalardan_sotsiologik_ta.html">
+<meta name="theme-color" content="#F7F5F0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('rt26:theme')||'light')}catch(e){}</script>
+<script src="../../sayt.js" data-ks-ulangan></script>
+<style>
+/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px;overflow-wrap:anywhere}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.topbar .brand{min-width:0;flex:0 1 auto;overflow:hidden}.topbar .brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.topbar .brand .logo{flex:none}.topbar .actions{flex:none}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:26px}
+.pager a{display:block;min-width:0;overflow-wrap:anywhere;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+@media (max-width:480px){.pager{grid-template-columns:minmax(0,1fr)}.pager .ph{display:none}.pager a.next{text-align:left}}
+.checklist li{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.checklist li>*{min-width:0}.checklist li .pts{min-width:0}.checklist li code{white-space:normal}.checklist li>.ct{flex:1 1 0;min-width:0}
+.pager a b{overflow-wrap:anywhere}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* telefon (375px) uchun himoya — vidjet ichidagi flex/grid bolalari toshmasin */
+.sec-head>div{min-width:0}.sec .card div,.sec .card label{min-width:0}.sec .card select,.sec .card input,.sec .card textarea{min-width:0;max-width:100%}.hook{overflow-wrap:anywhere}
+/* 390px: uzun variant/identifikatorlar katakni kengaytirmasin (tarjima-4 QA) */
+.ord-list{grid-template-columns:minmax(0,1fr)}
+.ord-list li>*{min-width:0}.ord-list li .t{min-width:0;overflow-wrap:anywhere}
+.q-opts{grid-template-columns:minmax(0,1fr)}
+.q-opt{min-width:0;overflow-wrap:anywhere}
+
+:root{--code-bg:#0B1020;--code-line:#1B2440}
+/* --- statik kod bloklari --- */
+pre.code,pre.pe-static{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--code-bg);border:1px solid var(--code-line);color:#E6EAFF;font:14px/1.6 var(--f-mono);overflow:auto;white-space:pre;tab-size:4}
+pre.code .cap,.code-cap{display:block;font:600 11px/1 var(--f-mono);color:#7A84A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.tc{color:#6B7699;font-style:italic}.ts{color:#FDE68A}.tk{color:#C4B5FD;font-weight:600}.tb{color:#5EEAD4}.tn{color:#FDBA74}
+/* terminal ko'rinishidagi natija */
+.term{margin:12px 0;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:#05080F}
+.term .tbar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#0E1426;font:600 12px var(--f-mono);color:#7A84A8}
+.term .tbar i{width:10px;height:10px;border-radius:50%;background:#FF5F57}.term .tbar i:nth-child(2){background:#FEBC2E}.term .tbar i:nth-child(3){background:#28C840}
+.term .tbar span{margin-left:8px}
+.term pre{margin:0;padding:12px 16px;color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap}
+
+/* --- Python vidjeti --- */
+.pyw .pe-wrap{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:var(--code-bg);font:14px/1.55 var(--f-mono)}
+.pe-gut{flex:0 0 auto;padding:.65em .55em;text-align:right;color:#4B5577;background:#080D1C;user-select:none;overflow:hidden;min-width:2.6em}
+.pe-gut span{display:block;line-height:1.55}
+.pe-box{position:relative;flex:1;min-width:0}
+.pe-hl,.pe-ta{position:absolute;inset:0;margin:0;padding:.65em .9em;font:inherit;line-height:1.55;white-space:pre;overflow:auto;tab-size:4;border:0;letter-spacing:0;word-spacing:0}
+.pe-hl{color:#E6EAFF;pointer-events:none}
+.pe-ta{background:transparent;color:transparent;caret-color:var(--accent);resize:none;outline:none;-webkit-text-fill-color:transparent}
+.pe-ta::selection{background:rgba(var(--accent-rgb),.25);-webkit-text-fill-color:#fff}
+.pe-wrap:focus-within{border-color:rgba(var(--accent-rgb),.55);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.12)}
+.pe-stdin{margin-top:10px}
+.pe-stdin label{display:block;font-size:.85rem;color:var(--text-2);margin-bottom:4px}
+.pe-stdin label small{color:var(--muted)}
+.pe-stdin textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:14px/1.5 var(--f-mono);padding:8px 10px;resize:vertical}
+.pe-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 10px}
+.pe-bar .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent));color:var(--bg);border-color:transparent;font-weight:700}
+.py-holat{font-size:.85rem;color:var(--muted);font-family:var(--f-mono)}
+.pe-out{margin:0;min-height:2.6em;max-height:340px;overflow:auto;padding:10px 14px;border-radius:12px;background:#05080F;border:1px solid var(--code-line);color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap;word-break:break-word}
+.pe-out .pe-err{color:#FF8FA3}.pe-out .pe-in{color:#FACC15}.pe-ph{color:#4B5577;font-style:italic}
+.pe-hint{margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.35);font-size:.94rem}
+.pe-hint .pe-q{color:var(--warn);font-weight:600}
+.pe-gui{margin-top:12px}
+.pe-turtle{display:block;margin:12px auto 0;max-width:100%;border-radius:12px;border:1px solid var(--line-2);background:#fff}
+.pe-tests{margin-top:10px}
+.pe-tsum{padding:10px 14px;border-radius:12px;font-weight:600;margin-bottom:8px}
+.pe-tsum.ok{background:rgba(var(--accent-rgb),.10);border:1px solid rgba(var(--accent-rgb),.45);color:var(--ok)}
+.pe-tsum.no{background:rgba(255,92,122,.08);border:1px solid rgba(255,92,122,.4);color:var(--bad)}
+details.pe-t{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--surface)}
+details.pe-t summary{cursor:pointer;padding:8px 12px;font-weight:600}
+details.pe-t.ok summary{color:var(--ok)}details.pe-t.no summary{color:var(--bad)}
+details.pe-t div{padding:0 12px 10px;display:grid;gap:4px}
+details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(--text)}
+/* qadamma-qadam */
+.pe-iz{margin-top:14px;border:1px solid var(--line-2);border-radius:14px;padding:12px;background:var(--surface)}
+.iz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.iz-n{font:600 .85rem var(--f-mono);color:var(--accent)}
+.iz-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+@media (max-width:760px){.iz-grid{grid-template-columns:1fr}}
+.iz-kod{max-height:320px;overflow:auto;border-radius:10px;background:var(--code-bg);padding:8px 0;font:13.5px/1.6 var(--f-mono);color:#E6EAFF}
+.iz-l{display:flex;gap:10px;padding:0 10px;border-left:3px solid transparent;white-space:pre}
+.iz-l code{background:none;padding:0;color:inherit;font:inherit}
+.iz-l.on{background:rgba(var(--accent-rgb),.14);border-left-color:var(--accent)}
+.iz-l.on .iz-no:before{content:"➜ ";color:var(--accent)}
+.iz-no{color:#4B5577;min-width:2.4em;text-align:right;user-select:none}
+.iz-stek{font-size:.85rem;color:var(--text-2);margin-bottom:6px}
+.iz-var{width:100%;border-collapse:collapse;font:13px var(--f-mono)}
+.iz-var th,.iz-var td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.iz-var th{background:var(--surface-2);font-family:var(--f-body);font-size:.8rem}
+.iz-var tr.yangi td{background:rgba(250,204,21,.14);transition:background .3s}
+.iz-var tr.glob td{background:var(--surface-2);color:var(--muted);font-size:.75rem}
+.iz-lab{margin:8px 0 4px;font-size:.8rem;color:var(--muted)}
+.iz-out{margin:0;padding:8px 10px;border-radius:8px;background:#05080F;color:#CFFFE3;font:13px/1.5 var(--f-mono);min-height:2em;max-height:140px;overflow:auto;white-space:pre-wrap}
+.iz-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.iz-nav input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+/* tkinter oynasi */
+.tk-oyna{display:inline-block;max-width:100%;border-radius:10px;overflow:hidden;border:1px solid #9aa3b5;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#f0f0f0;color:#111;font:14px "Segoe UI",system-ui,sans-serif;margin:0 12px 12px 0;vertical-align:top}
+.tk-sarl{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:6px 10px;background:#fff;border-bottom:1px solid #d5d8de;font-size:12.5px}
+.tk-b{display:flex;gap:12px}.tk-b i{display:block;width:10px;height:10px;border-radius:2px;border:1.5px solid #666}.tk-b i:last-child{border-color:#c33}
+.tk-ich{padding:10px;min-width:220px;min-height:60px;box-sizing:border-box;position:relative}
+.tk-ich.tk-grid,.tk-frame.tk-grid{display:grid;align-items:center;justify-items:start}
+.tkw{box-sizing:border-box;font:inherit;color:inherit}
+.tk-label{padding:2px 4px}
+.tk-btn{padding:5px 14px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer}
+.tk-btn:hover{background:#e5f1fb;border-color:#0078d7}.tk-btn:active{background:#cce4f7}
+.tk-entry,.tk-text,.tk-list,.tk-check input{font:inherit}
+.tk-entry{padding:4px 6px;border:1px solid #7a7a7a;background:#fff;color:#111;border-radius:2px}
+.tk-text{border:1px solid #7a7a7a;background:#fff;color:#111;padding:4px;min-width:30ch}
+.tk-list{border:1px solid #7a7a7a;background:#fff;color:#111;min-width:16ch}
+.tk-frame{display:block;padding:2px}
+.tk-lframe{border:1px solid #c6c6c6;border-radius:4px;padding:14px 8px 8px;position:relative;margin-top:8px}
+.tk-lframe:before{content:attr(data-t);position:absolute;top:-9px;left:8px;background:#f0f0f0;padding:0 4px;font-size:12px}
+.tk-check{display:inline-flex;align-items:center;gap:2px;cursor:pointer}
+.tk-canvas{border:1px solid #bbb;background:#fff}
+/* Z-avlod elementlari */
+.hook{position:relative;margin:4px 0 22px;padding:18px 20px 18px 64px;border-radius:18px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.10),rgba(167,139,250,.12));border:1px solid rgba(var(--accent-rgb),.28)}
+.hook:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;left:18px;top:16px;font-size:28px}
+.hook b.q{display:block;font-family:var(--f-display);font-size:1.08rem;margin-bottom:4px}
+.hook p{margin:.2em 0 0}
+.minut{margin:22px 0;padding:18px 20px;border-radius:18px;border:1px dashed rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.05)}
+.minut h4{margin:0 0 8px;font-family:var(--f-mono);color:var(--accent);font-size:.95rem;letter-spacing:.04em}
+.minut ol{margin:0;padding-left:1.3em}.minut li{margin:4px 0}
+.hayot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.hayot>div{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.hayot>div b{display:block;margin-bottom:4px}
+.hayot>div .e{font-size:1.6rem;line-height:1;display:block;margin-bottom:6px}
+.pyto{display:flex;gap:12px;align-items:flex-start;margin:16px 0;padding:12px 16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.pyto:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;font-size:26px;line-height:1}
+.pyto p{margin:0}
+.xp{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--warn);font:700 .8rem var(--f-mono)}
+.boss{margin:26px 0;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,rgba(255,92,122,.12),rgba(167,139,250,.14));border:1px solid rgba(255,92,122,.35)}
+.boss h3{margin-top:0}
+.boss h3:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;margin-right:.35em;}
+.xarita{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.xarita a,.xarita div{display:block;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
+@media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
+
+/* --- SQL va veb vidjetlari --- */
+.sql-out{margin-top:4px}.sql-nat{margin:0}.sql-nat table{font:13.5px var(--f-mono)}.sql-nat td,.sql-nat th{padding:6px 10px}
+.sql-n{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}.nul{color:var(--muted)}
+.sql-jad{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem}
+.web-tab{display:flex;gap:6px;margin-bottom:8px}
+.web-natija{display:block;width:100%;border:1px solid var(--line-2);border-radius:12px;background:#fff}
+.web-t{padding:6px 12px;border-radius:10px;margin:4px 0;font-size:.92rem}.web-t.ok{color:var(--ok);background:rgba(var(--accent-rgb),.06)}.web-t.no{color:var(--bad);background:rgba(255,92,122,.06)}
+/* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
+.minut li{overflow-wrap:anywhere}
+
+/* --- Moslashuvchanlik himoyasi (telefon 360px dan katta monitorgacha) --- */
+img,video,canvas,iframe{max-width:100%}
+img,video{height:auto}
+.sec{min-width:0;overflow-wrap:break-word}
+.sec .widget,.sec .card,.sec figure,.sec .tabs,.sec .grid>*{min-width:0;max-width:100%}
+.sec .widget,.sec figure{overflow-x:auto}
+.sec button,.sec .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sec code,.sec kbd,.sec .menu{overflow-wrap:anywhere}
+.sec table{max-width:100%}
+.sec svg{max-width:100%}
+@media (max-width:820px){.sec [style*="width:"]{max-width:100%}.sec pre{max-width:100%}}
+@media (max-width:480px){.steps .st-check{flex:0 1 auto;white-space:normal;text-align:center}.steps>li{flex-wrap:wrap}.sec select{max-width:100%;min-width:0}}
+
+/* «Smartfon ilovasi — pastel kartochkalar» mavzusi */
+:root{--accent:#7CB9E8;--accent-2:#FF8A80;--accent-rgb:124,185,232;--bg:#10151D;--bg-2:#161D28;--text:#EEF2F8;--text-2:#B4BFCE;--muted:#7C889A;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
+  --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
+  --f-display:"Manrope","Segoe UI",system-ui,sans-serif;--f-body:"Nunito","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--f-mono:"JetBrains Mono",Consolas,Menlo,monospace}
+[data-theme="light"]{--accent:#2563EB;--accent-2:#F2706A;--accent-rgb:37,99,235;--bg:#F7F5F0;--bg-2:#EFEBE2;--text:#1A2233;--text-2:#465068;--muted:#7A8296;--code-bg:#0F172A;--code-line:#1B2440;--surface:#FFFFFF;--surface-2:rgba(0,0,0,.035);--line:rgba(20,30,60,.12);--line-2:rgba(20,30,60,.22);
+  --ok:#059669;--bad:#DC2626;--warn:#B45309;--info:#2563EB}
+body{background-image:radial-gradient(900px 420px at 90% -10%,rgba(124,185,232,.20),transparent 60%),radial-gradient(800px 400px at -10% 20%,rgba(154,219,197,.18),transparent 60%);background-attachment:fixed}
+.brand .logo{background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;color:var(--bg)!important;font-weight:800}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.6rem)!important;line-height:1.15}
+.hero h1.uzun{font-size:clamp(1.35rem,2.6vw,2.05rem)!important}
+code{color:var(--accent)}
+.pyto:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2%22/%3E%3C/svg%3E") center/contain no-repeat}
+.pe-bar .btn.primary{color:#fff}
+[data-theme="dark"] .pe-bar .btn.primary{color:var(--bg)}
+
+
+/* QA: mobil toshishdan himoya (375px) */
+.sec-head>div{min-width:0}.sec h2,.sec h3{overflow-wrap:anywhere}
+.sec select,.sec input,.sec textarea{max-width:100%}
+.checklist li>*{min-width:0;overflow-wrap:anywhere}
+.sec li,.sec p{overflow-wrap:anywhere}
+.sec .card div,.sec .card label{min-width:0}.sec .card select,.sec .card input,.sec .card textarea{min-width:0;max-width:100%}
+.sec .card table{display:block;overflow-x:auto;max-width:100%}.sec div>b{overflow-wrap:anywhere}
+.m06-bar,.m07-row{flex-wrap:wrap}
+.hook,.hook .q{overflow-wrap:anywhere}.sec .card [class$="-fn"]{overflow-wrap:anywhere}
+
+</style>
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/1_Maruza_darslari/13_Google_xizmatlari_va_bulutli_texnologiyalardan_sotsiologik_ta.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/1_Maruza_darslari/13_Google_xizmatlari_va_bulutli_texnologiyalardan_sotsiologik_ta.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/1_Maruza_darslari/13_Google_xizmatlari_va_bulutli_texnologiyalardan_sotsiologik_ta.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/1_Maruza_darslari/13_Google_xizmatlari_va_bulutli_texnologiyalardan_sotsiologik_ta.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/1_Maruza_darslari/13_Google_xizmatlari_va_bulutli_texnologiyalardan_sotsiologik_ta.html">
+</head>
+<body data-prog="rat">
+<script type="application/json" id="lesson-meta">{"id": "M13", "kind": "maruza", "num": 13, "prog": "rat", "title": "在社会学研究中使用谷歌服务和云技术", "lead": "调查结果会自动进入 Google Sheets，三个人可以同时写报告，如果你的笔记本丢失了，你不会失去一个文件. <b>云技术</b> 在这个课程中，你将了解云是什么，谷歌服务如何成为社会学家的数字实验室，以及研究团队如何在模拟器上进行远程协作.", "duration": "2 个学时（80 分钟）", "goals": ["能否解释云计算的概念，五个主要特征以及IaaS，PaaS和SaaS模式？", "您可以使用Google Drive，Docs，Sheets，Forms，Scholar，Trends和Meet来确定哪些服务与您的研究阶段相关.", "在Google Drive中，您可以使用创建，保存和共享文件的原则，并拥有访问权限 （观看者，评论员，编辑器）", "您可以使用版本日期，注释和建议模式安全地协作", "你可以为社会学研究团队制定远程协作计划 （包括角色，文件和沟通道）", "您可以评估云计算的优势和风险 （数据泄露，网络依赖）"], "plan": ["了解云技术的概念和谷歌服务在教育和研究中的应用", "创建，存储和共享数据的原则通过 Google Drive，Google Docs，Google Sheets 和其他服务", "在社会学研究过程中组织团队和远程合作的可能性"], "file": "13_Google_xizmatlari_va_bulutli_texnologiyalardan_sotsiologik_ta.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">◎</span><span>数字信息技术</span></a>
+  <span class="crumb">/ 讲座课程 / 第13讲</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="切换颜色主题" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="目录">
+  <div class="toc-title">目录</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">掌握程度：<span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">演讲课程 · 数字识别</span>
+  <h1>在社会学研究中使用谷歌服务和云技术</h1>
+  <p class="lead">调查结果会自动进入 Google Sheets，三个人可以同时写报告，如果你的笔记本丢失了，你不会失去一个文件. <b>云技术</b> 在这个课程中，你将了解云是什么，谷歌服务如何成为社会学家的数字实验室，以及研究团队如何在模拟器上进行远程协作.</p>
+  <div class="meta">
+    <span class="chip">：双册： <b>第十三次报告</b></span>
+    <span class="chip">⏱ <b>2个学术小时 （80分钟）</b></span>
+    <span class="chip">📱 <b>数字技能</b> · 模拟器</span>
+    <span class="chip">文件在云端，团队在线</span>
+  </div>
+  <div class="num">13</div>
+</header>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能否解释云计算的概念，五个主要特征以及IaaS，PaaS和SaaS模式？</li><li>您可以使用Google Drive，Docs，Sheets，Forms，Scholar，Trends和Meet来确定哪些服务与您的研究阶段相关.</li><li>在Google Drive中，您可以使用创建，保存和共享文件的原则，并拥有访问权限 （观看者，评论员，编辑器）</li><li>您可以使用版本日期，注释和建议模式安全地协作</li><li>你可以为社会学研究团队制定远程协作计划 （包括角色，文件和沟通道）</li><li>您可以评估云计算的优势和风险 （数据泄露，网络依赖）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>了解云技术的概念和谷歌服务在教育和研究中的应用</li><li>创建，存储和共享数据的原则通过 Google Drive，Google Docs，Google Sheets 和其他服务</li><li>在社会学研究过程中组织团队和远程合作的可能性</li></ol></div></div><div class="pyto"><p>今天的规则是： <b>如果重要文件在一个位置 ， 它还没有被保存</b>在模拟器中，你可以轻松地按下键.</p></div></section>
+<div class="hook"><b class="q">你的同学把笔记本留在地铁上，里面有三个星期的调查结果.</b><p>在某种情况下，这是一场悲剧：有240份调查问卷，编码的表格和一份半写的报告 - - 没有了.在另一个情况中，他打开新笔记本电脑，登录谷歌账户，五分钟后又开始工作.区别在哪里？ <b>在自己的计算机上</b>，第二条 <b>在云端</b> 今天，我们将进入这个云端并学习如何在社会学研究中更好地利用它.</p></div>
+
+<section class="sec" data-toc="关键术语" data-sub="术语表">
+  <h2>关键术语</h2>
+  <p class="lead-p">首先，请记住每一个词的含义，然后点击查看.</p>
+  <div class="w-flip" data-title="10 个核心术语"><script type="application/json">
+  [
+   {"t":"云技术（cloud computing）","d":"服务模式是指在网络上，根据需求和规模提供计算资源 （内存，应用程序，服务器）.文件和应用程序位于数据中心的供应商，而不是您的计算机."},
+   {"t":"数据中心（data center）","d":"这里有成千上万台服务器，冷却和备用电力系统."},
+   {"t":"SaaS (Software as a Service)","d":"软件即服务：您可以通过浏览器使用预装的应用程序，无需安装.例如：Google文档，Gmail，Zoom."},
+   {"t":"Sinxronizatsiya (sync)","d":"在多个设备和云端之间自动保存同一文件的副本."},
+   {"t":"Google Drive","d":"谷歌的云文件存储：用于保存，整理和共享文件."},
+   {"t":"合作编辑","d":"多个用户可以同时实时编辑文件，每个人的指针颜色都不同."},
+   {"t":"版本历史（version history）","d":"这是一个自动保存文件的历史状态列表. 您可以查看谁，什么时候以及何时更改了该文档并恢复到任何版本."},
+   {"t":"访问级别","d":"控制谁可以对文件做什么的角色：观看者 ，评论员 ，编辑器 ，所有者 ."},
+   {"t":"提示模式","d":"在 Google 文档中，只要不修改文本即可将其作为建议进行更改. 作者可以接受或拒绝更改."},
+   {"t":"远程协作","d":"团队成员可以在不同地点通过数字方式协同完成同一项目的工作."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="云端和谷歌" data-sub="主题 13.1">
+  <h2>了解云技术的概念和谷歌服务在教育和研究中的应用</h2>
+  <p class="lead-p">曾经，每个工厂都能自己发电机. 但现在有了公共电网：你只要连接到一个插座，就会按使用量付费. 这就是云计算所做的：它不仅是"你的服务器"，而是"在互联网上的"计算插座".</p>
+
+  <div class="callout def"><span class="ct">定义</span><p><strong>云技术</strong> （云计算） 是一种模型，可以在网络上随时随地访问共享的计算机资源 - 服务器，内存，应用程序和服务 - 以最小的管理操作. <b>提供服务</b> 现在我们可以</p></div>
+
+  <p>美国国家标准与技术研究所 （NIST） 在2011年发布的 <b>5个基本标志</b> 这一定义仍然是国际上最常用的定义之一：</p>
+  <div class="table-wrap"><div class="cap">表 13.1. 云服务的5个特征及其在社会学家生活中的表现</div>
+  <table><thead><tr><th>标志</th><th>含义</th><th>研究者的例子</th></tr></thead><tbody>
+    <tr><td>按需自助服务</td><td>没有管理员，只需点击几下即可获取资源</td><td>在 2 分钟内创建新的 Google 表单</td></tr>
+    <tr><td>广泛的网络访问</td><td>从任何设备上 计算机，平板电脑，智能手机</td><td>在实地研究中 ，从电话输入数据</td></tr>
+    <tr><td>资源池 （共一个池）</td><td>提供者服务器将被分配给多个用户</td><td>你看不到服务器，但它为数百万用户提供服务.</td></tr>
+    <tr><td>Tezkor moslashuvchanlik</td><td>需要时增加资源，不需要时减少</td><td>尽管有1万名受访者，但系统不会崩.</td></tr>
+    <tr><td>O‘lchanadigan xizmat</td><td>计算使用量 （GB，小时，用户）</td><td>驱动器上的15 GB 到4.2 GB 的值</td></tr>
+  </tbody></table></div>
+
+  <h3>服务模型： pitsa比较</h3>
+  <p>云服务提供商可以替您 <b>这么多工作</b> 为了更容易理解，我们将它与披萨进行比较.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">第一个</div><h4>IaaS — 基础设施</h4><p>厨房租：你得到了一个炉子和一个房间，你可以自己做饼.虚拟服务器，内存. <i>例如：</i> 亚马逊EC2和谷歌计算引擎.</p></div>
+    <div class="feature"><div class="ic">时间：</div><h4>PaaS — 平台</h4><p>粉和面团已经准备好了：你只需要添加你的食谱. <i>例如：</i> 谷歌应用程序引擎，Heroku.</p></div>
+    <div class="feature"><div class="ic">时间：</div><h4>这是一个SaaS应用程序</h4><p>披萨送达：一切都准备好了，只要你使用它. <i>例如：</i> 它们包括Google文档，Gmail，Zoom和Telegram.</p></div>
+  </div>
+  <div class="callout tip"><span class="ct">为社会学家</span><p>几乎所有社会学学生 <b>这是一个SaaS</b> 计算机社会学实验室也会使用 IaaS/PaaS，因为它们可以处理大量的社交网络数据.</p></div>
+
+  <h3>部署模型</h3>
+  <div class="table-wrap"><div class="cap">13.2 表. 云是谁的？</div>
+  <table><thead><tr><th>模型</th><th>归谁所有</th><th>示例</th></tr></thead><tbody>
+    <tr><td>公共云 （public）</td><td>提供者，所有人使用服务</td><td>在Google Drive，Dropbox和OneDrive上使用</td></tr>
+    <tr><td>私有云 （private）</td><td>一个组织</td><td>在大学内部服务器上的文件存储</td></tr>
+    <tr><td>混合云 （混合）</td><td>两个的组合</td><td>隐私数据在内部服务器上，公共内容在Google Drive上</td></tr>
+  </tbody></table></div>
+
+  <h3>模拟器：笔记本丢了！</h3>
+  <p>选择每个文件的存储位置，然后下载灾难搜索. 看看哪些文件能幸免于灭绝. 尝试多个灾难，找到最可靠的策略.</p>
+  <div class="card" id="m13-bulut">
+    <style>
+      #m13-bulut .m13b-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 34px;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--surface-2);margin-bottom:6px}
+      #m13-bulut select{width:100%;padding:6px 8px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .85rem var(--f-body)}
+      #m13-bulut .m13b-st{font-size:1.2rem;text-align:center}
+      #m13-bulut .m13b-row.lost{background:rgba(220,38,38,.12)}
+      #m13-bulut .m13b-row.ok{background:rgba(5,150,105,.12)}
+      #m13-bulut .m13b-ev{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+      #m13-bulut .m13b-out{padding:12px 14px;border-radius:12px;border:1px dashed var(--line-2);font-size:.93rem;min-height:48px}
+      @media (max-width:560px){#m13-bulut .m13b-row{grid-template-columns:1fr 34px}#m13-bulut .m13b-row select{grid-column:1/2}}
+    </style>
+    <h4 style="margin-top:0">️文件存储在哪里？</h4>
+    <div class="m13b-list"></div>
+    <p style="margin:10px 0 4px;color:var(--text-2);font-size:.9rem">选择一个灾难：</p>
+    <div class="m13b-ev">
+      <button class="btn sm" type="button" data-e="stol">笔记本留在地铁里</button>
+      <button class="btn sm" type="button" data-e="usb">没有闪存</button>
+      <button class="btn sm" type="button" data-e="net">村里没有互联网</button>
+      <button class="btn sm" type="button" data-e="del">文件被意外删除</button>
+      <button class="btn sm" type="button" data-e="hack">被盗取的密码</button>
+      <button class="btn sm" type="button" data-e="reset">↺</button>
+    </div>
+    <div class="m13b-out">首先为每个文件选择一个位置，然后点击其中的任何一个.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m13-bulut'); if(!w) return;
+    var files=[['调查结果 （240张）','loc'],['研究报告 （摘要）','loc'],['焦点组音频录制','usb'],['受访者名单 （姓名，电话）','loc']];
+    var opts={loc:'Faqat noutbukda',usb:'Fleshkada',cloud:'在Google Drive中使用',both:'驱动器+线下复制'};
+    var list=w.querySelector('.m13b-list'), out=w.querySelector('.m13b-out');
+    files.forEach(function(f,i){
+      var r=document.createElement('div'); r.className='m13b-row';
+      var s='<span>'+f[0]+'</span><select aria-label="Saqlash joyi">';
+      for(var k in opts){ s+='<option value="'+k+'"'+(k===f[1]?' selected':'')+'>'+opts[k]+'</option>'; }
+      r.innerHTML=s+'</select><span class="m13b-st">·</span>'; list.appendChild(r);
+    });
+    var rows=list.querySelectorAll('.m13b-row');
+    function joy(i){ return rows[i].querySelector('select').value; }
+    var ev={
+      stol:{t:'Noutbuk yo‘qoldi.',f:function(j){return j==='cloud'||j==='both'||j==='usb';},izoh:'云中的文件将会从新设备上恢复.只有笔记本电脑上的文件是不存在的.'},
+      usb:{t:'Fleshka yo‘qoldi.',f:function(j){return j!=='usb';},izoh:'磁盘存储器是最容易丢失和损坏的存储设备之一.请将其用于备份，而不是作为唯一存储空间.'},
+      net:{t:'没有互联网 （现场调查）.',f:function(j){return j!=='cloud';},izoh:'只有存储在云中的文件可能无法在离线开放. 解决方案：预先启用 Google Drive 上的"离线使用" （驱动器+离线复制）.'},
+      del:{t:'文件被意外删除',f:function(j){return j==='cloud'||j==='both';},izoh:'Drive’da o‘chirilgan fayl avval «Savat»ga (Trash) tushadi va 30 kun ichida tiklanadi; Docs/Sheets’da esa versiyalar tarixi ham bor. Noutbuk va fleshkada bunday «sug‘urta» doim ham bo‘lmaydi.'},
+      hack:{t:'Google 帐户的密码被盗 （没有双层保护）.',f:function(j){return !(j==='cloud'||j==='both');},izoh:'云的弱点是帐户安全.启用双重身份验证 （2FA）！特别需要保护包含受访者个人信息的文件 （详见第15报告）.'}
+    };
+    w.querySelectorAll('[data-e]').forEach(function(b){ b.addEventListener('click',function(){
+      var e=b.getAttribute('data-e');
+      if(e==='reset'){ rows.forEach(function(r,i){ r.className='m13b-row'; r.querySelector('.m13b-st').textContent='·'; r.querySelector('select').value=files[i][1]; }); out.textContent='换个位置再试一次.'; return; }
+      var E=ev[e], omon=0;
+      rows.forEach(function(r,i){ var ok=E.f(joy(i)); if(ok) omon++; r.className='m13b-row '+(ok?'ok':'lost'); r.querySelector('.m13b-st').textContent=ok?'✅':(e==='hack'?'⚠️':'❌'); });
+      var hukm = e==='hack' ? (omon===rows.length?'您的文件是安全的地方，但也容易受到其他威胁！':'Bulutdagi '+(rows.length-omon)+' 任何文件都可能落入陌生人的手中.') : (omon+' / '+rows.length+' 文件没有被丢失.');
+      out.innerHTML='<b>'+E.t+'</b> '+hukm+'<br><span style="color:var(--text-2)">'+E.izoh+'</span>';
+    }); });
+  })();
+  </script>
+  <div class="callout info"><span class="ct">模拟器的结论</span><p>没有理想的策略 <b>3-2-1规则</b> 有：至少 <b>3</b> 一个副本， <b>2</b> 在不同的工具中，其中 <b>1</b> 云端的安全性只能靠强密码和双层保护.</p></div>
+
+  <h3>谷歌服务  社会学家的数字实验室</h3>
+  <p>通过一个Google帐户，您几乎可以在研究的每个阶段获得免费工具. 下面的表格是您的"工具箱".</p>
+  <div class="table-wrap"><div class="cap">表 13.3 . 谷歌服务及其在研究中的作用</div>
+  <table><thead><tr><th>服务</th><th>作用</th><th>在社会学研究中的作用</th></tr></thead><tbody>
+    <tr><td><b>在 Google 学者</b></td><td>搜索科学文章，书籍和论文</td><td>查看文献评论，引用数</td></tr>
+    <tr><td><b>在 Google 趋势</b></td><td>搜索请求的兴趣动态 （0100相对尺度）</td><td>追踪公众关注：什么时候"合同""，赠款""工作"是最常被搜索的词？</td></tr>
+    <tr><td><b>在 Google 表单中</b></td><td>在线调查和测试</td><td>收集信息 （你在第 2 讲座和实践中学到了）</td></tr>
+    <tr><td><b>在 Google 页面中</b></td><td>云计算表格</td><td>存储答案，编码，计算和图表</td></tr>
+    <tr><td><b>在 Google 文档中</b></td><td>云端文字编辑器</td><td>共同编写研究计划，问卷和报告</td></tr>
+    <tr><td><b>在Google Slides中</b></td><td>演示文稿</td><td>保护和呈现结果</td></tr>
+    <tr><td><b>在Google Drive中</b></td><td>文件存储</td><td>整理所有材料并存</td></tr>
+    <tr><td><b>在Google Meet中</b></td><td>视频通话</td><td>在线采访和焦点小组 （受访者同意！）</td></tr>
+    <tr><td><b>在Google日历中</b></td><td>日历和提醒</td><td>田间工作时间表，团队会议</td></tr>
+    <tr><td><b>在 Google Classroom 中</b></td><td>虚拟教室</td><td>老师给出了任务，学生也做到了.</td></tr>
+    <tr><td><b>在 Google 地图 / 我的地图</b></td><td>地图：</td><td>在地图上标明受访者地区，社区</td></tr>
+  </tbody></table></div>
+  <div class="callout note"><span class="ct">你知道吗？</span><p>这不是谷歌趋势的绝对搜索量， <b>相对兴趣</b>100是这个时期的顶峰，所以50不是50个搜索，而是最高峰的一半. 这是一个重要的社会学解释规则.</p></div>
+
+  <div class="w-match" data-title="配置任务和服务"><script type="application/json">
+  [["查找关于学生休时间的学术文章","Google Scholar"],["发送 300 名受访者","Google Forms"],["根据答案计算百分比","Google Sheets"],["三人共同撰写报告","Google Docs"],["通过安第将塔什干的焦点小组","Google Meet"],["查看工作主题的兴趣动态","Google Trends"]]
+  </script></div>
+
+  <div class="w-tf" data-title="快速检测：主题 13.1"><script type="application/json">
+  [{"s":"云是信息存储在空中的虚拟空间，没有真正的计算机.","a":false,"e":"Bulut ortida ma’lumotlar markazlaridagi juda real serverlar turadi; biz ularni shunchaki ko‘rmaymiz."},
+   {"s":"谷歌文档是一个SaaS模型.","a":true,"e":"您可以通过浏览器访问已有的应用程序，这就是软件即服务."},
+   {"s":"在Google趋势中，80表示有 80 个搜索.","a":false,"e":"这是一个比值：是指在周期内最高点 （100） 的兴趣."},
+   {"s":"存储在云中的文件可能会受到帐户密码盗窃的威胁.","a":true,"e":"因此需要强密码和双步身份验证."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="驱动，文档，表格" data-sub="主题 13.2">
+  <h2>创建，存储和共享数据的原则通过 Google Drive，Google Docs，Google Sheets 和其他服务</h2>
+  <p class="lead-p">谷歌的办公服务基于一个想法： <b>文件只有一个，它在云端，人们就会访问它.</b>你不需要在Telegram上发送5次"report_final_final2.docx"，你只需要连接一个链接，所有这些都将用于一个文件.</p>
+
+  <h3>1. 创建：一切从Drive开始</h3>
+  <ol class="steps">
+    <li><div class="st-title">登录帐户</div><p><code>在 drive.google.com</code> 使用您的Gmail帐户登录. 手机版Google Drive应用程序</p></li>
+    <li><div class="st-title">+ 新按</div><p>创建文件，Google文档，表格，幻灯片，表单或从计算机上传文件/文件.</p></li>
+    <li><div class="st-title">自动保存</div><p>文档和表格没有"保存"按：每一次更改都会在几秒钟内被存储到云端 （所有变化已存储到Drive）.</p></li>
+    <li><div class="st-title">格式设置</div><p>Word （.docx） 和 Excel （.xlsx） 文件可以在 Drive 中打开和编辑;反之，您可以通过下载存储.docx， .xlsx， .pdf， .csv 格式的文件.</p></li>
+  </ol>
+
+  <h3>2. 存储： 15 GB 是多少？</h3>
+  <p>免费的 Google 帐户 <b>15 GB 的</b> 提供住宿 ，并 <b>在 Gmail，Google Drive 和 Google 照片之间共享</b>如果您的手机照片自动上传到Photos，那么可能没有足够的空间.请尝试计算器 （大小概率，平均值）.</p>
+  <div class="card" id="m13-xotira">
+    <style>
+      #m13-xotira .m13x-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+      #m13-xotira label{display:flex;justify-content:space-between;font-size:.88rem;color:var(--text-2)}
+      #m13-xotira output{font:600 .85rem var(--f-mono);color:var(--accent)}
+      #m13-xotira input[type=range]{width:100%;accent-color:var(--accent)}
+      #m13-xotira .m13x-bar{display:flex;height:26px;border-radius:13px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line);margin-top:14px}
+      #m13-xotira .m13x-bar i{display:block;height:100%;transition:width .3s}
+      #m13-xotira .m13x-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--text-2);margin-top:6px}
+      #m13-xotira .m13x-leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--c)}
+      #m13-xotira .m13x-res{margin-top:10px;font-weight:700}
+    </style>
+    <h4 style="margin-top:0">15 GB 的计算器</h4>
+    <div class="m13x-g">
+      <div><label>手机上的图片 <output data-o="foto">0</output></label><input type="range" min="0" max="6000" step="100" value="1500" data-k="foto" aria-label="图片数量"></div>
+      <div><label>🎬视频 （分钟） <output data-o="video">0</output></label><input type="range" min="0" max="120" step="5" value="20" data-k="video" aria-label="视频分钟"></div>
+      <div><label>️ Gmail 的邮件 （千） <output data-o="pochta">0</output></label><input type="range" min="0" max="50" step="1" value="5" data-k="pochta" aria-label="邮件数量"></div>
+      <div><label>采访音频 （小时） <output data-o="audio">0</output></label><input type="range" min="0" max="100" step="1" value="10" data-k="audio" aria-label="音频时间"></div>
+    </div>
+    <div class="m13x-bar"><i style="background:#F2706A" data-b="foto"></i><i style="background:#A78BFA" data-b="video"></i><i style="background:#FBBF24" data-b="pochta"></i><i style="background:#34D399" data-b="audio"></i></div>
+    <div class="m13x-leg"><span style="--c:#F2706A">图片：</span><span style="--c:#A78BFA">视频：</span><span style="--c:#FBBF24">邮箱：</span><span style="--c:#34D399">音频 的</span></div>
+    <div class="m13x-res"></div>
+    <p style="margin:6px 0 0;font-size:.85rem;color:var(--text-2)">图片大约3MB，全高清视频1分钟大约100MB，1000封邮件大约50MB，1小时MP3音频大约60MB.Google Docs，Sheets，Slides和Forms的文件占用空间非常少.</p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m13-xotira'); if(!w) return;
+    var kat={foto:3,video:100,pochta:50,audio:60}; var LIM=15*1024;
+    function upd(){
+      var jami=0, mb={};
+      w.querySelectorAll('input[type=range]').forEach(function(r){ var k=r.getAttribute('data-k'), v=+r.value; mb[k]=v*kat[k]; jami+=mb[k]; w.querySelector('[data-o="'+k+'"]').textContent=v; });
+      var sc=Math.max(jami,LIM);
+      for(var k in mb){ w.querySelector('[data-b="'+k+'"]').style.width=(mb[k]/sc*100)+'%'; }
+      var gb=(jami/1024).toFixed(1), res=w.querySelector('.m13x-res');
+      if(jami>LIM){ res.style.color='var(--bad)'; res.textContent='⛔ '+gb+' GB 超过15GB！ 新的问卷回复和邮件将不再存储. 解决方案：删除不需要的视频或移动图片.'; }
+      else if(jami>LIM*0.85){ res.style.color='var(--warn)'; res.textContent='⚠️ '+gb+' GB / 15GB 几乎没有空间.'; }
+      else { res.style.color='var(--ok)'; res.textContent='✅ '+gb+' GB / 15GB 项目 . 再进行研究 '+((LIM-jami)/1024).toFixed(1)+' GB bo‘sh.'; }
+    }
+    w.querySelectorAll('input[type=range]').forEach(function(r){ r.addEventListener('input',upd); });
+    upd();
+  })();
+  </script>
+
+  <h3>3. 交换：不是链接，而是权限</h3>
+  <p>在连接文件时 ，您必须将其 <b>是谁</b> 和第 <b>他能做什么</b> 这是研究数据保护的第一层.</p>
+  <div class="table-wrap"><div class="cap">表 13.4 . 在 Google Drive 中的访问权限</div>
+  <table><thead><tr><th>角色</th><th>可以查看</th><th>留下一个评论</th><th>可以编辑</th><th>什么时候发放</th></tr></thead><tbody>
+    <tr><td>查看者（Viewer）</td><td>✅</td><td>❌</td><td>❌</td><td>在向教师或组织发送最终报告时</td></tr>
+    <tr><td>评论员</td><td>✅</td><td>✅</td><td>❌</td><td>科学负责人对问卷问题发表意见</td></tr>
+    <tr><td>编辑（Editor）</td><td>✅</td><td>✅</td><td>✅</td><td>对于团队中的共同作者</td></tr>
+    <tr><td>所有者（Owner）</td><td colspan="3">所有权利 + 删除和所有权转让</td><td>文件创建者 （单一）</td></tr>
+  </tbody></table></div>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">有限制</h4><p style="margin:0">只有您匿名指定的人才能访问该文件.受访者可以查看 <b>唯一正确的选择</b>.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--warn)">有链接的任何人 （Anyone with the link）</h4><p style="margin:0">链接到哪里去，文件也就在那里.对于公开的广告或演示文稿来说很好，但对原始数据来说可能是危险的.</p></div>
+  </div>
+  <div class="w-order" data-title="文件安全共享给科研负责人的程序" data-desc="请将步骤按正确顺序排列。"><script type="application/json">
+  ["在驱动器上选择文件，然后点击\"共享\"按","输入科学负责人的电子邮件地址","选择角色：  评论员","检查通用入口项是否有限制","发送短信并点击\"发送\""]
+  </script></div>
+
+  <h3>模拟器：一个协作文档</h3>
+  <p>三名学生在Google文档中共同撰写一份报告：阿齐兹，玛丽卡和贾瓦希尔. 在Google文档中一起撰写"学生的休时间". 按顺序运行事件并将其显示在右边 <b>版本日期</b>警告：有人犯错误，你能挽回吗？</p>
+  <div class="card" id="m13-docs">
+    <style>
+      #m13-docs .m13d-g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+      @media (max-width:700px){#m13-docs .m13d-g{grid-template-columns:1fr}}
+      #m13-docs .m13d-doc{background:#fff;color:#1A2233;border-radius:12px;padding:18px 20px;border:1px solid var(--line);min-height:250px;font:400 .93rem/1.6 "Nunito",sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+      #m13-docs .m13d-doc h5{margin:10px 0 2px;font:700 .95rem "Manrope",sans-serif}
+      #m13-docs .m13d-doc p{margin:0 0 4px}
+      #m13-docs .cur{display:inline-block;font:700 .7rem var(--f-body);color:#fff;padding:0 5px;border-radius:4px;margin-left:3px;vertical-align:1px}
+      #m13-docs .sug{background:rgba(5,150,105,.15);color:#047857;text-decoration:underline}
+      #m13-docs .del{background:rgba(220,38,38,.12);color:#B91C1C;text-decoration:line-through}
+      #m13-docs .kom{background:rgba(251,191,36,.35)}
+      #m13-docs .m13d-top{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+      #m13-docs .av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 .75rem var(--f-body)}
+      #m13-docs .m13d-h{list-style:none;margin:0;padding:0;max-height:270px;overflow:auto}
+      #m13-docs .m13d-h li{padding:7px 9px;border-radius:9px;border:1px solid var(--line);margin-bottom:5px;font-size:.84rem;cursor:pointer}
+      #m13-docs .m13d-h li:hover{border-color:var(--accent)}
+      #m13-docs .m13d-h li.on{background:rgba(var(--accent-rgb),.12);border-color:var(--accent)}
+      #m13-docs .m13d-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+      #m13-docs .m13d-msg{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:.9rem}
+    </style>
+    <div class="m13d-top"><b>报告：学生的空时间</b><span style="flex:1"></span><span class="av" style="background:#2563EB">一个</span><span class="av" style="background:#DB2777">没有</span><span class="av" style="background:#059669">时间：</span><span class="chip" style="padding:3px 10px">有限制</span></div>
+    <div class="m13d-g">
+      <div class="m13d-doc"></div>
+      <div><b style="font-size:.9rem">版本日期</b><p style="margin:2px 0 8px;font-size:.8rem;color:var(--text-2)">点击版本，你会看到; Shu将恢复版本返回.</p><ul class="m13d-h"></ul><button class="btn sm m13d-tik" type="button" disabled>恢复此版本</button></div>
+    </div>
+    <div class="m13d-btns"></div>
+    <div class="m13d-msg">1-hodisadan boshlang.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m13-docs'); if(!w) return;
+    var C={A:['Aziz','#2563EB'],M:['Malika','#DB2777'],J:['Javohir','#059669']};
+    function cur(k){ return '<span class="cur" style="background:'+C[k][1]+'">'+C[k][0]+'</span>'; }
+    var S0={kirish:'',natija:'',xulosa:'',kom:false,sug:false,del:false,acc:false};
+    var steps=[
+      {b:'1. 写出 Aziz 的输入',k:'A',f:function(s){s.kirish='调查目的是了解安第州立大学一年级的学生们如何度过他们的空时间. 120名学生参与了这项调查.';},m:'当 Aziz 打字时，其他人会看到蓝色的标签. 保存没有按下文档自行保存.'},
+      {b:'2. 增加业主结果',k:'M',f:function(s){s.natija='46%的受访者说他们大部分时间是在社交媒体上度过，22%的人在体育运动中度过，18%的人在阅读书籍中度过，14%的人还在做额外的工作.';},m:'两个人同时在不同的分区写，没有文件冲突.'},
+      {b:'3 ， 领导人留下说明',k:'J',f:function(s){s.kom=true;},m:'科研负责人扮演"评论员"：不能修改文本，但留下一个注释：46% 120的人中有多少？写出绝对数量. （这里Javohir阅读了领导的注释）'},
+      {b:'4 ， 响应者在提示模式下进行校正',k:'J',f:function(s){s.sug=true;},m:'宝石没有删除文本，而是在邀请模式中添加了.绿色的是被邀请的文本.'},
+      {b:'5. 玛丽卡接受邀请',k:'M',f:function(s){if(s.sug){s.acc=true;s.sug=false;s.kom=false;}},m:'建议被接受，并标记为"已解决".'},
+      {b:'6.  Javohir删除随机结果',k:'J',f:function(s){s.del=true;s.natija='';},m:'！ 回复者标记了错误的节目，并按Delete. 结果丢失了... 从版本历史记录中选择一个有结果的版本，然后恢复！'},
+      {b:'7. 阿齐兹写下结论',k:'A',f:function(s){s.xulosa='Xulosa: talabalar bo‘sh vaqtining katta qismi raqamli muhitda o‘tmoqda; bu universitetning onlayn klub va loyihalarni rivojlantirishi uchun imkoniyat.';},m:'文件已完成.所有的版本记录都被保存了下来.'}
+    ];
+    var hist=[], st=JSON.parse(JSON.stringify(S0)), next=0, sel=-1;
+    var doc=w.querySelector('.m13d-doc'), hl=w.querySelector('.m13d-h'), msg=w.querySelector('.m13d-msg'), tik=w.querySelector('.m13d-tik'), btns=w.querySelector('.m13d-btns');
+    function render(s,k){
+      var nat=s.natija;
+      if(nat && s.acc) nat=nat.replace('46 foizi','46 foizi (55 nafar)');
+      if(nat && s.sug) nat=nat.replace('46 foizi','46 foizi<span class="sug"> (55 nafar)</span>');
+      if(nat && s.kom) nat=nat.replace('46 foizi','<span class="kom" title="Izoh">46 foizi</span>');
+      var h='<h5>1. Kirish</h5><p>'+(s.kirish||'<i style="color:#9AA3B2">…bo‘sh</i>')+(k==='A'&&s.kirish&&!s.xulosa?cur('A'):'')+'</p>';
+      h+='<h5>2. Natijalar</h5><p>'+(nat||'<i style="color:#9AA3B2">…bo‘sh</i>')+(k&&k!=='A'&&!s.xulosa?cur(k):'')+'</p>';
+      if(s.kom) h+='<p style="font-size:.8rem;background:#FEF3C7;border-radius:8px;padding:6px 8px;color:#92400E">💬 <b>科学负责人：</b> 46% 乘以 120 人是多少？</p>';
+      h+='<h5>3. Xulosa</h5><p>'+(s.xulosa||'<i style="color:#9AA3B2">…bo‘sh</i>')+(s.xulosa&&k==='A'?cur('A'):'')+'</p>';
+      doc.innerHTML=h;
+    }
+    function drawHist(){
+      hl.innerHTML='';
+      hist.forEach(function(v,i){ var li=document.createElement('li'); li.className=(i===sel?'on':''); li.innerHTML='<b style="color:'+C[v.k][1]+'">'+C[v.k][0]+'</b> · 10:'+(10+i*3)+' — '+v.t; li.addEventListener('click',function(){ sel=i; render(v.s,null); tik.disabled=(i===hist.length-1); drawHist(); msg.textContent='Siz '+(i+1)+'您正在查看的版本. 点击此按恢复.'; }); hl.appendChild(li); });
+    }
+    function drawBtns(){
+      btns.innerHTML='';
+      if(next<steps.length){ var b=document.createElement('button'); b.type='button'; b.className='btn sm primary'; b.textContent=steps[next].b; b.addEventListener('click',run); btns.appendChild(b); }
+      var r=document.createElement('button'); r.type='button'; r.className='btn sm'; r.textContent='↺ Qaytadan'; r.addEventListener('click',function(){ hist=[]; st=JSON.parse(JSON.stringify(S0)); next=0; sel=-1; tik.disabled=true; render(st,null); drawHist(); drawBtns(); msg.textContent='1-hodisadan boshlang.'; }); btns.appendChild(r);
+    }
+    function run(){
+      var S=steps[next]; S.f(st); hist.push({t:S.b.replace(/^\d+\.\s*/,''),k:S.k,s:JSON.parse(JSON.stringify(st))}); sel=hist.length-1; next++;
+      render(st,S.k); drawHist(); drawBtns(); tik.disabled=true; msg.textContent=S.m;
+    }
+    tik.addEventListener('click',function(){
+      if(sel<0) return; var v=hist[sel]; st=JSON.parse(JSON.stringify(v.s)); st.del=false;
+      hist.push({t:'«'+v.t+'» versiyasi tiklandi',k:'A',s:JSON.parse(JSON.stringify(st))}); sel=hist.length-1; tik.disabled=true;
+      render(st,null); drawHist();
+      msg.innerHTML=st.natija?'✅ <b>我们得到了结果！</b> 由于版本历史记录，没有任何丢失. 请注意：恢复也会被记录为新版本历史记录永远不会被删除':'这个版本没有结果.请尝试另一个 （有结果的） 版本.';
+    });
+    render(st,null); drawBtns();
+  })();
+  </script>
+  <div class="callout warn"><span class="ct">注意</span><p>在模拟器中恢复结果后，点击事件7 团队将继续在复原版本上工作. <b>文件 → 版本记录 → 查看版本记录</b> 通过Ctrl+Alt+Shift+H来完成. 请给关键步骤一个名称： 发送到主管的选项</p></div>
+
+  <h3>其他有用的功能</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">Google文档</h4><ul class="clean"><li>语音打字 （Voice typing） 用于面试视频</li><li>在注释中 <code>没有 @ name</code> 给同事分配任务</li><li>内容和标题风格 （如第5讲的Word原则）</li><li>线下模式  在没有互联网的情况下写作</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">Google 页面</h4><ul class="clean"><li>将表单回复自动放入新行</li><li><code>=COUNTIF</code>, <code>=AVERAGE</code>, <code>=QUERY</code> 功能如：</li><li>查看谁更改了哪个单元格 （单元格历史）</li><li>保护页面或范围 （Protect range）</li></ul></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="集体合作" data-sub="主题 13.3">
+  <h2>在社会学研究过程中组织团队和远程合作的可能性</h2>
+  <p class="lead-p">现代社会学研究很少是单人工作.一个人做调查，三个或四个人在现场进行实地调查，另一个人编码数据，所有人都在写报告.他们可能来自不同城市. <b>一个数字的观众</b>现在，我们可以看到</p>
+
+  <h3>云中的研究输送机</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 700 170" role="img" aria-label="从Forms到Slides的研究线索">
+      <g font-family="Nunito, sans-serif" font-size="13" text-anchor="middle">
+        <rect x="10" y="50" width="120" height="70" rx="14" fill="#E0E7FF" stroke="#6366F1" stroke-width="2"/><text x="70" y="80" fill="#3730A3" font-weight="700">Google Forms</text><text x="70" y="100" fill="#4B5563" font-size="11">收集数据</text>
+        <rect x="150" y="50" width="120" height="70" rx="14" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/><text x="210" y="80" fill="#166534" font-weight="700">在 Google 页面中</text><text x="210" y="100" fill="#4B5563" font-size="11">存储，计算</text>
+        <rect x="290" y="50" width="120" height="70" rx="14" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/><text x="350" y="80" fill="#854D0E" font-weight="700">图表可以</text><text x="350" y="100" fill="#4B5563" font-size="11">vizuallashtirish</text>
+        <rect x="430" y="50" width="120" height="70" rx="14" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text x="490" y="80" fill="#1E40AF" font-weight="700">Google Docs</text><text x="490" y="100" fill="#4B5563" font-size="11">编写报告</text>
+        <rect x="570" y="50" width="120" height="70" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/><text x="630" y="80" fill="#9F1239" font-weight="700">在Google Slides中</text><text x="630" y="100" fill="#4B5563" font-size="11">提供</text>
+        <g stroke="#94A3B8" stroke-width="2.5" fill="none"><path d="M130 85h20"/><path d="M270 85h20"/><path d="M410 85h20"/><path d="M550 85h20"/></g>
+        <rect x="10" y="135" width="680" height="26" rx="13" fill="#F1F5F9" stroke="#CBD5E1"/><text x="350" y="153" fill="#334155" font-size="12">️ 一个 Google Drive 的文件 · 团队成员按角色登录 · 在 Meet 和 Calendar 上进行对话</text>
+        <text x="350" y="30" fill="#334155" font-size="14" font-weight="700">一个研究一个云管</text>
+      </g>
+    </svg>
+    <figcaption><b>13.1 图</b> 在线社会学调查的云工作流</figcaption>
+  </figure>
+
+  <h3>群组角色和访问权限</h3>
+  <div class="table-wrap"><div class="cap">表13.5 . 学生研究小组的样本结构</div>
+  <table><thead><tr><th>角色</th><th>作用</th><th>主要工具</th><th>权限</th></tr></thead><tbody>
+    <tr><td>项目负责人 （协调员）</td><td>规划，时间表和最终编辑</td><td>日历，文档</td><td>文件所有者</td></tr>
+    <tr><td>问卷作者</td><td>构建问题，测试请求</td><td>在Forms中</td><td>Muharrir</td></tr>
+    <tr><td>现场工作人员 （面试官）</td><td>寻找和采访受访者</td><td>联系方式 （电话）， Meet</td><td>只有填写调查问卷的链接</td></tr>
+    <tr><td>数据分析师</td><td>清除，编码和计算</td><td>文件表</td><td>编辑器 （回复表）</td></tr>
+    <tr><td>科学负责人</td><td>方法监督和咨询</td><td>文档注释</td><td>评论员</td></tr>
+  </tbody></table></div>
+
+  <h3>文件和文件命名习惯</h3>
+  <p>如果云没有秩序，那么"云"很快就会变成"区". 简单的规则可以节省团队花费数小时的时间：</p>
+  <pre class="code"><span class="code-cap">模拟结构</span>2026_首次_研究  01_计划_和_程序  02_问卷 → 问卷_v3_2026-11-20.docx  03_原材料 → 答案_2026-11-28.xlsx   <span class="tc"># 只有分析师和管理员</span>
+   04_分析  05_报告_和_演讲</pre>
+  <div class="dodont">
+    <div class="do"><h4>✓ 这样做</h4><ul><li>按数字排序文件 （01_ ， 02_...）</li><li>以 YYYY-MM-DD 格式编写日期 文件自行排序</li><li>一个"真相来源"：一个基本表</li><li>给关键版本提供名称</li></ul></div>
+    <div class="dont"><h4>不要这样做</h4><ul><li>新_纸，最后的.docx</li><li>打开原始数据给任何有空气的人</li><li>在 Telegram 上转换 5 份文件</li><li>在私人 Gmail 中不添加组文件</li></ul></div>
+  </div>
+
+  <h3>远程合作的社会学方面</h3>
+  <p>云合作不仅是一种技术便利， <b>社会进程</b> 作为一个社会学家，请注意以下几点：</p>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">⚖️</div><h4>数字鸿沟</h4><p>团队成员可能没有稳定的互联网和电脑. 在分配任务时，请考虑到这一点 （离线模式，手机应用程序）.</p></div>
+    <div class="feature"><div class="ic">👁</div><h4>分享的透明度</h4><p>版本历史记录显示了谁做了多少，这有助于公平的评估，但它也可能看起来像是"观察"，即预先达成团队规则.</p></div>
+    <div class="feature"><div class="ic">🕒</div><h4>同步和异步工作</h4><p>一个好的团队能够平衡这两种方式.</p></div>
+    <div class="feature"><div class="ic">🔐</div><h4>责任</h4><p>当受访者数据存储在云端时，整个团队有责任保护这些数据 （第1516讲）.</p></div>
+  </div>
+
+  <div class="w-quiz" data-title="情景问题"><script type="application/json">
+  [{"q":"管理者应该对调查问卷提出意见，但不能自己修改文本.","o":["Sharhlovchi","Muharrir","Ko‘ruvchi","Egasi"],"a":0,"e":"评论员可以留言，但不能进行编辑."},
+   {"q":"焦点小组正在线上与安第和南门的参与者进行. 你必须首先做什么？","o":["获取参与者的下载同意","立即将视频上传到 YouTube","赋予所有人编辑权限","关闭相机"],"a":0,"e":"在下载之前提供知情同意是研究伦理的基本要求."},
+   {"q":"某人在会上意外地删除了报告中的部分. 最好的做法是？","o":["恢复版本日期之前的状态","从头来重写分区","打开新文件","从组中删除用户"],"a":0,"e":"版本日期就是这样的场合."},
+   {"q":"对于一个包含受访者电话号码的表，应该有什么样的\"总入口\"？","o":["Cheklangan","任何有链接的人 — 查看者","任何有链接的人 — 编辑者","Internetda ommaviy"],"a":0,"e":"个人信息只能被授权的会员访问."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="常见错误" data-sub="注意">
+  <h2>常见错误</h2>
+  <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确的方式</th></tr></thead><tbody>
+    <tr><td>任何有空气的人可以与编辑分享</td><td>如果链接超出群组，陌生人会修改或删除数据</td><td>分享姓名，最小必要的角色</td></tr>
+    <tr><td>仅存储在云端，不启动离线模式</td><td>在没有互联网的现场中停止工作</td><td>离线模式 + 定期下载的备份</td></tr>
+    <tr><td>共享多个文件副本</td><td>不知道哪个是最后一个副本，数据丢失</td><td>一个云文件和链接</td></tr>
+    <tr><td>帐户没有双层保护</td><td>如果密码被盗，整个研究档案就会打开</td><td>启动2FA，使用强密码</td></tr>
+    <tr><td>照片自动上传到 Photos，以填满 15 GB</td><td>无法保存新的问卷回复和邮件</td><td>定期监控内存</td></tr>
+    <tr><td>学生个人账户中的团队文件是否被置</td><td>如果他完成了课程，那么他的文件就会消失.</td><td>将所有权转移给项目负责人或共享磁盘</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="巩固" data-sub="练习">
+  <h2>巩固</h2>
+  <div class="minut"><h4>// 1 分钟记住</h4><ol>
+    <li>云计算是通过互联网提供按需的计算资源; 5个特征：自助服务，广泛访问，资源供应，灵活性和可扩展性.</li>
+    <li>IaaS → PaaS → SaaS：提供商的工作量越来越多.</li>
+    <li>免费帐户： 15GB，使用Gmail+Drive+照片的共用空间.</li>
+    <li>角色：观察者，评论员，编辑，主持人. 个人信息仅限于"受限制".</li>
+    <li>版本日期和报价模式是安全的协作工具.</li>
+    <li>3-2-1：有3个复制品，两种不同的设备，其中一个在另一个位置.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">🎓</span><b>所有和Classroom</b>校内的作业，评价和资料也都存储在云端.</div>
+    <div><span class="e">📱</span><b>已存储的邮件</b>很多人把它当作云计算，但这并不是一个有序的研究存档空间.</div>
+    <div><span class="e">🏛</span><b>my.gov.uz 的网站</b>公共服务也基于云计算：您不拥有文件，而是存储在系统中，而您可以访问它们.</div>
+  </div>
+  <div class="w-tf" data-title="对还是错？"><script type="application/json">
+  [{"s":"在 Google 文档中，每次按Ctrl+S即可保存更改.","a":false,"e":"文档会自动保存."},
+   {"s":"在驱动器上删除的文件将立即永久消失.","a":false,"e":"首先它会落入子，然后在30天内就能恢复."},
+   {"s":"用户在评论角色中无法修改文本.","a":true,"e":"他只能留下一个评论和 （Docs） 邀请."},
+   {"s":"15GB 的免费空间仅限于 Google Drive.","a":false,"e":"它在Gmail，Drive和照片中是共同的."},
+   {"s":"恢复版本将从历史记录中删除之前的版本.","a":false,"e":"Tiklash ham yangi versiya sifatida yoziladi; tarix saqlanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="结业测试" data-sub="检测">
+  <h2>结业测试</h2>
+  <div class="w-quiz" data-title="讲座 13 结业测试"><script type="application/json">
+  [{"q":"云计算的核心是什么？","o":["计算资源通过互联网提供按需服务","文件只能存储在记忆录中","计算机无法连接到网络","将所有应用程序安装到计算机"],"a":0,"e":"用户不是得到设备，而是服务."},
+   {"q":"下面哪一个是SaaS模式的例子？","o":["Google Sheets","虚拟服务器租","为开发人员提供平台","Shaxsiy kompyuter"],"a":0,"e":"通过浏览器访问一个现成的应用程序."},
+   {"q":"根据NIST，什么是云的标志？","o":["只有一个设备登录","按需自助服务","Tezkor moslashuvchanlik","O‘lchanadigan xizmat"],"a":0,"e":"而是通过各种设备访问网络."},
+   {"q":"免费的15GB Google帐户将在哪些服务之间分配？","o":["在Gmail，Drive和照片中","Faqat Drive","文档和表格","在YouTube和地图上"],"a":0,"e":"三种服务的共享内存."},
+   {"q":"最适合查找学术论文的评论服务？","o":["Google Scholar","Google Trends","Google Calendar","Google Keep"],"a":0,"e":"学术出版物搜索引擎."},
+   {"q":"如果谷歌趋势得分是100，那意味着什么？","o":["选择时期的最高相对利","精确的100个搜索","100 ming foydalanuvchi","100% respondent qo‘llab-quvvatladi"],"a":0,"e":"Shkala nisbiy: 0–100."},
+   {"q":"为了让同事有权编辑文本，你需要什么角色？","o":["Muharrir","Ko‘ruvchi","Sharhlovchi","Mehmon"],"a":0,"e":"只有编辑者可以进行编辑."},
+   {"q":"建议修改不更改文本的可能性是什么？","o":["Taklif rejimi","Versiyalar tarixi","Offlayn rejim","Ovozli yozish"],"a":0,"e":"建议模式等待作者确认."},
+   {"q":"3-2-1备份规则的含义是什么？","o":["3个副本，两种工具，1个在其他地方.","3个密码，2个帐户，1个设备","3天，2周，1个月","3个文件，2个文件，1个链接"],"a":0,"e":"为了避免一场灾难摧毁所有的副本."},
+   {"q":"回答者应该如何分享包含个人信息的文件？","o":["限制访问，姓名，最小角色","任何有评论的人都可以编辑","链接到开放的 Telegram 通道","在社交网络上截图"],"a":0,"e":"仅限必要的人员是数据保护的基础."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="复习题" data-sub="问答">
+  <h2>复习题</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>云计算是什么？</summary><p>基于网络的模型，服务器，内存和应用程序等计算资源可以随时在任何地方使用.这些资源都位于提供商的数据中心中.</p></details>
+    <details class="qa"><summary>云的五个主要特征.</summary><p>根据需求自助服务;广泛的网络访问;资源供应;快速适应性;可扩展的服务 （NIST ， 2011）.</p></details>
+    <details class="qa"><summary>什么是IaaS，PaaS和SaaS模型的区别？</summary><p>提供商所做的工作量包括： IaaS 仅基础设施 （虚拟服务器）， PaaS 软件开发平台， SaaS 完全的应用程序 （谷歌文档，Gmail）.</p></details>
+    <details class="qa"><summary>哪些谷歌服务在社会学研究的哪个阶段被使用？</summary><p>出版物：Scholar;数据收集：Forms，Meet;存储和分析：Sheets，Drive;报告：Docs;演示文稿：Slides;规划：Calendar;公共利益：Trends.</p></details>
+    <details class="qa"><summary>解释Google Drive的访问权限.</summary><p>观众只能阅读;评论员留言;编辑者进行编辑;所有者保留所有权，删除和转让.</p></details>
+    <details class="qa"><summary>限制和所有有空气的模式之间的区别是什么？</summary><p>一个只允许匿名用户访问，另一个则是任何获取链接的人. 只有有限的私人数据可访问.</p></details>
+    <details class="qa"><summary>版本历史对研究社区有什么好处？</summary><p>随机删除或恢复错误，查看谁贡献了什么，以名称保存关键步骤 （例如向管理员发送的选项）.</p></details>
+    <details class="qa"><summary>远程协作可能带来哪些社会问题？</summary><p>数字上的差距 （互联网，设备），责任的不确定性，控制感，沟通中断;以及对信息安全的共同责任.</p></details>
+    <details class="qa"><summary>请举例说明“3-2-1”规则。</summary><p>调查结果的三个副本：在笔记本电脑上，外部磁盘 （第二个） 和谷歌驱动器 （另一个位置）. 一次灾难不能把它们全部抹去.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="自主学习" data-sub="任务">
+  <h2>自主学习</h2>
+  <p>科目课程中的独立教育主题： <b>数字社会学研究方法和在线数据收集</b> 这部分课程是关于如何在云计算上进行研究.</p>
+  <ol class="num-list">
+    <li>在Google Drive中创建您选择的主题的研究文件，按照 13.3 的主题结构 （至少有 5 个内部文件，请遵循命名规则）.</li>
+    <li>在 Google 文档中写出一页的研究计划 （问题，目标，3项任务，数据收集方法）;将其交给同学 <b>评论员</b> 接下来，至少要有两个评论.</li>
+    <li>在Google趋势中，比较乌兹别克斯坦的2个关键词与过去12个月的情况，截取图像并以34句写出社会学解释 （请记住比例）.</li>
+    <li>将版本历史记录和共享窗口的屏幕截图添加到报告中.</li>
+  </ol>
+  <div class="w-variant" data-title="个人任务：研究主题"><script type="application/json">
+  ["学生的休方式","年轻人对在线教育的态度","马哈拉活动与青年参与","学生的兼职工作","家庭预算和在线购物","在社交网络上花费的时间","学生宿舍的社交环境","阅读文化：纸质和电子书","影响青年选择职业的因素","使用和满意度的公共交通","学生对健康生活方式的态度","Davlat interaktiv xizmatlaridan (my.gov.uz) foydalanish tajribasi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
+  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>驱动器文件结构是合乎逻辑的，符合命名规则</td><td>1</td></tr>
+    <tr><td>完整的研究计划，有答案 （有合作痕迹）</td><td>1</td></tr>
+    <tr><td>正确设置的访问权限 （含截图）</td><td>1</td></tr>
+    <tr><td>正确解释了谷歌趋势分析</td><td>1</td></tr>
+    <tr><td>报告是有识字的，及时提交</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="小结" data-sub="总结">
+  <h2>小结</h2>
+  <div class="takeaways">
+    <div><b>在云端</b>资源在线，按需提供服务;背后是真实的数据中心.</div>
+    <div><b>在 IaaS · PaaS · SaaS</b>社会学家主要使用SaaS：表单，纸张，文档和幻灯片.</div>
+    <div><b>在Google 实验室</b>学者，趋势，表格，纸张，文档，见面是研究每个阶段的工具.</div>
+    <div><b>15 GB 的</b>监控 Gmail，Drive 和 Photos 的共享存储空间.</div>
+    <div><b>权利</b>浏览者，评论员和编辑;个人信息仅限于限制.</div>
+    <div><b>版本日期</b>没有什么会丢失. 恢复也是新的版本.</div>
+    <div><b>团队</b>角色，文件结构和命名习惯是远程协作的基础.</div>
+    <div><b>安全性</b>云是可靠的，它提供强大的密码，2FA和3-2-1备份.</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>你的本课成绩</h2>
+  <p style="color:var(--text-2);margin:0">成绩保存在此浏览器中。请阅读所有章节，完成练习和任务。</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>我的笔记</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
+</section>
+<nav class="pager"><a class="prev" href="12_Internet_va_ijtimoiy_tarmoqlarda_sotsiologik_malumotlarni_yig.html"><small>← 上一个课</small><b>报告12 . 在互联网和社交网络上收集社会学数据</b></a><a class="next" href="14_Raqamli_platformalar_va_onlayn_kommunikatsiyaning_jamiyatdagi.html"><small>下一个课 →</small><b>第十四报告 . 数字平台和在线通信在社会中的作用</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 根据"数字信息技术学科计划 （RAT1106） " <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">： 首页 · eduhakimov.github.io</a></footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>
+<script>
+/* ===== Dasturlash asoslari — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'rt26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'rt26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('rt26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('rt26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'章节'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' 个章节'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('标签页 '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'测试','检验你的知识');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">问题 '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>正确！</b> ':'<b>错误。</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← 上一页'); var nextBtn=el('button','btn sm primary','下一页 →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'结果':'下一页 →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'测试'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'优秀！你已经很好地掌握了本主题。':p>=71?'成绩不错。回顾一下你答错的题目。':p>=56?'及格。请再读一遍本主题。':'请重新阅读本主题，然后再做一次测试。';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' 个正确答案（共 '+data.length+' 题）</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ 重做</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='上次成绩：'+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'正确 / 错误','这个说法正确吗？');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">正确</button><button class="btn sm" type="button" data-v="0">错误</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'正确':'错误')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'正确/错误'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ 再来'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'匹配','配对');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','先点击左列中的一项，再点击右列中与之对应的一项。'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('请先从左列中选择'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>太棒了！</b> 全部配对完成。错误次数：'+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'匹配'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">哪个键？</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>正确：<b>'+right+'</b> / '+total+'</span><span>连对：<b>'+streak+'</b></span><span>最佳：<b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'快捷键'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'界面导览','点击各个圆点进行了解');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>选择一个圆点</b><p>点击图片上带编号的圆点——每个元素的作用会显示在这里。</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' 已学习'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'个人任务','查找你的题目');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">你在点名册中的序号：</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="例如 7"><button class="btn primary sm" type="button">显示</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('请输入数字');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">你的题目 — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+' 号：按列表循环，对应第 '+(k+1)+' 题。</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','已完成'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ 已完成':'已完成'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' 分'):(n+' / '+items.length+' 已完成'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ /* li matnini bitta flex bandga o‘raymiz: ichidagi <code>/<b> alohida flex bo‘lib qolmasin (telefonda toshib ketadi) */
+    var ct=document.createElement('span'); ct.className='ct'; while(li.firstChild) ct.appendChild(li.firstChild); li.appendChild(ct);
+    li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' 分</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- JADVALLAR: .table-wrap siz jadvalni o‘rash (telefonda gorizontal aylantiriladi, sahifa toshmaydi) ---- */
+$$('table').forEach(function(t){ if(t.closest('.table-wrap,.widget,.pyw,pre')) return; var w=el('div','table-wrap',''); t.parentNode.insertBefore(w,t); w.appendChild(t); });
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">开始</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='继续';return;} bs[0].textContent='暂停'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='开始';toast('⏰ 时间到！');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='开始'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='正在保存…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ 已保存'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length+$$('.w-py').filter(function(w){return w.querySelector('script.testlar');}).length+$$('.w-sql').filter(function(w){return w.querySelector('script.yechim');}).length+$$('.w-web').filter(function(w){return w.querySelector('script.talablar');}).length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>已读章节</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>已完成的练习</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>练习总成绩</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>已完成的实践步骤</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd,.w-py,.w-sql,.w-web').forEach(function(w){ if(!w.id) return; var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('要删除本课的所有成绩和标记吗？')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='已完成：<b>'+d+' / '+data.length+'</b>'+(p?' · 预测正确：<b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'实验预测'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'全部收起':'全部展开'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>实验 '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ 任务——动手完成</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ 观察</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? 先做预测</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ 结果</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 为什么会这样？——解释</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ 再试一次</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">:ik-qalam: 我的观察与结论</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 查看结果与解释</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ 已完成':'已完成')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('先做预测，学习效果更好。仍要打开解释吗？')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ 已完成':'已完成'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+
+</script>
+
+</body>
+</html>
