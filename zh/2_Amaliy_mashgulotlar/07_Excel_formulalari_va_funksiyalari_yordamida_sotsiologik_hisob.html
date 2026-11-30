@@ -826,7 +826,7 @@ code{color:var(--accent)}
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
     <tr><td><code>=E2+E3+E4/3</code></td><td>只有E4可以分割，平均值是错误的</td><td><code>=AVERAGE(E2:E4)</code> 或根据 <code>=(E2+E3+E4)/3</code></td></tr>
-    <tr><td><code>=I2/K2*100</code> 复制到右边</td><td>在J5中 <code>=J2/L2*100</code> 现在我们已经知道了.</td><td><code>=I2/$K$2*100</code></td></tr>
+    <tr><td><code>=I2/K2*100</code> 复制到右边</td><td>在J5中 <code>=J2/L2*100</code> → #DIV/0!</td><td><code>=I2/$K$2*100</code></td></tr>
     <tr><td><code>=COUNTIF(B2:B13;Ayol)</code></td><td>#NAME?</td><td><code>"Ayol"</code> 在副本</td></tr>
     <tr><td><code>=AVERAGEIF(E2:E13;"Shahar";D2:D13)</code></td><td>错误的条件 → #DIV/0！</td><td><code>=AVERAGEIF(D2:D13;"Shahar";E2:E13)</code></td></tr>
     <tr><td>输入值在E13的范围内 <code>=SUM(E2:E13)</code></td><td>循环链接</td><td>将结果写在数据下方的单行中</td></tr>
