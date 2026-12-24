@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Лекция 3. Социологические базы данных и управление ими — Цифровые информационные технологии</title>
-<meta name="description" content="Вы провели опрос 600 студентов. Ответы лежат в Telegram, в двух файлах Excel и в тетради. Через месяц руководитель спрашивает: «Сколько часов в неделю сидят в соцсетях студентки 2-го курса из Асаки?» Уйдёт ли на поиск ответа день или секунда — зависит от того, как хранятся данные. На этом занятии">
+<meta name="description" content="Вы опросили 600 студентов. Ответы — в Telegram, в двух файлах Excel и в тетради. Через месяц руководитель спрашивает: «Сколько часов в неделю проводят в соцсетях второкурсницы из Асаки?» Уйдёт на поиск ответа день или секунда — зависит от того, как сохранены данные.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/1_Maruza_darslari/03_Sotsiologik_malumotlar_bazalari_va_ularni_boshqarish.html">
 <meta name="theme-color" content="#F7F5F0">
@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/1_Maruza_darslari/03_Sotsiologik_malumotlar_bazalari_va_ularni_boshqarish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/1_Maruza_darslari/03_Sotsiologik_malumotlar_bazalari_va_ularni_boshqarish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/1_Maruza_darslari/03_Sotsiologik_malumotlar_bazalari_va_ularni_boshqarish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/1_Maruza_darslari/03_Sotsiologik_malumotlar_bazalari_va_ularni_boshqarish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/1_Maruza_darslari/03_Sotsiologik_malumotlar_bazalari_va_ularni_boshqarish.html">
 </head>
 <body data-prog="rat">
-<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "rat", "title": "Социологические базы данных и управление ими", "lead": "Вы провели опрос 600 студентов. Ответы лежат в Telegram, в двух файлах Excel и в тетради. Через месяц руководитель спрашивает: «Сколько часов в неделю сидят в соцсетях студентки 2-го курса из Асаки?» Уйдёт ли на поиск ответа день или секунда — зависит от того, как данные <b>хранятся</b>. На этом занятии вы узнаете, что такое база данных, её элементы, принципы ввода, упорядочивания, поиска, обновления и управления данными, а также как социологи пользуются известными базами.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете объяснить понятия база данных, СУБД, таблица, запись, поле и ключ", "вы сможете начертить проект правильно устроенной таблицы для социологических данных (одна строка — один респондент, один столбец — одна переменная)", "вы сможете выбрать первичный ключ и связать таблицы респондентов и ответов", "вы сможете выполнять в симуляторе и в простых SQL-запросах операции ввода, сортировки, поиска, обновления и удаления данных (CRUD)", "вы сможете объяснить возможности использования международных и национальных источников социологических данных (ESS, WVS, порталы открытых данных)", "вы сможете применять правила анонимности, резервного копирования и прав доступа при работе с базой"], "plan": ["Понятие базы данных, её основные элементы и значение для системного хранения социологических данных", "Принципы ввода, упорядочивания, поиска, обновления и управления данными", "Возможности эффективного использования баз данных в социологических исследованиях"], "file": "03_Sotsiologik_malumotlar_bazalari_va_ularni_boshqarish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "rat", "title": "Социологические базы данных и управление ими", "lead": "Вы опросили 600 студентов. Ответы — в Telegram, в двух файлах Excel и в тетради. Через месяц руководитель спрашивает: «Сколько часов в неделю проводят в соцсетях второкурсницы из Асаки?» Уйдёт на поиск ответа день или секунда — зависит от того, <b>как сохранены</b> данные. В этом уроке вы узнаете, что такое база данных и из каких элементов она состоит, принципы ввода, упорядочения, поиска, обновления и управления данными и как социологи пользуются известными базами.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете объяснить понятия база данных, СУБД, таблица, запись, поле и ключ", "вы сможете начертить проект правильно устроенной таблицы для социологических данных (одна строка — один респондент, один столбец — одна переменная)", "вы сможете выбрать первичный ключ и связать таблицы респондентов и ответов", "вы сможете выполнять в симуляторе и в простых SQL-запросах операции ввода, сортировки, поиска, обновления и удаления данных (CRUD)", "вы сможете объяснить возможности использования международных и национальных источников социологических данных (ESS, WVS, порталы открытых данных)", "вы сможете применять правила анонимности, резервного копирования и прав доступа при работе с базой"], "plan": ["Понятие базы данных, её основные элементы и значение для системного хранения социологических данных", "Принципы ввода, упорядочивания, поиска, обновления и управления данными", "Возможности эффективного использования баз данных в социологических исследованиях"], "file": "03_Sotsiologik_malumotlar_bazalari_va_ularni_boshqarish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◎</span><span>Цифровые информационные технологии</span></a>
@@ -643,16 +643,16 @@ code{color:var(--accent)}
 <header class="hero">
   <span class="kicker">Лекция · Цифровая грамотность</span>
   <h1>Социологические базы данных и управление ими</h1>
-  <p class="lead">Вы провели опрос 600 студентов. Ответы лежат в Telegram, в двух файлах Excel и в тетради. Через месяц руководитель спрашивает: «Сколько часов в неделю сидят в соцсетях студентки 2-го курса из Асаки?» Уйдёт ли на поиск ответа день или секунда — зависит от того, как данные <b>хранятся</b>. На этом занятии вы узнаете, что такое база данных, её элементы, принципы ввода, упорядочивания, поиска, обновления и управления данными, а также как социологи пользуются известными базами.</p>
+  <p class="lead">Вы опросили 600 студентов. Ответы — в Telegram, в двух файлах Excel и в тетради. Через месяц руководитель спрашивает: «Сколько часов в неделю проводят в соцсетях второкурсницы из Асаки?» Уйдёт на поиск ответа день или секунда — зависит от того, <b>как сохранены</b> данные. В этом уроке вы узнаете, что такое база данных и из каких элементов она состоит, принципы ввода, упорядочения, поиска, обновления и управления данными и как социологи пользуются известными базами.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Лекция 3</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
     <span class="chip">📱 <b>Цифровые навыки</b> · симуляторы</span>
-    <span class="chip">⚡ Упорядоченные данные — быстрый ответ</span>
+    <span class="chip">⚡ Порядок в данных — быстрый ответ</span>
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>вы сможете объяснить понятия база данных, СУБД, таблица, запись, поле и ключ</li><li>вы сможете начертить проект правильно устроенной таблицы для социологических данных (одна строка — один респондент, один столбец — одна переменная)</li><li>вы сможете выбрать первичный ключ и связать таблицы респондентов и ответов</li><li>вы сможете выполнять в симуляторе и в простых SQL-запросах операции ввода, сортировки, поиска, обновления и удаления данных (CRUD)</li><li>вы сможете объяснить возможности использования международных и национальных источников социологических данных (ESS, WVS, порталы открытых данных)</li><li>вы сможете применять правила анонимности, резервного копирования и прав доступа при работе с базой</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Понятие базы данных, её основные элементы и значение для системного хранения социологических данных</li><li>Принципы ввода, упорядочивания, поиска, обновления и управления данными</li><li>Возможности эффективного использования баз данных в социологических исследованиях</li></ol></div></div><div class="pyto"><p>Bugun siz birinchi marta haqiqiy ma’lumotlar bazasi tili — <b>SQL</b> bilan tanishasiz. Qo‘rqmang: bu dasturlash emas, balki bazaga inglizcha jumla bilan savol berish: «SELECT … FROM … WHERE …» = «ko‘rsat … qayerdan … qaysi shartda».</p></div></section>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>вы сможете объяснить понятия база данных, СУБД, таблица, запись, поле и ключ</li><li>вы сможете начертить проект правильно устроенной таблицы для социологических данных (одна строка — один респондент, один столбец — одна переменная)</li><li>вы сможете выбрать первичный ключ и связать таблицы респондентов и ответов</li><li>вы сможете выполнять в симуляторе и в простых SQL-запросах операции ввода, сортировки, поиска, обновления и удаления данных (CRUD)</li><li>вы сможете объяснить возможности использования международных и национальных источников социологических данных (ESS, WVS, порталы открытых данных)</li><li>вы сможете применять правила анонимности, резервного копирования и прав доступа при работе с базой</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Понятие базы данных, её основные элементы и значение для системного хранения социологических данных</li><li>Принципы ввода, упорядочивания, поиска, обновления и управления данными</li><li>Возможности эффективного использования баз данных в социологических исследованиях</li></ol></div></div><div class="pyto"><p>Сегодня вы впервые познакомитесь с настоящим языком баз данных — <b>SQL</b>. Не бойтесь: это не программирование, а вопрос к базе английским предложением: «SELECT … FROM … WHERE …» = «покажи … откуда … при каком условии».</p></div></section>
 <div class="hook"><b class="q">Как HEMIS вас «узнаёт»?</b><p>Когда вы заходите в университетскую систему, она мгновенно показывает ваше имя, группу, оценки и посещаемость. Как среди тысяч студентов находятся именно ваши данные? Ответ — <b>база данных</b>: у каждого студента есть уникальный номер <b>ID</b>, а оценки лежат в отдельной таблице и связаны с этим ID. Социолог работает так же: каждый респондент — уникальный код, а его ответы хранятся в таблице под этим кодом. Имя вообще не нужно!</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
@@ -677,25 +677,25 @@ code{color:var(--accent)}
   <h2>Понятие базы данных, её основные элементы и значение для системного хранения социологических данных</h2>
   <p class="lead-p">Представьте библиотеку: если книги свалены кучей, чтобы найти нужную, придётся перебирать всё. Есть каталог, стеллажи и шифры — найдёте за минуту. База данных — такая «библиотека с каталогом» для данных.</p>
 
-  <div class="callout def"><span class="ct">Определение</span><p><strong>Ma’lumotlar bazasi</strong> — ma’lum predmet sohasiga oid, belgilangan qoidalar asosida tuzilgan, kompyuter xotirasida saqlanadigan va MBBT yordamida boshqariladigan o‘zaro bog‘liq ma’lumotlar majmui. Bugungi kunda eng keng tarqalgan — <b>relyatsion (jadvalli) model</b>; uni 1970-yilda IBM olimi Edgar Codd taklif qilgan.</p></div>
+  <div class="callout def"><span class="ct">Определение</span><p><strong>База данных</strong> — совокупность взаимосвязанных данных об определённой предметной области, построенная по заданным правилам, хранящаяся в памяти компьютера и управляемая с помощью СУБД. Сегодня самая распространённая — <b>реляционная (табличная) модель</b>; её предложил в 1970 году учёный IBM Эдгар Кодд.</p></div>
 
   <figure class="fig">
     <svg viewBox="0 0 660 230" role="img" aria-label="Элементы таблицы">
       <g font-family="Nunito, sans-serif" font-size="13">
         <rect x="40" y="40" width="460" height="34" rx="8" fill="#93C5FD"/>
-        <g font-weight="700" fill="#1A2233"><text x="60" y="62">id 🔑</text><text x="140" y="62">jins</text><text x="220" y="62">yosh</text><text x="300" y="62">hudud</text><text x="410" y="62">soat</text></g>
+        <g font-weight="700" fill="#1A2233"><text x="60" y="62">id 🔑</text><text x="140" y="62">пол</text><text x="220" y="62">yosh</text><text x="300" y="62">регион</text><text x="410" y="62">час</text></g>
         <rect x="40" y="78" width="460" height="30" rx="6" fill="#FDE68A"/>
-        <g fill="#1A2233"><text x="60" y="98">1</text><text x="140" y="98">ayol</text><text x="220" y="98">19</text><text x="300" y="98">Andijon</text><text x="410" y="98">3.5</text></g>
+        <g fill="#1A2233"><text x="60" y="98">1</text><text x="140" y="98">женский</text><text x="220" y="98">19</text><text x="300" y="98">Андижан</text><text x="410" y="98">3.5</text></g>
         <rect x="40" y="112" width="460" height="30" rx="6" fill="#F7F5F0" stroke="#D6D3CC"/>
         <g fill="#1A2233"><text x="60" y="132">2</text><text x="140" y="132">erkak</text><text x="220" y="132">21</text><text x="300" y="132">Asaka</text><text x="410" y="132">2.0</text></g>
         <rect x="40" y="146" width="460" height="30" rx="6" fill="#F7F5F0" stroke="#D6D3CC"/>
-        <g fill="#1A2233"><text x="60" y="166">3</text><text x="140" y="166">ayol</text><text x="220" y="166">20</text><text x="300" y="166">Xonobod</text><text x="410" y="166">4.0</text></g>
+        <g fill="#1A2233"><text x="60" y="166">3</text><text x="140" y="166">женский</text><text x="220" y="166">20</text><text x="300" y="166">Xonobod</text><text x="410" y="166">4.0</text></g>
         <rect x="206" y="34" width="62" height="148" rx="10" fill="none" stroke="#F2706A" stroke-width="2.5" stroke-dasharray="6 4"/>
         <g fill="#465068" font-size="12">
           <text x="520" y="62">← поля (столбцы)</text>
-          <text x="520" y="98">← yozuv (satr) = 1 respondent</text>
+          <text x="520" y="98">← запись (строка) = 1 респондент</text>
           <text x="520" y="132">← запись</text>
-          <text x="180" y="206" fill="#F2706A">maydon «yosh» = bitta o‘zgaruvchi</text>
+          <text x="180" y="206" fill="#F2706A">поле «yosh» = одна переменная</text>
           <text x="40" y="26">таблица: respondentlar</text>
         </g>
       </g>
@@ -709,8 +709,8 @@ code{color:var(--accent)}
     <tr><td>Запись</td><td>строка, record, row</td><td>один респондент (или одна семья, махалля, пост)</td></tr>
     <tr><td>Поле</td><td>столбец, field, column, атрибут</td><td>переменная (variable): возраст, пол, мнение</td></tr>
     <tr><td>Тип поля</td><td>тип данных</td><td>тип измерения: число (возраст), текст (комментарий), дата</td></tr>
-    <tr><td>Birlamchi kalit</td><td>Первичный ключ</td><td>код респондента (R-001), номер анкеты</td></tr>
-    <tr><td>Словарь данных</td><td>codebook, метаданные</td><td>kodlash kitobi: «1 = erkak, 2 = ayol, 9 = javob yo‘q»</td></tr>
+    <tr><td>Первичный ключ</td><td>Первичный ключ</td><td>код респондента (R-001), номер анкеты</td></tr>
+    <tr><td>Словарь данных</td><td>codebook, метаданные</td><td>книга кодов: «1 = мужчина, 2 = женщина, 9 = нет ответа»</td></tr>
   </tbody></table></div>
 
   <h3>Электронная таблица (Excel) и база данных: в чём разница?</h3>
@@ -726,14 +726,14 @@ code{color:var(--accent)}
       <defs><marker id="m03-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#465068"/></marker></defs>
       <g font-family="Nunito, sans-serif" font-size="13">
         <rect x="20" y="30" width="180" height="140" rx="14" fill="#99F6E4"/><text x="110" y="54" text-anchor="middle" font-weight="700" fill="#1A2233">respondentlar</text>
-        <g fill="#1A2233"><text x="36" y="82">🔑 id</text><text x="36" y="104">jins</text><text x="36" y="126">tug_yil</text><text x="36" y="148">hudud</text></g>
+        <g fill="#1A2233"><text x="36" y="82">🔑 id</text><text x="36" y="104">пол</text><text x="36" y="126">tug_yil</text><text x="36" y="148">регион</text></g>
         <rect x="240" y="30" width="180" height="140" rx="14" fill="#FDE68A"/><text x="330" y="54" text-anchor="middle" font-weight="700" fill="#1A2233">javoblar</text>
-        <g fill="#1A2233"><text x="256" y="82">ответ_ид</text><text x="256" y="104">respondent_id</text><text x="256" y="126">вопрос_id</text><text x="256" y="148">qiymat</text></g>
-        <rect x="460" y="30" width="180" height="140" rx="14" fill="#C4B5FD"/><text x="550" y="54" text-anchor="middle" font-weight="700" fill="#1A2233">savollar</text>
-        <g fill="#1A2233"><text x="476" y="82">🔑 id</text><text x="476" y="104">matn</text><text x="476" y="126">turi</text><text x="476" y="148">shkala</text></g>
+        <g fill="#1A2233"><text x="256" y="82">ответ_ид</text><text x="256" y="104">respondent_id</text><text x="256" y="126">вопрос_id</text><text x="256" y="148">значение</text></g>
+        <rect x="460" y="30" width="180" height="140" rx="14" fill="#C4B5FD"/><text x="550" y="54" text-anchor="middle" font-weight="700" fill="#1A2233">вопросы</text>
+        <g fill="#1A2233"><text x="476" y="82">🔑 id</text><text x="476" y="104">текст</text><text x="476" y="126">тип</text><text x="476" y="148">shkala</text></g>
         <path d="M252,100 C215,100 100,100 70,82" fill="none" stroke="#465068" stroke-width="2" marker-end="url(#m03-ar)"/>
         <path d="M400,122 C440,122 470,100 488,84" fill="none" stroke="#465068" stroke-width="2" marker-end="url(#m03-ar)"/>
-        <text x="330" y="192" text-anchor="middle" fill="#465068" font-size="12">bitta respondent — ko‘p javob (1 : N);  bitta savol — ko‘p javob (1 : N)</text>
+        <text x="330" y="192" text-anchor="middle" fill="#465068" font-size="12">один респондент — много ответов (1 : N);  один вопрос — много ответов (1 : N)</text>
       </g>
     </svg>
     <figcaption><b>Рис. 3.2.</b> Простая схема базы социологического опроса: внешние ключи (🔗) связывают таблицы</figcaption>
@@ -760,7 +760,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m03-pk'); if(!w) return;
     var C=['anketa_kodi','ism','yosh','telefon','hudud'];
-    var R=[['A-101','Dilnoza','19','+998 90 …12','Andijon'],['A-102','Jasur','20','','Asaka'],['A-103','Dilnoza','19','+998 93 …45','Andijon'],['A-104','Sardor','21','+998 90 …12','Xonobod'],['A-105','Malika','20','+998 97 …78','Asaka']];
+    var R=[['A-101','Dilnoza','19','+998 90 …12','Андижан'],['A-102','Jasur','20','','Asaka'],['A-103','Dilnoza','19','+998 93 …45','Андижан'],['A-104','Sardor','21','+998 90 …12','Xonobod'],['A-105','Malika','20','+998 97 …78','Asaka']];
     var M={0:'✅ <b>anketa_kodi</b> — правильный выбор! Каждое значение уникально и не пусто. Кроме того, он не раскрывает респондента — идеальный ключ для социолога.',1:'❌ <b>ism</b> повторяется (две «Дильнозы»). Кроме того, имя — личные данные: если сделать его ключом и разнести по всей базе, нарушится конфиденциальность.',2:'❌ <b>yosh</b> часто повторяется — ключом быть не может.',3:'❌ <b>telefon</b>: одно значение пусто, одно повторяется (телефон одной семьи). Это ещё и личные данные.',4:'❌ <b>hudud</b> — категория, много респондентов из одного региона.'};
     var tr=w.querySelector('thead tr'), tb=w.querySelector('tbody');
     C.forEach(function(c,i){ var th=document.createElement('th'); th.textContent=c; th.addEventListener('click',function(){ chk(i); }); tr.appendChild(th); });
@@ -769,7 +769,7 @@ code{color:var(--accent)}
       var cnt={}; R.forEach(function(r){ cnt[r[i]]=(cnt[r[i]]||0)+1; });
       [].forEach.call(tb.rows,function(row,k){ [].forEach.call(row.cells,function(td,j){ td.className=''; if(j===i){ var v=R[k][i]; td.className= !v?'emp':(cnt[v]>1?'dup':'uni'); } }); });
       w.querySelector('.m03-fb').innerHTML=M[i];
-      if(window.KG && window.KG.setScore && i===0) window.KG.setScore('m03-pk',1,1,'Birlamchi kalit');
+      if(window.KG && window.KG.setScore && i===0) window.KG.setScore('m03-pk',1,1,'Первичный ключ');
     }
   })();
   </script>
@@ -792,11 +792,11 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">Таблица 3.2. Основные операции и их вид в SQL</div>
   <table><thead><tr><th>Операция</th><th>Значение</th><th>SQL</th><th>Принцип</th></tr></thead><tbody>
     <tr><td>Ввод</td><td>добавить новую запись</td><td><code>INSERT INTO … VALUES …</code></td><td>валидация: возраст 16–99, обязательные поля заполнены</td></tr>
-    <tr><td>Поиск (фильтрация)</td><td>найти записи, соответствующие условию</td><td><code>SELECT ... WHERE (Выберите)</code></td><td>aniq shart; matn qiymatlari bir xil yozilgan bo‘lsin</td></tr>
-    <tr><td>Сортировка</td><td>расположить по возрастанию/убыванию</td><td><code>ORDER BY возраст DESC</code></td><td>исходные данные не меняются, только отображение</td></tr>
+    <tr><td>Поиск (фильтрация)</td><td>найти записи, соответствующие условию</td><td><code>SELECT … WHERE …</code></td><td>точное условие; текстовые значения должны быть записаны одинаково</td></tr>
+    <tr><td>Сортировка</td><td>расположить по возрастанию/убыванию</td><td><code>ORDER BY yosh DESC</code></td><td>исходные данные не меняются, только отображение</td></tr>
     <tr><td>Обновление</td><td>изменить существующую запись</td><td><code>UPDATE … SET … WHERE …</code></td><td>UPDATE без WHERE — изменится вся таблица! ⚠</td></tr>
-    <tr><td>Удаление</td><td>убрать запись</td><td><code>DELETE FROM … WHERE …</code></td><td>avval zaxira; asl ma’lumotni o‘chirmasdan «chiqarilgan» belgisi qo‘yish afzal</td></tr>
-    <tr><td>Управление</td><td>резервная копия, права, целостность</td><td><code>GRANT</code>, backup</td><td>kim nimani ko‘ra oladi; muntazam zaxira nusxa</td></tr>
+    <tr><td>Удаление</td><td>убрать запись</td><td><code>DELETE FROM … WHERE …</code></td><td>сначала резервная копия; лучше поставить пометку «исключён», чем удалять исходные данные</td></tr>
+    <tr><td>Управление</td><td>резервная копия, права, целостность</td><td><code>GRANT</code>, backup</td><td>кто что может видеть; регулярное резервное копирование</td></tr>
   </tbody></table></div>
 
   <h3>Симулятор: приложение «База респондентов»</h3>
@@ -818,29 +818,29 @@ code{color:var(--accent)}
       #m03-db .m03-log{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--code-bg);color:#E2E8F0;font:13px/1.55 var(--f-mono);max-height:170px;overflow:auto;white-space:pre-wrap}
       #m03-db .m03-msg{min-height:1.4em;margin-top:8px;font-size:.92rem}
     </style>
-    <h4 style="margin-top:0">🗄 Respondentlar bazasi <small style="color:var(--muted)">(talabalar va ijtimoiy tarmoqlar)</small></h4>
+    <h4 style="margin-top:0">🗄 База респондентов <small style="color:var(--muted)">(студенты и социальные сети)</small></h4>
     <div class="m03-ms"></div>
     <div class="m03-f">
-      <label>Пол<select class="f-j"><option>ayol</option><option>erkak</option></select></label>
-      <label>Yosh<input class="f-y" type="number" value="19"></label>
-      <label>Hudud<select class="f-h"><option>Andijon</option><option>Asaka</option><option>Xonobod</option><option>Shahrixon</option></select></label>
+      <label>Пол<select class="f-j"><option value="ayol">женский</option><option>erkak</option></select></label>
+      <label>Возраст<input class="f-y" type="number" value="19"></label>
+      <label>Регион<select class="f-h"><option value="Andijon">Андижан</option><option>Asaka</option><option>Xonobod</option><option>Shahrixon</option></select></label>
       <label>Курс<select class="f-k"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
       <label>Часов в сети в день<input class="f-s" type="number" step="0.5" value="3"></label>
-      <label>&nbsp;<button class="btn primary sm f-go" type="button">➕ Qo‘shish</button></label>
+      <label>&nbsp;<button class="btn primary sm f-go" type="button">➕ Добавить</button></label>
     </div>
     <div class="m03-msg"></div>
     <div class="m03-tb">
-      <label>Поиск: регион<select class="q-h"><option value="">hammasi</option><option>Andijon</option><option>Asaka</option><option>Xonobod</option><option>Shahrixon</option></select></label>
+      <label>Поиск: регион<select class="q-h"><option value="">все</option><option value="Andijon">Андижан</option><option>Asaka</option><option>Xonobod</option><option>Shahrixon</option></select></label>
       <label>Сортировка<select class="q-o"><option value="id">id ↑</option><option value="yosh_a">возраст ↑</option><option value="yosh_d">возраст ↓</option><option value="soat_d">часы ↓</option></select></label>
       <span style="font-size:.88rem;color:var(--text-2)" class="q-n"></span>
     </div>
-    <div class="table-wrap" style="margin:0"><table><thead><tr><th>id</th><th>jins</th><th>yosh</th><th>hudud</th><th>kurs</th><th>soat</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="table-wrap" style="margin:0"><table><thead><tr><th>id</th><th>пол</th><th>yosh</th><th>регион</th><th>курс</th><th>час</th><th></th></tr></thead><tbody></tbody></table></div>
     <div class="m03-log">-- Журнал SQL</div>
   </div>
   <script>
   (function(){
     var w=document.getElementById('m03-db'); if(!w) return;
-    var D=[{id:1,j:'ayol',y:19,h:'Andijon',k:1,s:3.5},{id:2,j:'erkak',y:21,h:'Asaka',k:3,s:2},{id:3,j:'ayol',y:20,h:'Xonobod',k:2,s:4},{id:4,j:'erkak',y:18,h:'Andijon',k:1,s:5.5},{id:5,j:'ayol',y:22,h:'Asaka',k:4,s:1.5},{id:6,j:'erkak',y:20,h:'Shahrixon',k:2,s:3},{id:7,j:'ayol',y:19,h:'Asaka',k:2,s:6},{id:8,j:'ayol',y:20,h:'Xonobod',k:2,s:4}];
+    var D=[{id:1,j:'ayol',y:19,h:'Андижан',k:1,s:3.5},{id:2,j:'erkak',y:21,h:'Asaka',k:3,s:2},{id:3,j:'ayol',y:20,h:'Xonobod',k:2,s:4},{id:4,j:'erkak',y:18,h:'Андижан',k:1,s:5.5},{id:5,j:'ayol',y:22,h:'Asaka',k:4,s:1.5},{id:6,j:'erkak',y:20,h:'Shahrixon',k:2,s:3},{id:7,j:'ayol',y:19,h:'Asaka',k:2,s:6},{id:8,j:'ayol',y:20,h:'Xonobod',k:2,s:4}];
     var nid=9, edit=null;
     var MS=[['ins','Добавить нового респондента (INSERT)'],['val','Введите запись возрастом 150 лет Что делает база?'],['whr','Показывать только респондентов Asaka (WHERE)'],['ord','Отсортировать по возрасту (ORDER BY ... DESC)'],['upd','Сохранить и отредактировать запись (UPDATE)'],['del','запись 8 повторение записи 3 удалить (DELETE)']];
     var done={};
@@ -865,14 +865,14 @@ code{color:var(--accent)}
       if(isNaN(y)||y<16||y>99){ msg.innerHTML='⛔ <b>Отказано:</b> возраст должен быть целым числом в диапазоне от 1699 (ограничение поля CHECK). Ошибка не вошла в базу данных.'; L("-- Ошибка: CHECK (возраст BETWEEN 16 AND 99) поврежден, запись не добавлена"); if(y>=100) ok('val'); return; }
       if(isNaN(s)||s<0||s>24){ msg.innerHTML='⛔ <b>Отказано:</b> в сутки от 024 часов.'; L('-- Ошибка: CHECK (между 0 и 24)'); return; }
       var r={j:q('.f-j').value,y:y,h:q('.f-h').value,k:+q('.f-k').value,s:s};
-      if(edit){ var x=D.filter(function(z){return z.id===edit;})[0]; if(x){ x.j=r.j;x.y=r.y;x.h=r.h;x.k=r.k;x.s=r.s; L("UPDATE respondentlar SET jins='"+r.j+"', yosh="+r.y+", hudud='"+r.h+"', kurs="+r.k+", soat="+r.s+" WHERE id = "+edit+';'); msg.innerHTML='✅ '+edit+'-yozuv yangilandi. <b>WHERE id = '+edit+'</b> если бы не это, весь график изменился бы!'; ok('upd'); } edit=null; q('.f-go').textContent='➕ Qo‘shish'; }
+      if(edit){ var x=D.filter(function(z){return z.id===edit;})[0]; if(x){ x.j=r.j;x.y=r.y;x.h=r.h;x.k=r.k;x.s=r.s; L("UPDATE respondentlar SET jins='"+r.j+"', yosh="+r.y+", hudud='"+r.h+"', kurs="+r.k+", soat="+r.s+" WHERE id = "+edit+';'); msg.innerHTML='✅ '+edit+'-yozuv yangilandi. <b>WHERE id = '+edit+'</b> если бы не это, весь график изменился бы!'; ok('upd'); } edit=null; q('.f-go').textContent='➕ Добавить'; }
       else { r.id=nid++; D.push(r); L("INSERT VALUES (пол, возраст, регион, курс, час) респондентов INTO ('"+r.j+"', "+r.y+", '"+r.h+"', "+r.k+", "+r.s+");   -- id = "+r.id+" (avtomatik)"); msg.innerHTML='✅ Yangi yozuv qo‘shildi, id = '+r.id+' avtomatik berildi.'; ok('ins'); }
       render();
     });
     tb.addEventListener('click',function(e){
       var b=e.target.closest('button'); if(!b) return;
       if(b.dataset.e){ var id=+b.dataset.e, x=D.filter(function(z){return z.id===id;})[0]; edit=id; q('.f-j').value=x.j; q('.f-y').value=x.y; q('.f-h').value=x.h; q('.f-k').value=x.k; q('.f-s').value=x.s; q('.f-go').textContent='💾 Saqlash (id '+id+')'; msg.textContent='Formada '+id+'Затем нажмите "Сохранить".'; render(); }
-      if(b.dataset.d){ var id2=+b.dataset.d; D=D.filter(function(z){return z.id!==id2;}); L('DELETE FROM respondentlar WHERE id = '+id2+';'); msg.innerHTML= id2===8 ? '✅ Рекомендуется удалить дублирование. Сначала сделайте резервную копию реального проекта!' : '⚠ '+id2+'-запись удалена. Она не была дубликатом Ответ респондента был утерян, поэтому проверьте и сохраните резервную копию до ее удаления.'; if(id2===8) ok('del'); if(edit===id2){ edit=null; q('.f-go').textContent='➕ Qo‘shish'; } render(); }
+      if(b.dataset.d){ var id2=+b.dataset.d; D=D.filter(function(z){return z.id!==id2;}); L('DELETE FROM respondentlar WHERE id = '+id2+';'); msg.innerHTML= id2===8 ? '✅ Рекомендуется удалить дублирование. Сначала сделайте резервную копию реального проекта!' : '⚠ '+id2+'-запись удалена. Она не была дубликатом Ответ респондента был утерян, поэтому проверьте и сохраните резервную копию до ее удаления.'; if(id2===8) ok('del'); if(edit===id2){ edit=null; q('.f-go').textContent='➕ Добавить'; } render(); }
     });
     render();
   })();
@@ -913,7 +913,7 @@ ORDER BY ortacha_soat DESC;
 
   <div class="boss">
     <h3>Мини-задание: вопрос руководителя</h3>
-    <p>В день <b>4 часа и более</b> социальных сетей <b>женский</b> Показать респондентов в порядке убывания по часам. Только <code>id - это</code>, <code>территорию</code> и ~ ~ ~ статьями <code>часы</code> Напишите запрос, <b>Проверка</b>Нажмите на кнопку <span class="xp">+ 30 ОК</span></p>
+    <p>В день <b>4 часа и более</b> социальных сетей <b>женский</b> Показать респондентов в порядке убывания по часам. Только <code>id</code>, <code>hudud</code> и <code>soat</code> Напишите запрос, <b>Проверка</b>Нажмите на кнопку <span class="xp">+ 30 ОК</span></p>
     <p style="color:var(--text-2)"><b>Совет:</b> два условия <code>AND</code> больше или равно <code>&gt;=</code>.</p>
     <div class="w-sql" data-title="Женщины и социальная сеть">
     <script type="text/plain" class="baza">
@@ -1029,7 +1029,7 @@ UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
   <div class="w-quiz" data-title="Итоговый тест по лекции 3"><script type="application/json">
   [{"q":"MBBT nima?","o":["Программа для создания и управления базами данных","Одна таблица в базе данных","Respondentlar ro‘yxati","Statistik formula"],"a":0,"e":"Например, MS Access, MySQL, PostgreSQL и SQLite."},
    {"q":"В таблице социологического опроса <b>запись</b> Что это обычно означает?","o":["Bitta respondentni","Bitta savolni","Bitta hududni","Butun so‘rovni"],"a":0,"e":"Ряд единицы наблюдения."},
-   {"q":"Какое поле лучше всего подходит для первичного ключа?","o":["Код анонимного респондента (R-001)","Ism","Yosh","Hudud"],"a":0,"e":"Она уникальна, не пуста и не раскрывает личность."},
+   {"q":"Какое поле лучше всего подходит для первичного ключа?","o":["Код анонимного респондента (R-001)","Ism","Возраст","Регион"],"a":0,"e":"Она уникальна, не пуста и не раскрывает личность."},
    {"q":"Функция внешнего ключа?","o":["Привязать одну таблицу к первичному ключу другой","Защитить базу паролем","Jadvalni tartiblash","Ma’lumotni o‘chirish"],"a":0,"e":"javoblar.respondent_id → respondentlar.id"},
    {"q":"Какая часть SQL нужна для отображения только респондентов Asaka?","o":["WHERE hudud = 'Asaka'","ORDER BY hudud","Территория GROUP BY","Территория INSERT INTO"],"a":0,"e":"WHERE условие фильтра."},
    {"q":"<code>UPDATE respondentlar SET soat = 0;</code> buyrug‘ining xavfi nimada?","o":["WHERE нет время 0 во всех записях","Ничего не изменится","Jadval o‘chadi","Изменить только первую запись"],"a":0,"e":"Поэтому сначала нужно проверить SELECT ... WHERE."},
@@ -1062,7 +1062,7 @@ UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
   <ol class="num-list">
     <li>Нарисуйте проект базы данных для вашего варианта исследования: как минимум 2 таблицы, каждая с полями, типами, первичным и внешним ключами (на бумаге или на draw.io).</li>
     <li>Составьте книгу кодирования: название, значение, значения и коды для каждого поля, код "нет ответа".</li>
-    <li>Напишите 3 вопроса по теме на простом английском языке в формате SQL (например, Количество женщин в Асаке → <code>SELECT COUNT(*) ... (по умолчанию)</code>).</li>
+    <li>Напишите 3 вопроса по теме на простом английском языке в формате SQL (например, Количество женщин в Асаке → <code>SELECT COUNT(*) …</code>).</li>
     <li>Краткое эссе (1 страница): разница между небольшой анкетой и большими данными (например, миллионы постов); какие вопросы может ответить социология вычислений?</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
@@ -1098,8 +1098,8 @@ UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="02_Onlayn_sorovnomalar_va_elektron_anketalar.html"><small>← Предыдущий урок</small><b>Доклад No 2 . Онлайн-опросы и электронные анкеты</b></a><a class="next" href="04_Elektron_hujjatlar_va_sotsiologik_tadqiqot_materiallarini_ras.html"><small>Следующий урок →</small><b>Доклад No 4 . Оформление электронных документов и материалов социологических исследований</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · На основе научной программы " Цифровые информационные технологии " (RAT1106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">Дом: Главная страница eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="02_Onlayn_sorovnomalar_va_elektron_anketalar.html"><small>← Предыдущее занятие</small><b>Лекция 2. Онлайн-опросы и электронные анкеты</b></a><a class="next" href="04_Elektron_hujjatlar_va_sotsiologik_tadqiqot_materiallarini_ras.html"><small>Следующее занятие →</small><b>Лекция 4. Электронные документы и оформление материалов социологических исследований</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Цифровые информационные технологии» (RAT1106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

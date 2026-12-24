@@ -648,11 +648,11 @@ code{color:var(--accent)}
     <span class="chip">:ik-kitob: <b>Lecture 3</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">📱 <b>Digital skills</b> · simulators</span>
-    <span class="chip">⚡ Organized data — a quick answer</span>
+    <span class="chip">⚡ Orderly data — a quick answer</span>
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can explain the concepts of database, DBMS, table, record, field and key</li><li>you can draw the design of a correctly structured table for sociological data (one row — one respondent, one column — one variable)</li><li>you can choose a primary key and link the respondents and answers tables</li><li>you can perform data entry, sorting, searching, updating and deleting (CRUD) in the simulator and in simple SQL queries</li><li>you can explain the possibilities of using international and national sociological data sources (ESS, WVS, open data portals)</li><li>you can apply the rules of anonymity, backup copies and access rights when working with a database</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of a database, its main elements and its importance for the systematic storage of sociological data</li><li>Principles of entering, sorting, searching, updating and managing data</li><li>Possibilities of using databases effectively in sociological research</li></ol></div></div><div class="pyto"><p>Bugun siz birinchi marta haqiqiy ma’lumotlar bazasi tili — <b>SQL</b> bilan tanishasiz. Qo‘rqmang: bu dasturlash emas, balki bazaga inglizcha jumla bilan savol berish: «SELECT … FROM … WHERE …» = «ko‘rsat … qayerdan … qaysi shartda».</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can explain the concepts of database, DBMS, table, record, field and key</li><li>you can draw the design of a correctly structured table for sociological data (one row — one respondent, one column — one variable)</li><li>you can choose a primary key and link the respondents and answers tables</li><li>you can perform data entry, sorting, searching, updating and deleting (CRUD) in the simulator and in simple SQL queries</li><li>you can explain the possibilities of using international and national sociological data sources (ESS, WVS, open data portals)</li><li>you can apply the rules of anonymity, backup copies and access rights when working with a database</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of a database, its main elements and its importance for the systematic storage of sociological data</li><li>Principles of entering, sorting, searching, updating and managing data</li><li>Possibilities of using databases effectively in sociological research</li></ol></div></div><div class="pyto"><p>Today you will meet a real database language for the first time — <b>SQL</b>. Don’t be afraid: this is not programming, but asking a database a question with an English sentence: «SELECT … FROM … WHERE …» = “show … from where … under what condition”.</p></div></section>
 <div class="hook"><b class="q">How does HEMIS “recognize” you?</b><p>When you log in to the university system, it instantly shows your name, your group, your grades and your attendance. Among thousands of students, how are exactly your data found? The answer is a <b>database</b>: every student has a unique <b>ID</b> number, and the grades are linked to that ID in a separate table. A sociologist works in the same way: every respondent is a unique code, and their answers are stored in a table under that code. The name is not needed at all!</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -677,25 +677,25 @@ code{color:var(--accent)}
   <h2>The concept of a database, its main elements and its importance for the systematic storage of sociological data</h2>
   <p class="lead-p">Imagine a library: if the books are piled up at random, you have to leaf through everything to find the one you need. With a catalog, shelves and call numbers, you find it in a minute. A database is such a “library with a catalog” for data.</p>
 
-  <div class="callout def"><span class="ct">Definition</span><p><strong>Ma’lumotlar bazasi</strong> — ma’lum predmet sohasiga oid, belgilangan qoidalar asosida tuzilgan, kompyuter xotirasida saqlanadigan va MBBT yordamida boshqariladigan o‘zaro bog‘liq ma’lumotlar majmui. Bugungi kunda eng keng tarqalgan — <b>relyatsion (jadvalli) model</b>; uni 1970-yilda IBM olimi Edgar Codd taklif qilgan.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p>A <strong>database</strong> is a collection of interrelated data about a particular subject area, organized by set rules, stored in computer memory and managed by a DBMS. The most widespread today is the <b>relational (table) model</b>; it was proposed in 1970 by IBM scientist Edgar Codd.</p></div>
 
   <figure class="fig">
     <svg viewBox="0 0 660 230" role="img" aria-label="Elements of a table">
       <g font-family="Nunito, sans-serif" font-size="13">
         <rect x="40" y="40" width="460" height="34" rx="8" fill="#93C5FD"/>
-        <g font-weight="700" fill="#1A2233"><text x="60" y="62">id 🔑</text><text x="140" y="62">jins</text><text x="220" y="62">yosh</text><text x="300" y="62">hudud</text><text x="410" y="62">soat</text></g>
+        <g font-weight="700" fill="#1A2233"><text x="60" y="62">id 🔑</text><text x="140" y="62">sex</text><text x="220" y="62">yosh</text><text x="300" y="62">region</text><text x="410" y="62">hour</text></g>
         <rect x="40" y="78" width="460" height="30" rx="6" fill="#FDE68A"/>
-        <g fill="#1A2233"><text x="60" y="98">1</text><text x="140" y="98">ayol</text><text x="220" y="98">19</text><text x="300" y="98">Andijon</text><text x="410" y="98">3.5</text></g>
+        <g fill="#1A2233"><text x="60" y="98">1</text><text x="140" y="98">female</text><text x="220" y="98">19</text><text x="300" y="98">Andijan</text><text x="410" y="98">3.5</text></g>
         <rect x="40" y="112" width="460" height="30" rx="6" fill="#F7F5F0" stroke="#D6D3CC"/>
         <g fill="#1A2233"><text x="60" y="132">2</text><text x="140" y="132">erkak</text><text x="220" y="132">21</text><text x="300" y="132">Asaka</text><text x="410" y="132">2.0</text></g>
         <rect x="40" y="146" width="460" height="30" rx="6" fill="#F7F5F0" stroke="#D6D3CC"/>
-        <g fill="#1A2233"><text x="60" y="166">3</text><text x="140" y="166">ayol</text><text x="220" y="166">20</text><text x="300" y="166">Xonobod</text><text x="410" y="166">4.0</text></g>
+        <g fill="#1A2233"><text x="60" y="166">3</text><text x="140" y="166">female</text><text x="220" y="166">20</text><text x="300" y="166">Xonobod</text><text x="410" y="166">4.0</text></g>
         <rect x="206" y="34" width="62" height="148" rx="10" fill="none" stroke="#F2706A" stroke-width="2.5" stroke-dasharray="6 4"/>
         <g fill="#465068" font-size="12">
           <text x="520" y="62">← fields (columns)</text>
-          <text x="520" y="98">← yozuv (satr) = 1 respondent</text>
+          <text x="520" y="98">← record (row) = 1 respondent</text>
           <text x="520" y="132">← record</text>
-          <text x="180" y="206" fill="#F2706A">maydon «yosh» = bitta o‘zgaruvchi</text>
+          <text x="180" y="206" fill="#F2706A">field «yosh» = one variable</text>
           <text x="40" y="26">table: respondentlar</text>
         </g>
       </g>
@@ -709,8 +709,8 @@ code{color:var(--accent)}
     <tr><td>Record</td><td>row, record, row</td><td>one respondent (or one family, mahalla, post)</td></tr>
     <tr><td>Field</td><td>column, field, column, attribute</td><td>a variable: age, gender, opinion</td></tr>
     <tr><td>Field type</td><td>data type</td><td>type of measurement: number (age), text (comment), date</td></tr>
-    <tr><td>Birlamchi kalit</td><td>primary key</td><td>respondent code (R-001), questionnaire number</td></tr>
-    <tr><td>Data dictionary</td><td>codebook, metadata</td><td>kodlash kitobi: «1 = erkak, 2 = ayol, 9 = javob yo‘q»</td></tr>
+    <tr><td>Primary key</td><td>primary key</td><td>respondent code (R-001), questionnaire number</td></tr>
+    <tr><td>Data dictionary</td><td>codebook, metadata</td><td>codebook: “1 = male, 2 = female, 9 = no answer”</td></tr>
   </tbody></table></div>
 
   <h3>Spreadsheet (Excel) and database: what is the difference?</h3>
@@ -726,14 +726,14 @@ code{color:var(--accent)}
       <defs><marker id="m03-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#465068"/></marker></defs>
       <g font-family="Nunito, sans-serif" font-size="13">
         <rect x="20" y="30" width="180" height="140" rx="14" fill="#99F6E4"/><text x="110" y="54" text-anchor="middle" font-weight="700" fill="#1A2233">respondentlar</text>
-        <g fill="#1A2233"><text x="36" y="82">🔑 id</text><text x="36" y="104">jins</text><text x="36" y="126">tug_yil</text><text x="36" y="148">hudud</text></g>
+        <g fill="#1A2233"><text x="36" y="82">🔑 id</text><text x="36" y="104">sex</text><text x="36" y="126">tug_yil</text><text x="36" y="148">region</text></g>
         <rect x="240" y="30" width="180" height="140" rx="14" fill="#FDE68A"/><text x="330" y="54" text-anchor="middle" font-weight="700" fill="#1A2233">javoblar</text>
-        <g fill="#1A2233"><text x="256" y="82">🔑 javob_id</text><text x="256" y="104">🔗 respondent_id</text><text x="256" y="126">🔗 savol_id</text><text x="256" y="148">qiymat</text></g>
-        <rect x="460" y="30" width="180" height="140" rx="14" fill="#C4B5FD"/><text x="550" y="54" text-anchor="middle" font-weight="700" fill="#1A2233">savollar</text>
-        <g fill="#1A2233"><text x="476" y="82">🔑 id</text><text x="476" y="104">matn</text><text x="476" y="126">turi</text><text x="476" y="148">shkala</text></g>
+        <g fill="#1A2233"><text x="256" y="82">🔑 javob_id</text><text x="256" y="104">🔗 respondent_id</text><text x="256" y="126">🔗 savol_id</text><text x="256" y="148">value</text></g>
+        <rect x="460" y="30" width="180" height="140" rx="14" fill="#C4B5FD"/><text x="550" y="54" text-anchor="middle" font-weight="700" fill="#1A2233">questions</text>
+        <g fill="#1A2233"><text x="476" y="82">🔑 id</text><text x="476" y="104">text</text><text x="476" y="126">type</text><text x="476" y="148">shkala</text></g>
         <path d="M252,100 C215,100 100,100 70,82" fill="none" stroke="#465068" stroke-width="2" marker-end="url(#m03-ar)"/>
         <path d="M400,122 C440,122 470,100 488,84" fill="none" stroke="#465068" stroke-width="2" marker-end="url(#m03-ar)"/>
-        <text x="330" y="192" text-anchor="middle" fill="#465068" font-size="12">bitta respondent — ko‘p javob (1 : N);  bitta savol — ko‘p javob (1 : N)</text>
+        <text x="330" y="192" text-anchor="middle" fill="#465068" font-size="12">one respondent — many answers (1 : N);  one question — many answers (1 : N)</text>
       </g>
     </svg>
     <figcaption><b>Figure 3.2.</b> A simple schema of a sociological survey database: foreign keys (🔗) link the tables</figcaption>
@@ -760,7 +760,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m03-pk'); if(!w) return;
     var C=['anketa_kodi','ism','yosh','telefon','hudud'];
-    var R=[['A-101','Dilnoza','19','+998 90 …12','Andijon'],['A-102','Jasur','20','','Asaka'],['A-103','Dilnoza','19','+998 93 …45','Andijon'],['A-104','Sardor','21','+998 90 …12','Xonobod'],['A-105','Malika','20','+998 97 …78','Asaka']];
+    var R=[['A-101','Dilnoza','19','+998 90 …12','Andijan'],['A-102','Jasur','20','','Asaka'],['A-103','Dilnoza','19','+998 93 …45','Andijan'],['A-104','Sardor','21','+998 90 …12','Xonobod'],['A-105','Malika','20','+998 97 …78','Asaka']];
     var M={0:'✅ <b>anketa_kodi</b> — the right choice! Every value is unique and not empty. In addition, it does not reveal the respondent — an ideal key for a sociologist.',1:'❌ <b>ism</b> repeats (two “Dilnoza”s). Besides, a name is personal data: making it a key and spreading it through the whole database violates privacy.',2:'❌ <b>yosh</b> repeats a lot — it cannot be a key.',3:'❌ <b>telefon</b>: one value is empty and one repeats (a shared family phone). It is also personal data.',4:'❌ <b>hudud</b> is a category; many respondents come from the same region.'};
     var tr=w.querySelector('thead tr'), tb=w.querySelector('tbody');
     C.forEach(function(c,i){ var th=document.createElement('th'); th.textContent=c; th.addEventListener('click',function(){ chk(i); }); tr.appendChild(th); });
@@ -769,7 +769,7 @@ code{color:var(--accent)}
       var cnt={}; R.forEach(function(r){ cnt[r[i]]=(cnt[r[i]]||0)+1; });
       [].forEach.call(tb.rows,function(row,k){ [].forEach.call(row.cells,function(td,j){ td.className=''; if(j===i){ var v=R[k][i]; td.className= !v?'emp':(cnt[v]>1?'dup':'uni'); } }); });
       w.querySelector('.m03-fb').innerHTML=M[i];
-      if(window.KG && window.KG.setScore && i===0) window.KG.setScore('m03-pk',1,1,'Birlamchi kalit');
+      if(window.KG && window.KG.setScore && i===0) window.KG.setScore('m03-pk',1,1,'Primary key');
     }
   })();
   </script>
@@ -792,11 +792,11 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">Table 3.2. Basic operations and their SQL form</div>
   <table><thead><tr><th>Operation</th><th>Meaning</th><th>SQL</th><th>Principle</th></tr></thead><tbody>
     <tr><td>Entry</td><td>add a new record</td><td><code>INSERT INTO … VALUES …</code></td><td>validation: age 16–99, required fields filled in</td></tr>
-    <tr><td>Search (filtering)</td><td>find records that match a condition</td><td><code>SELECT … WHERE …</code></td><td>aniq shart; matn qiymatlari bir xil yozilgan bo‘lsin</td></tr>
+    <tr><td>Search (filtering)</td><td>find records that match a condition</td><td><code>SELECT … WHERE …</code></td><td>a precise condition; text values must be written consistently</td></tr>
     <tr><td>Sorting</td><td>arrange in ascending/descending order</td><td><code>ORDER BY yosh DESC</code></td><td>the original data does not change, only the view</td></tr>
     <tr><td>Update</td><td>change an existing record</td><td><code>UPDATE … SET … WHERE …</code></td><td>UPDATE without WHERE — the whole table changes! ⚠</td></tr>
-    <tr><td>Delete</td><td>remove a record</td><td><code>DELETE FROM … WHERE …</code></td><td>avval zaxira; asl ma’lumotni o‘chirmasdan «chiqarilgan» belgisi qo‘yish afzal</td></tr>
-    <tr><td>Management</td><td>backup, rights, integrity</td><td><code>GRANT</code>, backup</td><td>kim nimani ko‘ra oladi; muntazam zaxira nusxa</td></tr>
+    <tr><td>Delete</td><td>remove a record</td><td><code>DELETE FROM … WHERE …</code></td><td>back up first; better to mark as “excluded” than to delete the original data</td></tr>
+    <tr><td>Management</td><td>backup, rights, integrity</td><td><code>GRANT</code>, backup</td><td>who can see what; regular backups</td></tr>
   </tbody></table></div>
 
   <h3>Simulator: the “Respondents database” app</h3>
@@ -818,29 +818,29 @@ code{color:var(--accent)}
       #m03-db .m03-log{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--code-bg);color:#E2E8F0;font:13px/1.55 var(--f-mono);max-height:170px;overflow:auto;white-space:pre-wrap}
       #m03-db .m03-msg{min-height:1.4em;margin-top:8px;font-size:.92rem}
     </style>
-    <h4 style="margin-top:0">🗄 Respondentlar bazasi <small style="color:var(--muted)">(talabalar va ijtimoiy tarmoqlar)</small></h4>
+    <h4 style="margin-top:0">🗄 Respondent database <small style="color:var(--muted)">(students and social networks)</small></h4>
     <div class="m03-ms"></div>
     <div class="m03-f">
-      <label>Gender<select class="f-j"><option>ayol</option><option>erkak</option></select></label>
-      <label>Yosh<input class="f-y" type="number" value="19"></label>
-      <label>Hudud<select class="f-h"><option>Andijon</option><option>Asaka</option><option>Xonobod</option><option>Shahrixon</option></select></label>
-      <label>Year<select class="f-k"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <label>Gender<select class="f-j"><option value="ayol">female</option><option>erkak</option></select></label>
+      <label>Age<input class="f-y" type="number" value="19"></label>
+      <label>Region<select class="f-h"><option value="Andijon">Andijan</option><option>Asaka</option><option>Xonobod</option><option>Shahrixon</option></select></label>
+      <label>Year of study<select class="f-k"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
       <label>Hours/day on networks<input class="f-s" type="number" step="0.5" value="3"></label>
-      <label>&nbsp;<button class="btn primary sm f-go" type="button">➕ Qo‘shish</button></label>
+      <label>&nbsp;<button class="btn primary sm f-go" type="button">➕ Add</button></label>
     </div>
     <div class="m03-msg"></div>
     <div class="m03-tb">
-      <label>Search: region<select class="q-h"><option value="">hammasi</option><option>Andijon</option><option>Asaka</option><option>Xonobod</option><option>Shahrixon</option></select></label>
-      <label>Sorting<select class="q-o"><option value="id">id ↑</option><option value="yosh_a">yosh ↑</option><option value="yosh_d">yosh ↓</option><option value="soat_d">soat ↓</option></select></label>
+      <label>Search: region<select class="q-h"><option value="">all</option><option value="Andijon">Andijan</option><option>Asaka</option><option>Xonobod</option><option>Shahrixon</option></select></label>
+      <label>Sorting<select class="q-o"><option value="id">id ↑</option><option value="yosh_a">age ↑</option><option value="yosh_d">age ↓</option><option value="soat_d">hours ↓</option></select></label>
       <span style="font-size:.88rem;color:var(--text-2)" class="q-n"></span>
     </div>
-    <div class="table-wrap" style="margin:0"><table><thead><tr><th>id</th><th>jins</th><th>yosh</th><th>hudud</th><th>kurs</th><th>soat</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="table-wrap" style="margin:0"><table><thead><tr><th>id</th><th>sex</th><th>yosh</th><th>region</th><th>course</th><th>hour</th><th></th></tr></thead><tbody></tbody></table></div>
     <div class="m03-log">-- SQL log</div>
   </div>
   <script>
   (function(){
     var w=document.getElementById('m03-db'); if(!w) return;
-    var D=[{id:1,j:'ayol',y:19,h:'Andijon',k:1,s:3.5},{id:2,j:'erkak',y:21,h:'Asaka',k:3,s:2},{id:3,j:'ayol',y:20,h:'Xonobod',k:2,s:4},{id:4,j:'erkak',y:18,h:'Andijon',k:1,s:5.5},{id:5,j:'ayol',y:22,h:'Asaka',k:4,s:1.5},{id:6,j:'erkak',y:20,h:'Shahrixon',k:2,s:3},{id:7,j:'ayol',y:19,h:'Asaka',k:2,s:6},{id:8,j:'ayol',y:20,h:'Xonobod',k:2,s:4}];
+    var D=[{id:1,j:'ayol',y:19,h:'Andijan',k:1,s:3.5},{id:2,j:'erkak',y:21,h:'Asaka',k:3,s:2},{id:3,j:'ayol',y:20,h:'Xonobod',k:2,s:4},{id:4,j:'erkak',y:18,h:'Andijan',k:1,s:5.5},{id:5,j:'ayol',y:22,h:'Asaka',k:4,s:1.5},{id:6,j:'erkak',y:20,h:'Shahrixon',k:2,s:3},{id:7,j:'ayol',y:19,h:'Asaka',k:2,s:6},{id:8,j:'ayol',y:20,h:'Xonobod',k:2,s:4}];
     var nid=9, edit=null;
     var MS=[['ins','➕ Add a new respondent (INSERT)'],['val','🛡 Try entering a record with age 150 — what does the database do?'],['whr','🔎 Show only the respondents from Asaka (WHERE)'],['ord','↕ Sort by age in descending order (ORDER BY … DESC)'],['upd','✏ Edit any record and save it (UPDATE)'],['del','🗑 Record 8 is a duplicate of record 3 — delete it (DELETE)']];
     var done={};
@@ -865,14 +865,14 @@ code{color:var(--accent)}
       if(isNaN(y)||y<16||y>99){ msg.innerHTML='⛔ <b>Rejected:</b> age must be a whole number from 16 to 99 (a field constraint — CHECK). The wrong data did not enter the database.'; L("-- ERROR: CHECK (yosh BETWEEN 16 AND 99) violated, record not added"); if(y>=100) ok('val'); return; }
       if(isNaN(s)||s<0||s>24){ msg.innerHTML='⛔ <b>Rejected:</b> hours per day must be between 0 and 24.'; L('-- ERROR: CHECK (soat BETWEEN 0 AND 24)'); return; }
       var r={j:q('.f-j').value,y:y,h:q('.f-h').value,k:+q('.f-k').value,s:s};
-      if(edit){ var x=D.filter(function(z){return z.id===edit;})[0]; if(x){ x.j=r.j;x.y=r.y;x.h=r.h;x.k=r.k;x.s=r.s; L("UPDATE respondentlar SET jins='"+r.j+"', yosh="+r.y+", hudud='"+r.h+"', kurs="+r.k+", soat="+r.s+" WHERE id = "+edit+';'); msg.innerHTML='✅ '+edit+'-yozuv yangilandi. <b>WHERE id = '+edit+'</b> were missing, the whole table would have changed!'; ok('upd'); } edit=null; q('.f-go').textContent='➕ Qo‘shish'; }
+      if(edit){ var x=D.filter(function(z){return z.id===edit;})[0]; if(x){ x.j=r.j;x.y=r.y;x.h=r.h;x.k=r.k;x.s=r.s; L("UPDATE respondentlar SET jins='"+r.j+"', yosh="+r.y+", hudud='"+r.h+"', kurs="+r.k+", soat="+r.s+" WHERE id = "+edit+';'); msg.innerHTML='✅ '+edit+'-yozuv yangilandi. <b>WHERE id = '+edit+'</b> were missing, the whole table would have changed!'; ok('upd'); } edit=null; q('.f-go').textContent='➕ Add'; }
       else { r.id=nid++; D.push(r); L("INSERT INTO respondentlar (jins, yosh, hudud, kurs, soat) VALUES ('"+r.j+"', "+r.y+", '"+r.h+"', "+r.k+", "+r.s+");   -- id = "+r.id+" (avtomatik)"); msg.innerHTML='✅ Yangi yozuv qo‘shildi, id = '+r.id+' avtomatik berildi.'; ok('ins'); }
       render();
     });
     tb.addEventListener('click',function(e){
       var b=e.target.closest('button'); if(!b) return;
       if(b.dataset.e){ var id=+b.dataset.e, x=D.filter(function(z){return z.id===id;})[0]; edit=id; q('.f-j').value=x.j; q('.f-y').value=x.y; q('.f-h').value=x.h; q('.f-k').value=x.k; q('.f-s').value=x.s; q('.f-go').textContent='💾 Saqlash (id '+id+')'; msg.textContent='Formada '+id+'— editing this record. Change it and press “Save”.'; render(); }
-      if(b.dataset.d){ var id2=+b.dataset.d; D=D.filter(function(z){return z.id!==id2;}); L('DELETE FROM respondentlar WHERE id = '+id2+';'); msg.innerHTML= id2===8 ? '✅ The duplicate record was deleted. In a real project, make a backup copy first!' : '⚠ '+id2+'— record deleted. It was not a duplicate — a real respondent’s answer was lost. That is why you check before deleting and keep a backup.'; if(id2===8) ok('del'); if(edit===id2){ edit=null; q('.f-go').textContent='➕ Qo‘shish'; } render(); }
+      if(b.dataset.d){ var id2=+b.dataset.d; D=D.filter(function(z){return z.id!==id2;}); L('DELETE FROM respondentlar WHERE id = '+id2+';'); msg.innerHTML= id2===8 ? '✅ The duplicate record was deleted. In a real project, make a backup copy first!' : '⚠ '+id2+'— record deleted. It was not a duplicate — a real respondent’s answer was lost. That is why you check before deleting and keep a backup.'; if(id2===8) ok('del'); if(edit===id2){ edit=null; q('.f-go').textContent='➕ Add'; } render(); }
     });
     render();
   })();
@@ -914,7 +914,7 @@ ORDER BY ortacha_soat DESC;
   <div class="boss">
     <h3>Mini-task: the supervisor’s question</h3>
     <p>“Show the female respondents (<b>ayol</b>) who spend <b>4 or more hours</b> a day on social networks, in descending order of hours.” Only the <code>id</code>, <code>hudud</code> and <code>soat</code> columns should appear. Write the query and press <b>🧪 Check</b>. <span class="xp">+30 XP</span></p>
-    <p style="color:var(--text-2)"><b>Maslahat:</b> ikki shart <code>AND</code> bilan bog‘lanadi; «katta yoki teng» — <code>&gt;=</code>.</p>
+    <p style="color:var(--text-2)"><b>Tip:</b> two conditions are joined with <code>AND</code>; “greater than or equal to” is <code>&gt;=</code>.</p>
     <div class="w-sql" data-title="Women and social networks">
     <script type="text/plain" class="baza">
 CREATE TABLE respondentlar (id INTEGER PRIMARY KEY, jins TEXT, yosh INTEGER, hudud TEXT, kurs INTEGER, soat REAL);
@@ -1003,9 +1003,9 @@ UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>Baza = tartibli bog‘langan ma’lumotlar; MBBT — uni boshqaruvchi dastur.</li>
+    <li>Database = orderly, linked data; DBMS = the program that manages it.</li>
     <li>Table → record (row, respondent) → field (column, variable).</li>
-    <li>Birlamchi kalit — noyob va bo‘sh emas; tashqi kalit jadvallarni bog‘laydi.</li>
+    <li>A primary key is unique and not empty; a foreign key links tables.</li>
     <li>CRUD: INSERT, SELECT (WHERE, ORDER BY), UPDATE, DELETE.</li>
     <li>Management: integrity, rights, backup, log, not touching the original file.</li>
     <li>Secondary analysis: WVS, ESS, GSS, official statistics, open data — with the codebook.</li>
@@ -1013,7 +1013,7 @@ UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
   <div class="hayot">
     <div><span class="e">🎓</span><b>HEMIS</b>Students, subjects, grades — tables linked with keys.</div>
     <div><span class="e">🛒</span><b>Uzum</b>Products, orders, customers — filtering and sorting at every step.</div>
-    <div><span class="e">🏥</span><b>Poliklinika</b>Bemor kartasi raqami — birlamchi kalit; tashriflar alohida jadvalda.</div>
+    <div><span class="e">🏥</span><b>Polyclinic</b>The patient card number is the primary key; visits are in a separate table.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"Primary key values may repeat, but must not be empty.","a":false,"e":"A key must be both unique and not empty."},
@@ -1024,12 +1024,12 @@ UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Review">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 3"><script type="application/json">
   [{"q":"MBBT nima?","o":["A program for creating and managing a database","A single table in a database","Respondentlar ro‘yxati","Statistik formula"],"a":0,"e":"For example, MS Access, MySQL, PostgreSQL, SQLite."},
    {"q":"What does a <b>record</b> (row) usually mean in a sociological survey table?","o":["Bitta respondentni","Bitta savolni","Bitta hududni","Butun so‘rovni"],"a":0,"e":"A row is the unit of observation."},
-   {"q":"Which field is best suited to be a primary key?","o":["An anonymous respondent code (R-001)","Ism","Yosh","Hudud"],"a":0,"e":"Unique, not empty and does not reveal the person."},
+   {"q":"Which field is best suited to be a primary key?","o":["An anonymous respondent code (R-001)","Ism","Age","Region"],"a":0,"e":"Unique, not empty and does not reveal the person."},
    {"q":"What is the role of a foreign key?","o":["Linking one table to the primary key of another table","Protecting the database with a password","Jadvalni tartiblash","Ma’lumotni o‘chirish"],"a":0,"e":"javoblar.respondent_id → respondentlar.id"},
    {"q":"Which part of SQL is needed to show only the respondents from Asaka?","o":["WHERE hudud = 'Asaka'","ORDER BY hudud","GROUP BY hudud","INSERT INTO hudud"],"a":0,"e":"WHERE is the filter condition."},
    {"q":"<code>UPDATE respondentlar SET soat = 0;</code> buyrug‘ining xavfi nimada?","o":["There is no WHERE — the hours become 0 in all records","Nothing changes","Jadval o‘chadi","Only the first record changes"],"a":0,"e":"That is why you should first check with SELECT … WHERE."},
@@ -1043,16 +1043,16 @@ UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>Explain the concepts of database and DBMS.</summary><p>Baza — tartibli, bog‘langan ma’lumotlar majmui; MBBT — bazani yaratish, to‘ldirish, so‘rov berish va himoyalash dasturi.</p></details>
+    <details class="qa"><summary>Explain the concepts of database and DBMS.</summary><p>A database is a collection of orderly, linked data; a DBMS is the software for creating, filling, querying and protecting a database.</p></details>
     <details class="qa"><summary>What are the main elements of a relational table?</summary><p>The table, record (row), field (column), field type, and primary and foreign keys.</p></details>
-    <details class="qa"><summary>What requirements apply to a primary key?</summary><p>Noyob (takrorlanmaydi), bo‘sh emas, iloji boricha o‘zgarmas; sotsiologiyada — shaxsni oshkor qilmaydigan kod.</p></details>
-    <details class="qa"><summary>Name three differences between a spreadsheet and a database.</summary><p>Bazada maydon turlari va cheklovlar bor; millionlab yozuvlar bilan tez ishlaydi; ko‘p foydalanuvchi va kirish huquqlarini qo‘llab-quvvatlaydi; jadvallar kalitlar bilan bog‘lanadi.</p></details>
+    <details class="qa"><summary>What requirements apply to a primary key?</summary><p>Unique (not repeated), not empty, preferably unchanging; in sociology, a code that does not reveal identity.</p></details>
+    <details class="qa"><summary>Name three differences between a spreadsheet and a database.</summary><p>A database has field types and constraints; works fast with millions of records; supports many users and access rights; tables are linked by keys.</p></details>
     <details class="qa"><summary>Match the CRUD operations with SQL commands.</summary><p>Create — INSERT, Read — SELECT, Update — UPDATE, Delete — DELETE.</p></details>
-    <details class="qa"><summary>How do searching and sorting differ?</summary><p>Izlash (WHERE) shartga mos yozuvlarni tanlaydi; tartiblash (ORDER BY) ularni joylashuv tartibini o‘zgartiradi, sonini emas.</p></details>
+    <details class="qa"><summary>How do searching and sorting differ?</summary><p>Searching (WHERE) selects the records that match a condition; sorting (ORDER BY) changes the order in which they are arranged, not their number.</p></details>
     <details class="qa"><summary>Why is WHERE so important in UPDATE and DELETE?</summary><p>Without WHERE the operation applies to all records in the table — the data is damaged or lost.</p></details>
     <details class="qa"><summary>What are the main principles of database management?</summary><p>Integrity (types and constraints), access rights, backup copies, a change log, preserving the original data.</p></details>
     <details class="qa"><summary>What is secondary analysis? Give an example.</summary><p>Analyzing data collected by others for a new question: for example, comparing the level of social trust in different countries using the WVS database.</p></details>
-    <details class="qa"><summary>How is respondents’ privacy ensured in a database?</summary><p>Asosiy jadvalda faqat anonim kod; shaxsiy ma’lumotlar alohida himoyalangan jadvalda; kirish huquqlari cheklangan.</p></details>
+    <details class="qa"><summary>How is respondents’ privacy ensured in a database?</summary><p>Only an anonymous code in the main table; personal data in a separate protected table; access rights are restricted.</p></details>
   </div>
 </section>
 
@@ -1062,8 +1062,8 @@ UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
   <ol class="num-list">
     <li>Draw a database design for the study of your option: at least 2 tables, each with fields, types, and primary and foreign keys (on paper or in draw.io).</li>
     <li>Build a codebook: for each field, its name, meaning, values and codes, and the “no answer” code.</li>
-    <li>Bazaga oid 3 ta savolni oddiy o‘zbek tilida va SQL ko‘rinishida yozing (masalan, «Asakalik ayollar soni» → <code>SELECT COUNT(*) …</code>).</li>
-    <li>Qisqa esse (1 sahifa): kichik so‘rov bazasi va Big Data (masalan, millionlab postlar) o‘rtasidagi farq; hisoblash sotsiologiyasi qanday savollarga javob bera oladi?</li>
+    <li>Write 3 questions about the database in plain Uzbek and as SQL (for example, “number of women from Asaka” → <code>SELECT COUNT(*) …</code>).</li>
+    <li>A short essay (1 page): the difference between a small survey database and Big Data (for example, millions of posts); what questions can computational sociology answer?</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["Students’ living conditions in the dormitory","Young people’s job-search channels","Mahalla residents’ use of government services","Students’ reading habits","Families’ online shopping","Young people’s participation in sports","Students’ stipends and expenses","Trust in news on social networks","Students’ motives for choosing a profession","Older people and digital services","Labor migration and the family","Participation in university events"]
@@ -1080,9 +1080,9 @@ UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Baza</b>Tartibli, bog‘langan ma’lumotlar; MBBT ularni boshqaradi.</div>
-    <div><b>Jadval tili</b>Yozuv = respondent, maydon = o‘zgaruvchi.</div>
-    <div><b>Kalitlar</b>Birlamchi — noyob anonim kod; tashqi — jadvallarni bog‘laydi.</div>
+    <div><b>Database</b>Orderly, linked data; a DBMS manages them.</div>
+    <div><b>Table language</b>Record = respondent, field = variable.</div>
+    <div><b>Keys</b>Primary — a unique anonymous code; foreign — links tables.</div>
     <div><b>CRUD</b>INSERT, SELECT (WHERE, ORDER BY), UPDATE, DELETE — do not forget WHERE!</div>
     <div><b>Management</b>Constraints, rights, backup copies, log.</div>
     <div><b>Secondary analysis</b>WVS, ESS, GSS, stat.uz, open data — with the codebook.</div>
@@ -1098,8 +1098,8 @@ UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="02_Onlayn_sorovnomalar_va_elektron_anketalar.html"><small>← Previous class</small><b>Lecture 2. Online surveys and electronic questionnaires</b></a><a class="next" href="04_Elektron_hujjatlar_va_sotsiologik_tadqiqot_materiallarini_ras.html"><small>Next class →</small><b>Lecture 4. Electronic documents and formatting sociological research materials</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Digital Information Technologies” course syllabus (RAT1106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="02_Onlayn_sorovnomalar_va_elektron_anketalar.html"><small>← Previous lesson</small><b>Lecture 2. Online surveys and electronic questionnaires</b></a><a class="next" href="04_Elektron_hujjatlar_va_sotsiologik_tadqiqot_materiallarini_ras.html"><small>Next lesson →</small><b>Lecture 4. Electronic documents and formatting sociological research materials</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Digital Information Technologies” course syllabus (RAT1106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

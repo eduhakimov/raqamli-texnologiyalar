@@ -648,7 +648,7 @@ code{color:var(--accent)}
     <span class="chip">:ik-kitob: <b>Practical class 4</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">📱 <b>Digital skills</b> · simulators</span>
-    <span class="chip">⚡ Requirement → checklist → tick</span>
+    <span class="chip">⚡ A requirement becomes a list, the list gets ticks</span>
   </div>
   <div class="num">04</div>
 </header>
@@ -671,8 +671,8 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory refresher" data-sub="Review">
-  <h2>Theory refresher</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <div class="table-wrap"><div class="cap">Table 4.1. Requirement → its path in Word</div>
   <table><thead><tr><th>Requirement</th><th>Where it is set</th></tr></thead><tbody>
     <tr><td>Margins 3 / 1.5 / 2 / 2 cm</td><td><span class="menu">Layout → Margins → Custom Margins</span></td></tr>
@@ -682,7 +682,7 @@ code{color:var(--accent)}
     <tr><td>Table and image captions numbered</td><td><span class="menu">References → Insert Caption</span></td></tr>
     <tr><td>Each chapter starts on a new page</td><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd> or “Page break before” in the “Heading 1” style</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="Warm-up: 4 statements"><script type="application/json">
+  <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"Setting a paragraph indent with the Tab key is also a correct method.","a":false,"e":"The indent is set with the paragraph settings — then it is the same in all paragraphs and automatic."},
    {"s":"If you change the “Normal” style, all the text that depends on it is updated.","a":true,"e":"The main text is in this style — set the requirements here once."},
    {"s":"The image caption is written above the image.","a":false,"e":"The image caption goes below; the table caption goes above."},
@@ -726,18 +726,18 @@ code{color:var(--accent)}
           <h5>Layout → Margins (cm)</h5>
           <label>Left</label><input type="number" step="0.01" min="0" max="6" data-k="L" value="2.54">
           <label>Right</label><input type="number" step="0.01" min="0" max="6" data-k="R" value="2.54">
-          <label>Top</label><input type="number" step="0.01" min="0" max="6" data-k="T" value="2.54">
+          <label>High</label><input type="number" step="0.01" min="0" max="6" data-k="T" value="2.54">
           <label>Bottom</label><input type="number" step="0.01" min="0" max="6" data-k="B" value="2.54">
-          <label>Orientation</label><select data-k="O"><option value="p">Portrait</option><option value="l">Landscape</option></select>
+          <label>Field of study</label><select data-k="O"><option value="p">Portrait</option><option value="l">Landscape</option></select>
           <h5>“Normal” style → Font</h5>
           <label>Font</label><select data-k="F"><option>Calibri</option><option>Aptos</option><option>Arial</option><option>Times New Roman</option></select>
           <label>Size (pt)</label><select data-k="S"><option>11</option><option>12</option><option>14</option><option>16</option></select>
           <h5>“Normal” style → Paragraph</h5>
           <label>Line spacing</label><select data-k="I"><option value="1.08">Multiple 1.08</option><option value="1">Single (1.0)</option><option value="1.5">1.5 lines</option><option value="2">Double (2.0)</option></select>
-          <label>First-line indent (cm)</label><select data-k="N"><option value="0">yo‘q</option><option value="1">1,0</option><option value="1.25">1,25</option><option value="1.5">1,5</option></select>
+          <label>First-line indent (cm)</label><select data-k="N"><option value="0">no</option><option value="1">1,0</option><option value="1.25">1,25</option><option value="1.5">1,5</option></select>
           <label>Alignment</label><select data-k="A"><option value="left">Left</option><option value="center">Centered</option><option value="justify">Justified</option></select>
         </div>
-        <div class="a04-req"><b>Talablar:</b> A4 kitob; hoshiyalar: chap 3, o‘ng 1,5, yuqori 2, pastki 2 sm; Times New Roman 14; interval 1,5; chekinish 1,25 sm; ikki chet bo‘yicha.</div>
+        <div class="a04-req"><b>Requirements:</b> A4 portrait; margins: left 3, right 1,5, top 2, bottom 2 cm; Times New Roman 14; line spacing 1,5; indent 1,25 cm; justified.</div>
         <div class="row" style="margin-top:10px"><button class="btn sm primary a04-chk" type="button">🧪 Check</button><button class="btn sm a04-rs" type="button">↻ Default state</button></div>
         <ul class="a04-res"></ul>
       </div>
@@ -783,7 +783,7 @@ code{color:var(--accent)}
   <h3>Sample task A. The title page</h3>
   <ol class="steps">
     <li><div class="st-title">Write the elements</div><p>Each element is its own paragraph: the ministry and university name, faculty and department, type of document, topic, completed by / supervisor, city and year.</p></li>
-    <li><div class="st-title">Align, don’t use spaces</div><p>Yuqori qism va mavzu — markazda (<kbd>Ctrl</kbd>+<kbd>E</kbd>); «Bajardi / Ilmiy rahbar» bloki — o‘ng tomonda (chapdan chekinish bilan, masalan 9 sm); shahar va yil — eng pastda markazda.</p></li>
+    <li><div class="st-title">Align, don’t use spaces</div><p>The top part and the topic — centred (<kbd>Ctrl</kbd>+<kbd>E</kbd>); the “Completed by / Supervisor” block — on the right (with a left indent, for example 9 cm); city and year — centred at the very bottom.</p></li>
     <li><div class="st-title">Set vertical distance with paragraph spacing</div><p>Instead of pressing Enter 10 times: <span class="menu">Paragraph → Spacing → Before: 120 pt</span>. At the end of the title page — <kbd>Ctrl</kbd>+<kbd>Enter</kbd>.</p></li>
     <li><div class="st-title">Hide the number</div><p>After the page number is inserted, tick “Different First Page” in the header and footer.</p></li>
   </ol>
@@ -830,19 +830,19 @@ code{color:var(--accent)}
 
   <h3>Sample task B. The skeleton of a research program</h3>
   <ol class="steps">
-    <li><div class="st-title">Write the headings with styles</div><p>«1. Metodologik qism» va «2. Metodik qism» — Sarlavha 1; ichidagi «1.1. Muammoning dolzarbligi», «1.2. Obyekt va predmet», «1.3. Maqsad va vazifalar», «1.4. Asosiy tushunchalar», «1.5. Gipotezalar», «2.1. Tanlanma», «2.2. Ma’lumot yig‘ish usuli», «2.3. Ish rejasi» — Sarlavha 2.</p></li>
+    <li><div class="st-title">Write the headings with styles</div><p>“1. Methodology section” and “2. Methods section” are Heading 1; inside them “1.1. Relevance of the problem”, “1.2. Object and subject”, “1.3. Goal and objectives”, “1.4. Key concepts”, “1.5. Hypotheses”, “2.1. Sample”, “2.2. Data collection method”, “2.3. Work plan” are Heading 2.</p></li>
     <li><div class="st-title">Objectives and hypotheses — a numbered list</div><p>Home → Numbering. To end the list, press Enter once more on an empty line.</p></li>
-    <li><div class="st-title">The work plan — a table</div><p>Qo‘yish → Jadval (4 ustun): Bosqich | Muddat | Mas’ul | Natija. Sarlavha qatorini qalin qiling va «har sahifada takrorlash»ni yoqing.</p></li>
+    <li><div class="st-title">The work plan — a table</div><p>Insert → Table (4 columns): Stage | Deadline | Person responsible | Result. Make the header row bold and turn on “Repeat Header Rows” on each page.</p></li>
     <li><div class="st-title">Contents</div><p>After the title page: References → Table of Contents → Automatic Table. Check that the skeleton shows in the Navigation pane (View → Navigation Pane).</p></li>
   </ol>
 
   <h3>Sample task C. The questionnaire</h3>
   <ol class="steps">
     <li><div class="st-title">Introduction and instructions</div><p>At the start of the questionnaire — a short introduction in italics: who is asking, for what purpose, the guarantee of anonymity, the approximate time. Then the instruction: “Circle the number of your answer”.</p></li>
-    <li><div class="st-title">Questions — automatic numbering</div><p>Savollar raqamlangan ro‘yxat; javob variantlari — ichki daraja (<kbd>Tab</kbd> bilan pastki darajaga tushiriladi) yoki ☐ belgili abzatslar.</p></li>
+    <li><div class="st-title">Questions — automatic numbering</div><p>Questions are a numbered list; answer options are a sub-level (move down a level with <kbd>Tab</kbd>) or paragraphs with a ☐ symbol.</p></li>
     <li><div class="st-title">A matrix question — a table</div><p>Rows are statements, columns are the scale (“Strongly agree” … “Strongly disagree”), and the cells hold ☐ and a code.</p></li>
-    <li><div class="st-title">Protection against splitting</div><p>Savol abzatslarida «Keyingisi bilan birga»; har bir blok yangi sahifadan.</p></li>
-    <li><div class="st-title">The demographics section and thanks</div><p>Jins, yosh, kurs, fakultet — oxirida; so‘ng «Ishtirokingiz uchun rahmat!».</p></li>
+    <li><div class="st-title">Protection against splitting</div><p>“Keep with next” on question paragraphs; each block starts on a new page.</p></li>
+    <li><div class="st-title">The demographics section and thanks</div><p>Gender, age, year of study, faculty — at the end; then “Thank you for taking part!”.</p></li>
   </ol>
 
   <div class="w-trials" data-title="Predict, then check in Word"><script type="application/json">
@@ -858,11 +858,11 @@ code{color:var(--accent)}
   <p class="lead-p">A “rules card” for every type of element in the document. Learn them once and apply them in every piece of work.</p>
   <div class="table-wrap"><div class="cap">Table 4.2. Rules for formatting elements</div>
   <table><thead><tr><th>Element</th><th>Rule</th><th>Word tool</th></tr></thead><tbody>
-    <tr><td>Main text</td><td>«Oddiy» uslubi; atamalar kursivda; inglizcha atama birinchi marta qavsda</td><td>Styles, <kbd>Ctrl</kbd>+<kbd>I</kbd></td></tr>
+    <tr><td>Main text</td><td>“Normal” style; terms in italics; the English term in parentheses the first time</td><td>Styles, <kbd>Ctrl</kbd>+<kbd>I</kbd></td></tr>
     <tr><td>Table</td><td>The caption above (“Table 1. …”), header row bold, numbers right-aligned, unit in the header, 12 pt, source below</td><td>Caption, Table Properties</td></tr>
     <tr><td>Image, chart</td><td>In its own paragraph, centered (“In Line with Text”), caption below (“Figure 1. …”), clear quality, source if needed</td><td>Wrap Text, Caption</td></tr>
-    <tr><td>Formulas, statistical symbols</td><td>Formula muharriri bilan; n, %, M (o‘rtacha) belgilari bir xil</td><td>Qo‘yish → Tenglama (<kbd>Alt</kbd>+<kbd>=</kbd>)</td></tr>
-    <tr><td>Citations and sources</td><td>Har bir iqtibos manbaga havola bilan; ro‘yxat yagona uslubda (APA yoki GOST)</td><td>References → Insert Citation</td></tr>
+    <tr><td>Formulas, statistical symbols</td><td>With the equation editor; the symbols n, %, M (mean) used consistently</td><td>Insert → Equation (<kbd>Alt</kbd>+<kbd>=</kbd>)</td></tr>
+    <tr><td>Citations and sources</td><td>Every quotation with a reference to its source; the list in one style (APA or GOST)</td><td>References → Insert Citation</td></tr>
     <tr><td>Respondents’ words</td><td>In quotation marks, anonymous: “(female, aged 19, 1st year)”</td><td>The “Quote” style</td></tr>
   </tbody></table></div>
 
@@ -884,7 +884,7 @@ code{color:var(--accent)}
     <div class="a04-jg">
       <div class="a04-c">
         <label>Table caption position</label><select data-k="cp"><option value="b">Below the table</option><option value="t">Above the table</option><option value="n">No caption</option></select>
-        <label>Caption text</label><select data-k="cf"><option value="a">Jadval: foydalanish</option><option value="b">Table 1. Frequency of students’ use of the digital library</option></select>
+        <label>Caption text</label><select data-k="cf"><option value="a">Table: usage</option><option value="b">Table 1. Frequency of students’ use of the digital library</option></select>
         <label>Header row</label><select data-k="hb"><option value="0">Regular</option><option value="1">Bold</option></select>
         <label>Number alignment</label><select data-k="al"><option value="left">Left</option><option value="right">Right</option></select>
         <label>Unit (%)</label><select data-k="un"><option value="c">In every cell</option><option value="h">In the header: “Share, %”</option></select>
@@ -902,7 +902,7 @@ code{color:var(--accent)}
     function g(k){ return w.querySelector('[data-k="'+k+'"]').value; }
     var R=[['Har kuni',41,'13,1'],['Haftada 1–3 marta',98,'31,4'],['Less than once a week',173,'55,5']];
     function draw(){ var hb=g('hb')==='1', al=g('al'), u=g('un'), fs=g('fs')==='12'?13:15.5;
-      var cap=g('cp')==='n'?'':'<div class="a04-cap" style="font-size:'+fs+'px;text-align:'+(g('cf')==='b'?'left':'center')+'">'+(g('cf')==='b'?'<b>Table 1.</b> Frequency of students’ use of the digital library':'Jadval: foydalanish')+'</div>';
+      var cap=g('cp')==='n'?'':'<div class="a04-cap" style="font-size:'+fs+'px;text-align:'+(g('cf')==='b'?'left':'center')+'">'+(g('cf')==='b'?'<b>Table 1.</b> Frequency of students’ use of the digital library':'Table: usage')+'</div>';
       var th='<tr><th style="'+(hb?'font-weight:700;':'')+'text-align:left">Foydalanish chastotasi</th><th style="'+(hb?'font-weight:700':'')+'">Soni</th><th style="'+(hb?'font-weight:700':'')+'">'+(u==='h'?'Ulushi, %':'Ulushi')+'</th></tr>';
       var rows=R.map(function(r){ return '<tr><td>'+r[0]+'</td><td style="text-align:'+al+'">'+r[1]+'</td><td style="text-align:'+al+'">'+r[2]+(u==='c'?' %':'')+'</td></tr>'; }).join('');
       if(g('tt')==='1') rows+='<tr><td><b>Jami</b></td><td style="text-align:'+al+'"><b>312</b></td><td style="text-align:'+al+'"><b>100,0'+(u==='c'?' %':'')+'</b></td></tr>';
@@ -928,7 +928,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Final editing" data-sub="Topic 4.4">
   <h2>Editing the overall structure and appearance of the finished document</h2>
-  <p class="lead-p">Hujjat yozib bo‘lindi. Endi — «texnik ko‘rik». Uchuvchilar parvozdan oldin nazorat ro‘yxati bo‘yicha tekshiradi; siz ham topshirishdan oldin shunday qiling.</p>
+  <p class="lead-p">The document is written. Now it is time for a “technical inspection”. Pilots check against a checklist before take-off; do the same before submitting.</p>
 
   <h3>Checking the structure</h3>
   <div class="grid c2">
@@ -947,10 +947,10 @@ code{color:var(--accent)}
 
   <h3>Content and security</h3>
   <ul>
-    <li><b>Imlo:</b> <kbd>F7</kbd>; o‘zbek matnida <code>o'</code> → <code>o‘</code> almashtirish (<kbd>Ctrl</kbd>+<kbd>H</kbd>).</li>
-    <li><b>Rahbar bilan ishlash:</b> <span class="menu">Taqriz → O‘zgarishlarni kuzatish</span> va izohlar; yakunda barcha o‘zgarishlarni qabul qilib, izohlarni o‘chirish.</li>
+    <li><b>Spelling:</b> <kbd>F7</kbd>; in Uzbek text replace <code>o'</code> → <code>o‘</code> (<kbd>Ctrl</kbd>+<kbd>H</kbd>).</li>
+    <li><b>Working with your supervisor:</b> <span class="menu">Review → Track Changes</span> and comments; at the end accept all changes and delete the comments.</li>
     <li><b>Confidentiality:</b> are there respondents’ names in the lists in the appendix? <span class="menu">File → Info → Check for Issues → Inspect Document</span>.</li>
-    <li><b>Eksport:</b> <span class="menu">Fayl → Boshqacha saqlash → PDF</span>; «Parametrlar»da «Sarlavhalar bo‘yicha xatcho‘plar yaratish» — PDF’da ham mundarija paneli bo‘ladi.</li>
+    <li><b>Export:</b> <span class="menu">File → Save As → PDF</span>; in “Options” choose “Create bookmarks using Headings” so the PDF also has a contents panel.</li>
   </ul>
 
   <h3>Task 4. A problem and its tool</h3>
@@ -995,11 +995,11 @@ code{color:var(--accent)}
       #a04-hisob .fb{grid-column:1/-1;font-size:.88rem;color:var(--text-2)}
       #a04-hisob .a04-q.ok input{border-color:var(--ok)} #a04-hisob .a04-q.no input{border-color:var(--bad)}
     </style>
-    <div class="a04-q" data-a="165"><span>a) The width of an A4 sheet is 210 mm. The left margin is 30 mm, the right margin 15 mm. What is the width of the text area in mm?</span><input type="text" inputmode="decimal" aria-label="javob"><button class="btn sm" type="button">Check</button><div class="fb"></div></div>
-    <div class="a04-q" data-a="257"><span>b) The height of A4 is 297 mm, the top and bottom margins are 20 mm each. What is the height of the text area in mm?</span><input type="text" inputmode="decimal" aria-label="javob"><button class="btn sm" type="button">Check</button><div class="fb"></div></div>
-    <div class="a04-q" data-a="13"><span>c) A questionnaire has 18 automatically numbered questions. A new question was added after question 5. What number is now given to the question that was previously question 12?</span><input type="text" inputmode="decimal" aria-label="javob"><button class="btn sm" type="button">Check</button><div class="fb"></div></div>
-    <div class="a04-q" data-a="3"><span>d) Page 1 is the title page (number hidden), page 2 is the table of contents, then the “Introduction”. Which number is shown at the bottom of the “Introduction” page?</span><input type="text" inputmode="decimal" aria-label="javob"><button class="btn sm" type="button">Check</button><div class="fb"></div></div>
-    <div class="a04-q" data-a="4"><span>e) A report has 3 tables with captions. A new table was added before Table 1. Which number does the former “Table 3” now get?</span><input type="text" inputmode="decimal" aria-label="javob"><button class="btn sm" type="button">Check</button><div class="fb"></div></div>
+    <div class="a04-q" data-a="165"><span>a) The width of an A4 sheet is 210 mm. The left margin is 30 mm, the right margin 15 mm. What is the width of the text area in mm?</span><input type="text" inputmode="decimal" aria-label="answer"><button class="btn sm" type="button">Check</button><div class="fb"></div></div>
+    <div class="a04-q" data-a="257"><span>b) The height of A4 is 297 mm, the top and bottom margins are 20 mm each. What is the height of the text area in mm?</span><input type="text" inputmode="decimal" aria-label="answer"><button class="btn sm" type="button">Check</button><div class="fb"></div></div>
+    <div class="a04-q" data-a="13"><span>c) A questionnaire has 18 automatically numbered questions. A new question was added after question 5. What number is now given to the question that was previously question 12?</span><input type="text" inputmode="decimal" aria-label="answer"><button class="btn sm" type="button">Check</button><div class="fb"></div></div>
+    <div class="a04-q" data-a="3"><span>d) Page 1 is the title page (number hidden), page 2 is the table of contents, then the “Introduction”. Which number is shown at the bottom of the “Introduction” page?</span><input type="text" inputmode="decimal" aria-label="answer"><button class="btn sm" type="button">Check</button><div class="fb"></div></div>
+    <div class="a04-q" data-a="4"><span>e) A report has 3 tables with captions. A new table was added before Table 1. Which number does the former “Table 3” now get?</span><input type="text" inputmode="decimal" aria-label="answer"><button class="btn sm" type="button">Check</button><div class="fb"></div></div>
   </div>
   <script>
   (function(){
@@ -1038,11 +1038,11 @@ code{color:var(--accent)}
     <h3>Boss level: a “Research kit” — one file, three documents</h3>
     <p>In Word on your computer, prepare <b>one document</b> on a sociological topic of your choice: title page → automatic table of contents → research program (skeleton and short text) → questionnaire (at least 12 questions, 1 matrix) → a sample report (one table and one chart, not invented — run a mini-survey of 10 people among your classmates). Export the document to PDF. <span class="xp">+50 XP</span></p>
     <ul class="checklist">
-      <li data-pts="2">Sahifa va «Oddiy» uslubi talablarga mos; ¶ rejimida «soxta» formatlash yo‘q</li>
-      <li data-pts="2">Titul namunaga mos, raqamsiz; mundarija avtomatik va yangilangan</li>
+      <li data-pts="2">The page and the “Normal” style meet the requirements; no “fake” formatting in ¶ mode</li>
+      <li data-pts="2">The title page matches the sample and has no number; the table of contents is automatic and updated</li>
       <li data-pts="2">Program: methodological and methods parts with heading styles</li>
       <li data-pts="2">Questionnaire: introduction, instructions, automatic numbering, codes, matrix, demographics section</li>
-      <li data-pts="2">Jadval va diagramma: taglavha, manba, n; matnda o‘zaro havola</li>
+      <li data-pts="2">Tables and charts: caption, source, n; cross-references in the text</li>
       <li data-pts="2">PDF export, bookmarks, metadata cleaned, file name follows the rule</li>
     </ul>
   </div>
@@ -1062,20 +1062,20 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>Why should preparing a document start with the page and style settings?</summary><p>Keyin yozilgan barcha matn avtomatik talablarga mos chiqadi; oxirida sozlash esa jadval va rasmlarni siljitadi va ko‘p qo‘l mehnati talab qiladi.</p></details>
+    <details class="qa"><summary>Why should preparing a document start with the page and style settings?</summary><p>All text written afterwards meets the requirements automatically, while setting up at the end shifts tables and figures and takes a lot of manual work.</p></details>
     <details class="qa"><summary>Which parameters are set in the “Normal” style?</summary><p>Font (typeface, size) and paragraph (spacing, first-line indent, alignment, spacing between paragraphs).</p></details>
-    <details class="qa"><summary>How are the title-page elements arranged?</summary><p>Vazirlik, OTM, fakultet va kafedra — yuqorida markazda; hujjat turi va mavzu — o‘rtada; bajaruvchi va rahbar — o‘ngda; shahar va yil — pastda; sahifa raqami ko‘rsatilmaydi.</p></details>
+    <details class="qa"><summary>How are the title-page elements arranged?</summary><p>Ministry, university, faculty and department — centred at the top; document type and topic — in the middle; author and supervisor — on the right; city and year — at the bottom; the page number is not shown.</p></details>
     <details class="qa"><summary>What headings does the skeleton of a research program consist of?</summary><p>The methodological part (relevance, object and subject, goal and objectives, concepts, hypotheses) and the methods part (sample, method, work plan).</p></details>
     <details class="qa"><summary>Which tools do you use to prepare a questionnaire in Word?</summary><p>Numbered and multilevel lists, coded options, the ☐ symbol, a table for a matrix, “Keep with next”, a page break.</p></details>
-    <details class="qa"><summary>How is a table formatted?</summary><p>Nomi ustida, raqamli; sarlavha qatori qalin; sonlar o‘ngga; birlik sarlavhada; 12 pt; «Jami» qatori; ostida manba va n.</p></details>
-    <details class="qa"><summary>How is an image or chart placed?</summary><p>«Matn qatorida», alohida markazlangan abzatsda, chekinishsiz; taglavha ostida; matnda o‘zaro havola bilan.</p></details>
+    <details class="qa"><summary>How is a table formatted?</summary><p>Title above, numbered; header row bold; numbers right-aligned; unit in the header; 12 pt; “Total” row; source and n below.</p></details>
+    <details class="qa"><summary>How is an image or chart placed?</summary><p>“In line with text”, in a separate centred paragraph with no indent; caption below; with a cross-reference in the text.</p></details>
     <details class="qa"><summary>What does the technical inspection before submission consist of?</summary><p>The Navigation pane, the ¶ mode, updating fields, page numbers, spelling, accepting changes, inspecting the document, exporting to PDF and looking it through.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Ilmiy axborot, akademik halollik va raqamli media savodxonligi»</b> (12 soat). Variantingiz bo‘yicha Word’da ilmiy-amaliy hujjat tayyorlang: barcha manbalar Havolalar → Iqtibos qo‘yish orqali, bibliografiya avtomatik; respondent so‘zlari anonimlashtirilgan; boshqalarning matni faqat iqtibos ko‘rinishida.</p>
+  <p>Independent study topic from the course syllabus: <b>“Scientific information, academic integrity and digital media literacy”</b> (12 hours). Prepare a research-and-practice document in Word according to your variant: all sources via References → Insert Citation, an automatic bibliography; respondents’ words anonymised; other people’s text only as quotations.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["“Students’ activity on social networks” — a questionnaire (15 questions, 1 matrix) and a title page.","“Leisure time of mahalla youth” — a research program (a full skeleton, a work-plan table).","“Use of the digital library” — a 3-page sample report (2 tables, 1 chart).","“Students’ part-time work” — a questionnaire and a codebook (in a Word table).","“Academic integrity: students’ opinions” — an interview guide and an informed consent form.","“Online learning platforms” — a report with a wide table on a landscape page.","“Dormitory conditions” — a questionnaire: a form to fill in electronically (check-box content controls).","“The culture of reading” — a scholarly article: 5 sources, an APA bibliography, footnotes.","“City transport and students” — a research program and a questionnaire in one file, with a common table of contents.","“Family and digital technologies” — a report: peer review with your partner in Track Changes mode.","“Students’ participation in sport” — a Word template (.dotx) for the department and a document based on it.","“Motives for choosing a profession” — a questionnaire, a sample report and a PDF (with bookmarks)."]
   </script></div>
@@ -1084,7 +1084,7 @@ code{color:var(--accent)}
     <tr><td>The content and structure of the document fully match the variant</td><td>2</td></tr>
     <tr><td>The page, styles, title page and table of contents meet the requirements</td><td>1</td></tr>
     <tr><td>Tables/images/citations are formatted correctly, the bibliography is automatic</td><td>1</td></tr>
-    <tr><td>Akademik halollik: iqtiboslar manbali, respondentlar anonim; PDF va fayl nomi to‘g‘ri</td><td>1</td></tr>
+    <tr><td>Academic integrity: quotations have sources, respondents are anonymous; the PDF and file name are correct</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
@@ -1092,7 +1092,7 @@ code{color:var(--accent)}
   <h2>Summary</h2>
   <div class="takeaways">
     <div><b>Foundation first</b>Margins and the “Normal” style are the first step, the text comes later.</div>
-    <div><b>Titul</b>Tekislash va intervallar bilan; raqam yashirilgan.</div>
+    <div><b>Title page</b>With alignment and spacing; the page number hidden.</div>
     <div><b>Program</b>A skeleton in heading styles, lists, a work-plan table.</div>
     <div><b>Questionnaire</b>Introduction, automatic numbers, coded options, a matrix, a demographics section.</div>
     <div><b>Table</b>Caption above, bold header, numbers on the right, unit in the header, source and n.</div>
@@ -1109,8 +1109,8 @@ code{color:var(--accent)}
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="03_Onlayn_sorovnoma_natijalarini_yigish_va_eksport_qilish_Onlayn.html"><small>← Previous class</small><b>Practical class 3. Collecting and exporting online survey results. Viewing the responses received through an online survey and carrying out a preliminary check. Exporting the results to a spreadsheet and checking the structure and completeness of the data. Preparing the obtained data for further statistical processing</b></a><a class="next" href="05_Microsoft_Excelda_sotsiologik_malumotlar_jadvalini_yaratish_S.html"><small>Next class →</small><b>Practical class 5. Creating a sociological data table in Microsoft Excel. Forming the structure of an Excel worksheet for the results of a sociological study. Placing data on respondents and variables correctly in rows and columns. Formatting the table and making it convenient for further analysis</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the course program “Digital Information Technologies” (RAT1106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="03_Onlayn_sorovnoma_natijalarini_yigish_va_eksport_qilish_Onlayn.html"><small>← Previous lesson</small><b>Practical class 3. Collecting and exporting online survey results. Viewing the responses received through an online survey and running a preliminary check. Exporting the results to a spreadsheet and checking the structure and completeness of the data. Preparing the data for further statistical processing</b></a><a class="next" href="05_Microsoft_Excelda_sotsiologik_malumotlar_jadvalini_yaratish_S.html"><small>Next lesson →</small><b>Practical class 5. Creating a sociological data table in Microsoft Excel. Forming the structure of an Excel worksheet for sociological research results. Placing data about respondents and variables correctly in rows and columns. Formatting the table and putting it into a form convenient for further analysis</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Digital Information Technologies” course syllabus (RAT1106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

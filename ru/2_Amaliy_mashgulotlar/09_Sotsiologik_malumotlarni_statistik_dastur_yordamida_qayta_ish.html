@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Практическое занятие 9. Обработка социологических данных с помощью статистической программы. Ввод или импорт социологических данных в среду статистической программы. Определение переменных и выполнение основных операций статистической обработки. Просмотр полученных результатов в виде таблиц и их предварительная интерпретация — Цифровые информационные технологии</title>
-<meta name="description" content="На ваш опрос в Google Forms ответили 16 человек, и вы скачали результат в виде CSV-файла. Теперь пора загрузить его в статистическую программу, правильно определить переменные, разбить возраст на группы, получить частоты, описательную статистику и таблицу сопряжённости — а затем прочитать результат и написать предварительный вывод. Всё это вы выполните в симуляторе «Mini-Stat» на этой странице (по логике PSPP/Jamovi) и на Python, а затем повторите дома в настоящей бесплатной программе.">
+<meta name="description" content="На ваш опрос в Google Forms ответили 16 человек, и вы скачали результат как CSV-файл. Пора загрузить его в статистическую программу, правильно описать переменные, разбить возраст на группы, получить частоты, описательную статистику и таблицу сопряжённости — а затем прочитать результат и написать…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/2_Amaliy_mashgulotlar/09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html">
 <meta name="theme-color" content="#F7F5F0">
@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/2_Amaliy_mashgulotlar/09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/2_Amaliy_mashgulotlar/09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html">
 </head>
 <body data-prog="rat">
-<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "amaliy", "num": 9, "prog": "rat", "title": "Обработка социологических данных с помощью статистической программы. Ввод или импорт социологических данных в среду статистической программы. Определение переменных и выполнение основных операций статистической обработки. Просмотр полученных результатов в виде таблиц и их предварительная интерпретация", "lead": "На ваш опрос в Google Forms ответили 16 человек, и вы скачали результат в виде CSV-файла. Теперь пора загрузить его в <b>статистическую программу</b>, правильно определить переменные, разбить возраст на группы, получить частоты, описательную статистику и таблицу сопряжённости — а затем прочитать результат и написать предварительный вывод. Всё это вы выполните в симуляторе <b>«Mini-Stat»</b> на этой странице (по логике PSPP/Jamovi) и на Python, а затем повторите дома в настоящей бесплатной программе.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете импортировать результаты опроса в виде CSV в статистическую программу", "вы сможете задавать переменным короткие имена, правильную шкалу измерения и коды пропущенных значений", "вы сможете перекодировать количественную переменную в группы (Recode)", "вы сможете выполнять анализы Frequencies, Descriptives и Crosstabs и читать выходные таблицы", "вы сможете запрограммировать те же операции на Python (csv, statistics, Counter)", "вы сможете дать предварительную интерпретацию результатов с учётом ограничений малой выборки"], "plan": ["Обработка социологических данных с помощью статистической программы", "Ввод или импорт социологических данных в среду статистической программы", "Определение переменных и выполнение основных операций статистической обработки", "Просмотр полученных результатов в виде таблиц и их предварительная интерпретация"], "file": "09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "amaliy", "num": 9, "prog": "rat", "title": "Обработка социологических данных с помощью статистической программы. Ввод или импорт социологических данных в среду статистической программы. Определение переменных и выполнение основных операций статистической обработки. Просмотр полученных результатов в виде таблиц и их предварительная интерпретация", "lead": "На ваш опрос в Google Forms ответили 16 человек, и вы скачали результат как CSV-файл. Пора загрузить его в <b>статистическую программу</b>, правильно описать переменные, разбить возраст на группы, получить частоты, описательную статистику и таблицу сопряжённости — а затем прочитать результат и написать предварительный вывод. Всё это вы сделаете в симуляторе <b>«Mini-Stat»</b> на странице (в логике PSPP/Jamovi) и на Python, а потом дома повторите в настоящей бесплатной программе.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете импортировать результаты опроса в виде CSV в статистическую программу", "вы сможете задавать переменным короткие имена, правильную шкалу измерения и коды пропущенных значений", "вы сможете перекодировать количественную переменную в группы (Recode)", "вы сможете выполнять анализы Frequencies, Descriptives и Crosstabs и читать выходные таблицы", "вы сможете запрограммировать те же операции на Python (csv, statistics, Counter)", "вы сможете дать предварительную интерпретацию результатов с учётом ограничений малой выборки"], "plan": ["Обработка социологических данных с помощью статистической программы", "Ввод или импорт социологических данных в среду статистической программы", "Определение переменных и выполнение основных операций статистической обработки", "Просмотр полученных результатов в виде таблиц и их предварительная интерпретация"], "file": "09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◎</span><span>Цифровые информационные технологии</span></a>
@@ -643,12 +643,12 @@ code{color:var(--accent)}
 <header class="hero">
   <span class="kicker">Практическое занятие · Цифровая грамотность</span>
   <h1 class="uzun">Обработка социологических данных с помощью статистической программы. Ввод или импорт социологических данных в среду статистической программы. Определение переменных и выполнение основных операций статистической обработки. Просмотр полученных результатов в виде таблиц и их предварительная интерпретация</h1>
-  <p class="lead">На ваш опрос в Google Forms ответили 16 человек, и вы скачали результат в виде CSV-файла. Теперь пора загрузить его в <b>статистическую программу</b>, правильно определить переменные, разбить возраст на группы, получить частоты, описательную статистику и таблицу сопряжённости — а затем прочитать результат и написать предварительный вывод. Всё это вы выполните в симуляторе <b>«Mini-Stat»</b> на этой странице (по логике PSPP/Jamovi) и на Python, а затем повторите дома в настоящей бесплатной программе.</p>
+  <p class="lead">На ваш опрос в Google Forms ответили 16 человек, и вы скачали результат как CSV-файл. Пора загрузить его в <b>статистическую программу</b>, правильно описать переменные, разбить возраст на группы, получить частоты, описательную статистику и таблицу сопряжённости — а затем прочитать результат и написать предварительный вывод. Всё это вы сделаете в симуляторе <b>«Mini-Stat»</b> на странице (в логике PSPP/Jamovi) и на Python, а потом дома повторите в настоящей бесплатной программе.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Практическое занятие 9</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
     <span class="chip">📱 <b>Цифровые навыки</b> · симуляторы</span>
-    <span class="chip">⚡ Импорт → Определи → Анализ → Читай</span>
+    <span class="chip">⚡ Импорт → Разметка → Анализ → Чтение</span>
   </div>
   <div class="num">09</div>
 </header>
@@ -663,7 +663,7 @@ code{color:var(--accent)}
    {"t":"Import","d":"Загрузка внешнего файла в программу: PSPP — File ▸ Import Data, Jamovi — ☰ ▸ Open (CSV, XLSX, SAV)."},
    {"t":"O‘zgaruvchi nomi","d":"Короткий идентификатор без пробелов, начинающийся с буквы: <code>yosh</code>, <code>q5_qoniqish</code>. Полный текст вопроса — метка (label)."},
    {"t":"Тип измерения (Measure)","d":"Nominal, Ordinal, Scale (в Jamovi — Continuous). Определяет, какой анализ предложит программа."},
-   {"t":"Yo‘q qiymat","d":"Пустая ячейка (системное пропущенное значение) или специальный код (99, 98) — исключаются из анализа."},
+   {"t":"Пропущенное значение","d":"Пустая ячейка (системное пропущенное значение) или специальный код (99, 98) — исключаются из анализа."},
    {"t":"Recode (перекодирование)","d":"Создание новых категорий из имеющихся значений: возраст → «18–24», «25–34», «35+». Результат записывается в новую переменную."},
    {"t":"Kutilgan chastota","d":"Число, ожидаемое в ячейке при отсутствии связи: итог по строке × итог по столбцу / N. Если оно меньше 5, хи-квадрат становится ненадёжным."},
    {"t":"Output (chiqish)","d":"Окно, в которое программа выводит таблицы результатов. Его можно сохранить и перенести в отчёт."}
@@ -675,14 +675,14 @@ code{color:var(--accent)}
   <h2>Теоретическая справка</h2>
   <div class="table-wrap"><div class="cap">Таблица 9.1. Одна и та же операция — в разных программах</div>
   <table><thead><tr><th>Операция</th><th>PSPP / SPSS</th><th>Итого:</th><th>Python</th></tr></thead><tbody>
-    <tr><td>Импорт</td><td>Файл ▸ Импорт данных ▸ Текст (CSV)</td><td>☰ ▸ Open ▸ файл</td><td><code>csv. DictReader (по умолчанию)</code>, <code>pd.read_csv</code></td></tr>
-    <tr><td>Определение переменной</td><td>Переменный вид</td><td>Data ▸ Setup (настройка)</td><td>словарь (dict), <code>astype</code></td></tr>
-    <tr><td>Yo‘q qiymat</td><td>Missing ▸ Дискретно: 99</td><td>Setup ▸ Отсутствующие значения: <code>== 99</code></td><td><code>if х != 99</code>, <code>na_values=[99]</code></td></tr>
+    <tr><td>Импорт</td><td>Файл ▸ Импорт данных ▸ Текст (CSV)</td><td>☰ ▸ Open ▸ файл</td><td><code>csv.DictReader</code>, <code>pd.read_csv</code></td></tr>
+    <tr><td>Определение переменной</td><td>Variable View</td><td>Data ▸ Setup (настройка)</td><td>словарь (dict), <code>astype</code></td></tr>
+    <tr><td>Пропущенное значение</td><td>Missing ▸ Дискретно: 99</td><td>Setup ▸ Отсутствующие значения: <code>== 99</code></td><td><code>if x != 99</code>, <code>na_values=[99]</code></td></tr>
     <tr><td>Перекодирование</td><td>Transform ▸ Recode into Different Variables (перекодировать в другие переменные)</td><td>Data ▸ Трансформировать</td><td><code>if/elif</code> или <code>pd.cut</code></td></tr>
-    <tr><td>Частоты</td><td>Анализировать ▸ Описательная статистика ▸ Частоты</td><td>Exploration ▸ Descriptives (Frequency tables)</td><td><code>Счетчик</code>, <code>value_counts()</code></td></tr>
-    <tr><td>Таблица сопряжённости</td><td>Анализировать ▸ Описательная статистика ▸ Crosstabs</td><td>Frequencies ▸ Независимые образцы (χ2 test)</td><td><code>pd.crosstab (по умолчанию)</code></td></tr>
+    <tr><td>Частоты</td><td>Анализировать ▸ Описательная статистика ▸ Частоты</td><td>Exploration ▸ Descriptives (Frequency tables)</td><td><code>Counter</code>, <code>value_counts()</code></td></tr>
+    <tr><td>Таблица сопряжённости</td><td>Анализировать ▸ Описательная статистика ▸ Crosstabs</td><td>Frequencies ▸ Независимые образцы (χ2 test)</td><td><code>pd.crosstab</code></td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"«Ваш возраст (полных лет)» — хорошее имя переменной.","a":false,"e":"Это метка (label). Имя должно быть коротким и без пробелов: <code>yosh</code>."},
    {"s":"Результат Recode рекомендуется записывать вместо исходной переменной.","a":false,"e":"Записывайте в новую переменную (INTO): исходные значения должны сохраниться."},
    {"s":"Если в таблице сопряжённости ожидаемые частоты меньше 5, к результату хи-квадрат нужно относиться осторожно.","a":true,"e":"В таком случае нужен точный тест Фишера или бо́льшая выборка."},
@@ -726,7 +726,7 @@ code{color:var(--accent)}
     <div class="card"><h4 style="margin-top:0">✍ Ручной ввод</h4><p>Сначала создаются переменные (Variables), затем в окно Data вводятся данные строка за строкой. Чтобы уменьшить число ошибок, два человека вводят отдельно, и результаты сравниваются.</p></div>
     <div class="card"><h4 style="margin-top:0">📥 Импорт</h4><p>Google Forms ▸ Ответы ▸ Таблицы ▸ Файл ▸ Скачать ▸ CSV. В программе: File ▸ Import Data. Проверьте разделитель (запятая), что первая строка — названия, и кодировку UTF-8.</p></div>
   </div>
-  <div class="callout warn"><span class="ct">Ловушки CSV</span><p>1) Savol matni ustun nomi bo‘lib keladi — uzun va bo‘sh joyli; 2) o‘zbekcha «o‘», «g‘» harflari kodirovka noto‘g‘ri bo‘lsa «buziladi»; 3) javob ichida vergul bo‘lsa, u qo‘shtirnoqqa olinadi — oddiy «split» buni buzadi; 4) bo‘sh katak — tizim yo‘q qiymati.</p></div>
+  <div class="callout warn"><span class="ct">Ловушки CSV</span><p>1) Текст вопроса приходит как название столбца — длинное и с пробелами; 2) узбекские буквы «o‘», «g‘» «ломаются» при неверной кодировке; 3) если в ответе есть запятая, он берётся в кавычки — простой «split» это ломает; 4) пустая ячейка — системное пропущенное значение.</p></div>
 
   <p>Теперь работайте в симуляторе. <b>Mini-Stat</b> — учебная программа по логике PSPP и Jamovi. Каждый этап автоматически отмечается в списке заданий ниже. Ваша работа сохраняется в этом браузере.</p>
 
@@ -776,7 +776,7 @@ code{color:var(--accent)}
 
   <h3>Импорт на Python: чтение CSV</h3>
   <p>Что делает статистическая программа при импорте? Делит файл на строки, строки по запятым на ячейки и берёт первую строку как имена переменных. Напишите это на Python сами.</p>
-  <div class="w-py" id="py-1" data-title="1. Проверка импорта" data-desc="Birinchi qatorda ma’lumot satrlari soni k, ikkinchi qatorda sarlavha (vergul bilan), keyin k ta satr kiritiladi. Uch qator chiqaring: «Satrlar: k», «Ustunlar: m» va «Nomlar: nom1; nom2; …»." data-stdin="3\nid,jins,yosh\n1,Ayol,19\n2,Erkak,22\n3,Ayol,99">
+  <div class="w-py" id="py-1" data-title="1. Проверка импорта" data-desc="В первой строке вводится число строк данных k, во второй — заголовок (через запятую), затем k строк. Выведите три строки: «Satrlar: k», «Ustunlar: m» и «Nomlar: nom1; nom2; …»." data-stdin="3\nid,jins,yosh\n1,Ayol,19\n2,Erkak,22\n3,Ayol,99">
   <script type="text/plain" class="kod">
 k = int(input())
 sarlavha = input().split(",")
@@ -797,19 +797,19 @@ print("Nomlar: " + "; ".join(sarlavha))
   <h2>Определение переменных и выполнение основных операций статистической обработки</h2>
   <p class="lead-p">Импортированные данные пока «сырые»: имена длинные, некоторые шкалы неверны, код 99 выглядит как настоящий возраст. Наведите порядок в окне Variables, затем работайте с Recode и Analyze.</p>
   <div class="table-wrap"><div class="cap">Таблица 9.2. Кодовая книга сегодняшних данных</div>
-  <table><thead><tr><th>Столбец (вопрос)</th><th>Рекомендуемое имя</th><th>Тип измерения</th><th>Yo‘q qiymat</th></tr></thead><tbody>
+  <table><thead><tr><th>Столбец (вопрос)</th><th>Рекомендуемое имя</th><th>Тип измерения</th><th>Пропущенное значение</th></tr></thead><tbody>
     <tr><td>№</td><td><code>id</code></td><td>Nominal (идентификатор)</td><td>—</td></tr>
-    <tr><td>Jinsingiz [Ваш пол]</td><td><code>племя</code></td><td>Номинальная</td><td>—</td></tr>
-    <tr><td>Yoshingiz (to‘liq yil; aytmasangiz 99)</td><td><code>возраст ~ ~ ~ 1</code></td><td>Скала</td><td>99</td></tr>
-    <tr><td>Yashash joyingiz [Ваше место жительства]</td><td><code>территорию</code></td><td>Номинальная</td><td>—</td></tr>
-    <tr><td>Onlayn xarid qilasizmi? [Совершаете ли вы онлайн-покупки?]</td><td><code>онлайн</code></td><td>Номинальная</td><td>—</td></tr>
-    <tr><td>Kuniga internetda necha soat? [Сколько часов в день в интернете?]</td><td><code>часы</code></td><td>Скала</td><td>—</td></tr>
-    <tr><td>Internet sifatidan qoniqish (1–5) [Удовлетворённость качеством интернета (1–5)]</td><td><code>удовлетворение</code></td><td>Порядковый</td><td>пустая ячейка</td></tr>
+    <tr><td>Jinsingiz [Ваш пол]</td><td><code>jins</code></td><td>Номинальная</td><td>—</td></tr>
+    <tr><td>Ваш возраст (полных лет; если не хотите указывать — 99)</td><td><code>yosh</code></td><td>Скала</td><td>99</td></tr>
+    <tr><td>Yashash joyingiz [Ваше место жительства]</td><td><code>hudud</code></td><td>Номинальная</td><td>—</td></tr>
+    <tr><td>Onlayn xarid qilasizmi? [Совершаете ли вы онлайн-покупки?]</td><td><code>onlayn</code></td><td>Номинальная</td><td>—</td></tr>
+    <tr><td>Kuniga internetda necha soat? [Сколько часов в день в интернете?]</td><td><code>soat</code></td><td>Скала</td><td>—</td></tr>
+    <tr><td>Internet sifatidan qoniqish (1–5) [Удовлетворённость качеством интернета (1–5)]</td><td><code>qoniqish</code></td><td>Порядковый</td><td>пустая ячейка</td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">В настоящей программе</span><p><b>PSPP:</b> pastdagi «Variable View» yorlig‘i → Name ustuniga nom, Measure ustunidan shkala, Missing ustunida «Discrete missing values: 99». <b>Jamovi:</b> ustun sarlavhasini ikki marta bosing → Setup: nom, «Measure type», «Missing values» maydoniga <code>== 99</code>.</p></div>
+  <div class="callout tip"><span class="ct">В настоящей программе</span><p><b>PSPP:</b> вкладка «Variable View» внизу → имя в столбце Name, шкала в столбце Measure, в столбце Missing «Discrete missing values: 99». <b>Jamovi:</b> дважды щёлкните заголовок столбца → Setup: имя, «Measure type», в поле «Missing values» <code>== 99</code>.</p></div>
 
   <h3>На Python: пропущенное значение и перекодирование</h3>
-  <div class="w-py" id="py-2" data-title="2. Исключение пропущенного значения" data-desc="Bir qatorda yoshlar (bo‘sh joy bilan) kiritiladi; 99 — «aytmadi». Ikki qator chiqaring: «N = n» (99 lardan tashqari) va «O‘rtacha = x» (2 xonagacha)." data-stdin="19 22 20 18 25 99 31 21 19 35 20 23 28 19 42 20">
+  <div class="w-py" id="py-2" data-title="2. Исключение пропущенного значения" data-desc="В одной строке вводятся возрасты (через пробел); 99 — «не сказал». Выведите две строки: «N = n» (без значений 99) и «O‘rtacha = x» (с точностью до 2 знаков)." data-stdin="19 22 20 18 25 99 31 21 19 35 20 23 28 19 42 20">
   <script type="text/plain" class="kod">
 yoshlar = [int(t) for t in input().split()]
   </script>
@@ -884,7 +884,7 @@ print(f"Yo‘q (99): {d}")
   </script>
 
   <h3>Предварительная интерпретация</h3>
-  <div class="callout def"><span class="ct">Образец</span><p>«So‘rovda 16 nafar respondent ishtirok etdi (o‘rtacha yoshi 24,1; bir kishi yoshini ko‘rsatmagan). Ularning 56 foizi onlayn xarid qilishini bildirgan. Shaharda yashovchilarning 8 nafaridan 7 tasi, qishloqda yashovchilarning esa 8 nafaridan 2 tasi onlayn xarid qiladi. Farq katta ko‘rinsa-da, tanlanma juda kichik (n = 16) va barcha kataklarda kutilgan chastota 5 dan kam, shuning uchun xi-kvadrat natijasi (χ² = 6,35; p ≈ 0,012) taxminiy hisoblanadi. Xulosani tekshirish uchun kattaroq tanlanma kerak.»</p></div>
+  <div class="callout def"><span class="ct">Образец</span><p>«В опросе участвовали 16 респондентов (средний возраст 24,1; один человек не указал возраст). 56 процентов из них сообщили, что покупают онлайн. Из 8 горожан онлайн покупают 7, а из 8 сельских жителей — 2. Хотя разница кажется большой, выборка очень мала (n = 16), и во всех ячейках ожидаемая частота меньше 5, поэтому результат хи-квадрат (χ² = 6,35; p ≈ 0,012) считается приблизительным. Для проверки вывода нужна более крупная выборка.»</p></div>
   <div class="w-order" data-title="Расположите предложения интерпретации по порядку" data-desc="Предварительная интерпретация строится в таком порядке: основание → общая цифра → группы → тест → ограничение. Расположите предложения по порядку."><script type="application/json">
   ["В опросе участвовали 16 респондентов.","56 процентов из них сообщили, что совершают онлайн-покупки.","Онлайн-покупки совершают 87,5 процента горожан и 25 процентов сельских жителей.","Тест хи-квадрат показал значимую разницу (p ≈ 0,012).","Однако выборка мала, а ожидаемые частоты меньше 5 — результат приблизительный."]
   </script></div>
@@ -909,7 +909,7 @@ for h in hududlar:
   <h2>Частые ошибки</h2>
   <div class="table-wrap"><table><thead><tr><th>Ошибка</th><th>Последствие</th><th>Правильный ответ</th></tr></thead><tbody>
     <tr><td>Длинный текст вопроса стал именем</td><td>нельзя использовать в синтаксисе и формулах, таблицы нечитаемы</td><td>короткое имя + метка</td></tr>
-    <tr><td>99 не обозначен как Missing</td><td>o‘rtacha yosh 24,1 o‘rniga 28,8; Recode’da 99 → «35+»</td><td>Missing до анализа</td></tr>
+    <tr><td>99 не обозначен как Missing</td><td>средний возраст 28,8 вместо 24,1; в Recode 99 → «35+»</td><td>Missing до анализа</td></tr>
     <tr><td>Оценки (1–5) оставлены как Scale</td><td>программа считает их «простыми числами» и предлагает анализы, не подходящие для порядковой шкалы</td><td>Порядковый</td></tr>
     <tr><td>Сравнение процентов по столбцам в таблице сопряжённости</td><td>ответ на не тот вопрос</td><td>проценты по строкам по независимой переменной (регион)</td></tr>
     <tr><td>«Слепая» вера в p-значение при малой выборке</td><td>ожидаемые частоты &lt; 5 — тест неточен</td><td>напишите предупреждение в отчёте, увеличьте n</td></tr>
@@ -929,8 +929,8 @@ for h in hududlar:
     <p>Повторите на Python таблицу сопряжённости и расчёт хи-квадрат статистической программы. В первой строке k, затем k строк «категория_строки,категория_столбца». <span class="xp">+70 XP</span></p>
     <ul>
       <li>Для каждой категории строки (в алфавитном порядке) — одна строка: <code>Qishloq: Ha 2 (25.0%), Yo‘q 6 (75.0%)</code> — категории столбцов тоже в алфавитном порядке, процент — процент по строке. Формат вывода оставляйте на узбекском точно так (Ha — «Да», Yo‘q — «Нет»).</li>
-      <li>Oxirgi qator: <code>Xi-kvadrat = 6.35, df = 1</code> (χ² 2 xonagacha; df = (satrlar − 1)(ustunlar − 1)).</li>
-      <li>χ² = Σ (kuzatilgan − kutilgan)² / kutilgan, kutilgan = satr jami × ustun jami / N.</li>
+      <li>Последняя строка: <code>Xi-kvadrat = 6.35, df = 1</code> (χ² с 2 знаками; df = (строки − 1)(столбцы − 1)).</li>
+      <li>χ² = Σ (наблюдаемое − ожидаемое)² / ожидаемое, ожидаемое = итог строки × итог столбца / N.</li>
     </ul>
     <div class="w-py" id="py-5" data-title="Мини- Кроссстабс" data-stdin="4\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha" data-rows="20">
     <script type="text/plain" class="kod">
@@ -985,9 +985,9 @@ print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
     <details class="qa"><summary>В чём разница между именем и меткой переменной?</summary><p>Имя — короткий идентификатор (<code>yosh</code>), метка — полный текст вопроса (виден в выходных таблицах).</p></details>
     <details class="qa"><summary>Как программа определяет шкалы при импорте и почему их нужно проверять?</summary><p>Чаще всего числовые столбцы принимаются за Scale, текстовые — за Nominal. Идентификатор и оценки (1–5) могут быть определены неверно — исправляются вручную.</p></details>
     <details class="qa"><summary>Какие ошибки возникают, если не обозначить пропущенное значение (99)?</summary><p>Среднее и SD искажаются, в Recode значение попадает в неверную группу, в таблице частот появляется «возраст 99».</p></details>
-    <details class="qa"><summary>Как выполняется Recode и куда записывается результат?</summary><p>Qiymat oraliqlari yangi kodlarga moslanadi (18–24 → 1 …); natija yangi o‘zgaruvchiga (INTO) yoziladi, asl o‘zgaruvchi saqlanadi.</p></details>
-    <details class="qa"><summary>Для каких переменных используются Frequencies, Descriptives и Crosstabs?</summary><p>Frequencies — kategorial (va kam qiymatli) o‘zgaruvchilar; Descriptives — Scale; Crosstabs — ikki kategorial o‘zgaruvchi bog‘liqligi.</p></details>
-    <details class="qa"><summary>Что учитывается при интерпретации таблицы сопряжённости на малой выборке?</summary><p>Kutilgan chastotalar 5 dan kichikligi, foizlarning beqarorligi; natija dastlabki/taxminiy deb ko‘rsatiladi.</p></details>
+    <details class="qa"><summary>Как выполняется Recode и куда записывается результат?</summary><p>Интервалы значений сопоставляются новым кодам (18–24 → 1 …); результат записывается в новую переменную (INTO), исходная сохраняется.</p></details>
+    <details class="qa"><summary>Для каких переменных используются Frequencies, Descriptives и Crosstabs?</summary><p>Frequencies — категориальные (и с малым числом значений) переменные; Descriptives — Scale; Crosstabs — связь двух категориальных переменных.</p></details>
+    <details class="qa"><summary>Что учитывается при интерпретации таблицы сопряжённости на малой выборке?</summary><p>Ожидаемые частоты меньше 5, неустойчивость процентов; результат обозначается как предварительный/приблизительный.</p></details>
   </div>
 </section>
 
@@ -997,7 +997,7 @@ print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
   <ol class="num-list">
     <li>Установите PSPP или Jamovi. Импортируйте сегодняшний CSV из 16 респондентов (скопируйте из окна Import в симуляторе, сохраните в UTF-8 под именем <code>onlayn.csv</code>) и повторите все этапы симулятора в настоящей программе.</li>
     <li>Проведите небольшой опрос в Google Forms не менее чем на 20 ответов по своему варианту, импортируйте CSV, определите переменные.</li>
-    <li>Frequencies, Descriptives, bitta Recode va bitta Crosstabs bajaring; Output’ni saqlang.</li>
+    <li>Выполните Frequencies, Descriptives, один Recode и один Crosstabs; сохраните Output.</li>
     <li>Напишите предварительную интерпретацию в 3–4 предложения и укажите ограничения малой выборки.</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
@@ -1186,8 +1186,8 @@ print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="08_Sotsiologik_malumotlarning_foizli_va_statistik_korsatkichlari.html"><small>← Предыдущий урок</small><b>Занятие 8 - Расчет процентных и статистических показателей социологической информации. Определение абсолютной и относительной частоты на основе результатов опроса. Расчет процента, среднего значения и других простых характеристических статистических показателей. Краткая интерпретация полученных результатов с точки зрения социологического содержания</b></a><a class="next" href="10_Sotsiologik_malumotlar_asosida_diagramma_va_grafiklar_yaratis.html"><small>Следующий урок →</small><b>Занятие 10: Создание диаграмм и графиков на основе социологических данных. Выбор типа диаграммы или графика, соответствующего характеру социологических данных . Создание визуальных изображений с помощью электронных табличных инструментов и настройка их элементов. Объяснение основных тенденций, отраженных в диаграммах и графиках</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · На основе научной программы " Цифровые информационные технологии " (RAT1106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">Дом: Главная страница eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="08_Sotsiologik_malumotlarning_foizli_va_statistik_korsatkichlari.html"><small>← Предыдущее занятие</small><b>Практическое занятие 8. Расчёт процентных и статистических показателей социологических данных. Определение абсолютных и относительных частот на основе результатов опроса. Расчёт процентов, средних значений и других простых описательных статистических показателей. Краткая интерпретация полученных результатов с точки зрения социологического содержания</b></a><a class="next" href="10_Sotsiologik_malumotlar_asosida_diagramma_va_grafiklar_yaratis.html"><small>Следующее занятие →</small><b>Практическое занятие 10. Создание диаграмм и графиков на основе социологических данных. Выбор типа диаграммы или графика, соответствующего характеру социологических данных. Создание визуальных изображений с помощью инструментов электронных таблиц и настройка их элементов. Объяснение основных тенденций, отражённых на диаграммах и графиках</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Цифровые информационные технологии» (RAT1106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>
