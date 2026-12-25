@@ -675,11 +675,11 @@ code{color:var(--accent)}
   <h2>理论提示</h2>
   <div class="table-wrap"><div class="cap">表 10.1　问题 → 图表（讲座内容简要回顾）</div>
   <table><thead><tr><th>研究问题</th><th>数据</th><th>图表</th><th>Excel / Sheets 中的名称</th></tr></thead><tbody>
-    <tr><td>哪个选项最多？</td><td>定类类别，%</td><td>水平条形图，已排序</td><td>线形 / 巴</td></tr>
-    <tr><td>各群体有何差异？</td><td>2 个系列（城市、农村）</td><td>簇状柱形图</td><td>组合列表 / 分类列</td></tr>
-    <tr><td>构成如何？</td><td>整体的组成部分（100 %）</td><td>饼图（≤ 5–6 块）</td><td>圆形 / Pie</td></tr>
-    <tr><td>随时间如何变化？</td><td>年，月</td><td>折线图</td><td>时间表 / Line</td></tr>
-    <tr><td>分布情况如何？</td><td>年龄、收入、时长</td><td>直方图</td><td>图表 （图表）</td></tr>
+    <tr><td>哪个选项最多？</td><td>定类类别，%</td><td>水平条形图，已排序</td><td>Линейчатая / Bar</td></tr>
+    <tr><td>各群体有何差异？</td><td>2 个系列（城市、农村）</td><td>簇状柱形图</td><td>Гистограмма с группировкой / Clustered column</td></tr>
+    <tr><td>构成如何？</td><td>整体的组成部分（100 %）</td><td>饼图（≤ 5–6 块）</td><td>Круговая / Pie</td></tr>
+    <tr><td>随时间如何变化？</td><td>年，月</td><td>折线图</td><td>График / Line</td></tr>
+    <tr><td>分布情况如何？</td><td>年龄、收入、时长</td><td>直方图</td><td>Гистограмма (Histogram)</td></tr>
   </tbody></table></div>
   <div class="callout warn"><span class="ct">名称上的混淆</span><p>在俄语版 Excel 中，普通的<b>竖直柱形</b>图叫作«Гистограмма»，水平条形图叫作«Линейчатая»。统计学意义上真正的直方图（分布图）另有专门的«Гистограмма»（Histogram，位于统计图表组）。本教材按统计学含义称呼：<b>柱形图</b>用于比较类别，<b>直方图</b>用于展示分布。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
@@ -744,7 +744,7 @@ print(f"Jami: {jami}")
   <h3>示范任务 2：第一张图表</h3>
   <ol class="steps">
     <li><div class="st-title">范围</div><p>连同表头选中“来源”和“占比，%”两列（<code>A1:A6</code> 和 <code>C1:C6</code>；不相邻的列按住 Ctrl 选取）。“合计”行不要选！</p></li>
-    <li><div class="st-title">添加</div><p>在 Excel 中： <b>图标 → 线形图</b> （插入 → 查看） 在 Google Sheets： <b>插入 → 图表 → 图表类型： Bar chart</b>.</p></li>
+    <li><div class="st-title">添加</div><p>Excel：<b>Вставка → Линейчатая</b>（Insert → Bar）。Google Sheets：<b>Insert → Chart → Chart type: Bar chart</b>。</p></li>
     <li><div class="st-title">排序</div><p>按“占比”对表格降序排序（Данные → Сортировка / Data → Sort range），图表也会自动排序。</p></li>
     <li><div class="st-title">标题与标签</div><p>标题：“大学生的主要新闻来源，%”。打开数据标签，删除图例。</p></li>
   </ol>
@@ -790,10 +790,10 @@ print(f"Jami: {jami}")
   <div class="tabs">
     <div class="tab" data-label="Microsoft Excel">
       <ol class="steps">
-        <li><div class="st-title">图表元素</div><p>点击图 → 右上角 <b>«+»</b> 按 （元素图表 / Chart Elements）：名称图，标题轴，数据标记，传奇，网络.</p></li>
-        <li><div class="st-title">坐标轴界限</div><p>右键点击值轴 → <b>格式轴</b> （格式轴） →最小值=0. 在列图中，这是一个条件！</p></li>
+        <li><div class="st-title">图表元素</div><p>点击图表 → 右上角的 <b>“+”</b> 按钮（Элементы диаграммы / Chart Elements）：Название диаграммы、Названия осей、Метки данных、Легенда、Сетка。</p></li>
+        <li><div class="st-title">坐标轴界限</div><p>右键点击数值轴 → <b>Формат оси</b>（Format Axis）→ 最小值 = 0。柱形图必须这样设置！</p></li>
         <li><div class="st-title">颜色</div><p>双击某一根柱子（只选中它）→ 填充（Fill）——用强调色。其余柱子用灰蓝色。</p></li>
-        <li><div class="st-title">交换系列与类别</div><p>设计人员 → <b>字段/ 列</b> （Switch Row/Column） 如果这些组和类别反过来出.</p></li>
+        <li><div class="st-title">交换系列与类别</div><p>Конструктор → <b>Строка/Столбец</b>（Switch Row/Column）——当群体和类别“弄反了”时使用。</p></li>
         <li><div class="st-title">复制到报告中</div><p>复制图表，在 Word 中用“粘贴为图片”或作为链接对象插入。</p></li>
       </ol>
     </div>
@@ -1096,7 +1096,7 @@ print(f"Eng tez o‘sish: {eng_yil} ({eng:+d} p.p.)")
     <tr><td>数据区域中包含了“合计”行</td><td>一根巨柱把其他柱子“压扁”</td><td>数据区域只含各类别</td></tr>
     <tr><td>合并（merge）单元格、空行</td><td>图表绘制错误或不完整</td><td>整洁的“一行一个类别”表格</td></tr>
     <tr><td>百分比公式中缺少 <code>$</code> 符号（<code>=B2/B7</code>）</td><td>向下拖动时“合计”单元格发生偏移 → #DIV/0!</td><td><code>=B2/$B$7</code></td></tr>
-    <tr><td>系列和类别颠倒了</td><td>图例里显示的是类别而不是群体</td><td>列/ 行 （Switch Row/ Column）</td></tr>
+    <tr><td>系列和类别颠倒了</td><td>图例里显示的是类别而不是群体</td><td>Строка/Столбец (Switch Row/Column)</td></tr>
     <tr><td>年份列被当作数值处理了</td><td>图中“2018、2019……”变成了一条多余的线</td><td>把年份设为文本格式或设为类别轴</td></tr>
     <tr><td>“增长了 10%”（实为 10 个百分点）</td><td>读者会被误导</td><td>区分百分点和相对增幅</td></tr>
   </tbody></table></div>
@@ -1144,7 +1144,7 @@ print(f"Eng ko‘p: {eng_kurs}-kurs")
   [{"q":"在Excel中，当百分比公式向下拉伸时，如何防止总移动？","o":["Mutlaq havola: $B$7","将单元格涂上颜色","手动输入每行公式","Katakchani birlashtirish"],"a":0,"e":"$ belgisi ustun va qatorni qotiradi."},
    {"q":"在Google Sheets中，在哪里可以设置图表标题和箭头？","o":["图表编辑 → 自定义 → Chart & axis titles","File → Settings","数据 → 排序范围","Format → Number"],"a":0,"e":"Customize yorlig‘ida."},
    {"q":"两个群体 （城市，乡村） 在一个图表上比较时，传说...","o":["表示所需的颜色属于哪个组","Kerak emas","只需要圈子","Taqiqlangan"],"a":0,"e":"需要 2+ 的字符串标题 （或直接标签）."},
-   {"q":"在Excel中，群组被放入类别箭头而不是标题. 哪个命令可以帮助？","o":["列/ 行 （Switch Row/ Column）","Сортировка","Формат оси","Метки данных"],"a":0,"e":"替换行和类别."},
+   {"q":"在Excel中，群组被放入类别箭头而不是标题. 哪个命令可以帮助？","o":["Строка/Столбец (Switch Row/Column)","Сортировка","Формат оси","Метки данных"],"a":0,"e":"替换行和类别."},
    {"q":"从52%上升到89%的指数，你能增加什么来使它更强大？","o":["Hajm (+37 p.p.), sur’at (qachon tez/sekin) va ehtiyotkor ma’no","更多的激励符","重复计算所有年份的数字","3D diagramma"],"a":0,"e":"演讲：什么，多少，何时，为什么."}]
   </script></div>
 </section>

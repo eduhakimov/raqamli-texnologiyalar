@@ -676,9 +676,9 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">Table 10.1. Question → chart (a short reminder from the lecture)</div>
   <table><thead><tr><th>Research question</th><th>Data</th><th>Chart</th><th>Name in Excel / Sheets</th></tr></thead><tbody>
     <tr><td>Which option is the most frequent?</td><td>Nominal categories, %</td><td>Horizontal bar chart, sorted</td><td>Линейчатая / Bar</td></tr>
-    <tr><td>How do the groups differ?</td><td>2 series (city, village)</td><td>Clustered column</td><td>Clustered column</td></tr>
+    <tr><td>How do the groups differ?</td><td>2 series (city, village)</td><td>Clustered column</td><td>Гистограмма с группировкой / Clustered column</td></tr>
     <tr><td>What is the composition?</td><td>Parts of a whole (100 %)</td><td>Pie chart (≤ 5–6 slices)</td><td>Круговая / Pie</td></tr>
-    <tr><td>How did it change over time?</td><td>Years, months</td><td>Line chart</td><td>Line</td></tr>
+    <tr><td>How did it change over time?</td><td>Years, months</td><td>Line chart</td><td>График / Line</td></tr>
     <tr><td>How is it distributed?</td><td>Age, income, hours</td><td>Histogram</td><td>Гистограмма (Histogram)</td></tr>
   </tbody></table></div>
   <div class="callout warn"><span class="ct">A confusion of names</span><p>In the Russian version of Excel, an ordinary chart with <b>vertical columns</b> is called «Гистограмма», and one with horizontal bars is called «Линейчатая». For a true statistical histogram (distribution) there is a separate «Гистограмма» (Histogram, in the statistical charts group). In this textbook we speak in the statistical sense: a <b>column chart</b> compares categories, a <b>histogram</b> shows a distribution.</p></div>
@@ -744,7 +744,7 @@ print(f"Jami: {jami}")
   <h3>Worked example 2. Your first chart</h3>
   <ol class="steps">
     <li><div class="st-title">Range</div><p>Select the “Source” and “Share, %” columns with their headers (<code>A1:A6</code> and <code>C1:C6</code>; use Ctrl to select non-adjacent columns). The “Total” row is not included!</p></li>
-    <li><div class="st-title">Insert</div><p>Excel: <b>Insert → Bar</b>. Google Sheets: <b>Insert → Chart → Chart type: Bar chart</b>.</p></li>
+    <li><div class="st-title">Insert</div><p>Excel: <b>Вставка → Линейчатая</b> (Insert → Bar). Google Sheets: <b>Insert → Chart → Chart type: Bar chart</b>.</p></li>
     <li><div class="st-title">Sort</div><p>Sort the table by “Share” in descending order (Данные → Сортировка / Data → Sort range) — the chart is sorted automatically too.</p></li>
     <li><div class="st-title">Title and labels</div><p>Title: “Students' main source of news, %”. Turn on data labels and remove the legend.</p></li>
   </ol>
@@ -791,9 +791,9 @@ print(f"Jami: {jami}")
     <div class="tab" data-label="Microsoft Excel">
       <ol class="steps">
         <li><div class="st-title">Chart elements</div><p>Click the chart → the <b>“+”</b> button at the top right (Элементы диаграммы / Chart Elements): Название диаграммы, Названия осей, Метки данных, Легенда, Сетка.</p></li>
-        <li><div class="st-title">Axis bounds</div><p>Right-click the value axis → <b>Format Axis</b> → Minimum = 0. This is a must for a bar chart!</p></li>
+        <li><div class="st-title">Axis bounds</div><p>Right-click the value axis → <b>Формат оси</b> (Format Axis) → Minimum = 0. This is a must for column charts!</p></li>
         <li><div class="st-title">Colors</div><p>Double-click one column (only that column gets selected) → Fill — the accent colour. Keep the others grey-blue.</p></li>
-        <li><div class="st-title">Switching series and categories</div><p>Конструктор → <b>Строка/Столбец</b> (Switch Row/Column) — if the groups and categories come out “the wrong way round”.</p></li>
+        <li><div class="st-title">Switching series and categories</div><p>Конструктор → <b>Строка/Столбец</b> (Switch Row/Column) — if the groups and categories have come out “the wrong way round”.</p></li>
         <li><div class="st-title">Moving it into the report</div><p>Copy the chart and put it into Word with “Paste as Picture” or as a linked object.</p></li>
       </ol>
     </div>
@@ -1096,7 +1096,7 @@ print(f"Eng tez o‘sish: {eng_yil} ({eng:+d} p.p.)")
     <tr><td>The “Total” row is included in the range</td><td>One huge column “crushes” the rest</td><td>A range with categories only</td></tr>
     <tr><td>Merged cells, blank rows</td><td>The chart is drawn wrongly or incompletely</td><td>A clean “one row — one category” table</td></tr>
     <tr><td>No <code>$</code> sign in the percentage formula (<code>=B2/B7</code>)</td><td>When dragged down, the “Total” cell shifts → #DIV/0!</td><td><code>=B2/$B$7</code></td></tr>
-    <tr><td>Series and categories are the wrong way round</td><td>Categories instead of groups end up in the legend</td><td>Switch Row/Column</td></tr>
+    <tr><td>Series and categories are the wrong way round</td><td>Categories instead of groups end up in the legend</td><td>Строка/Столбец (Switch Row/Column)</td></tr>
     <tr><td>The year column has turned into values as numbers</td><td>“2018, 2019…” appears on the graph as an extra line</td><td>Set the years as text or as the category axis</td></tr>
     <tr><td>“Rose by 10 percent” (actually 10 p.p.)</td><td>The reader is misled</td><td>Distinguish percentage points from relative growth</td></tr>
   </tbody></table></div>
@@ -1144,7 +1144,7 @@ print(f"Eng ko‘p: {eng_kurs}-kurs")
   [{"q":"What do you do so that the “Total” cell does not shift when the percentage formula in Excel is dragged down?","o":["Mutlaq havola: $B$7","Color the cell","Type the formula into each row by hand","Katakchani birlashtirish"],"a":0,"e":"$ belgisi ustun va qatorni qotiradi."},
    {"q":"Where are the chart title and axis titles set in Google Sheets?","o":["Chart editor → Customize → Chart & axis titles","File → Settings","Data → Sort range","Format → Number"],"a":0,"e":"Customize yorlig‘ida."},
    {"q":"When two groups (city, village) are compared in one chart, the legend…","o":["Is needed — it shows which group each color belongs to","Kerak emas","Is needed only in a pie","Taqiqlangan"],"a":0,"e":"With 2+ data series a legend (or direct labeling) is necessary."},
-   {"q":"In Excel the groups ended up on the category axis instead of in the legend. Which command helps?","o":["Switch Row/Column","Сортировка","Формат оси","Метки данных"],"a":0,"e":"It swaps rows and categories."},
+   {"q":"In Excel the groups ended up on the category axis instead of in the legend. Which command helps?","o":["Строка/Столбец (Switch Row/Column)","Сортировка","Формат оси","Метки данных"],"a":0,"e":"It swaps rows and categories."},
    {"q":"What makes the comment “The indicator rose from 52% to 89%” stronger?","o":["Hajm (+37 p.p.), sur’at (qachon tez/sekin) va ehtiyotkor ma’no","More exclamation marks","Recounting the numbers for all years","3D diagramma"],"a":0,"e":"Interpretation: what, how much, when, why it matters."}]
   </script></div>
 </section>
