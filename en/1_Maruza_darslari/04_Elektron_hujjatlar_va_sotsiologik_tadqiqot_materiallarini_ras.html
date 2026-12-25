@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Elektron hujjat","d":"Information recorded in electronic form that has details (requisites) allowing it to be identified. An official document is confirmed with an electronic digital signature (EDS)."},
-   {"t":"Rekvizit","d":"Hujjatning majburiy «pasport» elementlari: nomi, muallif, sana, raqam, imzo, tashkilot nomi va h.k."},
-   {"t":"Metama’lumot (metadata)","d":"Information about a file: author, creation and modification dates, number of pages, program name. It is shown in the file’s Properties."},
-   {"t":"Fayl formati","d":"The rule that defines how data is written in a file. The extension after the dot (.docx, .pdf, .csv) indicates the format."},
-   {"t":"PDF/A","d":"A type of PDF intended for long-term archival storage (ISO 19005): fonts are embedded inside the file, and it does not rely on external links."},
-   {"t":"EDS (electronic digital signature)","d":"A cryptographic requisite that confirms who signed an electronic document and that it has not changed since signing. In Uzbekistan the E-IMZO system is widely used."},
-   {"t":"Electronic document flow","d":"The complete electronic process of creating, agreeing, signing, sending and archiving documents (in Russian ЭДО — электронный документооборот)."},
-   {"t":"Versiya nazorati","d":"Orderly tracking of successively modified copies of a document: v01, v02… or the \"Version history\" of a cloud service."},
-   {"t":"Shablon (template)","d":"A blank document with a ready structure and styles. It is saved as .dotx in Word and .xltx in Excel."},
-   {"t":"Backup","d":"A copy kept in a separate place to restore the original data if it is lost. A well-known rule: 3-2-1."}
+   {"t":"Electronic document","d":"Information recorded in electronic form with requisites that allow it to be identified. An official document is certified with an electronic digital signature (EDS)."},
+   {"t":"Requisite","d":"The compulsory “passport” elements of a document: title, author, date, number, signature, organisation name and so on."},
+   {"t":"Metadata","d":"Data about a file: author, creation and modification dates, number of pages, program name. It is visible in the file’s Properties."},
+   {"t":"File format","d":"The rule that determines how data is written in a file. The extension after the dot (.docx, .pdf, .csv) indicates the format."},
+   {"t":"PDF/A","d":"A type of PDF intended for long-term archiving (ISO 19005): fonts are embedded in the file and it does not rely on external links."},
+   {"t":"EDS (electronic digital signature)","d":"A cryptographic requisite confirming who signed an electronic document and that it has not changed since signing. The E-IMZO system is widely used in Uzbekistan."},
+   {"t":"Electronic document flow","d":"The fully electronic process of creating, approving, signing, sending and archiving documents (Russian ЭДО, electronic document management)."},
+   {"t":"Version control","d":"Keeping orderly track of successively modified copies of a document: v01, v02… or the “Version history” in a cloud service."},
+   {"t":"Template","d":"An empty document with a ready-made structure and styles. It is saved as .dotx in Word and .xltx in Excel."},
+   {"t":"Backup","d":"A copy kept in a separate place so the original data can be restored if lost. A well-known rule: 3-2-1."}
   ]
   </script></div>
 </section>
@@ -773,14 +773,14 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-match" data-title="The stage and its document"><script type="application/json">
-  [["The research goal, objectives and hypotheses are written down","Research programme"],["The list of questions given to the respondent","Anketa"],["Which number each answer is coded with","Kodlash daftari"],["Answers of 300 respondents","Data file (XLSX/CSV)"],["Results, charts and conclusions","Tadqiqot hisoboti"],["A 7-minute presentation at the academic council","Presentation (PPTX/PDF)"]]
+  [["States the research aim, objectives and hypotheses","Research programme"],["The list of questions put to respondents","Questionnaire"],["Which number each answer is coded with","Codebook"],["Answers from 300 respondents","Data file (XLSX/CSV)"],["Results, charts and conclusions","Research report"],["A 7-minute talk at the academic council","Presentation (PPTX/PDF)"]]
   </script></div>
 
   <div class="w-tf" data-title="Quick check: Topic 4.1"><script type="application/json">
-  [{"s":"Any PDF file sent in Telegram is an official electronic document with legal force.","a":false,"e":"An official electronic document needs requisites and an EDS. An ordinary PDF is a working document or a copy."},
-   {"s":"An Excel table saved as CSV keeps its colors and formulas.","a":false,"e":"CSV is plain text: only the values are saved, and formatting and formulas are lost."},
-   {"s":"The PDF/A format is suitable for keeping a report in an archive for many years.","a":true,"e":"PDF/A is made for archiving: fonts are embedded in the file and the document opens independently."},
-   {"s":"Scanning and keeping paper questionnaires helps to check data-entry errors.","a":true,"e":"A suspicious value in the database can be compared with the original answer."}]
+  [{"s":"Any PDF file sent on Telegram counts as an official electronic document with legal force.","a":false,"e":"An official electronic document needs requisites and an EDS. A plain PDF is a working document or a copy."},
+   {"s":"An Excel table saved in CSV format keeps its colours and formulas.","a":false,"e":"CSV is plain text: only values are saved; formatting and formulas are lost."},
+   {"s":"PDF/A is a suitable format for keeping a report in an archive for many years.","a":true,"e":"PDF/A is designed for archiving: fonts are embedded in the file and the document opens on its own."},
+   {"s":"Scanning and keeping paper questionnaires helps to check for data entry errors.","a":true,"e":"A doubtful value in the database can be compared with the original answer."}]
   </script></div>
 </section>
 
@@ -840,7 +840,7 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-order" data-title="Put the report sections in order" data-desc="Arrange the sections of the research report in the correct order."><script type="application/json">
-  ["Titul varag‘i","Annotatsiya","Contents","Kirish","Metodologiya","Natijalar","Conclusion and recommendations","Foydalanilgan adabiyotlar","Appendices (questionnaire, codebook)"]
+  ["Title page","Annotation","Contents","Introduction","Methodology","Results","Conclusion and recommendations","References","Appendices (questionnaire, codebook)"]
   </script></div>
 
   <h3>“Other materials”: small but important documents</h3>
@@ -887,17 +887,17 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m04-xato'); if(!w) return;
     var izoh=[
-      'The reference is vague: instead of "the table below", refer by number as <b>"(Table 1)"</b> — it stays correct even if the page shifts.',
-      'O‘nli kasr belgisi aralash: boshqa qatorlarda vergul (13,1), bu yerda nuqta (31.4). Bitta hujjatda <b>bitta ajratgich</b>.',
-      'Foizlar yig‘indisi 101,0 — yaxlitlash xatosi yoki hisob xatosi. 13,1 + 31,4 + 55,5 = <b>100,0</b>. Jami har doim tekshiriladi.',
-      'Jadval nomi jadval <b>ostida</b> yozilgan. Qoida: jadval nomi — <b>ustida</b>, rasm nomi — ostida. Shuningdek, manba (n = 312) ko‘rsatilmagan.',
+      'The reference is vague: instead of “the table below”, refer by number as <b>“(Table 1)”</b>; it stays correct even if the page layout shifts.',
+      'Mixed decimal separators: other rows use a comma (13,1), this one a point (31.4). Use <b>one separator</b> within a document.',
+      'The percentages add up to 101,0: a rounding or calculation error. 13,1 + 31,4 + 55,5 = <b>100,0</b>. Always check the total.',
+      'The table title is written <b>below</b> the table. Rule: a table title goes <b>above</b>, a figure caption below. The source (n = 312) is also missing.',
       'The font and size are different — when the text was copied from elsewhere, its style came along too. The single style is broken (styles are covered in Lecture 5).',
-      'The respondent’s name and phone number are disclosed! In a report, only <b>anonymized</b> data: "a 2nd-year student (female)". This is an ethical and legal error.'
+      'The respondent’s name and phone number have been disclosed! A report contains only <b>anonymised</b> data: “second-year student (female)”. This is an ethical and legal error.'
     ];
     var f=0,m=0, log=w.querySelector('.m04-log');
-    function upd(){ w.querySelector('.m04-f').textContent=f; w.querySelector('.m04-m').textContent=m; if(f===6){ log.innerHTML='🏆 <b>All 6 errors found!</b> Wrong clicks: '+m+'. '+(m===0?'Perfect — an editor’s eye!':'Don’t rush next time.'); } }
-    w.querySelectorAll('.hz').forEach(function(s){ s.addEventListener('click',function(e){ e.stopPropagation(); if(s.classList.contains('found')) return; s.classList.add('found'); f++; log.innerHTML='✅ <b>'+f+'-topilma.</b> '+izoh[+s.dataset.i]; upd(); }); });
-    w.querySelectorAll('.ok-part').forEach(function(p){ p.addEventListener('click',function(e){ if(e.target.closest('.hz')) return; m++; log.innerHTML='❌ There is no formatting error here. Look carefully: numbers, symbols, fonts, references, personal data.'; upd(); }); });
+    function upd(){ w.querySelector('.m04-f').textContent=f; w.querySelector('.m04-m').textContent=m; if(f===6){ log.innerHTML='🏆 <b>All 6 errors found!</b> Wrong clicks: '+m+'. '+(m===0?'Perfect: you have an editor’s eye!':'Take your time next time.'); } }
+    w.querySelectorAll('.hz').forEach(function(s){ s.addEventListener('click',function(e){ e.stopPropagation(); if(s.classList.contains('found')) return; s.classList.add('found'); f++; log.innerHTML='✅ <b>'+f+'-finding.</b> '+izoh[+s.dataset.i]; upd(); }); });
+    w.querySelectorAll('.ok-part').forEach(function(p){ p.addEventListener('click',function(e){ if(e.target.closest('.hz')) return; m++; log.innerHTML='❌ There is no formatting error here. Look carefully at numbers, symbols, fonts, references and personal data.'; upd(); }); });
     w.querySelector('.m04-rs').addEventListener('click',function(){ f=0;m=0; w.querySelectorAll('.hz').forEach(function(s){s.classList.remove('found');}); log.textContent='Click a suspicious spot in the text…'; upd(); });
     w.querySelector('.m04-sh').addEventListener('click',function(){ w.querySelectorAll('.hz').forEach(function(s){s.classList.add('found');}); f=6; log.innerHTML=izoh.map(function(t,i){return (i+1)+') '+t;}).join('<br>'); upd(); });
   })();
@@ -965,18 +965,18 @@ code{color:var(--accent)}
     var w=document.getElementById('m04-nom'); if(!w) return;
     var inp=w.querySelector('input'), ul=w.querySelector('ul'), sc=w.querySelector('.m04-ball');
     var Q=[
-      ['Starts with an ISO date: YYYY-MM-DD',function(s){var m=s.match(/^(\d{4})-(\d{2})-(\d{2})[_-]/); return !!m && +m[2]>=1 && +m[2]<=12 && +m[3]>=1 && +m[3]<=31;}],
+      ['ISO date at the start: YYYY-MM-DD',function(s){var m=s.match(/^(\d{4})-(\d{2})-(\d{2})[_-]/); return !!m && +m[2]>=1 && +m[2]<=12 && +m[3]>=1 && +m[3]<=31;}],
       ['No spaces',function(s){return !/\s/.test(s);}],
-      ['Taqiqlangan va maxsus belgilar yo‘q ( / \\ : * ? " < > | ( ) ’ ʻ ‘ )',function(s){return !/[\/\\:*?"<>|()’ʻ‘']/.test(s);}],
+      ['No forbidden or special characters ( / \\ : * ? " < > | ( ) ’ ʻ ‘ )',function(s){return !/[\/\\:*?"<>|()’ʻ‘']/.test(s);}],
       ['Latin letters only (no Cyrillic)',function(s){return !/[Ѐ-ӿ]/.test(s);}],
       ['Two-digit version: _v01, _v02…',function(s){return /_v\d{2}\.[a-z0-9]+$/i.test(s);}],
-      ['No words "final", "oxirgi", "yangi", "новый"',function(s){return !/final|oxirgi|yangi|новый|последн|копия|copy/i.test(s);}],
+      ['No words like “final”, “oxirgi”, “yangi”, “новый”',function(s){return !/final|oxirgi|yangi|новый|последн|копия|copy/i.test(s);}],
       ['Meaningful name: at least 3 parts (separated by _)',function(s){return s.replace(/\.[^.]+$/,'').split('_').filter(Boolean).length>=3;}],
       ['Has an extension (.docx, .xlsx, .pdf…)',function(s){return /\.(docx|xlsx|pdf|csv|pptx|odt|txt|sav|png|jpg)$/i.test(s);}]
     ];
     function upd(){ var s=inp.value.trim(), n=0; ul.innerHTML='';
       Q.forEach(function(q){ var ok=s.length>0&&q[1](s); if(ok)n++; var li=document.createElement('li'); li.className=ok?'ok':'no'; li.textContent=q[0]; ul.appendChild(li); });
-      sc.textContent=n+' / '+Q.length+(n===Q.length?' — namunali nom! 🏆':n>=6?' — good, a little left':' — qayta nomlang'); }
+      sc.textContent=n+' / '+Q.length+(n===Q.length?' — an exemplary name! 🏆':n>=6?' — good, nearly there':' — rename'); }
     inp.addEventListener('input',upd);
     w.querySelectorAll('.m04-ex button').forEach(function(b){ b.addEventListener('click',function(){ inp.value=b.textContent; upd(); }); });
     upd();
@@ -1029,27 +1029,27 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m04-papka'); if(!w) return;
-    var P=['— papkani tanlang —','01_Dastur','02_Vositalar','03_Malumotlar/xom','03_Malumotlar/tozalangan','04_Tahlil','05_Hisobot','99_Arxiv'];
-    var F=[['2026-10-02_RaqamliKutubxona_dastur_v02.docx',1,'Research program — 01_Dastur.'],
-      ['2026-10-20_RaqamliKutubxona_rozilik-shakli_v01.pdf',2,'The consent form is an instrument given to the respondent.'],
-      ['2026-11-01_GoogleForms_javoblar_eksport.csv',3,'The original export from Google Forms — raw data, not edited.'],
+    var P=['— select a folder —','01_Dastur','02_Vositalar','03_Malumotlar/xom','03_Malumotlar/tozalangan','04_Tahlil','05_Hisobot','99_Arxiv'];
+    var F=[['2026-10-02_RaqamliKutubxona_dastur_v02.docx',1,'The research programme goes to 01_Dastur.'],
+      ['2026-10-20_RaqamliKutubxona_rozilik-shakli_v01.pdf',2,'A consent form is an instrument given to respondents.'],
+      ['2026-11-01_GoogleForms_javoblar_eksport.csv',3,'The original export from Google Forms is raw data and is not edited.'],
       ['2026-11-03_RaqamliKutubxona_javoblar_kodlangan_v01.xlsx',4,'The coded, cleaned copy.'],
-      ['2026-11-05_RaqamliKutubxona_chastota-jadvallari_v02.xlsx',5,'Calculations and tables — analysis.'],
+      ['2026-11-05_RaqamliKutubxona_chastota-jadvallari_v02.xlsx',5,'Calculations and tables are analysis.'],
       ['2026-11-12_RaqamliKutubxona_hisobot_v04.docx',6,'The current version of the report.'],
       ['2026-11-08_RaqamliKutubxona_hisobot_v03.docx',7,'Once v04 appears, v03 moves to the archive.'],
-      ['2026-10-15_RaqamliKutubxona_anketa_v05.docx',2,'The questionnaire is a data-collection instrument.']];
+      ['2026-10-15_RaqamliKutubxona_anketa_v05.docx',2,'A questionnaire is a data collection instrument.']];
     var L=w.querySelector('.m04-list');
-    F.forEach(function(f,i){ var r=document.createElement('div'); r.className='m04-r'; r.innerHTML='<code>📄 '+f[0]+'</code>'; var s=document.createElement('select'); s.setAttribute('aria-label','Papka'); P.forEach(function(p,j){ var o=document.createElement('option'); o.value=j; o.textContent=p; s.appendChild(o); }); r.appendChild(s); L.appendChild(r); });
+    F.forEach(function(f,i){ var r=document.createElement('div'); r.className='m04-r'; r.innerHTML='<code>📄 '+f[0]+'</code>'; var s=document.createElement('select'); s.setAttribute('aria-label','Folder'); P.forEach(function(p,j){ var o=document.createElement('option'); o.value=j; o.textContent=p; s.appendChild(o); }); r.appendChild(s); L.appendChild(r); });
     w.querySelector('.m04-chk').addEventListener('click',function(){ var ok=0, xs=[]; w.querySelectorAll('.m04-r').forEach(function(r,i){ var v=+r.querySelector('select').value; r.className='m04-r '+(v===F[i][1]?'ok':'no'); if(v===F[i][1]) ok++; else xs.push('• '+F[i][2]); });
-      w.querySelector('.m04-res').innerHTML=ok+' / '+F.length+' to‘g‘ri'+(ok===F.length?' — the project archive is exemplary! 🏆':'<div style="font-weight:400;color:var(--text-2);margin-top:6px">'+xs.join('<br>')+'</div>'); });
+      w.querySelector('.m04-res').innerHTML=ok+' / '+F.length+' correct'+(ok===F.length?' — a model project archive! 🏆':'<div style="font-weight:400;color:var(--text-2);margin-top:6px">'+xs.join('<br>')+'</div>'); });
   })();
   </script>
 
   <div class="w-quiz" data-title="Situational questions: topic 4.3"><script type="application/json">
-  [{"q":"Your supervisor needs to read your report and leave comments, but must not change the text. Which permission do you give in Google Docs?","o":["Commenter","Editor","Viewer","Egasi (Owner)"],"a":0,"e":"A commenter cannot change the text, but can leave comments and suggestions."},
-   {"q":"Your laptop was stolen. Which backup strategy will save your work?","o":["3-2-1: one of the copies is in the cloud or elsewhere","A second copy of the file in another folder on the same laptop","The file is saved on the desktop","Never closing the file"],"a":0,"e":"All copies on a single device are lost together with the device. At least one copy must be kept elsewhere."},
-   {"q":"Which file name is structured most correctly?","o":["2026-11-10_Mahalla_intervyu-transkript_v02.docx","intervyu mahalla oxirgi.docx","10.11.26 Transkript (2).docx","Новый документ.docx"],"a":0,"e":"ISO date, no spaces, meaningful parts, two-digit version."},
-   {"q":"You downloaded the answers from Google Forms as CSV. What do you do first?","o":["Save the original file to 03_Malumotlar/xom and work with a copy","Immediately delete unneeded columns and save over it","Drop the file into the classmates’ group","Convert the file to PDF"],"a":0,"e":"Raw data is not changed — cleaning is done on the copy."}]
+  [{"q":"Your supervisor needs to read your report and leave comments but must not change the text. Which permission do you give in Google Docs?","o":["Commenter","Editor","Viewer","Owner"],"a":0,"e":"A commenter cannot change the text but can leave comments and suggestions."},
+   {"q":"Your laptop has been stolen. Which backup strategy saves your work?","o":["3-2-1: one of the copies is in the cloud or somewhere else","A second copy of the file in another folder on the same laptop","The file is saved on the desktop","Never closing the file"],"a":0,"e":"All copies on one device are lost together with it. At least one copy must be somewhere else."},
+   {"q":"Which file name is constructed most correctly?","o":["2026-11-10_Mahalla_intervyu-transkript_v02.docx","intervyu mahalla oxirgi.docx","10.11.26 Transkript (2).docx","Новый документ.docx"],"a":0,"e":"ISO date, no spaces, meaningful parts, two-digit version."},
+   {"q":"You have downloaded the answers from Google Forms as CSV. What do you do first?","o":["Save the original file to 03_Malumotlar/xom and work with a copy","Delete unneeded columns right away and save over the file","Drop the file into the classmates’ group chat","Convert the file to PDF"],"a":0,"e":"Raw data is never modified: cleaning is done on a copy."}]
   </script></div>
 </section>
 
@@ -1081,27 +1081,27 @@ code{color:var(--accent)}
     <div><span class="e">📊</span><b>Open data</b>Government statistics are often published in XLSX and CSV — a ready source for a sociologist.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"Fayl nomida sanani «10.11.2026» ko‘rinishida yozish saralash uchun eng qulay.","a":false,"e":"In alphabetical sorting, the day comes first. The ISO form (2026-11-10) preserves chronological order."},
-   {"s":"The socio-demographic (personal data) part of a questionnaire is usually placed at the end.","a":true,"e":"Respondent avval mavzuga kirishadi; shaxsiy savollar oxirida kamroq qarshilik uyg‘otadi."},
-   {"s":"The codebook is needed only by the analyst; it need not be included in the report.","a":false,"e":"The codebook is given in the appendix — so that another researcher can check and repeat the results."},
-   {"s":"The \"Version history\" in a cloud service allows you to return to an earlier state.","a":true,"e":"Services such as Google Docs and OneDrive save changes automatically."},
-   {"s":"Checking metadata before sending a document outside is unnecessary work.","a":false,"e":"Hidden metadata may retain the author’s name, comments and deleted text."}]
+  [{"s":"Writing the date in a file name as “10.11.2026” is the most convenient for sorting.","a":false,"e":"In alphabetical sorting the day would come first. The ISO form (2026-11-10) preserves chronological order."},
+   {"s":"The socio-demographic (“passport”) part of a questionnaire is usually placed at the end.","a":true,"e":"Respondents first get into the topic; personal questions at the end meet less resistance."},
+   {"s":"The codebook is needed only by the analyst and need not be included in the report.","a":false,"e":"The codebook is given in an appendix so that other researchers can check and reproduce the results."},
+   {"s":"The “Version history” in a cloud service lets you return to an earlier state.","a":true,"e":"Services such as Google Docs and OneDrive save changes automatically."},
+   {"s":"Checking the metadata before sending a document outside is unnecessary work.","a":false,"e":"Hidden metadata may contain the author’s name, comments and deleted text."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 4"><script type="application/json">
-  [{"q":"What is the main feature that distinguishes an electronic document from an ordinary file?","o":["Requisites that allow it to be identified (for an official one — an EDS)","Hajmining kattaligi","Being only in PDF format","Internetga joylanganligi"],"a":0,"e":"Requisites (title, author, date, signature) identify a document."},
-   {"q":"Which format is the most universal for moving respondents’ answers from Google Forms to SPSS or Excel?","o":["CSV","PDF","PPTX","DOCX"],"a":0,"e":"CSV is a plain text table that almost all programs can read."},
-   {"q":"Which format is preferable when sending the final report to the supervisor so that its appearance is not broken?","o":["PDF","CSV","TXT","ODT"],"a":0,"e":"PDF keeps the appearance fixed."},
-   {"q":"What belongs to the methodical (procedural) part of the research program?","o":["Sample, data collection method, work plan","Problem and hypotheses","Charts and conclusions","Foydalanilgan adabiyotlar"],"a":0,"e":"Muammo va gipotezalar — metodologik qism; tanlanma va usullar — metodik qism."},
-   {"q":"Where is the table title written in a report?","o":["Jadval ustida","Jadval ostida","Sahifa oxirida","Ilovada"],"a":0,"e":"Table — above, figure — below."},
-   {"q":"Which file name fully matches the recommendations?","o":["2026-03-15_Mahalla_anketa_v02.docx","Mahalla anketa (final).docx","15-03-2026 anketa.docx","anketa_v2_YANGI.docx"],"a":0,"e":"ISO date, no spaces, meaningful, two-digit version."},
-   {"q":"What does the \"1\" in the 3-2-1 rule stand for?","o":["One copy is kept in another place (for example, in the cloud)","One original file","Bitta parol","Saving once a day"],"a":0,"e":"At least one copy must be physically in a different place."},
-   {"q":"How should you work with the raw data file?","o":["Keep it unchanged and work with a copy","Clean it right away and save over it","Delete it and keep only the report","Edit it only in the cloud"],"a":0,"e":"The original file is frozen — if there is a mistake, you go back to it."},
-   {"q":"What must the introduction (preamble) of a questionnaire contain?","o":["The purpose of the study, who is conducting it and a guarantee of anonymity","The respondent’s name and phone number","Natijalar diagrammasi","Gipotezalar ro‘yxati"],"a":0,"e":"The preamble informs the respondent and builds trust."},
-   {"q":"Your colleague needs to edit the questionnaire file. Which permission do you give them in the cloud?","o":["Editor","Viewer","Commenter","None — the file is sent in Telegram"],"a":0,"e":"Edit permission is given only to team members."}]
+  [{"q":"What is the main feature that distinguishes an electronic document from an ordinary file?","o":["Requisites that allow it to be identified (an EDS for an official one)","Its large size","Being in PDF format only","Being posted on the Internet"],"a":0,"e":"Requisites (title, author, date, signature) identify a document."},
+   {"q":"Which format is the most universal for transferring respondents’ answers from Google Forms to SPSS or Excel?","o":["CSV","PDF","PPTX","DOCX"],"a":0,"e":"CSV is a plain-text table that almost all programs can read."},
+   {"q":"Which format is preferable for sending the final report to your supervisor so that the layout does not break?","o":["PDF","CSV","TXT","ODT"],"a":0,"e":"PDF keeps the appearance exactly."},
+   {"q":"What belongs to the procedural (methods) section of a research programme?","o":["Sample, data collection method, work plan","Problem and hypotheses","Charts and conclusions","References"],"a":0,"e":"The problem and hypotheses belong to the methodological section; the sample and methods to the procedural one."},
+   {"q":"Where is a table title written in a report?","o":["Above the table","Below the table","At the end of the page","In the appendix"],"a":0,"e":"A table title goes above, a figure caption below."},
+   {"q":"Which file name fully follows the recommendations?","o":["2026-03-15_Mahalla_anketa_v02.docx","Mahalla anketa (final).docx","15-03-2026 anketa.docx","anketa_v2_YANGI.docx"],"a":0,"e":"ISO date, no spaces, meaningful, two-digit version."},
+   {"q":"What does the \"1\" in the 3-2-1 rule stand for?","o":["One copy is kept in another location (for example, in the cloud)","A single original file","One password","Saving once a day"],"a":0,"e":"At least one copy must be physically somewhere else."},
+   {"q":"How should a raw data file be handled?","o":["Keep it unchanged and work with a copy","Clean it at once and save over it","Delete it and keep only the report","Edit it only in the cloud"],"a":0,"e":"The original file is frozen; if something goes wrong, you return to it."},
+   {"q":"What must the introductory (preamble) part of a questionnaire contain?","o":["The aim of the study, who is conducting it and a guarantee of anonymity","The respondent’s name and phone number","A chart of the results","A list of hypotheses"],"a":0,"e":"The preamble informs the respondent and builds trust."},
+   {"q":"Your colleague needs to edit the questionnaire file. What permission do they get in the cloud?","o":["Editor","Viewer","Commenter","None: the file is sent on Telegram"],"a":0,"e":"Editing rights are given only to team members."}]
   </script></div>
 </section>
 
@@ -1130,7 +1130,7 @@ code{color:var(--accent)}
     <li>Find one dataset on a social topic on the government open data portal (data.gov.uz): in what formats is it provided, and does it have metadata (source, update date)?</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["For the study \"Students’ use of the digital library\", write a folder structure, 8 file names and a README.","For the study \"Young people’s free time in the mahalla\", build an electronic template of the research program (with section headings).","Find a dataset on population on the open data portal, save it as XLSX and CSV, and write the differences in a table.","Write the introduction (preamble) and instructions text for the questionnaire \"Social networks and reading habits\" and save it as PDF.","5 ta qog‘oz anketani skanerlab (telefonda), ularni nomlash qoidasi bo‘yicha nomlang va papkaga joylang; jarayonni tavsiflang.","Create a document in Google Docs, make 3 named versions and prepare a report with screenshots of the \"Version history\".","Inspect a Word document (Inspect Document): what hidden metadata was found? Describe the process of cleaning it.","«Elektron hujjat aylanishi to‘g‘risida»gi Qonundan (lex.uz) elektron hujjat ta’rifi va rekvizitlariga oid moddalarni topib, o‘z so‘zingiz bilan izohlang.","Bir hisobotni DOCX, PDF va PDF/A ko‘rinishida saqlang; hajmi va xususiyatlarini solishtiruvchi jadval tuzing.","For a small study, build a codebook template (variable, question, codes, missing value) in Excel.","Draw up a 3-2-1 backup plan for your own computer: what, where to, and how often it is copied.","Draw up a plan for anonymizing a list of respondents: an ID system, a separate password-protected file, a table of access permissions."]
+  ["Write the folder structure, 8 file names and a README for the study “Students’ use of the digital library”.","Create an electronic template of a research programme (with section headings) for the study “Leisure time of young people in the mahalla”.","Find a population dataset on the open data portal, save it as XLSX and CSV, and record the differences in a table.","Write the preamble and instructions for a questionnaire on “Social media and reading habits” and save them as PDF.","Scan 5 paper questionnaires (with a phone), name them by the naming rule, put them in a folder and describe the process.","Create a document in Google Docs, make 3 named versions and prepare a report with screenshots of “Version history”.","Check a Word document (Inspect Document): what hidden metadata was found? Describe how you removed it.","In the Law “On Electronic Document Flow” (lex.uz), find the articles on the definition and requisites of an electronic document and explain them in your own words.","Save one report as DOCX, PDF and PDF/A; make a table comparing their sizes and properties.","Create a codebook template in Excel for a small study (variable, question, codes, missing value).","Draw up a 3-2-1 backup plan for your computer: what is copied, where to and how often.","Draw up a plan for anonymising the list of respondents: an ID system, a separate password-protected file, a table of access rights."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1351,7 +1351,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1474,7 +1474,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

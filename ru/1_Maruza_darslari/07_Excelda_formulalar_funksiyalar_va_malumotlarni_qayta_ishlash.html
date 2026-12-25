@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">Сначала попробуйте сами вспомнить значение термина, а затем нажмите на карточку и проверьте себя.</p>
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
-   {"t":"Formula","d":"<b>=</b> belgisi bilan boshlanadigan va katakda hisoblanadigan ifoda: <code>=C2+C3</code>, <code>=E2*7</code>. Katakda natija, formula satrida esa formulaning o‘zi ko‘rinadi."},
-   {"t":"Funksiya (function)","d":"Установленная программа учета в Excel: <code>SUM</code>, <code>AVERAGE</code>, <code>IF</code>После имени в скобках пишутся аргументы."},
-   {"t":"Argument","d":"Funksiyaga beriladigan qiymat, katak yoki diapazon. Argumentlar <code>;</code> (o‘zbek/rus sozlamasida) yoki <code>,</code> (ingliz sozlamasida) bilan ajratiladi."},
-   {"t":"Ссылка на ячейку","d":"Указать адрес ячейки в формуле: <code>C2</code> столбец C, строка 2. Если значение ячейки изменяется, результат формулы автоматически меняется."},
-   {"t":"Diapazon (range)","d":"Ketma-ket kataklar to‘plami: <code>C2:C501</code> — C ustunning 2-qatoridan 501-qatorigacha."},
-   {"t":"Nisbiy havola","d":"<code>C2</code> ссылка в виде . Когда формула копируется в другую ячейку , она также переносится: если перемещаться вниз <code>C3</code>, <code>C4</code>…"},
-   {"t":"Mutlaq havola","d":"<code>$C$2</code> — dollar belgisi bilan «qotirilgan» havola. Nusxalanganda o‘zgarmaydi. F4 tugmasi $ ni qo‘yadi."},
-   {"t":"Mantiqiy funksiya","d":"Проверяет это условие и возвращает TRUE/FALSE или выбранное: <code>IF</code>, <code>AND</code>, <code>OR</code>, <code>NOT</code>, <code>IFERROR</code>."},
-   {"t":"Shartli sanash","d":"<code>COUNTIF</code> / <code>COUNTIFS</code> подсчитывает количество ячеек, соответствующих условию: сколько женщин? , сколько респондентов более 4 часов?"},
-   {"t":"Xato qiymati","d":"Если формула не подсчитывает, ячейка <code>#DIV/0!</code>, <code>#NAME?</code>, <code>#VALUE!</code> Каждый код указывает причину ошибки."}
+   {"t":"Формула","d":"Выражение, начинающееся со знака <b>=</b> и вычисляемое в ячейке: <code>=C2+C3</code>, <code>=E2*7</code>. В ячейке виден результат, а в строке формул — сама формула."},
+   {"t":"Функция (function)","d":"Встроенная в Excel готовая вычислительная программа: <code>SUM</code>, <code>AVERAGE</code>, <code>IF</code>. После имени в скобках пишут аргументы."},
+   {"t":"Аргумент","d":"Значение, ячейка или диапазон, передаваемые функции. Аргументы разделяют знаком <code>;</code> (узбекские/русские настройки) или <code>,</code> (английские настройки)."},
+   {"t":"Ссылка на ячейку (reference)","d":"Указание адреса ячейки в формуле: <code>C2</code> — столбец C, строка 2. Если значение ячейки изменится, результат формулы изменится сам."},
+   {"t":"Диапазон (range)","d":"Группа идущих подряд ячеек: <code>C2:C501</code> — столбец C со 2-й по 501-ю строку."},
+   {"t":"Относительная ссылка","d":"Ссылка вида <code>C2</code>. При копировании формулы в другую ячейку она тоже сдвигается: вниз получится <code>C3</code>, <code>C4</code>…"},
+   {"t":"Абсолютная ссылка","d":"<code>$C$2</code> — ссылка, «закреплённая» знаком доллара. При копировании не меняется. Знаки $ ставит клавиша F4."},
+   {"t":"Логическая функция","d":"Проверяют условие и возвращают TRUE/FALSE или выбранный результат: <code>IF</code>, <code>AND</code>, <code>OR</code>, <code>NOT</code>, <code>IFERROR</code>."},
+   {"t":"Подсчёт по условию","d":"<code>COUNTIF</code> / <code>COUNTIFS</code> считают ячейки, соответствующие условию: «сколько женщин?», «у скольких респондентов больше 4 часов?»"},
+   {"t":"Значение ошибки","d":"Если формула не может вычислиться, в ячейке появляется код вроде <code>#DIV/0!</code>, <code>#NAME?</code>, <code>#VALUE!</code>. Каждый код указывает на причину ошибки."}
   ]
   </script></div>
 </section>
@@ -700,7 +700,7 @@ code{color:var(--accent)}
         <line x1="130" y1="70" x2="130" y2="40" stroke="#2563EB"/><text x="130" y="32">внешняя функция (округление)</text>
         <line x1="272" y1="126" x2="272" y2="160" stroke="#9333EA"/><text x="272" y="178">внутренняя (вложенная)</text><text x="272" y="194">функция — среднее</text>
         <line x1="410" y1="70" x2="410" y2="40" stroke="#E11D48"/><text x="410" y="32">диапазон (12 респондентов)</text>
-        <line x1="510" y1="126" x2="510" y2="160" stroke="#B45309"/><text x="510" y="178">аргумент</text><text x="510" y="194">ajratuvchisi</text>
+        <line x1="510" y1="126" x2="510" y2="160" stroke="#B45309"/><text x="510" y="178">аргумент</text><text x="510" y="194">разделитель</text>
         <line x1="545" y1="70" x2="545" y2="40" stroke="#0891B2"/><text x="600" y="32">2-й аргумент: 1 знак</text>
       </g>
     </svg>
@@ -775,7 +775,7 @@ code{color:var(--accent)}
           h+='<div class="'+cls+'" data-c="'+c+'" data-r="'+r+'">'+t+'</div>'; } }
       g.innerHTML=h;
       if(tgt){ var f=formula(ref), bad=(ref[0]<0||ref[1]<1);
-        out.innerHTML='Formula <b>B2</b> dan <b>'+C[tgt[0]]+tgt[1]+'</b> ga ko‘chirildi: '+(tgt[1]-2)+' qator, '+(tgt[0]-1)+' перемещение столбца.<br>Новая формула: <b>'+f+'</b>'+(bad?' ссылка вышла из таблицы, Excel <b>#REF!</b> Он говорит, что ошибся.':' → он <b>желтый</b> Он смотрит в ячейку.'); }
+        out.innerHTML='Формулу скопировали из <b>B2</b> в <b>'+C[tgt[0]]+tgt[1]+'</b>: '+(tgt[1]-2)+' стр., '+(tgt[0]-1)+' ст. смещения.<br>Новая формула: <b>'+f+'</b>'+(bad?' — ссылка вышла за пределы таблицы, Excel выдаёт ошибку <b>#REF!</b>.':' → она смотрит на <b>жёлтую</b> ячейку.'); }
     }
     function formula(ref){ if(ref[0]<0||ref[1]<1) return '=#REF!';
       var cc=C[ref[0]]||'?'; return '='+(mode.charAt(0)==='$'?'$':'')+cc+(mode.indexOf('$1')>=0?'$':'')+ref[1]; }
@@ -839,10 +839,10 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-tf" data-title="Быстрая проверка: тема 7.1"><script type="application/json">
-  [{"s":"<code>SUM(E2:E13)</code> deb yozilgan katak formula hisoblanadi.","a":false,"e":"Boshida <b>=</b> yo‘q — Excel buni oddiy matn deb qabul qiladi. To‘g‘risi: <code>=SUM(E2:E13)</code>."},
-   {"s":"<code>=2+3*4</code> formulasi 20 ni beradi.","a":false,"e":"Avval ko‘paytirish: 3*4=12, so‘ng 2+12=14. 20 olish uchun <code>=(2+3)*4</code>."},
-   {"s":"<code>=$B$20</code> havolasi formula nusxalanganda o‘zgarmaydi.","a":true,"e":"Ustun ham, qator ham $ bilan qotirilgan — bu mutlaq havola."},
-   {"s":"O‘zbek mintaqaviy sozlamasida argumentlar odatda nuqtali vergul (;) bilan ajratiladi.","a":true,"e":"Chunki vergul kasr ajratuvchisi sifatida band: 4,5. Shu sabab argument ajratuvchisi — <code>;</code>."}]
+  [{"s":"Ячейка, в которой написано <code>SUM(E2:E13)</code>, считается формулой.","a":false,"e":"В начале нет <b>=</b> — Excel принимает это за обычный текст. Правильно: <code>=SUM(E2:E13)</code>."},
+   {"s":"Формула <code>=2+3*4</code> даёт 20.","a":false,"e":"Сначала умножение: 3*4=12, затем 2+12=14. Чтобы получить 20: <code>=(2+3)*4</code>."},
+   {"s":"Ссылка <code>=$B$20</code> не меняется при копировании формулы.","a":true,"e":"И столбец, и строка закреплены знаком $ — это абсолютная ссылка."},
+   {"s":"При узбекских региональных настройках аргументы обычно разделяют точкой с запятой (;).","a":true,"e":"Потому что запятая занята как десятичный разделитель: 4,5. Поэтому разделитель аргументов — <code>;</code>."}]
   </script></div>
 </section>
 
@@ -930,7 +930,7 @@ code{color:var(--accent)}
       if(hit===-1){ h+='<span class="t">"Keksa"</span>'; }
       else { h+='…'; }
       f.innerHTML=h+tail;
-      res.innerHTML='Tekshiruvlar: '+steps.join(' → ')+(hit===-1?' → else':'')+'<br>Natija: <b>'+(hit===-1?'Keksa':conds[hit][3])+'</b>';
+      res.innerHTML='Проверки: '+steps.join(' → ')+(hit===-1?' → else':'')+'<br>Результат: <b>'+(hit===-1?'Keksa':conds[hit][3])+'</b>';
     }
     sl.addEventListener('input',upd); upd();
   })();
@@ -946,13 +946,13 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-match" data-title="Вопрос ↔ функция"><script type="application/json">
-  [["Сколько респондентов ответили \"да\"?","COUNTIF"],["Количество женщин на селе","COUNTIFS"],["Среднесуточный рабочий день городской молодежи","AVERAGEIF"],["Средняя стоимость дохода (без влияния богатств)","MEDIAN"],["Распределение возраста по категории Юноша / Старший","IF"],["Если формула неверна, заменить","IFERROR"]]
+  [["Сколько респондентов ответили «Ha» (да)?","COUNTIF"],["Число женщин в сельской местности","COUNTIFS"],["Среднее число часов в день у городской молодёжи","AVERAGEIF"],["Срединное значение дохода (без влияния богатых)","MEDIAN"],["Разделение возраста на категории «Молодые / Старшие»","IF"],["Если формула выдаёт ошибку, вывести вместо неё «—»","IFERROR"]]
   </script></div>
 
   <div class="w-quiz" data-title="Вопросы по теме 7.2"><script type="application/json">
-  [{"q":"C2:C9 diapazonida 6 ta son, 1 ta «javob yo‘q» matni va 1 ta bo‘sh katak bor. <code>=COUNT(C2:C9)</code> natijasi?","o":["6","8","7","1"],"a":0,"e":"COUNT подсчитывает только числовые ячейки. Текст и пустые ячейки не учитываются"},
-   {"q":"Какая формула вычисляет средний уровень удовлетворенности горожан?","o":["<code>=AVERAGEIF(D2:D50;\"Shahar\";F2:F50)</code>","<code>=AVERAGE(D2:D50;\"Shahar\")</code>","<code>=COUNTIF(D2:D50;\"Shahar\")</code>","<code>=IF(D2=\"Shahar\";AVERAGE(F2:F50))</code>"],"a":0,"e":"AVERAGEIF: условный диапазон, средний диапазон."},
-   {"q":"<code>=IF(AND(C2&gt;=18;E2&gt;5);\"A\";\"B\")</code>. C2=17, E2=8 bo‘lsa natija?","o":["B","A","FALSE","#VALUE!"],"a":0,"e":"AND ikkala shart ham rost bo‘lishini talab qiladi; 17&gt;=18 — yolg‘on, demak «B»."}]
+  [{"q":"В диапазоне C2:C9 — 6 чисел, 1 текст «нет ответа» и 1 пустая ячейка. Результат <code>=COUNT(C2:C9)</code>?","o":["6","8","7","1"],"a":0,"e":"COUNT считает только числовые ячейки. Текст и пустые ячейки не учитываются."},
+   {"q":"Какая формула вычисляет среднюю оценку удовлетворённости городских респондентов?","o":["<code>=AVERAGEIF(D2:D50;\"Shahar\";F2:F50)</code>","<code>=AVERAGE(D2:D50;\"Shahar\")</code>","<code>=COUNTIF(D2:D50;\"Shahar\")</code>","<code>=IF(D2=\"Shahar\";AVERAGE(F2:F50))</code>"],"a":0,"e":"AVERAGEIF: диапазон условия, условие, диапазон усреднения."},
+   {"q":"<code>=IF(AND(C2&gt;=18;E2&gt;5);\"A\";\"B\")</code>. Каков результат при C2=17, E2=8?","o":["B","A","FALSE","#VALUE!"],"a":0,"e":"AND требует истинности обоих условий; 17&gt;=18 — ложь, значит «B»."}]
   </script></div>
 </section>
 
@@ -992,7 +992,7 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-order" data-title="Порядок составления таблицы итогов" data-desc="Расставьте шаги в правильном порядке (перетащите или нажимайте ↑ ↓)."><script type="application/json">
-  ["Проверка необработанных данных: совпадают ли записи, пустые или неверные значения","Перекодирование в новой графе , если необходимо (возрастные группы с ИФ)","Составление списка вариантов ответа в отдельном месте","Вычислить число с COUNTIF для каждой опции","Расчет и контроль общего количества в сумме","Foizni mutlaq havola bilan hisoblash (=K2/$K$6*100) va pastga to‘ldirish","Форматирование и подготовка результата для диаграммы"]
+  ["Проверить сырые данные: одинаково ли написание, есть ли пустые и ошибочные значения","При необходимости перекодировать в новом столбце (возрастные группы через IF)","Записать в отдельном месте список вариантов ответа","Посчитать количество по каждому варианту через COUNTIF","Вычислить и проконтролировать итог через SUM","Вычислить процент с абсолютной ссылкой (=K2/$K$6*100) и заполнить вниз","Отформатировать результат и подготовить для диаграммы"]
   </script></div>
 
   <div class="callout info"><span class="ct">Знаете ли вы?</span><p>В Google Sheets и LibreOffice Calc работают те же самые функции: <code>SUM</code>, <code>AVERAGE</code>, <code>COUNTIF</code>, <code>IF</code>. Поэтому навык, полученный в Excel, пригодится и в Google Sheets в 13-й лекции, и в статистических программах (9-я лекция). Далее, в 8-й лекции, с помощью этих функций мы рассчитаем основные показатели социологического <b>статистического анализа</b>.</p></div>
@@ -1010,10 +1010,10 @@ code{color:var(--accent)}
     <tr><td>Результат неверный, а ошибки нет</td><td>в проценте забыт $; числа сохранены как текст (выровнены по левому краю)</td><td>поставьте $; преобразуйте текст в число</td></tr>
   </tbody></table></div>
   <div class="w-trials" data-title="Сделайте прогноз, затем проверьте в симуляторе" data-desc="Введите каждую формулу в пустую ячейку (например, J2) Excel-симулятора выше. Сначала предскажите результат, потом проверьте и откройте пояснение."><script type="application/json">
-  [{"t":"Matnni sanash","task":"<p>Yozing: <code>=COUNT(B2:B9)</code> (B — jins ustuni)</p>","predict":{"q":"Natija qanday?","o":["8","0","4","#VALUE!"],"a":1},"result":"<code>0</code>","why":"В столбце B есть только текст (Женщина, Мужчина). <b>счетов</b> Он считает.","more":"Подсчет ячеек с текстом <code>COUNTA</code>, для подсчета точного ответа <code>COUNTIF</code>."},
-   {"t":"Qo‘shtirnoqsiz matn","task":"<p>Yozing: <code>=COUNTIF(B2:B9;Ayol)</code></p>","predict":{"q":"Nima chiqadi?","o":["4","0","#NAME?","#VALUE!"],"a":2},"result":"<code>#NAME?</code>","why":"Без сопровождения <code>Ayol</code> Excel считает, что это имя функции или диапазона и не может его найти.","more":"To‘g‘risi: <code>=COUNTIF(B2:B9;\"Ayol\")</code> → 4."},
-   {"t":"Разделить на пустую ячейку","task":"<p>Yozing: <code>=C2/J20</code> (J20 — bo‘sh)</p>","predict":{"q":"Natija?","o":["19","0","#DIV/0!","#REF!"],"a":2},"result":"<code>#DIV/0!</code>","why":"Пустая ячейка будет равна нулю, потому что она не делится на ноль.","more":"Эта ошибка часто возникает, когда сумма еще не записана в столбце процентов."},
-   {"t":"Taqqoslash natijasi","task":"<p>Yozing: <code>=F2&gt;=3</code></p>","predict":{"q":"Что вы видите в ячейке?","o":["3","TRUE","Ha","#VALUE!"],"a":1},"result":"<code>TRUE</code>","why":"Taqqoslash operatori mantiqiy qiymat qaytaradi. Birinchi respondentning kunlik soati 3, 3&gt;=3 — rost.","more":"TRUE/FALSE можно считать с COUNTIF или использовать внутри IF."}]
+  [{"t":"Подсчёт текста","task":"<p>Введите: <code>=COUNT(B2:B9)</code> (B — столбец пола)</p>","predict":{"q":"Каков результат?","o":["8","0","4","#VALUE!"],"a":1},"result":"<code>0</code>","why":"В столбце B только текст («Ayol», «Erkak»). А COUNT считает только <b>числа</b>.","more":"Для подсчёта текстовых ячеек — <code>COUNTA</code>, для подсчёта конкретного ответа — <code>COUNTIF</code>."},
+   {"t":"Текст без кавычек","task":"<p>Введите: <code>=COUNTIF(B2:B9;Ayol)</code></p>","predict":{"q":"Что выведет?","o":["4","0","#NAME?","#VALUE!"],"a":2},"result":"<code>#NAME?</code>","why":"Без кавычек Excel считает <code>Ayol</code> именем функции или диапазона и не находит его.","more":"Правильно: <code>=COUNTIF(B2:B9;\"Ayol\")</code> → 4."},
+   {"t":"Деление на пустую ячейку","task":"<p>Введите: <code>=C2/J20</code> (J20 пустая)</p>","predict":{"q":"Результат?","o":["19","0","#DIV/0!","#REF!"],"a":2},"result":"<code>#DIV/0!</code>","why":"Пустая ячейка в расчётах считается нулём, а делить на ноль нельзя.","more":"Эта ошибка часто появляется в столбце процентов, когда итог ещё не посчитан."},
+   {"t":"Результат сравнения","task":"<p>Введите: <code>=F2&gt;=3</code></p>","predict":{"q":"Что будет видно в ячейке?","o":["3","TRUE","Ha","#VALUE!"],"a":1},"result":"<code>TRUE</code>","why":"Оператор сравнения возвращает логическое значение. У первого респондента 3 часа в день, 3&gt;=3 — истина.","more":"TRUE/FALSE можно считать через COUNTIF или использовать внутри IF."}]
   </script></div>
 </section>
 
@@ -1033,27 +1033,27 @@ code{color:var(--accent)}
     <div><span class="e">🛒</span><b>Uzum, Click</b>Доля «5 звёзд» в опросе клиентов — COUNTIF/COUNTA; этот показатель компании отслеживают в отчётах каждый месяц.</div>
   </div>
   <div class="w-tf" data-title="Верно или неверно?"><script type="application/json">
-  [{"s":"<code>=AVERAGE(F2:F9)</code> bo‘sh kataklarni 0 deb hisoblab o‘rtachaga qo‘shadi.","a":false,"e":"Пустые ячейки будут проигнорированы в AVERAGE. Ячейка с нулем будет учтена , поэтому не указывайте 0 на безответственность."},
-   {"s":"<code>=COUNTIFS(B2:B9;\"Ayol\";D2:D9;\"Qishloq\")</code> qishloqda yashovchi ayollar sonini beradi.","a":true,"e":"COUNTIFS подсчитывает ряд, в котором все условия выполнены одновременно."},
-   {"s":"<code>=K2/K6</code> formulani pastga nusxalaganda maxraj K6 bo‘lib qolaveradi.","a":false,"e":"Nisbiy havola suriladi: K3/K7, K4/K8… To‘g‘risi: <code>=K2/$K$6</code>."},
-   {"s":"<code>=IF(F2&gt;=4;\"Qoniqadi\";\"Qoniqmaydi\")</code> formulasida F2=4 bo‘lsa «Qoniqadi» chiqadi.","a":true,"e":"4&gt;=4 — rost."},
-   {"s":"<code>######</code> belgilari formula xatosini bildiradi.","a":false,"e":"Это просто указывает на то, что столбец узкий: значение верно, но оно не вмещает."}]
+  [{"s":"<code>=AVERAGE(F2:F9)</code> считает пустые ячейки нулями и включает их в среднее.","a":false,"e":"Пустые ячейки AVERAGE не учитывает. А ячейка с 0 учитывается — поэтому не обозначайте отсутствие ответа нулём."},
+   {"s":"<code>=COUNTIFS(B2:B9;\"Ayol\";D2:D9;\"Qishloq\")</code> даёт число женщин, живущих в сельской местности.","a":true,"e":"COUNTIFS считает строки, где все условия выполняются одновременно."},
+   {"s":"При копировании формулы <code>=K2/K6</code> вниз знаменатель остаётся K6.","a":false,"e":"Относительная ссылка сдвигается: K3/K7, K4/K8… Правильно: <code>=K2/$K$6</code>."},
+   {"s":"В формуле <code>=IF(F2&gt;=4;\"Qoniqadi\";\"Qoniqmaydi\")</code> при F2=4 выводится «Qoniqadi».","a":true,"e":"4&gt;=4 — истина."},
+   {"s":"Знаки <code>######</code> означают ошибку в формуле.","a":false,"e":"Это значит лишь, что столбец узкий: значение верное, но не помещается."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 7"><script type="application/json">
-  [{"q":"Каким знаком начинается формула Excel?","o":["=","#","$","@"],"a":0,"e":"Faqat = belgisidan keyin Excel yozuvni hisoblanadigan ifoda sifatida qabul qiladi."},
-   {"q":"<code>=10+20/2*3</code> natijasi?","o":["40","45","15","5"],"a":0,"e":"20/2=10, 10*3=30, 10+30=40."},
-   {"q":"B2 dagi <code>=$A1</code> formulasi C5 ga nusxalandi. Natija qanday?","o":["<code>=$A4</code>","<code>=$B4</code>","<code>=$A1</code>","<code>=B4</code>"],"a":0,"e":"Ustun $ bilan qotgan (A qoladi), qator nisbiy: 3 qator pastga → 1+3=4."},
-   {"q":"Какая функция считает все непустые ячейки в диапазоне (включая текст)?","o":["COUNTA","COUNT","COUNTIF","SUM"],"a":0,"e":"COUNTA count all: число, текст, логическое значение считает все."},
-   {"q":"В столбце доходов есть один очень высокий показатель. Какая функция лучше отражает доход типичного респондента?","o":["MEDIAN","AVERAGE","MAX","SUM"],"a":0,"e":"Медиана не чувствительна к аномальным значениям, в то время как средняя арифметическая отклоняется."},
-   {"q":"Какая формула определяет количество респондентов старше 18 лет?","o":["<code>=COUNTIF(C2:C501;\"&gt;18\")</code>","<code>=COUNT(C2:C501&gt;18)</code>","<code>=SUMIF(C2:C501;18)</code>","<code>=IF(C2:C501&gt;18)</code>"],"a":0,"e":"Условие записывается оператором в скобках."},
-   {"q":"<code>=IF(OR(F2&lt;1;F2&gt;5);\"XATO\";\"OK\")</code> formulasi nima uchun kerak?","o":["Поиск недействительных значений вне шкалы 15","для расчета средней цены","для подсчета пустых ячеек","для округления цены"],"a":0,"e":"Это формула проверки качества данных."},
-   {"q":"В ячейке <code>#NAME?</code> Скорее всего?","o":["Функция неправильно написана или в тексте отсутствуют приставки","nolga bo‘lish","ustun tor","ссылка на строку удалена"],"a":0,"e":"#NAME? — Excel nomni tanimaganda chiqadi."},
-   {"q":"Xulosa jadvalida foiz <code>=K2/K6*100</code> pastga nusxalanganda noto‘g‘ri natijalar chiqdi. Tuzatish?","o":["<code>=K2/$K$6*100</code>","<code>=$K2/K6*100</code>","<code>=K$2/K6*100</code>","<code>=SUM(K2/K6)*100</code>"],"a":0,"e":"Все ячейки K6 должны быть дополнены абсолютной ссылкой."},
-   {"q":"Пароль кнопок, преобразующий данные в умную таблицу?","o":["Ctrl+T","Ctrl+D","Ctrl+E","F4"],"a":0,"e":"Ctrl+T (Insert → Table). Ctrl+D Заполнение вниз, Ctrl+E Flash Fill, F4 Смена типа ссылки."}]
+  [{"q":"С какого знака начинается формула Excel?","o":["=","#","$","@"],"a":0,"e":"Только после знака = Excel воспринимает запись как вычисляемое выражение."},
+   {"q":"Каков результат <code>=10+20/2*3</code>?","o":["40","45","15","5"],"a":0,"e":"20/2=10, 10*3=30, 10+30=40."},
+   {"q":"Формулу <code>=$A1</code> из B2 скопировали в C5. Каким будет результат?","o":["<code>=$A4</code>","<code>=$B4</code>","<code>=$A1</code>","<code>=B4</code>"],"a":0,"e":"Столбец закреплён знаком $ (A остаётся), строка относительная: на 3 строки вниз → 1+3=4."},
+   {"q":"Какая функция считает все непустые ячейки диапазона (в том числе с текстом)?","o":["COUNTA","COUNT","COUNTIF","SUM"],"a":0,"e":"COUNTA — «count all»: считает всё — числа, текст, логические значения."},
+   {"q":"В столбце дохода есть одно крайне высокое значение. Какая функция лучше покажет доход «типичного» респондента?","o":["MEDIAN","AVERAGE","MAX","SUM"],"a":0,"e":"Медиана нечувствительна к выбросам, а среднее арифметическое «тянется» в их сторону."},
+   {"q":"Какая формула найдёт число респондентов старше 18 лет?","o":["<code>=COUNTIF(C2:C501;\"&gt;18\")</code>","<code>=COUNT(C2:C501&gt;18)</code>","<code>=SUMIF(C2:C501;18)</code>","<code>=IF(C2:C501&gt;18)</code>"],"a":0,"e":"Условие пишется в кавычках вместе с оператором."},
+   {"q":"Для чего нужна формула <code>=IF(OR(F2&lt;1;F2&gt;5);\"XATO\";\"OK\")</code>?","o":["Чтобы найти неверные значения вне шкалы 1–5","Чтобы вычислить среднюю оценку","Чтобы посчитать пустые ячейки","Чтобы округлить оценку"],"a":0,"e":"Это формула проверки качества данных (валидации)."},
+   {"q":"В ячейке появилось <code>#NAME?</code>. Наиболее вероятная причина?","o":["опечатка в имени функции или текст без кавычек","деление на ноль","столбец узкий","удалена строка, на которую есть ссылка"],"a":0,"e":"#NAME? появляется, когда Excel не распознаёт имя."},
+   {"q":"В сводной таблице процент <code>=K2/K6*100</code> при копировании вниз дал неверные результаты. Как исправить?","o":["<code>=K2/$K$6*100</code>","<code>=$K2/K6*100</code>","<code>=K$2/K6*100</code>","<code>=SUM(K2/K6)*100</code>"],"a":0,"e":"Ячейку K6 с итогом нужно закрепить абсолютной ссылкой."},
+   {"q":"Сочетание клавиш, превращающее данные в «умную таблицу»?","o":["Ctrl+T","Ctrl+D","Ctrl+E","F4"],"a":0,"e":"Ctrl+T (Вставка → Таблица). Ctrl+D — заполнить вниз, Ctrl+E — Flash Fill, F4 — смена типа ссылки."}]
   </script></div>
 </section>
 
@@ -1083,7 +1083,7 @@ code{color:var(--accent)}
     <li>Напишите эссе на 1 страницу на тему «Big Data и вычислительная социология»: в чём сходство между автоматизацией формулами и алгоритмическим анализом больших данных?</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Время, которое студенты проводят в социальных сетях: пол, возраст, курс обучения, часы в день, основная платформа.","Культура чтения среди подростков: пол, возраст, регион, прочитанные книги в месяц, любимый жанр.","Сочетание работы и учебы студентов: пол, курс, работают ли они, рабочее время в неделю, средний балл.","Семейный бюджет и расходы студентов: пол, место жительства (ЖД/аренда/дом), ежемесячные расходы, транспортные расходы, расходы на питание.","Занятия спортом: пол, возраст, количество занятий в неделю, вид спорта, самооценка здоровья (15).","Онлайн-покупки: пол, возраст, количество покупок в месяц, средняя сумма покупки, используемая платформа.","Davlat xizmatlaridan foydalanish (my.gov.uz): yosh, hudud, foydalangan xizmatlar soni, qoniqish (1–5), murojaat usuli.","Социально-политическая активность молодежи: пол, возраст, участие в волонтерских акциях, количество мероприятий, источники новостей.","Режим сна и обучения: пол, курс, количество часов ежедневного сна, часы, потраченные на учебу, уровень усталости (15).","Транспорт и передвижение: территория, расстояние до университета (км), время в пути, вид транспорта, стоимость.","Изучение языка: пол, возраст, количество изучаемых языков, количество часов в неделю, наличие сертификата.","Участие в жизни махалли: возраст, пол, количество посещений мероприятий махалли, контакты с соседями (15), срок проживания."]
+  ["Время студентов в социальных сетях: пол, возраст, курс, часы в день, основная платформа.","Культура чтения молодёжи: пол, возраст, регион, книг в месяц, любимый жанр.","Совмещение студентами работы и учёбы: пол, курс, работает ли, рабочих часов в неделю, успеваемость (GPA).","Семейный бюджет и расходы студента: пол, место проживания (общежитие/аренда/дом), расходы в месяц, на транспорт, на питание.","Занятия спортом: пол, возраст, тренировок в неделю, вид спорта, самооценка здоровья (1–5).","Онлайн-покупки: пол, возраст, покупок в месяц, средняя сумма покупки, используемая платформа.","Пользование госуслугами (my.gov.uz): возраст, регион, число использованных услуг, удовлетворённость (1–5), способ обращения.","Общественно-политическая активность молодёжи: пол, возраст, участие в волонтёрстве, число мероприятий, источник новостей.","Режим сна и учёбы: пол, курс, часов сна в сутки, часов на учёбу, уровень усталости (1–5).","Транспорт и передвижение: регион, расстояние до университета (км), время в пути, вид транспорта, расходы.","Изучение языков: пол, возраст, число изучаемых языков, часов в неделю, наличие сертификата.","Участие в жизни махалли: возраст, пол, число посещённых мероприятий, общение с соседями (1–5), срок проживания."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1279,7 +1279,7 @@ code{color:var(--accent)}
     /* --- UI --- */
     root.classList.add('rts');
     var html='<div class="rts-bar"><span class="rts-nb">A1</span><span class="rts-fx">fx</span><input class="rts-in" spellcheck="false" autocomplete="off" aria-label="Formula satri"><button type="button" class="btn sm primary rts-ok">✓</button></div>'+
-      '<div class="rts-tools"><button type="button" class="btn sm rts-fill">Заполнение вниз</button><button type="button" class="btn sm rts-sf">Показывать формулы ƒx</button><button type="button" class="btn sm rts-rs">Оригинальное состояние</button></div>'+
+      '<div class="rts-tools"><button type="button" class="btn sm rts-fill">⬇ Заполнить вниз</button><button type="button" class="btn sm rts-sf">ƒx Показать формулы</button><button type="button" class="btn sm rts-rs">↺ Исходное состояние</button></div>'+
       '<div class="rts-wrap"><table class="rts-t"><thead><tr><th></th>';
     for(var ci=0;ci<NC;ci++)html+='<th>'+colName(ci)+'</th>';
     html+='</tr></thead><tbody>';
@@ -1303,7 +1303,7 @@ code{color:var(--accent)}
     function select(a){sel=a;nb.textContent=a;var raw=cells[a];inp.value=raw==null?'':raw;render();}
     function commit(){
       var raw=inp.value;
-      if(cfg.locked&&cfg.locked(sel)&&raw!==(cells[sel]==null?'':String(cells[sel]))){say('🔒 '+sel+' ячейка исходных данных. Не изменяйте её: введите формулу в пустую ячейку.','bad');inp.value=cells[sel]==null?'':cells[sel];return false;}
+      if(cfg.locked&&cfg.locked(sel)&&raw!==(cells[sel]==null?'':String(cells[sel]))){say('🔒 '+sel+' — ячейка с сырыми данными. Не меняйте её: пишите формулу в пустую ячейку.','bad');inp.value=cells[sel]==null?'':cells[sel];return false;}
       if(raw===''){delete edits[sel];if(init[sel]!==undefined)edits[sel]='';}else edits[sel]=raw;
       merge();save();cache={};vis={};
       var v=evalCell(sel);
@@ -1312,7 +1312,7 @@ code{color:var(--accent)}
       else say('');
       render();return true;
     }
-    var EXP={'#DIV/0!':'деление на ноль (пустое множество или 0).','#NAME?':'Excel не распознает это имя: название функции написано неправильно или в тексте отсутствуют скобки.','#VALUE!':'действие было применено к неправильному типу значений (например, число в тексте).','#XATO!':'formula sintaksisi buzilgan: qavslar, ; yoki qo‘shtirnoqni tekshiring (Excel buni ogohlantirish oynasi bilan bildiradi).','#SIKL!':'циркулярная ссылка: формула пытается вычислить саму себя (Excel выдает предупреждение Circular reference).','#REF!':'ссылка вышла за рамки таблицы.','#N/A':'не найдено соответствующих значений.','#NUM!':'неверное число (например, отрицательный корень).'};
+    var EXP={'#DIV/0!':'деление на ноль (знаменатель пуст или равен 0).','#NAME?':'Excel не распознал имя: опечатка в имени функции или текст без кавычек.','#VALUE!':'операция применена к значению неподходящего типа (например, к тексту прибавили число).','#XATO!':'нарушен синтаксис формулы: проверьте скобки, ; и кавычки (Excel сообщает об этом окном предупреждения).','#SIKL!':'циклическая ссылка: формула пытается вычислить саму себя (Excel предупреждает «Circular reference»).','#REF!':'ссылка вышла за границы таблицы.','#N/A':'подходящее значение не найдено.','#NUM!':'неверное число (например, корень из отрицательного числа).'};
     for(var i=0;i<tds.length;i++){
       tds[i].addEventListener('mousedown',function(e){
         var a=this.getAttribute('data-a');
@@ -1330,37 +1330,37 @@ code{color:var(--accent)}
       else if(e.key==='Escape'){inp.value=cells[sel]==null?'':cells[sel];}
     });
     box.querySelector('.rts-fill').addEventListener('click',function(){
-      var raw=cells[sel];if(raw==null||raw===''){say('Выберите ячейку с формулой.','bad');return;}
+      var raw=cells[sel];if(raw==null||raw===''){say('Сначала выберите ячейку с формулой.','bad');return;}
       var m=/^([A-Z]+)(\d+)$/.exec(sel),r0=parseInt(m[2],10),to=cfg.fillTo||NR,n=0;
-      if(r0>=to){say('Pastga to‘ldirish '+to+'Выберите самую верхнюю ячейку.','bad');return;}
+      if(r0>=to){say('Заполнение вниз работает до строки '+to+': выберите ячейку выше.','bad');return;}
       for(var r=r0+1;r<=to;r++){var a=m[1]+r;if(cfg.locked&&cfg.locked(a))continue;edits[a]=shift(raw,r-r0,0);n++;}
-      merge();save();render();say('⬇ '+sel+' dagi formula '+n+' Нажмите на нижнюю ячейку, чтобы увидеть изменения ссылок.','ok');
+      merge();save();render();say('⬇ '+sel+' — формула '+n+' яч. заполнено копированием. Щёлкните по ячейке ниже, чтобы увидеть, как изменились ссылки.','ok');
     });
-    box.querySelector('.rts-sf').addEventListener('click',function(){showF=!showF;this.textContent=showF?'123 Qiymatlarni ko‘rsatish':'ƒx Formulalarni ko‘rsatish';render();});
-    box.querySelector('.rts-rs').addEventListener('click',function(){if(!confirm('Все ваши изменения в таблице будут удалены. Продолжите?'))return;edits={};merge();save();say('Таблица возвращена в исходное состояние.');select('A1');});
+    box.querySelector('.rts-sf').addEventListener('click',function(){showF=!showF;this.textContent=showF?'123 Показать значения':'ƒx Показать формулы';render();});
+    box.querySelector('.rts-rs').addEventListener('click',function(){if(!confirm('Все ваши изменения в таблице будут удалены. Продолжить?'))return;edits={};merge();save();say('Таблица возвращена в исходное состояние.');select('A1');});
     var api={val:function(a){cache={};vis={};return evalCell(a);},raw:function(a){return cells[a]==null?'':String(cells[a]);},isE:isE,fmt:fmt,
       set:function(a,v){edits[a]=v;merge();save();select(a);},goto:function(a){select(a);inp.focus();}};
     select(cfg.start||'A1');
     return api;
   }
 
-  var D={A1:'№',B1:'Jinsi',C1:'Yoshi',D1:'Hudud',E1:'Kitob (oyiga)',F1:'Soat (kuniga)',G1:'Ishlaydi',
-    A10:'O‘rtacha:',A11:'Ayollar soni:'};
-  var rows=[['Ayol',19,'Shahar',2,3,'Yo‘q'],['Erkak',24,'Qishloq',0,5,'Ha'],['Ayol',21,'Shahar',4,2,'Ha'],['Erkak',17,'Shahar',1,6,'Yo‘q'],['Ayol',28,'Qishloq',3,2,'Ha'],['Erkak',22,'Shahar',0,4,'Ha'],['Ayol',18,'Qishloq',5,1,'Yo‘q'],['Erkak',25,'Shahar',1,3,'Ha']];
+  var D={A1:'№',B1:'Jinsi',C1:'Yoshi',D1:'Регион',E1:'Книг (в месяц)',F1:'Часов (в день)',G1:'Работает',
+    A10:'Среднее:',A11:'Число женщин:'};
+  var rows=[['Женский',19,'Город',2,3,'Нет'],['Erkak',24,'Qishloq',0,5,'Ha'],['Женский',21,'Город',4,2,'Ha'],['Erkak',17,'Город',1,6,'Нет'],['Женский',28,'Qishloq',3,2,'Ha'],['Erkak',22,'Город',0,4,'Ha'],['Женский',18,'Qishloq',5,1,'Нет'],['Erkak',25,'Город',1,3,'Ha']];
   for(var i=0;i<rows.length;i++){var r=i+2;D['A'+r]=String(i+1);var cs='BCDEFG';for(var j=0;j<6;j++)D[cs[j]+r]=String(rows[i][j]);}
   var ms=document.querySelector('#m07-sheet .m07-ms');
   var M=[
-    {t:'<b>Миссия 1.</b> Вычислите средний ежедневный час посещения социальной сети в ячейке F10 (AVERAGE).',ok:function(a){var v=a.val('F10');return typeof v==='number'&&Math.abs(v-3.25)<1e-6&&/AVERAGE|СРЗНАЧ/i.test(a.raw('F10'));}},
-    {t:'<b>Миссия 2.</b> Найдите число женщин в ячейке B11 по COUNTIF.',ok:function(a){return a.val('B11')===4&&/COUNTIF|СЧ[ЁЕ]ТЕСЛИ/i.test(a.raw('B11'));}},
-    {t:'<b>3-missiya.</b> H2 ga <code>=IF(F2&gt;=4;"Faol";"Oddiy")</code> yozing va «⬇ Pastga to‘ldirish» bilan H9 gacha nusxalang.',ok:function(a){var w=['Oddiy','Faol','Oddiy','Faol','Oddiy','Faol','Oddiy','Oddiy'];for(var r=2;r<=9;r++){if(String(a.val('H'+r)).toLowerCase()!==w[r-2].toLowerCase())return false;}return /^=/.test(a.raw('H9'));}},
-    {t:'<b>4-missiya ($).</b> C10 ga o‘rtacha yoshni yozing, so‘ng I2 ga <code>=C2-$C$10</code> (yoshning o‘rtachadan farqi) yozib, I9 gacha to‘ldiring. Keyin $ belgisini olib tashlab ko‘ring — nima bo‘ladi?',ok:function(a){var c=[19,24,21,17,28,22,18,25];for(var r=2;r<=9;r++){var v=a.val('I'+r);if(typeof v!=='number'||Math.abs(v-(c[r-2]-21.75))>1e-6)return false;}return true;}}
+    {t:'<b>Миссия 1.</b> В ячейке F10 вычислите среднее число часов в день в социальных сетях (AVERAGE).',ok:function(a){var v=a.val('F10');return typeof v==='number'&&Math.abs(v-3.25)<1e-6&&/AVERAGE|СРЗНАЧ/i.test(a.raw('F10'));}},
+    {t:'<b>Миссия 2.</b> В ячейке B11 найдите число женщин с помощью COUNTIF.',ok:function(a){return a.val('B11')===4&&/COUNTIF|СЧ[ЁЕ]ТЕСЛИ/i.test(a.raw('B11'));}},
+    {t:'<b>Миссия 3.</b> Введите в H2 <code>=IF(F2&gt;=4;"Faol";"Oddiy")</code> и скопируйте до H9 кнопкой «⬇ Заполнить вниз».',ok:function(a){var w=['Простые','Активный','Простые','Активный','Простые','Активный','Простые','Простые'];for(var r=2;r<=9;r++){if(String(a.val('H'+r)).toLowerCase()!==w[r-2].toLowerCase())return false;}return /^=/.test(a.raw('H9'));}},
+    {t:'<b>Миссия 4 ($).</b> В C10 вычислите средний возраст, затем в I2 введите <code>=C2-$C$10</code> (отклонение возраста от среднего) и заполните до I9. Потом попробуйте убрать знаки $ — что произойдёт?',ok:function(a){var c=[19,24,21,17,28,22,18,25];for(var r=2;r<=9;r++){var v=a.val('I'+r);if(typeof v!=='number'||Math.abs(v-(c[r-2]-21.75))>1e-6)return false;}return true;}}
   ];
   var last=-1;
   var api=rtSheet(host,{cols:10,rows:14,data:D,key:'M07:m07-sheet',fillTo:9,start:'F10',
     locked:function(a){var m=/^([A-Z]+)(\d+)$/.exec(a);var r=+m[2];return r<=9&&'ABCDEFG'.indexOf(m[1])>=0;},
     hl:function(a){return a==='F10'||a==='B11';},
     onChange:function(api){var h='',n=0;for(var i=0;i<M.length;i++){var ok=false;try{ok=M[i].ok(api);}catch(e){}if(ok)n++;h+='<div class="'+(ok?'ok':'')+'">'+M[i].t+'</div>';}ms.innerHTML=h;
-      if(n!==last){last=n;if(window.KG&&window.KG.setScore&&n>0)window.KG.setScore('m07-sheet',n,M.length,'Excel-simulyator missiyalari');}}});
+      if(n!==last){last=n;if(window.KG&&window.KG.setScore&&n>0)window.KG.setScore('m07-sheet',n,M.length,'Миссии Excel-симулятора');}}});
 })();
 </script>
 <section class="final" id="natija">
@@ -1560,7 +1560,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1683,7 +1683,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

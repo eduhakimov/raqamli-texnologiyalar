@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Eksport (export)","d":"Taking data out into a file that can be opened in another program: Google Forms → CSV or Google Sheets → XLSX."},
-   {"t":"CSV","d":"Comma-Separated Values — a plain-text table file separated by commas (or semicolons). Almost any program can read it."},
-   {"t":"Timestamp","d":"The first column, in which Google Forms automatically records the date and time a response was submitted."},
-   {"t":"Tidy data","d":"Each row is one observation (respondent), each column is one variable, each cell is one value."},
-   {"t":"Missing value","d":"A cell where no answer was given. It cannot be replaced with 0 — it means “no answer”."},
-   {"t":"Ma’lumotlarni tozalash","d":"The process of finding and fixing, or removing, duplicates, errors, out-of-range values and poor-quality responses."},
-   {"t":"Kodlash (coding)","d":"Turning answers into numbers: “Yes” → 1, “No” → 0, “Satisfied” → 4. Statistical programs work with numbers."},
-   {"t":"Anonimlashtirish","d":"Removing, or replacing with a code, data that makes it possible to identify a person (email, name, phone)."}
+   {"t":"Export","d":"Saving data from one program into a file that another can open: Google Forms → CSV or Google Sheets → XLSX."},
+   {"t":"CSV","d":"Comma-Separated Values: a plain-text table file with values separated by commas (or semicolons). Almost any program can read it."},
+   {"t":"Timestamp","d":"The first column, where Google Forms automatically records the date and time a response was sent."},
+   {"t":"Tidy data","d":"Each row is one observation (respondent), each column one variable, each cell one value."},
+   {"t":"Missing value","d":"A cell with no answer. It cannot be replaced with 0: it means “no answer”."},
+   {"t":"Data cleaning","d":"The process of finding duplicates, errors, out-of-range and low-quality responses and correcting or removing them."},
+   {"t":"Coding","d":"Turning answers into numbers: “Yes” → 1, “No” → 0, “Satisfied” → 4. Statistical programs work with numbers."},
+   {"t":"Anonymization","d":"Removing identifying data (email, name, phone) or replacing them with a code."}
   ]
   </script></div>
 </section>
@@ -695,10 +695,10 @@ code{color:var(--accent)}
     <tr><td>XLSX</td><td>Excel format, several sheets, formatting</td><td>some statistical programs require settings on import</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"In the Google Forms response table the first column is the timestamp (Timestamp).","a":true,"e":"The date and time each response was submitted."},
-   {"s":"Filling empty cells with 0 is the correct way to clean.","a":false,"e":"0 — haqiqiy qiymat; bo‘sh — «javob yo‘q». Ular aralashsa, o‘rtacha buziladi."},
-   {"s":"It is most convenient to do the cleaning on the sheet of original responses.","a":false,"e":"The original (raw) file must not change — work on a copy."},
-   {"s":"Answers to checkbox questions arrive in a single cell of the table, separated by commas.","a":true,"e":"For example: “Telegram, Instagram”. For analysis they must be split into separate 0/1 columns."}]
+  [{"s":"The first column in the Google Forms response sheet is the timestamp (Timestamp).","a":true,"e":"The date and time each response was sent."},
+   {"s":"Filling empty cells with 0 is the right way to clean.","a":false,"e":"0 is a real value; empty means “no answer”. Mixing them distorts the average."},
+   {"s":"It is most convenient to clean in the original response sheet.","a":false,"e":"The original (raw) file must not change: work on a copy."},
+   {"s":"Answers to a checkbox question arrive in one cell, separated by commas.","a":true,"e":"For example: “Telegram, Instagram”. For analysis they must be split into separate 0/1 columns."}]
   </script></div>
 </section>
 
@@ -715,7 +715,7 @@ code{color:var(--accent)}
     <li><div class="st-title">Name and save the files</div><p><code>2025-10_kitob_sorov_XOM.csv</code> and <code>2025-10_kitob_sorov_TOZA.xlsx</code>. Both in one research folder, with a backup copy.</p></li>
   </ol>
   <div class="w-order" data-title="Put the export steps in order"><script type="application/json">
-  ["Switch off “Accepting responses”","Link the responses to Google Sheets","Create a copy of the original sheet","Download the copy as XLSX or CSV","Open it in Excel with UTF-8 encoding and check it"]
+  ["Turn off “Accepting responses”","Link the responses to Google Sheets","Make a copy of the original sheet","Download the copy as XLSX or CSV","Open it in Excel with UTF-8 encoding and check"]
   </script></div>
 </section>
 
@@ -747,36 +747,36 @@ code{color:var(--accent)}
       #a03-tz .a03-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);display:none}
     </style>
     <h4 style="margin-top:0">🧹 Response inspector <small style="color:var(--muted)">(Google Sheets view)</small></h4>
-    <div class="table-wrap" style="margin:0"><table><thead><tr><th>№</th><th>Timestamp</th><th>Age</th><th>Year</th><th>Region</th><th>Attention (3)</th><th>Satisfaction 1–5</th><th>Note</th><th>Diagnosis</th></tr></thead><tbody></tbody></table></div>
+    <div class="table-wrap" style="margin:0"><table><thead><tr><th>№</th><th>Timestamp</th><th>Age</th><th>Year</th><th>Area</th><th>Attention (3)</th><th>Satisfaction 1–5</th><th>Note</th><th>Diagnosis</th></tr></thead><tbody></tbody></table></div>
     <div class="row" style="margin-top:10px"><button class="btn primary sm a03-chk" type="button">✔ Check</button></div>
     <div class="a03-fb"></div>
   </div>
   <script>
   (function(){
     var w=document.getElementById('a03-tz'); if(!w) return;
-    var O=[['ok','✅ Toza'],['dup','🔁 Takror'],['range','📏 Out of range'],['attn','👀 Attention question failed'],['contra','⚖ Ziddiyatli'],['empty','⬜ Key answer missing']];
+    var O=[['ok','✅ Clean'],['dup','🔁 Duplicate'],['range','📏 Out of range'],['attn','👀 Attention question failed'],['contra','⚖ Conflicting'],['empty','⬜ Key answer missing']];
     var R=[
-      ['02.10.2025 09:14:05','19','1','Andijon','3','4','Kutubxona yaxshi','ok',''],
+      ['02.10.2025 09:14:05','19','1','Andijan','3','4','The library is good','ok',''],
       ['02.10.2025 09:15:40','20','2','Asaka','3','2','Wi-Fi sust','ok',''],
-      ['02.10.2025 09:15:40','20','2','Asaka','3','2','Wi-Fi sust','dup','Both the time and the answers are identical to row 2 — submitted twice.'],
+      ['02.10.2025 09:15:40','20','2','Asaka','3','2','Wi-Fi sust','dup','Both the time and the answers match row 2: sent twice.'],
       ['02.10.2025 09:21:11','150','3','Xonobod','3','5','','range','Age 150 is impossible. It got in because no validation was set.'],
-      ['02.10.2025 09:25:02','18','1','Andijon','5','1','asdfgh','attn','5 was chosen in the attention question, the comment is meaningless — filled in carelessly.'],
-      ['02.10.2025 09:31:47','17','4','Shahrixon','3','4','','contra','4th year at age 17 — logically very suspicious, it must be checked.'],
-      ['02.10.2025 09:40:12','21','3','Andijon','3','','','empty','The key question (satisfaction) was left unanswered.'],
-      ['02.10.2025 09:44:30','22','4','Asaka','3','3','O‘rtacha','ok',''],
-      ['02.10.2025 10:02:15','19','1','andijon sh.','3','4','','ok','This row is clean! The region is spelled differently, but that is not a reason to drop it — it will be standardized later.'],
-      ['02.10.2025 10:05:51','20','2','Xonobod','1','5','zo‘r','attn','1 was chosen in the attention question.'],
+      ['02.10.2025 09:25:02','18','1','Andijan','5','1','asdfgh','attn','5 chosen on the attention question and a meaningless comment: filled in carelessly.'],
+      ['02.10.2025 09:31:47','17','4','Shahrixon','3','4','','contra','Fourth year at age 17 is logically very doubtful and must be checked.'],
+      ['02.10.2025 09:40:12','21','3','Andijan','3','','','empty','The main question (satisfaction) has no answer.'],
+      ['02.10.2025 09:44:30','22','4','Asaka','3','3','Moderately often','ok',''],
+      ['02.10.2025 10:02:15','19','1','andijon sh.','3','4','','ok','This row is clean! The region is written differently, but that is no reason to remove it; it will be standardised later.'],
+      ['02.10.2025 10:05:51','20','2','Xonobod','1','5','great','attn','1 chosen on the attention question.'],
       ['02.10.2025 10:09:03','19','2','Asaka','3','4','Oshxona qimmat','ok',''],
-      ['02.10.2025 10:11:28','-5','1','Andijon','3','3','','range','A negative age — a data entry error.']
+      ['02.10.2025 10:11:28','-5','1','Andijan','3','3','','range','A negative age: an input error.']
     ];
     var tb=w.querySelector('tbody');
-    R.forEach(function(r,i){ var t=document.createElement('tr'); t.innerHTML='<td>'+(i+2)+'</td>'+r.slice(0,7).map(function(v){return '<td>'+(v||'<span style="color:var(--muted)">—</span>')+'</td>';}).join('')+'<td><select aria-label="tashxis"><option value="">— tanlang —</option>'+O.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join('')+'</select></td>'; tb.appendChild(t); });
+    R.forEach(function(r,i){ var t=document.createElement('tr'); t.innerHTML='<td>'+(i+2)+'</td>'+r.slice(0,7).map(function(v){return '<td>'+(v||'<span style="color:var(--muted)">—</span>')+'</td>';}).join('')+'<td><select aria-label="tashxis"><option value="">— select —</option>'+O.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join('')+'</select></td>'; tb.appendChild(t); });
     w.querySelector('.a03-chk').addEventListener('click',function(){
       var got=0, msg=[];
-      [].forEach.call(tb.rows,function(t,i){ var v=t.querySelector('select').value, ok=v===R[i][7]; if(ok) got++; t.className=v?(ok?'ok':'no'):''; if(v && !ok) msg.push('<b>'+(i+2)+'-row:</b> correct diagnosis — '+O.filter(function(o){return o[0]===R[i][7];})[0][1]+(R[i][8]?'. '+R[i][8]:'.')); });
+      [].forEach.call(tb.rows,function(t,i){ var v=t.querySelector('select').value, ok=v===R[i][7]; if(ok) got++; t.className=v?(ok?'ok':'no'):''; if(v && !ok) msg.push('<b>'+(i+2)+'(row):</b> correct diagnosis: '+O.filter(function(o){return o[0]===R[i][7];})[0][1]+(R[i][8]?'. '+R[i][8]:'.')); });
       var fb=w.querySelector('.a03-fb'); fb.style.display='block';
-      fb.innerHTML='<b>Natija: '+got+' / '+R.length+'</b>'+(got===R.length?' 🎉 You are a real data analyst! Write in the report: 6 of 12 responses were dropped (1 duplicate, 2 range, 2 attention, 1 contradictory), and 1 has no key answer.':'')+(msg.length?'<br>'+msg.join('<br>'):'');
-      if(window.KG&&window.KG.setScore) window.KG.setScore('a03-tz',got,R.length,'Javoblar nazoratchisi');
+      fb.innerHTML='<b>Result: '+got+' / '+R.length+'</b>'+(got===R.length?' 🎉 You are a real data analyst! Write in the report: 6 of 12 responses removed (1 duplicate, 2 range, 2 attention, 1 contradictory), 1 has no main answer.':'')+(msg.length?'<br>'+msg.join('<br>'):'');
+      if(window.KG&&window.KG.setScore) window.KG.setScore('a03-tz',got,R.length,'Response inspector');
     });
   })();
   </script>
@@ -815,7 +815,7 @@ print("Jami:", n)
 print("Bo‘sh:", bosh)
 print("To‘liq:", n - bosh)
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\n19\n\n20\n\n21","out":"Jami: 5\nBo‘sh: 2\nTo‘liq: 3","nom":"2 ta bo‘sh"},{"in":"3\n18\n19\n20","out":"Jami: 3\nBo‘sh: 0\nTo‘liq: 3","nom":"bo‘sh yo‘q"},{"in":"4\n\n\n\n22","out":"Jami: 4\nBo‘sh: 3\nTo‘liq: 1","nom":"ko‘p bo‘sh"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\n19\n\n20\n\n21","out":"Jami: 5\nBo‘sh: 2\nTo‘liq: 3","nom":"2 empty"},{"in":"3\n18\n19\n20","out":"Jami: 3\nBo‘sh: 0\nTo‘liq: 3","nom":"none empty"},{"in":"4\n\n\n\n22","out":"Jami: 4\nBo‘sh: 3\nTo‘liq: 1","nom":"many empty"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 bosh = 0
@@ -829,9 +829,9 @@ print("To‘liq:", n - bosh)
   </script></div>
 
   <div class="w-trials" data-title="Export tests: predict first"><script type="application/json">
-  [{"t":"CSV and Uzbek letters","task":"<p>You opened by double-click in Excel a CSV file containing “O‘g‘il bolalar” (boys).</p>","predict":{"q":"What might you see?","o":["Garbled characters such as “Oâ€˜gâ€˜il”","Everything is correct, always","Fayl ochilmaydi","Only numbers are visible"],"a":0},"result":"The characters may be garbled.","why":"Excel sometimes reads a CSV not as UTF-8 but in another encoding.","more":"The fix: Data → From Text/CSV → 65001: Unicode (UTF-8)."},
-   {"t":"Katakchali savol","task":"<p>“Which networks do you use?” (checkboxes). The respondent ticked Telegram and YouTube.</p>","predict":{"q":"How does it look in the table?","o":["In a single cell: “Telegram, YouTube”","Ikki qatorda","Automatically in two separate columns","Only the first is saved"],"a":0},"result":"In a single cell, separated by a comma.","why":"Tahlil uchun har bir tarmoq — alohida 0/1 ustun (3.4-bo‘lim)."},
-   {"t":"Shkala yorliqlari","task":"<p>A linear scale 1–5 with the labels “not at all satisfied” and “completely satisfied” at its ends.</p>","predict":{"q":"What happens in the export?","o":["Faqat raqam (1–5)","Yorliq matni","The number and label together","Bo‘sh"],"a":0},"result":"Raqam.","why":"A scale arrives as a numeric variable — coding is not needed. A text scale in the “Multiple choice” type, however, must be coded."}]
+  [{"t":"CSV and Uzbek letters","task":"<p>You double-clicked a CSV file containing “O‘g‘il bolalar” to open it in Excel.</p>","predict":{"q":"What might you see?","o":["Garbled characters such as “Oâ€˜gâ€˜il”","Everything is correct, always","The file does not open","Only numbers are visible"],"a":0},"result":"Characters may be garbled.","why":"Excel sometimes reads CSV in an encoding other than UTF-8.","more":"Fix: Data → From Text/CSV → 65001: Unicode (UTF-8)."},
+   {"t":"Checkbox question","task":"<p>“Which networks do you use?” (checkboxes). The respondent ticked Telegram and YouTube.</p>","predict":{"q":"How does it look in the spreadsheet?","o":["In one cell: “Telegram, YouTube”","In two lines","Automatically in two separate columns","Only the first one is saved"],"a":0},"result":"In one cell, separated by a comma.","why":"For analysis each network gets its own 0/1 column (section 3.4)."},
+   {"t":"Scale labels","task":"<p>A linear scale 1–5 with the end labels “not at all satisfied” and “completely satisfied”.</p>","predict":{"q":"What appears in the export?","o":["Only the number (1–5)","Label text","The number together with the label","Empty"],"a":0},"result":"Raqam.","why":"A scale comes out as a numeric variable, so no coding is needed. A text scale of the multiple choice type, however, must be coded."}]
   </script></div>
 </section>
 
@@ -862,7 +862,7 @@ print("To‘liq:", n - bosh)
     </style>
     <h4 style="margin-top:0">🔀 Dummy column maker</h4>
     <div class="a03-g">
-      <div><small style="color:var(--text-2)">“Which social networks do you use?” (export)</small><textarea aria-label="javoblar">Telegram, Instagram
+      <div><small style="color:var(--text-2)">“Which social networks do you use?” (export)</small><textarea aria-label="responses">Telegram, Instagram
 Telegram, YouTube
 Instagram, TikTok, YouTube
 Telegram
@@ -906,7 +906,7 @@ for i in range(n):
 for nom in sorted(sanoq):
     print(nom, sanoq[nom])
   </script>
-  <script type="application/json" class="testlar">[{"in":"6\nAndijon\n andijon\nANDIJON\nAndijon sh.\nAsaka\nasaka shahri","out":"Andijon 4\nAsaka 2","nom":"Andijon/Asaka"},{"in":"3\nXonobod\nxonobod sh.\nShahrixon","out":"Shahrixon 1\nXonobod 2","nom":"Xonobod/Shahrixon"},{"in":"2\nASAKA SHAHRI\nasaka","out":"Asaka 2","nom":"katta harflar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6\nAndijon\n andijon\nANDIJON\nAndijon sh.\nAsaka\nasaka shahri","out":"Andijon 4\nAsaka 2","nom":"Andijon/Asaka"},{"in":"3\nXonobod\nxonobod sh.\nShahrixon","out":"Shahrixon 1\nXonobod 2","nom":"Xonobod/Shahrixon"},{"in":"2\nASAKA SHAHRI\nasaka","out":"Asaka 2","nom":"capital letters"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 sanoq = {}
@@ -945,7 +945,7 @@ print("O‘rtacha baho:", round(yigindi / n, 2))
   </script></div>
 
   <div class="w-match" data-title="Codebook: value and code"><script type="application/json">
-  [["jins = «ayol»","2"],["q3_ishlaydi = «Ha»","1"],["q3_ishlaydi = «Yo‘q»","0"],["q5_kutubxona = «to‘liq qoniqaman»","5"],["q5_kutubxona = «Bilmayman»","9 (missing)"],["email ustuni","removed (anonymity)"]]
+  [["jins = «ayol»","2"],["q3_ishlaydi = «Ha»","1"],["q3_ishlaydi = “No”","0"],["q5_kutubxona = “completely satisfied”","5"],["q5_kutubxona = «Bilmayman»","9 (missing)"],["email column","removed (anonymity)"]]
   </script></div>
 </section>
 
@@ -953,13 +953,13 @@ print("O‘rtacha baho:", round(yigindi / n, 2))
   <h2>Independent tasks</h2>
   <p class="lead-p">Automatically checked tasks: <b>1</b> is the response inspector (3.2), <b>2–4</b> are the Python tasks (3.3–3.4), <b>5</b> is the codebook (3.4), <b>6–7</b> are those below, <b>8</b> is the Boss level.</p>
   <div class="w-order" data-title="6. The cleaning sequence" data-desc="Restore the safest and most logical order."><script type="application/json">
-  ["Create a copy of the original (raw) file","Remove duplicate responses","Flag responses that failed the attention question or are out of range","Standardize text values","Convert responses to numeric codes","Remove emails and personal data","Write the codebook and save the clean file"]
+  ["Make a copy of the original (raw) file","Remove duplicate responses","Flag responses that failed the attention question or are out of range","Standardise text values","Turn answers into numeric codes","Remove email and personal data","Write a codebook and save the clean file"]
   </script></div>
   <div class="w-quiz" data-title="7. Situational questions"><script type="application/json">
-  [{"q":"In 15 of 237 responses, the “monthly expenses” question is empty. What do you do?","o":["I leave them empty (missing) and write in the report “15 people did not answer”","0 bilan to‘ldiraman","I fill them with the average and tell nobody","I cancel the whole survey"],"a":0,"e":"Transparency is the main rule. Both hiding missing values and turning them into 0 are wrong."},
-   {"q":"Ikki javobning vaqt belgisi 09:15:40 va 09:15:43, barcha javoblar bir xil. Bu nima?","o":["A probable duplicate — one must be kept","Two different respondents, definitely","An attention-question failure","Diapazon xatosi"],"a":0,"e":"An identical questionnaire within a few seconds — the button may have been pressed twice."},
-   {"q":"You want to send the clean file to a colleague. Which columns must definitely be removed?","o":["Email and phone","Age and year of study","Qoniqish baholari","Timestamp"],"a":0,"e":"Data that identifies a person. The timestamp is usually kept or shortened to the day."},
-   {"q":"Which is a good column name for SPSS/PSPP?","o":["q5_kutubxona","5-savol kutubxona?","How satisfied are you with library services","q 5"],"a":0,"e":"Short, in Latin letters, without spaces, starts with a letter."}]
+  [{"q":"In 15 of 237 responses the “monthly expenses” question is empty. What do you do?","o":["Leave them empty (missing) and write in the report that “15 people did not answer”","Fill them with 0","Fill them with the average and tell no one","Cancel the whole survey"],"a":0,"e":"Transparency is the basic rule. Both hiding missing values and turning them into 0 are wrong."},
+   {"q":"Two responses have timestamps 09:15:40 and 09:15:43 and all answers are identical. What is this?","o":["Probably a duplicate: keep just one","Two different respondents, of course","An attention question error","Range error"],"a":0,"e":"Identical questionnaires within a few seconds: the button may have been pressed twice."},
+   {"q":"You want to send the clean file to a colleague. Which columns must definitely be removed?","o":["Email and phone","Age and year of study","Satisfaction scores","Timestamp"],"a":0,"e":"Identifying data. The timestamp is usually kept or shortened to the date."},
+   {"q":"Which is a good column name for SPSS/PSPP?","o":["q5_kutubxona","Question 5: library?","How satisfied are you with library services","q 5"],"a":0,"e":"Short, in Latin letters, no spaces, starting with a letter."}]
   </script></div>
 </section>
 
@@ -996,7 +996,7 @@ for i in range(n):
 print("Toza qatorlar:", len(baholar))
 print("O‘rtacha baho:", round(sum(baholar) / len(baholar), 2))
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\n19;Andijon;4\n19;Andijon;4\n150;Asaka;5\n20;Asaka;3\n;Xonobod;2\n21;andijon;5","out":"Toza qatorlar: 3\nO‘rtacha baho: 4.0","nom":"takror, 150, bo‘sh yosh"},{"in":"4\n18;Asaka;2\n18;Asaka;2\n17;Asaka;5\n200;Asaka;1","out":"Toza qatorlar: 2\nO‘rtacha baho: 3.5","nom":"takror va 200"},{"in":"3\n25;Asaka;1\n30;Asaka;2\n40;Asaka;4","out":"Toza qatorlar: 3\nO‘rtacha baho: 2.33","nom":"hammasi toza"},{"in":"4\n15;Asaka;5\n16;Asaka;3\n99;Asaka;4\n100;Asaka;1","out":"Toza qatorlar: 2\nO‘rtacha baho: 3.5","nom":"chegaralar 15/16/99/100"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\n19;Andijon;4\n19;Andijon;4\n150;Asaka;5\n20;Asaka;3\n;Xonobod;2\n21;andijon;5","out":"Toza qatorlar: 3\nO‘rtacha baho: 4.0","nom":"duplicate, 150, empty age"},{"in":"4\n18;Asaka;2\n18;Asaka;2\n17;Asaka;5\n200;Asaka;1","out":"Toza qatorlar: 2\nO‘rtacha baho: 3.5","nom":"takror va 200"},{"in":"3\n25;Asaka;1\n30;Asaka;2\n40;Asaka;4","out":"Toza qatorlar: 3\nO‘rtacha baho: 2.33","nom":"all clean"},{"in":"4\n15;Asaka;5\n16;Asaka;3\n99;Asaka;4\n100;Asaka;1","out":"Toza qatorlar: 2\nO‘rtacha baho: 3.5","nom":"boundaries 15/16/99/100"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 korilgan = set()
@@ -1019,11 +1019,11 @@ print("O‘rtacha baho:", round(sum(baholar) / len(baholar), 2))
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"How are Google Forms responses transferred to Google Sheets?","o":["Responses tab → “Link to Sheets”","Sozlamalar → Email","Preview → Yuborish","Mavzu → Rang"],"a":0,"e":"It links to a new or an existing spreadsheet."},
-   {"q":"Which is the “tidy data” rule?","o":["1 row — 1 respondent, 1 column — 1 variable","1 qator — 1 savol","Several values in each cell","A “Total” row at the end of the table"],"a":0,"e":"Statistical programs expect this form."},
-   {"q":"What is done with a response that failed the attention question?","o":["It is excluded from the analysis, and the reason is recorded","It is given the highest score","The attention question is deleted","Hech narsa"],"a":0,"e":"A carelessly filled questionnaire distorts the result."},
-   {"q":"How do you prepare a checkbox question for analysis?","o":["A separate 0/1 column for each option","Leave it in one column","Take only the first option","O‘chirib tashlash"],"a":0,"e":"That way the share of each option is easy to calculate."},
-   {"q":"If a CSV file looks like “Oâ€˜” in Excel, what is the cause?","o":["The wrong encoding was chosen (not UTF-8)","Fayl virusli","The question was written wrongly","Internet sekin"],"a":0,"e":"When importing, choose 65001: Unicode (UTF-8)."}]
+  [{"q":"How are Google Forms responses moved to Google Sheets?","o":["Responses tab → “Link to Sheets”","Settings → Email","Preview → Submit","Themes → Colors"],"a":0,"e":"It links to a new or existing spreadsheet."},
+   {"q":"What is the “tidy data” rule?","o":["1 row — 1 respondent, 1 column — 1 variable","1 row — 1 question","Several values in each cell","A “Total” row at the end of the table"],"a":0,"e":"Statistical programs expect this layout."},
+   {"q":"What is done with a response that failed the attention question?","o":["It is excluded from analysis and the reason is recorded","It is given the highest score","The attention question is deleted","Nothing"],"a":0,"e":"A carelessly filled questionnaire distorts the result."},
+   {"q":"How do you prepare a checkbox question for analysis?","o":["A separate 0/1 column for each option","Leave it in one column","Take only the first option","Delete it"],"a":0,"e":"Then the share of each option is easy to calculate."},
+   {"q":"If a CSV file shows things like “Oâ€˜” in Excel, what is the cause?","o":["The wrong encoding was chosen (not UTF-8)","The file has a virus","The question was worded wrongly","The internet is slow"],"a":0,"e":"Choose 65001: Unicode (UTF-8) when importing."}]
   </script></div>
 </section>
 
@@ -1052,7 +1052,7 @@ print("O‘rtacha baho:", round(sum(baholar) / len(baholar), 2))
     <li>Write a short guide (0.5–1 page) on the digital hygiene issue of your variant: how are your survey files protected?</li>
   </ol>
   <div class="w-variant" data-title="Individual task (digital hygiene)"><script type="application/json">
-  ["Replacing the email column with an anonymous code and protecting the key file","Setting the access rights of a Google Sheets file (view / edit)","A 3-2-1 backup plan for survey files","A strong password and two-step authentication: protecting a Google account","Hiding names and phone numbers found in open answers","The risks of sending a clean file via Telegram and a safe alternative","The procedure for deleting test responses and personal data","How long to keep raw data after the study ends, and how to destroy it","Rules for signing out when working on a shared computer (a computer lab)","Writing the confidentiality promise given to respondents in the text of the questionnaire","Not leaving personal data in file names","A checklist before sharing data with a colleague"]
+  ["Replace the email column with an anonymous code and protect the key file","Set access rights for the Google Sheets file (view / edit)","A 3-2-1 backup plan for survey files","A strong password and two-factor authentication: protecting the Google account","Hide names and phone numbers found in open answers","The risks of sending the clean file via Telegram and a safe alternative","The procedure for deleting test responses and personal data","How long to keep raw data after the research and how to destroy them","Rules for signing out when working on a shared computer (computer lab)","Write the confidentiality promise to respondents into the questionnaire text","Leave no personal data in file names","A checklist before sharing data with a colleague"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1272,7 +1272,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1284,7 +1284,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1395,7 +1395,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

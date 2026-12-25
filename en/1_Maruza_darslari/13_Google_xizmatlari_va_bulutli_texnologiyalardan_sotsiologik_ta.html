@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of each term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Cloud technologies (cloud computing)","d":"A service model in which computing resources (storage, programs, servers) are provided over the internet, on demand and metered. Files and programs sit not on your computer but in the provider’s data center."},
-   {"t":"Data center","d":"A special building housing thousands of servers and cooling and backup power systems. The “cloud” is in fact very real computers located there."},
-   {"t":"SaaS (Software as a Service)","d":"Software as a service: you use a ready-made program through the browser, with nothing to install. Examples: Google Docs, Gmail, Zoom."},
-   {"t":"Sinxronizatsiya (sync)","d":"Automatically keeping copies of a file identical across several devices and the cloud."},
-   {"t":"Google Drive","d":"Google’s cloud file storage: a service for storing, organizing and sharing files and folders with others."},
-   {"t":"Co-editing","d":"Several users editing one document at the same time, in real time. Each person’s cursor appears in their own color."},
-   {"t":"Version history","d":"A list of a document’s earlier, automatically saved states. You can see who changed what and when, and restore any version."},
-   {"t":"Access level","d":"A role that determines what each person can do with a file: viewer, commenter, editor, owner."},
-   {"t":"Suggesting mode","d":"In Google Docs, proposing a change as a suggestion without altering the text directly. The author accepts or rejects it."},
-   {"t":"Remote collaboration","d":"Team members working together on one project from different places using digital tools."}
+   {"t":"Cloud technologies (cloud computing)","d":"A service model in which computing resources (storage, software, servers) are provided over the internet, on demand and metered. Files and programs sit not on your computer but in the provider’s data centre."},
+   {"t":"Data center","d":"A special building housing thousands of servers with cooling and backup power systems. The “cloud” is in fact very real computers located here."},
+   {"t":"SaaS (Software as a Service)","d":"Software as a Service: you use a ready program through a browser, with no installation. Examples: Google Docs, Gmail, Zoom."},
+   {"t":"Synchronization (sync)","d":"Automatically keeping copies of a file identical across several devices and the cloud."},
+   {"t":"Google Drive","d":"Google’s cloud file storage: a service for keeping, organising and sharing files and folders."},
+   {"t":"Co-editing","d":"Several users editing one document at the same time, in real time. Each person’s cursor shows in its own colour."},
+   {"t":"Version history","d":"A list of a document’s automatically saved earlier states. You can see who changed what and when, and restore any version."},
+   {"t":"Access level","d":"A role that determines who can do what with a file: viewer, commenter, editor, owner."},
+   {"t":"Suggesting mode","d":"Entering a change in Google Docs as a suggestion without altering the text. The author accepts or rejects it."},
+   {"t":"Remote collaboration","d":"Team members in different places working together on one project with digital tools."}
   ]
   </script></div>
 </section>
@@ -736,8 +736,8 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m13-bulut'); if(!w) return;
-    var files=[['📊 Survey responses (240)','loc'],['📝 Research report (draft)','loc'],['🎙 Focus group audio recording','usb'],['📑 List of respondents (name, phone)','loc']];
-    var opts={loc:'Faqat noutbukda',usb:'Fleshkada',cloud:'Google Drive (synced)',both:'Drive + offline copy'};
+    var files=[['📊 Questionnaire responses (240)','loc'],['📝 Research report (draft)','loc'],['🎙 Focus group audio recording','usb'],['📑 List of respondents (name, phone)','loc']];
+    var opts={loc:'Laptop only',usb:'Fleshkada',cloud:'Google Drive (sync)',both:'Drive + offline copy'};
     var list=w.querySelector('.m13b-list'), out=w.querySelector('.m13b-out');
     files.forEach(function(f,i){
       var r=document.createElement('div'); r.className='m13b-row';
@@ -748,18 +748,18 @@ code{color:var(--accent)}
     var rows=list.querySelectorAll('.m13b-row');
     function joy(i){ return rows[i].querySelector('select').value; }
     var ev={
-      stol:{t:'Noutbuk yo‘qoldi.',f:function(j){return j==='cloud'||j==='both'||j==='usb';},izoh:'Files in the cloud can be restored by signing in from a new device. Files only on the laptop cannot.'},
-      usb:{t:'Fleshka yo‘qoldi.',f:function(j){return j!=='usb';},izoh:'A flash drive is the easiest storage medium to lose and to break. Use it for backup, not as the only place.'},
-      net:{t:'No internet (fieldwork).',f:function(j){return j!=='cloud';},izoh:'A file that exists only in the cloud may not open without internet. Solution: turn on “offline access” in Google Drive in advance (Drive + offline copy).'},
-      del:{t:'The file was deleted by accident.',f:function(j){return j==='cloud'||j==='both';},izoh:'Drive’da o‘chirilgan fayl avval «Savat»ga (Trash) tushadi va 30 kun ichida tiklanadi; Docs/Sheets’da esa versiyalar tarixi ham bor. Noutbuk va fleshkada bunday «sug‘urta» doim ham bo‘lmaydi.'},
-      hack:{t:'The Google account password was stolen (no two-step protection).',f:function(j){return !(j==='cloud'||j==='both');},izoh:'The weak point of the cloud is account security. Turn on two-factor authentication (2FA)! It is especially necessary to protect a file that contains respondents’ personal data (covered in detail in Lecture 15).'}
+      stol:{t:'The laptop is lost.',f:function(j){return j==='cloud'||j==='both'||j==='usb';},izoh:'Files in the cloud are recovered by signing in from a new device. Those only on the laptop are not.'},
+      usb:{t:'The flash drive is lost.',f:function(j){return j!=='usb';},izoh:'A flash drive is the storage medium most easily lost and damaged. Use it as a backup, not as the only place.'},
+      net:{t:'No internet (fieldwork).',f:function(j){return j!=='cloud';},izoh:'A file that is only in the cloud may not open without the internet. Solution: turn on “offline access” in Google Drive beforehand (Drive + offline copy).'},
+      del:{t:'The file was deleted by accident.',f:function(j){return j==='cloud'||j==='both';},izoh:'A file deleted in Drive first goes to the Trash and can be restored within 30 days; Docs/Sheets also keep a version history. A laptop or a flash drive does not always have such “insurance”.'},
+      hack:{t:'The Google account password was stolen (no two-step verification).',f:function(j){return !(j==='cloud'||j==='both');},izoh:'The weak point of the cloud is account security. Turn on two-factor authentication (2FA)! It is especially necessary to protect a file that contains respondents’ personal data (covered in detail in Lecture 15).'}
     };
     w.querySelectorAll('[data-e]').forEach(function(b){ b.addEventListener('click',function(){
       var e=b.getAttribute('data-e');
-      if(e==='reset'){ rows.forEach(function(r,i){ r.className='m13b-row'; r.querySelector('.m13b-st').textContent='·'; r.querySelector('select').value=files[i][1]; }); out.textContent='Restarted. Change the places and try again.'; return; }
+      if(e==='reset'){ rows.forEach(function(r,i){ r.className='m13b-row'; r.querySelector('.m13b-st').textContent='·'; r.querySelector('select').value=files[i][1]; }); out.textContent='Started over. Move the files around and try again.'; return; }
       var E=ev[e], omon=0;
       rows.forEach(function(r,i){ var ok=E.f(joy(i)); if(ok) omon++; r.className='m13b-row '+(ok?'ok':'lost'); r.querySelector('.m13b-st').textContent=ok?'✅':(e==='hack'?'⚠️':'❌'); });
-      var hukm = e==='hack' ? (omon===rows.length?'Your files are in a place a thief cannot reach — but they are exposed to other risks!':'Bulutdagi '+(rows.length-omon)+' file(s) could fall into a stranger’s hands.') : (omon+' / '+rows.length+' file(s) survived.');
+      var hukm = e==='hack' ? (omon===rows.length?'Your files are out of a thief’s reach, but they are exposed to other risks!':'Bulutdagi '+(rows.length-omon)+' of the files could fall into a stranger’s hands.') : (omon+' / '+rows.length+' of the files survived.');
       out.innerHTML='<b>'+E.t+'</b> '+hukm+'<br><span style="color:var(--text-2)">'+E.izoh+'</span>';
     }); });
   })();
@@ -785,14 +785,14 @@ code{color:var(--accent)}
   <div class="callout note"><span class="ct">Did you know?</span><p>Google Trends shows not the absolute number of searches but <b>relative interest</b>: 100 is the highest point within the chosen period. So “50” does not mean “50 searches” but “half of the highest peak”. This is an important rule of interpretation for a sociologist.</p></div>
 
   <div class="w-match" data-title="Match the task and the service"><script type="application/json">
-  [["Finding scholarly articles about students’ free time","Google Scholar"],["Sending a questionnaire to 300 respondents","Google Forms"],["Calculating percentages from the responses","Google Sheets"],["Three people writing the report together","Google Docs"],["Running a focus group in Tashkent from Andijan","Google Meet"],["Seeing the dynamics of interest in the topic “jobs”","Google Trends"]]
+  [["Find research articles about students’ free time","Google Scholar"],["Send a questionnaire to 300 respondents","Google Forms"],["Calculate percentages from the answers","Google Sheets"],["Three people writing a report together","Google Docs"],["Run a Tashkent focus group from Andijan","Google Meet"],["See how interest in the topic “Jobs” changes over time","Google Trends"]]
   </script></div>
 
   <div class="w-tf" data-title="Quick check: Topic 13.1"><script type="application/json">
-  [{"s":"The cloud is an abstract place where data is stored “in the air”; there are no real computers in it.","a":false,"e":"Bulut ortida ma’lumotlar markazlaridagi juda real serverlar turadi; biz ularni shunchaki ko‘rmaymiz."},
-   {"s":"Google Docs is an example of the SaaS model.","a":true,"e":"You use a ready-made program through the browser — this is “Software as a Service”."},
-   {"s":"A value of 80 in Google Trends means there were 80 searches.","a":false,"e":"This is a relative indicator: interest relative to the highest point (100) in the period."},
-   {"s":"A file stored in the cloud is at risk if the account password is stolen.","a":true,"e":"That is why a strong password and two-step authentication are essential."}]
+  [{"s":"The cloud is an abstract place where data is stored “in the air”; there are no real computers in it.","a":false,"e":"Behind the cloud are very real servers in data centres; we simply do not see them."},
+   {"s":"Google Docs is an example of the SaaS model.","a":true,"e":"You use a ready-made program through a browser: that is “Software as a Service”."},
+   {"s":"A value of 80 in Google Trends means there were 80 searches.","a":false,"e":"It is a relative measure: interest compared with the peak of the period (100)."},
+   {"s":"A file stored in the cloud is at risk if the account password is stolen.","a":true,"e":"That is why a strong password and two-factor authentication are a must."}]
   </script></div>
 </section>
 
@@ -844,9 +844,9 @@ code{color:var(--accent)}
       var sc=Math.max(jami,LIM);
       for(var k in mb){ w.querySelector('[data-b="'+k+'"]').style.width=(mb[k]/sc*100)+'%'; }
       var gb=(jami/1024).toFixed(1), res=w.querySelector('.m13x-res');
-      if(jami>LIM){ res.style.color='var(--bad)'; res.textContent='⛔ '+gb+' GB — over 15 GB! New survey responses and emails will no longer be saved. Solution: delete unneeded videos or move the photos elsewhere.'; }
-      else if(jami>LIM*0.85){ res.style.color='var(--warn)'; res.textContent='⚠️ '+gb+' GB / 15 GB — you are almost out of space.'; }
-      else { res.style.color='var(--ok)'; res.textContent='✅ '+gb+' GB / 15 GB used. There is still '+((LIM-jami)/1024).toFixed(1)+' GB bo‘sh.'; }
+      if(jami>LIM){ res.style.color='var(--bad)'; res.textContent='⛔ '+gb+' GB: over the 15 GB limit! New survey responses and emails are no longer saved. Fix: delete unneeded videos or move pictures elsewhere.'; }
+      else if(jami>LIM*0.85){ res.style.color='var(--warn)'; res.textContent='⚠️ '+gb+' GB / 15 GB: space is almost full.'; }
+      else { res.style.color='var(--ok)'; res.textContent='✅ '+gb+' GB / 15 GB used. For the research, another '+((LIM-jami)/1024).toFixed(1)+' GB free.'; }
     }
     w.querySelectorAll('input[type=range]').forEach(function(r){ r.addEventListener('input',upd); });
     upd();
@@ -867,7 +867,7 @@ code{color:var(--accent)}
     <div class="card"><h4 style="margin-top:0;color:var(--warn)">🌐 Anyone with the link</h4><p style="margin:0">Wherever the link goes, the file goes too. Suitable for a public announcement or presentation, dangerous for raw data.</p></div>
   </div>
   <div class="w-order" data-title="How to share a file safely with your research supervisor" data-desc="Put the steps in the correct order."><script type="application/json">
-  ["Select the file in Drive and click the “Share” button","Enter the academic supervisor’s email address","Choose the role: “Commenter”","Check that “General access” is set to “Restricted”","Type a short message and click “Send”"]
+  ["Select the file in Drive and click “Share”","Enter the research supervisor’s email address","Choose the role: “Commenter”","Check that “General access” is set to “Restricted”","Write a short message and click “Send”"]
   </script></div>
 
   <h3>Simulator: a collaborative document</h3>
@@ -907,35 +907,35 @@ code{color:var(--accent)}
     function cur(k){ return '<span class="cur" style="background:'+C[k][1]+'">'+C[k][0]+'</span>'; }
     var S0={kirish:'',natija:'',xulosa:'',kom:false,sug:false,del:false,acc:false};
     var steps=[
-      {b:'1. Aziz writes the introduction',k:'A',f:function(s){s.kirish='The aim of the study is to determine how first-year students of Andijan State University spend their free time. 120 students took part in the survey.';},m:'While Aziz is typing, the others see his cursor in blue. “Save” was never pressed — Docs saved it by itself.'},
-      {b:'2. Malika adds the results',k:'M',f:function(s){s.natija='46 percent of respondents spend most of their free time on social media, 22 percent on sports, 18 percent on reading books, and 14 percent on extra work.';},m:'Two people wrote in different sections at the same time — there is no “file conflict”.'},
-      {b:'3. The supervisor leaves a comment',k:'J',f:function(s){s.kom=true;},m:'The academic supervisor has the “commenter” role: they cannot change the text, but they can leave a comment: “46% — how many out of 120? Write the absolute number too.” (Here Javohir read the supervisor’s comment.)'},
-      {b:'4. Javohir makes a correction in suggesting mode',k:'J',f:function(s){s.sug=true;},m:'Javohir did not delete the text — he added to it in “Suggesting mode”. Green is the suggested text.'},
-      {b:'5. Malika accepts the suggestion',k:'M',f:function(s){if(s.sug){s.acc=true;s.sug=false;s.kom=false;}},m:'The suggestion was accepted and the comment was marked “resolved”.'},
-      {b:'6. ⚠ Javohir accidentally deletes the results',k:'J',f:function(s){s.del=true;s.natija='';},m:'Oops! Javohir selected the wrong section and pressed Delete. The results are gone… In the version history, choose a version that contains the results and restore it!'},
-      {b:'7. Aziz writes the conclusion',k:'A',f:function(s){s.xulosa='Xulosa: talabalar bo‘sh vaqtining katta qismi raqamli muhitda o‘tmoqda; bu universitetning onlayn klub va loyihalarni rivojlantirishi uchun imkoniyat.';},m:'The document is ready. Every step has been preserved in the version history.'}
+      {b:'1. Aziz writes the introduction',k:'A',f:function(s){s.kirish='The aim of the research is to find out how first-year students of Andijan State University spend their free time. 120 students took part in the survey.';},m:'While Aziz types, the others see his cursor in blue. Nobody clicked “Save”: Docs saved it by itself.'},
+      {b:'2. Malika adds the results',k:'M',f:function(s){s.natija='46 percent of respondents spend most of their free time on social networks, 22 percent on sport, 18 percent on reading, and 14 percent on a part-time job.';},m:'Two people wrote in different sections at the same time, with no “file conflict” at all.'},
+      {b:'3. The supervisor leaves a comment',k:'J',f:function(s){s.kom=true;},m:'The research supervisor has the “commenter” role: they cannot change the text, but they leave a comment: “46% of 120 people is how many? Give the absolute number too”. (Here Javohir read the supervisor’s comment.)'},
+      {b:'4. Javohir edits in suggestion mode',k:'J',f:function(s){s.sug=true;},m:'Javohir did not delete the text: he added to it in “Suggestion mode”. Green text is the suggested text.'},
+      {b:'5. Malika accepts the suggestion',k:'M',f:function(s){if(s.sug){s.acc=true;s.sug=false;s.kom=false;}},m:'The suggestion was accepted and the comment was marked as “resolved”.'},
+      {b:'6. ⚠ Javohir accidentally deletes the results',k:'J',f:function(s){s.del=true;s.natija='';},m:'Oh no! Javohir selected the wrong section and pressed Delete. The results are gone… Pick a version that has the results in the version history and restore it!'},
+      {b:'7. Aziz writes the conclusion',k:'A',f:function(s){s.xulosa='Conclusion: a large part of students’ free time is spent in the digital environment; this is an opportunity for the university to develop online clubs and projects.';},m:'The document is ready. Every step has been preserved in the version history.'}
     ];
     var hist=[], st=JSON.parse(JSON.stringify(S0)), next=0, sel=-1;
     var doc=w.querySelector('.m13d-doc'), hl=w.querySelector('.m13d-h'), msg=w.querySelector('.m13d-msg'), tik=w.querySelector('.m13d-tik'), btns=w.querySelector('.m13d-btns');
     function render(s,k){
       var nat=s.natija;
-      if(nat && s.acc) nat=nat.replace('46 foizi','46 foizi (55 nafar)');
-      if(nat && s.sug) nat=nat.replace('46 foizi','46 foizi<span class="sug"> (55 nafar)</span>');
-      if(nat && s.kom) nat=nat.replace('46 foizi','<span class="kom" title="Izoh">46 foizi</span>');
-      var h='<h5>1. Kirish</h5><p>'+(s.kirish||'<i style="color:#9AA3B2">…bo‘sh</i>')+(k==='A'&&s.kirish&&!s.xulosa?cur('A'):'')+'</p>';
-      h+='<h5>2. Natijalar</h5><p>'+(nat||'<i style="color:#9AA3B2">…bo‘sh</i>')+(k&&k!=='A'&&!s.xulosa?cur(k):'')+'</p>';
-      if(s.kom) h+='<p style="font-size:.8rem;background:#FEF3C7;border-radius:8px;padding:6px 8px;color:#92400E">💬 <b>Academic supervisor:</b> 46% — how many out of 120? Write the absolute number too.</p>';
-      h+='<h5>3. Xulosa</h5><p>'+(s.xulosa||'<i style="color:#9AA3B2">…bo‘sh</i>')+(s.xulosa&&k==='A'?cur('A'):'')+'</p>';
+      if(nat && s.acc) nat=nat.replace('46 percent','46 percent (55 people)');
+      if(nat && s.sug) nat=nat.replace('46 percent','46 percent<span class="sug"> (55 people)</span>');
+      if(nat && s.kom) nat=nat.replace('46 percent','<span class="kom" title="Izoh">46 percent</span>');
+      var h='<h5>1. Introduction</h5><p>'+(s.kirish||'<i style="color:#9AA3B2">…free</i>')+(k==='A'&&s.kirish&&!s.xulosa?cur('A'):'')+'</p>';
+      h+='<h5>2. Results</h5><p>'+(nat||'<i style="color:#9AA3B2">…free</i>')+(k&&k!=='A'&&!s.xulosa?cur(k):'')+'</p>';
+      if(s.kom) h+='<p style="font-size:.8rem;background:#FEF3C7;border-radius:8px;padding:6px 8px;color:#92400E">💬 <b>Research supervisor:</b> 46% of 120 people is how many? Give the absolute number too.</p>';
+      h+='<h5>3. Conclusion</h5><p>'+(s.xulosa||'<i style="color:#9AA3B2">…free</i>')+(s.xulosa&&k==='A'?cur('A'):'')+'</p>';
       doc.innerHTML=h;
     }
     function drawHist(){
       hl.innerHTML='';
-      hist.forEach(function(v,i){ var li=document.createElement('li'); li.className=(i===sel?'on':''); li.innerHTML='<b style="color:'+C[v.k][1]+'">'+C[v.k][0]+'</b> · 10:'+(10+i*3)+' — '+v.t; li.addEventListener('click',function(){ sel=i; render(v.s,null); tik.disabled=(i===hist.length-1); drawHist(); msg.textContent='Siz '+(i+1)+': view only. Press the button to restore.'; }); hl.appendChild(li); });
+      hist.forEach(function(v,i){ var li=document.createElement('li'); li.className=(i===sel?'on':''); li.innerHTML='<b style="color:'+C[v.k][1]+'">'+C[v.k][0]+'</b> · 10:'+(10+i*3)+' — '+v.t; li.addEventListener('click',function(){ sel=i; render(v.s,null); tik.disabled=(i===hist.length-1); drawHist(); msg.textContent='Siz '+(i+1)+'— the version you are viewing (view only). Click the button to restore it.'; }); hl.appendChild(li); });
     }
     function drawBtns(){
       btns.innerHTML='';
       if(next<steps.length){ var b=document.createElement('button'); b.type='button'; b.className='btn sm primary'; b.textContent=steps[next].b; b.addEventListener('click',run); btns.appendChild(b); }
-      var r=document.createElement('button'); r.type='button'; r.className='btn sm'; r.textContent='↺ Qaytadan'; r.addEventListener('click',function(){ hist=[]; st=JSON.parse(JSON.stringify(S0)); next=0; sel=-1; tik.disabled=true; render(st,null); drawHist(); drawBtns(); msg.textContent='Start with event 1.'; }); btns.appendChild(r);
+      var r=document.createElement('button'); r.type='button'; r.className='btn sm'; r.textContent='↺ Start over'; r.addEventListener('click',function(){ hist=[]; st=JSON.parse(JSON.stringify(S0)); next=0; sel=-1; tik.disabled=true; render(st,null); drawHist(); drawBtns(); msg.textContent='Start with event 1.'; }); btns.appendChild(r);
     }
     function run(){
       var S=steps[next]; S.f(st); hist.push({t:S.b.replace(/^\d+\.\s*/,''),k:S.k,s:JSON.parse(JSON.stringify(st))}); sel=hist.length-1; next++;
@@ -943,9 +943,9 @@ code{color:var(--accent)}
     }
     tik.addEventListener('click',function(){
       if(sel<0) return; var v=hist[sel]; st=JSON.parse(JSON.stringify(v.s)); st.del=false;
-      hist.push({t:'«'+v.t+'» versiyasi tiklandi',k:'A',s:JSON.parse(JSON.stringify(st))}); sel=hist.length-1; tik.disabled=true;
+      hist.push({t:'«'+v.t+'” version has been restored',k:'A',s:JSON.parse(JSON.stringify(st))}); sel=hist.length-1; tik.disabled=true;
       render(st,null); drawHist();
-      msg.innerHTML=st.natija?'✅ <b>The results are back!</b> Thanks to the version history nothing was lost. Note that the restore was also recorded as a new version — the history is never “erased”.':'This version did not contain the results. Try choosing another version (one with the results).';
+      msg.innerHTML=st.natija?'✅ <b>The results are back!</b> Thanks to the version history nothing was lost. Note that restoring was also recorded as a new version: the history is never “erased”.':'This version did not contain the results. Try choosing another version (one that has them).';
     });
     render(st,null); drawBtns();
   })();
@@ -969,7 +969,7 @@ code{color:var(--accent)}
       <g font-family="Nunito, sans-serif" font-size="13" text-anchor="middle">
         <rect x="10" y="50" width="120" height="70" rx="14" fill="#E0E7FF" stroke="#6366F1" stroke-width="2"/><text x="70" y="80" fill="#3730A3" font-weight="700">Google Forms</text><text x="70" y="100" fill="#4B5563" font-size="11">data collection</text>
         <rect x="150" y="50" width="120" height="70" rx="14" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/><text x="210" y="80" fill="#166534" font-weight="700">Google Sheets</text><text x="210" y="100" fill="#4B5563" font-size="11">storage, calculation</text>
-        <rect x="290" y="50" width="120" height="70" rx="14" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/><text x="350" y="80" fill="#854D0E" font-weight="700">Charts</text><text x="350" y="100" fill="#4B5563" font-size="11">vizuallashtirish</text>
+        <rect x="290" y="50" width="120" height="70" rx="14" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/><text x="350" y="80" fill="#854D0E" font-weight="700">Charts</text><text x="350" y="100" fill="#4B5563" font-size="11">visualization</text>
         <rect x="430" y="50" width="120" height="70" rx="14" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text x="490" y="80" fill="#1E40AF" font-weight="700">Google Docs</text><text x="490" y="100" fill="#4B5563" font-size="11">report writing</text>
         <rect x="570" y="50" width="120" height="70" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/><text x="630" y="80" fill="#9F1239" font-weight="700">Google Slides</text><text x="630" y="100" fill="#4B5563" font-size="11">presentation</text>
         <g stroke="#94A3B8" stroke-width="2.5" fill="none"><path d="M130 85h20"/><path d="M270 85h20"/><path d="M410 85h20"/><path d="M550 85h20"/></g>
@@ -1013,10 +1013,10 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-quiz" data-title="Situational questions"><script type="application/json">
-  [{"q":"The academic supervisor needs to give feedback on the questionnaire questions, but must not change the text themselves. Which role do you give?","o":["Sharhlovchi","Editor","Ko‘ruvchi","Egasi"],"a":0,"e":"A commenter leaves comments but cannot edit."},
-   {"q":"A focus group is being held online with participants in Andijan and Namangan. What must be done first?","o":["Obtain the participants’ consent to being recorded","Upload the video to YouTube immediately","Give everyone editor rights","Turn off the camera"],"a":0,"e":"Informed consent before recording is a basic requirement of research ethics."},
-   {"q":"Someone on the team accidentally deleted a section of the report. What is the best action?","o":["Restore the earlier state from the version history","Rewrite the section from memory","Open a new file","Remove the person who deleted it from the group"],"a":0,"e":"Version history exists for exactly such cases."},
-   {"q":"What should “General access” be for a spreadsheet containing respondents’ phone numbers?","o":["Cheklangan","Anyone with the link — viewer","Anyone with the link — editor","Internetda ommaviy"],"a":0,"e":"Personal data should be open only to members who have been given access by name."}]
+  [{"q":"The research supervisor should give feedback on the survey questions but must not change the text. Which role do you give?","o":["Commenter","Editor","Viewer","Owner"],"a":0,"e":"A commenter leaves comments but cannot edit."},
+   {"q":"A focus group is held online with participants in Andijan and Namangan. What must be done first?","o":["Get the participants’ consent to recording","Upload the video to YouTube right away","Give everyone editor rights","Turn the camera off"],"a":0,"e":"Informed consent before recording is a basic requirement of research ethics."},
+   {"q":"Someone on the team accidentally deleted a section of the report. What is the best thing to do?","o":["Restore the earlier state from the version history","Rewrite the section from memory","Open a new file","Remove the person who deleted it from the group"],"a":0,"e":"Version history exists for exactly such cases."},
+   {"q":"What should “General access” be for a spreadsheet with respondents’ phone numbers?","o":["Restricted","Anyone with the link — viewer","Anyone with the link — editor","Public on the Internet"],"a":0,"e":"Personal data must be open only to members who have been given access by name."}]
   </script></div>
 </section>
 
@@ -1048,27 +1048,27 @@ code{color:var(--accent)}
     <div><span class="e">🏛</span><b>my.gov.uz</b>Government services also follow the cloud principle: the document is not with you but in the system, and you access it.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"In Google Docs you must press Ctrl+S every time to save changes.","a":false,"e":"Docs saves automatically."},
-   {"s":"A file deleted in Drive disappears immediately and permanently.","a":false,"e":"It first goes to the Trash and can be restored within 30 days."},
+  [{"s":"In Google Docs you have to press Ctrl+S every time to save changes.","a":false,"e":"Docs saves automatically."},
+   {"s":"A file deleted in Drive disappears immediately and completely.","a":false,"e":"It first goes to the Trash and can be restored within 30 days."},
    {"s":"A user with the commenter role cannot change the text.","a":true,"e":"They can only leave comments and (in Docs) suggestions."},
-   {"s":"The 15 GB of free space is reserved only for Google Drive.","a":false,"e":"It is shared between Gmail, Drive and Photos."},
-   {"s":"Restoring a version deletes the earlier versions from the history.","a":false,"e":"Tiklash ham yangi versiya sifatida yoziladi; tarix saqlanadi."}]
+   {"s":"The 15 GB of free space is reserved for Google Drive only.","a":false,"e":"It is shared between Gmail, Drive and Photos."},
+   {"s":"Restoring a version erases the earlier versions from the history.","a":false,"e":"Restoring is also recorded as a new version; the history is kept."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 13"><script type="application/json">
-  [{"q":"What is the essence of cloud technologies?","o":["Computing resources are provided as a service over the internet on demand","Files are stored only on a flash drive","The computer works without the internet","All programs are installed on the computer"],"a":0,"e":"The user gets a service, not hardware."},
-   {"q":"Which of the following is an example of the SaaS model?","o":["Google Sheets","Renting a virtual server","A platform for developers","Shaxsiy kompyuter"],"a":0,"e":"A ready-made program is used through the browser."},
-   {"q":"Which of the following is NOT among the characteristics of the cloud according to NIST?","o":["Access from only one device","On-demand self-service","Rapid elasticity","Measured service"],"a":0,"e":"On the contrary — access from various devices over a broad network."},
-   {"q":"Among which services is the 15 GB of a free Google account shared?","o":["Gmail, Drive, Photos","Faqat Drive","Docs and Sheets","YouTube and Maps"],"a":0,"e":"Storage shared by the three services."},
-   {"q":"Which service is best suited for finding scholarly articles for a literature review?","o":["Google Scholar","Google Trends","Google Calendar","Google Keep"],"a":0,"e":"Scholar is a search engine for scholarly publications."},
-   {"q":"What does it mean if a Google Trends value is 100?","o":["The highest relative interest in the selected period","Exactly 100 searches","100 ming foydalanuvchi","100% respondent qo‘llab-quvvatladi"],"a":0,"e":"Shkala nisbiy: 0–100."},
-   {"q":"Which role is needed to give a co-author the right to edit the text?","o":["Editor","Ko‘ruvchi","Sharhlovchi","Mehmon"],"a":0,"e":"Only an editor can edit."},
-   {"q":"What is the option of proposing a correction without changing the text called?","o":["Taklif rejimi","Versiyalar tarixi","Offlayn rejim","Ovozli yozish"],"a":0,"e":"Suggesting mode — changes wait for the author’s approval."},
-   {"q":"What is the meaning of the “3-2-1” backup rule?","o":["3 copies, 2 different media, 1 of them in another place","3 passwords, 2 accounts, 1 device","3 days, 2 weeks, 1 month","3 folders, 2 files, 1 link"],"a":0,"e":"So that a single disaster cannot destroy all the copies."},
-   {"q":"What is the correct way to share a file containing respondents’ personal data?","o":["Restricted access, by name, minimum role","Editor for anyone with the link","A link in a public Telegram channel","A screenshot on social media"],"a":0,"e":"Limiting access to only the people who need it is the foundation of data protection."}]
+  [{"q":"What is the essence of cloud technologies?","o":["Computing resources are provided over the internet as a service, on demand","Files are stored only on a flash drive","The computer works without the internet","All programs are installed on the computer"],"a":0,"e":"The user gets a service, not hardware."},
+   {"q":"Which of the following is an example of the SaaS model?","o":["Google Sheets","Renting a virtual server","A platform for developers","Personal computer"],"a":0,"e":"A ready-made program is used through a browser."},
+   {"q":"Which of these is not among the NIST characteristics of the cloud?","o":["Access from only one device","On-demand self-service","Rapid elasticity","Measured service"],"a":0,"e":"Quite the opposite: access from various devices over a broad network."},
+   {"q":"Which services share the 15 GB of a free Google account?","o":["Gmail, Drive, Photos","Drive only","Docs and Sheets","YouTube and Maps"],"a":0,"e":"One shared storage for the three services."},
+   {"q":"Which service is best for finding research articles for a literature review?","o":["Google Scholar","Google Trends","Google Calendar","Google Keep"],"a":0,"e":"Scholar is a search engine for scholarly publications."},
+   {"q":"What does it mean if the Google Trends value is 100?","o":["The highest relative interest in the selected period","Exactly 100 searches","100 thousand users","100% of respondents supported it"],"a":0,"e":"The scale is relative: 0–100."},
+   {"q":"Which role is needed to give a co-author the right to edit the text?","o":["Editor","Viewer","Commenter","Guest"],"a":0,"e":"Only an editor can edit."},
+   {"q":"What is the feature that lets you propose corrections without changing the text called?","o":["Suggesting mode","Version history","Offline mode","Voice typing"],"a":0,"e":"Suggesting mode: the changes wait for the author’s approval."},
+   {"q":"What does the “3-2-1” backup rule say?","o":["3 copies, 2 different media, 1 kept elsewhere","3 passwords, 2 accounts, 1 device","3 days, 2 weeks, 1 month","3 folders, 2 files, 1 link"],"a":0,"e":"So that a single disaster cannot destroy all the copies."},
+   {"q":"What is the right way to share a file with respondents’ personal data?","o":["Restricted access, by name, minimal role","Anyone with the link as editor","A link in a public Telegram channel","A screenshot on a social network"],"a":0,"e":"Limiting access to only those who need it is the basis of data protection."}]
   </script></div>
 </section>
 
@@ -1097,7 +1097,7 @@ code{color:var(--accent)}
     <li>Add a screenshot of the version history and a screenshot of the sharing window to the report.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment: research topic"><script type="application/json">
-  ["Forms of students’ free-time activities","Young people’s attitudes toward online education","Mahalla activity and youth participation","Students’ part-time employment","Family budget and online shopping","Time spent on social media and academic performance","The social environment in student dormitories","Reading culture: paper and electronic books","Factors influencing young people’s career choice","Use of public transport and level of satisfaction","Students’ attitudes toward a healthy lifestyle","Davlat interaktiv xizmatlaridan (my.gov.uz) foydalanish tajribasi"]
+  ["Ways students spend their free time","Attitudes of young people towards online education","Mahalla activity and youth participation","Students’ part-time employment","Family budget and online shopping","Time spent on social networks and academic performance","The social environment in student dormitories","Reading culture: paper and e-books","Factors influencing young people’s career choice","Public transport use and level of satisfaction","Students’ attitudes to a healthy lifestyle","Experience of using interactive government services (my.gov.uz)"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1319,7 +1319,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1442,7 +1442,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

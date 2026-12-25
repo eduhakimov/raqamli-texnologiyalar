@@ -660,13 +660,13 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
    {"t":"Page Setup","d":"Paper size, orientation and margins. On the Layout tab."},
-   {"t":"Margin","d":"The empty space between the edge of the page and the text. The left margin is wide — for binding."},
-   {"t":"Paragraph indent","d":"The inward shift of the first line of a paragraph (1.25 cm). It is set with the paragraph settings, not with Tab or spaces."},
-   {"t":"Line spacing","d":"The distance between lines: 1.0 — tight, 1.5 — typical for academic work."},
-   {"t":"Caption","d":"The automatically numbered name of a table or image: “Table 1. …” (above), “Figure 1. …” (below)."},
-   {"t":"Wrap Text","d":"The position of an image relative to the text. In a scholarly document it is usually “In Line with Text” — the image is in its own paragraph."},
-   {"t":"Section break","d":"Separating one part of a document with different parameters (landscape page, different header and footer)."},
-   {"t":"Inspect Document","d":"A tool that finds and removes hidden metadata, comments and personal information (File → Info)."}
+   {"t":"Margin","d":"The blank space between the page edge and the text. A wide left margin is for binding."},
+   {"t":"Paragraph indent (Indent)","d":"The inward shift of a paragraph’s first line (1.25 cm). It is set in the paragraph settings, not with Tab or spaces."},
+   {"t":"Line spacing","d":"The distance between lines: 1.0 is dense, 1.5 is usual for academic work."},
+   {"t":"Caption","d":"The automatically numbered caption of a table or figure: “Table 1. …” (above), “Figure 1. …” (below)."},
+   {"t":"Text wrapping (Wrap Text)","d":"The position of a picture relative to the text. In academic documents it is usually “In Line with Text”, with the picture in its own paragraph."},
+   {"t":"Section break","d":"Separating part of a document with different settings (a landscape page, a different header or footer)."},
+   {"t":"Inspect Document","d":"A tool that finds and removes hidden metadata, comments and personal data (File → Info)."}
   ]
   </script></div>
 </section>
@@ -683,10 +683,10 @@ code{color:var(--accent)}
     <tr><td>Each chapter starts on a new page</td><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd>, or “Page break before” in the “Heading 1” style</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"Setting a paragraph indent with the Tab key is also a correct method.","a":false,"e":"The indent is set with the paragraph settings — then it is the same in all paragraphs and automatic."},
-   {"s":"If you change the “Normal” style, all the text that depends on it is updated.","a":true,"e":"The main text is in this style — set the requirements here once."},
-   {"s":"The image caption is written above the image.","a":false,"e":"The image caption goes below; the table caption goes above."},
-   {"s":"The title page does not show a page number, but it is counted.","a":true,"e":"Titul — 1-sahifa; raqam yashiriladi, keyingi sahifa 2 bo‘ladi."}]
+  [{"s":"Indenting a paragraph with the Tab key is also a correct method.","a":false,"e":"The indent is set in the paragraph settings, so it is automatic and the same in every paragraph."},
+   {"s":"If you change the “Normal” style, all the text linked to it updates.","a":true,"e":"The main text uses this style: set the requirements here once."},
+   {"s":"A figure caption is written above the figure.","a":false,"e":"A figure caption goes below, a table caption above."},
+   {"s":"The page number is not shown on the title page, but the page is counted.","a":true,"e":"The title page is page 1; the number is hidden and the next page is 2."}]
   </script></div>
 </section>
 
@@ -700,7 +700,7 @@ code{color:var(--accent)}
 
   <h3>Order of work</h3>
   <div class="w-order" data-title="Restore the order of work" data-desc="In what order is a professional document prepared? Put the steps in the correct order."><script type="application/json">
-  ["Create a new document and immediately save it with a proper name","Set the page parameters (margins, size)","Adjust the “Normal” and heading styles to the requirements","Create the title page and the document skeleton (headings)","Fill in the text, tables and images","Insert the table of contents, captions and page numbers","Technical inspection: ¶, navigation, F9, spelling, document inspection","Export to PDF"]
+  ["Create a new document and save it at once under a proper name","Set up the page settings (margins, size)","Adjust the “Normal” and heading styles to the requirements","Create the title page and the document skeleton (headings)","Fill in the text, tables and figures","Add the table of contents, headers/footers and page numbers","Technical check: ¶, navigation, F9, spelling, document inspection","Export as PDF"]
   </script></div>
 
   <h3>Task 1. Set up the page and the basic style</h3>
@@ -757,8 +757,8 @@ code{color:var(--accent)}
       var s=+g('S'); tx.style.fontSize=(s*0.62)+'px'; tx.style.lineHeight=(1.15*parseFloat(g('I')))+'';
       tx.querySelectorAll('p').forEach(function(p){ p.style.textIndent=(parseFloat(g('N'))*10)+'px'; p.style.textAlign=g('A'); }); }
     w.querySelectorAll('[data-k]').forEach(function(e){ e.addEventListener('input',draw); e.addEventListener('change',draw); });
-    var T=[['Left margin 3 cm',function(){return Math.abs(n('L')-3)<0.01;}],['Right margin 1.5 cm',function(){return Math.abs(n('R')-1.5)<0.01;}],['Top margin 2 cm',function(){return Math.abs(n('T')-2)<0.01;}],['Bottom margin 2 cm',function(){return Math.abs(n('B')-2)<0.01;}],['Kitob yo‘nalishi',function(){return g('O')==='p';}],['Times New Roman',function(){return g('F')==='Times New Roman';}],['14 pt',function(){return g('S')==='14';}],['Interval 1,5',function(){return g('I')==='1.5';}],['Chekinish 1,25 sm',function(){return g('N')==='1.25';}],['Justified alignment',function(){return g('A')==='justify';}]];
-    w.querySelector('.a04-chk').addEventListener('click',function(){ var ul=w.querySelector('.a04-res'), ok=0; ul.innerHTML=''; T.forEach(function(t){ var r=t[1](); if(r) ok++; var li=document.createElement('li'); li.textContent=(r?'✅ ':'❌ ')+t[0]; ul.appendChild(li); }); var li=document.createElement('li'); li.style.fontWeight='800'; li.style.marginTop='6px'; li.textContent=ok+' / '+T.length+(ok===T.length?' — the foundation of the document is ready! Now do the same in Word 🏆':' — adjust a little more'); ul.appendChild(li); });
+    var T=[['Left margin 3 cm',function(){return Math.abs(n('L')-3)<0.01;}],['Right margin 1.5 cm',function(){return Math.abs(n('R')-1.5)<0.01;}],['Top margin 2 cm',function(){return Math.abs(n('T')-2)<0.01;}],['Bottom margin 2 cm',function(){return Math.abs(n('B')-2)<0.01;}],['Portrait orientation',function(){return g('O')==='p';}],['Times New Roman',function(){return g('F')==='Times New Roman';}],['14 pt',function(){return g('S')==='14';}],['Interval 1,5',function(){return g('I')==='1.5';}],['Indent 1.25 cm',function(){return g('N')==='1.25';}],['Justified',function(){return g('A')==='justify';}]];
+    w.querySelector('.a04-chk').addEventListener('click',function(){ var ul=w.querySelector('.a04-res'), ok=0; ul.innerHTML=''; T.forEach(function(t){ var r=t[1](); if(r) ok++; var li=document.createElement('li'); li.textContent=(r?'✅ ':'❌ ')+t[0]; ul.appendChild(li); }); var li=document.createElement('li'); li.style.fontWeight='800'; li.style.marginTop='6px'; li.textContent=ok+' / '+T.length+(ok===T.length?' — the document’s foundation is ready! Now do the same in Word 🏆':' — adjust a little more'); ul.appendChild(li); });
     w.querySelector('.a04-rs').addEventListener('click',function(){ var d={L:'2.54',R:'2.54',T:'2.54',B:'2.54',O:'p',F:'Calibri',S:'11',I:'1.08',N:'0',A:'left'}; for(var k in d) w.querySelector('[data-k="'+k+'"]').value=d[k]; w.querySelector('.a04-res').innerHTML=''; draw(); });
     draw();
   })();
@@ -811,19 +811,19 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a04-titul'); if(!w) return;
-    var Z=[['z1','Yuqori, markazda'],['z5','Yuqori, chapda'],['z2','O‘rtada, markazda'],['z3','Below the middle, right'],['z4','At the very bottom, centered']];
-    var E=[['MINISTRY OF HIGHER EDUCATION, SCIENCE AND INNOVATION OF THE REPUBLIC OF UZBEKISTAN<br>ANDIJAN STATE UNIVERSITY','Ministry and university name','z1'],
+    var Z=[['z1','Top, centered'],['z5','Top, left'],['z2','In the middle, centred'],['z3','Below the middle, on the right'],['z4','At the very bottom, centred']];
+    var E=[['MINISTRY OF HIGHER EDUCATION, SCIENCE AND INNOVATION OF THE REPUBLIC OF UZBEKISTAN<br>ANDIJAN STATE UNIVERSITY','Name of the ministry and university','z1'],
       ['Faculty of Social Sciences<br>Department of Sociology','Faculty and department','z1'],
-      ['<b>TADQIQOT HISOBOTI</b>','Hujjat turi','z2'],
+      ['<b>RESEARCH REPORT</b>','Document type','z2'],
       ['“Students’ use of the digital library”','Mavzu','z2'],
-      ['Completed by: first-year student A. Karimov<br>Academic supervisor: Assoc. Prof. B. Sobirov','Completed by / Academic supervisor','z3'],
-      ['Andijon — 2026','City and year','z4']];
+      ['Completed by: first-year student A. Karimov<br>Supervisor: Assoc. Prof. B. Sobirov','Completed by / Supervisor','z3'],
+      ['Andijan — 2026','City and year','z4']];
     var L=w.querySelector('.a04-list'), init=['z5','z1','z1','z4','z2','z3'];
     E.forEach(function(e,i){ var r=document.createElement('div'); r.className='a04-row'; r.innerHTML='<span>'+e[1]+'</span>'; var s=document.createElement('select'); s.setAttribute('aria-label',e[1]); Z.forEach(function(z){ var o=document.createElement('option'); o.value=z[0]; o.textContent=z[1]; s.appendChild(o); }); s.value=init[i]; s.addEventListener('change',draw); r.appendChild(s); L.appendChild(r); });
-    var nr=document.createElement('div'); nr.className='a04-row'; nr.innerHTML='<span>Sahifa raqami (1)</span>'; var ns=document.createElement('select'); ns.setAttribute('aria-label','Sahifa raqami'); ns.innerHTML='<option value="1">Ko‘rsatilsin</option><option value="0">Ko‘rsatilmasin</option>'; ns.addEventListener('change',draw); nr.appendChild(ns); L.appendChild(nr);
+    var nr=document.createElement('div'); nr.className='a04-row'; nr.innerHTML='<span>Page number (1)</span>'; var ns=document.createElement('select'); ns.setAttribute('aria-label','Page number'); ns.innerHTML='<option value="1">Show</option><option value="0">Do not show</option>'; ns.addEventListener('change',draw); nr.appendChild(ns); L.appendChild(nr);
     function draw(){ Z.forEach(function(z){ w.querySelector('.'+z[0]).innerHTML=''; }); w.querySelectorAll('.a04-list select').forEach(function(s,i){ if(i<E.length){ var d=document.createElement('div'); d.innerHTML=E[i][0]; w.querySelector('.'+s.value).appendChild(d); } }); w.querySelector('.a04-num').textContent=ns.value==='1'?'1':''; }
     w.querySelector('.a04-tc').addEventListener('click',function(){ var ok=0; var rows=w.querySelectorAll('.a04-row'); E.forEach(function(e,i){ var r=rows[i], good=r.querySelector('select').value===e[2]; r.className='a04-row '+(good?'ok':'no'); if(good) ok++; }); var gn=ns.value==='0'; nr.className='a04-row '+(gn?'ok':'no'); if(gn) ok++;
-      w.querySelector('.a04-out').innerHTML='<b>'+ok+' / 7</b> to‘g‘ri. '+(ok===7?'🏆 The title page matches the sample!':'Qizil ramkadagilarni qayta ko‘ring: OTM va kafedra — yuqorida markazda; hujjat turi va mavzu — o‘rtada; muallif va rahbar — o‘ngda; shahar va yil — pastda; titulda raqam ko‘rsatilmaydi.'); });
+      w.querySelector('.a04-out').innerHTML='<b>'+ok+' / 7</b> correct. '+(ok===7?'🏆 The title page matches the model!':'Check the items in red frames: university and department at the top, centred; document type and topic in the middle; author and supervisor on the right; city and year at the bottom; no number on the title page.'); });
     draw();
   })();
   </script>
@@ -846,10 +846,10 @@ code{color:var(--accent)}
   </ol>
 
   <div class="w-trials" data-title="Predict, then check in Word"><script type="application/json">
-  [{"t":"Tab in a numbered list","task":"<p>On the line after the questionnaire’s question “5. How often…” press Enter — “6.” appears. Now press <kbd>Tab</kbd>.</p>","predict":{"q":"Nima bo‘ladi?","o":["The line moves 1.25 cm, “6.” stays","Qator pastki darajaga tushadi (a) yoki 5.1)","A new page opens","Ro‘yxat o‘chadi"],"a":1},"result":"The line drops to the list’s <b>next level</b>.","why":"Inside a list Tab lowers the level and <kbd>Shift</kbd>+<kbd>Tab</kbd> raises it. This is a convenient way to place answer options.","more":"Ro‘yxat formatini «Ko‘p darajali ro‘yxat» tugmasidan tanlang: 1. → a) yoki 1. → 1.1."},
-   {"t":"Enter on an empty numbered line","task":"<p>At the end of a numbered list, on the empty “7.” line, press Enter once more.</p>","predict":{"q":"Natija?","o":["«8.» paydo bo‘ladi","The list ends and an ordinary paragraph begins","Hujjat yopiladi","All numbers disappear"],"a":1},"result":"Ro‘yxat tugaydi.","why":"Enter on an empty list item is the “exit the list” command.","more":"If you want the numbering to continue in the next block of questions — right-click → “Continue Numbering”."},
-   {"t":"Tab in the last cell of a table","task":"<p>Standing in the bottom-right cell of a matrix table, press <kbd>Tab</kbd>.</p>","predict":{"q":"Nima bo‘ladi?","o":["The cursor leaves the table","A new row is added to the table","Jadval o‘chadi","Hech narsa"],"a":1},"result":"A new row is added.","why":"In Word, Tab moves through a table, and in the last cell it creates a new row — convenient for adding a new statement."},
-   {"t":"Shift+Enter and Enter","task":"<p>On the title page, after the line “Completed by: … student A. Karimov”, press <kbd>Shift</kbd>+<kbd>Enter</kbd> and switch on the ¶ mode.</p>","predict":{"q":"Which symbol appears after the line?","o":["¶ — yangi abzats","↵ — a line break, the paragraph stays the same","→ — tabulyatsiya","· — bo‘sh joy"],"a":1},"result":"<b>↵</b> — qator uzilishi.","why":"Shift+Enter starts a new line, but the paragraph (and its indent and spacing) continues. It is convenient for lines inside a single block."}]
+  [{"t":"Tab in a numbered list","task":"<p>Press Enter on the line after the questionnaire item “5. How often…”: “6.” appears. Now press <kbd>Tab</kbd>.</p>","predict":{"q":"What happens?","o":["The line shifts 1.25 cm, “6.” stays","The line drops to a lower level (a) or 5.1)","A new page opens","The list is deleted"],"a":1},"result":"The line drops to the <b>next level</b> of the list.","why":"Inside a list, Tab lowers the level and <kbd>Shift</kbd>+<kbd>Tab</kbd> raises it. It is a handy way to arrange answer options.","more":"Choose the list format with the “Multilevel List” button: 1. → a) or 1. → 1.1."},
+   {"t":"Enter on an empty numbered line","task":"<p>At the end of a numbered list, press Enter once more on the empty “7.” line.</p>","predict":{"q":"Result?","o":["“8.” appears","The list ends and an ordinary paragraph begins","The document closes","All the numbers are deleted"],"a":1},"result":"The list ends.","why":"Enter on an empty list item is the command to “leave the list”.","more":"To continue numbering in the next block of questions: right-click → “Continue numbering”."},
+   {"t":"Tab in the last cell of a table","task":"<p>Stand in the bottom right cell of the matrix table and press <kbd>Tab</kbd>.</p>","predict":{"q":"What happens?","o":["The cursor leaves the table","A new row is added to the table","The table is deleted","Nothing"],"a":1},"result":"A new row is added.","why":"In Word, Tab moves through a table and in the last cell creates a new row, which is handy for adding a new entry."},
+   {"t":"Shift+Enter and Enter","task":"<p>On the title page, after the line “Completed by: … student A. Karimov”, press <kbd>Shift</kbd>+<kbd>Enter</kbd> and turn on ¶ mode.</p>","predict":{"q":"Which symbol appears after the line?","o":["¶: a new paragraph","↵: a line break, same paragraph","→ — tab character","·: a space"],"a":1},"result":"<b>↵</b> — line break.","why":"Shift+Enter starts a new line, but the paragraph (with its indent and spacing) continues. Handy for lines within one block."}]
   </script></div>
 </section>
 
@@ -859,7 +859,7 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">Table 4.2. Rules for formatting elements</div>
   <table><thead><tr><th>Element</th><th>Rule</th><th>Word tool</th></tr></thead><tbody>
     <tr><td>Body text</td><td>The “Normal” style; terms in italics; the English term in brackets at first mention</td><td>Styles, <kbd>Ctrl</kbd>+<kbd>I</kbd></td></tr>
-    <tr><td>Table</td><td>Title above (“Table 1. …”), bold header row, numbers aligned right, unit in the header, 12 pt, source below</td><td>Caption, Table Properties</td></tr>
+    <tr><td>Schedule</td><td>Title above (“Table 1. …”), bold header row, numbers aligned right, unit in the header, 12 pt, source below</td><td>Caption, Table Properties</td></tr>
     <tr><td>Image, chart</td><td>Centred in a separate paragraph (“In Line with Text”), title below (“Figure 1. …”), sharp quality, source if needed</td><td>Wrap Text, Caption</td></tr>
     <tr><td>Formulas, statistical symbols</td><td>Use the equation editor; the symbols n, %, M (mean) are used consistently</td><td>Insert → Equation (<kbd>Alt</kbd>+<kbd>=</kbd>)</td></tr>
     <tr><td>Quotations and sources</td><td>Every quotation with a reference to its source; the list in a single style (APA or GOST)</td><td>References → Insert Citation</td></tr>
@@ -900,18 +900,18 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a04-jadval'); if(!w) return;
     function g(k){ return w.querySelector('[data-k="'+k+'"]').value; }
-    var R=[['Har kuni',41,'13,1'],['Haftada 1–3 marta',98,'31,4'],['Less than once a week',173,'55,5']];
+    var R=[['Every day',41,'13,1'],['1–3 times a week',98,'31,4'],['Less than once a week',173,'55,5']];
     function draw(){ var hb=g('hb')==='1', al=g('al'), u=g('un'), fs=g('fs')==='12'?13:15.5;
-      var cap=g('cp')==='n'?'':'<div class="a04-cap" style="font-size:'+fs+'px;text-align:'+(g('cf')==='b'?'left':'center')+'">'+(g('cf')==='b'?'<b>Table 1.</b> Frequency of students’ use of the digital library':'Table: use')+'</div>';
-      var th='<tr><th style="'+(hb?'font-weight:700;':'')+'text-align:left">Foydalanish chastotasi</th><th style="'+(hb?'font-weight:700':'')+'">Soni</th><th style="'+(hb?'font-weight:700':'')+'">'+(u==='h'?'Ulushi, %':'Ulushi')+'</th></tr>';
+      var cap=g('cp')==='n'?'':'<div class="a04-cap" style="font-size:'+fs+'px;text-align:'+(g('cf')==='b'?'left':'center')+'">'+(g('cf')==='b'?'<b>Table 1.</b> How often students use the digital library':'Table: use')+'</div>';
+      var th='<tr><th style="'+(hb?'font-weight:700;':'')+'text-align:left">Frequency of use</th><th style="'+(hb?'font-weight:700':'')+'">Soni</th><th style="'+(hb?'font-weight:700':'')+'">'+(u==='h'?'Share, %':'Share')+'</th></tr>';
       var rows=R.map(function(r){ return '<tr><td>'+r[0]+'</td><td style="text-align:'+al+'">'+r[1]+'</td><td style="text-align:'+al+'">'+r[2]+(u==='c'?' %':'')+'</td></tr>'; }).join('');
       if(g('tt')==='1') rows+='<tr><td><b>Jami</b></td><td style="text-align:'+al+'"><b>312</b></td><td style="text-align:'+al+'"><b>100,0'+(u==='c'?' %':'')+'</b></td></tr>';
       var t='<table style="font-size:'+fs+'px">'+th+rows+'</table>';
       var src=g('sr')==='1'?'<div class="a04-src">Manba: muallif tadqiqoti, 2026-yil noyabr, n = 312.</div>':'';
       w.querySelector('.a04-pv').innerHTML=(g('cp')==='t'?cap:'')+t+(g('cp')==='b'?cap:'')+src; }
     w.querySelectorAll('[data-k]').forEach(function(e){ e.addEventListener('change',draw); });
-    var T=[['Caption above the table',function(){return g('cp')==='t';}],['The caption is numbered and meaningful (“Table 1. …”)',function(){return g('cf')==='b'&&g('cp')!=='n';}],['The header row is bold',function(){return g('hb')==='1';}],['Numbers are right-aligned',function(){return g('al')==='right';}],['Birlik sarlavhada',function(){return g('un')==='h';}],['The table font is 12 pt',function(){return g('fs')==='12';}],['There is a “Total” row',function(){return g('tt')==='1';}],['The source and n are shown',function(){return g('sr')==='1';}]];
-    w.querySelector('.a04-jc').addEventListener('click',function(){ var ul=w.querySelector('.a04-jr'), ok=0; ul.innerHTML=''; T.forEach(function(t){ var r=t[1](); if(r) ok++; var li=document.createElement('li'); li.textContent=(r?'✅ ':'❌ ')+t[0]; ul.appendChild(li); }); var li=document.createElement('li'); li.style.fontWeight='800'; li.textContent=ok+' / 8'+(ok===8?' — namunaviy jadval! 🏆':''); ul.appendChild(li); });
+    var T=[['Caption above the table',function(){return g('cp')==='t';}],['Caption numbered and meaningful (“Table 1. …”)',function(){return g('cf')==='b'&&g('cp')!=='n';}],['Header row in bold',function(){return g('hb')==='1';}],['Numbers aligned right',function(){return g('al')==='right';}],['Units in the header',function(){return g('un')==='h';}],['Table font 12 pt',function(){return g('fs')==='12';}],['There is a “Total” row',function(){return g('tt')==='1';}],['Source and n stated',function(){return g('sr')==='1';}]];
+    w.querySelector('.a04-jc').addEventListener('click',function(){ var ul=w.querySelector('.a04-jr'), ok=0; ul.innerHTML=''; T.forEach(function(t){ var r=t[1](); if(r) ok++; var li=document.createElement('li'); li.textContent=(r?'✅ ':'❌ ')+t[0]; ul.appendChild(li); }); var li=document.createElement('li'); li.style.fontWeight='800'; li.textContent=ok+' / 8'+(ok===8?' — a model table! 🏆':''); ul.appendChild(li); });
     draw();
   })();
   </script>
@@ -955,7 +955,7 @@ code{color:var(--accent)}
 
   <h3>Task 4. The problem and its tool</h3>
   <div class="w-match" data-title="Problem → solution"><script type="application/json">
-  [["Old page numbers in the table of contents","F9 — maydonlarni yangilash"],["“2. Results” is missing from the Navigation pane","Apply the “Heading 1” style to the heading"],["Paragraphs are shifted with Tab","Paragraph → First-line indent 1.25 cm"],["Another person’s name in the file properties","Inspect Document"],["A wide table does not fit on the page","A section break + landscape orientation"],["The supervisor’s edits are still shown in color in the text","Accept the changes"]]
+  [["Old page numbers in the table of contents","F9 — update fields"],["“2. Results” is missing from the Navigation pane","Apply the “Heading 1” style to the heading"],["Paragraphs indented with Tab","Paragraph → First line indent 1.25 cm"],["Another person’s name in the file properties","Inspect Document"],["A wide table does not fit the page","A section break + landscape orientation"],["The supervisor’s edits are still shown in colour in the text","Accept the changes"]]
   </script></div>
 
   <h3>Checklist before submission</h3>
@@ -975,15 +975,15 @@ code{color:var(--accent)}
   <p class="lead-p">You have done tasks 1–4 above (page, title page, table, problem–solution). Below are four more, from easy to hard. All are checked automatically.</p>
 
   <div class="w-quiz" data-title="5. Find the menu path"><script type="application/json">
-  [{"q":"Inserting a table caption with an automatic number:","o":["References → Insert Caption","Insert → Table → Caption","Maket → Nom","Home → Styles → Table"],"a":0,"e":"Captions are on the References tab."},
-   {"q":"Setting margins to 3 / 1.5 / 2 / 2 cm:","o":["Layout → Margins → Custom Margins","Design → Page Borders","Ko‘rinish → Chizg‘ich","Home → Paragraph"],"a":0,"e":"Page parameters are on the Layout tab."},
-   {"q":"Viewing and accepting the supervisor’s edits:","o":["Review → Changes → Accept","Fayl → Ma’lumotlar","Havolalar → Izoh","View → Read Mode"],"a":0,"e":"The Review tab — changes and comments."},
-   {"q":"Removing hidden metadata from the document:","o":["File → Info → Check for Issues → Inspect Document","Taqriz → Imlo","Home → Clear Formatting","Maket → Uzilishlar"],"a":0,"e":"Inspect Document."},
-   {"q":"Saving the document as a PDF:","o":["File → Save As → PDF","Insert → Object → PDF","Taqriz → Himoyalash","Dizayn → Eksport"],"a":0,"e":"In the “Save As” window the file type is PDF."}]
+  [{"q":"Adding a table caption with automatic numbering:","o":["References → Insert Caption","Insert → Table → Caption","Layout → Caption","Home → Styles → Table"],"a":0,"e":"Captions are on the References tab."},
+   {"q":"Setting margins to 3 / 1.5 / 2 / 2 cm:","o":["Layout → Margins → Custom Margins","Design → Page Borders","View → Ruler","Home → Paragraph"],"a":0,"e":"Page settings are on the Layout tab."},
+   {"q":"Reviewing and accepting the supervisor’s edits:","o":["Review → Changes → Accept","File → Info","References → Footnote","View → Read Mode"],"a":0,"e":"The Review tab: changes and comments."},
+   {"q":"Removing hidden metadata from a document:","o":["File → Info → Check for Issues → Inspect Document","Review → Spelling","Home → Clear Formatting","Layout → Breaks"],"a":0,"e":"Inspect Document."},
+   {"q":"Saving a document as PDF:","o":["File → Save As → PDF","Insert → Object → PDF","Review → Protect","Design → Export"],"a":0,"e":"In the “Save As” window, file type PDF."}]
   </script></div>
 
   <div class="w-order" data-title="6. Steps for creating an automatic table of contents" data-desc="Put them in the correct order."><script type="application/json">
-  ["Apply the “Heading 1” style to all chapter titles and “Heading 2” to the sections","Check the structure in the Navigation pane","Place the cursor on the blank page after the title page","References → Table of Contents → choose an Automatic Table","After the text changes, press F9 on the table of contents → “Update entire table”"]
+  ["Apply “Heading 1” to all chapter titles and “Heading 2” to section titles","Check the structure in the Navigation pane","Put the cursor on the blank page after the title page","References → Table of Contents → choose an automatic one","After the text changes, press F9 on the table of contents → “Update entire table”"]
   </script></div>
 
   <h3>7. Calculate</h3>
@@ -1004,19 +1004,19 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a04-hisob'); if(!w) return;
-    var izoh={'165':'210 − 30 − 15 = 165 mm.','257':'297 − 20 − 20 = 257 mm.','13':'All the questions after question 5 shift by one: 12 → 13. With automatic numbering this happens by itself.','3':'The title page counts (1), the table of contents is 2, the Introduction is 3.','4':'Hamma jadvallar bittaga suriladi; taglavha va o‘zaro havolalar F9 dan keyin o‘zi yangilanadi.'};
+    var izoh={'165':'210 − 30 − 15 = 165 mm.','257':'297 − 20 − 20 = 257 mm.','13':'All questions after number 5 shift by one: 12 → 13. With automatic numbering this happens by itself.','3':'The title page is counted (1), the contents page is 2, the Introduction 3.','4':'All tables shift by one; captions and cross-references update themselves after F9.'};
     w.querySelectorAll('.a04-q').forEach(function(q){ var inp=q.querySelector('input'), fb=q.querySelector('.fb');
-      function chk(){ var v=parseFloat(inp.value.replace(',','.')), ok=v===+q.dataset.a; q.className='a04-q '+(ok?'ok':'no'); fb.innerHTML=ok?'✅ To‘g‘ri. '+izoh[q.dataset.a]:'❌ Think again.'; }
+      function chk(){ var v=parseFloat(inp.value.replace(',','.')), ok=v===+q.dataset.a; q.className='a04-q '+(ok?'ok':'no'); fb.innerHTML=ok?'✅ Correct. '+izoh[q.dataset.a]:'❌ Think again.'; }
       q.querySelector('button').addEventListener('click',chk); inp.addEventListener('keydown',function(e){ if(e.key==='Enter') chk(); }); });
   })();
   </script>
 
   <div class="w-tf" data-title="8. How Word behaves"><script type="application/json">
-  [{"s":"In a numbered list, Shift+Tab raises an item to a higher level.","a":true,"e":"Tab — down, Shift+Tab — up."},
-   {"s":"If an image is set to “In Line with Text”, it can be centered with the paragraph alignment buttons.","a":true,"e":"Such an image behaves like a big character."},
-   {"s":"The table of contents updates automatically at once as the text changes.","a":false,"e":"F9 or “Update Table” is needed."},
-   {"s":"To make only one page landscape, a page break (Ctrl+Enter) is enough.","a":false,"e":"Orientation is a section parameter — section breaks are needed."},
-   {"s":"When exporting to PDF, bookmarks can be created from headings.","a":true,"e":"Save As → PDF → Options."}]
+  [{"s":"In a numbered list, Shift+Tab raises an item to a higher level.","a":true,"e":"Tab goes down, Shift+Tab goes up."},
+   {"s":"If a picture is “In Line with Text”, it can be centred with the paragraph alignment buttons.","a":true,"e":"Such a picture behaves like a large letter."},
+   {"s":"The table of contents updates automatically the moment the text changes.","a":false,"e":"F9 or “Update Table” is needed."},
+   {"s":"To make just one page landscape, a page break (Ctrl+Enter) is enough.","a":false,"e":"Orientation is a section setting: section breaks are needed."},
+   {"s":"Bookmarks based on headings can be created when exporting to PDF.","a":true,"e":"Save As → PDF → Options."}]
   </script></div>
 </section>
 
@@ -1051,11 +1051,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What is the right way to set a paragraph indent?","o":["In the paragraph settings: “First line: 1.25 cm”","With the Tab key","With five spaces","Shriftni kattalashtirib"],"a":0,"e":"The setting works the same in all paragraphs."},
-   {"q":"Where is the “Completed by / Academic supervisor” block usually placed on a title page?","o":["Below the middle, on the right","Yuqorida markazda","At the very bottom, centered","In the top-left corner"],"a":0,"e":"University name — at the top, topic — in the middle, author — on the right, city and year — at the bottom."},
-   {"q":"Jadval ostidagi «Manba: muallif tadqiqoti, 2026, n = 312» nima uchun kerak?","o":["So the reader knows where the data came from and from how many respondents","To make the table look nice","Because Word requires it","To fill the page"],"a":0,"e":"The source and the sample size are a sign of credibility."},
-   {"q":"Which layout keeps an image from “flying off” to another place when text is added?","o":["In Line with Text","Matn oldida","Matn ortida","Kvadrat bo‘ylab"],"a":0,"e":"The image is tied to the paragraph and moves along with the text."},
-   {"q":"How do you update all fields before submission?","o":["Ctrl+A, keyin F9","Ctrl+S","F7","Ctrl+Enter"],"a":0,"e":"The table of contents, captions and references are updated at once."}]
+  [{"q":"What is the right way to indent a paragraph?","o":["“First line: 1.25 cm” in the paragraph settings","With the Tab key","With five spaces","By enlarging the font"],"a":0,"e":"The setting works the same in every paragraph."},
+   {"q":"Where is the “Completed by / Supervisor” block usually placed on a title page?","o":["Below the middle, on the right","Top center","At the very bottom, centred","In the top left corner"],"a":0,"e":"University name at the top, topic in the middle, author on the right, city and year at the bottom."},
+   {"q":"Why is “Source: author’s research, 2026, n = 312” needed under a table?","o":["So that the reader knows where the data come from and from how many respondents","To make the table look nice","Because Word requires it","To fill up the page"],"a":0,"e":"Source and sample size are signs of reliability."},
+   {"q":"Which layout stops a picture from “flying off” elsewhere when text is added?","o":["In Line with Text","In front of text","Behind text","Square"],"a":0,"e":"The picture is tied to a paragraph and moves with the text."},
+   {"q":"How do you update all fields before submitting?","o":["Ctrl+A, then F9","Ctrl+S","F7","Ctrl+Enter"],"a":0,"e":"The table of contents, captions and references update all at once."}]
   </script></div>
 </section>
 
@@ -1077,7 +1077,7 @@ code{color:var(--accent)}
   <h2>Independent work</h2>
   <p>Independent study topic from the course syllabus: <b>“Scientific information, academic integrity and digital media literacy”</b> (12 hours). According to your variant, prepare a scholarly-practical document in Word: all sources inserted via References → Insert Citation, with an automatic bibliography; respondents' words anonymised; other people's text only as quotations.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["“Students’ activity on social networks” — a questionnaire (15 questions, 1 matrix) and a title page.","“Leisure time of mahalla youth” — a research program (a full skeleton, a work-plan table).","“Use of the digital library” — a 3-page sample report (2 tables, 1 chart).","“Students’ part-time work” — a questionnaire and a codebook (in a Word table).","“Academic integrity: students’ opinions” — an interview guide and an informed consent form.","“Online learning platforms” — a report with a wide table on a landscape page.","“Dormitory conditions” — a questionnaire: a form to fill in electronically (check-box content controls).","“The culture of reading” — a scholarly article: 5 sources, an APA bibliography, footnotes.","“City transport and students” — a research program and a questionnaire in one file, with a common table of contents.","“Family and digital technologies” — a report: peer review with your partner in Track Changes mode.","“Students’ participation in sport” — a Word template (.dotx) for the department and a document based on it.","“Motives for choosing a profession” — a questionnaire, a sample report and a PDF (with bookmarks)."]
+  ["“Students’ activity on social networks”: a questionnaire (15 questions, 1 matrix) and a title page.","“Free time of mahalla youth”: a research programme (full skeleton, work plan table).","“Use of the digital library”: a 3-page sample report (2 tables, 1 chart).","“Students’ part-time work”: a questionnaire and a codebook (in a Word table).","“Academic integrity: students’ opinions”: an interview guide and an informed consent form.","“Online learning platforms”: a report with a wide table on a landscape page.","“Dormitory conditions”: a questionnaire as a fillable electronic form (checkbox controls).","“Reading culture”: a research article with 5 sources, an APA bibliography and footnotes.","“City transport and students”: a research programme and questionnaire in one file with a shared table of contents.","“Family and digital technologies”: a report with peer review in pairs using Track Changes mode.","“Students’ involvement in sport”: a Word template (.dotx) for the department and a document based on it.","“Motives for choosing a profession”: a questionnaire, a sample report and a PDF (with bookmarks)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1297,7 +1297,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1309,7 +1309,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1420,7 +1420,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Population","d":"All the objects to which the research conclusions apply: “all first-year students in Andijan region.”"},
-   {"t":"Tanlanma (sample)","d":"The part of the population chosen for the survey: “400 of those students, randomly selected.” Its size is denoted by <b>n</b>."},
-   {"t":"Reprezentativlik","d":"A sample correctly reflecting the composition of the population (gender, age, area…). If it is not representative, the conclusion cannot be generalized."},
-   {"t":"O‘lchov shkalasi","d":"The type of a variable’s values: nominal, ordinal, interval, ratio. The scale determines which statistics can be calculated."},
-   {"t":"Mutlaq ko‘rsatkich","d":"A number in natural units: 230 respondents, 48 “Yes” answers, 4 hours. On its own it says little."},
-   {"t":"Nisbiy ko‘rsatkich","d":"The ratio of two numbers: share, percentage, index, a quantity per 1,000 people. It makes it possible to compare groups."},
-   {"t":"Chastota (frequency)","d":"How many times each answer option occurred. A frequency table is the first step of descriptive statistics."},
-   {"t":"Mediana","d":"The value in the middle of an ordered series: half of the respondents have less than it, half have more. It is not sensitive to extreme values."},
-   {"t":"Moda","d":"The most frequent value or answer option. The only measure of central tendency for nominal variables."},
-   {"t":"Standard deviation (SD)","d":"How far the values are from the mean on average. A small SD — answers are close to each other; a large SD — opinions are scattered."}
+   {"t":"Population","d":"All the objects to which the research conclusions apply: “all first-year students in Andijan region”."},
+   {"t":"Sample","d":"The part of the population selected for the survey: “400 of these students chosen at random”. Its size is denoted <b>n</b>."},
+   {"t":"Representativeness","d":"The sample’s accurate reflection of the population’s make-up (sex, age, area…). Without representativeness, conclusions cannot be generalised."},
+   {"t":"Scale of measurement","d":"The type of a variable’s values: nominal, ordinal, interval, ratio. The scale determines which statistics can be calculated."},
+   {"t":"Absolute indicator","d":"A number in natural units: 230 respondents, 48 “yes” answers, 4 hours. On its own it says little."},
+   {"t":"Relative indicator","d":"A ratio of two numbers: a share, percentage, index or number per 1000 people. It makes comparing groups possible."},
+   {"t":"Frequency","d":"How many times each answer option occurs. A frequency table is the first step of descriptive statistics."},
+   {"t":"Median","d":"The value in the middle of an ordered series: half the respondents are below it, half above. It is not sensitive to outliers."},
+   {"t":"Mode","d":"The most frequent value or answer option. The only measure of central tendency for nominal variables."},
+   {"t":"Standard deviation (SD)","d":"How far values are from the mean, on average. A small SD means answers are close together; a large SD means opinions are spread out."}
   ]
   </script></div>
 </section>
@@ -698,7 +698,7 @@ code{color:var(--accent)}
         <rect x="5" y="25" width="125" height="80" rx="14" fill="#E8F1FB" stroke="#2563EB"/><text x="67" y="52" font-size="14" font-weight="700" fill="#1A2233">1. Preparation</text><text x="67" y="72" font-size="11.5" fill="#465068">checking, coding,</text><text x="67" y="88" font-size="11.5" fill="#465068">cleaning</text>
         <rect x="145" y="25" width="125" height="80" rx="14" fill="#E7F6EE" stroke="#107C41"/><text x="207" y="52" font-size="14" font-weight="700" fill="#1A2233">2. Descriptive</text><text x="207" y="72" font-size="11.5" fill="#465068">frequency, %, mean,</text><text x="207" y="88" font-size="11.5" fill="#465068">median, SD</text>
         <rect x="285" y="25" width="125" height="80" rx="14" fill="#F3E8FF" stroke="#9333EA"/><text x="347" y="52" font-size="14" font-weight="700" fill="#1A2233">3. Analytical</text><text x="347" y="72" font-size="11.5" fill="#465068">cross-tabulation,</text><text x="347" y="88" font-size="11.5" fill="#465068">groups, relationships</text>
-        <rect x="425" y="25" width="125" height="80" rx="14" fill="#FEF3C7" stroke="#B45309"/><text x="487" y="52" font-size="14" font-weight="700" fill="#1A2233">4. Generalisation</text><text x="487" y="72" font-size="11.5" fill="#465068">sampling error,</text><text x="487" y="88" font-size="11.5" fill="#465068">ahamiyatlilik</text>
+        <rect x="425" y="25" width="125" height="80" rx="14" fill="#FEF3C7" stroke="#B45309"/><text x="487" y="52" font-size="14" font-weight="700" fill="#1A2233">4. Generalisation</text><text x="487" y="72" font-size="11.5" fill="#465068">sampling error,</text><text x="487" y="88" font-size="11.5" fill="#465068">significance</text>
         <rect x="565" y="25" width="130" height="80" rx="14" fill="#FFE4E6" stroke="#E11D48"/><text x="630" y="52" font-size="14" font-weight="700" fill="#1A2233">5. Interpretation</text><text x="630" y="72" font-size="11.5" fill="#465068">sociological meaning,</text><text x="630" y="88" font-size="11.5" fill="#465068">report</text>
         <g stroke="#7A8296" stroke-width="2" marker-end="url(#m08ar)"><line x1="130" y1="65" x2="143" y2="65"/><line x1="270" y1="65" x2="283" y2="65"/><line x1="410" y1="65" x2="423" y2="65"/><line x1="550" y1="65" x2="563" y2="65"/></g>
         <text x="350" y="135" font-size="12" fill="#7A8296">Each stage rests on the previous one: you cannot draw a correct conclusion from “dirty” data</text>
@@ -725,10 +725,10 @@ code{color:var(--accent)}
     <tr><td><b>Ratio</b></td><td>equal intervals and a natural zero</td><td>age, income, number of family members, hours per day</td><td>mean, median, mode; you can say “2 times more”</td></tr>
   </tbody></table></div>
   <div class="w-match" data-title="Variable ↔ scale"><script type="application/json">
-  [["Respondentning millati","Nominal"],["Life satisfaction: 1–5 points","Tartibli (ordinal)"],["Monthly income, soum","Nisbat (ratio)"],["Education: secondary / vocational / higher","Tartibli (ordinal)"],["Tug‘ilgan yili","Interval"],["Number of children in the family","Nisbat (ratio)"]]
+  [["The respondent’s ethnicity","Nominal"],["Life satisfaction: a score from 1 to 5","Ordinal"],["Monthly income, soum","Ratio"],["Education: secondary / specialised secondary / higher","Ordinal"],["Year of birth","Interval"],["Number of children in the family","Ratio"]]
   </script></div>
   <div class="w-order" data-title="Put the stages of analysis in order" data-desc="Put the stages of working with survey results into the correct order."><script type="application/json">
-  ["Check the questionnaires for completeness and logical errors","Code the answers and mark the missing answers","Calculate frequencies and percentages for each question","Compare groups and look for relationships","Assess whether the result is not a coincidence, and the sampling error","Write the sociological interpretation and prepare the report"]
+  ["Checking questionnaires for completeness and logical errors","Coding answers and marking missing ones","Calculating frequencies and percentages for each question","Comparing groups and looking for associations","Assessing whether the result is more than chance and estimating sampling error","Writing a sociological interpretation and preparing the report"]
   </script></div>
 </section>
 
@@ -781,7 +781,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m08-freq'); if(!w) return;
-    var V=['Telegram','Instagram','YouTube','Televizor','Do‘stlar/oila'], MISS='Javob yo‘q', W=[38,22,18,14,8];
+    var V=['Telegram','Instagram','YouTube','Television','Friends/family'], MISS='No reply', W=[38,22,18,14,8];
     var log=[], init=[0,0,0,1,0,2,1,0,4,2,0,1,3,0,'m',0,2,1,0,3];
     init.forEach(function(x){log.push(x==='m'?-1:x);});
     var bx=w.querySelectorAll('.m08-b')[0];
@@ -800,7 +800,7 @@ code{color:var(--accent)}
       h+='<tr class="m08-miss"><td>'+MISS+'</td><td>'+m+'</td><td>'+f1(N?m/N*100:0)+'</td><td>—</td><td>—</td></tr>';
       h+='<tr class="m08-tot"><td>Jami</td><td>'+N+'</td><td>'+(N?'100.0':'0.0')+'</td><td>'+(val?'100.0':'—')+'</td><td></td></tr>';
       w.querySelector('tbody').innerHTML=h; w.querySelector('.m08-bars').innerHTML=bars;
-      w.querySelector('.m08-note').innerHTML=N?('N = <b>'+N+'</b>, javob berganlar = <b>'+val+'</b>. Moda — <b>'+mN+'</b>. '+(m&&!max?'So far there is only “No answer” — the valid percent cannot be calculated.':'')+(m&&max?'Because “No answer” is present, the percent and the valid percent differ: for example, '+mN+' — '+f1(N?mf/N*100:0)+'% (barchadan) va '+f1(val?mf/val*100:0)+'% (javob berganlardan).':(m?'':'There are no non-responses — the percent and the valid percent are the same.'))+(N<30?' <br>⚠ N is below 30: the percentages are unstable, and even a single answer shifts them by several percent.':'')+' <br>Note: this question is nominal — the cumulative percent is not meaningful here (the order of the options is arbitrary).'):'Javob qo‘shing.';
+      w.querySelector('.m08-note').innerHTML=N?('N = <b>'+N+'</b>, those who answered = <b>'+val+'</b>. The mode is <b>'+mN+'</b>. '+(m&&!max?'So far there is only “No answer”, so the valid percentage cannot be calculated.':'')+(m&&max?'Because there are “No answer” cases, the percentage and valid percentage differ: for example, '+mN+' — '+f1(N?mf/N*100:0)+'% (of everyone) and '+f1(val?mf/val*100:0)+'% (of those who answered).':(m?'':'There are no non-responses: the percentage and valid percentage are the same.'))+(N<30?' <br>⚠ N is below 30: percentages are unstable, and a single answer shifts them by several points.':'')+' <br>Note: this question is nominal, so the cumulative percentage is meaningless here (the order of options is arbitrary).'):'Add an answer.';
     }
     draw();
   })();
@@ -843,12 +843,12 @@ code{color:var(--accent)}
       var h='<line x1="30" y1="70" x2="670" y2="70" stroke="#7A8296" stroke-width="2"/>';
       for(var t=0;t<=mx;t+=(mx>60?20:5)){h+='<line x1="'+X(t)+'" y1="66" x2="'+X(t)+'" y2="74" stroke="#7A8296"/><text x="'+X(t)+'" y="92" font-size="11" text-anchor="middle" fill="#7A8296">'+t+'</text>';}
       var cnt={};a.forEach(function(v,i){cnt[v]=(cnt[v]||0)+1;var y=58-(cnt[v]-1)*13;h+='<circle cx="'+X(v)+'" cy="'+y+'" r="6" fill="'+(i===8?'#F2706A':'#2563EB')+'"/>';});
-      h+='<line x1="'+X(s.mu)+'" y1="14" x2="'+X(s.mu)+'" y2="80" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="5 3"/><text x="'+X(s.mu)+'" y="12" font-size="12" text-anchor="middle" fill="#DC2626" font-weight="700">o‘rtacha</text>';
+      h+='<line x1="'+X(s.mu)+'" y1="14" x2="'+X(s.mu)+'" y2="80" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="5 3"/><text x="'+X(s.mu)+'" y="12" font-size="12" text-anchor="middle" fill="#DC2626" font-weight="700">mean</text>';
       h+='<line x1="'+X(s.me)+'" y1="24" x2="'+X(s.me)+'" y2="80" stroke="#059669" stroke-width="2.5"/><text x="'+X(s.me)+'" y="112" font-size="12" text-anchor="middle" fill="#059669" font-weight="700">mediana</text>';
       sv.innerHTML=h;
-      w.querySelector('.m08-a').textContent=s.mu.toFixed(2); w.querySelector('.m08-m').textContent=s.me; w.querySelector('.m08-o').textContent=s.mo===null?'yo‘q':s.mo; w.querySelector('.m08-s').textContent=s.sd.toFixed(2);
+      w.querySelector('.m08-a').textContent=s.mu.toFixed(2); w.querySelector('.m08-m').textContent=s.me; w.querySelector('.m08-o').textContent=s.mo===null?'no':s.mo; w.querySelector('.m08-s').textContent=s.sd.toFixed(2);
       var below=a.filter(function(v){return v<s.mu;}).length;
-      w.querySelector('.m08-t').innerHTML='9 oiladan <b>'+below+'</b> have an income below the mean. '+(s.mu-s.me>2?'O‘rtacha medianadan '+(s.mu-s.me).toFixed(1)+' million higher than the median — a single rich family “pulled” the mean up. In this case the <b>median</b> describes the typical family more accurately.':'The mean and the median are close — the distribution is roughly symmetric, so either can be used.');
+      w.querySelector('.m08-t').innerHTML='Of 9 families, <b>'+below+'</b> have an income below the mean. '+(s.mu-s.me>2?'The mean is above the median by '+(s.mu-s.me).toFixed(1)+' million: one rich family has “pulled” the mean up. In this case the <b>median</b> describes a typical family better.':'The mean and median are close: the distribution is roughly symmetrical, and either can be used.');
     }
     sl.addEventListener('input',draw); draw();
   })();
@@ -867,10 +867,10 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">Work it out</span><p>Values: 2, 4, 6. Mean = 4. Deviations: −2, 0, +2; squares: 4, 0, 4; sum = 8; variance = 8 / (3 − 1) = 4; standard deviation = √4 = <b>2</b>. So the answers are spread about 2 units away from the mean.</p></div>
 
   <div class="w-quiz" data-title="Questions on topic 8.2"><script type="application/json">
-  [{"q":"Out of 200 respondents, 20 did not answer the question and 90 said “Yes”. What is the valid percent of “Yes”?","o":["50%","45%","90%","55%"],"a":0,"e":"Valid foiz = 90 / (200 − 20) × 100 = 90 / 180 × 100 = 50%. Oddiy foiz esa 45%."},
-   {"q":"Values: 1, 2, 2, 3, 7. Median and mode?","o":["Me = 2, Mo = 2","Me = 3, Mo = 2","Me = 2, Mo = 7","Me = 3, Mo = 3"],"a":0,"e":"Tartiblangan qatorning 3-elementi — 2; eng ko‘p uchraydigan ham 2."},
-   {"q":"Which measure of central tendency is correct for “the respondents’ ethnicity”?","o":["Moda","O‘rtacha arifmetik","Mediana","Standart chetlanish"],"a":0,"e":"Nominal scale — only the mode and percentages."},
-   {"q":"The number of volunteers was 400 in 2024 and 500 in 2025. What is the dynamics index?","o":["125%","25%","80%","100 nafar"],"a":0,"e":"500/400 × 100 = 125% (ya’ni 25% ga o‘sgan; mutlaq o‘sish — 100 nafar)."}]
+  [{"q":"Of 200 respondents, 20 did not answer and 90 said “yes”. What is the valid percentage of “yes”?","o":["50%","45%","90%","55%"],"a":0,"e":"Valid percent = 90 / (200 − 20) × 100 = 90 / 180 × 100 = 50%. The ordinary percent is 45%."},
+   {"q":"Values: 1, 2, 2, 3, 7. What are the median and mode?","o":["Me = 2, Mo = 2","Me = 3, Mo = 2","Me = 2, Mo = 7","Me = 3, Mo = 3"],"a":0,"e":"The 3rd element of the ordered series is 2, and 2 is also the most frequent."},
+   {"q":"Which measure of central tendency is correct for “respondents’ ethnicity”?","o":["Mode","Arithmetic mean","Median","Standard deviation"],"a":0,"e":"A nominal scale allows only the mode and percentages."},
+   {"q":"There were 400 volunteers in 2024 and 500 in 2025. What is the index of change?","o":["125%","25%","80%","100 people"],"a":0,"e":"500/400 × 100 = 125% (that is, a rise of 25%; the absolute increase is 100 people)."}]
   </script></div>
 </section>
 
@@ -927,10 +927,10 @@ n = 1000, p = 0,5  →  Δ ≈ 1,96 × √(0,25 / 1000) ≈ 0,031 = ±3,1%</pre>
       w.querySelector('.m08-n').textContent=N; w.querySelector('.m08-p').textContent=Math.round(p*100);
       w.querySelector('.m08-big').textContent='±'+d.toFixed(1)+'%';
       var i=w.querySelector('.m08-ci i'); i.style.left=lo+'%'; i.style.width=(hi-lo)+'%'; w.querySelector('.m08-ci b').style.left='calc('+(p*100)+'% - 1px)';
-      var t='With 95% confidence we can say: the true share in the population lies approximately within <b>'+lo.toFixed(1)+'% – '+hi.toFixed(1)+'%</b> oralig‘ida. ';
-      if(lo<50&&hi>50) t+='The interval includes 50% — you cannot say definitively that “the majority supports it”!';
-      else t+=(p>0.5?'The interval is entirely above 50% — the conclusion “a majority” is justified.':'The interval is entirely below 50% — the conclusion “a minority” is justified.');
-      w.querySelector('.m08-txt').innerHTML=t+' <span style="color:var(--muted)">(Formula faqat tasodifiy tanlanma uchun to‘g‘ri; onlayn «kim xohlasa — javob bersin» so‘rovida xato bundan ancha katta va uni baholab bo‘lmaydi.)</span>';
+      var t='We can say with 95% confidence that the true share in the population is roughly within <b>'+lo.toFixed(1)+'% – '+hi.toFixed(1)+'%</b>. ';
+      if(lo<50&&hi>50) t+='The interval includes 50%, so we cannot say for sure that “the majority supports it”!';
+      else t+=(p>0.5?'The interval lies entirely above 50%, so concluding “a majority” is justified.':'The interval lies entirely below 50%, so concluding “a minority” is justified.');
+      w.querySelector('.m08-txt').innerHTML=t+' <span style="color:var(--muted)">(The formula is valid only for a random sample; in an online “answer if you like” poll the error is far larger and cannot be estimated.)</span>';
     }
     a.addEventListener('input',draw); b.addEventListener('input',draw); draw();
   })();
@@ -943,11 +943,11 @@ n = 1000, p = 0,5  →  Δ ≈ 1,96 × √(0,25 / 1000) ≈ 0,031 = ±3,1%</pre>
   </div>
 
   <div class="w-tf" data-title="Interpretation detector: is it correct?"><script type="application/json">
-  [{"s":"The result of a survey answered by 800 people on a page with 5,000 Instagram followers represents the opinion of the whole city’s population.","a":false,"e":"The sample is self-selected (only this page’s followers, only those who wanted to) — it is not representative."},
-   {"s":"“Among those who read books there are many with high grades, so reading books raises grades” — this conclusion follows directly from the statistical relationship.","a":false,"e":"Correlation does not prove causation: a third factor (family environment, motivation) may affect both."},
-   {"s":"n = 1000 tasodifiy tanlanmada 51% va 49% natijasi bo‘yicha «aholining aniq ko‘pchiligi qarshi» deb bo‘lmaydi.","a":true,"e":"The margin of error is ±3.1% — a 2-percentage-point difference is within chance."},
-   {"s":"When reporting income, it is recommended to give the median along with the mean.","a":true,"e":"Daromad taqsimoti odatda qiyshiq; ikkala ko‘rsatkich farqi tengsizlik haqida ham ma’lumot beradi."},
-   {"s":"Giving a percentage with 4 decimal places in a report makes the result more credible.","a":false,"e":"This is false precision. When the sampling error is ±3%, a precision of 0.0001% is meaningless."}]
+  [{"s":"The result of a poll answered by 800 people on an Instagram page with 5000 followers expresses the opinion of the whole city’s population.","a":false,"e":"The sample is self-selected (only that page’s followers, only those who wished to): it is not representative."},
+   {"s":"“Many readers have high grades, so reading raises grades”: this conclusion follows directly from a statistical association.","a":false,"e":"Association does not prove causation: a third factor (family environment, motivation) may affect both."},
+   {"s":"With a random sample of n = 1000, a result of 51% versus 49% does not allow us to say “a clear majority is against”.","a":true,"e":"The margin is ±3,1%: a 2% difference is within chance."},
+   {"s":"In a report on income it is recommended to give the median alongside the mean.","a":true,"e":"Income distribution is usually skewed; the gap between the two measures also tells us about inequality."},
+   {"s":"Giving a percentage with 4 decimal places makes the result in a report more reliable.","a":false,"e":"That is false precision. With a sampling error of ±3%, precision to 0,0001% is meaningless."}]
   </script></div>
   <div class="callout info"><span class="ct">Next step</span><p>The indicators in this lesson can be calculated by hand in Excel. But for thousands of respondents, dozens of variables, cross-tabulations and statistical tests, sociologists use special <b>statistical software</b>: SPSS, PSPP, Jamovi, R. They are covered in Lecture 9.</p></div>
 </section>
@@ -963,9 +963,9 @@ n = 1000, p = 0,5  →  Δ ≈ 1,96 × √(0,25 / 1000) ≈ 0,031 = ±3,1%</pre>
     <tr><td>A big conclusion from a small group</td><td>“3 out of 4 women in the village…” → “75%”</td><td>if n is small, give the counts</td></tr>
   </tbody></table></div>
   <div class="w-trials" data-title="Predict: which measure gives what?" data-desc="In each situation, guess the result first, then open the answer. You can check the calculation in the labs above or in a calculator."><script type="application/json">
-  [{"t":"A new “rich” respondent","task":"<p>Incomes of 5 families (million): 4, 5, 5, 6, 10. A family with an income of 100 million was added to the list.</p>","predict":{"q":"How does the median change?","o":["5 dan 5,5 ga","5 dan 21,7 ga","o‘zgarmaydi","5 dan 100 ga"],"a":0},"result":"Mediana 5 → <b>5,5</b>; o‘rtacha esa 6 → <b>21,7</b>","why":"6 ta qiymatda mediana — 3- va 4-elementlar o‘rtachasi: (5+6)/2 = 5,5. O‘rtacha esa (30+100)/6 ≈ 21,7 ga sakradi.","more":"That is why the median is preferable for indicators such as income and housing prices."},
-   {"t":"Increasing the sample 4 times","task":"<p>n = 400 da xatolik ±4,9%. Tanlanma 1600 gacha oshirildi.</p>","predict":{"q":"What will the margin of error be?","o":["±1,2%","±2,5%","±4,9%","±0,3%"],"a":1},"result":"≈ <b>±2,5%</b>","why":"The error is inversely proportional to √n: if n grows 4 times, the error falls 2 times.","more":"That is why national surveys are often limited to 1,000–2,000 respondents: beyond that, precision grows very slowly, while the cost grows fast."},
-   {"t":"A multiple-response question","task":"<p>“Which social networks do you use? (select several)” — 100 respondents: Telegram 92, Instagram 71, YouTube 64.</p>","predict":{"q":"What do the percentages add up to?","o":["100%","227%","Hisoblab bo‘lmaydi","92%"],"a":1},"result":"<b>227%</b> — and this is not an error","why":"Each respondent chose several options. The percentage is calculated relative to respondents, so the sum exceeds 100.","more":"In the report, add a note: “multiple answers were allowed, so the sum exceeds 100%”."}]
+  [{"t":"A new “rich” respondent","task":"<p>Income of 5 families (million): 4, 5, 5, 6, 10. A family with an income of 100 million is added to the list.</p>","predict":{"q":"How does the median change?","o":["From 5 to 5,5","From 5 to 21,7","It does not change","From 5 to 100"],"a":0},"result":"Median 5 → <b>5,5</b>; the mean goes from 6 → <b>21,7</b>","why":"With 6 values the median is the mean of the 3rd and 4th: (5+6)/2 = 5,5. The mean jumped to (30+100)/6 ≈ 21,7.","more":"That is why the median is preferred for indicators such as income and house prices."},
+   {"t":"Increasing the sample 4 times","task":"<p>With n = 400 the error is ±4,9%. The sample was increased to 1600.</p>","predict":{"q":"What will the error be?","o":["±1,2%","±2,5%","±4,9%","±0,3%"],"a":1},"result":"≈ <b>±2,5%</b>","why":"The error is inversely proportional to √n: if n grows 4 times, the error halves.","more":"That is why national surveys are often limited to 1000–2000 respondents: beyond that, precision grows very slowly while costs rise fast."},
+   {"t":"A question with several answers","task":"<p>“Which social networks do you use? (tick several)” Of 100 respondents: Telegram 92, Instagram 71, YouTube 64.</p>","predict":{"q":"What do the percentages add up to?","o":["100%","227%","It cannot be computed","92%"],"a":1},"result":"<b>227%</b>, and this is not an error","why":"Each respondent chose several options. Percentages are calculated per respondent, so the total exceeds 100.","more":"In the report, add a note: “Several answers were allowed, so the total exceeds 100%”."}]
   </script></div>
 </section>
 
@@ -985,27 +985,27 @@ n = 1000, p = 0,5  →  Δ ≈ 1,96 × √(0,25 / 1000) ≈ 0,031 = ±3,1%</pre>
     <div><span class="e">🎓</span><b>Rating</b>A group’s average GPA is 3.5, but the standard deviation is large: the group has two poles, “straight-A students” and “students with failed subjects”.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"The median is always smaller than the arithmetic mean.","a":false,"e":"Simmetrik taqsimotda ular teng; chapga qiyshiq taqsimotda mediana o‘rtachadan katta bo‘lishi ham mumkin."},
-   {"s":"The mode can be calculated for a nominal variable.","a":true,"e":"Moda — eng ko‘p uchraydigan kategoriya; nominal shkala uchun asosiy markaziy ko‘rsatkich."},
-   {"s":"If the sample size is doubled, the sampling error is halved.","a":false,"e":"It decreases by a factor of √2 ≈ 1.41. To halve it, n must be increased 4 times."},
-   {"s":"If the standard deviation is 0, all respondents gave the same answer.","a":true,"e":"There is no deviation at all — all values are equal to the mean."},
-   {"s":"The cumulative percent is the most important indicator for questions on a nominal scale too.","a":false,"e":"The cumulative percent is meaningful only on ordinal and quantitative scales, because the options must have an order."}]
+  [{"s":"The median is always smaller than the arithmetic mean.","a":false,"e":"In a symmetrical distribution they are equal; in a left-skewed one the median can even exceed the mean."},
+   {"s":"The mode can be calculated for a nominal variable.","a":true,"e":"The mode is the most frequent category, the main measure of central tendency for a nominal scale."},
+   {"s":"If the sample size is doubled, the sampling error is halved.","a":false,"e":"It falls by a factor of √2 ≈ 1,41. To halve it, n must be increased 4 times."},
+   {"s":"If the standard deviation is 0, all respondents gave the same answer.","a":true,"e":"There is no deviation at all: every value equals the mean."},
+   {"s":"The cumulative percentage is the most important indicator for nominal-scale questions too.","a":false,"e":"Cumulative percentage is meaningful only for ordinal and quantitative scales, because the options must have an order."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 8"><script type="application/json">
-  [{"q":"What is the first stage of statistical analysis?","o":["Preparing the data: checking, coding, cleaning","Gipotezani tekshirish","Diagramma chizish","Hisobot yozish"],"a":0,"e":"With “dirty” data, all the later stages will be wrong."},
-   {"q":"Which scale is “Life satisfaction: 1 — not satisfied at all … 5 — fully satisfied”?","o":["Tartibli (ordinal)","Nominal","Nisbat","Interval"],"a":0,"e":"The options are ordered, but it is not guaranteed that the distance between “1 and 2” equals the distance between “4 and 5”."},
-   {"q":"Qiymatlar: 3, 5, 7, 9. Mediana?","o":["6","5","7","24"],"a":0,"e":"Juft sonli qatorda: (5 + 7) / 2 = 6."},
-   {"q":"Of 300 respondents, 60 did not answer and 120 said “Yes”. The ordinary percent and the valid percent?","o":["40% va 50%","50% va 40%","40% va 40%","20% va 50%"],"a":0,"e":"120/300 = 40%; 120/240 = 50%."},
-   {"q":"Which indicator is the most sensitive to extreme values?","o":["O‘rtacha arifmetik","Mediana","Moda","Kvartillararo oraliq"],"a":0,"e":"The mean depends on the sum of all values — a single large value shifts it strongly."},
-   {"q":"Viloyatda 2024-yilda 800, 2025-yilda 1000 ta nikoh qayd etildi. Bu qanday ko‘rsatkich: 1000/800 × 100 = 125%?","o":["Relative indicator of dynamics (index)","Tuzilma ko‘rsatkichi","Intensivlik ko‘rsatkichi","Mutlaq ko‘rsatkich"],"a":0,"e":"The current period relative to the base period — a dynamics index."},
-   {"q":"What does the standard deviation show?","o":["How widely the values are spread around the mean","The most frequent value","The number of non-responses","Tanlanma hajmini"],"a":0,"e":"SD is a measure of spread (variation)."},
-   {"q":"Tasodifiy tanlanma n = 1000, p = 50%. 95% ishonchlilikdagi xatolik taxminan?","o":["±3,1%","±1%","±10%","±0,5%"],"a":0,"e":"1,96 × √(0,25/1000) ≈ 0,031."},
-   {"q":"A relationship was found: “people who do a lot of sport get sick less”. What is the correct interpretation?","o":["There is a relationship, but further analysis is needed to confirm cause and effect","It has been proven that sport reduces illness","It has been proven that illness reduces sport","Bog‘liqlik ma’nosiz"],"a":0,"e":"Korrelyatsiya ≠ sababiyat; teskari ta’sir yoki uchinchi omil bo‘lishi mumkin."},
-   {"q":"What is correct to say about a voluntary survey with 5,000 answers conducted through a Telegram channel?","o":["A large size does not guarantee representativeness","The result is accurate because there are 5,000 answers","Xatolik ±1,4%","The result applies to the whole population"],"a":0,"e":"Tanlanma o‘z-o‘zidan shakllangan; tanlanma xatosi formulasi faqat tasodifiy tanlanmaga qo‘llanadi."}]
+  [{"q":"What is the first stage of statistical analysis?","o":["Preparing the data: checking, coding, cleaning","Testing the hypothesis","Drawing a chart","Writing the report"],"a":0,"e":"With “dirty” data, all the later stages will be wrong."},
+   {"q":"What scale is “Life satisfaction: 1 – not at all satisfied … 5 – completely satisfied”?","o":["Ordinal","Nominal","Ratio","Interval"],"a":0,"e":"The options are ordered, but there is no guarantee that the distance between 1 and 2 equals that between 4 and 5."},
+   {"q":"Values: 3, 5, 7, 9. What is the median?","o":["6","5","7","24"],"a":0,"e":"In an even-length series: (5 + 7) / 2 = 6."},
+   {"q":"Of 300 respondents, 60 did not answer and 120 said “yes”. What are the plain and valid percentages?","o":["40% and 50%","50% and 40%","40% and 40%","20% and 50%"],"a":0,"e":"120/300 = 40%; 120/240 = 50%."},
+   {"q":"Which measure is most sensitive to outliers?","o":["Arithmetic mean","Median","Mode","Interquartile range"],"a":0,"e":"The mean depends on the sum of all values, so one large value shifts it strongly."},
+   {"q":"A region registered 800 marriages in 2024 and 1000 in 2025. What kind of indicator is 1000/800 × 100 = 125%?","o":["A relative indicator of change over time (index)","An indicator of structure","An indicator of intensity","Absolute indicator"],"a":0,"e":"The current period relative to the base period: an index of change."},
+   {"q":"What does the standard deviation show?","o":["How widely values are spread around the mean","The most frequent value","The number of non-respondents","Sample size"],"a":0,"e":"SD is a measure of dispersion (variation)."},
+   {"q":"A random sample with n = 1000 and p = 50%. Roughly what is the margin of error at 95% confidence?","o":["±3,1%","±1%","±10%","±0,5%"],"a":0,"e":"1,96 × √(0,25/1000) ≈ 0,031."},
+   {"q":"An association was found: “people who do more sport are ill less often”. What is the correct interpretation?","o":["There is an association, but further analysis is needed to confirm cause and effect","It is proven that sport reduces illness","It is proven that illness reduces sport","The association is meaningless"],"a":0,"e":"Correlation is not causation: there may be reverse influence or a third factor."},
+   {"q":"What is correct about a voluntary poll with 5000 answers run through a Telegram channel?","o":["A large size does not guarantee representativeness","With 5000 answers the result is accurate","The margin of error is ±1,4%","The result applies to the whole population"],"a":0,"e":"The sample formed itself; the sampling error formula applies only to a random sample."}]
   </script></div>
 </section>
 
@@ -1035,7 +1035,7 @@ n = 1000, p = 0,5  →  Δ ≈ 1,96 × √(0,25 / 1000) ≈ 0,031 = ±3,1%</pre>
     <li>Interpret the results on the basis of the 7 principles (6–8 sentences) and give a short answer to the question: which of these principles is violated most often with “Big Data” (for example, social network posts)?</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Students’ daily sleep time (hours) and satisfaction with sleep (1–5).","Monthly phone/internet expenses (soum) and the main operator.","Number of weekly sports workouts and type of sport.","Travel time to the university (minutes) and type of transport.","Number of books read per month and favorite genre.","Daily time on social media (hours) and the main platform.","Number of children in the family and place of residence (city/countryside).","Weekly extra work hours and type of job.","Source of news and level of trust in the news (1–5).","Number of online purchases (per month) and the most-used platform.","Weekly hours of language learning and the language being learned.","Satisfaction with student life (1–5) and year/faculty."]
+  ["Students’ daily sleep (hours) and satisfaction with sleep (1–5).","Monthly phone and internet spending (soum) and main operator.","Number of sports sessions per week and type of sport.","Travel time to the university (minutes) and type of transport.","Number of books read per month and favourite genre.","Daily time on social media (hours) and main platform.","Number of children in the family and place of residence (urban or rural).","Hours of extra work per week and type of work.","News source and level of trust in the news (1–5).","Number of online purchases per month and most used platform.","Hours per week spent learning a language and which language.","Satisfaction with student life (1–5) and year of study or faculty."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1256,7 +1256,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1379,7 +1379,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

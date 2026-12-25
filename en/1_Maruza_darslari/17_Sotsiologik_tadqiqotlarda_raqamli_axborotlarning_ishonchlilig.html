@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">Before clicking the card, try to state the definition yourself.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Ishonchlilik (credibility)","d":"The degree to which a source and its information can be relied on: it depends on the author’s reputation, evidence, transparency and independence."},
-   {"t":"Dolzarblik (currency)","d":"How recent the information is and how well it fits the research period. An internet price from 2015 cannot serve as evidence for 2026."},
-   {"t":"Primary source","d":"The original source of an event or data: official statistics, a survey report, a document, a witness’s account."},
-   {"t":"Ikkilamchi manba","d":"A source that retells or analyses a primary source: a news article, a commentary, a Telegram post."},
-   {"t":"Lateral reading","d":"A method of checking, in new tabs, what other sources say about a site rather than reading the site itself."},
-   {"t":"Faktcheking (fact-checking)","d":"Systematically verifying the truth of a public claim against original sources and evidence."},
-   {"t":"Misinformatsiya","d":"False information whose spreader does not intend harm (they believed it themselves)."},
-   {"t":"Dezinformatsiya","d":"False information created and spread deliberately, to deceive or cause harm."},
-   {"t":"Reverse image search","d":"Uploading an image to find when and where it first appeared on the internet: Google Lens, Yandex, TinEye."},
-   {"t":"Sampling bias","d":"A sample misrepresenting the population: for example, when the people who responded are mostly bots or only dissatisfied people."}
+   {"t":"Credibility","d":"The degree to which a source and its information can be relied on: it depends on the author’s reputation, evidence, transparency and independence."},
+   {"t":"Currency","d":"How recent the information is and whether it fits the period under study. Internet prices from 2015 cannot be evidence for 2026."},
+   {"t":"Primary source","d":"The original source of an event or data: official statistics, a survey report, a document, a witness’s record."},
+   {"t":"Secondary source","d":"A source that retells or analyses a primary source: a news article, a review, a Telegram post."},
+   {"t":"Lateral reading","d":"A method of checking, in new tabs, what other sources say about a site instead of relying on the site itself."},
+   {"t":"Fact-checking","d":"Systematically checking whether a public claim is true on the basis of original sources and evidence."},
+   {"t":"Misinformation","d":"False information spread by someone who has no intention of causing harm (they believed it themselves)."},
+   {"t":"Disinformation","d":"False information deliberately created and spread to deceive or cause harm."},
+   {"t":"Reverse image search","d":"Uploading a picture to find when and where it first appeared on the internet: Google Lens, Yandex, TinEye."},
+   {"t":"Sampling bias","d":"The sample misrepresents the population: for example, if the respondents are mostly bots or only dissatisfied people."}
   ]
   </script></div>
 </section>
@@ -755,18 +755,18 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m17-md'); if(!w) return;
-    var K=['Currency','Mavzuga moslik','Muallif obro‘si','Aniqlik/dalil','Maqsad xolisligi'];
+    var K=['Currency','Relevance to the topic','Author’s reputation','Accuracy/evidence','Objectivity of purpose'];
     var S=[
-      {h:'The “Population size and composition” table on the State Statistics Committee website',m:'stat.uz · 2025-yil yangilangan · metodologiya izohi bor',t:'Population by region, age and gender composition, with data sources and the calculation method explained.',e:[1,1,1,1,1],x:'An official primary source: recent, open methodology, purpose — to inform. The best foundation for research. Still, with any statistics, read the definitions (for example, “permanent population”).'},
-      {h:'Telegram channel “ANDIJON 24/7 ⚡️”: “87% of students spend their scholarship on games!”',m:'t.me/… · 3 kun oldin · muallif ko‘rsatilmagan · 50K ko‘rish',t:'The post: “Survey result! 87% of students spend their scholarship on games 😱😱 SHARE!” No link; who ran the survey is unknown.',e:[1,1,0,0,0],x:'Recent and on topic, but the author is unknown, there is no method or sample, and the purpose is excitement and sharing. This is not evidence but a claim to be verified. For a sociologist it can be an object of study on “how rumours spread”.'},
-      {h:'A peer-reviewed article in an international journal: “Young people’s internet use” (2012)',m:'Scientific journal · 2012 · 3 authors, university affiliation · 600 respondents, Europe',t:'The method is detailed, the sample is random, the results are statistically analysed. The data comes from European countries.',e:[0,0,1,1,1],x:'Reputable and precise, but from 2012 (smartphones and social networks have changed a great deal since) and from another region. Useful for theoretical grounding or comparison, but not evidence for “today’s Andijan youth”.'},
-      {h:'The “Best Training Centre” blog: “People who do not know English earn 3 times less”',m:'Blog · 2025 · author — the training centre’s marketer · “studies show”',t:'At the end of the article: “Sign up for our courses with a 30% discount!” It does not say which study the number comes from.',e:[1,1,0,0,0],x:'Recent and on topic, but the purpose is selling, the author has an interest, and “studies show” comes without a link. Advertising is not an impartial source.'},
-      {h:'Wikipedia: the “Andijan Region” article',m:'uz.wikipedia.org · oxirgi tahrir 2 oy oldin · 25 ta izoh-havola',t:'History, administrative division, population. Some numbers have links; others carry a “citation needed” tag.',e:[1,1,0,1,1],x:'Useful as a starting point, but its authorship is collective and changing. The right way: follow the references in Wikipedia to <b>the original source</b> and cite that.'},
-      {h:'An international organisation’s “Youth and Employment” report (Uzbekistan section)',m:'Official site · 2024 · the organisation’s experts · PDF, with a methodology annex',t:'Youth employment based on a household survey in Uzbekistan, with methodology and limitations in a separate section.',e:[1,1,1,1,1],x:'Reliable: recent, on topic, a reputable organisation, open method. It is still useful to compare the conclusions with official statistics (lateral reading).'}
+      {h:'The table “Population size and composition” on the State Statistics Committee website',m:'stat.uz · updated in 2025 · has a methodology note',t:'Population by region, age and sex composition, with data sources and calculation method explained.',e:[1,1,1,1,1],x:'An official primary source: recent, with open methodology, aiming to inform. The best support for research. But with any statistics, read the definitions (for example, “permanent population”).'},
+      {h:'Telegram channel “ANDIJON 24/7 ⚡️”: “87% of students spend their scholarship on games!”',m:'t.me/… · 3 days ago · no author given · 50K views',t:'Post: “Survey result! 87% of students spend their scholarship on games 😱😱 SHARE!” No link, and no one knows who was asked by whom.',e:[1,1,0,0,0],x:'Recent and on topic, but the author is unknown, there is no method or sample, and the aim is excitement and sharing. This is not evidence but a claim to be checked. For a sociologist it can be an object of study: “how rumours spread”.'},
+      {h:'A peer-reviewed article in an international journal: “Young people’s internet use” (2012)',m:'Academic journal · 2012 · 3 authors with university affiliations · 600 respondents, Europe',t:'The method is detailed, the sample is random, and the results are statistically analysed. The data come from European countries.',e:[0,0,1,1,1],x:'Reputable and accurate, but from 2012 (smartphones and social networks have changed a lot since) and from another region. Fine as a theoretical basis or for comparison, not as evidence about “Andijan youth today”.'},
+      {h:'The “Best Learning Centre” blog: “People who do not know English earn 3 times less”',m:'Blog · 2025 · author: the learning centre’s marketer · “research shows”',t:'At the end of the article: “Sign up for our courses with a 30% discount!”. It does not say which study the figure comes from.',e:[1,1,0,0,0],x:'Recent and on topic, but the aim is to sell, the author has a vested interest, and “research shows” comes without a reference. Advertising is not an impartial source.'},
+      {h:'Wikipedia: the article “Andijan Region”',m:'uz.wikipedia.org · last edited 2 months ago · 25 references',t:'History, administrative divisions, population. Some figures have references, others are marked “citation needed”.',e:[1,1,0,1,1],x:'Useful for getting initial bearings, but the authorship is collective and changeable. The right way: follow the references in Wikipedia to the <b>original source</b> and cite that.'},
+      {h:'An international organisation’s “Youth and Employment” report (section on Uzbekistan)',m:'Official website · 2024 · the organisation’s experts · PDF with a methodology annex',t:'Youth employment in Uzbekistan based on a household survey, with methodology and limitations in a separate section.',e:[1,1,1,1,1],x:'Reliable: recent, on topic, a reputable organisation, open method. Still, it is worth comparing the conclusions with official statistics (lateral reading).'}
     ];
     var cur=0, ans=S.map(function(){return [null,null,null,null,null];}), seen={};
     var tabs=w.querySelector('.m17-tabs');
-    S.forEach(function(s,i){ var b=document.createElement('button'); b.type='button'; b.textContent='Manba '+(i+1); b.addEventListener('click',function(){ cur=i; show(); }); tabs.appendChild(b); });
+    S.forEach(function(s,i){ var b=document.createElement('button'); b.type='button'; b.textContent='Source '+(i+1); b.addEventListener('click',function(){ cur=i; show(); }); tabs.appendChild(b); });
     function show(){
       tabs.querySelectorAll('button').forEach(function(b,i){ b.className=(i===cur?'on':'')+(seen[i]?' ok':''); });
       var s=S[cur]; w.querySelector('.m17-src').innerHTML='<div class="m17-h">'+s.h+'</div><div class="m17-meta">'+s.m+'</div><div>'+s.t+'</div>';
@@ -776,17 +776,17 @@ code{color:var(--accent)}
         ['✓','✕'].forEach(function(lbl,v){ var b=document.createElement('button'); b.type='button'; b.textContent=lbl;
           var val=v===0?1:0; if(ans[cur][j]===val) b.className=val?'y':'n';
           b.addEventListener('click',function(){ ans[cur][j]=val; seen[cur]=false; show(); }); d.appendChild(b); });
-        if(seen[cur]){ d.className+=(ans[cur][j]===s.e[j]?' right':' wrong'); d.innerHTML+='<small>Ekspert: '+(s.e[j]?'✓':'✕')+'</small>'; }
+        if(seen[cur]){ d.className+=(ans[cur][j]===s.e[j]?' right':' wrong'); d.innerHTML+='<small>Expert: '+(s.e[j]?'✓':'✕')+'</small>'; }
         cr.appendChild(d);
       });
-      w.querySelector('.m17-out').innerHTML=seen[cur]?res():'For each criterion choose ✓ or ✕, then click “Expert verdict”.';
+      w.querySelector('.m17-out').innerHTML=seen[cur]?res():'Choose ✓ or ✕ for each criterion, then press “Expert verdict”.';
     }
     function res(){
       var s=S[cur], m=0; for(var j=0;j<5;j++) if(ans[cur][j]===s.e[j]) m++;
       var sc=s.e.reduce(function(a,b){return a+b;},0);
-      var v=sc===5?'✅ Ishonchli manba':sc>=3?'🟡 With caution, confirmed by another source':'🚩 Unfit as evidence';
+      var v=sc===5?'✅ Reliable source':sc>=3?'🟡 With caution, after confirming with another source':'🚩 Unfit as evidence';
       var tot=0; S.forEach(function(q,i){ if(seen[i]) for(var j=0;j<5;j++) if(ans[i][j]===q.e[j]) tot++; });
-      return '<b>You matched the expert on '+m+'/5 mezonda mos keldingiz.</b> Ekspert bahosi: '+v+'.<br>'+s.x+'<br><span style="color:var(--text-2)">Umumiy hisob: '+tot+' / '+(Object.keys(seen).filter(function(k){return seen[k];}).length*5)+'</span>';
+      return '<b>You agree with the expert on '+m+'/5 criteria matched.</b> Expert rating: '+v+'.<br>'+s.x+'<br><span style="color:var(--text-2)">Total score: '+tot+' / '+(Object.keys(seen).filter(function(k){return seen[k];}).length*5)+'</span>';
     }
     w.querySelector('.m17-ex').addEventListener('click',function(){
       if(ans[cur].indexOf(null)>=0){ w.querySelector('.m17-out').textContent='First mark all five criteria.'; return; }
@@ -797,10 +797,10 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-tf" data-title="Quick check: topic 17.1"><script type="application/json">
-  [{"s":"A peer-reviewed scientific article is automatically a suitable source for any research.","a":false,"e":"Even if reputable, it may be outdated or about another region/group — check currency and fit."},
-   {"s":"If a product is being sold at the end of an article, a red flag appears under the “Purpose” criterion.","a":true,"e":"An author with an interest may twist the information in their own favour."},
-   {"s":"Citing Wikipedia as the main source in coursework is best practice.","a":false,"e":"Wikipedia is a signpost. Find the original source through its references and cite that."},
-   {"s":"A social network post can be an object for studying public opinion, but as a source of facts it must be verified.","a":true,"e":"A post is evidence for the question “what are people saying”, not for the question “what actually happened”."}]
+  [{"s":"A peer-reviewed academic article is automatically a suitable source for any research.","a":false,"e":"Even if reputable, it may be outdated or about a different region or group: check currency and relevance."},
+   {"s":"If a product is being sold at the end of the article, a red flag appears on the “Purpose” criterion.","a":true,"e":"An author with a vested interest may bend the information in their own favour."},
+   {"s":"It is best practice to cite Wikipedia as the main source in a course paper.","a":false,"e":"Wikipedia is a signpost. Find the original source through its references and cite that."},
+   {"s":"A social media post can be an object for studying public opinion, but as a source of facts it must be checked.","a":true,"e":"A post is evidence for “what people are saying”, not for “what actually happened”."}]
   </script></div>
 </section>
 
@@ -823,7 +823,7 @@ code{color:var(--accent)}
     <tr><td><b>T</b>race to the original</td><td>Find where the quote, image or figure first appeared</td><td>The “survey” may turn out to be an Instagram story poll with 300 votes</td></tr>
   </tbody></table></div>
   <div class="w-order" data-title="SIFT steps" data-desc="Put the fact-checking steps in the correct order."><script type="application/json">
-  ["Stop: notice the emotion and delay sharing","Investigate the source: find out who the channel or author is through lateral reading","Find better coverage: look for reliable media and official sources","Trace to the original: find where the number, image or quotation first appeared","Conclusion: rate the claim as “true”, “false”, “out of context” or “cannot be verified”"]
+  ["Stop: notice your emotion and put off sharing","Investigate the source: find out by lateral reading who the channel or author is","Find better coverage: look for reliable media and official sources","Trace to the original: find where the figure, picture or quote first appeared","Verdict: rate the claim “true”, “false”, “taken out of context” or “unverifiable”"]
   </script></div>
 
   <h3>The fact-checker's toolbox</h3>
@@ -866,29 +866,29 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m17-fc'); if(!w) return;
-    var T=[['img','🖼 Reverse image search'],['date','🕒 Date and archive'],['auth','👤 Author/channel profile'],['cross','📰 Boshqa manbalar'],['orig','📄 Original source/document']];
-    var V=['Rost','Yolg‘on','Kontekstdan uzilgan','Tekshirib bo‘lmaydi'];
+    var T=[['img','🖼 Reverse image search'],['date','🕒 Date and archive'],['auth','👤 Author/channel profile'],['cross','📰 Other sources'],['orig','📄 Original source/document']];
+    var V=['True','False','Taken out of context','Unverifiable'];
     var C=[
-      {c:'“Streets in Andijan flooded after yesterday’s heavy rain!” (with a picture)',s:'Telegram, forwarded message · 12 thousand views',a:2,
-       r:{img:'The same picture appeared several years ago in reports about a flood in another country.',date:'The oldest copy in the archive dates from several years ago. It cannot have been taken yesterday.',auth:'A forwarded message; the original author is not visible.',cross:'Local media wrote that there was heavy rain yesterday, but there are no reports of such a flood.',orig:'The original picture was found on the page of an author who belongs to another event.'},
-       x:'It really did rain, but the picture belongs to another place and time — a classic “false context” case.'},
-      {c:'“Survey: 87% of students spend their scholarship on games”',s:'Channel “ANDIJON 24/7” · author unknown',a:1,
-       r:{img:'There is no picture — this tool is no help here.',date:'Post 3 kun oldin; shu raqam avval bir o‘yin sahifasining storysida paydo bo‘lgan.',auth:'The channel is full of advertising posts and has spread unconfirmed “sensations” before.',cross:'No such study exists at universities, in official statistics or in serious media.',orig:'The original source is an Instagram story poll on a gaming page: “Do you spend your scholarship on games?” ~300 votes, only that page’s followers.'},
-       x:'Bu «so‘rovnoma» tanlanmasi o‘yinchilar sahifasi obunachilaridan iborat; talabalar ekanligi ham noma’lum. Raqam talabalar haqida hech narsa demaydi — da’vo yolg‘on (noto‘g‘ri umumlashtirish).'},
-      {c:'“Ministry: from 2027 public transport will be free for all students” (screenshot of an official letter)',s:'Instagram, a widely shared screenshot',a:1,
-       r:{img:'Skrinshot boshqa, eski rasmiy xat shabloniga o‘xshaydi; gerb va shrift biroz farq qiladi.',date:'The date on the letter is a day off, and its number does not fit the numbering order of other documents.',auth:'The first poster is a newly opened profile with few followers.',cross:'Vazirlikning rasmiy sayti va kanalida bunday xabar yo‘q; vazirlik matbuot xizmati rad etgan.',orig:'Rasmiy saytda (gov.uz) bunday hujjat topilmadi.'},
-       x:'Not in the official source, denied, the screenshot is fake — this is disinformation. Check any “official letter” on the official site.'},
-      {c:'“A new information resource centre (library) opened in the city centre”',s:'Local news site · author — a reporter, named',a:0,
-       r:{img:'The pictures appeared online only on that same day, in several local sources.',date:'Sana va voqea vaqti mos; arxivdagi eng eski nusxa ham shu kun.',auth:'The reporter works for local media and their earlier articles have checked out.',cross:'Several independent local media outlets and the district administration (hokimiyat) channel reported it.',orig:'The hokimiyat’s official page has a report on the opening ceremony.'},
-       x:'Independent sources and the official source confirm — the claim is true.'},
-      {c:'“In a certain mahalla, half the residents have left to work abroad” — one user’s comment',s:'Facebook comment · profile is private',a:3,
-       r:{img:'Rasm yo‘q.',date:'The comment was written a month ago.',auth:'The profile is private; the identity cannot be established.',cross:'Mahalla bo‘yicha alohida statistik ma’lumot topilmadi; viloyat bo‘yicha umumiy migratsiya ma’lumotlari bor, lekin aniq mahalla uchun emas.',orig:'The original source is a personal opinion, not based on any document.'},
-       x:'It can be neither confirmed nor refuted. The right verdict is “cannot be verified”. And this could be an interesting question for a new study: run a survey at the mahalla level!'}
+      {c:'“Yesterday heavy rain flooded the streets in Andijan!” (with a picture)',s:'Telegram, forwarded message · 12K views',a:2,
+       r:{img:'The same picture appeared several years ago in reports about a flood in another country.',date:'The oldest copy in the archive is dated several years ago. It cannot have been taken yesterday.',auth:'A forwarded message; the original author is not visible.',cross:'Local media reported heavy rain yesterday, but there is no news of a flood like this.',orig:'The original picture was found on an author’s page relating to a different event.'},
+       x:'It really did rain, but the picture is from another place and time: a classic “false context” case.'},
+      {c:'“Survey: 87% of students spend their scholarship on games”',s:'The channel “ANDIJON 24/7” · author unknown',a:1,
+       r:{img:'There is no picture: this tool is of no use here.',date:'The post is 3 days old; the same figure appeared earlier in a story on a gaming page.',auth:'The channel is full of adverts and has spread unconfirmed “sensations” before.',cross:'There is no such study at a university, in official statistics or in serious media.',orig:'The original source is an Instagram story poll on a gaming page: “Do you spend your scholarship on games?” About 300 votes, only that page’s followers.'},
+       x:'The sample of this “survey” is the followers of a gamers’ page; it is not even known that they are students. The figure says nothing about students: the claim is false (a wrong generalisation).'},
+      {c:'“Ministry: from 2027 public transport will be free for all students” (a screenshot of an official letter)',s:'Instagram, a widely shared screenshot',a:1,
+       r:{img:'The screenshot resembles a different, old template of official letters; the emblem and font differ slightly.',date:'The date on the letter is a weekend day, and its number does not fit the numbering of other documents.',auth:'It was first posted by a newly opened profile with few followers.',cross:'There is no such news on the ministry’s official website or channel; its press service has denied it.',orig:'No such document was found on the official website (gov.uz).'},
+       x:'It is absent from official sources, has been denied and the screenshot is fake: this is disinformation. Check every “official letter” on the official website.'},
+      {c:'“A new information resource centre (library) has opened in the city centre”',s:'Local news website · author: a named reporter',a:0,
+       r:{img:'The pictures appeared on the internet only on that day, in several local sources.',date:'The date matches the time of the event; the oldest copy in the archive is from the same day.',auth:'The reporter works for local media, and their earlier articles have checked out.',cross:'Several independent local media and the khokimiyat’s channel reported it.',orig:'The khokimiyat’s official page carries news of the opening ceremony.'},
+       x:'Independent sources and an official source confirm it: the claim is true.'},
+      {c:'“In a certain mahalla half the population has gone abroad to work”: one user’s comment',s:'Facebook comment · private profile',a:3,
+       r:{img:'No picture.',date:'The comment was written a month ago.',auth:'The profile is private; who it is cannot be established.',cross:'No separate statistics for the mahalla were found; there is general migration data for the region, but not for a particular mahalla.',orig:'The original source is a personal opinion not based on any document.'},
+       x:'It can be neither confirmed nor refuted. The right verdict is “unverifiable”. It could make an interesting question for new research: run a survey at mahalla level!'}
     ];
     var i=0, used={}, total=0, done=false;
     function show(){
       var c=C[i]; used={}; done=false;
-      w.querySelector('.m17-claim').innerHTML='<b>Da’vo '+(i+1)+'/'+C.length+':</b> '+c.c+'<small>'+c.s+'</small>';
+      w.querySelector('.m17-claim').innerHTML='<b>Claim '+(i+1)+'/'+C.length+':</b> '+c.c+'<small>'+c.s+'</small>';
       w.querySelector('.m17-log').innerHTML=''; w.querySelector('.m17-fb').textContent='Use at least one tool, then give your verdict.';
       var t=w.querySelector('.m17-tools'); t.innerHTML='';
       T.forEach(function(x){ var b=document.createElement('button'); b.type='button'; b.textContent=x[1];
@@ -898,13 +898,13 @@ code{color:var(--accent)}
       var v=w.querySelector('.m17-ver'); v.innerHTML='';
       V.forEach(function(lbl,k){ var b=document.createElement('button'); b.type='button'; b.textContent=lbl;
         b.addEventListener('click',function(){ if(done) return; var n=Object.keys(used).length;
-          if(!n){ w.querySelector('.m17-fb').textContent='⛔ Giving a verdict without checking anything is exactly the mistake we want to avoid. Use the tools first.'; return; }
+          if(!n){ w.querySelector('.m17-fb').textContent='⛔ Judging without checking anything is exactly the mistake we want to avoid. Use the tools first.'; return; }
           done=true; var ok=k===c.a, p=ok?Math.max(10,30-(n-1)*4):0; total+=p;
           b.style.background=ok?'var(--ok)':'var(--bad)'; b.style.color='#fff';
-          w.querySelector('.m17-fb').innerHTML=(ok?'✅ To‘g‘ri! +'+p+' ball ('+n+' ta vosita). ':'❌ Incorrect. The right verdict: «'+V[c.a]+'». ')+c.x;
-          w.querySelector('.m17-sc').textContent='Ball: '+total; });
+          w.querySelector('.m17-fb').innerHTML=(ok?'✅ Correct! +'+p+' ball ('+n+' tool(s) used). ':'❌ Incorrect. The right verdict: “'+V[c.a]+'». ')+c.x;
+          w.querySelector('.m17-sc').textContent='Score: '+total; });
         v.appendChild(b); });
-      w.querySelector('.m17-nx').textContent=i<C.length-1?'Next claim →':'↺ Boshidan';
+      w.querySelector('.m17-nx').textContent=i<C.length-1?'Next claim →':'↺ Start over';
     }
     w.querySelector('.m17-nx').addEventListener('click',function(){ if(i<C.length-1) i++; else { i=0; total=0; w.querySelector('.m17-sc').textContent='Ball: 0'; } show(); });
     w.querySelector('.m17-sc').textContent='Ball: 0';
@@ -926,9 +926,9 @@ code{color:var(--accent)}
   <p>Differing figures do not always mean someone is lying. Often the reason lies in the <b>definitions</b> (are “young people” aged 14–30 or 18–35?), the <b>period</b> or the <b>sample</b>. The sociologist's task is to explain the difference.</p>
 
   <div class="w-trials" data-title="Predict: which method will work?"><script type="application/json">
-  [{"t":"An “official” announcement on Instagram","task":"<p>A nice-looking announcement “University: exams cancelled” spread on Instagram. It has the university logo.</p>","predict":{"q":"What is the fastest and most reliable way to check?","o":["Look at the quality of the logo","Check the university’s official site and official channel","Izohlarni o‘qish","Do‘stlardan so‘rash"],"a":1},"result":"Rasmiy kanal","why":"Official decisions are announced on official channels. A logo is easy to copy, and the people in the comments may not know either."},
-   {"t":"Eski video","task":"<p>The video shows a holiday event, and the headline says “today”. You took a screenshot of one frame of the video.</p>","predict":{"q":"What helps you find the video’s original date?","o":["Run the frame through a reverse image search","Watch the video in slow motion","Ovozini o‘chirish","Count the likes"],"a":0},"result":"Reverse image search","why":"A search by frames helps find earlier copies of the video and its oldest date."},
-   {"t":"Raqamlar farqi","task":"<p>One source says “youth unemployment is 15%”, another says “youth unemployment is 9%”. Both are official organisations.</p>","predict":{"q":"What should be checked first?","o":["Which of them is lying","The definition of “youth”, the period and the calculation method","Which site looks nicer","Which number has been shared more"],"a":1},"result":"Definition and method","why":"Different age limits (for example, 15–24 and 15–29) or different years give different results. This is not a lie — it is a methodological difference."}]
+  [{"t":"An “official” announcement on Instagram","task":"<p>A slick announcement saying “University: exams cancelled” has spread on Instagram. It carries the university logo.</p>","predict":{"q":"The quickest and most reliable way to check?","o":["Look at the quality of the logo","Check the university’s official website and official channel","Read the comments","Asking friends"],"a":1},"result":"Official channel","why":"Official decisions are announced through official channels. A logo is easy to copy, and people in the comments may not know either."},
+   {"t":"Old video","task":"<p>A video shows a festive event and the title says “today”. You took a screenshot of one frame of the video.</p>","predict":{"q":"What helps find the video’s original date?","o":["Running the frame through reverse image search","Watching the video in slow motion","Turning the sound off","Counting the likes"],"a":0},"result":"Reverse image search","why":"Searching by frames helps find earlier copies of the video and its oldest date."},
+   {"t":"Differing figures","task":"<p>One source says “youth unemployment is 15%”, another “youth unemployment is 9%”. Both are official organisations.</p>","predict":{"q":"What should be checked first?","o":["Which one is lying","The definition of “youth”, the period and the calculation method","Which website looks nicer","Which figure has been shared more"],"a":1},"result":"Definition and method","why":"Different age limits (for example, 15–24 and 15–29) or different years give different results. That is not a lie but a methodological difference."}]
   </script></div>
 </section>
 
@@ -947,7 +947,7 @@ code{color:var(--accent)}
 
   <h3>Types of manipulation</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">🧩</div><h4>Kontekstdan uzish</h4><p>A genuine photo, video or quote is “glued” onto a different time or place.</p></div>
+    <div class="feature"><div class="ic">🧩</div><h4>Taking out of context</h4><p>A genuine photo, video or quote is “glued” onto a different time or place.</p></div>
     <div class="feature"><div class="ic">✂️</div><h4>Edited content</h4><p>Photo montage, cut video, a quote with altered words, deepfake.</p></div>
     <div class="feature"><div class="ic">🎭</div><h4>Imposter content</h4><p>A fake page under the name and logo of an official organisation or a well-known media outlet.</p></div>
     <div class="feature"><div class="ic">📊</div><h4>Manipulative chart</h4><p>Truncated axis, wrong scale, a hand-picked period (cherry-picking).</p></div>
@@ -1019,11 +1019,11 @@ code{color:var(--accent)}
       var el=w.querySelector('.m17-err'); el.textContent=(e>0?'+':'')+e.toFixed(1)+' p.p.';
       var a=Math.abs(e); el.style.color=a<3?'var(--ok)':a<10?'var(--warn)':'var(--bad)';
       var msg;
-      if(a<3) msg='✅ The result is close to reality. The effect of bots and self-selection is still small.';
-      else if((p<0.5)!==(m<0.5)) msg='🚨 The conclusion has flipped! In reality, '+(p<0.5?'ko‘pchiligi qarshi':'ko‘pchiligi tarafdor')+', so‘rovnoma esa '+(m<0.5?'ko‘pchilik qarshi':'ko‘pchilik tarafdor')+' . If a decision is made on the basis of such a report, the consequences are serious.';
-      else msg='⚠ Natija '+a.toFixed(1)+' percentage points. Even with a large sample (500), the shift does not go away: <b>more answers ≠ right answers</b>.';
+      if(a<3) msg='✅ The result is close to the truth. So far bots and self-selection have a small effect.';
+      else if((p<0.5)!==(m<0.5)) msg='🚨 The conclusion has flipped! In reality, among students '+(p<0.5?'most are against':'most are in favour')+', while the survey shows that '+(m<0.5?'most are against':'most are in favour')+' . If a decision is based on such a report, the consequences are serious.';
+      else msg='⚠ Result '+a.toFixed(1)+' percentage points of bias. Even with a large sample (500) the bias does not disappear: <b>many answers ≠ the right answer</b>.';
       if(b>0) msg+=' Against bots: CAPTCHA, one response per device, checking completion time, control questions.';
-      if(s>1) msg+=' Against self-selection: distribute the link to different groups, quotas, checking results by groups.';
+      if(s>1) msg+=' Against self-selection: share the link with different groups, use quotas, check the results by group.';
       w.querySelector('.m17-msg').innerHTML=msg;
     }
     [P,B,S].forEach(function(x){ x.addEventListener('input',upd); }); upd();
@@ -1062,13 +1062,13 @@ code{color:var(--accent)}
       s+='<rect x="110" y="'+(y0-a)+'" width="80" height="'+a+'" rx="6" fill="#7CB9E8"/><rect x="250" y="'+(y0-b)+'" width="80" height="'+b+'" rx="6" fill="#F2706A"/>';
       s+='<text x="150" y="'+(y0-a-6)+'" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">48%</text><text x="290" y="'+(y0-b-6)+'" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">52%</text>';
       s+='<text x="150" y="'+(y0+18)+'" text-anchor="middle" font-size="13" fill="currentColor">2024</text><text x="290" y="'+(y0+18)+'" text-anchor="middle" font-size="13" fill="currentColor">2025</text>';
-      if(mn>0) s+='<text x="64" y="'+(y0-4)+'" font-size="11" fill="#DC2626">⚠ o‘q '+mn+'% dan boshlangan</text>';
+      if(mn>0) s+='<text x="64" y="'+(y0-4)+'" font-size="11" fill="#DC2626">⚠ axis starts at '+mn+'%</text>';
       G.innerHTML=s;
       var r=b/a; w.querySelector('.m17-y').textContent=mn+'%'; w.querySelector('.m17-vis').textContent='×'+r.toFixed(r>10?0:2);
       w.querySelector('.m17-vis').style.color=r>1.5?'var(--bad)':r>1.15?'var(--warn)':'var(--ok)';
-      w.querySelector('.m17-msg').textContent=mn===0?'✅ The axis starts at zero: the ratio of the bars equals the real ratio. The difference is small — and it looks small.':
-        r>1.5?'🚨 The chart gives the impression that “satisfaction rose sharply”: the 2025 bar is '+r.toFixed(1)+' baravar baland, holbuki haqiqiy o‘sish atigi 4 foiz punkt (×1.08). Ustunli diagrammada o‘q doim 0 dan boshlanishi kerak.':
-        '⚠ The axis is truncated — the difference is exaggerated. If truncating the axis is necessary (for example, in a line chart), mark it clearly.';
+      w.querySelector('.m17-msg').textContent=mn===0?'✅ The axis starts at zero: the ratio of the columns equals the real ratio. The difference is small, and it looks small.':
+        r>1.5?'🚨 The chart gives the impression that “satisfaction has soared”: the 2025 column is '+r.toFixed(1)+' times as tall, although real growth is only 4 percentage points (×1.08). In a column chart the axis must always start at 0.':
+        '⚠ The axis is truncated and the difference is exaggerated. If truncating is necessary (for example, in a line graph), mark it clearly.';
     }
     R.addEventListener('input',upd); upd();
   })();
@@ -1103,17 +1103,17 @@ code{color:var(--accent)}
     var w=document.getElementById('m17-cl'); if(!w) return;
     var D=[
       ['R01',312,[4,3,4,2,4],'Prices are a bit high','.12',0],
-      ['R02',25,[5,5,5,5,5],'zo‘r','.45',1],
-      ['R03',280,[2,2,3,1,2],'The queue is very long, we don’t make it in the break','.33',0],
+      ['R02',25,[5,5,5,5,5],'great','.45',1],
+      ['R03',280,[2,2,3,1,2],'The queue is very long, we cannot make it during the break','.33',0],
       ['R04',18,[5,5,5,5,5],'asdfgh','.45',1],
-      ['R05',410,[3,4,3,3,4],'The salads would be good if fresh','.71',0],
-      ['R06',22,[5,5,5,5,5],'zo‘r','.45',1],
+      ['R05',410,[3,4,3,3,4],'Fresh salads would be nice','.71',0],
+      ['R06',22,[5,5,5,5,5],'great','.45',1],
       ['R07',195,[1,2,1,2,1],'The food is often cold','.19',0],
       ['R08',350,[3,3,4,3,3],'','.88',0],
       ['R09',30,[1,1,1,1,1],'qqqq','.90',1],
-      ['R10',260,[4,4,3,4,5],'Clean, but there are few seats','.27',0],
+      ['R10',260,[4,4,3,4,5],'Clean, but not enough seats','.27',0],
       ['R11',240,[2,3,2,2,3],'Price and quality do not match','.64',0],
-      ['R12',20,[5,5,5,5,5],'zo‘r','.45',1]
+      ['R12',20,[5,5,5,5,5],'great','.45',1]
     ];
     var f={}, tb=w.querySelector('.m17-tb');
     function mean(rows){ if(!rows.length) return '—'; var s=0,n=0; rows.forEach(function(r){ r[2].forEach(function(v){ s+=v; n++; }); }); return (s/n).toFixed(2); }
@@ -1121,7 +1121,7 @@ code{color:var(--accent)}
       tb.innerHTML='';
       D.forEach(function(r,i){
         var tr=document.createElement('tr'); tr.className=(f[i]?'f':'')+(ch&&r[5]&&!f[i]?' miss':'');
-        tr.innerHTML='<td>'+r[0]+'</td><td>'+Math.floor(r[1]/60)+':'+('0'+r[1]%60).slice(-2)+'</td>'+r[2].map(function(v){return '<td>'+v+'</td>';}).join('')+'<td>'+(r[3]||'<i style="color:var(--muted)">(bo‘sh)</i>')+'</td><td>'+r[4]+'</td>';
+        tr.innerHTML='<td>'+r[0]+'</td><td>'+Math.floor(r[1]/60)+':'+('0'+r[1]%60).slice(-2)+'</td>'+r[2].map(function(v){return '<td>'+v+'</td>';}).join('')+'<td>'+(r[3]||'<i style="color:var(--muted)">(empty)</i>')+'</td><td>'+r[4]+'</td>';
         tr.addEventListener('click',function(){ f[i]=!f[i]; draw(false); });
         tb.appendChild(tr);
       });
@@ -1133,9 +1133,9 @@ code{color:var(--accent)}
       draw(true);
       var t='Suspicious responses found: '+tp+' / 5. ';
       if(fn.length) t+='Missed (yellow frame): '+fn.join(', ')+'. ';
-      if(fp.length) t+='Ortiqcha o‘chirilgan: '+fp.join(', ')+' — these responses are normal (an empty open answer or a low rating is not a sign of suspicion!). ';
-      if(!fn.length&&!fp.length) t+='🏆 Perfect cleaning! Bots (R02, R04, R06, R12 — 18–25 seconds, all “5”, the same IP) artificially inflated satisfaction, and R09 (30 seconds, all “1”, “qqqq”) looks like random clicking. The cleaned result is much lower — the real problems (queue, price) are now visible. +50 XP';
-      t+=' Remember: write the cleaning rules in advance and state in the report how many responses were removed and why — otherwise “cleaning” also becomes manipulation.';
+      if(fp.length) t+='Removed unnecessarily: '+fp.join(', ')+' — these responses are normal (an empty open answer or a low score is not a sign of anything suspicious!). ';
+      if(!fn.length&&!fp.length) t+='🏆 Perfect cleaning! Bots (R02, R04, R06, R12: 18–25 seconds, all “5”, the same IP) had inflated satisfaction, and R09 (30 seconds, all “1”, “qqqq”) looks like random ticking. The cleaned result is much lower: the real problems (queue, price) are now visible. +50 XP';
+      t+=' Remember: write the cleaning rules in advance and state in the report how many responses were removed and why; otherwise “cleaning” also turns into manipulation.';
       w.querySelector('.m17-fb').textContent=t;
     });
     draw(false);
@@ -1145,7 +1145,7 @@ code{color:var(--accent)}
   <div class="callout warn"><span class="ct">A double-edged risk</span><p>Cleaning data is necessary, but deleting answers you “don't like” as “suspicious” is falsification. The rule: the criteria (for example, “less than 90 seconds and all answers identical”) are set <b>before data collection</b> and stated openly in the report.</p></div>
 
   <div class="w-match" data-title="Type of manipulation and example"><script type="application/json">
-  [["Kontekstdan uzish","An old flood picture was spread as “yesterday’s event”"],["Soxta niqob","A fake “order” with the university logo on Instagram"],["Manipulative chart","Y o‘qi 45% dan boshlanib, 4 p.p. farq ulkan ko‘rsatildi"],["Botlar","Dozens of identical questionnaires completed from the same IP in 20 seconds"],["Malinformatsiya","Real private correspondence was published to shame someone"],["Satira","A joke site’s article was re-spread as serious news"]]
+  [["Taking out of context","An old flood picture was spread as “yesterday’s event”"],["Fake disguise","A fake “order” with the university logo on Instagram"],["Manipulative chart","The Y axis starts at 45% and a 4 p.p. difference looks huge"],["Bots","Dozens of identical questionnaires filled in within 20 seconds from one IP"],["Malinformation","A real private conversation published to shame someone"],["Satira","A joke website’s article reshared as serious news"]]
   </script></div>
 </section>
 
@@ -1178,27 +1178,27 @@ code{color:var(--accent)}
     <div><span class="e">🏛</span><b>my.gov.uz and lex.uz</b>Check news about a new decision or law on the official portals themselves.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"Disinformation is false information spread deliberately, to deceive.","a":true,"e":"The difference from misinformation is the intent to harm."},
-   {"s":"If the sample is large enough, bots do not affect the result.","a":false,"e":"Botlar tizimli siljish yaratadi; u tanlanma oshishi bilan yo‘qolmaydi."},
-   {"s":"Social networks often strip metadata from photos.","a":true,"e":"Shuning uchun EXIF tahlili uchun asl fayl kerak; aks holda boshqa usullar (teskari qidiruv, geolokatsiya) ishlatiladi."},
-   {"s":"If the numbers in two official sources differ, one of them is definitely lying.","a":false,"e":"Often the cause is a difference in definition, period or method."},
-   {"s":"It is recommended to choose data-cleaning criteria after seeing the result.","a":false,"e":"Criteria are set in advance — otherwise cleaning becomes manipulation."}]
+  [{"s":"Disinformation is false information deliberately spread to deceive.","a":true,"e":"The difference from misinformation is the intent to harm."},
+   {"s":"If the sample is large enough, bots do not affect the result.","a":false,"e":"Bots create a systematic bias; it does not disappear as the sample grows."},
+   {"s":"Social networks often strip metadata from photos.","a":true,"e":"So EXIF analysis needs the original file; otherwise other methods (reverse search, geolocation) are used."},
+   {"s":"If figures differ in two official sources, one of them is certainly false.","a":false,"e":"Often the cause is a difference of definition, period or method."},
+   {"s":"It is recommended to choose data cleaning criteria after seeing the result.","a":false,"e":"The criteria are set in advance; otherwise cleaning turns into manipulation."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 17"><script type="application/json">
-  [{"q":"What does the letter “C” in the CRAAP test stand for?","o":["Dolzarblik (Currency)","Ishonch (Credibility)","Nusxa (Copy)","Kontekst (Context)"],"a":0,"e":"Currency — how recent the information is and how well it fits the research period."},
-   {"q":"What is “lateral reading”?","o":["Checking in new tabs what other sources say about a site","Reading a site carefully from beginning to end","Quickly reading text from left to right","Reading only the headlines"],"a":0,"e":"This is how professional fact-checkers work."},
-   {"q":"What is the “T” step in the SIFT method?","o":["Trace to the original","Tez ulashish","Tarjima qilish","Test o‘tkazish"],"a":0,"e":"Trace — follow a claim, image or quotation back to its original source and context."},
-   {"q":"Which tool is most suitable for finding where an old picture first appeared?","o":["Reverse image search","Kalkulyator","Matn muharriri","Antivirus"],"a":0,"e":"Google Lens, Yandex, TinEye."},
-   {"q":"Publishing real private correspondence to shame someone…","o":["Malinformatsiya","Misinformatsiya","Satira","Faktcheking"],"a":0,"e":"The information is true but used with intent to harm."},
+  [{"q":"What does the letter “C” stand for in the CRAAP test?","o":["Currency","Credibility","Copy","Context"],"a":0,"e":"Currency means how recent the information is and whether it fits the study period."},
+   {"q":"What is “lateral reading”?","o":["Checking in new tabs what other sources say about a site","Reading the site carefully from start to finish","Reading text quickly from left to right","Reading only the headlines"],"a":0,"e":"That is how professional fact-checkers work."},
+   {"q":"The “T” step in the SIFT method?","o":["Tracing to the original source (Trace)","Share quickly","Translate","Run a test"],"a":0,"e":"Trace means following a claim, picture or quote back to its original source and context."},
+   {"q":"Which tool best finds where an old picture first appeared?","o":["Reverse image search","Calculator","Text editor","Antivirus"],"a":0,"e":"Google Lens, Yandex, TinEye."},
+   {"q":"Publishing a real private conversation to shame someone is…","o":["Malinformation","Misinformation","Satira","Faktcheking"],"a":0,"e":"The information is true but used with intent to harm."},
    {"q":"10 Telegram channels forwarded one post. How many independent sources are there?","o":["1 ta","10 ta","11 ta","0 ta"],"a":0,"e":"Copies of one source are not independent confirmation."},
-   {"q":"What is it called when the dissatisfied respond to a survey more often?","o":["Self-selection bias","Malinformatsiya","Generalizatsiya","Lateral o‘qish"],"a":0,"e":"Self-selection bias is a type of sampling bias."},
-   {"q":"If the y axis in a bar chart starts at 45%, how does the difference between 48% and 52% look?","o":["Much bigger than in reality","Haqiqatdagidek","Haqiqatdagidan kichik","Umuman ko‘rinmaydi"],"a":0,"e":"A truncated axis exaggerates the difference."},
-   {"q":"Which sign points most strongly to a bot response?","o":["Completed in 20 seconds, all answers identical, the IP is the same as other responses","The open question was left empty","A low rating was given","5 daqiqada to‘ldirilgan"],"a":0,"e":"Too fast + straight-lining + a repeated device."},
-   {"q":"What is the right way to check a screenshot of an official “ministry letter”?","o":["Search on the ministry’s official site and channel","Look at the quality of the coat of arms","Izohlarni o‘qish","Count how many times it was shared"],"a":0,"e":"An official document must be on an official source."}]
+   {"q":"What is it called when dissatisfied people answer a survey more often?","o":["Self-selection bias","Malinformation","Generalizatsiya","Lateral reading"],"a":0,"e":"Self-selection bias is a type of sampling bias."},
+   {"q":"If the y axis of a column chart starts at 45%, how does the difference between 48% and 52% look?","o":["Much bigger than it really is","Haqiqatdagidek","Smaller than it really is","Not visible at all"],"a":0,"e":"A truncated axis exaggerates the difference."},
+   {"q":"Which sign points most strongly to a bot response?","o":["Filled in within 20 seconds, all answers the same, the same IP as other responses","An open question left empty","A low score given","Filled in within 5 minutes"],"a":0,"e":"Very fast + straight-lining + a repeated device."},
+   {"q":"What is the right way to check a screenshot of an official “ministry letter”?","o":["Search the ministry’s official website and channel","Look at the quality of the emblem","Read the comments","Count the number of shares"],"a":0,"e":"An official document should be found in an official source."}]
   </script></div>
 </section>
 
@@ -1228,7 +1228,7 @@ code{color:var(--accent)}
     <li>Conclusion: a verdict for each claim (“true”, “false”, “taken out of context”, “cannot be verified”) and how this claim could affect sociological research (5–7 sentences).</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Figures on unemployment and employment among young people","Social network reports about labour migration","Claims about student scholarships and tuition-contract prices","“Statistics” in Telegram channels on rental housing prices","Ecology: posts and pictures about air pollution","Viral health advice (medicine, diets) and its sources","Reports about road traffic accident statistics","“Official” screenshots about education reforms","Reports about online fraud and cybercrime","Figures on family and marriage (number of divorces)","Claims about the time young people spend on social networks","Popular posts about prices and inflation"]
+  ["Figures on unemployment and employment among young people","Social media reports about labour migration","Claims about student scholarships and tuition fees","“Statistics” on rental prices in Telegram channels","Ecology: posts and pictures about air pollution","Viral health advice (medicine, diets) and its sources","Reports on road accident statistics","“Official” screenshots about education reforms","Reports about online fraud and cybercrime","Figures about family and marriage (number of divorces)","Claims about the time young people spend on social networks","Popular posts about prices and inflation"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1449,7 +1449,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1572,7 +1572,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

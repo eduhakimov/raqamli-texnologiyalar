@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"My Drive","d":"Your personal space in Google Drive: the files you create and upload are stored here."},
-   {"t":"Shared with me","d":"The list of files that others have shared with you. They do not take up space on your drive."},
-   {"t":"Formula","d":"Jadvalda <code>=</code> bilan boshlanadigan hisoblash ifodasi: <code>=AVERAGE(C2:C9)</code>."},
-   {"t":"Diapazon (range)","d":"Kataklar bloki: <code>C2:C9</code> — C ustunining 2-dan 9-gacha qatorlari."},
-   {"t":"COUNTIF / AVERAGEIF","d":"Shartga mos kataklarni sanash / ularning o‘rtachasini hisoblash: <code>=COUNTIF(B2:B9;\"Ayol\")</code>."},
-   {"t":"Cell history","d":"In Google Sheets, right-click a cell to see who entered which value and when."},
-   {"t":"Protected range","d":"A sheet or block of cells that only designated users can edit (Data → Protect sheets and ranges)."},
-   {"t":"Principle of least privilege","d":"Give each participant only the smallest access permission needed for their own task."}
+   {"t":"My Drive","d":"Your personal space in Google Drive: files you create and upload are stored here."},
+   {"t":"Shared with me","d":"A list of files others have shared with you. They do not take up your storage space."},
+   {"t":"Formula","d":"A calculation expression in a sheet that begins with <code>=</code>: <code>=AVERAGE(C2:C9)</code>."},
+   {"t":"Range","d":"A block of cells: <code>C2:C9</code> means rows 2 to 9 of column C."},
+   {"t":"COUNTIF / AVERAGEIF","d":"Counting cells that meet a condition / calculating their average: <code>=COUNTIF(B2:B9;\"Ayol\")</code>."},
+   {"t":"Cell history","d":"The option in Google Sheets to right-click a cell and see who wrote what value and when."},
+   {"t":"Protected range","d":"A sheet or block of cells that only specified users can edit (Data → Protect sheets and ranges)."},
+   {"t":"Principle of least privilege","d":"Giving each participant only the minimum access needed for their own task."}
   ]
   </script></div>
 </section>
@@ -700,9 +700,9 @@ code{color:var(--accent)}
     <li><div class="st-title">Sharing</div><p>Set access rights for every folder and file following the rules in section 14.4.</p></li>
   </ol>
   <div class="w-trials" data-title="Test cases: predict the result"><script type="application/json">
-  [{"t":"Shared file and storage space","task":"<p>Malika shared a 2 GB video file with you, and it appeared in “Shared with me”.</p>","predict":{"q":"How much of your 15 GB of space does it use?","o":["0 GB — the space is counted against the file owner","2 GB","1 GB — split equally","2 GB when the file is opened"],"a":0},"result":"The space is taken from the file owner’s account.","why":"A shared file is not a copy — it stays on the owner’s drive, and you get “access” to it. But if you click “Make a copy”, the copy takes up your space."},
-   {"t":"Egasi o‘chirsa","task":"<p>The file owner (your former groupmate) deleted the team spreadsheet from their drive.</p>","predict":{"q":"What happens for the team members?","o":["The file disappears for them too","The file stays with them","It stays only for editors","The file automatically passes to you"],"a":0},"result":"The file becomes inaccessible to everyone (until the owner restores it from Trash).","why":"That is why ownership of important team files should belong to the project leader, or ownership should be transferred in good time."},
-   {"t":"Uploading Excel to Drive","task":"<p>Kompyuterdagi <code>javoblar.xlsx</code> faylini Drive’ga yuklab, ikki marta bosdingiz.</p>","predict":{"q":"How does the file open?","o":["In Google Sheets, and it can be edited while keeping the Excel format","It can only be downloaded","Xato beradi","Avtomatik o‘chiriladi"],"a":0},"result":"Sheets’da ochiladi; xohlasangiz «Fayl → Google Sheets sifatida saqlash».","why":"Drive Office formatlarini qo‘llab-quvvatlaydi; to‘liq hamkorlik imkoniyatlari uchun Google formatiga o‘tkazish qulay."}]
+  [{"t":"A shared file and storage space","task":"<p>Malika shared a 2 GB video file with you and it appeared in “Shared with me”.</p>","predict":{"q":"How much of your 15 GB will be used up?","o":["0 GB: space counts against the file owner","2 GB","1 GB: it is split equally","2 GB when the file is opened"],"a":0},"result":"Space is taken from the file owner's quota.","why":"A shared file is not a copy: it lives on the owner's Drive and you get “access” to it. But if you press “Make a copy”, the copy takes up your space."},
+   {"t":"If the owner deletes it","task":"<p>The file owner (your former groupmate) deleted the team spreadsheet from their Drive.</p>","predict":{"q":"What happens for the team members?","o":["The file disappears for them too","The file stays with them","It remains only for editors","The file passes to you automatically"],"a":0},"result":"The file stops opening for everyone (until the owner restores it from the Bin).","why":"So ownership of important team files should belong to the project leader, or be transferred in good time."},
+   {"t":"Uploading Excel to Drive","task":"<p>You uploaded the file <code>javoblar.xlsx</code> from your computer to Drive and double-clicked it.</p>","predict":{"q":"How does the file open?","o":["In Google Sheets, editable while keeping the Excel format","It can only be downloaded","It raises an error","They are deleted automatically"],"a":0},"result":"It opens in Sheets; if you like, choose “File → Save as Google Sheets”.","why":"Drive supports Office formats; converting to Google format is convenient for full collaboration."}]
   </script></div>
 </section>
 
@@ -711,9 +711,9 @@ code{color:var(--accent)}
   <p class="lead-p">A good folder structure mirrors the research stages: <b>plan → instruments → raw data → analysis → report</b>, with sources alongside. A file name answers the questions “what, which version, when”.</p>
   <div class="table-wrap"><div class="cap">Table 14.2. File naming rules</div>
   <table><thead><tr><th>Rule</th><th>Good ✓</th><th>Bad ✕</th></tr></thead><tbody>
-    <tr><td>Says what it contains</td><td><code>anketa_bosh_vaqt</code></td><td><code>Yangi hujjat (3)</code></td></tr>
+    <tr><td>Says what it contains</td><td><code>anketa_bosh_vaqt</code></td><td><code>New document (3)</code></td></tr>
     <tr><td>Version number</td><td><code>anketa_v3</code></td><td><code>anketa_final_final2</code></td></tr>
-    <tr><td>Date as YYYY-MM-DD</td><td><code>javoblar_2026-11-28</code></td><td><code>javoblar 28 noyabr</code></td></tr>
+    <tr><td>Date as YYYY-MM-DD</td><td><code>javoblar_2026-11-28</code></td><td><code>answers 28 November</code></td></tr>
     <tr><td>_ instead of spaces</td><td><code>intervyu_01_audio</code></td><td><code>intervyu 1 audio yozuv</code></td></tr>
     <tr><td>No personal data</td><td><code>intervyu_R07</code></td><td><code>intervyu_Gulnora_Hasanova</code></td></tr>
   </tbody></table></div>
@@ -743,26 +743,26 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a14-drive'); if(!w) return;
     var P=['01_Reja','02_Vositalar','03_Xom_malumot 🔒','04_Tahlil','05_Hisobot','06_Manbalar'];
-    var F=[['📝','tadqiqot_rejasi_v2.docx',0,'Problem, goal, objectives — the planning stage.'],['📄','anketa_v3_2026-11-20.docx',1,'The questionnaire — a data collection tool.'],['📄','rozilik_shakli_namuna.pdf',1,'The informed consent form is also one of the research tools (blank template).'],['📄','intervyu_savollari.docx',1,'Interview guide — a tool.'],['📊','Forms_javoblari (Sheets)',2,'Raw responses from Forms — only in a restricted folder.'],['🎙','intervyu_R07_audio.mp3',2,'An audio recording identifies a person — raw data, restricted access.'],['📊','kodlash_kitobi.xlsx',3,'The codebook (list of response codes) belongs to the analysis stage.'],['📊','tahlil_nusxa_anonim.xlsx',3,'Analysis is done on the anonymized copy.'],['📝','hisobot_qoralama_v1.docx',4,'Hisobot matni.'],['📽','taqdimot_himoya.pptx',4,'Presentation — presenting the results.'],['📕','Granovetter_1973_weak_ties.pdf',5,'Scientific article — literature/source.'],['📊','stat_uz_yoshlar_2024.xlsx',5,'Official statistics — a secondary data source, not your own raw data.']];
+    var F=[['📝','tadqiqot_rejasi_v2.docx',0,'Problem, aim, objectives: the planning stage.'],['📄','anketa_v3_2026-11-20.docx',1,'A questionnaire is a data collection instrument.'],['📄','rozilik_shakli_namuna.pdf',1,'The informed consent form is also one of the research instruments (a blank template).'],['📄','intervyu_savollari.docx',1,'The interview guide is an instrument.'],['📊','Forms_javoblari (Sheets)',2,'Raw answers from Forms belong only in a restricted folder.'],['🎙','intervyu_R07_audio.mp3',2,'An audio recording identifies a person: raw data, restricted access.'],['📊','kodlash_kitobi.xlsx',3,'The codebook (list of answer codes) belongs to the analysis stage.'],['📊','tahlil_nusxa_anonim.xlsx',3,'Analysis is done on an anonymised copy.'],['📝','hisobot_qoralama_v1.docx',4,'Report text.'],['📽','taqdimot_himoya.pptx',4,'A presentation is for presenting the results.'],['📕','Granovetter_1973_weak_ties.pdf',5,'A scholarly article is literature/a source.'],['📊','stat_uz_yoshlar_2024.xlsx',5,'Official statistics are a source of secondary data, not your own raw data.']];
     var list=w.querySelector('.a14d-list');
     w.querySelector('.a14d-tree').innerHTML=P.map(function(p){return '<span>📁 <b>'+p+'</b></span>';}).join('');
     F.forEach(function(f){ var d=document.createElement('div'); d.className='a14d-f';
-      d.innerHTML='<span>'+f[0]+'</span><span class="nm">'+f[1]+'</span><select aria-label="Papka"><option value="-1">— papkani tanlang —</option>'+P.map(function(p,i){return '<option value="'+i+'">'+p+'</option>';}).join('')+'</select><span class="e"></span>';
+      d.innerHTML='<span>'+f[0]+'</span><span class="nm">'+f[1]+'</span><select aria-label="Papka"><option value="-1">— choose a folder —</option>'+P.map(function(p,i){return '<option value="'+i+'">'+p+'</option>';}).join('')+'</select><span class="e"></span>';
       list.appendChild(d); });
     var rows=list.querySelectorAll('.a14d-f');
     w.querySelector('.a14d-chk').addEventListener('click',function(){
       var ok=0;
       rows.forEach(function(r,i){ var v=+r.querySelector('select').value, t=v===F[i][2]; if(t) ok++; r.className='a14d-f '+(t?'ok':'no'); r.querySelector('.e').textContent='→ '+P[F[i][2]]+': '+F[i][3]; });
-      var res=w.querySelector('.a14d-res'); res.textContent=(ok===F.length?'🏆 ':'')+ok+' / '+F.length+' to‘g‘ri'+(ok===F.length?' — the drive is in exemplary order!':'. Qizil fayllar ostidagi izohni o‘qing.'); res.style.color=ok===F.length?'var(--ok)':'var(--warn)';
+      var res=w.querySelector('.a14d-res'); res.textContent=(ok===F.length?'🏆 ':'')+ok+' / '+F.length+' correct'+(ok===F.length?' : the Drive is in exemplary order!':'. Read the note under the red files.'); res.style.color=ok===F.length?'var(--ok)':'var(--warn)';
     });
     w.querySelector('.a14d-rs').addEventListener('click',function(){ rows.forEach(function(r){ r.className='a14d-f'; r.querySelector('select').value='-1'; }); w.querySelector('.a14d-res').textContent=''; });
   })();
   </script>
 
   <div class="w-quiz" data-title="Which file name is the best?"><script type="application/json">
-  [{"q":"The questionnaire after its third edit, 20 November 2026:","o":["anketa_v3_2026-11-20","Anketa YANGI (3)","anketa_final_oxirgi","20 noyabr anketa uchinchi"],"a":0,"e":"Content + version + ISO date."},
-   {"q":"Interview recording with respondent 7:","o":["intervyu_R07_audio","intervyu_Gulnora_audio","audio_yangi","R7 interview Gulnora 19 years old"],"a":0,"e":"A person’s name must not appear in a file name — use a code."},
-   {"q":"Anonymized table for analysis:","o":["tahlil_anonim_2026-11-28","jadval","hamma_javoblar_ismlar_bilan","nusxa nusxasi"],"a":0,"e":"The name tells you the file’s content and status."}]
+  [{"q":"The questionnaire in its third revision, 20 November 2026:","o":["anketa_v3_2026-11-20","Anketa YANGI (3)","anketa_final_oxirgi","20 noyabr anketa uchinchi"],"a":0,"e":"Content + version + ISO date."},
+   {"q":"Recording of the interview with respondent 7:","o":["intervyu_R07_audio","intervyu_Gulnora_audio","audio_yangi","R7 intervyu Gulnora 19 yosh"],"a":0,"e":"A person's name does not go in a file name; a code is used."},
+   {"q":"Anonymised table for analysis:","o":["tahlil_anonim_2026-11-28","table","hamma_javoblar_ismlar_bilan","a copy of a copy"],"a":0,"e":"The name tells the content and state of the file."}]
   </script></div>
 </section>
 
@@ -808,15 +808,15 @@ code{color:var(--accent)}
   <script>
   (function(){
     var COLS='ABCDEFGH'.split('');
-    var HEAD=['Kod','Jins','Yosh','Kurs','Soat','Qoniqish'];
-    var DATA=[['R01','Erkak',18,1,3,4],['R02','Ayol',19,1,5,3],['R03','Ayol',18,1,2,5],['R04','Erkak',20,2,4,3],['R05','Ayol',21,3,6,2],['R06','Erkak',19,2,1,5],['R07','Ayol',20,2,3,4],['R08','Erkak',22,4,2,4]];
+    var HEAD=['Kod','Gender','Age','Year','Hour','Qoniqish'];
+    var DATA=[['R01','Erkak',18,1,3,4],['R02','Female',19,1,5,3],['R03','Female',18,1,2,5],['R04','Erkak',20,2,4,3],['R05','Female',21,3,6,2],['R06','Erkak',19,2,1,5],['R07','Female',20,2,3,4],['R08','Erkak',22,4,2,4]];
     window.a14Sheet=function(id,TASKS){
       var w=document.getElementById(id); if(!w) return;
       var raw, who, sel='H2', marks={}, inp=w.querySelector('.a14s-fx input'), tbl=w.querySelector('table');
       function init(){ raw={}; who={}; marks={};
         HEAD.forEach(function(h,i){ raw[COLS[i]+'1']=h; });
         DATA.forEach(function(r,ri){ r.forEach(function(v,ci){ raw[COLS[ci]+(ri+2)]=String(v); }); });
-        raw.G1='Ko‘rsatkich'; raw.H1='Result';
+        raw.G1='Characteristic'; raw.H1='Result';
         TASKS.forEach(function(t,i){ raw['G'+(i+2)]=t.lbl; }); }
       /* ---- formula engine ---- */
       function tokens(s){
@@ -855,7 +855,7 @@ code{color:var(--accent)}
           if(t.v==='('){ eat('('); var x=expr(); eat(')'); return x; }
           if(t.t==='n'||t.t==='s'){ eat(); return t.v; }
           if(t.t==='r'){ eat(); var refs=expand(t.v); if(refs.length===1) return val(refs[0],d); return refs.map(function(r){return val(r,d);}); }
-          if(t.t==='f'){ eat(); if(!FN[t.v]) throw 'noma’lum funksiya '+t.v; eat('('); var args=[]; if(peek()&&peek().v!==')'){ args.push(expr()); while(peek()&&(peek().v===','||peek().v===';')){ eat(); args.push(expr()); } } eat(')'); return FN[t.v](args); }
+          if(t.t==='f'){ eat(); if(!FN[t.v]) throw 'unknown function '+t.v; eat('('); var args=[]; if(peek()&&peek().v!==')'){ args.push(expr()); while(peek()&&(peek().v===','||peek().v===';')){ eat(); args.push(expr()); } } eat(')'); return FN[t.v](args); }
           throw 'sintaksis'; }
         var r=expr(); if(p<T.length) throw 'sintaksis'; if(Array.isArray(r)) throw 'diapazon'; return r;
       }
@@ -882,12 +882,12 @@ code{color:var(--accent)}
       init(); draw(); listTasks(null);
     };
     window.a14Sheet('a14-sheet',[
-      {lbl:'O‘rtacha yosh',d:'The average age of the respondents.',f:'=AVERAGE(C2:C9)',h:'=AVERAGE(C2:C9)'},
-      {lbl:'Ayollar soni',d:'How many respondents are women?',f:'=COUNTIF(B2:B9,"Ayol")',h:'COUNTIF(diapazon; "Ayol") — shart qo‘shtirnoqda.'},
-      {lbl:'Ayollar ulushi, %',d:'The share of women as a percentage (of all respondents).',f:'=COUNTIF(B2:B9,"Ayol")/COUNT(C2:C9)*100',h:'Ayollar sonini (H3) respondentlar soniga bo‘lib, 100 ga ko‘paytiring: =H3/COUNT(C2:C9)*100.'},
-      {lbl:'Highest number of hours',d:'The daily hours of the respondent who spends the most time on social media.',f:'=MAX(E2:E9)',h:'MAX funksiyasi.'},
-      {lbl:'Women’s satisfaction (avg.)',d:'The average satisfaction-with-studies score of women.',f:'=AVERAGEIF(B2:B9,"Ayol",F2:F9)',h:'AVERAGEIF(shart_diapazoni; "Ayol"; o‘rtacha_diapazon).'},
-      {lbl:'4+ soat (kishi)',d:'The number of people who spend 4 or more hours a day.',f:'=COUNTIF(E2:E9,">=4")',h:'Sonli shartni ham qo‘shtirnoqqa oling: ">=4".'}
+      {lbl:'Average age',d:'The respondents\' average age.',f:'=AVERAGE(C2:C9)',h:'=AVERAGE(C2:C9)'},
+      {lbl:'Number of women',d:'How many respondents are women?',f:'=COUNTIF(B2:B9,"Ayol")',h:'COUNTIF(range; "Ayol"): the criterion goes in quotes.'},
+      {lbl:'Share of women, %',d:'Share of women in percent (of all respondents).',f:'=COUNTIF(B2:B9,"Ayol")/COUNT(C2:C9)*100',h:'Divide the number of women (H3) by the number of respondents and multiply by 100: =H3/COUNT(C2:C9)*100.'},
+      {lbl:'Highest number of hours',d:'Daily hours of the respondent who spent the most time on social media.',f:'=MAX(E2:E9)',h:'The MAX function.'},
+      {lbl:'Women\'s satisfaction (avg.)',d:'Women\'s average score for satisfaction with their studies.',f:'=AVERAGEIF(B2:B9,"Ayol",F2:F9)',h:'AVERAGEIF(criteria_range; "Ayol"; average_range).'},
+      {lbl:'4+ hours (people)',d:'Number of people spending 4 hours a day or more.',f:'=COUNTIF(E2:E9,">=4")',h:'Put a numeric criterion in quotes too: ">=4".'}
     ]);
   })();
   </script>
@@ -896,14 +896,14 @@ code{color:var(--accent)}
   <h3>Etiquette of collaborative editing</h3>
   <div class="table-wrap"><div class="cap">Table 14.3. Collaboration tools in Sheets</div>
   <table><thead><tr><th>Tool</th><th>Where</th><th>When to use</th></tr></thead><tbody>
-    <tr><td>Comment and <code>@ism</code></td><td>Right-click → Comment</td><td>“@Malika, isn’t the age of R05 23 in the questionnaire?” assigns a task</td></tr>
+    <tr><td>Comment and <code>@name</code></td><td>Right-click → Comment</td><td>“@Malika, isn’t the age of R05 23 in the questionnaire?” assigns a task</td></tr>
     <tr><td>Cell history</td><td>Right-click → Show edit history</td><td>Finding out who changed a value and when</td></tr>
     <tr><td>Version history</td><td>File → Version history</td><td>Restoring an earlier state, naming an important version</td></tr>
     <tr><td>Protected range</td><td>Data → Protect sheets and ranges</td><td>Protecting raw data columns from accidental changes</td></tr>
     <tr><td>Filter view</td><td>Data → Create filter view</td><td>Everyone works in their own filter without disturbing others</td></tr>
   </tbody></table></div>
   <div class="w-order" data-title="How a team fixes an error" data-desc="You have found a suspicious value in the table. Put the correct actions in order."><script type="application/json">
-  ["Open the cell history and see who entered the value and when","Check the original source (the Forms response or the paper questionnaire)","Leave a comment on the cell with @name to notify the person responsible","After agreement, correct the value","Mark the comment as “resolved”"]
+  ["Open the cell history and see who entered the value and when","Check the original source (the Forms answer or the paper questionnaire)","Leave a comment on the cell with @name to notify the person responsible","Correcting the value after agreeing on it","Marking the comment as “resolved”"]
   </script></div>
 </section>
 
@@ -935,29 +935,29 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a14-share'); if(!w) return;
-    var R=[['none','Kirish yo‘q'],['view','Ko‘ruvchi'],['comment','Sharhlovchi'],['edit','Muharrir']];
-    var G=[['restricted','🔒 Cheklangan'],['link_view','🌐 Anyone with the link — viewer'],['link_edit','🌐 Anyone with the link — editor']];
+    var R=[['none','No access'],['view','Viewer'],['comment','Sharhlovchi'],['edit','Editor']];
+    var G=[['restricted','🔒 Restricted'],['link_view','🌐 Anyone with the link: viewer'],['link_edit','🌐 Anyone with the link: editor']];
     var PPL=['👨‍🏫 Research supervisor','👩 Malika','🧑 Javohir','🙋 Sardor'];
     var S=[
-      {f:'03_Xom_malumot/javoblar_ism_telefon.xlsx',d:'Raw responses from Forms: they include respondents’ names and phone numbers.',p:[['view','comment'],['edit'],['none'],['none']],g:['restricted'],e:['Viewing or commenting is enough for the supervisor.','Works with the analyst — editor.','Intervyuer anketani Forms havolasi orqali to‘ldiradi; shaxsiy ma’lumotlar jadvaliga kirishi shart emas.','Not a project member — no access.'],ge:'Personal data — only “Restricted”.'},
-      {f:'02_Vositalar/anketa_v3.docx',d:'Questionnaire draft: the supervisor and the interviewer need to give feedback, while you and Malika write the text.',p:[['comment'],['edit'],['comment'],['none']],g:['restricted'],e:['Gives feedback but does not write — commenter.','Hammuallif — muharrir.','Gives feedback from field experience — commenter.','Not a project member.'],ge:'The draft is not yet opened to the public.'},
-      {f:'05_Hisobot/taqdimot_natijalar_anonim.pptx',d:'The final presentation (anonymous, aggregated results only). Conference participants must be able to view it through a link.',p:[['view','comment','edit'],['edit'],['view','comment'],['none','view']],g:['link_view'],e:['The supervisor can have any role.','Hammuallif — muharrir.','Viewing or commenting is enough.','Because the link is open, there is no need to add them separately.'],ge:'Anonim natijalar — havola orqali faqat ko‘rish uchun ochish mumkin; tahrirlash huquqi ommaga berilmaydi.'},
-      {f:'03_Xom_malumot/kalit_kod_ism.xlsx',d:'The key file: R01 → respondent’s name. This table must be held only by the project leader (you, the file owner).',p:[['none'],['none'],['none'],['none']],g:['restricted'],e:['Nobody gets into the key file.','The analyst works with the pseudonymized table — the key is not needed.','Kerak emas.','Kerak emas.'],ge:'The most confidential file — only the owner.'}
+      {f:'03_Xom_malumot/javoblar_ism_telefon.xlsx',d:'Raw answers from Forms: they contain respondents\' names and phone numbers.',p:[['view','comment'],['edit'],['none'],['none']],g:['restricted'],e:['Viewing or commenting is enough for the supervisor.','The analyst works with it, so editor.','The interviewer fills in the questionnaire through the Forms link; access to the personal data sheet is not needed.','Not a project member: no access.'],ge:'Personal data: “Restricted” only.'},
+      {f:'02_Vositalar/anketa_v3.docx',d:'A draft questionnaire: the supervisor and interviewer should give feedback; you and Malika write the text.',p:[['comment'],['edit'],['comment'],['none']],g:['restricted'],e:['Gives feedback but does not write: commenter.','Co-author — editor.','Gives feedback from field experience: commenter.','Not a project member.'],ge:'A draft is not opened to the public yet.'},
+      {f:'05_Hisobot/taqdimot_natijalar_anonim.pptx',d:'The final presentation (anonymous, aggregated results only). Conference participants must be able to view it via a link.',p:[['view','comment','edit'],['edit'],['view','comment'],['none','view']],g:['link_view'],e:['The supervisor may have any role.','Co-author — editor.','Viewing or commenting is enough.','Since the link is open, adding them separately is not necessary.'],ge:'Anonymous results may be opened for viewing only via a link; editing rights are not given to the public.'},
+      {f:'03_Xom_malumot/kalit_kod_ism.xlsx',d:'Key file: R01 → respondent\'s name. This sheet should be held only by the project leader (you, the file owner).',p:[['none'],['none'],['none'],['none']],g:['restricted'],e:['Nobody has access to the key file.','The analyst works with the pseudonymised table and needs no key.','Not needed.','Not needed.'],ge:'The most confidential file: owner only.'}
     ];
     var list=w.querySelector('.a14h-list'), sc={};
     S.forEach(function(s,i){
       var c=document.createElement('div'); c.className='a14h-sc';
       var h='<div class="a14h-fn">📄 '+s.f+'</div><div class="a14h-ds">'+s.d+'</div><div class="a14h-g">';
       PPL.forEach(function(p,j){ h+='<span>'+p+'</span><select data-p="'+j+'" aria-label="'+p+' huquqi">'+R.map(function(r){return '<option value="'+r[0]+'">'+r[1]+'</option>';}).join('')+'</select>'; });
-      h+='<span><b>Umumiy kirish</b></span><select data-g="1" aria-label="Umumiy kirish">'+G.map(function(g){return '<option value="'+g[0]+'">'+g[1]+'</option>';}).join('')+'</select></div><button class="btn sm primary" type="button">✔ Save and check</button><div class="a14h-fb"></div>';
+      h+='<span><b>General access</b></span><select data-g="1" aria-label="Umumiy kirish">'+G.map(function(g){return '<option value="'+g[0]+'">'+g[1]+'</option>';}).join('')+'</select></div><button class="btn sm primary" type="button">✔ Save and check</button><div class="a14h-fb"></div>';
       c.innerHTML=h; list.appendChild(c);
       c.querySelector('button').addEventListener('click',function(){
         var xato=[];
         PPL.forEach(function(p,j){ var v=c.querySelector('[data-p="'+j+'"]').value; if(s.p[j].indexOf(v)<0) xato.push('<b>'+p+'</b>: '+s.e[j]); });
-        var g=c.querySelector('[data-g]').value; if(s.g.indexOf(g)<0) xato.push('<b>Umumiy kirish</b>: '+s.ge);
+        var g=c.querySelector('[data-g]').value; if(s.g.indexOf(g)<0) xato.push('<b>General access</b>: '+s.ge);
         var ok=!xato.length; sc[i]=ok?1:0; c.className='a14h-sc '+(ok?'ok':'no');
-        c.querySelector('.a14h-fb').innerHTML=ok?'✅ Correct! Fully consistent with the principle of least privilege. '+s.ge:'❌ Tuzatish kerak:<br>'+xato.join('<br>');
-        var n=0; for(var k in sc) n+=sc[k]; w.querySelector('.a14h-tot').textContent='Natija: '+n+' / '+S.length;
+        c.querySelector('.a14h-fb').innerHTML=ok?'✅ Correct! Fully in line with the principle of least privilege. '+s.ge:'❌ Needs fixing:<br>'+xato.join('<br>');
+        var n=0; for(var k in sc) n+=sc[k]; w.querySelector('.a14h-tot').textContent='Result: '+n+' / '+S.length;
       });
     });
   })();
@@ -989,7 +989,7 @@ code{color:var(--accent)}
       <ul class="a14s-tasks"></ul>
     </div>
     <script>
-    (function(){ if(window.a14Sheet) window.a14Sheet('a14-boss',[{lbl:'Soat farqi (A − E)',d:'The difference between women’s and men’s average daily hours (one formula).',f:'=AVERAGEIF(B2:B9,"Ayol",E2:E9)-AVERAGEIF(B2:B9,"Erkak",E2:E9)',h:'Join two AVERAGEIF functions with a minus.'}]); })();
+    (function(){ if(window.a14Sheet) window.a14Sheet('a14-boss',[{lbl:'Hour difference (A − E)',d:'The difference between women\'s and men\'s average daily hours (one formula).',f:'=AVERAGEIF(B2:B9,"Ayol",E2:E9)-AVERAGEIF(B2:B9,"Erkak",E2:E9)',h:'Join two AVERAGEIF functions with a minus.'}]); })();
     </script>
     <p style="margin-top:12px;font-size:.92rem;color:var(--text-2)"><b>A hint for interpretation:</b> even if the gap turns out to be 1.5 hours, a sample of 8 does not allow the conclusion “all women spend more time”: it is only a preliminary observation about this group (Lectures 8–9).</p>
   </div>
@@ -998,11 +998,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"Which formula calculates the average satisfaction score of male respondents?","o":["=AVERAGEIF(B2:B9,\"Erkak\",F2:F9)","=AVERAGE(\"Erkak\")","=COUNTIF(F2:F9,\"Erkak\")","=AVERAGEIF(F2:F9,\"Erkak\",B2:B9)"],"a":0,"e":"First the condition range (gender), then the condition, then the range to be averaged."},
-   {"q":"Malika should only view the table and leave comments. Which role?","o":["Sharhlovchi","Muharrir","Ko‘ruvchi","Egasi"],"a":0,"e":"A commenter leaves comments but does not edit."},
-   {"q":"In which folder do you store the table containing respondents’ names?","o":["03_Xom_malumot (restricted)","05_Hisobot","06_Manbalar","In the root of My Drive, open to everyone"],"a":0,"e":"Raw data goes in a separate, restricted folder."},
-   {"q":"What do you do to find out who changed a value in the table?","o":["I look at the cell history","I message everyone on Telegram","I delete the file and create it again","Formula yozaman"],"a":0,"e":"Right-click → Show edit history."},
-   {"q":"What should you do with the “Editors can change permissions and share” option for a confidential file?","o":["O‘chirish","Yoqib qo‘yish","Farqi yo‘q","Make the file public"],"a":0,"e":"Otherwise an editor may share the file with others as well."}]
+  [{"q":"Which formula calculates the average satisfaction score of male respondents?","o":["=AVERAGEIF(B2:B9,\"Erkak\",F2:F9)","=AVERAGE(\"Erkak\")","=COUNTIF(F2:F9,\"Erkak\")","=AVERAGEIF(F2:F9,\"Erkak\",B2:B9)"],"a":0,"e":"First the criteria range (gender), then the criterion, then the range to average."},
+   {"q":"Malika should only view the sheet and leave comments. Which role?","o":["Commenter","Editor","Viewer","Owner"],"a":0,"e":"A commenter leaves comments but does not edit."},
+   {"q":"In which folder do you keep the sheet with respondents' names?","o":["03_Xom_malumot (restricted)","05_Hisobot","06_Manbalar","In the root of My Drive, open to everyone"],"a":0,"e":"Raw data goes in a separate, restricted folder."},
+   {"q":"How do you find out who changed a value in the sheet?","o":["View the cell history","Ask everyone on Telegram","Delete the file and create it again","I will write a formula"],"a":0,"e":"Right-click → Show edit history."},
+   {"q":"What should be done with the option “Editors can change permissions and share” for a confidential file?","o":["Delete","Turn it on","It makes no difference","Make the file public"],"a":0,"e":"Otherwise an editor can share the file with others too."}]
   </script></div>
 </section>
 
@@ -1030,7 +1030,7 @@ code{color:var(--accent)}
     <li>In the report include screenshots of the folder structure, the formulas (View → Show formulas) and the share dialog.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment: a survey topic"><script type="application/json">
-  ["Students’ daily sleep duration and academic performance","Frequency of public transport use and satisfaction","The structure of students’ monthly expenses","Time spent reading books (per week)","Playing sports and mood","Number of online purchases and payment method","Part-time work and skipped classes","Daily time on social media and sleep","Satisfaction with dormitory conditions","Parental influence on career choice (1–5 scale)","Eating habits: at home and away from home","Participation in volunteering and motivation"]
+  ["Students' daily sleep duration and academic performance","Frequency of public transport use and satisfaction","Structure of students' monthly expenses","Time spent reading books (per week)","Doing sport and mood","Number of online purchases and payment method","Part-time work and missing classes","Daily time on social networks and sleep","Satisfaction with dormitory conditions","Parental influence on career choice (scale 1–5)","Eating habits: at home and away from home","Participation in volunteering and motivation"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1251,7 +1251,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1263,7 +1263,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1374,7 +1374,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Google Forms","d":"Google’ning bepul onlayn shakl va so‘rovnoma yaratish xizmati (forms.google.com). Javoblar avtomatik yig‘iladi va Google Sheets’ga ulanadi."},
-   {"t":"Shakl (form)","d":"An electronic questionnaire file made up of questions, a description, sections and settings. It is stored in Google Drive."},
-   {"t":"Savol turi","d":"The shape of the answer: short answer, paragraph, multiple choice, checkboxes, dropdown, linear scale, grid, date, time."},
-   {"t":"Required question","d":"A question without which the form cannot be submitted. It is marked with a red asterisk (*)."},
-   {"t":"Bo‘lim (Section)","d":"Dividing the form into pages. It makes it possible to send a respondent to a different section depending on the answer (branching)."},
-   {"t":"Javob validatsiyasi","d":"A rule that checks the answer being entered: age — a number from 16 to 99, email — in a correct format."},
-   {"t":"Responses tab","d":"Kelgan javoblarning xulosasi (diagrammalar), har bir savol va har bir respondent bo‘yicha ko‘rinishi; Sheets’ga bog‘lash."},
-   {"t":"Confirmation message","d":"The text a respondent sees after submitting the form: thanks and where the results will be published."}
+   {"t":"Google Forms","d":"Google’s free online service for creating forms and surveys (forms.google.com). Responses are collected automatically and linked to Google Sheets."},
+   {"t":"Form","d":"An electronic questionnaire file consisting of questions, a description, sections and settings. It is stored in Google Drive."},
+   {"t":"Question type","d":"The answer format: short answer, paragraph, multiple choice, checkboxes, drop-down, linear scale, grid, date, time."},
+   {"t":"Required question (Required)","d":"A question without whose answer the form cannot be submitted. It is marked with a red asterisk (*)."},
+   {"t":"Section","d":"Splitting a form into pages. It allows sending people to another section depending on the answer (branching)."},
+   {"t":"Response validation","d":"A rule that checks the entered answer: age is a number from 16 to 99, email is in the correct format."},
+   {"t":"Responses tab","d":"A summary of received responses (charts), views by question and by respondent; linking to Sheets."},
+   {"t":"Confirmation message","d":"The text a respondent sees after submitting: thanks and where the results will be published."}
   ]
   </script></div>
 </section>
@@ -682,10 +682,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">Note</span><p>Google updates the interface of its services from time to time: button names or positions may change slightly (for example, the distribution button is “Send” in some versions and “Publish” in newer ones). The logic stays the same: <b>build → configure → test → distribute → monitor</b>.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"Using Google Forms requires a paid subscription.","a":false,"e":"It is free with a Google account."},
+  [{"s":"A paid subscription is needed to use Google Forms.","a":false,"e":"It is free with a Google account."},
    {"s":"Responses can be linked to a Google Sheets spreadsheet.","a":true,"e":"The “Link to Sheets” button on the Responses tab."},
-   {"s":"A response submitted in Preview mode is also added to the real responses.","a":true,"e":"Yes! That is why test responses must be deleted before distribution (Responses → ⋮ → delete all responses)."},
-   {"s":"Sections make it possible to direct a respondent to different questions depending on the answer.","a":true,"e":"“Go to section based on answer”."}]
+   {"s":"A response sent in Preview mode is also added to the real responses.","a":true,"e":"Yes! That is why test responses must be deleted before distributing (Responses → ⋮ → delete all responses)."},
+   {"s":"Sections make it possible to direct a respondent to other questions depending on the answer.","a":true,"e":"“Go to section based on answer”."}]
   </script></div>
 </section>
 
@@ -702,7 +702,7 @@ code{color:var(--accent)}
     <li><div class="st-title">Monitor and close</div><p>Watch the number of answers, send a reminder, and once there are enough switch off “Accepting responses”.</p></li>
   </ol>
   <div class="w-order" data-title="Put the process in order"><script type="application/json">
-  ["Prepare the research goal and the list of questions on paper","forms.google.com’da yangi bo‘sh shakl yaratish","Enter the title, description and questions","Adjust the settings for an anonymous survey","Test it via Preview and delete the test responses","Distribute by link or QR code","Monitor the responses and close the survey"]
+  ["Prepare the research aim and list of questions on paper","Create a new blank form at forms.google.com","Enter the title, description and questions","Adjust the settings for an anonymous survey","Test with Preview and delete the test responses","Distribute by link or QR code","Monitor responses and close the survey"]
   </script></div>
 </section>
 
@@ -772,60 +772,60 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a02-gf'); if(!w) return;
-    var TY={short:'Qisqa javob',para:'Paragraf',mc:'Multiple choice',cb:'Checkboxes',dd:'Drop-down list',scale:'Chiziqli shkala',date:'Sana'};
+    var TY={short:'Short answer',para:'Paragraph',mc:'Multiple choice',cb:'Checkboxes',dd:'Drop-down list',scale:'Linear scale',date:'Date'};
     var DEF_MSG='Your response has been recorded.';
-    var F={title:'Nomsiz shakl',desc:'',q:[{t:'',ty:'mc',o:['Variant 1'],req:false,min:1,max:5}],set:{email:'no',limit:false,edit:false,prog:false,shuf:false,summ:false,accept:true,msg:DEF_MSG},resp:[],seen:false};
+    var F={title:'Untitled form',desc:'',q:[{t:'',ty:'mc',o:['Variant 1'],req:false,min:1,max:5}],set:{email:'no',limit:false,edit:false,prog:false,shuf:false,summ:false,accept:true,msg:DEF_MSG},resp:[],seen:false};
     var tab='ed', main=w.querySelector('.gf-main');
     function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
     function opts(q){ return q.o.map(function(x){return x.trim();}).filter(Boolean); }
     var RQ=[
-      ['Sarlavha yozilgan; tavsifda «anonim» so‘zi va vaqt («daqiqa») bor',function(){ return F.title.trim()!=='Nomsiz shakl' && F.title.trim().length>=5 && /anonim/i.test(F.desc) && /daqiqa/i.test(F.desc); }],
+      ['A title is written; the description has the word “anonymous” and the time (“minutes”)',function(){ return F.title.trim()!=='Untitled form' && F.title.trim().length>=5 && /anonim/i.test(F.desc) && /daqiqa/i.test(F.desc); }],
       ['At least 6 questions, each with its text written',function(){ return F.q.length>=6 && F.q.every(function(q){return q.t.trim().length>=5;}); }],
       ['At least 4 different question types are used',function(){ var s={}; F.q.forEach(function(q){s[q.ty]=1;}); return Object.keys(s).length>=4; }],
       ['At least one linear scale from 1 to 5 (or more)',function(){ return F.q.some(function(q){return q.ty==='scale'&&q.min===1&&q.max>=5;}); }],
-      ['At least 2 distinct, non-repeating options in multiple-choice questions',function(){ var c=F.q.filter(function(q){return q.ty==='mc'||q.ty==='cb'||q.ty==='dd';}); return c.length>0 && c.every(function(q){ var o=opts(q).map(function(x){return x.toLowerCase();}); return o.length>=2 && o.filter(function(x,i){return o.indexOf(x)===i;}).length===o.length; }); }],
-      ['There are required questions, but not all of them',function(){ var n=F.q.filter(function(q){return q.req;}).length; return n>=1 && n<F.q.length; }],
-      ['Settings for an anonymous survey: email is not collected, the progress bar is on, and your own confirmation message is written',function(){ return F.set.email==='no' && F.set.prog && F.set.msg.trim()!==DEF_MSG && F.set.msg.trim().length>=10; }],
-      ['At least 3 test responses were submitted in “Preview” and viewed in “Responses”',function(){ return F.resp.length>=3 && F.seen; }]
+      ['Choice questions have ≥2 non-repeating options',function(){ var c=F.q.filter(function(q){return q.ty==='mc'||q.ty==='cb'||q.ty==='dd';}); return c.length>0 && c.every(function(q){ var o=opts(q).map(function(x){return x.toLowerCase();}); return o.length>=2 && o.filter(function(x,i){return o.indexOf(x)===i;}).length===o.length; }); }],
+      ['There are required questions, but not all are',function(){ var n=F.q.filter(function(q){return q.req;}).length; return n>=1 && n<F.q.length; }],
+      ['Anonymous survey settings: email is not collected, the progress bar is on, your own confirmation message is written',function(){ return F.set.email==='no' && F.set.prog && F.set.msg.trim()!==DEF_MSG && F.set.msg.trim().length>=10; }],
+      ['At least 3 test responses sent in “Preview” and viewed in “Responses”',function(){ return F.resp.length>=3 && F.seen; }]
     ];
     function check(){
       var rl=w.querySelector('.gf-rl'), n=0; rl.innerHTML='';
       RQ.forEach(function(r,i){ var ok=r[1](); if(ok) n++; var d=document.createElement('div'); d.className=ok?'ok':''; d.textContent=(ok?'✅ ':'⬜ ')+(i+1)+'. '+r[0]; rl.appendChild(d); });
       w.querySelector('.gf-sc').textContent=n+' / '+RQ.length+(n===RQ.length?' 🎉':'');
       w.querySelector('.gf-rc').textContent=F.resp.length;
-      if(window.KG&&window.KG.setScore) window.KG.setScore('a02-gf',n,RQ.length,'Requirements of the Forms simulator');
+      if(window.KG&&window.KG.setScore) window.KG.setScore('a02-gf',n,RQ.length,'Forms simulator requirements');
     }
     function ed(){
       var h='<div class="gf-c head"><input type="text" class="gf-title" data-f="title" value="'+esc(F.title)+'" aria-label="shakl sarlavhasi"><textarea rows="3" data-f="desc" placeholder="Shakl tavsifi (murojaat): kim so‘rayapti, maqsad, necha daqiqa, anonimmi…" aria-label="shakl tavsifi">'+esc(F.desc)+'</textarea></div>';
       F.q.forEach(function(q,i){
         h+='<div class="gf-c q" data-i="'+i+'"><div class="gf-row"><input type="text" data-k="t" value="'+esc(q.t)+'" placeholder="Savol matni" aria-label="savol matni"><select data-k="ty" aria-label="savol turi">'+Object.keys(TY).map(function(k){return '<option value="'+k+'"'+(k===q.ty?' selected':'')+'>'+TY[k]+'</option>';}).join('')+'</select></div>';
         if(q.ty==='mc'||q.ty==='cb'||q.ty==='dd') h+='<textarea rows="3" data-k="o" placeholder="Har bir variant — alohida qatorda" aria-label="variantlar">'+esc(q.o.join('\n'))+'</textarea>';
-        if(q.ty==='scale') h+='<div class="gf-row"><label>dan <select data-k="min"><option'+(q.min===0?' selected':'')+'>0</option><option'+(q.min===1?' selected':'')+'>1</option></select></label><label>gacha <select data-k="max">'+[2,3,4,5,6,7,8,9,10].map(function(v){return '<option'+(q.max===v?' selected':'')+'>'+v+'</option>';}).join('')+'</select></label></div>';
+        if(q.ty==='scale') h+='<div class="gf-row"><label>to <select data-k="min"><option'+(q.min===0?' selected':'')+'>0</option><option'+(q.min===1?' selected':'')+'>1</option></select></label><label>to <select data-k="max">'+[2,3,4,5,6,7,8,9,10].map(function(v){return '<option'+(q.max===v?' selected':'')+'>'+v+'</option>';}).join('')+'</select></label></div>';
         if(q.ty==='short') h+='<div style="color:var(--muted);font-size:.88rem">Short answer text…</div>';
         if(q.ty==='para') h+='<div style="color:var(--muted);font-size:.88rem">Long answer text…</div>';
         if(q.ty==='date') h+='<div style="color:var(--muted);font-size:.88rem">📅 day / month / year</div>';
-        h+='<div class="gf-tools"><button type="button" data-a="up" title="Yuqoriga">⬆</button><button type="button" data-a="cp" title="Nusxa">⧉</button><button type="button" data-a="del" title="O‘chirish">🗑</button><label><input type="checkbox" data-k="req"'+(q.req?' checked':'')+'> Majburiy</label></div></div>';
+        h+='<div class="gf-tools"><button type="button" data-a="up" title="Yuqoriga">⬆</button><button type="button" data-a="cp" title="Nusxa">⧉</button><button type="button" data-a="del" title="O‘chirish">🗑</button><label><input type="checkbox" data-k="req"'+(q.req?' checked':'')+'> Required</label></div></div>';
       });
-      h+='<button class="btn primary sm" type="button" data-a="add">➕ Savol qo‘shish</button>';
+      h+='<button class="btn primary sm" type="button" data-a="add">➕ Add question</button>';
       main.innerHTML=h;
     }
     function st(){
       var s=F.set;
-      main.innerHTML='<div class="gf-c gf-set"><b>Javoblar</b>'+
-        '<label>Email manzillarni to‘plash<select data-s="email"><option value="no"'+(s.email==='no'?' selected':'')+'>To‘planmasin</option><option value="ver"'+(s.email==='ver'?' selected':'')+'>Tasdiqlangan (Google hisobidan)</option><option value="inp"'+(s.email==='inp'?' selected':'')+'>Respondent o‘zi kiritadi</option></select></label>'+
-        '<label>1 ta javob bilan cheklash (Google hisobiga kirish talab qilinadi)<input type="checkbox" data-s="limit"'+(s.limit?' checked':'')+'></label>'+
-        '<label>Yuborilgandan keyin tahrirlashga ruxsat<input type="checkbox" data-s="edit"'+(s.edit?' checked':'')+'></label>'+
-        '<label>Javob qabul qilinmoqda<input type="checkbox" data-s="accept"'+(s.accept?' checked':'')+'></label>'+
-        '<b style="display:block;margin-top:12px">Taqdimot</b>'+
-        '<label>Progress chizig‘ini ko‘rsatish<input type="checkbox" data-s="prog"'+(s.prog?' checked':'')+'></label>'+
-        '<label>Savollar tartibini aralashtirish<input type="checkbox" data-s="shuf"'+(s.shuf?' checked':'')+'></label>'+
-        '<label>Natijalar xulosasini respondentlarga ko‘rsatish<input type="checkbox" data-s="summ"'+(s.summ?' checked':'')+'></label>'+
-        '<div style="padding-top:10px">Tasdiqlash xabari:<textarea rows="2" data-s="msg">'+esc(s.msg)+'</textarea></div></div>'+
-        '<div class="gf-c" style="font-size:.9rem;color:var(--text-2)">💡 <b>Ethics note:</b> if email is collected or “Limit to 1 response” is on (it requires signing in to a Google account), respondents do not feel anonymous, and people without a Google account cannot answer. In an anonymous survey, use other methods against repeated responses: control the distribution, add an attention-check question, and clean the data afterwards.</div>';
+      main.innerHTML='<div class="gf-c gf-set"><b>Responses</b>'+
+        '<label>Collect email addresses<select data-s="email"><option value="no"'+(s.email==='no'?' selected':'')+'>Do not collect</option><option value="ver"'+(s.email==='ver'?' selected':'')+'>Verified (from the Google account)</option><option value="inp"'+(s.email==='inp'?' selected':'')+'>Entered by the respondent</option></select></label>'+
+        '<label>Limit to 1 response (Google sign-in required)<input type="checkbox" data-s="limit"'+(s.limit?' checked':'')+'></label>'+
+        '<label>Allow editing after submitting<input type="checkbox" data-s="edit"'+(s.edit?' checked':'')+'></label>'+
+        '<label>Accepting responses<input type="checkbox" data-s="accept"'+(s.accept?' checked':'')+'></label>'+
+        '<b style="display:block;margin-top:12px">Presentation</b>'+
+        '<label>Show progress bar<input type="checkbox" data-s="prog"'+(s.prog?' checked':'')+'></label>'+
+        '<label>Shuffle question order<input type="checkbox" data-s="shuf"'+(s.shuf?' checked':'')+'></label>'+
+        '<label>Show the results summary to respondents<input type="checkbox" data-s="summ"'+(s.summ?' checked':'')+'></label>'+
+        '<div style="padding-top:10px">Confirmation message:<textarea rows="2" data-s="msg">'+esc(s.msg)+'</textarea></div></div>'+
+        '<div class="gf-c" style="font-size:.9rem;color:var(--text-2)">💡 <b>Ethics reminder:</b> if email is collected or “1 response” is turned on (it requires signing in to Google), the respondent will not feel anonymous, and people without a Google account cannot answer. In an anonymous survey use other methods against repeat responses: control the distribution, add an attention question, clean the data afterwards.</div>';
     }
     function pv(){
       var s=F.set, Q=F.q.slice(); if(s.shuf) Q=Q.map(function(q,i){return [Math.random(),q,i];}).sort(function(a,b){return a[0]-b[0];}).map(function(x){return x[1];});
-      var h='<div class="gf-ph">'+(s.prog?'<div class="bar"><i></i></div>':'')+'<div class="pc h"><div style="font-size:1.3rem;font-weight:800">'+esc(F.title)+'</div><div style="white-space:pre-wrap;font-size:.9rem;margin-top:6px">'+esc(F.desc)+'</div>'+(s.email!=='no'?'<div style="margin-top:8px;font-size:.85rem;color:#5f6368">📧 Email: '+(s.email==='ver'?'talaba@gmail.com (avtomatik yoziladi)':'<input type="text" placeholder="Emailingiz">')+'</div>':'')+(Q.some(function(q){return q.req;})?'<div class="st" style="font-size:.82rem;margin-top:6px">* Majburiy savol</div>':'')+'</div>';
+      var h='<div class="gf-ph">'+(s.prog?'<div class="bar"><i></i></div>':'')+'<div class="pc h"><div style="font-size:1.3rem;font-weight:800">'+esc(F.title)+'</div><div style="white-space:pre-wrap;font-size:.9rem;margin-top:6px">'+esc(F.desc)+'</div>'+(s.email!=='no'?'<div style="margin-top:8px;font-size:.85rem;color:#5f6368">📧 Email: '+(s.email==='ver'?'talaba@gmail.com (filled in automatically)':'<input type="text" placeholder="Emailingiz">')+'</div>':'')+(Q.some(function(q){return q.req;})?'<div class="st" style="font-size:.82rem;margin-top:6px">* Required question</div>':'')+'</div>';
       if(!s.accept){ main.innerHTML=h+'<div class="pc">⛔ <b>«'+esc(F.title)+'» is no longer accepting responses.</b><br>If you think this is a mistake, contact the form owner.</div></div>'; return; }
       Q.forEach(function(q){
         var i=F.q.indexOf(q), nm='p'+i, o=opts(q);
@@ -835,11 +835,11 @@ code{color:var(--accent)}
         if(q.ty==='date') h+='<input type="date" name="'+nm+'">';
         if(q.ty==='mc') h+=o.map(function(x){return '<label><input type="radio" name="'+nm+'" value="'+esc(x)+'"> '+esc(x)+'</label>';}).join('');
         if(q.ty==='cb') h+=o.map(function(x){return '<label><input type="checkbox" name="'+nm+'" value="'+esc(x)+'"> '+esc(x)+'</label>';}).join('');
-        if(q.ty==='dd') h+='<select name="'+nm+'"><option value="">Tanlang</option>'+o.map(function(x){return '<option>'+esc(x)+'</option>';}).join('')+'</select>';
+        if(q.ty==='dd') h+='<select name="'+nm+'"><option value="">Choose</option>'+o.map(function(x){return '<option>'+esc(x)+'</option>';}).join('')+'</select>';
         if(q.ty==='scale'){ var a=[]; for(var v=q.min;v<=q.max;v++) a.push('<label>'+v+'<input type="radio" name="'+nm+'" value="'+v+'"></label>'); h+='<div class="sc">'+a.join('')+'</div>'; }
         h+='</div>';
       });
-      h+='<button class="sub" type="button">Yuborish</button> <span class="pv-msg" style="font-size:.85rem;color:#D93025"></span></div>';
+      h+='<button class="sub" type="button">Submit</button> <span class="pv-msg" style="font-size:.85rem;color:#D93025"></span></div>';
       main.innerHTML=h;
       main.querySelector('.sub').addEventListener('click',function(){
         var ans={}, bad=0;
@@ -852,17 +852,17 @@ code{color:var(--accent)}
           c.classList.toggle('err', q.req && empty); if(q.req&&empty) bad++;
           ans[i]=v;
         });
-        if(bad){ main.querySelector('.pv-msg').textContent='This question is required — please answer '+bad+' more question(s).'; return; }
+        if(bad){ main.querySelector('.pv-msg').textContent='This question is required: '+bad+' question(s) still need an answer.'; return; }
         F.resp.push(ans);
-        main.querySelector('.gf-ph').innerHTML='<div class="pc h"><div style="font-size:1.2rem;font-weight:800">'+esc(F.title)+'</div><p style="white-space:pre-wrap">'+esc(F.set.msg)+'</p><a href="#" class="pv-again" style="color:var(--gf)">Submit another response</a>'+(F.set.summ?'<p style="font-size:.85rem;color:#5f6368">📊 A summary of results is visible to respondents (setting is on)</p>':'')+'</div>';
+        main.querySelector('.gf-ph').innerHTML='<div class="pc h"><div style="font-size:1.2rem;font-weight:800">'+esc(F.title)+'</div><p style="white-space:pre-wrap">'+esc(F.set.msg)+'</p><a href="#" class="pv-again" style="color:var(--gf)">Submit another response</a>'+(F.set.summ?'<p style="font-size:.85rem;color:#5f6368">📊 The results summary is open to respondents (setting enabled)</p>':'')+'</div>';
         main.querySelector('.pv-again').addEventListener('click',function(e){ e.preventDefault(); pv(); });
         check();
       });
     }
     function rs(){
       F.seen=F.resp.length>0;
-      var h='<div class="gf-c gf-rs"><b style="font-size:1.1rem">'+F.resp.length+' ta javob</b> '+(F.set.accept?'<span style="color:var(--ok)">● accepting responses</span>':'<span style="color:var(--bad)">● qabul qilinmayapti</span>')+'<div style="font-size:.85rem;color:var(--text-2);margin:4px 0 10px">In the real Google Forms there is a “Link to Sheets” button here — the topic of the next practical class.</div>';
-      if(!F.resp.length) h+='<p>No responses yet. Fill out and submit the questionnaire on the “👁 Preview” tab.</p>';
+      var h='<div class="gf-c gf-rs"><b style="font-size:1.1rem">'+F.resp.length+' response(s)</b> '+(F.set.accept?'<span style="color:var(--ok)">● accepting responses</span>':'<span style="color:var(--bad)">● not being accepted</span>')+'<div style="font-size:.85rem;color:var(--text-2);margin:4px 0 10px">In real Google Forms there is a “Link to Sheets” button here: the topic of the next practical class.</div>';
+      if(!F.resp.length) h+='<p>No responses yet. Fill in and submit the questionnaire on the “👁 Preview” tab.</p>';
       else F.q.forEach(function(q,i){
         h+='<div class="rq"><b>'+esc(q.t||'Savol')+'</b> <small style="color:var(--muted)">('+TY[q.ty]+')</small>';
         if(q.ty==='mc'||q.ty==='cb'||q.ty==='dd'||q.ty==='scale'){
@@ -873,7 +873,7 @@ code{color:var(--accent)}
           keys.forEach(function(k){ h+='<div class="rb"><span>'+esc(k)+'</span><span><i style="width:'+((cnt[k]||0)/mx*100)+'%"></i></span><span>'+(cnt[k]||0)+'</span></div>'; });
         } else {
           var t=F.resp.map(function(r){return r[i];}).filter(Boolean).slice(-5);
-          h+= t.length? '<ul style="margin:6px 0 0">'+t.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>' : '<div style="color:var(--muted)">javob yo‘q</div>';
+          h+= t.length? '<ul style="margin:6px 0 0">'+t.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>' : '<div style="color:var(--muted)">no answer</div>';
         }
         h+='</div>';
       });
@@ -882,12 +882,12 @@ code{color:var(--accent)}
     }
     function sd(){
       var code='forms.gle/'+(F.title.length*7919%100000).toString(36)+'Xa2';
-      main.innerHTML='<div class="gf-c gf-send"><b>📤 Shaklni yuborish</b>'+
-        '<p><b>🔗 Havola:</b><code>https://docs.google.com/forms/d/e/1FAIpQL…/viewform</code><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="sh"> Havolani qisqartirish</label><code class="shc" style="display:none">https://'+code+'</code></p>'+
-        '<p><b>✉ Email:</b> recipients’ addresses, subject and message. When you send it to a defined list, it is easy to calculate the response rate.</p>'+
+      main.innerHTML='<div class="gf-c gf-send"><b>📤 Send the form</b>'+
+        '<p><b>🔗 Link:</b><code>https://docs.google.com/forms/d/e/1FAIpQL…/viewform</code><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="sh"> Shorten the link</label><code class="shc" style="display:none">https://'+code+'</code></p>'+
+        '<p><b>✉ Email:</b> recipients’ addresses, subject and message. When sent to a specific list, the response rate is easy to calculate.</p>'+
         '<p><b>&lt;/&gt; Saytga joylash (embed):</b><code>&lt;iframe src="https://docs.google.com/forms/d/e/…/viewform?embedded=true" width="640" height="800"&gt;&lt;/iframe&gt;</code></p>'+
-        '<p><b>▦ QR code:</b> turn the link into a QR code (for example, with the browser’s “Create QR code” function) and post it on the notice board of a lecture hall or dormitory.</p>'+
-        '<p><b>👥 Collaborators:</b> ⋮ → “Add collaborators” — team members can edit the form (respondents cannot!).</p></div>';
+        '<p><b>▦ QR code:</b> turn the link into a QR code (for example, with the browser’s “Create QR code” function) and put it on a lecture-room or dormitory noticeboard.</p>'+
+        '<p><b>👥 Co-authors:</b> ⋮ → “Add collaborators”: team members can edit the form (respondents cannot!).</p></div>';
       main.querySelector('.sh').addEventListener('change',function(){ main.querySelector('.shc').style.display=this.checked?'block':'none'; });
     }
     function show(){ [].forEach.call(w.querySelectorAll('.gf-top button'),function(b){b.className=b.dataset.t===tab?'on':'';}); ({ed:ed,set:st,pv:pv,rs:rs,sd:sd})[tab](); check(); }
@@ -978,9 +978,9 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-trials" data-title="Predict the effect of the setting"><script type="application/json">
-  [{"t":"Limit to 1 response","task":"<p>The questionnaire was sent to rural school teachers via Telegram. “Limit to 1 response” is on.</p>","predict":{"q":"What could happen?","o":["Teachers who have no Google account or are not signed in cannot respond","Nothing changes","The number of responses doubles","Anketa ochilmaydi"],"a":0},"result":"The respondent is required to sign in to a Google account.","why":"This setting stops duplicates, but narrows coverage — the sample may become skewed."},
-   {"t":"Shuffling scale options","task":"<p>In the question “Level of satisfaction: 1 2 3 4 5”, “Shuffle option order” is switched on (with the multiple-choice type).</p>","predict":{"q":"Oqibati?","o":["The respondent sees a disordered scale and gets confused","Data quality improves","It has no effect","The scale is ordered automatically"],"a":0},"result":"Ordered options get mixed up.","why":"Shuffling is only for unordered (nominal) options: a list of networks, reasons."},
-   {"t":"Preview’dagi sinov","task":"<p>You filled out the questionnaire 5 times in Preview, then distributed the link.</p>","predict":{"q":"What happens in the responses table?","o":["The 5 test responses stay mixed in with the real ones","The test responses are deleted automatically","The test responses are on a separate sheet","Nothing was saved"],"a":0},"result":"The test responses were saved too.","why":"Before distribution: Responses → ⋮ → “Delete all responses”."}]
+  [{"t":"Limit to 1 response","task":"<p>The questionnaire was sent to village school teachers via Telegram. “Limit to 1 response” is on.</p>","predict":{"q":"What can happen?","o":["Teachers without a Google account or not signed in cannot answer","Nothing changes","The number of responses doubles","The questionnaire does not open"],"a":0},"result":"The respondent is required to sign in to a Google account.","why":"This setting stops duplicates but narrows coverage: the sample may be skewed."},
+   {"t":"Shuffling scale options","task":"<p>“Shuffle option order” is on for the question “Satisfaction level: 1 2 3 4 5” (of the multiple choice type).</p>","predict":{"q":"The consequence?","o":["The respondent sees a jumbled scale and gets confused","Data quality improves","It has no effect at all","The scale sorts itself automatically"],"a":0},"result":"Ordered options get mixed up.","why":"Shuffling is only for unordered (nominal) options: a list of networks, reasons."},
+   {"t":"A test in Preview","task":"<p>You filled in the questionnaire 5 times in Preview and then distributed the link.</p>","predict":{"q":"What happens in the response table?","o":["The 5 test responses are mixed in with the real ones","Test responses are deleted automatically","Test responses go to a separate sheet","Nothing is saved"],"a":0},"result":"The test responses are saved too.","why":"Before distributing: Responses → ⋮ → “Delete all responses”."}]
   </script></div>
 </section>
 
@@ -1004,7 +1004,7 @@ code{color:var(--accent)}
     <li><div class="st-title">Closing</div><p>Switch off “Accepting responses” and write a closing message. Then export (Practical 3).</p></li>
   </ol>
   <div class="w-match" data-title="Situation and the right action"><script type="application/json">
-  [["Respondents are in a Telegram group","A shortened link + an introductory text"],["Students stand in line at the canteen","A notice with a QR code"],["Visitors to the department website","Embed (iframe) code"],["A defined list: 60 master’s students’ emails","Send by email"],["The required number of responses has been collected","Switch off “Accepting responses”"],["A colleague needs to edit the questionnaire together with you","Hammualliflar qo‘shish"]]
+  [["The respondents are in a Telegram group","A shortened link + a message"],["Students queue in the canteen","A notice with a QR code"],["Visitors to the department website","Embed (iframe) code"],["A specific list: emails of 60 master’s students","Sending by email"],["The required number of responses has been collected","Turn off “Accepting responses”"],["A colleague needs to edit the questionnaire with you","Add collaborators"]]
   </script></div>
 </section>
 
@@ -1012,13 +1012,13 @@ code{color:var(--accent)}
   <h2>Independent tasks</h2>
   <p class="lead-p"><b>Tasks 1–8</b> are the 8 requirements in the Forms simulator (section 2.2): they are checked automatically. Tasks 9–10 below are situational tests.</p>
   <div class="w-quiz" data-title="9. The researcher's decision"><script type="application/json">
-  [{"q":"An anonymous survey: “Have you encountered cases of corruption at the university?” Which set of settings is correct?","o":["Email is not collected, the 1-response limit is off, the results summary is closed","Verified email is collected, the 1-response limit is on","The respondent enters their own email","The results summary is open to everyone"],"a":0,"e":"On a sensitive topic, anonymity comes first."},
-   {"q":"The cleanest way to ask about age?","o":["Short answer + validation: a number, from 16 to 99","Paragraf","Katakchalar 16, 17, … 99","Date of birth in the Date type (required)"],"a":0,"e":"Clean numeric data, without unnecessary personal data."},
-   {"q":"Which type and setting for “Which social networks do you use?”","o":["Checkboxes + an “Other” option","Multiple choice","Chiziqli shkala","Qisqa javob"],"a":0,"e":"Multiple answers + “Other” for unexpected options."},
-   {"q":"What do you do so that people who answer “No” to “Do you work?” do not see the questions about work?","o":["Put the work questions in a separate section and set up “Go to section based on answer”","Make the work questions required","Shuffle question order","Email yig‘ish"],"a":0,"e":"Branching — through sections."}]
+  [{"q":"An anonymous survey: “Have you come across cases of corruption at the university?” Which set of settings is right?","o":["Email not collected, 1-response limit off, results summary hidden","Verified email collected, 1-response limit on","The respondent types in their own email","Results summary open to everyone"],"a":0,"e":"On a sensitive topic anonymity comes first."},
+   {"q":"The cleanest way to ask about age?","o":["Short answer + validation: a number from 16 to 99","Paragraph","Checkboxes 16, 17, … 99","Date of birth as a date question (required)"],"a":0,"e":"A clean number, with no unnecessary personal data."},
+   {"q":"Which type and setting for “Which social networks do you use?”","o":["Checkboxes + an “Other” option","Multiple choice","Linear scale","Short answer"],"a":0,"e":"Several answers + “Other” for unexpected options."},
+   {"q":"How do you keep those who answer “No” to “Do you work?” from seeing the questions about work?","o":["Put the work questions in a separate section and set up “go to section based on answer”","Make the work questions required","Shuffle question order","Collect email"],"a":0,"e":"Branching, done through sections."}]
   </script></div>
   <div class="w-match" data-title="10. Question and Google Forms type"><script type="application/json">
-  [["“When did you last go to the library?”","Sana"],["“Rate the library, the canteen and the Wi-Fi from 1 to 5”","Multiple choice grid"],["“Your faculty?” (14 faculties)","Drop-down list"],["“Would you recommend the university to your friends? 0–10”","Chiziqli shkala"],["“Your suggestion for improving student life”","Paragraf"],["«Sizning jinsingiz?»","Multiple choice"]]
+  [["“When did you last visit the library?”","Date"],["“Rate the library, canteen and Wi-Fi from 1 to 5”","Multiple choice grid (grid)"],["“Your faculty?” (14 faculties)","Drop-down list"],["“Would you recommend the university to your friends? 0–10”","Linear scale"],["“Your suggestion for improving student life”","Paragraph"],["“Your gender?”","Multiple choice"]]
   </script></div>
 </section>
 
@@ -1054,11 +1054,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"Where is a form created in Google Forms stored?","o":["In Google Drive, automatically","On the computer’s desktop","Only in the browser’s memory","Email ichida"],"a":0,"e":"There is no separate “save” button."},
-   {"q":"Which question type allows choosing several answers?","o":["Checkboxes","Multiple choice","Drop-down list","Chiziqli shkala"],"a":0,"e":"Checkboxes — several; round buttons — one."},
-   {"q":"What is the side effect of the “Limit to 1 response” setting?","o":["The respondent is required to sign in to a Google account","The number of questions decreases","The questionnaire becomes colorless","Javoblar o‘chadi"],"a":0,"e":"Respondents without an account are left out."},
-   {"q":"Which three views are on the Responses tab?","o":["Summary, Question, Individual","Color, Font, Image","Questions, Settings, Theme","Excel, Word, PowerPoint"],"a":0,"e":"Overall charts, by question and by each respondent."},
-   {"q":"What is done first when a survey ends?","o":["Switch off “Accepting responses”","Deleting the form","Switching on email collection","Savollarni aralashtirish"],"a":0,"e":"Then the data is exported and analyzed."}]
+  [{"q":"Where is a form created in Google Forms stored?","o":["In Google Drive, automatically","On the computer’s desktop","Only in the browser’s memory","Inside an email"],"a":0,"e":"There is no separate “save” button."},
+   {"q":"Which question type lets you choose several answers?","o":["Checkboxes","Multiple choice","Drop-down list","Linear scale"],"a":0,"e":"Checkboxes allow several, radio buttons one."},
+   {"q":"A side effect of the “Limit to 1 response” setting?","o":["The respondent is required to sign in to a Google account","The number of questions decreases","The questionnaire loses its colour","Responses are deleted"],"a":0,"e":"Respondents without an account are left out."},
+   {"q":"Which three views are on the Responses tab?","o":["Summary, Question, Individual","Colour, Font, Image","Questions, Settings, Theme","Excel, Word, PowerPoint"],"a":0,"e":"Overall charts, by question and by each respondent."},
+   {"q":"What is done first once a survey is over?","o":["Turn off “Accepting responses”","Delete the form","Turn on email collection","Shuffle the questions"],"a":0,"e":"Then the data are exported and analysed."}]
   </script></div>
 </section>
 
@@ -1086,7 +1086,7 @@ code{color:var(--accent)}
     <li>A short report (1 page): how many invitations, how many answers, the response rate; which questions were difficult for respondents; what you would change next time.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Students’ reading habits","Satisfaction with the university canteen services","Students and mobile games","Young people’s attitude to sport","Students’ part-time work","Time spent on social networks","Students’ sleep patterns","Online shopping habits","Motives for choosing a profession","Participation in university events","Living conditions in the dormitory","Students’ financial literacy"]
+  ["Students’ book-reading habits","Satisfaction with university canteen services","Students and mobile games","Young people’s attitudes to sport","Students’ part-time work","Time spent on social networks","Students’ sleep patterns","Online shopping habits","Motives for choosing a profession","Participation in university events","Living conditions in the dormitory","Students’ financial literacy"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1306,7 +1306,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1318,7 +1318,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1429,7 +1429,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

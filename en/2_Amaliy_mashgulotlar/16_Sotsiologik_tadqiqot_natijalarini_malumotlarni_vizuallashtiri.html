@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Key indicator (KPI, key performance indicator)","d":"The number that answers the research question directly and matters most for decision-making: “3+ hours a day on social networks — 48%.”"},
-   {"t":"Dashboard","d":"A visual panel that shows several key indicators and charts on one screen with a single logic (Looker Studio, Excel, Power BI)."},
-   {"t":"Infografika","d":"A visual story, often one page long, that combines data, charts, icons and short text."},
-   {"t":"Vizual ierarxiya","d":"The most important element is the biggest and most eye-catching: order created through size, color and placement."},
-   {"t":"Action title","d":"A title that tells not what the chart shows, but what conclusion follows from it."},
-   {"t":"Data-ink ratio","d":"Edward Tufte’s idea: as much as possible of the “ink” in a chart should show data, not decoration."},
-   {"t":"Truncated axis","d":"In a bar chart, the Y axis starting not at 0 but at, say, 40 — differences look excessively large."},
-   {"t":"Kross-jadval (crosstab)","d":"A distribution by two attributes: for example, year of study × “reads books or not.” The main tool for comparing groups."}
+   {"t":"Key performance indicator (KPI)","d":"The most important figure for decision-making that directly answers the research question: “3+ hours a day online: 48%”."},
+   {"t":"Dashboard","d":"A visual panel showing several key indicators and charts on one screen with a single logic (Looker Studio, Excel, Power BI)."},
+   {"t":"Infographic","d":"A visual story, often one page long, combining data, charts, icons and short text."},
+   {"t":"Visual hierarchy","d":"The most important element should be the largest and most prominent: order through size, colour and position."},
+   {"t":"Action title","d":"A title that says what conclusion follows from the chart, not what the chart shows."},
+   {"t":"Data-ink ratio","d":"Edward Tufte's idea: as much of the “ink” in a chart as possible should show data, not decoration."},
+   {"t":"Truncated axis","d":"When the Y axis of a column chart starts not at 0 but at, say, 40, so differences look far too large."},
+   {"t":"Crosstab","d":"A distribution by two variables, for example year × “reads books”. The main tool for comparing groups."}
   ]
   </script></div>
 </section>
@@ -681,13 +681,13 @@ code{color:var(--accent)}
     <tr><td>Change over time</td><td>Line chart</td><td>Library visits by month</td></tr>
     <tr><td>To compare groups</td><td>Clustered columns, cross-table</td><td>Share of 3+ hours by year of study</td></tr>
     <tr><td>One important number</td><td>A “big number” card (KPI card)</td><td>“37% of students read books in their free time”</td></tr>
-    <tr><td>Exact values are needed</td><td>Table</td><td>A full frequency table in the appendix</td></tr>
+    <tr><td>Exact values are needed</td><td>Schedule</td><td>A full frequency table in the appendix</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"In the presentation, showing a chart for every question in the survey is the most complete and the best way.","a":false,"e":"Asosiy ko‘rsatkichlar tanlanadi; qolganlari ilovaga (jadval sifatida) o‘tadi."},
-   {"s":"A line chart is suitable for showing change over months.","a":true,"e":"A time series is the classic job of a line chart."},
-   {"s":"Not starting the Y axis at 0 in a bar chart can exaggerate the difference.","a":true,"e":"The axis starts at 0 so that bar length is proportional to the value."},
-   {"s":"A pie chart with 9 slices is convenient for comparison.","a":false,"e":"A pie with many slices is hard to read — a sorted bar chart is better."}]
+  [{"s":"Showing a chart for every survey question in a presentation is the most complete and best way.","a":false,"e":"Key indicators are selected; the rest go to the appendix (as tables)."},
+   {"s":"A line chart suits showing change by month.","a":true,"e":"Time series is the classic job of a line chart."},
+   {"s":"Not starting the Y axis of a column chart at 0 can exaggerate differences.","a":true,"e":"The axis starts at 0 so that bar length is proportional to the value."},
+   {"s":"A pie chart with 9 slices is convenient for comparison.","a":false,"e":"A pie with many slices is hard to read; a sorted bar chart is better."}]
   </script></div>
 </section>
 
@@ -781,34 +781,34 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a16-kp'); if(!w) return;
     var K=[
-      ["Distribution of daily time on social networks","4 guruh: <1, 1–3, 3–5, 5+ soat",1,"The core of the question: how much time is spent?"],
+      ["Distribution of daily time online","4 guruh: <1, 1–3, 3–5, 5+ soat",1,"The core of the question: how much time is spent?"],
       ["Main platform","Telegram, Instagram, YouTube, TikTok",1,"Shows what free time is spent on."],
       ["Share of 3+ hours by year of study","56% → 38%",1,"The difference between groups is the most interesting finding."],
-      ["Share of those who read books","37%",1,"The link with other free-time activities (the consequence)."],
-      ["Respondentlar jinsi","88 yigit / 112 qiz",0,"Context: a note line is enough, a separate chart is not required."],
-      ["Time to complete the questionnaire","o‘rtacha 7 daqiqa",0,"Useful for the methodology, but does not answer the research question."],
+      ["Share of those who read books","37%",1,"The link with other free-time activities (a consequence)."],
+      ["Respondents' gender","88 yigit / 112 qiz",0,"Context: a mention in the note line is enough; a separate chart is not needed."],
+      ["Time taken to fill in the questionnaire","7 minutes on average",0,"Useful for methodology but does not answer the research question."],
       ["Respondent ID numbers","R001…R200",0,"Texnik maydon; vizuallashtirilmaydi."],
-      ["Kutubxonaga tashriflar","sentabr–dekabr",0,"Boshqa manba (ma’muriy) va mavsumiy (imtihon) omil; asosiy KPI emas, ehtiyotkor izoh bilan ilovaga."],
-      ["Smartfon brendi","was not in the survey",0,"An indicator that is not in the data — it cannot be added."],
-      ["Average hours of sleep","6.4 hours",0,"Qiziq, lekin tarmoq vaqti bilan bog‘liqligi tekshirilmagan; kelgusi tadqiqot uchun."]
+      ["Library visits","September–December",0,"A different (administrative) source and a seasonal (exam) factor; not a main KPI, goes to the appendix with a cautious note."],
+      ["Smartphone brand","it was not in the survey",0,"An indicator that is not in the data cannot be added."],
+      ["Average hours of sleep","6.4 hours",0,"Interesting, but its link with time online has not been tested; for future research."]
     ];
     var L=w.querySelector('.a16-l'), S=w.querySelector('.a16-s'), N=w.querySelector('.a16-n'), lock=false;
     function chiz(){lock=false;S.textContent='';L.innerHTML=K.map(function(k,i){return '<div class="a16-c" data-i="'+i+'" role="button" tabindex="0"><b>'+k[0]+'</b><small>'+k[1]+'</small><div class="a16-e">'+k[3]+'</div></div>';}).join('');
-      L.querySelectorAll('.a16-c').forEach(function(c){function t(){if(lock) return; if(!c.classList.contains('on')&&L.querySelectorAll('.on').length>=4){S.textContent='You can choose only 4.';return;} c.classList.toggle('on'); N.textContent=L.querySelectorAll('.on').length+'/4'; S.textContent='';} c.addEventListener('click',t); c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});}); N.textContent='0/4';}
+      L.querySelectorAll('.a16-c').forEach(function(c){function t(){if(lock) return; if(!c.classList.contains('on')&&L.querySelectorAll('.on').length>=4){S.textContent='You can select only 4.';return;} c.classList.toggle('on'); N.textContent=L.querySelectorAll('.on').length+'/4'; S.textContent='';} c.addEventListener('click',t); c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});}); N.textContent='0/4';}
     w.querySelector('.a16-go').addEventListener('click',function(){
-      var on=L.querySelectorAll('.on'); if(on.length<4){S.textContent='Choose 4 indicators.';return;} lock=true; var s=0;
+      var on=L.querySelectorAll('.on'); if(on.length<4){S.textContent='Select 4 indicators.';return;} lock=true; var s=0;
       L.querySelectorAll('.a16-c').forEach(function(c){var k=K[+c.dataset.i],o=c.classList.contains('on'); c.classList.remove('on'); if(o&&k[2]){s++;c.classList.add('ok');} else if(o){c.classList.add('no');} else if(k[2]){c.classList.add('mis');}});
-      S.textContent='Natija: '+s+'/4 to‘g‘ri. '+(s===4?'🏆 Exactly these 4 KPIs go to the center of the dashboard.':'A yellow dotted outline marks a KPI that was left unselected, red marks a secondary indicator. Read the notes.');
+      S.textContent='Result: '+s+'/4 correct. '+(s===4?'🏆 Exactly these 4 KPIs go to the centre of the dashboard.':'The yellow dashed line marks a KPI left unselected, red a secondary indicator. Read the notes.');
     });
     w.querySelector('.a16-rs').addEventListener('click',chiz); chiz();
   })();
   </script>
 
   <div class="w-quiz" data-title="Task 2. Situations on choosing indicators"><script type="application/json">
-  [{"q":"Research question: “How satisfied are students with the university canteen?” Which is the key KPI?","o":["Distribution of satisfaction levels (1–5 points)","Respondents’ birth month","Which browser the questionnaire was filled in with","How many times the survey link was clicked"],"a":0,"e":"The indicator that directly answers the question."},
-   {"q":"Six almost identical charts came out of the same data. What do you do?","o":["Keep the 1–2 that give the clearest conclusion and move the rest to the appendix","Show them all one after another","Make each one a different color","Shrink them all and fit them on one slide"],"a":0,"e":"Repeated visuals tire the listener."},
-   {"q":"n = 200 va jins tarkibi qayerda ko‘rsatiladi?","o":["In the note/source line at the bottom of the dashboard","In a separate large pie chart","Umuman ko‘rsatilmaydi","They are only said aloud"],"a":0,"e":"Context information — always visible, but not in the center."},
-   {"q":"Which finding best fits the “surprise” criterion?","o":["The share of those spending 3+ hours on social networks falls as the year of study rises","Students use social networks","Respondents filled in the questionnaire","The questionnaire has 15 questions"],"a":0,"e":"A new pattern worth discussing."}]
+  [{"q":"Research question: “How satisfied are students with the university canteen?” Which is the main KPI?","o":["Distribution of satisfaction levels (1–5 points)","Respondents' month of birth","The browser used to fill in the questionnaire","How many times the survey link was clicked"],"a":0,"e":"An indicator that answers the question directly."},
+   {"q":"The same data produced 6 almost identical charts. What do you do?","o":["Keep the 1–2 that give the clearest conclusion and move the rest to the appendix","Show them all one after another","Make each a different colour","Shrink them all onto one slide"],"a":0,"e":"Repeated visuals tire the listener."},
+   {"q":"Where are n = 200 and the gender composition shown?","o":["In the note/source line at the bottom of the dashboard","In a separate large pie chart","Nowhere at all","Only mentioned orally"],"a":0,"e":"Context information is always visible, but not in the centre."},
+   {"q":"Which finding best meets the “surprise” criterion?","o":["The share of those spending 3+ hours online falls as the year of study rises","Students use social networks","Respondents filled in the survey","The questionnaire has 15 questions"],"a":0,"e":"A new regularity worth discussing."}]
   </script></div>
 </section>
 
@@ -839,7 +839,7 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-match" data-title="Task 3. Indicator ↔ best-fitting form"><script type="application/json">
-  [["Library visits by month","Line chart"],["Reads / does not read books (2 parts)","A pie or donut chart"],["Users across 4 platforms","A bar chart in descending order"],["“37% of students read books” — one key number","A big number card"],["The exact frequencies of all 40 questions","Ilovadagi jadval"],["Year of study × reading books","A crosstab or grouped bars"]]
+  [["Library visits by month","Line chart"],["Reads books / does not read (2 parts)","Pie or doughnut chart"],["Users across 4 platforms","Column chart in descending order"],["“37% of students read books”: one key figure","Big number card"],["Exact frequencies of all 40 questions","Table in the appendix"],["Years × reading books","Crosstab or clustered columns"]]
   </script></div>
 
   <h3>Dashboard builder</h3>
@@ -869,13 +869,13 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a16-db'); if(!w) return;
-    var TUR={bar:'Ustunli diagramma',pie:'Doiraviy diagramma',line:'Line chart',tab:'Table',kpi:'Katta raqam'};
+    var TUR={bar:'Column chart',pie:'Pie chart',line:'Line chart',tab:'Schedule',kpi:'Big number'};
     var D=[
-      {n:'Daily time on social networks',l:['<1 soat','1–3','3–5','5+'],v:[18,86,64,32],u:'kishi',best:['bar'],ok:['tab'],e:{bar:'Correct: ordered groups are compared well in bars.',pie:'4 parts are possible, but the order (low → high) is lost.',line:'It is not a time series — a line shows a false “trend.”',tab:'Exact, but not visual enough for a dashboard.',kpi:'A single number does not show a distribution.'}},
-      {n:'Main platform',l:['Telegram','Instagram','YouTube','TikTok'],v:[92,58,34,16],u:'kishi',best:['bar','pie'],ok:['tab'],e:{bar:'Great: bars in descending order.',pie:'Good: a whole made of 4 parts — a pie fits.',line:'Platforms are not time — a line is wrong.',tab:'Exact, but not very visual.',kpi:'Only Telegram is visible, the rest is lost.'}},
-      {n:'Share of 3+ hours by year of study',l:['1-kurs','2-kurs','3-kurs','4-kurs'],v:[56,50,44,38],u:'%',best:['bar'],ok:['line','tab'],e:{bar:'Correct: comparing groups.',pie:'Wrong: these percentages are not parts of one whole (they add up to 188%).',line:'Possible (the years are ordered), but it is not a time series — be careful.',tab:'Exact, but the downward trend is not noticeable.',kpi:'Four groups cannot be shown with one number.'}},
-      {n:'Kitob o‘qiydiganlar',l:['Ha','Yo‘q'],v:[74,126],u:'kishi',best:['kpi','pie'],ok:['bar'],e:{kpi:'Great: “37%” — one strong number.',pie:'Good: a whole made of 2 parts.',bar:'Possible, but redundant.',line:'It is not a time series.',tab:'A table for two numbers is a weak visual.'}},
-      {n:'Kutubxonaga tashriflar',l:['Sen','Okt','Noy','Dek'],v:[320,410,380,520],u:'tashrif',best:['line'],ok:['bar'],e:{line:'Correct: change over the months.',bar:'Possible, but dynamics show up more clearly in a line.',pie:'Wrong: months make no sense as parts of a whole.',tab:'Exact, but the trend is not visible.',kpi:'Only one month is visible.'}}
+      {n:'Daily time on social networks',l:['<1 soat','1–3','3–5','5+'],v:[18,86,64,32],u:'kishi',best:['bar'],ok:['tab'],e:{bar:'Correct: ordered groups compare well as columns.',pie:'4 parts are possible, but the order (less → more) is lost.',line:'Not a time series: a line shows a false “trend”.',tab:'Precise, but not visual enough for a dashboard.',kpi:'A single number does not show a distribution.'}},
+      {n:'Main platform',l:['Telegram','Instagram','YouTube','TikTok'],v:[92,58,34,16],u:'kishi',best:['bar','pie'],ok:['tab'],e:{bar:'Excellent: columns in descending order.',pie:'Good: a whole of 4 parts suits a pie chart.',line:'Platforms are not time: a line is wrong.',tab:'Precise, but not very visual.',kpi:'Only Telegram is visible; the rest is lost.'}},
+      {n:'Share of 3+ hours by year of study',l:['1st year','2nd year','3rd year','4th year'],v:[56,50,44,38],u:'%',best:['bar'],ok:['line','tab'],e:{bar:'Correct: comparing groups.',pie:'Wrong: these percentages are not parts of one whole (they total 188%).',line:'Possible (the years are ordered), but this is not a time series, so be careful.',tab:'Precise, but the downward trend does not stand out.',kpi:'Four groups cannot be shown with one number.'}},
+      {n:'Book readers',l:['Ha','No'],v:[74,126],u:'kishi',best:['kpi','pie'],ok:['bar'],e:{kpi:'Excellent: “37%” is one strong number.',pie:'Good: a whole of 2 parts.',bar:'Possible, but excessive.',line:'Not a time series.',tab:'A table for two numbers is a weak visual.'}},
+      {n:'Library visits',l:['Sen','Okt','Noy','Dek'],v:[320,410,380,520],u:'tashrif',best:['line'],ok:['bar'],e:{line:'Correct: change by month.',bar:'Possible, but the trend is clearer with a line.',pie:'Wrong: months make no sense as parts of a whole.',tab:'Precise, but no trend is visible.',kpi:'Only one month is visible.'}}
     ];
     var G=w.querySelector('.a16-gr'), sum=w.querySelector('.a16-sum'), RANG=['var(--accent)','#94A3B8','#94A3B8','#94A3B8','#94A3B8'];
     function bar(d){var mx=Math.max.apply(null,d.v),h='';d.v.forEach(function(x,i){var bw=Math.round(x/mx*170);h+='<text x="0" y="'+(22+i*26)+'" font-size="12">'+d.l[i]+'</text><rect x="62" y="'+(10+i*26)+'" width="'+bw+'" height="16" rx="4" fill="'+(i===d.v.indexOf(mx)?'var(--accent)':'#94A3B8')+'"/><text x="'+(66+bw)+'" y="'+(22+i*26)+'" font-size="12">'+x+(d.u==='%'?'%':'')+'</text>';});return '<svg viewBox="0 0 270 '+(14+d.v.length*26)+'">'+h+'</svg>';}
@@ -884,10 +884,10 @@ code{color:var(--accent)}
     function tab(d){return '<table style="width:100%;border-collapse:collapse;font-size:.85rem">'+d.l.map(function(x,i){return '<tr><td style="border:1px solid var(--line);padding:3px 6px">'+x+'</td><td style="border:1px solid var(--line);padding:3px 6px;text-align:right">'+d.v[i]+(d.u==='%'?'%':'')+'</td></tr>';}).join('')+'</table>';}
     function kpi(d){var s=d.v.reduce(function(a,b){return a+b;},0),val=d.u==='%'?d.v[0]+'%':Math.round(d.v[0]/s*100)+'%';return '<div style="text-align:center;padding:14px 0"><div style="font:800 2.6rem var(--f-display);color:var(--accent)">'+val+'</div><div style="color:var(--text-2);font-size:.88rem">'+d.n+': '+d.l[0]+'</div></div>';}
     var F={bar:bar,pie:pie,line:line,tab:tab,kpi:kpi};
-    G.innerHTML=D.map(function(d,i){return '<div class="a16-t" data-i="'+i+'"><b>'+(i+1)+'. '+d.n+'</b><select aria-label="'+d.n+' uchun shakl"><option value="">— shaklni tanlang —</option>'+Object.keys(TUR).map(function(k){return '<option value="'+k+'">'+TUR[k]+'</option>';}).join('')+'</select><div class="a16-v" style="min-height:60px"></div><div class="a16-fb"></div></div>';}).join('');
+    G.innerHTML=D.map(function(d,i){return '<div class="a16-t" data-i="'+i+'"><b>'+(i+1)+'. '+d.n+'</b><select aria-label="'+d.n+' — chart type"><option value="">— choose a type —</option>'+Object.keys(TUR).map(function(k){return '<option value="'+k+'">'+TUR[k]+'</option>';}).join('')+'</select><div class="a16-v" style="min-height:60px"></div><div class="a16-fb"></div></div>';}).join('');
     G.querySelectorAll('.a16-t').forEach(function(t){var d=D[+t.dataset.i],s=t.querySelector('select');s.addEventListener('change',function(){t.classList.remove('ok','mid','no');t.querySelector('.a16-fb').textContent='';t.querySelector('.a16-v').innerHTML=s.value?F[s.value](d):'';});});
     w.querySelector('.a16-go').addEventListener('click',function(){var b=0,bo=0,j=0;G.querySelectorAll('.a16-t').forEach(function(t){var d=D[+t.dataset.i],v=t.querySelector('select').value;t.classList.remove('ok','mid','no');if(!v){bo++;return;}var c=d.best.indexOf(v)>=0?'ok':d.ok.indexOf(v)>=0?'mid':'no';if(c==='ok')b+=2;else if(c==='mid')b+=1;t.classList.add(c);t.querySelector('.a16-fb').textContent=(c==='ok'?'✅ ':c==='mid'?'🟡 ':'❌ ')+d.e[v];});
-      sum.textContent=bo?'Yana '+bo+' indicators have no shape chosen.':'Ball: '+b+' / 10. '+(b>=9?'🏆 Professional dashboard!':b>=6?'Good. Read the yellow and red notes and fix them.':'16.1-jadvalni qayta ko‘rib chiqing.');});
+      sum.textContent=bo?'Another '+bo+' indicator(s) have no chart type selected.':'Score: '+b+' / 10. '+(b>=9?'🏆 Professional dashboard!':b>=6?'Good. Read the yellow and red notes and correct them.':'Review table 16.1 again.');});
   })();
   </script>
 
@@ -924,13 +924,13 @@ code{color:var(--accent)}
     function chiz(){
       var a=d.slice(); if(K.sort) a.sort(function(x,y){return y[1]-x[1];});
       var y0=K.ax?0:10, mx=100, H=170, top=50, rb=['#EF4444','#F59E0B','#10B981','#8B5CF6'];
-      var h='<svg viewBox="0 0 360 290"><text x="14" y="26" font-size="'+(K.ttl?14:13)+'" font-weight="700">'+(K.ttl?'Telegram is the students’ main platform (46%)':'Diagramma 1')+'</text>';
+      var h='<svg viewBox="0 0 360 290"><text x="14" y="26" font-size="'+(K.ttl?14:13)+'" font-weight="700">'+(K.ttl?'Telegram is the students\' main platform (46%)':'Chart 1')+'</text>';
       for(var t=y0;t<=mx;t+=(K.ax?25:30)){var yy=top+H-(t-y0)/(mx-y0)*H;h+='<line x1="40" x2="345" y1="'+yy.toFixed(0)+'" y2="'+yy.toFixed(0)+'" stroke="#CBD5E1" stroke-width="0.6"/><text x="34" y="'+(yy+4).toFixed(0)+'" font-size="10" text-anchor="end">'+t+'</text>';}
       a.forEach(function(r,i){var bh=Math.max(0,(r[1]-y0)/(mx-y0)*H),x=55+i*72,c=K.col?(r[0]==='Telegram'?'var(--accent)':'#94A3B8'):rb[i];h+='<rect x="'+x+'" y="'+(top+H-bh).toFixed(0)+'" width="50" height="'+bh.toFixed(0)+'" rx="4" fill="'+c+'"/><text x="'+(x+25)+'" y="'+(top+H+16)+'" font-size="11" text-anchor="middle">'+r[0]+'</text>';if(K.lbl)h+='<text x="'+(x+25)+'" y="'+(top+H-bh-5).toFixed(0)+'" font-size="11" font-weight="700" text-anchor="middle">'+r[1]+'</text>';});
-      if(K.src) h+='<text x="14" y="280" font-size="10" fill="#64748B">Manba: onlayn so‘rovnoma, n = 200, 2026 (tasavvuriy). Kishi soni.</text>';
+      if(K.src) h+='<text x="14" y="280" font-size="10" fill="#64748B">Source: online survey, n = 200, 2026 (imaginary). Number of people.</text>';
       ch.innerHTML=h+'</svg>';
       var n=Object.keys(K).filter(function(k){return K[k];}).length;
-      st.textContent=n===6?'🏆 The chart has recovered! Now it is honest (the axis starts at 0), quick to read and states the conclusion.':'Tuzatildi: '+n+' / 6'+(K.ax?'':' · Note: when the axis starts at 10, the TikTok bar looks much smaller than it really is.');
+      st.textContent=n===6?'🏆 The chart is cured! Now it is honest (axis from 0), quick to read and states the conclusion.':'Corrected: '+n+' / 6'+(K.ax?'':' · Note: when the axis starts at 10, the TikTok bar looks much smaller than it really is.');
     }
     w.querySelectorAll('input').forEach(function(i){i.addEventListener('change',function(){K[i.dataset.k]=i.checked;i.parentNode.classList.toggle('on',i.checked);chiz();});});
     chiz();
@@ -960,7 +960,7 @@ n = int(input())
 javoblar = [input() for i in range(n)]
 # shu yerdan davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"<1;1-3;3-5;5+\n6\n1-3\n3-5\n1-3\n5+\n1-3\n3-5","out":"<1: 0 (0.0%)\n1-3: 3 (50.0%)\n3-5: 2 (33.3%)\n5+: 1 (16.7%)\nJami: 6","nom":"bo‘sh kategoriya bilan"},{"in":"Ha;Yo‘q\n4\nYo‘q\nHa\nYo‘q\nYo‘q","out":"Ha: 1 (25.0%)\nYo‘q: 3 (75.0%)\nJami: 4","nom":"Ha/Yo‘q"},{"in":"1;2;3;4;5\n3\n5\n5\n4","out":"1: 0 (0.0%)\n2: 0 (0.0%)\n3: 0 (0.0%)\n4: 1 (33.3%)\n5: 2 (66.7%)\nJami: 3","nom":"Likert shkala"}]</script>
+  <script type="application/json" class="testlar">[{"in":"<1;1-3;3-5;5+\n6\n1-3\n3-5\n1-3\n5+\n1-3\n3-5","out":"<1: 0 (0.0%)\n1-3: 3 (50.0%)\n3-5: 2 (33.3%)\n5+: 1 (16.7%)\nJami: 6","nom":"with an empty category"},{"in":"Ha;Yo‘q\n4\nYo‘q\nHa\nYo‘q\nYo‘q","out":"Ha: 1 (25.0%)\nYo‘q: 3 (75.0%)\nJami: 4","nom":"Yes/No"},{"in":"1;2;3;4;5\n3\n5\n5\n4","out":"1: 0 (0.0%)\n2: 0 (0.0%)\n3: 0 (0.0%)\n4: 1 (33.3%)\n5: 2 (66.7%)\nJami: 3","nom":"Likert scale"}]</script>
   <script type="text/plain" class="yechim">
 tartib = input().split(';')
 n = int(input())
@@ -972,9 +972,9 @@ print(f"Jami: {n}")
   </script></div>
 
   <div class="w-trials" data-title="Predict: what will the viewer see?"><script type="application/json">
-  [{"t":"Kesilgan o‘q","task":"<p>In the “Chart doctor,” try switching only the first checkbox on and off: compare the TikTok (16) and Telegram (92) bars when the Y axis starts at 10 and at 0.</p>","predict":{"q":"When the axis starts at 10, how many times taller does the Telegram bar look than TikTok’s?","o":["About 5.7 times (the true ratio)","Taxminan 14 baravar","Bir xil","2 baravar"],"a":1},"result":"(92−10)/(16−10) ≈ 13,7 baravar — haqiqiy nisbat esa 92/16 ≈ 5,75.","why":"Ustun uzunligi «qiymat − o‘q boshi»ga proporsional bo‘lib qoladi; farq bo‘rttiriladi.","more":"In a bar chart the axis is always from 0. In a line chart, not starting at 0 is sometimes acceptable (to show change), but mark it clearly."},
-   {"t":"Rang ma’nosi","task":"<p>In Chart 1 of the dashboard Telegram is blue, and in Chart 2 blue is TikTok.</p>","predict":{"q":"What does the viewer do?","o":["Notices nothing","Gets confused, thinking the blue in both charts is the same thing","Ignores the color","Reads the legend and all is well"],"a":1},"result":"Gets confused: color becomes “meaning.”","why":"The rule “one category — one color” in a single dashboard has been broken.","more":"Set the palette in advance: Telegram is always blue, the others gray."},
-   {"t":"Foizlar yig‘indisi","task":"<p>Results for the question “Which platforms do you use? (you can choose several)”: Telegram 95%, Instagram 80%, YouTube 70%.</p>","predict":{"q":"Which form is WRONG?","o":["Doiraviy diagramma","Gorizontal ustunlar","Table","A separate progress line for each one"],"a":0},"result":"A pie chart is wrong: the sum is 245%.","why":"In a multiple-choice question the percentages are not parts of a whole.","more":"For such questions, use a bar chart and a note saying “several answers were allowed.”"}]
+  [{"t":"Truncated axis","task":"<p>In the “Chart doctor”, just tick and untick the first box: compare the TikTok (16) and Telegram (92) bars when the Y axis starts at 10 and at 0.</p>","predict":{"q":"When the axis starts at 10, how many times taller does the Telegram bar look than the TikTok bar?","o":["About 5.7 times (the real ratio)","About 14 times","The same","2 times"],"a":1},"result":"(92−10)/(16−10) ≈ 13.7 times — while the true ratio is 92/16 ≈ 5.75.","why":"Bar length stays proportional to “value − axis start”; the difference is exaggerated.","more":"In a column chart the axis always starts at 0. In a line chart not starting at 0 is sometimes acceptable (to show change), but mark it clearly."},
+   {"t":"The meaning of colour","task":"<p>On the dashboard, Telegram is blue in chart 1, while in chart 2 blue is TikTok.</p>","predict":{"q":"What will the viewer do?","o":["Notices nothing","Get confused, assuming the blue in both charts means the same thing","Pay no attention to colour","Read the legends and everything is fine"],"a":1},"result":"They get confused: colour becomes “meaning”.","why":"The rule “one category, one colour” across a single dashboard is broken.","more":"Set the palette in advance: Telegram always blue, the others grey."},
+   {"t":"Sum of percentages","task":"<p>Results of the question “Which platforms do you use? (you may choose several)”: Telegram 95%, Instagram 80%, YouTube 70%.</p>","predict":{"q":"Which form is WRONG?","o":["Pie chart","Horizontal bars","Schedule","A separate progress bar for each"],"a":0},"result":"A pie chart is wrong: the total is 245%.","why":"In a multiple-choice question the percentages are not parts of a whole.","more":"For such questions use a bar chart with the note “several answers were allowed”."}]
   </script></div>
 </section>
 
@@ -990,7 +990,7 @@ print(f"Jami: {n}")
   <div class="callout tip"><span class="ct">The “So what?” test</span><p>After each graph ask yourself: “So what?”. If you cannot answer, the graph is superfluous in the presentation. “Telegram: 46%” → <b>so what?</b> → “So Telegram is the most effective channel for reaching students; the dean’s office should post announcements there”.</p></div>
 
   <div class="w-order" data-title="Task 7. The structure of a 1-minute speech" data-desc="Put the parts of the presentation speech in the right order."><script type="application/json">
-  ["We asked 200 students about social networks and free time.","The main finding: 48 percent of students spend more than 3 hours a day on social networks.","This share is highest in Year 1 — 56% — and 38% in Year 4.","At the same time, only 37% read books in their free time.","Our proposal: reading and “digital detox” events for first-year students.","Limitation: one university and an online survey — be careful when generalizing the results."]
+  ["We asked 200 students about social networks and free time.","Main finding: 48 percent of students are online for more than 3 hours a day.","This share is highest in year 1 at 56%, and 38% in year 4.","At the same time, only 37% read books in their free time.","Our proposal: reading and “digital detox” events for first-year students.","Limitation: one university and an online survey, so the results should be generalised with care."]
   </script></div>
 
   <h3>Headline workshop</h3>
@@ -1015,12 +1015,12 @@ print(f"Jami: {n}")
   (function(){
     var w=document.getElementById('a16-pc'); if(!w) return;
     var R=[
-      {q:'Chart: bars by platform (Telegram 46%, Instagram 29%, YouTube 17%, TikTok 8%).',o:['Telegram is the students’ main platform: almost one in two','Platformalar diagrammasi','Social networks are very important!!!','2-savol natijalari'],a:0,e:'Xulosali sarlavha raqam bilan aniq fikr aytadi; «diagrammasi» — tavsif, undovli sarlavha — hissiyot, «2-savol» — texnik nom.'},
-      {q:'Chart: share of 3+ hours by year of study (56% → 50% → 44% → 38%).',o:['Distribution by year of study','The higher the year of study, the fewer people spend a lot of time on social networks: 56% in Year 1, 38% in Year 4','Senior students do not use social networks','Data was collected across 4 years of study'],a:1,e:'“Do not use” is over-generalization (38% is still a lot!). A correct title states the trend and the boundary numbers.'},
-      {q:'Chart: reads books 37% / does not read 63%.',o:['Kitob o‘qish','Students do not read books','Students who read books in their free time — only 37%','Pie chart: Yes and No'],a:2,e:'«Kitob o‘qimaydi» — 37% ni inkor qiluvchi umumlashtirish; to‘g‘ri sarlavha aniq ulushni beradi.'}
+      {q:'Chart: columns by platform (Telegram 46%, Instagram 29%, YouTube 17%, TikTok 8%).',o:['Telegram is the students\' main platform: almost one in two','Platform chart','Social networks are very important!!!','Question 2 results'],a:0,e:'An action title states a clear point with a figure; “chart” is a description, an exclamatory title is emotion, “question 2” is a technical name.'},
+      {q:'Chart: share with 3+ hours by year (56% → 50% → 44% → 38%).',o:['Distribution by year','The share of heavy social media users falls as the year rises: 56% in year 1, 38% in year 4','Senior students do not use social networks','Data were collected across 4 years of study'],a:1,e:'“Do not use” is an overgeneralisation (38% is still a lot!). A correct title states the trend and the end figures.'},
+      {q:'Chart: reads books 37% / does not read 63%.',o:['Reading books','Students do not read books','Only 37% of students read books in their free time','Pie chart: Yes and No'],a:2,e:'“Do not read books” is a generalisation that denies the 37%; a correct title gives the exact share.'}
     ];
     var i=0,b=0,done=false,Q=w.querySelector('.a16-q'),O=w.querySelector('.a16-o'),F=w.querySelector('.a16-f'),P=w.querySelector('.a16-p'),NX=w.querySelector('.a16-nx');
-    function chiz(){done=false;F.textContent='';if(i>=R.length){Q.textContent='Yakun: '+b+' / '+R.length+'. '+(b===R.length?'🏆 You are a master of headlines!':'Remember the rule: a point + a number, without over-generalization.');O.innerHTML='';P.textContent='';NX.style.display='none';return;}
+    function chiz(){done=false;F.textContent='';if(i>=R.length){Q.textContent='Total: '+b+' / '+R.length+'. '+(b===R.length?'🏆 You are a master of titles!':'Remember the rule: a point + a figure, without overgeneralising.');O.innerHTML='';P.textContent='';NX.style.display='none';return;}
       P.textContent=(i+1)+'/'+R.length;Q.textContent=R[i].q;O.innerHTML=R[i].o.map(function(x,j){return '<button type="button" data-j="'+j+'">'+x+'</button>';}).join('');
       O.querySelectorAll('button').forEach(function(bt){bt.addEventListener('click',function(){if(done) return;done=true;var j=+bt.dataset.j,ok=j===R[i].a;if(ok)b++;bt.classList.add(ok?'ok':'no');O.querySelector('[data-j="'+R[i].a+'"]').classList.add('ok');F.textContent=(ok?'✅ ':'❌ ')+R[i].e;});});}
     NX.addEventListener('click',function(){if(!done&&i<R.length){F.textContent='First choose an answer.';return;}i++;chiz();});
@@ -1054,7 +1054,7 @@ print(f"Jami: {n}")
 n = int(input())
 # maslahat: lug‘at {kurs: [ha_soni, jami]}
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\n1;ha\n1;yo‘q\n2;ha\n2;ha\n1;yo‘q\n2;yo‘q","out":"1-kurs: 1/3 (33.3%)\n2-kurs: 2/3 (66.7%)\nEng yuqori: 2-kurs\nFarq: 33.3 p.p.","nom":"2 kurs"},{"in":"5\n3;ha\n1;ha\n4;yo‘q\n3;yo‘q\n1;ha","out":"1-kurs: 2/2 (100.0%)\n3-kurs: 1/2 (50.0%)\n4-kurs: 0/1 (0.0%)\nEng yuqori: 1-kurs\nFarq: 100.0 p.p.","nom":"tartibsiz kiritish"},{"in":"4\n2;ha\n1;ha\n2;yo‘q\n1;yo‘q","out":"1-kurs: 1/2 (50.0%)\n2-kurs: 1/2 (50.0%)\nEng yuqori: 1-kurs\nFarq: 0.0 p.p.","nom":"teng ulush"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\n1;ha\n1;yo‘q\n2;ha\n2;ha\n1;yo‘q\n2;yo‘q","out":"1-kurs: 1/3 (33.3%)\n2-kurs: 2/3 (66.7%)\nEng yuqori: 2-kurs\nFarq: 33.3 p.p.","nom":"2 years of study"},{"in":"5\n3;ha\n1;ha\n4;yo‘q\n3;yo‘q\n1;ha","out":"1-kurs: 2/2 (100.0%)\n3-kurs: 1/2 (50.0%)\n4-kurs: 0/1 (0.0%)\nEng yuqori: 1-kurs\nFarq: 100.0 p.p.","nom":"unordered input"},{"in":"4\n2;ha\n1;ha\n2;yo‘q\n1;yo‘q","out":"1-kurs: 1/2 (50.0%)\n2-kurs: 1/2 (50.0%)\nEng yuqori: 1-kurs\nFarq: 0.0 p.p.","nom":"equal share"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 d = {}
@@ -1081,11 +1081,11 @@ print(f"Farq: {max(ulush.values()) - min(ulush.values()):.1f} p.p.")
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What stands at the very top of a one-page dashboard?","o":["Xulosali sarlavha","Manba","All frequency tables","A logo and a colored background"],"a":0,"e":"Structure: title → big numbers → charts → source."},
-   {"q":"Which form suits the question “Which networks do you use? (several)”?","o":["Ustunli diagramma","Doiraviy diagramma","Line chart","Katta raqam"],"a":0,"e":"The sum exceeds 100% — a pie is not suitable."},
-   {"q":"Which title states a conclusion?","o":["Year 1 has the most people on social networks for 3+ hours — 56%","Chart by year of study","Natijalar","3-rasm"],"a":0,"e":"Fikr + raqam."},
-   {"q":"Why should the Y axis of a bar chart start at 0?","o":["So that bar length is proportional to the value","To make it look nice","Because Excel requires it","So the colors come out well"],"a":0,"e":"Otherwise the differences are exaggerated."},
-   {"q":"One of the 5 KPIs is “time to complete the questionnaire.” Where do you put it?","o":["Metodika/ilovaga","Dashboard markaziga","Large, on the first slide","Nowhere — I delete it"],"a":0,"e":"It is a methodological indicator — not a result, but it is kept in the report."}]
+  [{"q":"What goes at the very top of a one-page dashboard?","o":["Takeaway title","Source","All the frequency tables","A logo and a colourful background"],"a":0,"e":"Structure: title → big numbers → charts → source."},
+   {"q":"Which form suits the question “Which networks do you use? (several)”?","o":["Column chart","Pie chart","Line chart","Big number"],"a":0,"e":"The total exceeds 100%, so a pie chart is unsuitable."},
+   {"q":"Which title is an action title?","o":["Year 1 has the most people online 3+ hours: 56%","Chart by year of study","Results","Figure 3"],"a":0,"e":"Opinion + number."},
+   {"q":"Why should the Y axis of a column chart start at 0?","o":["So that bar length is proportional to the value","So that it looks nice","Because Excel requires it","So that the colours come out well"],"a":0,"e":"Otherwise differences are exaggerated."},
+   {"q":"One of 5 KPIs is “time taken to fill in the questionnaire”. Where do you put it?","o":["Metodika/ilovaga","In the center of the dashboard","Large on the first slide","Nowhere: I delete it"],"a":0,"e":"It is a methodological indicator, not a result, but it is kept in the report."}]
   </script></div>
 </section>
 
@@ -1108,7 +1108,7 @@ print(f"Farq: {max(ulush.values()) - min(ulush.values()):.1f} p.p.")
   <h2>Independent work</h2>
   <p>The independent work topic in the course syllabus: <b>“Processing digital data, Big Data and computational sociology”</b> (12 hours). For the data in your variant (collected yourself or from an open source, for example the data.gov.uz open data portal or stat.uz), choose 3–5 KPIs, build a one-page dashboard in Looker Studio, Excel or Canva and prepare a 3-slide presentation. In a short note, describe how such dashboards could be extended in the age of Big Data (automatic updating, large volumes of social network data).</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Students’ time on social networks and academic performance (a mini-survey in your group, n ≥ 25).","Free time of young people in the neighborhood: sports, books, social networks.","Satisfaction with the university canteen: price, quality, service.","City public transport: waiting time and satisfaction.","Students’ part-time work: share, reasons, hours.","Viloyat aholisi soni dinamikasi (stat.uz ochiq ma’lumotlari asosida).","Youth unemployment indicators (based on open data, state the source clearly).","Students’ online shopping habits (Uzum, Telegram shops).","Reading: number of books read per month and genres.","Students’ sleep and class schedule (n ≥ 25).","Satisfaction with dormitory (TTJ) conditions: across 5 areas.","Raqamli davlat xizmatlaridan foydalanish (my.gov.uz) — yosh guruhlari bo‘yicha."]
+  ["Students' time on social networks and academic performance (mini-survey in your group, n ≥ 25).","Free time of young people in the neighbourhood: sport, books, social networks.","Satisfaction with the university canteen: price, quality, service.","City public transport: waiting time and satisfaction.","Students' part-time work: share, reasons, hours.","Population trend in the region (based on stat.uz open data).","Youth unemployment indicators (based on open data; state the source clearly).","Students' online shopping habits (Uzum, Telegram shops).","Reading: number of books read per month and genres.","Students' sleep and class timetable (n ≥ 25).","Satisfaction with dormitory conditions: across 5 areas.","Use of digital public services (my.gov.uz) by age group."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1329,7 +1329,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1341,7 +1341,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1452,7 +1452,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

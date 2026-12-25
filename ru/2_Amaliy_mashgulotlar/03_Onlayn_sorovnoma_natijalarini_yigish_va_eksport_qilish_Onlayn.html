@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
-   {"t":"Eksport (export)","d":"Вывод данных из одной программы в файл, который открывается в другой: Google Forms → CSV или Google Sheets → XLSX."},
-   {"t":"CSV","d":"Comma-Separated Values — простой текстовый файл-таблица со значениями, разделёнными запятой (или точкой с запятой). Читается почти любой программой."},
+   {"t":"Экспорт (export)","d":"Выгрузка данных из одной программы в файл, открываемый другой: Google Forms → CSV или Google Sheets → XLSX."},
+   {"t":"CSV","d":"Comma-Separated Values — простой текстовый файл таблицы, где значения разделены запятой (или точкой с запятой). Читается почти любой программой."},
    {"t":"Метка времени (Timestamp)","d":"Первый столбец, в который Google Forms автоматически записывает дату и время отправки ответа."},
    {"t":"Чистые данные (tidy data)","d":"Каждая строка — одно наблюдение (респондент), каждый столбец — одна переменная, каждая ячейка — одно значение."},
-   {"t":"Пропущенное значение (missing)","d":"Ячейка без ответа. Заменять её нулём нельзя — это означает «ответа нет»."},
-   {"t":"Ma’lumotlarni tozalash","d":"Процесс поиска и исправления или исключения повторов, ошибок, выходящих за диапазон и некачественных ответов."},
-   {"t":"Kodlash (coding)","d":"Превращение ответов в числа: «Да» → 1, «Нет» → 0, «Доволен» → 4. Статистические программы работают с числами."},
-   {"t":"Anonimlashtirish","d":"Удаление данных, позволяющих определить личность (email, имя, телефон), или замена их кодом."}
+   {"t":"Пропущенное значение (missing)","d":"Ячейка без ответа. Заменять её нулём нельзя — она означает «нет ответа»."},
+   {"t":"Очистка данных","d":"Процесс поиска дубликатов, ошибок, выходов за диапазон и некачественных ответов и их исправления или исключения."},
+   {"t":"Кодирование (coding)","d":"Перевод ответов в числа: «Да» → 1, «Нет» → 0, «Доволен» → 4. Статистические программы работают с числами."},
+   {"t":"Анонимизация","d":"Удаление или замена кодом сведений, позволяющих установить личность (email, имя, телефон)."}
   ]
   </script></div>
 </section>
@@ -695,10 +695,10 @@ code{color:var(--accent)}
     <tr><td>XLSX</td><td>формат Excel, несколько листов, форматирование</td><td>некоторые статистические программы требуют настройки при импорте</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"Первый столбец в таблице ответов Google Forms — метка времени (Timestamp).","a":true,"e":"Дата и время каждого отправленного ответа."},
-   {"s":"Заполнить пустые ячейки нулями — правильный способ очистки.","a":false,"e":"0 — haqiqiy qiymat; bo‘sh — «javob yo‘q». Ular aralashsa, o‘rtacha buziladi."},
-   {"s":"Очищать данные удобнее всего на листе с исходными ответами.","a":false,"e":"Исходный (сырой) файл не должен меняться — работайте на копии."},
-   {"s":"Ответы на вопрос с флажками приходят в таблице в одной ячейке через запятую.","a":true,"e":"Например: «Telegram, Instagram». Для анализа их нужно разбить на отдельные столбцы 0/1."}]
+  [{"s":"Первый столбец в таблице ответов Google Forms — отметка времени (Timestamp).","a":true,"e":"Дата и время отправки каждого ответа."},
+   {"s":"Заполнить пустые ячейки нулями — правильный способ очистки.","a":false,"e":"0 — настоящее значение; пусто — «нет ответа». Если их смешать, среднее исказится."},
+   {"s":"Удобнее всего проводить очистку на исходном листе ответов.","a":false,"e":"Исходный (сырой) файл не должен меняться — работайте в копии."},
+   {"s":"Ответы на вопрос с флажками приходят в таблицу одной ячейкой через запятую.","a":true,"e":"Например: «Telegram, Instagram». Для анализа их нужно разнести по отдельным столбцам 0/1."}]
   </script></div>
 </section>
 
@@ -715,7 +715,7 @@ code{color:var(--accent)}
     <li><div class="st-title">Назовите и сохраните файлы</div><p><code>2025-10_kitob_sorov_XOM.csv</code> и <code>2025-10_kitob_sorov_TOZA.xlsx</code>. Оба в одной папке исследования, с резервной копией.</p></li>
   </ol>
   <div class="w-order" data-title="Расположите шаги экспорта по порядку"><script type="application/json">
-  ["Выключить «Принимать ответы»","Связать ответы с Google Sheets","Создать копию исходного листа","Скачать копию в формате XLSX или CSV","Открыть в Excel с кодировкой UTF-8 и проверить"]
+  ["Отключить «Ответы принимаются»","Связать ответы с Google Sheets","Создать копию исходного листа","Скачать копию в формате XLSX или CSV","Открыть в Excel в кодировке UTF-8 и проверить"]
   </script></div>
 </section>
 
@@ -754,29 +754,29 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a03-tz'); if(!w) return;
-    var O=[['ok','✅ Toza'],['dup','🔁 Takror'],['range','📏 Вне диапазона'],['attn','👀 Ошибка в проверочном вопросе'],['contra','⚖ Ziddiyatli'],['empty','⬜ Нет основного ответа']];
+    var O=[['ok','✅ Чисто'],['dup','🔁 Повтор'],['range','📏 Вне диапазона'],['attn','👀 Ошибка в вопросе на внимание'],['contra','⚖ Противоречиво'],['empty','⬜ Нет основного ответа']];
     var R=[
-      ['02.10.2025 09:14:05','19','1','Andijon','3','4','Kutubxona yaxshi','ok',''],
+      ['02.10.2025 09:14:05','19','1','Андижан','3','4','Библиотека хорошая','ok',''],
       ['02.10.2025 09:15:40','20','2','Asaka','3','2','Wi-Fi sust','ok',''],
-      ['02.10.2025 09:15:40','20','2','Asaka','3','2','Wi-Fi sust','dup','И время, и ответы совпадают со строкой 2 — отправлено дважды.'],
-      ['02.10.2025 09:21:11','150','3','Xonobod','3','5','','range','Возраст 150 — невозможен. Попал, потому что не была задана валидация.'],
-      ['02.10.2025 09:25:02','18','1','Andijon','5','1','asdfgh','attn','В проверочном вопросе выбрано 5, комментарий бессмысленный — заполнено невнимательно.'],
-      ['02.10.2025 09:31:47','17','4','Shahrixon','3','4','','contra','4-й курс в 17 лет — логически очень подозрительно, нужно проверить.'],
-      ['02.10.2025 09:40:12','21','3','Andijon','3','','','empty','Основной вопрос (удовлетворённость) остался без ответа.'],
-      ['02.10.2025 09:44:30','22','4','Asaka','3','3','O‘rtacha','ok',''],
-      ['02.10.2025 10:02:15','19','1','andijon sh.','3','4','','ok','Эта строка чистая! Написание региона другое, но это не причина исключения — позже будет приведено к единому виду.'],
-      ['02.10.2025 10:05:51','20','2','Xonobod','1','5','zo‘r','attn','В проверочном вопросе выбрано 1.'],
+      ['02.10.2025 09:15:40','20','2','Asaka','3','2','Wi-Fi sust','dup','И время, и ответы совпадают со 2-й строкой — отправлено дважды.'],
+      ['02.10.2025 09:21:11','150','3','Xonobod','3','5','','range','Возраст 150 — невозможно. Попало из-за отсутствия проверки.'],
+      ['02.10.2025 09:25:02','18','1','Андижан','5','1','asdfgh','attn','В вопросе на внимание выбрано 5, комментарий бессмысленный — заполнено небрежно.'],
+      ['02.10.2025 09:31:47','17','4','Shahrixon','3','4','','contra','4-й курс в 17 лет — логически очень сомнительно, нужно проверить.'],
+      ['02.10.2025 09:40:12','21','3','Андижан','3','','','empty','Главный вопрос (удовлетворённость) остался без ответа.'],
+      ['02.10.2025 09:44:30','22','4','Asaka','3','3','Средне','ok',''],
+      ['02.10.2025 10:02:15','19','1','andijon sh.','3','4','','ok','Эта строка чистая! Регион записан иначе, но это не повод исключать — позже его унифицируют.'],
+      ['02.10.2025 10:05:51','20','2','Xonobod','1','5','здорово','attn','В вопросе на внимание выбрано 1.'],
       ['02.10.2025 10:09:03','19','2','Asaka','3','4','Oshxona qimmat','ok',''],
-      ['02.10.2025 10:11:28','-5','1','Andijon','3','3','','range','Отрицательный возраст — ошибка ввода.']
+      ['02.10.2025 10:11:28','-5','1','Андижан','3','3','','range','Отрицательный возраст — ошибка ввода.']
     ];
     var tb=w.querySelector('tbody');
-    R.forEach(function(r,i){ var t=document.createElement('tr'); t.innerHTML='<td>'+(i+2)+'</td>'+r.slice(0,7).map(function(v){return '<td>'+(v||'<span style="color:var(--muted)">—</span>')+'</td>';}).join('')+'<td><select aria-label="tashxis"><option value="">— tanlang —</option>'+O.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join('')+'</select></td>'; tb.appendChild(t); });
+    R.forEach(function(r,i){ var t=document.createElement('tr'); t.innerHTML='<td>'+(i+2)+'</td>'+r.slice(0,7).map(function(v){return '<td>'+(v||'<span style="color:var(--muted)">—</span>')+'</td>';}).join('')+'<td><select aria-label="tashxis"><option value="">— выберите —</option>'+O.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join('')+'</select></td>'; tb.appendChild(t); });
     w.querySelector('.a03-chk').addEventListener('click',function(){
       var got=0, msg=[];
       [].forEach.call(tb.rows,function(t,i){ var v=t.querySelector('select').value, ok=v===R[i][7]; if(ok) got++; t.className=v?(ok?'ok':'no'):''; if(v && !ok) msg.push('<b>'+(i+2)+'-я строка:</b> верный диагноз — '+O.filter(function(o){return o[0]===R[i][7];})[0][1]+(R[i][8]?'. '+R[i][8]:'.')); });
       var fb=w.querySelector('.a03-fb'); fb.style.display='block';
-      fb.innerHTML='<b>Natija: '+got+' / '+R.length+'</b>'+(got===R.length?' 🎉 Вы настоящий аналитик данных! Запишите в отчёт: из 12 ответов исключено 6 (1 повтор, 2 по диапазону, 2 по проверочному вопросу, 1 противоречие), в 1 нет основного ответа.':'')+(msg.length?'<br>'+msg.join('<br>'):'');
-      if(window.KG&&window.KG.setScore) window.KG.setScore('a03-tz',got,R.length,'Javoblar nazoratchisi');
+      fb.innerHTML='<b>Результат: '+got+' / '+R.length+'</b>'+(got===R.length?' 🎉 Вы настоящий аналитик данных! Напишите в отчёте: из 12 ответов исключено 6 (1 дубликат, 2 диапазон, 2 внимание, 1 противоречивый), в 1 нет главного ответа.':'')+(msg.length?'<br>'+msg.join('<br>'):'');
+      if(window.KG&&window.KG.setScore) window.KG.setScore('a03-tz',got,R.length,'Контролёр ответов');
     });
   })();
   </script>
@@ -815,7 +815,7 @@ print("Jami:", n)
 print("Bo‘sh:", bosh)
 print("To‘liq:", n - bosh)
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\n19\n\n20\n\n21","out":"Jami: 5\nBo‘sh: 2\nTo‘liq: 3","nom":"2 ta bo‘sh"},{"in":"3\n18\n19\n20","out":"Jami: 3\nBo‘sh: 0\nTo‘liq: 3","nom":"bo‘sh yo‘q"},{"in":"4\n\n\n\n22","out":"Jami: 4\nBo‘sh: 3\nTo‘liq: 1","nom":"ko‘p bo‘sh"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\n19\n\n20\n\n21","out":"Jami: 5\nBo‘sh: 2\nTo‘liq: 3","nom":"2 пустых"},{"in":"3\n18\n19\n20","out":"Jami: 3\nBo‘sh: 0\nTo‘liq: 3","nom":"пустых нет"},{"in":"4\n\n\n\n22","out":"Jami: 4\nBo‘sh: 3\nTo‘liq: 1","nom":"много пустых"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 bosh = 0
@@ -829,9 +829,9 @@ print("To‘liq:", n - bosh)
   </script></div>
 
   <div class="w-trials" data-title="Проверки экспорта: сначала прогноз"><script type="application/json">
-  [{"t":"CSV и узбекские буквы","task":"<p>Вы открыли двойным щелчком в Excel файл CSV, в котором написано «O‘g‘il bolalar».</p>","predict":{"q":"Что можно увидеть?","o":["Испорченные символы вроде «Oâ€˜gâ€˜il»","Всегда всё правильно","Fayl ochilmaydi","Видны только цифры"],"a":0},"result":"Символы могут испортиться.","why":"Excel иногда читает CSV не в UTF-8, а в другой кодировке.","more":"Решение: Данные → Из текста/CSV → 65001: Unicode (UTF-8)."},
-   {"t":"Katakchali savol","task":"<p>«Какими сетями вы пользуетесь?» (флажки). Респондент отметил Telegram и YouTube.</p>","predict":{"q":"Как это выглядит в таблице?","o":["В одной ячейке: «Telegram, YouTube»","Ikki qatorda","Автоматически в двух отдельных столбцах","Сохраняется только первый"],"a":0},"result":"В одной ячейке через запятую.","why":"Tahlil uchun har bir tarmoq — alohida 0/1 ustun (3.4-bo‘lim)."},
-   {"t":"Shkala yorliqlari","task":"<p>Линейная шкала 1–5 с подписями на краях «совсем не удовлетворён» и «полностью удовлетворён».</p>","predict":{"q":"Что будет при экспорте?","o":["Faqat raqam (1–5)","Yorliq matni","Число и подпись вместе","Bo‘sh"],"a":0},"result":"Raqam.","why":"Шкала приходит числовой переменной — кодировать не нужно. А текстовую шкалу типа «один вариант из нескольких» кодировать нужно."}]
+  [{"t":"CSV и узбекские буквы","task":"<p>Вы двойным щелчком открыли в Excel файл CSV, где написано «O‘g‘il bolalar».</p>","predict":{"q":"Что можно увидеть?","o":["Искажённые знаки вроде «Oâ€˜gâ€˜il»","Всё верно, всегда","Файл не открывается","Видны только цифры"],"a":0},"result":"Знаки могут исказиться.","why":"Excel иногда читает CSV не в UTF-8, а в другой кодировке.","more":"Решение: Данные → Из текстового/CSV-файла → 65001: Unicode (UTF-8)."},
+   {"t":"Вопрос с флажками","task":"<p>«Какими сетями вы пользуетесь?» (флажки). Респондент отметил Telegram и YouTube.</p>","predict":{"q":"Как это выглядит в таблице?","o":["В одной ячейке: «Telegram, YouTube»","В две строки","Автоматически в двух отдельных столбцах","Сохраняется только первый"],"a":0},"result":"В одной ячейке через запятую.","why":"Для анализа каждая сеть — отдельный столбец 0/1 (раздел 3.4)."},
+   {"t":"Подписи шкалы","task":"<p>Линейная шкала 1–5 с подписями на краях «совсем не доволен» и «полностью доволен».</p>","predict":{"q":"Что будет в выгрузке?","o":["Только число (1–5)","Текст подписи","Число вместе с подписью","Пусто"],"a":0},"result":"Raqam.","why":"Шкала приходит числовой переменной — кодировать не нужно. А текстовую шкалу типа «один из списка» кодировать надо."}]
   </script></div>
 </section>
 
@@ -862,7 +862,7 @@ print("To‘liq:", n - bosh)
     </style>
     <h4 style="margin-top:0">🔀 Конструктор dummy-столбцов</h4>
     <div class="a03-g">
-      <div><small style="color:var(--text-2)">«Какими соцсетями вы пользуетесь?» (экспорт)</small><textarea aria-label="javoblar">Telegram, Instagram
+      <div><small style="color:var(--text-2)">«Какими соцсетями вы пользуетесь?» (экспорт)</small><textarea aria-label="ответы">Telegram, Instagram
 Telegram, YouTube
 Instagram, TikTok, YouTube
 Telegram
@@ -906,7 +906,7 @@ for i in range(n):
 for nom in sorted(sanoq):
     print(nom, sanoq[nom])
   </script>
-  <script type="application/json" class="testlar">[{"in":"6\nAndijon\n andijon\nANDIJON\nAndijon sh.\nAsaka\nasaka shahri","out":"Andijon 4\nAsaka 2","nom":"Andijon/Asaka"},{"in":"3\nXonobod\nxonobod sh.\nShahrixon","out":"Shahrixon 1\nXonobod 2","nom":"Xonobod/Shahrixon"},{"in":"2\nASAKA SHAHRI\nasaka","out":"Asaka 2","nom":"katta harflar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6\nAndijon\n andijon\nANDIJON\nAndijon sh.\nAsaka\nasaka shahri","out":"Andijon 4\nAsaka 2","nom":"Andijon/Asaka"},{"in":"3\nXonobod\nxonobod sh.\nShahrixon","out":"Shahrixon 1\nXonobod 2","nom":"Xonobod/Shahrixon"},{"in":"2\nASAKA SHAHRI\nasaka","out":"Asaka 2","nom":"заглавные буквы"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 sanoq = {}
@@ -945,7 +945,7 @@ print("O‘rtacha baho:", round(yigindi / n, 2))
   </script></div>
 
   <div class="w-match" data-title="Кодовая книга: значение и код"><script type="application/json">
-  [["jins = «ayol»","2"],["q3_ishlaydi = «Ha»","1"],["q3_ishlaydi = «Yo‘q»","0"],["q5_kutubxona = «to‘liq qoniqaman»","5"],["q5_kutubxona = «Bilmayman»","9 (missing)"],["email ustuni","удаляется (анонимность)"]]
+  [["jins = «ayol»","2"],["q3_ishlaydi = «Ha»","1"],["q3_ishlaydi = «Нет»","0"],["q5_kutubxona = «полностью доволен»","5"],["q5_kutubxona = «Bilmayman»","9 (missing)"],["столбец email","удаляется (анонимность)"]]
   </script></div>
 </section>
 
@@ -953,13 +953,13 @@ print("O‘rtacha baho:", round(yigindi / n, 2))
   <h2>Самостоятельные задания</h2>
   <p class="lead-p">Автоматически проверяемые задания: <b>1</b> — контролёр ответов (3.2), <b>2–4</b> — задания на Python (3.3–3.4), <b>5</b> — кодовая книга (3.4), <b>6–7</b> — приведённые ниже, <b>8</b> — Boss level.</p>
   <div class="w-order" data-title="6. Последовательность очистки" data-desc="Восстановите самый безопасный и логичный порядок."><script type="application/json">
-  ["Создать копию исходного (сырого) файла","Убрать повторные ответы","Пометить ответы, не прошедшие проверочный вопрос или вышедшие за диапазон","Привести текстовые значения к единому виду","Превратить ответы в числовые коды","Удалить email и личные данные","Написать кодовую книгу и сохранить чистый файл"]
+  ["Создать копию исходного (сырого) файла","Удалить повторные ответы","Отметить ответы, не прошедшие вопрос на внимание и вне диапазона","Унифицировать текстовые значения","Перевести ответы в числовые коды","Убрать email и личные данные","Составить кодовую книгу и сохранить чистый файл"]
   </script></div>
   <div class="w-quiz" data-title="7. Ситуационные вопросы"><script type="application/json">
-  [{"q":"В 15 из 237 ответов вопрос «ежемесячные расходы» пуст. Что вы сделаете?","o":["Оставлю пустым (missing) и напишу в отчёте «15 человек не ответили»","0 bilan to‘ldiraman","Заполню средним значением и никому не скажу","Отменю весь опрос"],"a":0,"e":"Прозрачность — главное правило. Скрывать missing и превращать в 0 — оба неправильно."},
-   {"q":"Ikki javobning vaqt belgisi 09:15:40 va 09:15:43, barcha javoblar bir xil. Bu nima?","o":["Вероятный повтор — нужно оставить один","Два разных респондента, конечно","Ошибка проверочного вопроса","Diapazon xatosi"],"a":0,"e":"Одинаковая анкета в течение нескольких секунд — возможно, кнопку нажали дважды."},
-   {"q":"Вы хотите отправить чистый файл коллеге. Какие столбцы обязательно удаляются?","o":["Email и телефон","Возраст и курс","Qoniqish baholari","Временная метка"],"a":0,"e":"Данные, позволяющие определить личность. Метку времени обычно оставляют или сокращают до даты."},
-   {"q":"Какое название столбца хорошо для SPSS/PSPP?","o":["q5_kutubxona","5-savol kutubxona?","Насколько вы довольны услугами библиотеки","q 5"],"a":0,"e":"Короткое, латиницей, без пробелов, начинается с буквы."}]
+  [{"q":"В 15 из 237 ответов вопрос «расходы в месяц» пуст. Что вы сделаете?","o":["Оставлю пустыми (missing) и напишу в отчёте: «15 человек не ответили»","Заполню нулями","Заполню средним и никому не скажу","Отменю весь опрос"],"a":0,"e":"Прозрачность — главное правило. И скрывать missing, и превращать его в 0 неправильно."},
+   {"q":"У двух ответов метки времени 09:15:40 и 09:15:43, все ответы одинаковы. Что это?","o":["Вероятно, дубликат — нужно оставить один","Конечно, два разных респондента","Ошибка в вопросе на внимание","Ошибка диапазона"],"a":0,"e":"Одинаковые анкеты за несколько секунд — возможно, кнопку нажали дважды."},
+   {"q":"Вы хотите отправить чистый файл коллеге. Какие столбцы обязательно удалить?","o":["Email и телефон","Возраст и курс","Оценки удовлетворённости","Временная метка"],"a":0,"e":"Идентифицирующие данные. Отметку времени обычно оставляют или сокращают до даты."},
+   {"q":"Что лучше взять в качестве имени столбца для SPSS/PSPP?","o":["q5_kutubxona","5-й вопрос: библиотека?","Насколько вы довольны услугами библиотеки","q 5"],"a":0,"e":"Коротко, латиницей, без пробелов, начинается с буквы."}]
   </script></div>
 </section>
 
@@ -996,7 +996,7 @@ for i in range(n):
 print("Toza qatorlar:", len(baholar))
 print("O‘rtacha baho:", round(sum(baholar) / len(baholar), 2))
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\n19;Andijon;4\n19;Andijon;4\n150;Asaka;5\n20;Asaka;3\n;Xonobod;2\n21;andijon;5","out":"Toza qatorlar: 3\nO‘rtacha baho: 4.0","nom":"takror, 150, bo‘sh yosh"},{"in":"4\n18;Asaka;2\n18;Asaka;2\n17;Asaka;5\n200;Asaka;1","out":"Toza qatorlar: 2\nO‘rtacha baho: 3.5","nom":"takror va 200"},{"in":"3\n25;Asaka;1\n30;Asaka;2\n40;Asaka;4","out":"Toza qatorlar: 3\nO‘rtacha baho: 2.33","nom":"hammasi toza"},{"in":"4\n15;Asaka;5\n16;Asaka;3\n99;Asaka;4\n100;Asaka;1","out":"Toza qatorlar: 2\nO‘rtacha baho: 3.5","nom":"chegaralar 15/16/99/100"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\n19;Andijon;4\n19;Andijon;4\n150;Asaka;5\n20;Asaka;3\n;Xonobod;2\n21;andijon;5","out":"Toza qatorlar: 3\nO‘rtacha baho: 4.0","nom":"повтор, 150, пустой возраст"},{"in":"4\n18;Asaka;2\n18;Asaka;2\n17;Asaka;5\n200;Asaka;1","out":"Toza qatorlar: 2\nO‘rtacha baho: 3.5","nom":"takror va 200"},{"in":"3\n25;Asaka;1\n30;Asaka;2\n40;Asaka;4","out":"Toza qatorlar: 3\nO‘rtacha baho: 2.33","nom":"всё чисто"},{"in":"4\n15;Asaka;5\n16;Asaka;3\n99;Asaka;4\n100;Asaka;1","out":"Toza qatorlar: 2\nO‘rtacha baho: 3.5","nom":"границы 15/16/99/100"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 korilgan = set()
@@ -1019,11 +1019,11 @@ print("O‘rtacha baho:", round(sum(baholar) / len(baholar), 2))
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Как перенести ответы Google Forms в Google Sheets?","o":["Вкладка ответов → «Связать с Sheets»","Sozlamalar → Email","Preview → Yuborish","Mavzu → Rang"],"a":0,"e":"Связывается с новой или существующей таблицей."},
-   {"q":"Каково правило «чистых данных» (tidy data)?","o":["1 строка — 1 респондент, 1 столбец — 1 переменная","1 qator — 1 savol","В каждой ячейке несколько значений","Строка «Итого» в конце таблицы"],"a":0,"e":"Статистические программы ожидают именно такой вид."},
-   {"q":"Что делать с ответом, не прошедшим проверочный вопрос?","o":["Исключить из анализа, записать причину","Поставить наивысший балл","Удалить проверочный вопрос","Hech narsa"],"a":0,"e":"Анкета, заполненная невнимательно, искажает результат."},
-   {"q":"Как подготовить вопрос с флажками к анализу?","o":["Отдельный столбец 0/1 для каждого варианта","Оставить в одном столбце","Взять только первый вариант","O‘chirib tashlash"],"a":0,"e":"Тогда долю каждого варианта легко посчитать."},
-   {"q":"Почему CSV-файл в Excel выглядит как «Oâ€˜»?","o":["Неверно выбрана кодировка (не UTF-8)","Fayl virusli","Вопрос написан неправильно","Internet sekin"],"a":0,"e":"При импорте выберите 65001: Unicode (UTF-8)."}]
+  [{"q":"Как перенести ответы Google Forms в Google Sheets?","o":["Вкладка «Ответы» → «Связать с Sheets»","Настройки → Email","Preview → Отправить","Темы → Цвета"],"a":0,"e":"Связывается с новой или существующей таблицей."},
+   {"q":"В чём правило «чистых данных» (tidy data)?","o":["1 строка — 1 респондент, 1 столбец — 1 переменная","1 строка — 1 вопрос","Несколько значений в каждой ячейке","Строка «Итого» в конце таблицы"],"a":0,"e":"Статистические программы ждут именно такой вид."},
+   {"q":"Что делают с ответом, не прошедшим вопрос на внимание?","o":["Исключают из анализа и записывают причину","Ставят высший балл","Удаляют вопрос на внимание","Ничего"],"a":0,"e":"Небрежно заполненная анкета искажает результат."},
+   {"q":"Как подготовить вопрос с флажками к анализу?","o":["Отдельный столбец 0/1 для каждого варианта","Оставить в одном столбце","Взять только первый вариант","Удалить"],"a":0,"e":"Тогда долю каждого варианта легко посчитать."},
+   {"q":"Если файл CSV в Excel выглядит как «Oâ€˜», в чём причина?","o":["Выбрана неверная кодировка (не UTF-8)","Файл заражён вирусом","Неверно сформулирован вопрос","Медленный интернет"],"a":0,"e":"При импорте выберите 65001: Unicode (UTF-8)."}]
   </script></div>
 </section>
 
@@ -1052,7 +1052,7 @@ print("O‘rtacha baho:", round(sum(baholar) / len(baholar), 2))
     <li>Напишите краткую инструкцию (0,5–1 страница) по вопросу цифровой гигиены своего варианта: как защищаются ваши файлы опроса?</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание (цифровая гигиена)"><script type="application/json">
-  ["Замена столбца email анонимным кодом и защита файла-ключа","Настройка прав доступа к файлу Google Sheets (просмотр / редактирование)","План резервного копирования 3-2-1 для файлов опроса","Надёжный пароль и двухфакторная аутентификация: защита аккаунта Google","Сокрытие имён и телефонов, встретившихся в открытых ответах","Риски отправки чистого файла через Telegram и безопасная альтернатива","Порядок удаления пробных ответов и персональных данных","Срок хранения сырых данных после завершения исследования и их уничтожение","Правила выхода из аккаунта при работе на общем компьютере (компьютерный класс)","Запись в тексте анкеты обещания конфиденциальности, даваемого респонденту","Не оставлять персональные данные в именах файлов","Контрольный список перед тем, как делиться данными с коллегой"]
+  ["Заменить столбец email анонимным кодом и защитить файл-ключ","Настроить права доступа к файлу Google Sheets (просмотр / редактирование)","План резервного копирования 3-2-1 для файлов опроса","Надёжный пароль и двухфакторная аутентификация: защита аккаунта Google","Скрыть имена и телефоны, встречающиеся в открытых ответах","Риски отправки чистого файла через Telegram и безопасная альтернатива","Порядок удаления тестовых ответов и персональных данных","Срок хранения сырых данных после исследования и их уничтожение","Правила выхода из аккаунта при работе за общим компьютером (компьютерный класс)","Записать в тексте анкеты обещание конфиденциальности респонденту","Не оставлять персональные данные в названиях файлов","Чек-лист перед передачей данных коллеге"]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1272,7 +1272,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1284,7 +1284,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Запомните горячие клавиши');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' или ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1395,7 +1395,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

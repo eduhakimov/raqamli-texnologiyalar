@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/06_Excelda_malumotlarni_saralash_filtrlash_va_guruhlash_Sotsiolo.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/2_Amaliy_mashgulotlar/06_Excelda_malumotlarni_saralash_filtrlash_va_guruhlash_Sotsiolo.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/2_Amaliy_mashgulotlar/06_Excelda_malumotlarni_saralash_filtrlash_va_guruhlash_Sotsiolo.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/06_Excelda_malumotlarni_saralash_filtrlash_va_guruhlash_Sotsiolo.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/06_Excelda_malumotlarni_saralash_filtrlash_va_guruhlash_Sotsiolo.html">
 </head>
 <body data-prog="rat">
-<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "rat", "title": "在 Excel 中对数据进行排序、筛选和分组。按给定特征对社会学数据进行升序或降序排序。使用筛选工具提取所需的受访者或指标。按类别对数据分组并为分析做好准备", "lead": "上次实践课你为“学生与社交网络”调查创建了表格。今天我们要和这张表“对话”：谁在网上花的时间最多？住宿舍的女生有多少？哪个年级的平均成绩高？回答这些问题不用公式——只用<b>排序</b>、<b>筛选</b>和<b>分组</b>。练习先在含20名受访者的教学表格模拟器中完成，然后在Excel中做同样的操作。", "duration": "2 个学时（80 分钟）", "goals": ["按一个或多个字段对数据进行安全的升序和降序排序", "理解“扩展选定区域”规则，避免排序时“打乱”行的错误", "用自动筛选及文本、数值条件筛出所需受访者并统计人数", "按类别对数据分组并计算分类汇总（计数、平均值）", "将数值变量划分为组（年龄组），为分析做准备", "从社会学角度简要解读排序和分组结果"], "plan": ["在 Excel 中排序、筛选和分组数据", "按指定字段对社会学数据进行升序或降序排序", "利用筛选工具提取所需的受访者或指标", "按类别对数据分组，为分析做准备"], "file": "06_Excelda_malumotlarni_saralash_filtrlash_va_guruhlash_Sotsiolo.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "rat", "title": "在 Excel 中对数据进行排序、筛选和分组。按给定特征对社会学数据进行升序或降序排序。使用筛选工具提取所需的受访者或指标。按类别对数据分组并为分析做好准备", "lead": "上次实践课你为“学生与社交网络”调查创建了表格。今天我们要和这张表“对话”：谁在网上花的时间最多？住宿舍的女生有多少？哪个年级的平均成绩高？回答这些问题不用公式——只用<b>排序</b>、<b>筛选</b>和<b>分组</b>。练习先在含20名受访者的教学表格模拟器中完成，然后在Excel中做同样的操作。", "duration": "2课时（80分钟）", "goals": ["按一个或多个字段对数据进行安全的升序和降序排序", "理解“扩展选定区域”规则，避免排序时“打乱”行的错误", "用自动筛选及文本、数值条件筛出所需受访者并统计人数", "按类别对数据分组并计算分类汇总（计数、平均值）", "将数值变量划分为组（年龄组），为分析做准备", "从社会学角度简要解读排序和分组结果"], "plan": ["在 Excel 中排序、筛选和分组数据", "按指定字段对社会学数据进行升序或降序排序", "利用筛选工具提取所需的受访者或指标", "按类别对数据分组，为分析做准备"], "file": "06_Excelda_malumotlarni_saralash_filtrlash_va_guruhlash_Sotsiolo.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◎</span><span>数字信息技术</span></a>
@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"进行排序 （Sort）","d":"按一个或多个列的值排序，以增长 （A→Z，1→9） 或减少 （Z→A，9→1）."},
-   {"t":"多级别的排序","d":"按一个符号 （方向） 排序，然后按另一个符号 （时间） 排序. 数据 → 排序 → 加级"},
-   {"t":"Tanlovni kengaytirish","d":"Excel 警告：只要选择一个列，它会提示您对整个表进行排序. 请始终选择\"扩展\"！"},
-   {"t":"Avtofiltr (AutoFilter)","d":"标题中使用 ▼ 按显示条件行，暂时隐藏其他行 （Ctrl+Shift+L）."},
-   {"t":"Filtr sharti","d":"文字 （等于，包含），数值 （大，中，最好10） 或日期依据."},
-   {"t":"Guruhlash","d":"根据相同的类别 （航线，地区） 将行列组合起来，以获得每个群体的总指数."},
-   {"t":"中间总和 （Subtotal / 产品总结）","d":"Saralangan jadvalda har bir guruhdan keyin soni, yig‘indi yoki o‘rtachani avtomatik qo‘shuvchi vosita; 1-2-3 tuzilma darajalari bilan."},
-   {"t":"重组 （记录）","d":"将数字符号转换为类别：年龄 1718 → 1718，1920 → 1920，21+ → 21，大."}
+   {"t":"排序（Sort）","d":"按一列或多列的值，将行按升序（A→Z、1→9）或降序（Z→A、9→1）排列。"},
+   {"t":"多级排序","d":"先按一个指标（年级）排序，再在其内部按第二个指标（小时数）排序。数据 → 排序 → 添加条件。"},
+   {"t":"扩展选定区域","d":"Excel 的提醒：如果只选了一列，它会建议对整个表格排序。务必选择“扩展选定区域”！"},
+   {"t":"自动筛选（AutoFilter）","d":"用表头的 ▼ 按钮只显示符合条件的行，暂时隐藏其余行（Ctrl+Shift+L）。"},
+   {"t":"筛选条件","d":"按文本（等于、包含）、数值（大于、介于、前10项）或日期设定条件。"},
+   {"t":"分组","d":"按同一类别（年级、地区）把行归组，得出每组的汇总指标。"},
+   {"t":"分类汇总（Subtotal）","d":"在已排序的表格中自动在每组后添加计数、求和或平均值的工具，并带有1-2-3分级显示。"},
+   {"t":"重新编码分组（recoding）","d":"把数值指标转成类别：年龄17–18 → “17–18”，19–20 → “19–20”，21+ → “21及以上”。"}
   ]
   </script></div>
 </section>
@@ -680,10 +680,10 @@ code{color:var(--accent)}
     <tr><td>分组</td><td>“每个类别有多少？平均是多少？”</td><td>会添加分类汇总行（可以删除）</td><td>数据 → 分类汇总；数据透视表</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"过器会删除不匹配的行.","a":false,"e":"Faqat yashiradi; filtrni olib tashlasangiz, hammasi qaytadi."},
-   {"s":"在间歇总和之前，数据必须按分组的列进行排序.","a":true,"e":"否则，一个类别会在多个地方分成不同的群."},
-   {"s":"将文本列排序成长顺序会返回字母顺序.","a":true,"e":"A → Z （在乌兹别克拉丁字母表中 ， u 和 g 等字母可能不会按照标准顺序出现）."},
-   {"s":"如果在一个列中选择两个过值 （Asaka和 Xonobod），则会显示满足两者之一的行.","a":true,"e":"在一个列中，是YOKI，而在不同的列之间则是VA."}]
+  [{"s":"筛选会删除不符合条件的行。","a":false,"e":"只是隐藏；取消筛选后全部恢复。"},
+   {"s":"做分类汇总前，数据必须先按分组列排序。","a":true,"e":"否则同一类别会在几处分别形成“组”。"},
+   {"s":"文本列按升序排序即得到字母顺序。","a":true,"e":"A → Z（在乌兹别克拉丁字母中，o‘、g‘等字母可能不按标准顺序排列）。"},
+   {"s":"如果在同一列中选了两个筛选值（“Asaka”和“Xonobod”），满足其中任一值的行都会显示。","a":true,"e":"同一列内是“或”，不同列之间是“与”。"}]
   </script></div>
 </section>
 
@@ -691,7 +691,7 @@ code{color:var(--accent)}
   <h2>在 Excel 中排序、筛选和分组数据</h2>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">🎯 实验目的</h4><p>通过排序、筛选和分组使社会学调查数据做好初步分析的准备，并且不用公式就回答简单问题。</p></div>
-    <div class="card"><h4 style="margin-top:0">装备</h4><p>Microsoft Excel 或 Google Sheets；实践课 5 中建立的工作簿（或下面的练习表）。模拟器中的数据是<b>虚构的，仅供教学使用</b>。</p></div>
+    <div class="card"><h4 style="margin-top:0">🧰 设备</h4><p>Microsoft Excel 或 Google Sheets；实践课 5 中建立的工作簿（或下面的练习表）。模拟器中的数据是<b>虚构的，仅供教学使用</b>。</p></div>
   </div>
 
   <h3>实验室：调查数据模拟器</h3>
@@ -727,7 +727,7 @@ code{color:var(--accent)}
       <button class="btn sm a06-fclr" type="button">✕ 清除筛选</button>
     </div>
     <div class="a06-pn"><b>▤ 分组</b>
-      分类字段： <select class="gby"><option value="">— 不分组 —</option><option value="jins">性别</option><option value="kurs">年级</option><option value="hudud">地区</option><option value="yashash">yashash</option><option value="platforma">platforma</option><option value="ygr">年龄组</option></select>
+      分类字段： <select class="gby"><option value="">— 不分组 —</option><option value="jins">性别</option><option value="kurs">年级</option><option value="hudud">地区</option><option value="yashash">yashash</option><option value="platforma">平台</option><option value="ygr">年龄组</option></select>
       <label><input type="checkbox" class="gcol"> 仅显示汇总（第 2 级）</label>
       <button class="btn sm a06-danger" type="button">⚠ 只对“时长”列排序</button>
     </div>
@@ -745,10 +745,10 @@ code{color:var(--accent)}
     var order=D.slice(), broken=null;
     var CAT={jins:1,kurs:1,hudud:1,yashash:1,platforma:1};
     function fmt(c,v){ return c==='soat'?String(v.toFixed(1)).replace('.',','):v; }
-    ['s1c','s2c'].forEach(function(k,j){ var s=w.querySelector('.'+k); s.innerHTML=(j?'<option value="">— yo‘q —</option>':'')+C.map(function(c){return '<option>'+c+'</option>';}).join(''); });
+    ['s1c','s2c'].forEach(function(k,j){ var s=w.querySelector('.'+k); s.innerHTML=(j?'<option value="">— 否 —</option>':'')+C.map(function(c){return '<option>'+c+'</option>';}).join(''); });
     w.querySelector('.s1c').value='ball';
     var fl=w.querySelector('.a06-fl');
-    Object.keys(CAT).forEach(function(c){ var vals=[]; D.forEach(function(d){ if(vals.indexOf(d[c])<0) vals.push(d[c]); }); vals.sort(); var s=document.createElement('select'); s.dataset.c=c; s.setAttribute('aria-label',c+' filtri'); s.innerHTML='<option value="">'+c+': (hammasi)</option>'+vals.map(function(v){return '<option>'+v+'</option>';}).join(''); s.addEventListener('change',draw); fl.appendChild(s); fl.appendChild(document.createTextNode(' ')); });
+    Object.keys(CAT).forEach(function(c){ var vals=[]; D.forEach(function(d){ if(vals.indexOf(d[c])<0) vals.push(d[c]); }); vals.sort(); var s=document.createElement('select'); s.dataset.c=c; s.setAttribute('aria-label',c+' filtri'); s.innerHTML='<option value="">'+c+'：（全部）</option>'+vals.map(function(v){return '<option>'+v+'</option>';}).join(''); s.addEventListener('change',draw); fl.appendChild(s); fl.appendChild(document.createTextNode(' ')); });
     ['fsmin','fsmax','fbmin','fbmax'].forEach(function(k){ w.querySelector('.'+k).addEventListener('input',draw); });
     function cmp(a,b,c){ var x=a[c], y=b[c]; return (typeof x==='number')?x-y:String(x).localeCompare(String(y)); }
     function passes(d){ var ok=true; fl.querySelectorAll('select').forEach(function(s){ if(s.value!==''&&String(d[s.dataset.c])!==s.value) ok=false; });
@@ -759,7 +759,7 @@ code{color:var(--accent)}
     function avg(a,k){ return a.length?a.reduce(function(s,d){return s+d[k];},0)/a.length:0; }
     function r1(x){ return (Math.round(x*10)/10).toString().replace('.',','); }
     function draw(){
-      var h=w.querySelector('.a06-h'); h.innerHTML=C.map(function(c){ return '<th data-c="'+c+'" title="Bosing — saralash">'+c+' ▾</th>'; }).join('');
+      var h=w.querySelector('.a06-h'); h.innerHTML=C.map(function(c){ return '<th data-c="'+c+'" title="点击排序">'+c+' ▾</th>'; }).join('');
       h.querySelectorAll('th').forEach(function(th){ th.addEventListener('click',function(){ var c=th.dataset.c; var s1=w.querySelector('.s1c'), so=w.querySelector('.s1o'); if(s1.value===c) so.value=so.value==='1'?'-1':'1'; else { s1.value=c; so.value='1'; } w.querySelector('.s2c').value=''; doSort(); }); });
       var vis=order.filter(passes), b=w.querySelector('.a06-b'), html='';
       function row(d,i){ var bad=broken&&broken[d.id]!==undefined; return '<tr'+(bad?' class="bad"':'')+'>'+C.map(function(c){ var v=(c==='soat'&&bad)?broken[d.id]:d[c]; return '<td'+(typeof d[c]==='number'?' class="n"':'')+'>'+fmt(c,v)+'</td>'; }).join('')+'</tr>'; }
@@ -767,12 +767,12 @@ code{color:var(--accent)}
       if(!g){ vis.forEach(function(d,i){ html+=row(d,i); }); }
       else { var keys=[], grp={}; vis.slice().sort(function(a,b){ return cmp(a,b,g); }).forEach(function(d){ if(!grp[d[g]]){ grp[d[g]]=[]; keys.push(d[g]); } grp[d[g]].push(d); });
         var mx=Math.max.apply(null,keys.map(function(k){return grp[k].length;}).concat([1]));
-        keys.forEach(function(k){ var a=grp[k], cl=only||collapsed[k]; html+='<tr class="g" data-k="'+k+'"><td colspan="9">'+(cl?'⊞':'⊟')+' '+g+' = '+k+' &nbsp;·&nbsp; soni: '+a.length+'<span class="bar" style="width:'+(a.length/mx*80)+'px"></span> &nbsp;·&nbsp; o‘rtacha soat: '+r1(avg(a,'soat'))+' &nbsp;·&nbsp; o‘rtacha ball: '+r1(avg(a,'ball'))+'</td></tr>'; if(!cl) a.forEach(function(d){ html+=row(d); }); });
-        html+='<tr class="tot"><td colspan="9">总数 · 数量： '+vis.length+' · o‘rtacha soat: '+r1(avg(vis,'soat'))+' · o‘rtacha ball: '+r1(avg(vis,'ball'))+'</td></tr>'; }
+        keys.forEach(function(k){ var a=grp[k], cl=only||collapsed[k]; html+='<tr class="g" data-k="'+k+'"><td colspan="9">'+(cl?'⊞':'⊟')+' '+g+' = '+k+' &nbsp;·&nbsp; 数量： '+a.length+'<span class="bar" style="width:'+(a.length/mx*80)+'px"></span> &nbsp;·&nbsp; 平均小时数： '+r1(avg(a,'soat'))+' &nbsp;·&nbsp; 平均分： '+r1(avg(a,'ball'))+'</td></tr>'; if(!cl) a.forEach(function(d){ html+=row(d); }); });
+        html+='<tr class="tot"><td colspan="9">总计 · 数量： '+vis.length+' · 平均小时数： '+r1(avg(vis,'soat'))+' · 平均分： '+r1(avg(vis,'ball'))+'</td></tr>'; }
       b.innerHTML=html;
       b.querySelectorAll('tr.g').forEach(function(tr){ tr.addEventListener('click',function(){ var k=tr.dataset.k; collapsed[k]=!collapsed[k]; draw(); }); });
-      w.querySelector('.a06-s1').textContent=D.length+' ta yozuvdan '+vis.length+' tasi ko‘rsatilmoqda';
-      w.querySelector('.a06-s2').textContent=vis.length?('O‘rtacha soat: '+r1(avg(vis,'soat'))+'   O‘rtacha ball: '+r1(avg(vis,'ball'))):'';
+      w.querySelector('.a06-s1').textContent=D.length+' 条记录中，正在显示 '+vis.length+' 条';
+      w.querySelector('.a06-s2').textContent=vis.length?('平均小时数： '+r1(avg(vis,'soat'))+'   平均分： '+r1(avg(vis,'ball'))):'';
     }
     function doSort(){ var c1=w.querySelector('.s1c').value, o1=+w.querySelector('.s1o').value, c2=w.querySelector('.s2c').value, o2=+w.querySelector('.s2o').value;
       order=order.slice().sort(function(a,b){ var r=cmp(a,b,c1)*o1; if(r===0&&c2) r=cmp(a,b,c2)*o2; return r; }); draw(); }
@@ -824,13 +824,13 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-trials" data-title="先预测，再在模拟器中验证"><script type="application/json">
-  [{"t":"Matnli kurs","task":"<p>如果是1位，2位...而不是第一位，第二位，第三位，第四位，并按增长顺序排列...</p>","predict":{"q":"哪一个是第一个呢？","o":["birinchi","ikkinchi","to‘rtinchi","uchinchi"],"a":0,"e":""},"result":"字母顺序： <b>第一个</b>接下来是第一个，第二个，第三个.","why":"文字是按字母顺序排列的，而不是根据内容.","more":"因此 ，我们不应该 <b>编码：</b> 我们可以用 （14） 进行输入，或者使用一个特殊的列表."},
-   {"t":"一级排序","task":"<p>在模拟器上 <code>ball</code> 双击标题 （减少）</p>","predict":{"q":"前排的受访者最喜欢使用哪个平台？","o":["TikTok","YouTube","Instagram","Telegram"],"a":1},"result":"R020 — YouTube, 97 ball.","why":"获得最高分的受访者是R020.","more":"Eslatma: bu shartli o‘quv ma’lumoti; 20 kishilik jadvaldan umumiy xulosa chiqarib bo‘lmaydi."},
-   {"t":"Teng qiymatlar","task":"<p>在模拟器中只 <code>kurs</code> 选择 （没有2级）. 请参阅第1课程中的排序.</p>","predict":{"q":"一年级的受访者排在哪个顺序？","o":["Tasodifiy","保持排序之前的顺序","Ball bo‘yicha","Alifbo bo‘yicha"],"a":1},"result":"保持原来的顺序.","why":"Excel 排序稳定：等价值的数组不会改变位置.如果需要内置顺序，则会添加二次级."}]
+  [{"t":"文本型“年级”","task":"<p>如果年级不是按“1-kurs”“2-kurs”……录入，而是用乌兹别克语单词“birinchi”（第一）、“ikkinchi”（第二）、“uchinchi”（第三）、“to‘rtinchi”（第四）录入，再按升序排序……</p>","predict":{"q":"哪个单词排在最前面？","o":["birinchi","ikkinchi","to‘rtinchi（第四）","第三个"],"a":0,"e":""},"result":"字母顺序：<b>birinchi</b>、ikkinchi、to‘rtinchi、uchinchi。","why":"文本按字母顺序排序，而不是按含义，所以“to‘rtinchi”（第四）会排在“uchinchi”（第三）前面！","more":"因此，顺序变量要用<b>代码</b>（1–4）录入，或使用自定义序列。"},
+   {"t":"单级排序","task":"<p>在模拟器中点击两次<code>分数</code>表头（降序）。</p>","predict":{"q":"第一行的受访者使用哪个平台更多？","o":["TikTok","YouTube","Instagram","Telegram"],"a":1},"result":"R020——YouTube，97 分。","why":"得分最高的受访者是 R020。","more":"注意：这是虚构的教学数据；不能根据20人的表格得出普遍结论。"},
+   {"t":"相同值","task":"<p>在模拟器中只按<code>年级</code>排序（不设第2级）。观察一年级内部的顺序。</p>","predict":{"q":"一年级受访者之间按什么顺序排列？","o":["随机","保持排序前的原有顺序","按分数排列","按字母顺序"],"a":1},"result":"原有顺序保持不变。","why":"Excel 排序是“稳定的”：值相同的行不会互换位置。如果需要组内顺序，就添加第2级。"}]
   </script></div>
 
   <div class="w-order" data-title="多级排序的步骤" data-desc="请按正确顺序排列。"><script type="application/json">
-  ["在表中选择单元格 （或整个表）","数据 → 排序","检查我的数据中是否有标题","一级：课程，成长","增加：小时，减去","点击 OK 检查结果"]
+  ["选中表格内的一个单元格（或整个表格）","数据 → 排序","检查“数据包含标题”复选框","第1级：年级，升序","添加级别：小时数，降序","点击 OK 并检查结果"]
   </script></div>
 </section>
 
@@ -860,9 +860,9 @@ code{color:var(--accent)}
   <div class="callout warn"><span class="ct">从筛选后的表格复制</span><p>复制筛选后的视图时，通常只复制可见行。但隐藏的行<b>并没有丢失</b>，它们仍在表格中。计算时别忘了这一点：普通的 SUM 也会把隐藏行算进去（在第7讲中你会看到 SUBTOTAL/AGGREGATE 函数的区别）。</p></div>
 
   <div class="w-quiz" data-title="筛选逻辑"><script type="application/json">
-  [{"q":"jins = Ayol VA yashash = TTJ filtri. Turli ustunlardagi shartlar qanday birlashadi?","o":["必须满足这两个条件","否则 ，只需要一个","只有最后一个才行","只有第一个才行"],"a":0,"e":"在自动过器中，不同列的条件总是 或."},
-   {"q":"地区列中标记了\"阿萨卡\"和\"哈纳巴德\".这是什么条件？","o":["hudud = Asaka YOKI hudud = Xonobod","hudud = Asaka VA hudud = Xonobod (hech kim chiqmaydi)","错误","Faqat Asaka"],"a":0,"e":"一个列中的多个值是 NOR."},
-   {"q":"(1-kurs VA TTJ) YOKI (4-kurs VA Ijara) — bunday shart uchun qaysi vosita kerak?","o":["提升过器","Oddiy avtofiltr","Saralash","Muzlatish"],"a":0,"e":"通过扩展过器的条件范围，在不同列之间YOKI."}]
+  [{"q":"筛选：性别 = 女 且 住所 = 宿舍。不同列上的条件如何组合？","o":["且——两个条件都必须满足","或——满足一个即可","只有最后一个生效","只有第一个生效"],"a":0,"e":"在自动筛选中，不同列的条件总是按“且”组合。"},
+   {"q":"在地区列中同时勾选了“Asaka”和“Xonobod”。这是什么条件？","o":["地区 = Asaka 或 地区 = Xonobod","地区 = Asaka 且 地区 = Xonobod（结果为空）","错误","只有 Asaka"],"a":0,"e":"同一列中的多个值按“或”组合。"},
+   {"q":"（一年级 且 宿舍）或（四年级 且 租房）——这样的条件需要用什么工具？","o":["高级筛选（Advanced Filter）","普通自动筛选","排序","冻结"],"a":0,"e":"不同列之间的“或”关系，要通过高级筛选的条件区域实现。"}]
   </script></div>
 </section>
 
@@ -918,7 +918,7 @@ for p in sorted(guruh):
   <div class="callout warn"><span class="ct">解读要谨慎</span><p>结果显示，把 TikTok 当作主要平台的人平均分较低。这<b>并不</b>意味着“TikTok 拉低成绩”：第一，数据是虚构的，而且只有 20 人；第二，相关不等于因果（也许是另一个因素，如空闲时间或年级，同时影响了两者）。社会学家下结论时措辞谨慎：“观察到……”“低于……”。</p></div>
 
   <div class="w-match" data-title="问题 → 工具"><script type="application/json">
-  [["谁是前三名的最高分数？","Saralash (kamayish)"],["有多少女孩参加了？","过器 （两个列）"],["每个课程的平均时间","中间总和 （分组）"],["路线 × 平台交叉表","Yig‘ma jadval"],["年龄分为3组","帮助列 （重组）"],["加入... 按内容顺序排列尺度","根据特定的列表进行排序"]]
+  [["得分最高的3名受访者是谁？","排序（降序）"],["来自 Asaka 的女生有多少人参加？","筛选（两列）"],["每个年级的平均小时数","分类汇总（分组）"],["年级 × 平台交叉表","数据透视表"],["将年龄分成3组","辅助列（重新分组）"],["按含义顺序排列“同意……”量表","按自定义序列排序"]]
   </script></div>
 </section>
 
@@ -945,19 +945,19 @@ for p in sorted(guruh):
     function avg(a,k){ return a.reduce(function(s,d){return s+d[k];},0)/a.length; }
     function by(k){ var g={}; D.forEach(function(d){ (g[d[k]]=g[d[k]]||[]).push(d); }); return g; }
     var T=[
-      ['saralash','按下降的顺序排列第一个点. 第3位受访者是谁？',function(){ return D.slice().sort(function(a,b){return b.ball-a.ball;})[2].id; },'s'],
-      ['saralash','2. 首先按课程 （增长），然后按小时 （减少） 排序. 在第1个课程中，第二位的受访者ID是？',function(){ return D.filter(function(d){return d.kurs===1;}).sort(function(a,b){return b.soat-a.soat;})[1].id; },'s'],
-      ['filtr','3. 在学生宿舍里有多少女人？',function(){ return D.filter(function(d){return d.jins==='Ayol'&&d.yashash==='TTJ';}).length; },'n'],
-      ['filtr','4. 每天有多少人花在社交媒体上的时间超过5小时？',function(){ return D.filter(function(d){return d.soat>5;}).length; },'n'],
-      ['filtr','5. 拥有Instagram主平台的女性平均分数 （圆到0.1） 是多少 ？',function(){ return Math.round(avg(D.filter(function(d){return d.jins==='Ayol'&&d.platforma==='Instagram';}),'ball')*10)/10; },'n'],
-      ['guruhlash','6. 哪个学期的学生平均每天花费最多时间在社交媒体上？ （课程号码）',function(){ var g=by('kurs'), best=null, bv=-1; for(var k in g){ var v=avg(g[k],'soat'); if(v>bv){bv=v;best=k;} } return +best; },'n'],
-      ['guruhlash','7. 1920年龄组中有多少人？',function(){ return D.filter(function(d){return d.ygr==='19–20';}).length; },'n']
+      ['saralash','1. 按分数降序排序。排在第3位的受访者 ID 是什么？',function(){ return D.slice().sort(function(a,b){return b.ball-a.ball;})[2].id; },'s'],
+      ['saralash','2. 先按年级（升序）、再按小时数（降序）排序。一年级中排在第二位的受访者 ID 是什么？',function(){ return D.filter(function(d){return d.kurs===1;}).sort(function(a,b){return b.soat-a.soat;})[1].id; },'s'],
+      ['filtr','3. 住在学生宿舍（TTJ）的女性有多少人？',function(){ return D.filter(function(d){return d.jins==='Ayol'&&d.yashash==='TTJ';}).length; },'n'],
+      ['filtr','4. 每天使用社交网络超过5小时（不含5小时）的有多少人？',function(){ return D.filter(function(d){return d.soat>5;}).length; },'n'],
+      ['filtr','5. 主要平台为 Instagram 的女性平均分是多少（保留到0.1）？',function(){ return Math.round(avg(D.filter(function(d){return d.jins==='Ayol'&&d.platforma==='Instagram';}),'ball')*10)/10; },'n'],
+      ['guruhlash','6. 哪个年级的学生平均每天使用社交网络的时间最长？（填年级数字）',function(){ var g=by('kurs'), best=null, bv=-1; for(var k in g){ var v=avg(g[k],'soat'); if(v>bv){bv=v;best=k;} } return +best; },'n'],
+      ['guruhlash','7. “19–20”年龄组有多少名受访者？',function(){ return D.filter(function(d){return d.ygr==='19–20';}).length; },'n']
     ];
     var L=w.querySelector('.a06-ql'), done={};
-    T.forEach(function(t,i){ var q=document.createElement('div'); q.className='a06-q'; q.innerHTML='<span><span class="tg">'+t[0]+'</span>'+t[1]+'</span><input type="text" aria-label="javob"><button class="btn sm" type="button">Tekshirish</button><div class="fb"></div>'; L.appendChild(q);
+    T.forEach(function(t,i){ var q=document.createElement('div'); q.className='a06-q'; q.innerHTML='<span><span class="tg">'+t[0]+'</span>'+t[1]+'</span><input type="text" aria-label="javob"><button class="btn sm" type="button">检查</button><div class="fb"></div>'; L.appendChild(q);
       var inp=q.querySelector('input'), fb=q.querySelector('.fb');
       function chk(){ var a=t[2](), v=inp.value.trim(); var ok=t[3]==='s'?v.toUpperCase()===String(a).toUpperCase():(v!==''&&Math.abs(parseFloat(v.replace(',','.'))-a)<0.051);
-        q.className='a06-q '+(ok?'ok':'no'); fb.innerHTML=ok?'✅ To‘g‘ri!':'在模拟器中重新检查.'+(t[3]==='n'?' 提示：请看状态行中的数值和平均值.':''); if(ok) done[i]=1; var n=Object.keys(done).length; w.querySelector('.a06-sum').textContent=n+' / '+T.length+' topshiriq bajarildi'+(n===T.length?' 🏆':''); }
+        q.className='a06-q '+(ok?'ok':'no'); fb.innerHTML=ok?'✅ 正确！':'❌ 请在模拟器中重新检查。'+(t[3]==='n'?' 提示：查看状态栏中的数量和平均值。':''); if(ok) done[i]=1; var n=Object.keys(done).length; w.querySelector('.a06-sum').textContent=n+' / '+T.length+' 项任务已完成'+(n===T.length?' 🏆':''); }
       q.querySelector('button').addEventListener('click',chk); inp.addEventListener('keydown',function(e){ if(e.key==='Enter') chk(); }); });
   })();
   </script>
@@ -981,7 +981,7 @@ k = USTUN[nom]          # ustun raqami (tuple ichidagi o‘rni)
 # 1) bo‘sh lug‘at yarating; 2) har bir r uchun r[k] toifasini sanang;
 # 3) toifalarni alifbo bo‘yicha aylanib, f"{toifa}: {son}" chiqaring
   </script>
-  <script type="application/json" class="testlar">[{"in":"platforma","out":"Instagram: 6\nTelegram: 6\nTikTok: 3\nYouTube: 5","nom":"platforma"},{"in":"yashash","out":"Ijara: 5\nOta-ona: 7\nTTJ: 8","nom":"yashash"},{"in":"hudud","out":"Andijon sh.: 7\nAsaka: 4\nMarhamat: 3\nShahrixon: 3\nXonobod: 3","nom":"hudud"},{"in":"jins","out":"Ayol: 11\nErkak: 9","nom":"jins"}]</script>
+  <script type="application/json" class="testlar">[{"in":"platforma","out":"Instagram: 6\nTelegram: 6\nTikTok: 3\nYouTube: 5","nom":"平台"},{"in":"yashash","out":"Ijara: 5\nOta-ona: 7\nTTJ: 8","nom":"yashash"},{"in":"hudud","out":"Andijon sh.: 7\nAsaka: 4\nMarhamat: 3\nShahrixon: 3\nXonobod: 3","nom":"地区"},{"in":"jins","out":"Ayol: 11\nErkak: 9","nom":"性别"}]</script>
   <script type="text/plain" class="yechim">
 D = [("R001","Ayol",18,1,"Andijon sh.","Ota-ona","Telegram",3.5,82),("R002","Erkak",19,2,"Asaka","TTJ","YouTube",5.0,71),
      ("R003","Ayol",18,1,"Xonobod","Ijara","Instagram",6.5,64),("R004","Erkak",20,3,"Andijon sh.","Ota-ona","Telegram",2.0,88),
@@ -1035,11 +1035,11 @@ for toifa in sorted(son):
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"快速开启/关闭自动过器？","o":["Ctrl+Shift+L","Ctrl+T","Ctrl+F","Alt+Enter"],"a":0,"e":"Ctrl+T 智能表，Ctrl+F 搜索"},
-   {"q":"在加上中位数之前，我们必须做些什么？","o":["按分组列进行排序","Filtrni yoqish","调整表格的颜色","删除所有公式"],"a":0,"e":"如果各个类别是连续的，那么每个类型都是一个组."},
-   {"q":"当你使用过器时，不匹配的行会怎么样？","o":["Vaqtincha yashiriladi","O‘chiriladi","移动到另一个页面","将其涂成红色"],"a":0,"e":"如果过器被清除，所有这些都会回来."},
-   {"q":"如果 Excel 警告您选择单个列进行排序，那么哪一个选项是安全的？","o":["扩展已选域","继续当前的选择","取消并删除列","Faylni yopish"],"a":0,"e":"整个行都会移动在一起."},
-   {"q":"如何将年龄分为1718，1920，21和大呢？","o":["重组 （记录）","Saralash","Filtrlash","Muzlatish"],"a":0,"e":"将数字符号转换为类别符号"}]
+  [{"q":"开启或关闭自动筛选的快捷键是什么？","o":["Ctrl+Shift+L","Ctrl+T","Ctrl+F","Alt+Enter"],"a":0,"e":"Ctrl+T 是智能表格，Ctrl+F 是查找。"},
+   {"q":"添加分类汇总之前必须做什么？","o":["按分组列进行排序","开启筛选功能","把表格做成彩色的","删除所有公式"],"a":0,"e":"当同类项连续排列时，每一类就构成一个组。"},
+   {"q":"应用筛选后，不符合条件的行会怎样？","o":["暂时隐藏起来","删除","移到另一张工作表","被标成红色"],"a":0,"e":"清除筛选后，所有行都会恢复。"},
+   {"q":"只选中一列排序时 Excel 发出提醒，哪个选项是安全的？","o":["扩展选定区域","以当前选定区域排序","取消并删除该列","关闭文件"],"a":0,"e":"整行一起移动。"},
+   {"q":"把年龄分成“17–18”“19–20”“21及以上”几组叫什么？","o":["重新编码分组（recoding）","排序","过滤","冻结"],"a":0,"e":"将数值变量转换为分类变量。"}]
   </script></div>
 </section>
 
@@ -1061,7 +1061,7 @@ for toifa in sorted(son):
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习主题：<b>“数字数据处理、大数据与计算社会学”</b>（12 学时）。用你自己的数据（实践课 5 的数据或自行收集的数据，至少 20 名受访者），通过排序、筛选和分组回答你题目版本中的问题。每个答案需包含：所用工具、设置、截图、结果和 1–2 句解读。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["谁是花费最多时间的5名受访者？他们在哪个课程上，他们住在哪里？在课程中的平均小时.","主要平台的分布是女孩和男孩 （过器+计数）. 哪个平台有最大差异？","平均小时和平均分数，以居住地 （父母/家庭成员/租户） 为单位.","创建一个年龄组 （3个小组） 并确定每个小组中最受欢迎的平台.","每天5个小时以上的网络\"重量用户\"社会人口形象 （性别，学历，居住）.","Hudud bo‘yicha respondentlar soni va o‘rtacha ball; eng ko‘p respondent bergan hudud.","多层次排序：地区 ↑，然后分数↓. 每个地区的最佳受访者.","获得最高10%的分数 （Top 10过器） 和最低10%的分数：比较平台.","把一年级和四年级的学生与过器相比较：平均小时，平均分数，平台.","条件格式化 + 色彩排序：每天超过6小时，将值放在顶部.","扩展过：将受访者分开 （TJ和课程1） 或 （租金与课程4）.","在Python中 （扩展第8题代码），计算每个类别的数量，并计算平均时间."]
+  ["花费时间最多的5名受访者是谁（ID）？他们在几年级、住在哪里？各年级的平均小时数。","女生和男生主要平台的分布（筛选 + 计数）。哪个平台的差异最大？","按住所（父母家/宿舍/租房）统计平均小时数和平均分——带分类汇总。","划分年龄组（3组），并确定每组中最受欢迎的平台。","每天上社交网络超过5小时的“重度用户”的社会人口画像（性别、年级、住所）。","各地区的受访者人数和平均分；受访者最多的地区。","多级排序：地区 ↑，再按分数 ↓。每个地区“最好”的受访者。","分数前 10 % 者（“前10项”筛选）与后 10 % 者：比较他们的平台。","用筛选比较一年级和四年级学生：平均小时数、平均分、平台。","条件格式 + 按颜色排序：把每天超过6小时的值排到最上面。","高级筛选：把（宿舍且一年级）或（租房且四年级）的受访者提取到单独位置。","在 Python 中（扩展任务8的代码），对每个类别在计数的同时输出平均小时数。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1258,7 +1258,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1272,7 +1272,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1281,7 +1281,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1404,7 +1404,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

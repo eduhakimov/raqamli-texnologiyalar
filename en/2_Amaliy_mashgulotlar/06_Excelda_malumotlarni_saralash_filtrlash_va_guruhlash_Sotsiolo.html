@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Sorting (Sort)","d":"Arranging rows in ascending (A→Z, 1→9) or descending (Z→A, 9→1) order by the values of one or several columns."},
-   {"t":"Multi-level sorting","d":"Sorting first by one attribute (year of study), and within it by a second (hours). Data → Sort → Add Level."},
-   {"t":"Tanlovni kengaytirish","d":"An Excel warning: if one column is selected, it offers to sort the whole table. Always choose «expand»!"},
-   {"t":"Avtofiltr (AutoFilter)","d":"Using the ▼ buttons in the header to show rows that match a condition and temporarily hide the rest (Ctrl+Shift+L)."},
-   {"t":"Filtr sharti","d":"A text condition (equals, contains), a numeric condition (greater than, between, top 10) or a date condition."},
-   {"t":"Guruhlash","d":"Combining rows by the same category (year of study, region) and getting a summary indicator for each group."},
-   {"t":"Subtotal","d":"Saralangan jadvalda har bir guruhdan keyin soni, yig‘indi yoki o‘rtachani avtomatik qo‘shuvchi vosita; 1-2-3 tuzilma darajalari bilan."},
-   {"t":"Recoding","d":"Turning a numeric attribute into categories: age 17–18 → «17–18», 19–20 → «19–20», 21+ → «21 and older»."}
+   {"t":"Sorting (Sort)","d":"Arranging rows in ascending (A→Z, 1→9) or descending (Z→A, 9→1) order by the values of one or more columns."},
+   {"t":"Multi-level sorting","d":"Sorting first by one characteristic (year of study), then within it by a second (hours). Data → Sort → Add Level."},
+   {"t":"Expanding the selection","d":"Excel’s warning: if one column is selected, it offers to sort the whole table. Always choose “Expand the selection”!"},
+   {"t":"AutoFilter","d":"Using the ▼ buttons in the header to show rows that meet a condition and temporarily hide the rest (Ctrl+Shift+L)."},
+   {"t":"Filter condition","d":"A condition on text (equals, contains), numbers (greater than, between, top 10) or dates."},
+   {"t":"Grouping","d":"Combining rows by the same category (year of study, region) to get a summary measure for each group."},
+   {"t":"Subtotal","d":"A tool that automatically adds a count, sum or average after each group in a sorted table, with outline levels 1-2-3."},
+   {"t":"Recoding","d":"Turning a numeric characteristic into categories: age 17–18 → “17–18”, 19–20 → “19–20”, 21+ → “21 and over”."}
   ]
   </script></div>
 </section>
@@ -680,10 +680,10 @@ code{color:var(--accent)}
     <tr><td>Grouping</td><td>“How many in each category? What is the average?”</td><td>Subtotal rows are added (they can be removed)</td><td>Data → Subtotal; PivotTable</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"A filter deletes rows that do not match.","a":false,"e":"Faqat yashiradi; filtrni olib tashlasangiz, hammasi qaytadi."},
-   {"s":"Before a subtotal, the data must be sorted by the column used for grouping.","a":true,"e":"Otherwise one category appears as several separate «groups» in different places."},
+  [{"s":"A filter deletes the rows that do not match.","a":false,"e":"It only hides them; remove the filter and everything comes back."},
+   {"s":"Before using Subtotal the data must be sorted by the column being grouped on.","a":true,"e":"Otherwise one category appears as separate “groups” in several places."},
    {"s":"Sorting a text column in ascending order gives alphabetical order.","a":true,"e":"A → Z (in the Uzbek Latin alphabet, letters such as o‘ and g‘ may not come in the standard order)."},
-   {"s":"If two filter values are chosen in one column («Asaka» and «Xonobod»), rows that satisfy either one are shown.","a":true,"e":"Within one column — «OR»; between different columns — «AND»."}]
+   {"s":"If two filter values are selected in one column (“Asaka” and “Xonobod”), rows meeting either of them are shown.","a":true,"e":"Within one column it is “OR”, between different columns “AND”."}]
   </script></div>
 </section>
 
@@ -727,7 +727,7 @@ code{color:var(--accent)}
       <button class="btn sm a06-fclr" type="button">✕ Clear filters</button>
     </div>
     <div class="a06-pn"><b>▤ Grouping</b>
-      At each change in: <select class="gby"><option value="">— no grouping —</option><option value="jins">sex</option><option value="kurs">year</option><option value="hudud">region</option><option value="yashash">yashash</option><option value="platforma">platforma</option><option value="ygr">age group</option></select>
+      At each change in: <select class="gby"><option value="">— no grouping —</option><option value="jins">sex</option><option value="kurs">year</option><option value="hudud">region</option><option value="yashash">yashash</option><option value="platforma">platform</option><option value="ygr">age group</option></select>
       <label><input type="checkbox" class="gcol"> totals only (level 2)</label>
       <button class="btn sm a06-danger" type="button">⚠ Sort only the “hours” column</button>
     </div>
@@ -745,10 +745,10 @@ code{color:var(--accent)}
     var order=D.slice(), broken=null;
     var CAT={jins:1,kurs:1,hudud:1,yashash:1,platforma:1};
     function fmt(c,v){ return c==='soat'?String(v.toFixed(1)).replace('.',','):v; }
-    ['s1c','s2c'].forEach(function(k,j){ var s=w.querySelector('.'+k); s.innerHTML=(j?'<option value="">— yo‘q —</option>':'')+C.map(function(c){return '<option>'+c+'</option>';}).join(''); });
+    ['s1c','s2c'].forEach(function(k,j){ var s=w.querySelector('.'+k); s.innerHTML=(j?'<option value="">— no —</option>':'')+C.map(function(c){return '<option>'+c+'</option>';}).join(''); });
     w.querySelector('.s1c').value='ball';
     var fl=w.querySelector('.a06-fl');
-    Object.keys(CAT).forEach(function(c){ var vals=[]; D.forEach(function(d){ if(vals.indexOf(d[c])<0) vals.push(d[c]); }); vals.sort(); var s=document.createElement('select'); s.dataset.c=c; s.setAttribute('aria-label',c+' filtri'); s.innerHTML='<option value="">'+c+': (hammasi)</option>'+vals.map(function(v){return '<option>'+v+'</option>';}).join(''); s.addEventListener('change',draw); fl.appendChild(s); fl.appendChild(document.createTextNode(' ')); });
+    Object.keys(CAT).forEach(function(c){ var vals=[]; D.forEach(function(d){ if(vals.indexOf(d[c])<0) vals.push(d[c]); }); vals.sort(); var s=document.createElement('select'); s.dataset.c=c; s.setAttribute('aria-label',c+' filtri'); s.innerHTML='<option value="">'+c+': (all)</option>'+vals.map(function(v){return '<option>'+v+'</option>';}).join(''); s.addEventListener('change',draw); fl.appendChild(s); fl.appendChild(document.createTextNode(' ')); });
     ['fsmin','fsmax','fbmin','fbmax'].forEach(function(k){ w.querySelector('.'+k).addEventListener('input',draw); });
     function cmp(a,b,c){ var x=a[c], y=b[c]; return (typeof x==='number')?x-y:String(x).localeCompare(String(y)); }
     function passes(d){ var ok=true; fl.querySelectorAll('select').forEach(function(s){ if(s.value!==''&&String(d[s.dataset.c])!==s.value) ok=false; });
@@ -759,7 +759,7 @@ code{color:var(--accent)}
     function avg(a,k){ return a.length?a.reduce(function(s,d){return s+d[k];},0)/a.length:0; }
     function r1(x){ return (Math.round(x*10)/10).toString().replace('.',','); }
     function draw(){
-      var h=w.querySelector('.a06-h'); h.innerHTML=C.map(function(c){ return '<th data-c="'+c+'" title="Bosing — saralash">'+c+' ▾</th>'; }).join('');
+      var h=w.querySelector('.a06-h'); h.innerHTML=C.map(function(c){ return '<th data-c="'+c+'" title="Click to sort">'+c+' ▾</th>'; }).join('');
       h.querySelectorAll('th').forEach(function(th){ th.addEventListener('click',function(){ var c=th.dataset.c; var s1=w.querySelector('.s1c'), so=w.querySelector('.s1o'); if(s1.value===c) so.value=so.value==='1'?'-1':'1'; else { s1.value=c; so.value='1'; } w.querySelector('.s2c').value=''; doSort(); }); });
       var vis=order.filter(passes), b=w.querySelector('.a06-b'), html='';
       function row(d,i){ var bad=broken&&broken[d.id]!==undefined; return '<tr'+(bad?' class="bad"':'')+'>'+C.map(function(c){ var v=(c==='soat'&&bad)?broken[d.id]:d[c]; return '<td'+(typeof d[c]==='number'?' class="n"':'')+'>'+fmt(c,v)+'</td>'; }).join('')+'</tr>'; }
@@ -767,12 +767,12 @@ code{color:var(--accent)}
       if(!g){ vis.forEach(function(d,i){ html+=row(d,i); }); }
       else { var keys=[], grp={}; vis.slice().sort(function(a,b){ return cmp(a,b,g); }).forEach(function(d){ if(!grp[d[g]]){ grp[d[g]]=[]; keys.push(d[g]); } grp[d[g]].push(d); });
         var mx=Math.max.apply(null,keys.map(function(k){return grp[k].length;}).concat([1]));
-        keys.forEach(function(k){ var a=grp[k], cl=only||collapsed[k]; html+='<tr class="g" data-k="'+k+'"><td colspan="9">'+(cl?'⊞':'⊟')+' '+g+' = '+k+' &nbsp;·&nbsp; soni: '+a.length+'<span class="bar" style="width:'+(a.length/mx*80)+'px"></span> &nbsp;·&nbsp; o‘rtacha soat: '+r1(avg(a,'soat'))+' &nbsp;·&nbsp; o‘rtacha ball: '+r1(avg(a,'ball'))+'</td></tr>'; if(!cl) a.forEach(function(d){ html+=row(d); }); });
-        html+='<tr class="tot"><td colspan="9">GRAND TOTAL · count: '+vis.length+' · o‘rtacha soat: '+r1(avg(vis,'soat'))+' · o‘rtacha ball: '+r1(avg(vis,'ball'))+'</td></tr>'; }
+        keys.forEach(function(k){ var a=grp[k], cl=only||collapsed[k]; html+='<tr class="g" data-k="'+k+'"><td colspan="9">'+(cl?'⊞':'⊟')+' '+g+' = '+k+' &nbsp;·&nbsp; count: '+a.length+'<span class="bar" style="width:'+(a.length/mx*80)+'px"></span> &nbsp;·&nbsp; average hours: '+r1(avg(a,'soat'))+' &nbsp;·&nbsp; average score: '+r1(avg(a,'ball'))+'</td></tr>'; if(!cl) a.forEach(function(d){ html+=row(d); }); });
+        html+='<tr class="tot"><td colspan="9">GRAND TOTAL · count: '+vis.length+' · average hours: '+r1(avg(vis,'soat'))+' · average score: '+r1(avg(vis,'ball'))+'</td></tr>'; }
       b.innerHTML=html;
       b.querySelectorAll('tr.g').forEach(function(tr){ tr.addEventListener('click',function(){ var k=tr.dataset.k; collapsed[k]=!collapsed[k]; draw(); }); });
-      w.querySelector('.a06-s1').textContent=D.length+' ta yozuvdan '+vis.length+' tasi ko‘rsatilmoqda';
-      w.querySelector('.a06-s2').textContent=vis.length?('O‘rtacha soat: '+r1(avg(vis,'soat'))+'   O‘rtacha ball: '+r1(avg(vis,'ball'))):'';
+      w.querySelector('.a06-s1').textContent=D.length+' records, of which '+vis.length+' are shown';
+      w.querySelector('.a06-s2').textContent=vis.length?('Average hours: '+r1(avg(vis,'soat'))+'   Average score: '+r1(avg(vis,'ball'))):'';
     }
     function doSort(){ var c1=w.querySelector('.s1c').value, o1=+w.querySelector('.s1o').value, c2=w.querySelector('.s2c').value, o2=+w.querySelector('.s2o').value;
       order=order.slice().sort(function(a,b){ var r=cmp(a,b,c1)*o1; if(r===0&&c2) r=cmp(a,b,c2)*o2; return r; }); draw(); }
@@ -824,13 +824,13 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-trials" data-title="Predict, then check in the simulator"><script type="application/json">
-  [{"t":"Matnli kurs","task":"<p>If the year of study was entered not as «1-kurs», «2-kurs»… but with the words «birinchi» (first), «ikkinchi» (second), «uchinchi» (third), «to‘rtinchi» (fourth), and is sorted in ascending order…</p>","predict":{"q":"Which word comes first?","o":["birinchi","ikkinchi","to‘rtinchi","uchinchi"],"a":0,"e":""},"result":"Alphabetical order: <b>birinchi</b>, ikkinchi, to‘rtinchi, uchinchi.","why":"Text is sorted alphabetically, not by meaning — «to‘rtinchi» (fourth) comes before «uchinchi» (third)!","more":"That is why we enter ordinal attributes as <b>codes</b> (1–4) or use a custom list."},
-   {"t":"Single-level sorting","task":"<p>In the simulator, double-click the <code>ball</code> header (descending).</p>","predict":{"q":"Which platform does the respondent in the first row use more?","o":["TikTok","YouTube","Instagram","Telegram"],"a":1},"result":"R020 — YouTube, 97 ball.","why":"The respondent with the highest score is R020.","more":"Eslatma: bu shartli o‘quv ma’lumoti; 20 kishilik jadvaldan umumiy xulosa chiqarib bo‘lmaydi."},
-   {"t":"Teng qiymatlar","task":"<p>In the simulator, sort only by <code>kurs</code> (no level 2). Look at the order inside year 1.</p>","predict":{"q":"In what order do the first-year respondents stand relative to each other?","o":["Tasodifiy","They keep their order from before sorting","Ball bo‘yicha","Alifbo bo‘yicha"],"a":1},"result":"Their previous order is kept.","why":"Excel’s sorting is «stable»: equal values do not change places among themselves. If you need an inner order, add a level 2."}]
+  [{"t":"Text column \"kurs\"","task":"<p>If the year is entered not as «1-kurs», «2-kurs»… but with the Uzbek words «birinchi» (first), «ikkinchi» (second), «uchinchi» (third), «to‘rtinchi» (fourth) and sorted in ascending order…</p>","predict":{"q":"Which word comes first?","o":["birinchi","ikkinchi","to‘rtinchi (fourth)","third"],"a":0,"e":""},"result":"Alphabetical order: <b>birinchi</b>, ikkinchi, to‘rtinchi, uchinchi.","why":"Text is sorted alphabetically, not by meaning, so «to‘rtinchi» (fourth) comes before «uchinchi» (third)!","more":"That is why we enter ordinal variables with a <b>code</b> (1–4) or use a custom list."},
+   {"t":"Single-level sorting","task":"<p>In the simulator, click the <code>score</code> header twice (descending).</p>","predict":{"q":"Which platform does the respondent in the first row use most?","o":["TikTok","YouTube","Instagram","Telegram"],"a":1},"result":"R020 — YouTube, 97 points.","why":"The respondent with the highest score is R020.","more":"Note: this is illustrative training data; no general conclusions can be drawn from a table of 20 people."},
+   {"t":"Equal values","task":"<p>In the simulator, sort by <code>year</code> only (no level 2). Look at the order within year 1.</p>","predict":{"q":"In what order do the year 1 respondents stand relative to each other?","o":["Random","They keep their pre-sort order","By score","Alphabetically"],"a":1},"result":"The previous order is preserved.","why":"Excel sorting is “stable”: rows with equal values do not swap places. If you need an order inside the group, add level 2."}]
   </script></div>
 
   <div class="w-order" data-title="Steps of multi-level sorting" data-desc="Put them in the correct order."><script type="application/json">
-  ["Select a cell inside the table (or the whole table)","Data → Sort","Check the «My data has headers» box","Level 1: kurs, smallest to largest","Add Level: soat, largest to smallest","Click OK and check the result"]
+  ["Select a cell inside the table (or the whole table)","Data → Sort","Check the “My data has headers” box","Level 1: year, ascending","Add level: hours, descending","Press OK and check the result"]
   </script></div>
 </section>
 
@@ -860,9 +860,9 @@ code{color:var(--accent)}
   <div class="callout warn"><span class="ct">Copying from a filtered table</span><p>If you copy a filtered view, usually only the visible rows are copied. But hidden rows are <b>not lost</b> — they are still in the table. Remember this in calculations: an ordinary SUM includes the hidden rows too (in Lecture 7 you will see how the SUBTOTAL/AGGREGATE functions differ).</p></div>
 
   <div class="w-quiz" data-title="Filter logic"><script type="application/json">
-  [{"q":"jins = Ayol VA yashash = TTJ filtri. Turli ustunlardagi shartlar qanday birlashadi?","o":["AND — both conditions must be met","OR — one is enough","Only the last one works","Only the first one works"],"a":0,"e":"In AutoFilter, conditions in different columns are always «AND»."},
-   {"q":"Both «Asaka» and «Xonobod» were ticked in the hudud column. What kind of condition is this?","o":["hudud = Asaka YOKI hudud = Xonobod","hudud = Asaka VA hudud = Xonobod (hech kim chiqmaydi)","Error","Faqat Asaka"],"a":0,"e":"Several values inside one column — «OR»."},
-   {"q":"(1-kurs VA TTJ) YOKI (4-kurs VA Ijara) — bunday shart uchun qaysi vosita kerak?","o":["Advanced Filter","Oddiy avtofiltr","Saralash","Muzlatish"],"a":0,"e":"«OR» between different columns — through the criteria range of an advanced filter."}]
+  [{"q":"Filter: gender = female AND residence = dormitory. How are conditions on different columns combined?","o":["AND: both conditions must be met","OR: one is enough","Only the last one works","Only the first one works"],"a":0,"e":"In AutoFilter, conditions on different columns are always combined with AND."},
+   {"q":"Both «Asaka» and «Xonobod» are ticked in the district column. What kind of condition is this?","o":["district = Asaka OR district = Xonobod","district = Asaka AND district = Xonobod (nobody shown)","Error","Only Asaka"],"a":0,"e":"Several values within one column are combined with OR."},
+   {"q":"(Year 1 AND dormitory) OR (year 4 AND rented housing): which tool is needed for such a condition?","o":["Advanced Filter","Simple AutoFilter","Sorting","Freezing"],"a":0,"e":"An OR between different columns is done through the criteria range of the advanced filter."}]
   </script></div>
 </section>
 
@@ -918,7 +918,7 @@ for p in sorted(guruh):
   <div class="callout warn"><span class="ct">Be careful when interpreting</span><p>The result shows a lower average score for those who named TikTok as their main platform. This does <b>not</b> mean “TikTok lowers grades”: first, the data are fictional and cover only 20 people; second, correlation is not causation (perhaps another factor, such as free time or year of study, affects both). A sociologist words conclusions cautiously: “…was observed”, “lower than…”.</p></div>
 
   <div class="w-match" data-title="Question → tool"><script type="application/json">
-  [["Who are the 3 respondents with the highest score?","Saralash (kamayish)"],["How many girls from Asaka took part?","Filter (two columns)"],["Average hours for each year of study","Subtotal (grouping)"],["Cross-tabulation of year × platform","Yig‘ma jadval"],["Splitting age into 3 groups","Helper column (recoding)"],["Arranging the «Agree…» scale in order of meaning","Sorting by custom list"]]
+  [["Who are the 3 respondents with the highest score?","Sorting (descending)"],["How many female participants are from Asaka?","Filter (two columns)"],["Average hours for each year of study","Subtotals (grouping)"],["Year × platform cross-tabulation","PivotTable"],["Splitting age into 3 groups","Helper column (regrouping)"],["Arranging the “I agree…” scale in order of meaning","Sorting by a custom list"]]
   </script></div>
 </section>
 
@@ -945,19 +945,19 @@ for p in sorted(guruh):
     function avg(a,k){ return a.reduce(function(s,d){return s+d[k];},0)/a.length; }
     function by(k){ var g={}; D.forEach(function(d){ (g[d[k]]=g[d[k]]||[]).push(d); }); return g; }
     var T=[
-      ['saralash','1. Sort by ball in descending order. What is the ID of the respondent in 3rd place?',function(){ return D.slice().sort(function(a,b){return b.ball-a.ball;})[2].id; },'s'],
-      ['saralash','2. Sort first by kurs (ascending), then by soat (descending). What is the ID of the respondent in second place within the first-years?',function(){ return D.filter(function(d){return d.kurs===1;}).sort(function(a,b){return b.soat-a.soat;})[1].id; },'s'],
-      ['filtr','3. How many women live in a student dormitory (TTJ)?',function(){ return D.filter(function(d){return d.jins==='Ayol'&&d.yashash==='TTJ';}).length; },'n'],
-      ['filtr','4. How many people spend MORE than 5 hours a day on social networks (5 itself is not included)?',function(){ return D.filter(function(d){return d.soat>5;}).length; },'n'],
-      ['filtr','5. What is the average score (round to 0.1) of women whose main platform is Instagram?',function(){ return Math.round(avg(D.filter(function(d){return d.jins==='Ayol'&&d.platforma==='Instagram';}),'ball')*10)/10; },'n'],
-      ['guruhlash','6. Students of which year spend the most time on social networks per day on average? (year number)',function(){ var g=by('kurs'), best=null, bv=-1; for(var k in g){ var v=avg(g[k],'soat'); if(v>bv){bv=v;best=k;} } return +best; },'n'],
+      ['saralash','1. Sort by score in descending order. What is the ID of the respondent in 3rd place?',function(){ return D.slice().sort(function(a,b){return b.ball-a.ball;})[2].id; },'s'],
+      ['saralash','2. Sort by year (ascending), then by hours (descending). What is the ID of the second respondent within year 1?',function(){ return D.filter(function(d){return d.kurs===1;}).sort(function(a,b){return b.soat-a.soat;})[1].id; },'s'],
+      ['filtr','3. How many female respondents live in the student dormitory (TTJ)?',function(){ return D.filter(function(d){return d.jins==='Ayol'&&d.yashash==='TTJ';}).length; },'n'],
+      ['filtr','4. How many spend MORE than 5 hours a day on social media (exactly 5 does not count)?',function(){ return D.filter(function(d){return d.soat>5;}).length; },'n'],
+      ['filtr','5. What is the average score of women whose main platform is Instagram (round to 0.1)?',function(){ return Math.round(avg(D.filter(function(d){return d.jins==='Ayol'&&d.platforma==='Instagram';}),'ball')*10)/10; },'n'],
+      ['guruhlash','6. Students of which year spend the most time on social media per day on average? (year number)',function(){ var g=by('kurs'), best=null, bv=-1; for(var k in g){ var v=avg(g[k],'soat'); if(v>bv){bv=v;best=k;} } return +best; },'n'],
       ['guruhlash','7. How many respondents are in the «19–20» age group?',function(){ return D.filter(function(d){return d.ygr==='19–20';}).length; },'n']
     ];
     var L=w.querySelector('.a06-ql'), done={};
-    T.forEach(function(t,i){ var q=document.createElement('div'); q.className='a06-q'; q.innerHTML='<span><span class="tg">'+t[0]+'</span>'+t[1]+'</span><input type="text" aria-label="javob"><button class="btn sm" type="button">Tekshirish</button><div class="fb"></div>'; L.appendChild(q);
+    T.forEach(function(t,i){ var q=document.createElement('div'); q.className='a06-q'; q.innerHTML='<span><span class="tg">'+t[0]+'</span>'+t[1]+'</span><input type="text" aria-label="javob"><button class="btn sm" type="button">Check</button><div class="fb"></div>'; L.appendChild(q);
       var inp=q.querySelector('input'), fb=q.querySelector('.fb');
       function chk(){ var a=t[2](), v=inp.value.trim(); var ok=t[3]==='s'?v.toUpperCase()===String(a).toUpperCase():(v!==''&&Math.abs(parseFloat(v.replace(',','.'))-a)<0.051);
-        q.className='a06-q '+(ok?'ok':'no'); fb.innerHTML=ok?'✅ To‘g‘ri!':'❌ Check again in the simulator.'+(t[3]==='n'?' Hint: look at the count and the average values in the status bar.':''); if(ok) done[i]=1; var n=Object.keys(done).length; w.querySelector('.a06-sum').textContent=n+' / '+T.length+' topshiriq bajarildi'+(n===T.length?' 🏆':''); }
+        q.className='a06-q '+(ok?'ok':'no'); fb.innerHTML=ok?'✅ Correct!':'❌ Check again in the simulator.'+(t[3]==='n'?' Tip: look at the count and the averages in the status bar.':''); if(ok) done[i]=1; var n=Object.keys(done).length; w.querySelector('.a06-sum').textContent=n+' / '+T.length+' tasks completed'+(n===T.length?' 🏆':''); }
       q.querySelector('button').addEventListener('click',chk); inp.addEventListener('keydown',function(e){ if(e.key==='Enter') chk(); }); });
   })();
   </script>
@@ -981,7 +981,7 @@ k = USTUN[nom]          # ustun raqami (tuple ichidagi o‘rni)
 # 1) bo‘sh lug‘at yarating; 2) har bir r uchun r[k] toifasini sanang;
 # 3) toifalarni alifbo bo‘yicha aylanib, f"{toifa}: {son}" chiqaring
   </script>
-  <script type="application/json" class="testlar">[{"in":"platforma","out":"Instagram: 6\nTelegram: 6\nTikTok: 3\nYouTube: 5","nom":"platforma"},{"in":"yashash","out":"Ijara: 5\nOta-ona: 7\nTTJ: 8","nom":"yashash"},{"in":"hudud","out":"Andijon sh.: 7\nAsaka: 4\nMarhamat: 3\nShahrixon: 3\nXonobod: 3","nom":"hudud"},{"in":"jins","out":"Ayol: 11\nErkak: 9","nom":"jins"}]</script>
+  <script type="application/json" class="testlar">[{"in":"platforma","out":"Instagram: 6\nTelegram: 6\nTikTok: 3\nYouTube: 5","nom":"platform"},{"in":"yashash","out":"Ijara: 5\nOta-ona: 7\nTTJ: 8","nom":"yashash"},{"in":"hudud","out":"Andijon sh.: 7\nAsaka: 4\nMarhamat: 3\nShahrixon: 3\nXonobod: 3","nom":"district"},{"in":"jins","out":"Ayol: 11\nErkak: 9","nom":"gender"}]</script>
   <script type="text/plain" class="yechim">
 D = [("R001","Ayol",18,1,"Andijon sh.","Ota-ona","Telegram",3.5,82),("R002","Erkak",19,2,"Asaka","TTJ","YouTube",5.0,71),
      ("R003","Ayol",18,1,"Xonobod","Ijara","Instagram",6.5,64),("R004","Erkak",20,3,"Andijon sh.","Ota-ona","Telegram",2.0,88),
@@ -1035,11 +1035,11 @@ for toifa in sorted(son):
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"The quick shortcut to turn AutoFilter on/off?","o":["Ctrl+Shift+L","Ctrl+T","Ctrl+F","Alt+Enter"],"a":0,"e":"Ctrl+T — smart table, Ctrl+F — search."},
-   {"q":"What must be done before inserting a subtotal?","o":["Sort by the column to be grouped","Filtrni yoqish","Make the table colorful","Delete all formulas"],"a":0,"e":"If the categories stand one after another, each becomes one group."},
-   {"q":"What happens to rows that do not match when a filter is applied?","o":["Vaqtincha yashiriladi","O‘chiriladi","They move to another sheet","They are colored red"],"a":0,"e":"When the filter is cleared, everything comes back."},
-   {"q":"When Excel warns you while sorting a single selected column, which option is safe?","o":["Expand the selection","Continue with the current selection","Cancel and delete the column","Faylni yopish"],"a":0,"e":"Whole rows move together."},
-   {"q":"What is it called to split age into the groups «17–18», «19–20», «21 and older»?","o":["Recoding","Saralash","Filtrlash","Muzlatish"],"a":0,"e":"Turning a numeric attribute into a categorical one."}]
+  [{"q":"Keyboard shortcut to turn AutoFilter on and off?","o":["Ctrl+Shift+L","Ctrl+T","Ctrl+F","Alt+Enter"],"a":0,"e":"Ctrl+T creates a smart table, Ctrl+F searches."},
+   {"q":"What must be done before adding subtotals?","o":["Sort by the grouping column","Turn on the filter","Make the table coloured","Delete all formulas"],"a":0,"e":"When categories are contiguous, each one forms a single group."},
+   {"q":"What happens to rows that do not match when a filter is applied?","o":["They are temporarily hidden","They are removed","They move to another sheet","They are coloured red"],"a":0,"e":"If the filter is cleared, they all come back."},
+   {"q":"If Excel warns you when you sort after selecting a single column, which option is safe?","o":["Expand the selection","Continue with the current selection","Cancel and delete the column","Close the file"],"a":0,"e":"Entire rows move together."},
+   {"q":"What is splitting age into the groups «17–18», «19–20», «21 and over» called?","o":["Recoding","Sorting","Filtering","Freezing"],"a":0,"e":"Turning a numerical variable into a categorical one."}]
   </script></div>
 </section>
 
@@ -1061,7 +1061,7 @@ for toifa in sorted(son):
   <h2>Independent work</h2>
   <p>Independent study topic from the course syllabus: <b>“Digital data processing, Big Data and computational sociology”</b> (12 hours). Answer the questions of your variant by sorting, filtering and grouping your own data (from Practical class 5 or collected independently, at least 20 respondents). For each answer: the tool, its settings, a screenshot, the result and a 1–2 sentence interpretation.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Who are the 5 respondents spending the most time (IDs)? Which year of study are they in and where do they live? Average hours by year of study.","The distribution of main platforms among girls and boys (filter + count). Which platform shows the biggest difference?","Average hours and average score by place of residence (parents/dorm/rented) — with subtotals.","Create age groups (3 groups) and determine the most popular platform in each group.","A socio-demographic portrait of «heavy users» who spend more than 5 hours a day on networks (gender, year of study, residence).","Hudud bo‘yicha respondentlar soni va o‘rtacha ball; eng ko‘p respondent bergan hudud.","Multi-level sorting: hudud ↑, then ball ↓. The «best» respondent of each region.","The holders of the top 10 % scores (Top 10 filter) and the bottom 10 % scores: compare the platforms.","Compare first-year and fourth-year students with a filter: average hours, average score, platforms.","Conditional formatting + sorting by color: bring the values above 6 hours a day to the top.","Advanced filter: copy the respondents (TTJ and year 1) or (Ijara and year 4) to a separate place.","In Python (by extending the code of task 8), print the average hours as well as the count for each category."]
+  ["Who are the 5 respondents who spend the most time (IDs)? What year are they in and where do they live? Average hours by year.","Distribution of main platforms among female and male students (filter + count). Which platform shows the biggest difference?","Average hours and average score by residence (parents/dormitory/rented), with subtotals.","Create age groups (3 groups) and find the most popular platform in each.","Socio-demographic portrait of “heavy users” who spend more than 5 hours a day online (gender, year, residence).","Number of respondents and average score by district; the district with the most respondents.","Multi-level sorting: district ↑, then score ↓. The “best” respondent of each district.","Those with the top 10 % of scores (Top 10 filter) and the bottom 10 %: compare their platforms.","Compare year 1 and year 4 students using filters: average hours, average score, platforms.","Conditional formatting + sort by colour: bring values above 6 hours a day to the top.","Advanced filter: copy respondents who are (dormitory and year 1) or (rented and year 4) to a separate place.","In Python (by extending the Task 8 code), print the average hours along with the count for each category."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1281,7 +1281,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1404,7 +1404,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

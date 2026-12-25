@@ -659,13 +659,13 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
-   {"t":"Сортировка (Sort)","d":"Расположение строк по значениям одного или нескольких столбцов по возрастанию (А→Я, 1→9) или по убыванию (Я→А, 9→1)."},
+   {"t":"Сортировка (Sort)","d":"Расположение строк по значениям одного или нескольких столбцов по возрастанию (A→Z, 1→9) или убыванию (Z→A, 9→1)."},
    {"t":"Многоуровневая сортировка","d":"Сначала сортировка по одному признаку (курс), внутри него — по второму (часы). Данные → Сортировка → Добавить уровень."},
-   {"t":"Tanlovni kengaytirish","d":"Предупреждение Excel: если выделен один столбец, он предлагает отсортировать всю таблицу. Всегда выбирайте «расширить»!"},
-   {"t":"Avtofiltr (AutoFilter)","d":"Показ строк, соответствующих условию, с помощью кнопок ▼ в заголовке; остальные временно скрываются (Ctrl+Shift+L)."},
-   {"t":"Filtr sharti","d":"Текстовое (равно, содержит), числовое (больше, между, первые 10) или условие по дате."},
-   {"t":"Guruhlash","d":"Объединение строк по одной категории (курс, регион) и получение общего показателя для каждой группы."},
-   {"t":"Промежуточный итог (Subtotal)","d":"Saralangan jadvalda har bir guruhdan keyin soni, yig‘indi yoki o‘rtachani avtomatik qo‘shuvchi vosita; 1-2-3 tuzilma darajalari bilan."},
+   {"t":"Расширить выделение","d":"Предупреждение Excel: если выделен один столбец, предлагается отсортировать всю таблицу. Всегда выбирайте «расширить»!"},
+   {"t":"Автофильтр (AutoFilter)","d":"Показ строк, соответствующих условию, кнопками ▼ в заголовке с временным скрытием остальных (Ctrl+Shift+L)."},
+   {"t":"Условие фильтра","d":"Условие по тексту (равно, содержит), по числам (больше, между, первые 10) или по дате."},
+   {"t":"Группировка","d":"Объединение строк по одной категории (курс, регион) и получение обобщающего показателя по каждой группе."},
+   {"t":"Промежуточный итог (Subtotal)","d":"Инструмент, автоматически добавляющий после каждой группы отсортированной таблицы количество, сумму или среднее; с уровнями структуры 1-2-3."},
    {"t":"Перекодирование (recoding)","d":"Преобразование числового признака в категории: возраст 17–18 → «17–18», 19–20 → «19–20», 21+ → «21 и старше»."}
   ]
   </script></div>
@@ -680,10 +680,10 @@ code{color:var(--accent)}
     <tr><td>Группировка</td><td>«Сколько в каждой категории? Каково среднее?»</td><td>Добавляются строки промежуточных итогов (их можно убрать)</td><td>Данные → Промежуточный итог; сводная таблица</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"Фильтр удаляет несоответствующие строки.","a":false,"e":"Faqat yashiradi; filtrni olib tashlasangiz, hammasi qaytadi."},
-   {"s":"Перед промежуточными итогами данные нужно отсортировать по столбцу, по которому они группируются.","a":true,"e":"Иначе одна категория окажется в нескольких местах отдельными «группами»."},
-   {"s":"Сортировка текстового столбца по возрастанию даёт алфавитный порядок.","a":true,"e":"А → Я (в узбекской латинице буквы вроде o‘ и g‘ могут стоять не в стандартном порядке)."},
-   {"s":"Если в одном столбце выбраны два значения фильтра («Asaka» и «Xonobod»), видны строки, удовлетворяющие хотя бы одному из них.","a":true,"e":"Внутри одного столбца — «ИЛИ», между разными столбцами — «И»."}]
+  [{"s":"Фильтр удаляет неподходящие строки.","a":false,"e":"Только скрывает; снимете фильтр — всё вернётся."},
+   {"s":"Перед промежуточными итогами данные нужно отсортировать по столбцу группировки.","a":true,"e":"Иначе одна категория окажется отдельными «группами» в нескольких местах."},
+   {"s":"Сортировка текстового столбца по возрастанию даёт алфавитный порядок.","a":true,"e":"A → Z (в узбекской латинице буквы вроде o‘ и g‘ могут идти не в стандартном порядке)."},
+   {"s":"Если в одном столбце выбраны два значения фильтра («Asaka» и «Xonobod»), видны строки, удовлетворяющие любому из них.","a":true,"e":"Внутри одного столбца — «ИЛИ», между разными столбцами — «И»."}]
   </script></div>
 </section>
 
@@ -727,7 +727,7 @@ code{color:var(--accent)}
       <button class="btn sm a06-fclr" type="button">✕ Очистить фильтры</button>
     </div>
     <div class="a06-pn"><b>▤ Группировка</b>
-      При каждом изменении в: <select class="gby"><option value="">— без группировки —</option><option value="jins">пол</option><option value="kurs">курс</option><option value="hudud">регион</option><option value="yashash">yashash</option><option value="platforma">platforma</option><option value="ygr">возрастная группа</option></select>
+      При каждом изменении в: <select class="gby"><option value="">— без группировки —</option><option value="jins">пол</option><option value="kurs">курс</option><option value="hudud">регион</option><option value="yashash">yashash</option><option value="platforma">платформа</option><option value="ygr">возрастная группа</option></select>
       <label><input type="checkbox" class="gcol"> только итоги (уровень 2)</label>
       <button class="btn sm a06-danger" type="button">⚠ Сортировать только столбец «часы»</button>
     </div>
@@ -745,10 +745,10 @@ code{color:var(--accent)}
     var order=D.slice(), broken=null;
     var CAT={jins:1,kurs:1,hudud:1,yashash:1,platforma:1};
     function fmt(c,v){ return c==='soat'?String(v.toFixed(1)).replace('.',','):v; }
-    ['s1c','s2c'].forEach(function(k,j){ var s=w.querySelector('.'+k); s.innerHTML=(j?'<option value="">— yo‘q —</option>':'')+C.map(function(c){return '<option>'+c+'</option>';}).join(''); });
+    ['s1c','s2c'].forEach(function(k,j){ var s=w.querySelector('.'+k); s.innerHTML=(j?'<option value="">— нет —</option>':'')+C.map(function(c){return '<option>'+c+'</option>';}).join(''); });
     w.querySelector('.s1c').value='ball';
     var fl=w.querySelector('.a06-fl');
-    Object.keys(CAT).forEach(function(c){ var vals=[]; D.forEach(function(d){ if(vals.indexOf(d[c])<0) vals.push(d[c]); }); vals.sort(); var s=document.createElement('select'); s.dataset.c=c; s.setAttribute('aria-label',c+' filtri'); s.innerHTML='<option value="">'+c+': (hammasi)</option>'+vals.map(function(v){return '<option>'+v+'</option>';}).join(''); s.addEventListener('change',draw); fl.appendChild(s); fl.appendChild(document.createTextNode(' ')); });
+    Object.keys(CAT).forEach(function(c){ var vals=[]; D.forEach(function(d){ if(vals.indexOf(d[c])<0) vals.push(d[c]); }); vals.sort(); var s=document.createElement('select'); s.dataset.c=c; s.setAttribute('aria-label',c+' filtri'); s.innerHTML='<option value="">'+c+': (все)</option>'+vals.map(function(v){return '<option>'+v+'</option>';}).join(''); s.addEventListener('change',draw); fl.appendChild(s); fl.appendChild(document.createTextNode(' ')); });
     ['fsmin','fsmax','fbmin','fbmax'].forEach(function(k){ w.querySelector('.'+k).addEventListener('input',draw); });
     function cmp(a,b,c){ var x=a[c], y=b[c]; return (typeof x==='number')?x-y:String(x).localeCompare(String(y)); }
     function passes(d){ var ok=true; fl.querySelectorAll('select').forEach(function(s){ if(s.value!==''&&String(d[s.dataset.c])!==s.value) ok=false; });
@@ -759,7 +759,7 @@ code{color:var(--accent)}
     function avg(a,k){ return a.length?a.reduce(function(s,d){return s+d[k];},0)/a.length:0; }
     function r1(x){ return (Math.round(x*10)/10).toString().replace('.',','); }
     function draw(){
-      var h=w.querySelector('.a06-h'); h.innerHTML=C.map(function(c){ return '<th data-c="'+c+'" title="Bosing — saralash">'+c+' ▾</th>'; }).join('');
+      var h=w.querySelector('.a06-h'); h.innerHTML=C.map(function(c){ return '<th data-c="'+c+'" title="Нажмите для сортировки">'+c+' ▾</th>'; }).join('');
       h.querySelectorAll('th').forEach(function(th){ th.addEventListener('click',function(){ var c=th.dataset.c; var s1=w.querySelector('.s1c'), so=w.querySelector('.s1o'); if(s1.value===c) so.value=so.value==='1'?'-1':'1'; else { s1.value=c; so.value='1'; } w.querySelector('.s2c').value=''; doSort(); }); });
       var vis=order.filter(passes), b=w.querySelector('.a06-b'), html='';
       function row(d,i){ var bad=broken&&broken[d.id]!==undefined; return '<tr'+(bad?' class="bad"':'')+'>'+C.map(function(c){ var v=(c==='soat'&&bad)?broken[d.id]:d[c]; return '<td'+(typeof d[c]==='number'?' class="n"':'')+'>'+fmt(c,v)+'</td>'; }).join('')+'</tr>'; }
@@ -767,12 +767,12 @@ code{color:var(--accent)}
       if(!g){ vis.forEach(function(d,i){ html+=row(d,i); }); }
       else { var keys=[], grp={}; vis.slice().sort(function(a,b){ return cmp(a,b,g); }).forEach(function(d){ if(!grp[d[g]]){ grp[d[g]]=[]; keys.push(d[g]); } grp[d[g]].push(d); });
         var mx=Math.max.apply(null,keys.map(function(k){return grp[k].length;}).concat([1]));
-        keys.forEach(function(k){ var a=grp[k], cl=only||collapsed[k]; html+='<tr class="g" data-k="'+k+'"><td colspan="9">'+(cl?'⊞':'⊟')+' '+g+' = '+k+' &nbsp;·&nbsp; soni: '+a.length+'<span class="bar" style="width:'+(a.length/mx*80)+'px"></span> &nbsp;·&nbsp; o‘rtacha soat: '+r1(avg(a,'soat'))+' &nbsp;·&nbsp; o‘rtacha ball: '+r1(avg(a,'ball'))+'</td></tr>'; if(!cl) a.forEach(function(d){ html+=row(d); }); });
-        html+='<tr class="tot"><td colspan="9">ОБЩИЙ ИТОГ · кол-во: '+vis.length+' · o‘rtacha soat: '+r1(avg(vis,'soat'))+' · o‘rtacha ball: '+r1(avg(vis,'ball'))+'</td></tr>'; }
+        keys.forEach(function(k){ var a=grp[k], cl=only||collapsed[k]; html+='<tr class="g" data-k="'+k+'"><td colspan="9">'+(cl?'⊞':'⊟')+' '+g+' = '+k+' &nbsp;·&nbsp; кол-во: '+a.length+'<span class="bar" style="width:'+(a.length/mx*80)+'px"></span> &nbsp;·&nbsp; средние часы: '+r1(avg(a,'soat'))+' &nbsp;·&nbsp; средний балл: '+r1(avg(a,'ball'))+'</td></tr>'; if(!cl) a.forEach(function(d){ html+=row(d); }); });
+        html+='<tr class="tot"><td colspan="9">ОБЩИЙ ИТОГ · кол-во: '+vis.length+' · средние часы: '+r1(avg(vis,'soat'))+' · средний балл: '+r1(avg(vis,'ball'))+'</td></tr>'; }
       b.innerHTML=html;
       b.querySelectorAll('tr.g').forEach(function(tr){ tr.addEventListener('click',function(){ var k=tr.dataset.k; collapsed[k]=!collapsed[k]; draw(); }); });
-      w.querySelector('.a06-s1').textContent=D.length+' ta yozuvdan '+vis.length+' tasi ko‘rsatilmoqda';
-      w.querySelector('.a06-s2').textContent=vis.length?('O‘rtacha soat: '+r1(avg(vis,'soat'))+'   O‘rtacha ball: '+r1(avg(vis,'ball'))):'';
+      w.querySelector('.a06-s1').textContent=D.length+' зап. всего, из них '+vis.length+' показано';
+      w.querySelector('.a06-s2').textContent=vis.length?('Средние часы: '+r1(avg(vis,'soat'))+'   Средний балл: '+r1(avg(vis,'ball'))):'';
     }
     function doSort(){ var c1=w.querySelector('.s1c').value, o1=+w.querySelector('.s1o').value, c2=w.querySelector('.s2c').value, o2=+w.querySelector('.s2o').value;
       order=order.slice().sort(function(a,b){ var r=cmp(a,b,c1)*o1; if(r===0&&c2) r=cmp(a,b,c2)*o2; return r; }); draw(); }
@@ -824,13 +824,13 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-trials" data-title="Сделайте прогноз, затем проверьте в симуляторе"><script type="application/json">
-  [{"t":"Matnli kurs","task":"<p>Если курс введён не как «1-й курс», «2-й курс»…, а словами «birinchi» [первый], «ikkinchi» [второй], «uchinchi» [третий], «to‘rtinchi» [четвёртый], и сортировка идёт по возрастанию…</p>","predict":{"q":"Какое слово встанет первым?","o":["birinchi","ikkinchi","to‘rtinchi","uchinchi"],"a":0,"e":""},"result":"Алфавитный порядок: <b>birinchi</b>, ikkinchi, to‘rtinchi, uchinchi.","why":"Текст сортируется по алфавиту, а не по смыслу — «to‘rtinchi» [четвёртый] окажется раньше «uchinchi» [третий]!","more":"Поэтому порядковые признаки мы вводим <b>кодом</b> (1–4) или используем настраиваемый список."},
-   {"t":"Одноуровневая сортировка","task":"<p>В симуляторе дважды щёлкните по заголовку <code>ball</code> (по убыванию).</p>","predict":{"q":"Какой платформой чаще пользуется респондент в первой строке?","o":["TikTok","YouTube","Instagram","Telegram"],"a":1},"result":"R020 — YouTube, 97 ball.","why":"Респондент с самым высоким баллом — R020.","more":"Eslatma: bu shartli o‘quv ma’lumoti; 20 kishilik jadvaldan umumiy xulosa chiqarib bo‘lmaydi."},
-   {"t":"Teng qiymatlar","task":"<p>В симуляторе отсортируйте только по <code>kurs</code> (2-го уровня нет). Посмотрите на порядок внутри 1-го курса.</p>","predict":{"q":"В каком порядке расположены между собой респонденты 1-го курса?","o":["Tasodifiy","Сохраняют порядок, который был до сортировки","Ball bo‘yicha","Alifbo bo‘yicha"],"a":1},"result":"Прежний порядок сохраняется.","why":"Сортировка Excel «устойчива»: строки с равными значениями не меняются местами. Если нужен порядок внутри группы — добавляется 2-й уровень."}]
+  [{"t":"Текстовый «курс»","task":"<p>Если курс введён не как «1-kurs», «2-kurs»…, а узбекскими словами «birinchi» (первый), «ikkinchi» (второй), «uchinchi» (третий), «to‘rtinchi» (четвёртый) и отсортирован по возрастанию…</p>","predict":{"q":"Какое слово окажется первым?","o":["birinchi","ikkinchi","to‘rtinchi (четвёртый)","третий"],"a":0,"e":""},"result":"Алфавитный порядок: <b>birinchi</b>, ikkinchi, to‘rtinchi, uchinchi.","why":"Текст сортируется по алфавиту, а не по смыслу: «to‘rtinchi» (четвёртый) окажется раньше, чем «uchinchi» (третий)!","more":"Поэтому порядковые признаки вводят <b>кодом</b> (1–4) или используют настраиваемый список."},
+   {"t":"Одноуровневая сортировка","task":"<p>В симуляторе дважды щёлкните по заголовку <code>балл</code> (по убыванию).</p>","predict":{"q":"Какой платформой чаще пользуется респондент из первой строки?","o":["TikTok","YouTube","Instagram","Telegram"],"a":1},"result":"R020 — YouTube, 97 баллов.","why":"Респондент с самым высоким баллом — R020.","more":"Примечание: это условные учебные данные; по таблице из 20 человек нельзя делать общих выводов."},
+   {"t":"Равные значения","task":"<p>В симуляторе отсортируйте только по <code>курсу</code> (без уровня 2). Посмотрите на порядок внутри 1-го курса.</p>","predict":{"q":"В каком порядке стоят между собой респонденты 1-го курса?","o":["Случайный","Сохраняют порядок до сортировки","По баллу","По алфавиту"],"a":1},"result":"Прежний порядок сохраняется.","why":"Сортировка в Excel «устойчивая»: строки с равными значениями не меняются местами. Нужен порядок внутри группы — добавляют уровень 2."}]
   </script></div>
 
   <div class="w-order" data-title="Шаги многоуровневой сортировки" data-desc="Расположите в правильном порядке."><script type="application/json">
-  ["Выделить ячейку внутри таблицы (или всю таблицу)","Данные → Сортировка","Проверить галочку «Мои данные содержат заголовки»","1-й уровень: kurs, по возрастанию","Добавить уровень: soat, по убыванию","Нажать OK и проверить результат"]
+  ["Выделить ячейку внутри таблицы (или всю таблицу)","Данные → Сортировка","Проверить флажок «Мои данные содержат заголовки»","Уровень 1: курс, по возрастанию","Добавить уровень: часы, по убыванию","Нажать OK и проверить результат"]
   </script></div>
 </section>
 
@@ -860,9 +860,9 @@ code{color:var(--accent)}
   <div class="callout warn"><span class="ct">Копирование из отфильтрованной таблицы</span><p>При копировании отфильтрованного вида обычно копируются только видимые строки. Но скрытые строки <b>не пропадают</b> — они есть в таблице. Помните об этом в расчётах: обычная SUM складывает и скрытые строки (отличие от функций SUBTOTAL/AGGREGATE вы увидите на 7-й лекции).</p></div>
 
   <div class="w-quiz" data-title="Логика фильтров"><script type="application/json">
-  [{"q":"jins = Ayol VA yashash = TTJ filtri. Turli ustunlardagi shartlar qanday birlashadi?","o":["И — должны выполняться оба условия","ИЛИ — достаточно одного","Работает только последнее","Работает только первое"],"a":0,"e":"В автофильтре условия разных столбцов всегда объединяются через «И»."},
-   {"q":"В столбце hudud отмечены и «Asaka», и «Xonobod». Что это за условие?","o":["hudud = Asaka YOKI hudud = Xonobod","hudud = Asaka VA hudud = Xonobod (hech kim chiqmaydi)","Ошибка","Faqat Asaka"],"a":0,"e":"Несколько значений внутри одного столбца — «ИЛИ»."},
-   {"q":"(1-kurs VA TTJ) YOKI (4-kurs VA Ijara) — bunday shart uchun qaysi vosita kerak?","o":["Расширенный фильтр (Advanced Filter)","Oddiy avtofiltr","Saralash","Muzlatish"],"a":0,"e":"«ИЛИ» между разными столбцами — через диапазон условий расширенного фильтра."}]
+  [{"q":"Фильтр: пол = женский И проживание = общежитие. Как объединяются условия по разным столбцам?","o":["И — должны выполняться оба условия","ИЛИ — достаточно одного","Действует только последнее","Действует только первое"],"a":0,"e":"В автофильтре условия по разным столбцам всегда объединяются через «И»."},
+   {"q":"В столбце «район» отмечены и «Asaka», и «Xonobod». Какое это условие?","o":["район = Asaka ИЛИ район = Xonobod","район = Asaka И район = Xonobod (никто не выйдет)","Ошибка","Только Asaka"],"a":0,"e":"Несколько значений в одном столбце объединяются через «ИЛИ»."},
+   {"q":"(1-й курс И общежитие) ИЛИ (4-й курс И аренда): какой инструмент нужен для такого условия?","o":["Расширенный фильтр (Advanced Filter)","Простой автофильтр","Сортировка","Закрепление"],"a":0,"e":"«ИЛИ» между разными столбцами задаётся через диапазон условий расширенного фильтра."}]
   </script></div>
 </section>
 
@@ -918,7 +918,7 @@ for p in sorted(guruh):
   <div class="callout warn"><span class="ct">Осторожнее с интерпретацией</span><p>По результату средний балл у тех, кто назвал TikTok основной платформой, ниже. Это <b>не</b> значит, что «TikTok снижает оценки»: во-первых, данные условные и людей всего 20; во-вторых, связь — не причинность (возможно, на то и другое влияет третий фактор — например, свободное время или курс). Социолог формулирует выводы осторожно: «…наблюдается», «ниже, чем…».</p></div>
 
   <div class="w-match" data-title="Вопрос → инструмент"><script type="application/json">
-  [["Кто три респондента с самым высоким баллом?","Saralash (kamayish)"],["Сколько девушек из Асаки приняли участие?","Фильтр (два столбца)"],["Среднее число часов по каждому курсу","Промежуточный итог (группировка)"],["Перекрёстная таблица «курс × платформа»","Yig‘ma jadval"],["Разбить возраст на 3 группы","Вспомогательный столбец (перекодирование)"],["Расположить шкалу «Согласен…» в смысловом порядке","Сортировка по настраиваемому списку"]]
+  [["Кто 3 респондента с самым высоким баллом?","Сортировка (по убыванию)"],["Сколько девушек из Asaka приняло участие?","Фильтр (два столбца)"],["Средние часы по каждому курсу","Промежуточные итоги (группировка)"],["Таблица пересечения курс × платформа","Сводная таблица"],["Разделить возраст на 3 группы","Вспомогательный столбец (перегруппировка)"],["Расположить шкалу «Согласен…» по смыслу","Сортировка по настраиваемому списку"]]
   </script></div>
 </section>
 
@@ -945,19 +945,19 @@ for p in sorted(guruh):
     function avg(a,k){ return a.reduce(function(s,d){return s+d[k];},0)/a.length; }
     function by(k){ var g={}; D.forEach(function(d){ (g[d[k]]=g[d[k]]||[]).push(d); }); return g; }
     var T=[
-      ['saralash','1. Отсортируйте по ball по убыванию. Каков ID респондента на 3-м месте?',function(){ return D.slice().sort(function(a,b){return b.ball-a.ball;})[2].id; },'s'],
-      ['saralash','2. Отсортируйте сначала по kurs (по возрастанию), затем по soat (по убыванию). Каков ID респондента, стоящего вторым среди первокурсников?',function(){ return D.filter(function(d){return d.kurs===1;}).sort(function(a,b){return b.soat-a.soat;})[1].id; },'s'],
-      ['filtr','3. Сколько женщин живут в студенческом общежитии (TTJ)?',function(){ return D.filter(function(d){return d.jins==='Ayol'&&d.yashash==='TTJ';}).length; },'n'],
-      ['filtr','4. Сколько человек проводят в социальных сетях БОЛЕЕ 5 часов в день (сама цифра 5 не входит)?',function(){ return D.filter(function(d){return d.soat>5;}).length; },'n'],
-      ['filtr','5. Средний балл женщин, у которых основная платформа — Instagram (округлите до 0,1)?',function(){ return Math.round(avg(D.filter(function(d){return d.jins==='Ayol'&&d.platforma==='Instagram';}),'ball')*10)/10; },'n'],
-      ['guruhlash','6. Студенты какого курса проводят в социальных сетях больше всего времени в день в среднем? (номер курса)',function(){ var g=by('kurs'), best=null, bv=-1; for(var k in g){ var v=avg(g[k],'soat'); if(v>bv){bv=v;best=k;} } return +best; },'n'],
+      ['saralash','1. Отсортируйте по баллу по убыванию. Какой ID у респондента на 3-м месте?',function(){ return D.slice().sort(function(a,b){return b.ball-a.ball;})[2].id; },'s'],
+      ['saralash','2. Отсортируйте сначала по курсу (по возрастанию), затем по часам (по убыванию). Какой ID у второго респондента среди 1-го курса?',function(){ return D.filter(function(d){return d.kurs===1;}).sort(function(a,b){return b.soat-a.soat;})[1].id; },'s'],
+      ['filtr','3. Сколько женщин живёт в студенческом общежитии (TTJ)?',function(){ return D.filter(function(d){return d.jins==='Ayol'&&d.yashash==='TTJ';}).length; },'n'],
+      ['filtr','4. Сколько человек проводят в соцсетях БОЛЬШЕ 5 часов в день (ровно 5 не считается)?',function(){ return D.filter(function(d){return d.soat>5;}).length; },'n'],
+      ['filtr','5. Каков средний балл женщин, у которых основная платформа — Instagram (округлите до 0,1)?',function(){ return Math.round(avg(D.filter(function(d){return d.jins==='Ayol'&&d.platforma==='Instagram';}),'ball')*10)/10; },'n'],
+      ['guruhlash','6. Студенты какого курса в среднем проводят в соцсетях больше всего времени в день? (номер курса)',function(){ var g=by('kurs'), best=null, bv=-1; for(var k in g){ var v=avg(g[k],'soat'); if(v>bv){bv=v;best=k;} } return +best; },'n'],
       ['guruhlash','7. Сколько респондентов в возрастной группе «19–20»?',function(){ return D.filter(function(d){return d.ygr==='19–20';}).length; },'n']
     ];
     var L=w.querySelector('.a06-ql'), done={};
-    T.forEach(function(t,i){ var q=document.createElement('div'); q.className='a06-q'; q.innerHTML='<span><span class="tg">'+t[0]+'</span>'+t[1]+'</span><input type="text" aria-label="javob"><button class="btn sm" type="button">Tekshirish</button><div class="fb"></div>'; L.appendChild(q);
+    T.forEach(function(t,i){ var q=document.createElement('div'); q.className='a06-q'; q.innerHTML='<span><span class="tg">'+t[0]+'</span>'+t[1]+'</span><input type="text" aria-label="javob"><button class="btn sm" type="button">Проверить</button><div class="fb"></div>'; L.appendChild(q);
       var inp=q.querySelector('input'), fb=q.querySelector('.fb');
       function chk(){ var a=t[2](), v=inp.value.trim(); var ok=t[3]==='s'?v.toUpperCase()===String(a).toUpperCase():(v!==''&&Math.abs(parseFloat(v.replace(',','.'))-a)<0.051);
-        q.className='a06-q '+(ok?'ok':'no'); fb.innerHTML=ok?'✅ To‘g‘ri!':'❌ Проверьте ещё раз в симуляторе.'+(t[3]==='n'?' Подсказка: посмотрите на число в строке состояния и на средние значения.':''); if(ok) done[i]=1; var n=Object.keys(done).length; w.querySelector('.a06-sum').textContent=n+' / '+T.length+' topshiriq bajarildi'+(n===T.length?' 🏆':''); }
+        q.className='a06-q '+(ok?'ok':'no'); fb.innerHTML=ok?'✅ Верно!':'❌ Перепроверьте в симуляторе.'+(t[3]==='n'?' Совет: посмотрите на количество и средние значения в строке состояния.':''); if(ok) done[i]=1; var n=Object.keys(done).length; w.querySelector('.a06-sum').textContent=n+' / '+T.length+' зад. выполнено'+(n===T.length?' 🏆':''); }
       q.querySelector('button').addEventListener('click',chk); inp.addEventListener('keydown',function(e){ if(e.key==='Enter') chk(); }); });
   })();
   </script>
@@ -981,7 +981,7 @@ k = USTUN[nom]          # ustun raqami (tuple ichidagi o‘rni)
 # 1) bo‘sh lug‘at yarating; 2) har bir r uchun r[k] toifasini sanang;
 # 3) toifalarni alifbo bo‘yicha aylanib, f"{toifa}: {son}" chiqaring
   </script>
-  <script type="application/json" class="testlar">[{"in":"platforma","out":"Instagram: 6\nTelegram: 6\nTikTok: 3\nYouTube: 5","nom":"platforma"},{"in":"yashash","out":"Ijara: 5\nOta-ona: 7\nTTJ: 8","nom":"yashash"},{"in":"hudud","out":"Andijon sh.: 7\nAsaka: 4\nMarhamat: 3\nShahrixon: 3\nXonobod: 3","nom":"hudud"},{"in":"jins","out":"Ayol: 11\nErkak: 9","nom":"jins"}]</script>
+  <script type="application/json" class="testlar">[{"in":"platforma","out":"Instagram: 6\nTelegram: 6\nTikTok: 3\nYouTube: 5","nom":"платформа"},{"in":"yashash","out":"Ijara: 5\nOta-ona: 7\nTTJ: 8","nom":"yashash"},{"in":"hudud","out":"Andijon sh.: 7\nAsaka: 4\nMarhamat: 3\nShahrixon: 3\nXonobod: 3","nom":"район"},{"in":"jins","out":"Ayol: 11\nErkak: 9","nom":"пол"}]</script>
   <script type="text/plain" class="yechim">
 D = [("R001","Ayol",18,1,"Andijon sh.","Ota-ona","Telegram",3.5,82),("R002","Erkak",19,2,"Asaka","TTJ","YouTube",5.0,71),
      ("R003","Ayol",18,1,"Xonobod","Ijara","Instagram",6.5,64),("R004","Erkak",20,3,"Andijon sh.","Ota-ona","Telegram",2.0,88),
@@ -1035,11 +1035,11 @@ for toifa in sorted(son):
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Сочетание клавиш для включения/выключения автофильтра?","o":["Ctrl+Shift+L","Ctrl+T","Ctrl+F","Alt+Enter"],"a":0,"e":"Ctrl+T — умная таблица, Ctrl+F — поиск."},
-   {"q":"Что обязательно сделать перед вставкой промежуточных итогов?","o":["Отсортировать по столбцу, по которому группируют","Filtrni yoqish","Сделать таблицу цветной","Удалить все формулы"],"a":0,"e":"Если категории идут подряд, каждая становится одной группой."},
-   {"q":"Что происходит с несоответствующими строками при применении фильтра?","o":["Vaqtincha yashiriladi","O‘chiriladi","Переносятся на другой лист","Закрашиваются красным"],"a":0,"e":"Если очистить фильтр, всё вернётся."},
-   {"q":"Какой вариант безопасен, если при сортировке по одному столбцу Excel выдаёт предупреждение?","o":["Расширить выделенный диапазон","Сортировать в пределах указанного выделения","Отменить и удалить столбец","Faylni yopish"],"a":0,"e":"Строки перемещаются целиком."},
-   {"q":"Как называется разбиение возраста на группы «17–18», «19–20», «21 и старше»?","o":["Перекодирование (recoding)","Saralash","Filtrlash","Muzlatish"],"a":0,"e":"Преобразование числового признака в категориальный."}]
+  [{"q":"Горячие клавиши для включения и выключения автофильтра?","o":["Ctrl+Shift+L","Ctrl+T","Ctrl+F","Alt+Enter"],"a":0,"e":"Ctrl+T — умная таблица, Ctrl+F — поиск."},
+   {"q":"Что обязательно сделать перед добавлением промежуточных итогов?","o":["Отсортировать по столбцу группировки","Включить фильтр","Сделать таблицу цветной","Удалить все формулы"],"a":0,"e":"Если категории идут подряд, каждая образует одну группу."},
+   {"q":"Что происходит с неподходящими строками при применении фильтра?","o":["Временно скрываются","Их удаляют","Переносятся на другой лист","Окрашиваются в красный"],"a":0,"e":"Если снять фильтр, всё вернётся."},
+   {"q":"Если при сортировке одного выделенного столбца Excel предупреждает, какой вариант безопасен?","o":["Расширить выделенный диапазон","Продолжить с текущим выделением","Отменить и удалить столбец","Закрыть файл"],"a":0,"e":"Строки перемещаются целиком."},
+   {"q":"Как называется разделение возраста на группы «17–18», «19–20», «21 и старше»?","o":["Перекодирование (recoding)","Сортировка","Фильтрация","Закрепление"],"a":0,"e":"Преобразование количественного признака в категориальный."}]
   </script></div>
 </section>
 
@@ -1061,7 +1061,7 @@ for toifa in sorted(son):
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельной работы из программы дисциплины: <b>«Обработка цифровых данных, Big Data и вычислительная социология»</b> (12 часов). Найдите ответы на вопросы своего варианта с помощью сортировки, фильтра и группировки на основе собственных данных (с 5-го практического занятия или собранных самостоятельно, не менее 20 респондентов). К каждому ответу: инструмент, настройки, скриншот, результат и интерпретация в 1–2 предложениях.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Кто 5 респондентов, тратящих больше всего времени (ID)? На каком курсе они учатся и где живут? Среднее число часов по курсам.","Распределение основных платформ среди девушек и юношей (фильтр + подсчёт). У какой платформы разница наибольшая?","Среднее число часов и средний балл по месту проживания (с родителями/общежитие/аренда) — с помощью промежуточных итогов.","Составьте возрастные группы (3 группы) и определите самую популярную платформу в каждой группе.","Социально-демографический портрет «активных пользователей», проводящих в сети более 5 часов в день (пол, курс, место проживания).","Hudud bo‘yicha respondentlar soni va o‘rtacha ball; eng ko‘p respondent bergan hudud.","Многоуровневая сортировка: hudud ↑, затем ball ↓. «Лучший» респондент каждого региона.","Обладатели лучших 10 % баллов (фильтр Top 10) и худших 10 % баллов: сравните платформы.","Сравните студентов 1-го и 4-го курсов с помощью фильтра: среднее число часов, средний балл, платформы.","Условное форматирование + сортировка по цвету: выведите наверх значения больше 6 часов в день.","Расширенный фильтр: выведите в отдельное место респондентов (TTJ и 1-й курс) или (Ijara и 4-й курс).","В Python (расширив код задания 8) выведите вместе с подсчётом по каждой категории ещё и среднее число часов."]
+  ["Кто 5 респондентов, тратящих больше всего времени (ID)? На каком они курсе и где живут? Средние часы по курсам.","Распределение основных платформ у девушек и юношей (фильтр + подсчёт). По какой платформе различие наибольшее?","Средние часы и средний балл по месту проживания (у родителей/общежитие/аренда) — с промежуточными итогами.","Составьте возрастные группы (3 группы) и определите самую популярную платформу в каждой.","Социально-демографический портрет «активных пользователей», проводящих в соцсетях больше 5 часов в день (пол, курс, проживание).","Число респондентов и средний балл по районам; район, давший больше всего респондентов.","Многоуровневая сортировка: район ↑, затем балл ↓. «Лучший» респондент каждого района.","Обладатели лучших 10 % баллов (фильтр «Первые 10») и худших 10 %: сравните платформы.","Сравните студентов 1-го и 4-го курсов с помощью фильтра: средние часы, средний балл, платформы.","Условное форматирование + сортировка по цвету: поднимите наверх значения больше 6 часов в день.","Расширенный фильтр: выведите в отдельное место респондентов (общежитие и 1-й курс) или (аренда и 4-й курс).","На Python (расширив код задания 8) выведите по каждой категории не только количество, но и средние часы."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1281,7 +1281,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1404,7 +1404,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

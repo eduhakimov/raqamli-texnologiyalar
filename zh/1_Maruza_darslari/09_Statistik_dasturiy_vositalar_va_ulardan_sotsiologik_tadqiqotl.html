@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/1_Maruza_darslari/09_Statistik_dasturiy_vositalar_va_ulardan_sotsiologik_tadqiqotl.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/1_Maruza_darslari/09_Statistik_dasturiy_vositalar_va_ulardan_sotsiologik_tadqiqotl.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/1_Maruza_darslari/09_Statistik_dasturiy_vositalar_va_ulardan_sotsiologik_tadqiqotl.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/1_Maruza_darslari/09_Statistik_dasturiy_vositalar_va_ulardan_sotsiologik_tadqiqotl.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/1_Maruza_darslari/09_Statistik_dasturiy_vositalar_va_ulardan_sotsiologik_tadqiqotl.html">
 </head>
 <body data-prog="rat">
-<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "rat", "title": "统计软件及其在社会学研究中的应用", "lead": "12份问卷，Excel处理得很好。但当出现3000份问卷、80个问题、“按地区分列的性别和年龄组满意度”之类的交叉表，以及“这个差异是偶然的吗？”这样的问题时，社会学家就会转向<b>统计软件</b>。本课你将学习SPSS、PSPP、Jamovi、JASP、R和Python等工具的功能、如何把数据输入软件并定义变量，最重要的是学会<b>阅读软件输出的结果表并将其转化为结论</b>。", "duration": "2 个学时（80 分钟）", "goals": ["比较用于处理社会学数据的统计软件的功能、优点和局限", "根据任务和条件选择合适的统计软件", "依据编码手册定义变量：名称、类型、标签、值标签、缺失值、测量尺度", "组织从数据录入或导入到得出结果的分析过程", "读懂频数、描述统计和交叉表的输出结果", "正确解读 p 值和关联强度，形成研究结论"], "plan": ["用于处理社会学数据的统计软件的功能和能力", "把数据录入软件、定义变量并组织统计分析过程", "解读统计软件得出的结果并形成研究结论"], "file": "09_Statistik_dasturiy_vositalar_va_ulardan_sotsiologik_tadqiqotl.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "rat", "title": "统计软件及其在社会学研究中的应用", "lead": "12份问卷，Excel处理得很好。但当出现3000份问卷、80个问题、“按地区分列的性别和年龄组满意度”之类的交叉表，以及“这个差异是偶然的吗？”这样的问题时，社会学家就会转向<b>统计软件</b>。本课你将学习SPSS、PSPP、Jamovi、JASP、R和Python等工具的功能、如何把数据输入软件并定义变量，最重要的是学会<b>阅读软件输出的结果表并将其转化为结论</b>。", "duration": "2课时（80分钟）", "goals": ["比较用于处理社会学数据的统计软件的功能、优点和局限", "根据任务和条件选择合适的统计软件", "依据编码手册定义变量：名称、类型、标签、值标签、缺失值、测量尺度", "组织从数据录入或导入到得出结果的分析过程", "读懂频数、描述统计和交叉表的输出结果", "正确解读 p 值和关联强度，形成研究结论"], "plan": ["用于处理社会学数据的统计软件的功能和能力", "把数据录入软件、定义变量并组织统计分析过程", "解读统计软件得出的结果并形成研究结论"], "file": "09_Statistik_dasturiy_vositalar_va_ulardan_sotsiologik_tadqiqotl.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◎</span><span>数字信息技术</span></a>
@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">先自己回想这个术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"SPSS","d":"IBM SPSS Statistics  是社会科学领域最流行的免费统计软件. <code>.sav</code>."},
-   {"t":"PSPP","d":"GNU loyihasining bepul dasturi, SPSS’ga juda o‘xshash interfeys va sintaksisga ega; <code>.sav</code> fayllarini ochadi."},
-   {"t":"Jamovi / JASP","d":"Bepul, zamonaviy, menyu orqali ishlaydigan statistik dasturlar; natijalar tahrir paytida «jonli» yangilanadi."},
-   {"t":"Data View","d":"数据窗口：行状态，列变量. 类似于Excel表格."},
-   {"t":"Variable View","d":"变量窗口：每个变量的名称，类型，标签，值标签，无值和尺度."},
-   {"t":"值标签 （value label）","d":"Kodning ma’nosi: 1 = «Erkak», 2 = «Ayol». Ma’lumot kod bilan saqlanadi, chiqishda esa yorliq ko‘rinadi."},
-   {"t":"没有值 （missing value）","d":"没有答案的特殊代码 （比如99或98，我不知道）.如果有，就会被删除."},
-   {"t":"Sintaksis (syntax)","d":"Tahlil buyruqlarining matnli yozuvi: <code>FREQUENCIES VARIABLES=jins.</code> Takrorlanuvchanlikni ta’minlaydi."},
-   {"t":"交叉表 （交叉台）","d":"两个类别变量：地区 × 在线购物. 分组表示差异."},
-   {"t":"p-qiymat (Sig.)","d":"如果没有真正的关联，那么观察到的差异或更大的差异是偶然发生的可能性. &lt; 0.05  统计学意义上的."}
+   {"t":"SPSS","d":"IBM SPSS Statistics是社会科学中最普及的收费统计软件。文件扩展名为<code>.sav</code>。"},
+   {"t":"PSPP","d":"GNU项目的免费软件，界面和语法与SPSS非常相似；可打开<code>.sav</code>文件。"},
+   {"t":"Jamovi / JASP","d":"免费、现代、菜单操作的统计软件；编辑时结果“实时”更新。"},
+   {"t":"Data View","d":"数据视图：行是个案（受访者），列是变量。类似Excel表格。"},
+   {"t":"Variable View","d":"变量视图：在此设置每个变量的名称、类型、标签、值标签、缺失值和测量尺度。"},
+   {"t":"值标签（value label）","d":"代码的含义：1＝“男”，2＝“女”。数据以代码存储，输出时显示标签。"},
+   {"t":"缺失值（missing value）","d":"表示没有回答的专用代码（如99，或表示“不知道”的98）。设定后即从计算中排除。"},
+   {"t":"语法（syntax）","d":"分析命令的文本形式：<code>FREQUENCIES VARIABLES=jins.</code>保证可重复性。"},
+   {"t":"交叉表（crosstab）","d":"两个分类变量的联合分布：地区×网购。显示组间差异。"},
+   {"t":"p 值（Sig.）","d":"假如实际上不存在关联，偶然出现观察到的或更大差异的概率。通常p &lt; 0,05即为“统计显著”。"}
   ]
   </script></div>
 </section>
@@ -719,26 +719,26 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m09-pick'); if(!w) return; var st={};
     var R={
-      a:['总额或PSPP','它是免费的，可以通过菜单访问，并且包含所有基本分析数据. PSPP  SPSS 最接近的界面，而 Jamovi 则提供现代化和实时的结果. 今天的实践也是如此.'],
-      b:['IBM SPSS Statistics','Sotsiologik markazlar va universitetlarda eng ko‘p ishlatiladi; ish beruvchilar uni bilishni kutishi mumkin. Menyu + sintaksis — qulay va takrorlanuvchan.'],
-      c:['R yoki Python','编码是一个初步的障碍，但它在大数据，文本，自动化和免费性方面是无与伦比的. <b>这样</b> 现在，我们可以直接使用它来测试.'],
-      d:['在 Excel 或 Google 页面中','如果您需要统计测试，请转到Jamowi/PSPP.'],
-      e:['Python （pandas） + 简介','Katta ma’lumotni Python bilan tozalab, jadval ko‘rinishiga keltirasiz; keyingi standart tahlilni menyuli dasturda bajarish mumkin. Lekin uzoq muddatda kod o‘rganish baribir kerak bo‘ladi.']
+      a:['Jamovi或PSPP','免费、菜单操作，具备问卷数据所需的全部基本分析。PSPP界面最接近SPSS；Jamovi更现代、结果实时更新。今天的实践也遵循同样原则。'],
+      b:['IBM SPSS Statistics','社会学研究中心和高校中使用最多；雇主可能要求你掌握它。菜单+语法——方便且可重复。'],
+      c:['R或Python','写代码是入门门槛，但在大数据、文本、自动化和免费功能方面无可匹敌。页面上的<b>w-py</b>代码块可以立即试用Python。'],
+      d:['Excel或Google Sheets','对小数据量和快速计算足够了（第7讲）。若需要统计检验，再转用Jamovi/PSPP。'],
+      e:['Python（pandas）+ Jamovi','用Python清理大数据并整理成表格；后续常规分析可在菜单式软件中完成。但长远看，仍然需要学习编程。']
     };
     function go(){
       if(st.b==null||st.k==null||st.v==null) return;
       var k;
       if(st.v===2) k='d'; else if(st.v===1) k=(st.k===1?'c':'e'); else if(st.k===1) k='c'; else k=(st.b===1?'b':'a');
-      w.querySelector('.m09-r').innerHTML='<h5>Tavsiya: '+R[k][0]+'</h5>'+R[k][1];
+      w.querySelector('.m09-r').innerHTML='<h5>建议： '+R[k][0]+'</h5>'+R[k][1];
     }
     w.querySelectorAll('.m09-q').forEach(function(q){ q.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ q.querySelectorAll('button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); st[q.getAttribute('data-k')]=+b.getAttribute('data-v'); go(); }); }); });
   })();
   </script>
   <div class="w-tf" data-title="快速检测：主题 9.1"><script type="application/json">
-  [{"s":"作为SPSS的免费替代品， <code>.sav</code> 可以打开文件.","a":true,"e":"PSPP是GNU项目开发的，它支持SPSS文件格式."},
-   {"s":"统计程序可以替代社会学家选择正确的分析方法.","a":false,"e":"Dastur faqat buyurilgan hisobni bajaradi; shkala, usul va talqin — tadqiqotchining mas’uliyati."},
-   {"s":"工作的语法可以让别人重复分析.","a":true,"e":"命令保存文字，这是科学重复性的基础."},
-   {"s":"在Excel中，你根本无法执行chi-square或t测试.","a":false,"e":"Excel’da <code>CHISQ.TEST</code>, <code>T.TEST</code> funksiyalari va Analysis ToolPak qo‘shimchasi bor, lekin ish noqulayroq va metama’lumot (yorliqlar, shkalalar) saqlanmaydi."}]
+  [{"s":"PSPP是SPSS的免费替代品，可以打开<code>.sav</code>文件。","a":true,"e":"PSPP由GNU项目开发，支持SPSS文件格式。"},
+   {"s":"统计软件会代替社会学者自动选出正确的分析方法。","a":false,"e":"软件只执行指定的计算；尺度、方法和解释由研究者负责。"},
+   {"s":"使用语法可以让别人原样重复分析。","a":true,"e":"命令文本得以保存——这是科研可重复性的基础。"},
+   {"s":"在Excel中根本无法做卡方检验或t检验。","a":false,"e":"Excel有<code>CHISQ.TEST</code>、<code>T.TEST</code>函数和Analysis ToolPak加载项，但操作较不便，且不保存元数据（标签、尺度）。"}]
   </script></div>
 </section>
 
@@ -805,13 +805,13 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m09-app'); if(!w) return;
     var VARS=[
-      {n:'id',l:'Respondent raqami',v:null,ok:'Nominal',m:''},
-      {n:'jins',l:'Jinsi',v:{1:'Erkak',2:'Ayol'},ok:'Nominal',m:''},
-      {n:'yosh',l:'Yoshi',v:null,ok:'Scale',m:''},
-      {n:'hudud',l:'Yashash joyi',v:{1:'城市',2:'Qishloq'},ok:'Nominal',m:''},
-      {n:'malumot',l:'Ma’lumoti',v:{1:'O‘rta',2:'O‘rta maxsus',3:'Oliy'},ok:'Ordinal',m:''},
-      {n:'qoniqish',l:'Turmushdan qoniqish',v:{1:'Umuman yo‘q',2:'Qisman yo‘q',3:'O‘rtacha',4:'Qisman ha',5:'To‘liq'},ok:'Ordinal',m:''},
-      {n:'daromad',l:'月收入，百万苏姆',v:{99:'Javob bermadi'},ok:'Scale',m:''}];
+      {n:'id',l:'受访者编号',v:null,ok:'Nominal',m:''},
+      {n:'jins',l:'性别',v:{1:'Erkak',2:'女'},ok:'Nominal',m:''},
+      {n:'yosh',l:'年龄',v:null,ok:'Scale',m:''},
+      {n:'hudud',l:'居住地',v:{1:'城市',2:'Qishloq'},ok:'Nominal',m:''},
+      {n:'malumot',l:'学历',v:{1:'中等',2:'中等专业',3:'本科及以上'},ok:'Ordinal',m:''},
+      {n:'qoniqish',l:'生活满意度',v:{1:'完全没有',2:'基本没有',3:'中等',4:'部分同意',5:'全连接'},ok:'Ordinal',m:''},
+      {n:'daromad',l:'月收入（百万苏姆）',v:{99:'未回答'},ok:'Scale',m:''}];
     var D=[[1,2,19,1,2,4,3.5],[2,1,24,2,3,5,6],[3,2,31,1,3,3,99],[4,1,22,1,2,4,4.2],[5,2,45,2,1,2,2.8],[6,1,28,1,3,5,99],[7,2,36,2,2,3,5.1],[8,1,19,1,1,4,2.4]];
     var meas=VARS.map(function(){return 'Scale';}), view='vv', lab=false, checked=false;
     var body=w.querySelector('.m09-body'), msg=w.querySelector('.m09-msg');
@@ -822,7 +822,7 @@ code{color:var(--accent)}
         h='<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Values</th><th>Missing</th><th>Measure</th></tr></thead><tbody>';
         VARS.forEach(function(v,i){
           var cls=checked?(meas[i]===v.ok?'ok':'no'):'';
-          h+='<tr><td>'+(i+1)+'</td><td>'+v.n+'</td><td>Numeric</td><td>'+v.l+'</td><td style="max-width:260px;white-space:normal">'+vals(v)+'</td><td>'+(v.n==='daromad'?'<input class="m09-mis" size="5" placeholder="None" value="'+v.m+'" aria-label="daromad uchun yo‘q qiymat">':'None')+'</td>'+
+          h+='<tr><td>'+(i+1)+'</td><td>'+v.n+'</td><td>Numeric</td><td>'+v.l+'</td><td style="max-width:260px;white-space:normal">'+vals(v)+'</td><td>'+(v.n==='daromad'?'<input class="m09-mis" size="5" placeholder="None" value="'+v.m+'" aria-label="daromad的缺失值">':'None')+'</td>'+
             '<td class="'+cls+'"><select data-i="'+i+'" aria-label="'+v.n+' shkalasi">'+['Nominal','Ordinal','Scale'].map(function(o){return '<option'+(meas[i]===o?' selected':'')+'>'+o+'</option>';}).join('')+'</select></td></tr>';
         });
         h+='</tbody></table>';
@@ -833,25 +833,25 @@ code{color:var(--accent)}
       }
       body.innerHTML=h;
       body.querySelectorAll('select').forEach(function(s){ s.addEventListener('change',function(){ meas[+s.getAttribute('data-i')]=s.value; checked=false; draw(); }); });
-      var mi=body.querySelector('.m09-mis'); if(mi) mi.addEventListener('change',function(){ VARS[6].m=mi.value.trim(); msg.innerHTML=VARS[6].m?'✅ <b>年收入</b> 没有值： '+VARS[6].m+'. Endi Descriptives’ni qayta bajaring.':'删除了无值.'; });
+      var mi=body.querySelector('.m09-mis'); if(mi) mi.addEventListener('change',function(){ VARS[6].m=mi.value.trim(); msg.innerHTML=VARS[6].m?'✅ <b>daromad</b>的缺失值： '+VARS[6].m+'。现在请重新运行Descriptives。':'缺失值设定已移除。'; });
       w.querySelector('.m09-dv').classList.toggle('on',view==='dv'); w.querySelector('.m09-vv').classList.toggle('on',view==='vv');
       w.querySelector('.m09-vl').classList.toggle('on',lab);
     }
     w.querySelector('.m09-dv').onclick=function(){view='dv';draw();};
     w.querySelector('.m09-vv').onclick=function(){view='vv';draw();};
-    w.querySelector('.m09-vl').onclick=function(){lab=!lab; if(view!=='dv'){view='dv';} draw(); msg.innerHTML=lab?'启动价格标签：数据没有变化 （仍然是1，2...），只是外观有所改变.':'Kodlar ko‘rsatilmoqda.';};
+    w.querySelector('.m09-vl').onclick=function(){lab=!lab; if(view!=='dv'){view='dv';} draw(); msg.innerHTML=lab?'🏷 值标签已启用：数据没有改变（仍是1、2……），只是显示方式变了。':'当前显示代码。';};
     w.querySelector('.m09-chk').onclick=function(){ checked=true; view='vv'; draw(); var n=0; VARS.forEach(function(v,i){ if(meas[i]===v.ok) n++; });
-      var hint={id:'id 标识符：它的中位数是无意义的，因此它被命名为Nominal.',malumot:'数据级别是排列的 → 顺序.',qoniqish:'15 评分是排列的 → 正数.',jins:'性别  名字，无序 → 名称.',hudud:'城市/村庄  名称',yosh:'年龄是自然零的 → Scale.',daromad:'daromad — Scale.'};
+      var hint={id:'id是标识符：它的平均值没有意义，所以是Nominal。',malumot:'学历层次有顺序 → Ordinal。',qoniqish:'1–5评分有顺序 → Ordinal。',jins:'jins是名称类别，没有顺序 → Nominal。',hudud:'城市/农村——Nominal。',yosh:'yosh是数量变量，有自然零点 → Scale。',daromad:'daromad——Scale。'};
       var bad=VARS.filter(function(v,i){return meas[i]!==v.ok;}).map(function(v){return hint[v.n];});
-      msg.innerHTML=(n===VARS.length?'所有7个尺度都是正确的！':'To‘g‘ri: <b>'+n+' / '+VARS.length+'</b>. Maslahat: '+bad.join(' '));
-      if(window.KG&&window.KG.setScore) window.KG.setScore('m09-app',n,VARS.length,'迷你PSPP： 的尺寸'); };
+      msg.innerHTML=(n===VARS.length?'🎉 7个尺度全部正确！':'正确：<b>'+n+' / '+VARS.length+'</b>。提示： '+bad.join(' '));
+      if(window.KG&&window.KG.setScore) window.KG.setScore('m09-app',n,VARS.length,'Mini-PSPP：测量尺度'); };
     w.querySelector('.m09-an').onclick=function(){
       var mv=VARS[6].m, xs=D.map(function(r){return r[6];}).filter(function(x){return String(x)!==String(mv);});
       var n=xs.length, s=0; xs.forEach(function(x){s+=x;}); var mu=s/n, q=0; xs.forEach(function(x){q+=(x-mu)*(x-mu);}); var sd=Math.sqrt(q/(n-1));
-      var res='<table><thead><tr><th>描述式统计</th><th>时间：</th><th>最低值</th><th>最多的</th><th>平均值</th><th>时间偏差</th></tr></thead><tbody><tr><td>月收入，百万苏姆</td><td class="n">'+n+'</td><td class="n">'+Math.min.apply(null,xs).toFixed(2)+'</td><td class="n">'+Math.max.apply(null,xs).toFixed(2)+'</td><td class="n">'+mu.toFixed(2)+'</td><td class="n">'+sd.toFixed(2)+'</td></tr><tr><td>Valid N (listwise)</td><td class="n">'+n+'</td><td></td><td></td><td></td><td></td></tr></tbody></table>';
-      res+='<p style="margin:.6em 0 0;font-size:.9rem">'+(n===8?'⚠ O‘rtacha daromad <b>'+mu.toFixed(2)+' mln</b>, maksimum <b>99</b>! Ikki respondentning «javob bermadi» kodi haqiqiy daromad sifatida hisoblandi. Variable View’da Missing = 99 deb belgilang.':'✅ Endi N = 6: «javob bermadi» kodlari chiqarildi, o‘rtacha daromad <b>'+mu.toFixed(2)+' 亿苏姆</b> 真实的景色.')+'</p>';
+      var res='<table><thead><tr><th>Descriptive Statistics</th><th>N</th><th>Minimum</th><th>Maximum</th><th>Mean</th><th>Std. Deviation</th></tr></thead><tbody><tr><td>月收入（百万苏姆）</td><td class="n">'+n+'</td><td class="n">'+Math.min.apply(null,xs).toFixed(2)+'</td><td class="n">'+Math.max.apply(null,xs).toFixed(2)+'</td><td class="n">'+mu.toFixed(2)+'</td><td class="n">'+sd.toFixed(2)+'</td></tr><tr><td>Valid N (listwise)</td><td class="n">'+n+'</td><td></td><td></td><td></td><td></td></tr></tbody></table>';
+      res+='<p style="margin:.6em 0 0;font-size:.9rem">'+(n===8?'⚠ 平均收入<b>'+mu.toFixed(2)+' 百万</b>，最大值<b>99</b>！两名受访者的“未回答”代码被当成了真实收入。请在Variable View中设置Missing = 99。':'✅ 现在N = 6：“未回答”代码已排除，平均收入<b>'+mu.toFixed(2)+' 百万苏姆</b>——这才是真实情况。')+'</p>';
       w.querySelector('.m09-res').innerHTML=res;
-      if(n===6&&window.KG&&window.KG.toast) window.KG.toast('正确指定了零值！');
+      if(n===6&&window.KG&&window.KG.toast) window.KG.toast('缺失值设置正确！');
     };
     draw();
   })();
@@ -927,7 +927,7 @@ print(f"  SD = {statistics.stdev(daromad):.2f}")
 
   <h3>频数表（Frequencies）</h3>
   <div class="table-wrap"><div class="cap">表 9.5. “主要新闻来源”——软件输出（n = 200）</div>
-  <table><thead><tr><th></th><th>Frequency</th><th>% 的值</th><th>Valid Percent</th><th>Cumulative Percent</th></tr></thead><tbody>
+  <table><thead><tr><th></th><th>Frequency</th><th>Percent</th><th>Valid Percent</th><th>Cumulative Percent</th></tr></thead><tbody>
     <tr><td>Telegram</td><td>96</td><td>48,0</td><td>50,5</td><td>50,5</td></tr>
     <tr><td>Instagram</td><td>44</td><td>22,0</td><td>23,2</td><td>73,7</td></tr>
     <tr><td>电视</td><td>32</td><td>16,0</td><td>16,8</td><td>90,5</td></tr>
@@ -973,7 +973,7 @@ print(f"  SD = {statistics.stdev(daromad):.2f}")
     </table>
     <div class="m09-cap">Symmetric Measures</div>
     <table>
-      <thead><tr><th></th><th>Value</th><th>时间：</th></tr></thead>
+      <thead><tr><th></th><th>Value</th><th>Approx. Sig.</th></tr></thead>
       <tbody><tr><td>Cramer’s V</td><td class="c" data-k="v">,174</td><td>,014</td></tr></tbody>
     </table>
     <div class="m09-ex">请单击任一单元格。</div>
@@ -983,25 +983,25 @@ print(f"  SD = {statistics.stdev(daromad):.2f}")
   (function(){
     var w=document.getElementById('m09-out'); if(!w) return;
     var X={
-      c1:'<b>Count = 78</b> — shaharda yashovchi va onlayn xarid qiladigan respondentlar soni (mutlaq ko‘rsatkich). Guruhlar hajmi har xil (120 va 80), shuning uchun sonlarni emas, foizlarni solishtiramiz.',
-      c2:'<b>42</b> 从城市购物者中找出不喜欢网上购物的人',
-      t1:'<b>120</b> 城市组的总和 （行和）. 行的百分比是相对于这个数字.',
-      c3:'<b>38</b> 是那些在农村购物的人.',
-      p1:'<b>65,0%</b> — <i>在 % within 区域</i>： 65%的城市人购物在线 （78 / 120）. 由于独立变量 （地区） 在行中，所以将行百分比进行对比.',
-      p2:'<b>47,5%</b> — qishloq yoshlarining 47,5 foizi onlayn xarid qiladi. Farq: 65,0 − 47,5 = <b>17,5 foiz punkti</b>. Bu farq tasodifmi? — xi-kvadrat testi javob beradi.',
-      p3:'<b>58,0%</b> 在整个样本中在线购物者的比例.',
-      n:'<b>N = 200</b> — tahlilga kirgan barcha holatlar. Hisobotda albatta keltiriladi.',
-      chi:'<b>χ² = 6,034</b> — kuzatilgan sonlar «agar bog‘liqlik bo‘lmaganda kutiladigan» sonlardan qanchalik farq qilishini ko‘rsatadi. Kutilgan son, masalan, shahar×Ha uchun: 120 × 116 / 200 = 69,6; kuzatilgani 78.',
-      df:'<b>df = 1</b> — erkinlik darajasi: (satrlar − 1) × (ustunlar − 1) = (2 − 1) × (2 − 1) = 1.',
-      p:'<b>p = 0,014</b> (dasturlar boshidagi nolni yozmaydi: ,014). Agar haqiqatda hudud va onlayn xarid o‘zaro bog‘liq bo‘lmaganida, bunday farq tasodifan chiqish ehtimoli 1,4%. p &lt; 0,05 bo‘lgani uchun bog‘liqlik <b>statistik ahamiyatli</b>. Lekin p — «farq qanchalik katta» yoki «nima sabab» degan savollarga javob bermaydi.',
-      v:'<b>Kramer V = 0,174</b> — bog‘liqlik <b>kuchi</b> (0 — yo‘q, 1 — to‘liq). 0,1–0,3 oralig‘idagi qiymat odatda <b>kuchsiz</b> bog‘liqlik deb talqin qilinadi. Xulosa: farq tasodif emas, lekin hudud onlayn xaridni tushuntiruvchi asosiy omil ham emas.'
+      c1:'<b>Count = 78</b>是住在城市且网购的受访者人数（绝对指标）。两组规模不同（120和80），所以比较百分比而不是人数。',
+      c2:'<b>42</b>是不网购的城市居民人数。',
+      t1:'<b>120</b>是城市组总数（行合计）。行百分比以此数为基数。',
+      c3:'<b>38</b>是住在农村且网购的人数。',
+      p1:'<b>65,0%</b>即<i>% within hudud</i>：65%的城市居民网购（78 / 120）。自变量（地区）在行上，因此比较行百分比。',
+      p2:'<b>47,5%</b>：47,5%的农村青年网购。差距：65,0 − 47,5 = <b>17,5个百分点</b>。这个差距是偶然的吗？卡方检验给出答案。',
+      p3:'<b>58,0%</b>是整个样本中网购者的比例。',
+      n:'<b>N = 200</b>是纳入分析的全部个案。报告中必须给出。',
+      chi:'<b>χ² = 6,034</b>表明观测频数与“假如无关联时的期望频数”相差多少。例如城市×是的期望频数为120 × 116 / 200 = 69,6；观测值为78。',
+      df:'<b>df = 1</b>是自由度：（行数 − 1）×（列数 − 1）=（2 − 1）×（2 − 1）= 1。',
+      p:'<b>p = 0,014</b>（软件不显示开头的零：,014）。假如地区与网购实际上无关，偶然出现这种差异的概率为1,4%。由于p &lt; 0,05，该关联<b>统计显著</b>。但p值回答不了“差异有多大”或“原因是什么”。',
+      v:'<b>克莱姆V = 0,174</b>是关联的<b>强度</b>（0——无，1——完全）。0,1–0,3之间通常解释为<b>弱</b>关联。结论：差异并非偶然，但地区也不是解释网购的主要因素。'
     };
     var seen={};
     w.querySelectorAll('td.c').forEach(function(td){ td.addEventListener('click',function(){
       w.querySelectorAll('td.c').forEach(function(x){x.classList.remove('on');}); td.classList.add('on');
       var k=td.getAttribute('data-k'); w.querySelector('.m09-ex').innerHTML=X[k]; seen[k]=1;
       var n=Object.keys(seen).length, t=Object.keys(X).length;
-      w.querySelector('.m09-cnt').textContent='O‘rganilgan kataklar: '+n+' / '+t+(n===t?' 你可以阅读完整的文章！':'');
+      w.querySelector('.m09-cnt').textContent='已学习的单元格： '+n+' / '+t+(n===t?' ——整份输出你都能读懂了！🎉':'');
     }); });
   })();
   </script>
@@ -1019,9 +1019,9 @@ print(f"  SD = {statistics.stdev(daromad):.2f}")
   </tbody></table></div>
 
   <div class="w-quiz" data-title="解读输出结果"><script type="application/json">
-  [{"q":"Ikki guruh o‘rtacha qoniqishi solishtirildi: Sig. (2-tailed) = 0,38. To‘g‘ri xulosa?","o":["这种差异不具有统计学意义 ，可能是偶然的 .","差异太大了","群体不同38%","Bog‘liqlik kuchli"],"a":0,"e":"p = 0,38 &gt; 0,05 — farqni tasodifdan ajratib bo‘lmaydi."},
-   {"q":"Yosh va ijtimoiy tarmoqdagi soat o‘rtasida Pearson r = −0,42, p &lt; 0,001. Ma’nosi?","o":["随着年龄的增长 ，社交网络上的时间趋于减少 （中等强度关联）","年轻人社交网络减少了时间","Bog‘liqlik yo‘q","42% respondent yosh"],"a":0,"e":"Manfiy r — teskari yo‘nalish; |r| ≈ 0,4 — o‘rtacha kuch; sababiyat isbotlanmagan."},
-   {"q":"在分类表中，区域是行中的位置，答案是列上的位置. 为了比较这些群体，我们需要什么比例？","o":["区域内的% （行百分比）","Ustun foizlari","Umumiy foizlar","Count"],"a":0,"e":"百分比为独立变量：每个区域内的答案分布."}]
+  [{"q":"比较两组的平均满意度：Sig. (2-tailed) = 0,38。正确结论是什么？","o":["差异无统计显著性——可能是偶然的","差异非常大","两组相差38%","关联很强"],"a":0,"e":"p = 0,38 &gt; 0,05——无法把差异与偶然区分开。"},
+   {"q":"年龄与社交网络使用时数之间Pearson r = −0,42，p &lt; 0,001。这意味着什么？","o":["随年龄增长，社交网络使用时间呈减少趋势（中等强度关联）","已证明年龄会减少社交网络使用时间","没有关系","42% 的受访者是年轻人"],"a":0,"e":"r为负表示反向关系；|r| ≈ 0,4为中等强度；未证明因果。"},
+   {"q":"交叉表中地区在行、回答在列。比较各组应取哪种百分比？","o":["% within hudud（行百分比）","列百分比","总百分比","Count"],"a":0,"e":"按自变量计算百分比：即每个地区内部的回答分布。"}]
   </script></div>
 </section>
 
@@ -1036,9 +1036,9 @@ print(f"  SD = {statistics.stdev(daromad):.2f}")
     <tr><td>从输出结果抄数字时丢掉了背景信息</td><td>“48%”——是百分比还是有效百分比？</td><td>写明 N 以及是哪一种百分比</td></tr>
   </tbody></table></div>
   <div class="w-trials" data-title="预测一下：软件会怎么做？" data-desc="在迷你 PSPP 中或在脑中试一试：先猜结果，再打开解释。"><script type="application/json">
-  [{"t":"标签和信息","task":"<p>在微型PSPP中，启用\"值标签\". <code>jins</code> 现在的标签是\"女性\"，而不是\"男性\".</p>","predict":{"q":"文件中的值是否已改变？","o":["是的，现在可以保存文字","不，我们仍然保留了1和2，只是它的外观有所改变","只有第一行更改","Fayl buzildi"],"a":1},"result":"Qiymatlar o‘zgarmadi","why":"价值标签元数据：代码及其含义将被分开存储.","more":"因此，分析速度快且没有错误：不会有像女士/女士这样的拼写差异."},
-   {"t":"Missing belgilangach","task":"<p>Mini-PSPP’da <code>daromad</code> uchun Missing = 99 deb yozing va Descriptives’ni bajaring.</p>","predict":{"q":"N qanday o‘zgaradi?","o":["8 qoladi","6 bo‘ladi","0 bo‘ladi","10 bo‘ladi"],"a":1},"result":"N = 6, o‘rtacha 4,00 mln","why":"99 kodli ikki holat hisobdan chiqarildi; o‘rtacha 27,75 dan 4,00 ga tushdi.","more":"这就是 listwise：没有该变量的值的情况将被排除在分析之外."},
-   {"t":"Katta tanlanma","task":"<p>10 000 respondentli so‘rovda erkak va ayollarning o‘rtacha qoniqishi 3,52 va 3,49; t-test p = 0,03.</p>","predict":{"q":"这种差异对社会有影响吗？","o":["是的，p &lt; 0.05 ，这意味着它很重要.","在统计学上是显著的，但在实践中却很小.","Test xato","Ayollar baxtsizroq"],"a":1},"result":"统计学意义重大，实际意义较小","why":"在大n上，0.03分的差异也不是\"偶然\"，但从社会学角度来看，它是显著的.","more":"因此，你也应该总是评估差异的规模."}]
+  [{"t":"标签与数据","task":"<p>在Mini-PSPP中启用“Value Labels”。Data View中的<code>jins</code>列现在显示“女”“男”。</p>","predict":{"q":"文件中的数值改变了吗？","o":["是的，现在存储的是文字","没有，存储的仍是1和2，只是显示方式变了","只改变了第一行","文件已损坏"],"a":1},"result":"数值没有改变","why":"值标签属于元数据：代码与其含义分开存储。","more":"因此分析快速无误：不会出现“female/Female”之类的写法差异。"},
+   {"t":"Missing belgilangach","task":"<p>在Mini-PSPP中为<code>daromad</code>设置Missing = 99并运行Descriptives。</p>","predict":{"q":"N会怎样变化？","o":["仍为8","变为6","为 0","变为10"],"a":1},"result":"N = 6，平均值4,00百万","why":"代码为99的两个个案被排除；平均值由27,75降为4,00。","more":"这是“listwise”剔除：该变量无值的个案不进入分析。"},
+   {"t":"大样本","task":"<p>在10 000人的调查中，男性和女性的平均满意度分别为3,52和3,49；t检验p = 0,03。</p>","predict":{"q":"这一差异对社会重要吗？","o":["是的，p &lt; 0,05——所以重要","统计上显著，但实际上非常小","测试失败","女性更不幸福"],"a":1},"result":"统计显著，实际意义很小","why":"n很大时，即使0,03分的差异也“并非偶然”，但在社会学上微不足道。","more":"因此务必同时评估差异的大小（效应量）。"}]
   </script></div>
 </section>
 
@@ -1058,27 +1058,27 @@ print(f"  SD = {statistics.stdev(daromad):.2f}")
     <div><span class="e">📱</span><b>企业</b>电信和银行企业用 Python/R 自动处理客户调查：每周按一个按钮就生成新报告。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"在变量视图中，Measure 列向应用程序表示变量的尺度.","a":true,"e":"在这个基础上，Nominal/Ordinal/Scale 提供了相关的分析和图表."},
-   {"s":"给一个没有回复的受访者打0比打99更好，而不是标记为Missing.","a":false,"e":"0 可能是真值 （0个孩子，0小时）. 专用代码和Missing符号安全."},
-   {"s":"Xi-kvadrat testi p = 0,014 bo‘lsa, hudud onlayn xaridning sababi ekani isbotlanadi.","a":false,"e":"Test faqat bog‘liqlik tasodif emasligini ko‘rsatadi; sababiyat haqida gapirmaydi."},
-   {"s":"Kramer V = 0,17 kuchsiz bog‘liqlikni bildiradi.","a":true,"e":"0.10.3通常被认为是弱相关性."},
-   {"s":"通过菜单，您可以将分析转换为语法按.","a":true,"e":"在SPSS/PSPP对话框中，Paste将命令写入语法窗口."}]
+  [{"s":"Variable View中的Measure列告诉软件变量的测量尺度。","a":true,"e":"Nominal / Ordinal / Scale——软件据此推荐合适的分析和图表。"},
+   {"s":"对未回答的受访者，填0比填99并设为Missing更好。","a":false,"e":"0可能是真实值（0个孩子、0小时）。用专用代码并设为Missing才稳妥。"},
+   {"s":"若卡方检验p = 0,014，就证明地区是网购的原因。","a":false,"e":"检验只说明关联并非偶然，并不涉及因果。"},
+   {"s":"克莱姆V = 0,17表示弱关联。","a":true,"e":"0,1–0,3通常视为弱关联。"},
+   {"s":"通过菜单完成的分析可用“Paste”按钮转成语法。","a":true,"e":"在SPSS/PSPP对话框中，Paste会把命令写入语法窗口。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 9 结业测试"><script type="application/json">
-  [{"q":"下面哪一个是免费的统计软件？","o":["PSPP","IBM SPSS Statistics","Stata","SAS"],"a":0,"e":"PSPP — GNU loyihasining bepul dasturi; qolganlari pullik."},
-   {"q":"在SPSS中，变量的名称，类型，标签和级别在哪个窗口？","o":["Variable View","Data View","Output","Syntax"],"a":0,"e":"可变视图 元数据窗口"},
-   {"q":"«Jins: 1 = Erkak, 2 = Ayol» yozuvi qaysi xossaga kiritiladi?","o":["值 （价格标签）","Label","Missing","Type"],"a":0,"e":"每个代码的值."},
-   {"q":"信息：中等 / 中专 / 高级变量是正确的吗？","o":["Ordinal","Nominal","Scale","String"],"a":0,"e":"Darajalar tartiblangan."},
-   {"q":"在调查中，答案是\"我不知道\"，它被编码为98.","o":["将 98 设置为缺失值","将 98 换成 0","Ustunni o‘chirish","类型为字符串"],"a":0,"e":"没有用户指定值将被删除."},
-   {"q":"在统计程序中输入 Google 表单的常规方法？","o":["导出到 CSV/XLSX 并通过数据导入打开","截图并手动扫描","仅转移到Word","没有这个选项"],"a":0,"e":"在应用程序中导入Forms → Sheets → CSV/XLSX"},
-   {"q":"Kesishma jadvalda p = 0,014. Bu nimani bildiradi?","o":["在无关的情况下 ，这种差异的发生率是1.4% .","Bog‘liqlik kuchi 1,4%","1.4% 的受访者不同意","测试执行错误"],"a":0,"e":"p-qiymat ta’rifi."},
-   {"q":"交叉表中的哪个数值表示关系的强度？","o":["Kramer V","df","N","Count"],"a":0,"e":"克拉默V：从0到1"},
-   {"q":"如何使用语法？","o":["可以实时复制和记录分析","该应用程序将免费","结果总是重要的","不需要输入数据"],"a":0,"e":"复制性是科学工作的基本要求."},
-   {"q":"选择R或Python的理由是什么？","o":["从社交网络收集的大量文本数据","20个调查的平均值","计算一个百分比","在 Word 中绘制表"],"a":0,"e":"大数据和复杂的数据，自动化是编码工具的强项."}]
+  [{"q":"下列哪一个是免费的统计软件？","o":["PSPP","IBM SPSS Statistics","Stata","SAS"],"a":0,"e":"PSPP是GNU项目的免费软件；其余为收费软件。"},
+   {"q":"在SPSS的哪个窗口设置变量的名称、类型、标签和尺度？","o":["Variable View","Data View","Output","Syntax"],"a":0,"e":"Variable View是元数据窗口。"},
+   {"q":"“性别：1＝男，2＝女”应录入哪个属性？","o":["Values（值标签）","Label","Missing","Type"],"a":0,"e":"Values即每个代码的含义。"},
+   {"q":"变量“学历：普通中等／中等专业／高等”应选哪个Measure？","o":["Ordinal","名义型（Nominal）","Scale","String"],"a":0,"e":"层次有顺序。"},
+   {"q":"问卷中“不知道”编码为98。如何避免它计入平均值？","o":["将98设为Missing值","把98替换为0","删除该列","把Type改为String"],"a":0,"e":"用户定义的缺失值会从分析中排除。"},
+   {"q":"把Google Forms结果导入统计软件的常用方法是什么？","o":["导出为CSV/XLSX，再用Import Data打开","截图后手工录入","只复制到Word","没有办法"],"a":0,"e":"Forms → Sheets → CSV/XLSX → 导入软件。"},
+   {"q":"交叉表中p = 0,014。这表示什么？","o":["在无关联的情况下，偶然出现这种差异的概率为1,4%","关联强度为1,4%","有1,4%的受访者不同","检验做错了"],"a":0,"e":"这是p值的定义。"},
+   {"q":"交叉表中哪个指标表示关联强度？","o":["克莱姆 V 系数","df","N","Count"],"a":0,"e":"克莱姆V：从0到1。"},
+   {"q":"使用语法的主要优点是什么？","o":["分析可以原样重复并留档","软件变成免费的","结果总是显著的","无需录入数据"],"a":0,"e":"可重复性是科研工作的基本要求。"},
+   {"q":"哪种情况最有理由选择R或Python？","o":["从社交网络采集的超大量文本数据","20份问卷的平均值","计算一个百分比","在Word中画表格"],"a":0,"e":"海量复杂数据和自动化——正是编程工具的强项。"}]
   </script></div>
 </section>
 
@@ -1108,7 +1108,7 @@ print(f"  SD = {statistics.stdev(daromad):.2f}")
     <li>依据结果，按“从结果到结论”模板写一段 5–7 句话的结论。附加任务：用 1 页篇幅说明什么是“计算社会学”（computational social science），以及它处理哪些数据。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["Hudud (shahar/qishloq) × onlayn ta’limdan foydalanish (ha/yo‘q); qo‘shimcha: yosh, kunlik internet soati.","Jins × sport bilan shug‘ullanish (muntazam/ba’zan/yo‘q); qo‘shimcha: haftalik mashg‘ulotlar soni.","Kurs × ish bilan bandlik (ha/yo‘q); qo‘shimcha: haftalik ish soati, GPA.","Yashash joyi (TTJ/ijara/uy) × xarajatlardan qoniqish (1–5); qo‘shimcha: oylik xarajat.","Jins × asosiy yangilik manbai; qo‘shimcha: yangiliklarga ishonch (1–5).","Hudud × my.gov.uz xizmatlaridan foydalanish (ha/yo‘q); qo‘shimcha: qoniqish (1–5).","Ma’lumot darajasi × kitob o‘qish (oyiga kitoblar soni guruhlari); qo‘shimcha: yosh.","Jins × volontyorlikda ishtirok (ha/yo‘q); qo‘shimcha: yil davomidagi tadbirlar soni.","Yosh guruhi × afzal ko‘rilgan ijtimoiy tarmoq; qo‘shimcha: kunlik soat.","Kurs × uyqu yetarliligi (ha/yo‘q); qo‘shimcha: kunlik uyqu soati.","Hudud × chet tilini o‘rganish (ha/yo‘q); qo‘shimcha: haftalik o‘qish soati.","Jins × onlayn xarid chastotasi (hech qachon/ba’zan/tez-tez); qo‘shimcha: oylik xarid summasi."]
+  ["地区（城市/农村）×是否使用在线学习（是/否）；附加：年龄、每天上网小时数。","性别×体育锻炼（经常/偶尔/不）；附加：每周锻炼次数。","年级×是否工作（是/否）；附加：每周工时、GPA。","居住地（宿舍/租房/家中）×对开支的满意度（1–5）；附加：月支出。","性别×主要新闻来源；附加：对新闻的信任度（1–5）。","地区×是否使用my.gov.uz服务（是/否）；附加：满意度（1–5）。","学历×读书情况（按每月读书本数分组）；附加：年龄。","性别×是否做志愿者（是/否）；附加：一年内参加活动次数。","年龄组×偏好的社交网络；附加：每天小时数。","年级×睡眠是否充足（是/否）；附加：每天睡眠时数。","地区×是否学外语（是/否）；附加：每周学习小时数。","性别×网购频率（从不/偶尔/经常）；附加：月网购金额。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1307,7 +1307,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1321,7 +1321,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1330,7 +1330,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1453,7 +1453,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

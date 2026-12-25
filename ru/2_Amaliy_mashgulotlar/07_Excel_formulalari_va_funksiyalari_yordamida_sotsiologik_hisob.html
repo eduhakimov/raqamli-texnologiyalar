@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
-   {"t":"Маркер заполнения (fill handle)","d":"Маленький квадрат в правом нижнем углу выбранной ячейки. Если потянуть его вниз или дважды щёлкнуть по нему, формула копируется в остальные строки."},
-   {"t":"Hosilaviy o‘zgaruvchi","d":"Xom ma’lumotdan formula bilan hisoblangan yangi ustun: haftalik soat (=E2*7), yosh guruhi (=IF(…))."},
-   {"t":"Доля и процент","d":"Ulush = qism / jami (0 dan 1 gacha). Foiz = ulush × 100. Excel’da ulushga «%» formatini berish ham mumkin."},
-   {"t":"Shartli funksiya","d":"Считает только по строкам, соответствующим условию: COUNTIF, COUNTIFS, AVERAGEIF, SUMIF."},
-   {"t":"Mutlaq havola ($)","d":"<code>$K$2</code> — nusxalanganda o‘zgarmaydigan havola. Foiz hisoblashda jami son shunday yoziladi."},
-   {"t":"Контрольная сумма","d":"Natija to‘g‘riligini tekshiruvchi hisob: guruhlar soni yig‘indisi = jami anketalar, foizlar yig‘indisi = 100."},
-   {"t":"Validatsiya formulasi","d":"Qiymat ruxsat etilgan oraliqda ekanini tekshiradi: <code>=IF(OR(F2&lt;1;F2&gt;5);\"XATO\";\"OK\")</code>."},
-   {"t":"Umumlashtiruvchi jadval","d":"Небольшая таблица, в которой основные показатели собраны в одном месте в разрезе групп (женщины/мужчины/всего) — «сердце» отчёта."}
+   {"t":"Маркер заполнения (fill handle)","d":"Маленький квадрат в правом нижнем углу выделенной ячейки. Если протянуть его вниз или дважды щёлкнуть, формула скопируется в остальные строки."},
+   {"t":"Производная переменная","d":"Новый столбец, вычисленный формулой из исходных данных: часы в неделю (=E2*7), возрастная группа (=IF(…))."},
+   {"t":"Доля и процент","d":"Доля = часть / целое (от 0 до 1). Процент = доля × 100. В Excel к доле можно просто применить формат «%»."},
+   {"t":"Условная функция","d":"Считают только по строкам, отвечающим условию: COUNTIF, COUNTIFS, AVERAGEIF, SUMIF."},
+   {"t":"Абсолютная ссылка ($)","d":"<code>$K$2</code> — ссылка, не меняющаяся при копировании. Так записывают общее число при расчёте процентов."},
+   {"t":"Контрольная сумма","d":"Расчёт, проверяющий правильность результата: сумма по группам = всего анкет, сумма процентов = 100."},
+   {"t":"Формула проверки данных","d":"Проверяет, что значение лежит в допустимых пределах: <code>=IF(OR(F2&lt;1;F2&gt;5);\"XATO\";\"OK\")</code>."},
+   {"t":"Сводная таблица итогов","d":"Небольшая таблица с главными показателями по группам (женщины/мужчины/всего) — «сердце» отчёта."}
   ]
   </script></div>
 </section>
@@ -686,10 +686,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout warn"><span class="ct">Правила работы с симулятором</span><p>Щёлкните по ячейке → введите формулу в строке <b>fx</b> сверху → <b>Enter</b>. Если во время ввода формулы щёлкнуть по другой ячейке, её адрес добавится в формулу (Shift + щелчок — диапазон). «⬇ Заполнить вниз» копирует формулу выбранной ячейки до 13-й строки. Серые ячейки — исходные данные, их изменить нельзя. Между аргументами ставьте <code>;</code> или <code>,</code>, в дробях — точку. Русские имена тоже работают: <code>СУММ</code>, <code>СРЗНАЧ</code>, <code>СЧЁТЕСЛИ</code>, <code>ЕСЛИ</code>. Ваша работа сохраняется в этом браузере.</p></div>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"<code>=AVERAGE(E2:E13)</code> va <code>=SUM(E2:E13)/12</code> 12 ta to‘liq javobda bir xil natija beradi.","a":true,"e":"O‘rtacha = yig‘indi / soni. Lekin bo‘sh katak bo‘lsa, AVERAGE uni hisobga olmaydi, /12 esa oladi — natija farq qiladi."},
-   {"s":"<code>=COUNTIF(B2:B13;\"ayol\")</code> «Ayol» deb yozilgan kataklarni ham sanaydi.","a":true,"e":"COUNTIF в текстовом условии не различает регистр."},
-   {"s":"<code>=E2/E15</code> formulani pastga to‘ldirsangiz, maxraj har doim E15 bo‘lib qoladi.","a":false,"e":"Nisbiy havola suriladi: E16, E17… To‘g‘risi <code>=E2/$E$15</code>."},
-   {"s":"В AVERAGEIF столбец с условием и столбец, по которому берётся среднее, должны быть одинаковыми.","a":false,"e":"Они могут быть разными, и обычно так и бывает: условие «Shahar» — в столбце D, а среднее — по столбцу E."}]
+  [{"s":"<code>=AVERAGE(E2:E13)</code> и <code>=SUM(E2:E13)/12</code> при 12 заполненных ответах дают одинаковый результат.","a":true,"e":"Среднее = сумма / количество. Но пустую ячейку AVERAGE не учитывает, а /12 учитывает — результаты расходятся."},
+   {"s":"<code>=COUNTIF(B2:B13;\"ayol\")</code> посчитает и ячейки, где написано «Ayol».","a":true,"e":"COUNTIF не различает регистр букв в текстовом условии."},
+   {"s":"Если протянуть формулу <code>=E2/E15</code> вниз, знаменателем всегда останется E15.","a":false,"e":"Относительная ссылка смещается: E16, E17… Правильно: <code>=E2/$E$15</code>."},
+   {"s":"В AVERAGEIF столбец условия и усредняемый столбец должны совпадать.","a":false,"e":"Они могут различаться, и обычно так и бывает: условие «город» — в столбце D, а среднее берётся по столбцу E."}]
   </script></div>
 </section>
 
@@ -715,11 +715,11 @@ code{color:var(--accent)}
   <p>Условный (учебный) опрос первокурсников одного из вузов города Андижана. Каждая строка — один студент.</p>
   <div class="table-wrap"><div class="cap">Таблица 7.2. Переменные (кодировочная книга)</div>
   <table><thead><tr><th>Столбец</th><th>Переменная</th><th>Значения</th><th>Вид</th></tr></thead><tbody>
-    <tr><td>A</td><td>№ (идентификатор респондента)</td><td>1–12</td><td>identifikator</td></tr>
+    <tr><td>A</td><td>№ (идентификатор респондента)</td><td>1–12</td><td>идентификатор</td></tr>
     <tr><td>B</td><td>Пол</td><td>Ayol / Erkak [женский / мужской]</td><td>nominal</td></tr>
-    <tr><td>C</td><td>Возраст</td><td>полных лет</td><td>miqdoriy</td></tr>
+    <tr><td>C</td><td>Возраст</td><td>полных лет</td><td>количественный</td></tr>
     <tr><td>D</td><td>Местность (постоянное место жительства)</td><td>Shahar (город) / Qishloq (село)</td><td>nominal</td></tr>
-    <tr><td>E</td><td>Ежедневное время в социальных сетях</td><td>час</td><td>miqdoriy</td></tr>
+    <tr><td>E</td><td>Ежедневное время в социальных сетях</td><td>час</td><td>количественный</td></tr>
     <tr><td>F</td><td>Удовлетворённость студенческой жизнью</td><td>1 — совсем не удовлетворён … 5 — полностью удовлетворён</td><td>порядковая (ординальная)</td></tr>
   </tbody></table></div>
   <h3>Образец задания: правильно «рождаем» одну формулу</h3>
@@ -771,9 +771,9 @@ code{color:var(--accent)}
     <div class="a07-ms"></div><div class="a07-sum"></div>
   </div>
   <div class="w-trials" data-title="Предскажите, затем проверьте на листе 1" data-desc="Запишите формулу в пустую ячейку листа 1 (например, I2). Сначала предскажите результат, потом проверьте."><script type="application/json">
-  [{"t":"Qavssiz o‘rtacha","task":"<p>Yozing: <code>=E2+E3/2</code></p>","predict":{"q":"Получится ли среднее число часов 1-го и 2-го студентов?","o":["Ha, 3.5","Yo‘q, 5.5","Yo‘q, 3.5","#VALUE!"],"a":1},"result":"<code>5.5</code>","why":"Bo‘lish qo‘shishdan oldin bajariladi: 4 + 3/2 = 4 + 1,5 = 5,5.","more":"To‘g‘risi: <code>=(E2+E3)/2</code> → 3,5 yoki <code>=AVERAGE(E2:E3)</code>."},
-   {"t":"Foiz belgisi","task":"<p>Yozing: <code>=E2*50%</code></p>","predict":{"q":"Natija?","o":["200","2","0.5","#XATO!"],"a":1},"result":"<code>2</code>","why":"<code>50%</code> = 0,5. 4 × 0,5 = 2.","more":"Foiz belgisi raqamni 100 ga bo‘ladi: <code>=12%</code> → 0,12."},
-   {"t":"Прибавление числа к тексту","task":"<p>Yozing: <code>=B2+1</code></p>","predict":{"q":"Nima bo‘ladi?","o":["Ayol1","1","#VALUE!","#NAME?"],"a":2},"result":"<code>#VALUE!</code>","why":"В B2 находится текст «Ayol», к тексту число прибавить нельзя.","more":"Matnlarni ulash uchun <code>&amp;</code>: <code>=B2&amp;\" (\"&amp;C2&amp;\")\"</code> → «Ayol (18)»."}]
+  [{"t":"Среднее без скобок","task":"<p>Введите: <code>=E2+E3/2</code></p>","predict":{"q":"Получится ли среднее число часов 1-го и 2-го студентов?","o":["Ha, 3.5","Нет, 5.5","Нет, 3.5","#VALUE!"],"a":1},"result":"<code>5.5</code>","why":"Деление выполняется раньше сложения: 4 + 3/2 = 4 + 1,5 = 5,5.","more":"Правильно: <code>=(E2+E3)/2</code> → 3,5 или <code>=AVERAGE(E2:E3)</code>."},
+   {"t":"Знак процента","task":"<p>Введите: <code>=E2*50%</code></p>","predict":{"q":"Результат?","o":["200","2","0.5","#XATO!"],"a":1},"result":"<code>2</code>","why":"<code>50%</code> = 0,5. 4 × 0,5 = 2.","more":"Знак процента делит число на 100: <code>=12%</code> → 0,12."},
+   {"t":"Сложение текста с числом","task":"<p>Введите: <code>=B2+1</code></p>","predict":{"q":"Что произойдёт?","o":["Ayol1","1","#VALUE!","#NAME?"],"a":2},"result":"<code>#VALUE!</code>","why":"В B2 — текст «Ayol», а к тексту нельзя прибавить число.","more":"Для соединения текста — <code>&amp;</code>: <code>=B2&amp;\" (\"&amp;C2&amp;\")\"</code> → «Ayol (18)»."}]
   </script></div>
 </section>
 
@@ -787,12 +787,12 @@ code{color:var(--accent)}
     <div class="a07-ms"></div><div class="a07-sum"></div>
   </div>
   <div class="w-match" data-title="Результат ↔ социологическая интерпретация"><script type="application/json">
-  [["C15 = 19,58","Средний возраст респондентов — примерно 19,6 года"],["C16 = 5","Разница между самым молодым и самым старшим респондентом — 5 лет"],["F15 = 4","Медианное значение оценки удовлетворённости — 4"],["B16 = 4","Число женщин, довольных жизнью (оценки 4–5), — 4"],["E17 ≈ 4,71","Студенты-горожане проводят в социальных сетях в среднем 4,7 часа в день"]]
+  [["C15 = 19,58","Средний возраст респондентов — около 19,6 года"],["C16 = 5","Разница между самым младшим и самым старшим респондентом — 5 лет"],["F15 = 4","Медианная оценка удовлетворённости — 4"],["B16 = 4","Женщин, довольных жизнью (оценка 4–5), — 4"],["E17 ≈ 4,71","Городские студенты проводят в соцсетях в среднем 4,7 часа в день"]]
   </script></div>
   <div class="w-quiz" data-title="Вопросы по листу 2"><script type="application/json">
-  [{"q":"Удовлетворённость (1–5) — порядковая шкала. Какой показатель правильнее всего отражает её центральное значение?","o":["Медиана или мода","Yig‘indi","Oraliq","Standart chetlanish"],"a":0,"e":"Tartibli shkalada «5 va 3 ning o‘rtasi 4» degan arifmetik ma’no shartli; mediana va moda xavfsizroq. Amalda o‘rtacha ham ko‘p ishlatiladi, lekin izoh bilan."},
-   {"q":"<code>=IF(AND(E2&gt;=5;F2&lt;=3);\"Xavf\";\"\")</code> qaysi talabalarni belgilaydi?","o":["Тех, кто сидит 5+ часов в день И чья удовлетворённость 3 или ниже","Тех, кто сидит 5+ часов в день ИЛИ чья удовлетворённость низкая","Только тех, у кого низкая удовлетворённость","Hammasini"],"a":0,"e":"AND — оба условия должны выполняться одновременно."},
-   {"q":"COUNTIFS(B2:B13;\"Ayol\";F2:F13;\"&gt;=4\") da diapazonlar o‘lchami har xil bo‘lsa (masalan, F2:F12)?","o":["#VALUE! xatosi","Avtomatik to‘g‘rilanadi","Сработает только первое условие","0 chiqadi"],"a":0,"e":"Все диапазоны в COUNTIFS должны быть одинакового размера."}]
+  [{"q":"Удовлетворённость (1–5) — порядковая шкала. Какой показатель лучше всего отражает её центральное значение?","o":["Медиана или мода","Сумма","Диапазон","Стандартное отклонение"],"a":0,"e":"В порядковой шкале арифметический смысл «4 — середина между 5 и 3» условен; медиана и мода надёжнее. На практике среднее тоже часто используют, но с оговоркой."},
+   {"q":"Каких студентов отмечает <code>=IF(AND(E2&gt;=5;F2&lt;=3);\"Xavf\";\"\")</code>?","o":["Сидящих 5+ часов в день И с удовлетворённостью 3 или ниже","Сидящих 5+ часов в день ИЛИ с низкой удовлетворённостью","Только с низкой удовлетворённостью","Все"],"a":0,"e":"AND — оба условия должны выполняться одновременно."},
+   {"q":"Что будет, если в COUNTIFS(B2:B13;\"Ayol\";F2:F13;\"&gt;=4\") диапазоны разного размера (например, F2:F12)?","o":["Ошибка #VALUE!","Исправится автоматически","Сработает только первое условие","Выведется 0"],"a":0,"e":"Все диапазоны в COUNTIFS должны быть одного размера."}]
   </script></div>
 </section>
 
@@ -819,7 +819,7 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout note"><span class="ct">Округление в отчёте</span><p>Не округляйте в ходе расчётов — округляйте до 1 знака только при выводе в отчёт (кнопка «Decrease Decimal» в Excel или <code>ROUND</code>). Иначе ошибки округления накапливаются, и сумма процентов выходит 99,9 или 100,1.</p></div>
   <div class="w-order" data-title="Алгоритм проверки результата" data-desc="Расставьте этапы проверки расчёта в правильном порядке."><script type="application/json">
-  ["Проверить формулу вручную на одном респонденте","Заполнить формулу вниз по всем строкам и посмотреть ссылку в последней строке","Пересчитать показатель вторым способом","Сравнить сумму по группам с общим итогом (контрольная сумма)","Собрать результаты в итоговую таблицу и написать социологическую интерпретацию"]
+  ["Проверить формулу вручную для одного респондента","Заполнить формулой все строки и посмотреть ссылку в последней","Пересчитать показатель вторым способом","Сравнить сумму по группам с общим числом (контрольная сумма)","Собрать результаты в сводку и написать социологическую интерпретацию"]
   </script></div>
 </section>
 
@@ -851,11 +851,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Какая формула правильно вычисляет долю женщин в процентах (I2 — число женщин, K2 — всего)?","o":["<code>=I2/$K$2*100</code>","<code>=I2*$K$2/100</code>","<code>=$I$2/K2</code>","<code>=COUNT(I2)/K2</code>"],"a":0,"e":"Qism / jami × 100; jami mutlaq havola bilan."},
+  [{"q":"Какая формула правильно считает долю женщин в процентах (I2 — число женщин, K2 — всего)?","o":["<code>=I2/$K$2*100</code>","<code>=I2*$K$2/100</code>","<code>=$I$2/K2</code>","<code>=COUNT(I2)/K2</code>"],"a":0,"e":"Часть / целое × 100; общее число — абсолютной ссылкой."},
    {"q":"Из 12 респондентов 7 — женщины. Какова доля женщин в процентах (до 1 знака)?","o":["58,3%","7%","41,7%","70%"],"a":0,"e":"7/12 = 0,5833… → 58,3%."},
-   {"q":"Bir talabaning soati kiritilmagan (bo‘sh). <code>=AVERAGE(E2:E11)</code> o‘rtachani nechta qiymat bo‘yicha hisoblaydi?","o":["9","10","11","0"],"a":0,"e":"Bo‘sh katak AVERAGE’da hisobga olinmaydi: 10 − 1 = 9."},
-   {"q":"По какой формуле находится средняя удовлетворённость студентов-горожан?","o":["<code>=AVERAGEIF(D2:D13;\"Shahar\";F2:F13)</code>","<code>=COUNTIF(D2:D13;\"Shahar\")</code>","<code>=AVERAGE(F2:F13;\"Shahar\")</code>","<code>=SUMIF(F2:F13;\"Shahar\")</code>"],"a":0,"e":"AVERAGEIF(shart diapazoni; shart; o‘rtacha diapazoni)."},
-   {"q":"Nazorat formulasi <code>=IF(I2+J2=COUNTA(A2:A13);\"OK\";\"XATO\")</code> «XATO» berdi. Eng ehtimolli sabab?","o":["В столбце пола есть ответ, записанный не так, как «Ayol»/«Erkak»","Формула неверна — внутри IF нельзя использовать +","COUNTA не считает текст","Excel xatosi"],"a":0,"e":"Например, строка, записанная как «ayol » или «A», не попадёт в COUNTIF, но COUNTA её посчитает."}]
+   {"q":"У одного студента часы не введены (пусто). По скольким значениям <code>=AVERAGE(E2:E11)</code> считает среднее?","o":["9","10","11","0"],"a":0,"e":"Пустая ячейка в AVERAGE не учитывается: 10 − 1 = 9."},
+   {"q":"Какой формулой найти среднюю удовлетворённость городских студентов?","o":["<code>=AVERAGEIF(D2:D13;\"Shahar\";F2:F13)</code>","<code>=COUNTIF(D2:D13;\"Shahar\")</code>","<code>=AVERAGE(F2:F13;\"Shahar\")</code>","<code>=SUMIF(F2:F13;\"Shahar\")</code>"],"a":0,"e":"AVERAGEIF(диапазон условия; условие; диапазон усреднения)."},
+   {"q":"Контрольная формула <code>=IF(I2+J2=COUNTA(A2:A13);\"OK\";\"XATO\")</code> выдала «XATO». Самая вероятная причина?","o":["В столбце пола есть ответ, записанный не как «Ayol»/«Erkak»","Формула неверна: внутри IF нельзя использовать +","COUNTA не считает текст","Ошибка Excel"],"a":0,"e":"Например, строка с «ayol » или «A» не попадёт в COUNTIF, но COUNTA её посчитает."}]
   </script></div>
 </section>
 
@@ -884,7 +884,7 @@ code{color:var(--accent)}
     <li>Сводная таблица в разрезе групп: количество, среднее, процент (с абсолютной ссылкой) и контрольная формула.</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Ежемесячные расходы студентов: пол, место проживания (общежитие/аренда/дом), расходы на питание, транспорт, связь. Производные: общие расходы, доля питания (%).","Чтение книг: пол, курс, книг в месяц, минут чтения в день. Производные: книг в год, часов в неделю.","Режим сна: пол, курс, время засыпания и пробуждения, ежедневный сон. Категория: менее 7 часов — «Недостаточно».","Sport faolligi: jins, yosh, haftalik mashg‘ulotlar, bir mashg‘ulot davomiyligi. Hosilaviy: haftalik daqiqa; toifa: 150 daqiqadan ko‘p — «Faol».","Mobil internet sarfi: jins, hudud, oylik GB, tarif narxi. Hosilaviy: 1 GB narxi; toifa: 20 GB dan ko‘p — «Faol foydalanuvchi».","Ish va o‘qish: jins, kurs, haftalik ish soati, oylik daromad. Hosilaviy: 1 soatlik daromad; toifa: 20 soatdan ko‘p — «To‘liq band».","Onlayn xaridlar: jins, yosh, oyiga buyurtmalar, o‘rtacha chek. Hosilaviy: oylik xarid summasi; toifa: «Faol xaridor».","Davlat xizmatlari: yosh, hudud, my.gov.uz orqali olingan xizmatlar, qoniqish (1–5). Toifa: qoniqish ≤ 2 — «Muammo».","Волонтёрство: пол, курс, число мероприятий за год, затраченные часы. Производная: средние часы на мероприятие.","Транспорт: регион, расстояние (км), время в пути (минуты), ежедневные расходы. Производные: средняя скорость (км/ч), месячные расходы.","Изучение языков: пол, число языков, часов в неделю, балл сертификата. Категория: уровни по баллу сертификата (вложенные IF).","Kino va seriallar: jins, yosh, haftalik ko‘rish soati, obuna xizmatlari soni. Hosilaviy: oylik soat; toifa: «Ko‘p tomosha qiluvchi»."]
+  ["Ежемесячные расходы студентов: пол, проживание (общежитие/аренда/дом), расходы на еду, транспорт, связь. Производные: общие расходы, доля еды (%).","Чтение книг: пол, курс, книг в месяц, минут чтения в день. Производные: книг в год, часов в неделю.","Режим сна: пол, курс, время отхода ко сну и пробуждения, сон в сутки. Категория: меньше 7 часов — «Недостаточно».","Спортивная активность: пол, возраст, тренировок в неделю, длительность тренировки. Производное: минут в неделю; категория: больше 150 минут — «Активный».","Расход мобильного интернета: пол, район, ГБ в месяц, цена тарифа. Производное: цена 1 ГБ; категория: больше 20 ГБ — «Активный пользователь».","Работа и учёба: пол, курс, рабочих часов в неделю, месячный доход. Производное: доход за 1 час; категория: больше 20 часов — «Полная занятость».","Онлайн-покупки: пол, возраст, заказов в месяц, средний чек. Производное: сумма покупок в месяц; категория: «Активный покупатель».","Государственные услуги: возраст, район, услуги, полученные через my.gov.uz, удовлетворённость (1–5). Категория: удовлетворённость ≤ 2 — «Проблема».","Волонтёрство: пол, курс, число мероприятий за год, затраченные часы. Производное: средние часы на мероприятие.","Транспорт: район, расстояние (км), время в пути (минуты), расходы в день. Производные: средняя скорость (км/ч), расходы в месяц.","Изучение языков: пол, число языков, часов в неделю, балл сертификата. Категория: уровни по баллу сертификата (вложенный IF).","Фильмы и сериалы: пол, возраст, часов просмотра в неделю, число подписок. Производное: часов в месяц; категория: «Много смотрит»."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1102,7 +1102,7 @@ code{color:var(--accent)}
     function select(a){sel=a;nb.textContent=a;var raw=cells[a];inp.value=raw==null?'':raw;render();}
     function commit(){
       var raw=inp.value;
-      if(cfg.locked&&cfg.locked(sel)&&raw!==(cells[sel]==null?'':String(cells[sel]))){say('🔒 '+sel+' — ячейка с исходными данными. Не меняйте её: формулу пишите в пустую ячейку.','bad');inp.value=cells[sel]==null?'':cells[sel];return false;}
+      if(cfg.locked&&cfg.locked(sel)&&raw!==(cells[sel]==null?'':String(cells[sel]))){say('🔒 '+sel+' — ячейка с сырыми данными. Не меняйте её: пишите формулу в пустую ячейку.','bad');inp.value=cells[sel]==null?'':cells[sel];return false;}
       if(raw===''){delete edits[sel];if(init[sel]!==undefined)edits[sel]='';}else edits[sel]=raw;
       merge();save();cache={};vis={};
       var v=evalCell(sel);
@@ -1111,7 +1111,7 @@ code{color:var(--accent)}
       else say('');
       render();return true;
     }
-    var EXP={'#DIV/0!':'деление на ноль (знаменатель пуст или равен 0).','#NAME?':'Excel не распознал это имя: ошибка в названии функции или текст записан без кавычек.','#VALUE!':'операция применена к значению неподходящего типа (например, к тексту прибавили число).','#XATO!':'formula sintaksisi buzilgan: qavslar, ; yoki qo‘shtirnoqni tekshiring (Excel buni ogohlantirish oynasi bilan bildiradi).','#SIKL!':'циклическая ссылка: формула пытается вычислить саму себя (Excel выдаёт предупреждение «Circular reference»).','#REF!':'ссылка вышла за границы таблицы.','#N/A':'подходящее значение не найдено.','#NUM!':'неверное число (например, корень из отрицательного числа).'};
+    var EXP={'#DIV/0!':'деление на ноль (знаменатель пуст или равен 0).','#NAME?':'Excel не распознал имя: опечатка в имени функции или текст без кавычек.','#VALUE!':'операция применена к значению неподходящего типа (например, к тексту прибавили число).','#XATO!':'нарушен синтаксис формулы: проверьте скобки, ; и кавычки (Excel сообщает об этом окном предупреждения).','#SIKL!':'циклическая ссылка: формула пытается вычислить саму себя (Excel предупреждает «Circular reference»).','#REF!':'ссылка вышла за границы таблицы.','#N/A':'подходящее значение не найдено.','#NUM!':'неверное число (например, корень из отрицательного числа).'};
     for(var i=0;i<tds.length;i++){
       tds[i].addEventListener('mousedown',function(e){
         var a=this.getAttribute('data-a');
@@ -1131,11 +1131,11 @@ code{color:var(--accent)}
     box.querySelector('.rts-fill').addEventListener('click',function(){
       var raw=cells[sel];if(raw==null||raw===''){say('Сначала выберите ячейку с формулой.','bad');return;}
       var m=/^([A-Z]+)(\d+)$/.exec(sel),r0=parseInt(m[2],10),to=cfg.fillTo||NR,n=0;
-      if(r0>=to){say('Pastga to‘ldirish '+to+'включительно: выберите ячейку выше.','bad');return;}
+      if(r0>=to){say('Заполнение вниз работает до строки '+to+': выберите ячейку выше.','bad');return;}
       for(var r=r0+1;r<=to;r++){var a=m[1]+r;if(cfg.locked&&cfg.locked(a))continue;edits[a]=shift(raw,r-r0,0);n++;}
-      merge();save();render();say('⬇ '+sel+' dagi formula '+n+' ячеек. Чтобы увидеть, как изменились ссылки, щёлкните ячейку ниже.','ok');
+      merge();save();render();say('⬇ '+sel+' — формула '+n+' яч. заполнено копированием. Щёлкните по ячейке ниже, чтобы увидеть, как изменились ссылки.','ok');
     });
-    box.querySelector('.rts-sf').addEventListener('click',function(){showF=!showF;this.textContent=showF?'123 Qiymatlarni ko‘rsatish':'ƒx Formulalarni ko‘rsatish';render();});
+    box.querySelector('.rts-sf').addEventListener('click',function(){showF=!showF;this.textContent=showF?'123 Показать значения':'ƒx Показать формулы';render();});
     box.querySelector('.rts-rs').addEventListener('click',function(){if(!confirm('Все ваши изменения в таблице будут удалены. Продолжить?'))return;edits={};merge();save();say('Таблица возвращена в исходное состояние.');select('A1');});
     var api={val:function(a){cache={};vis={};return evalCell(a);},raw:function(a){return cells[a]==null?'':String(cells[a]);},isE:isE,fmt:fmt,
       set:function(a,v){edits[a]=v;merge();save();select(a);},goto:function(a){select(a);inp.focus();}};
@@ -1145,8 +1145,8 @@ code{color:var(--accent)}
 
   function near(v,x,t){return typeof v==='number'&&Math.abs(v-x)<(t||0.01);}
   function uses(a,c,re){return /^=/.test(a.raw(c))&&re.test(a.raw(c));}
-  var H={A1:'№',B1:'Jinsi',C1:'Yoshi',D1:'Hudud',E1:'Soat (kuniga)',F1:'Qoniqish (1–5)'};
-  var R=[['Ayol',18,'Shahar',4,4],['Erkak',19,'Qishloq',3,3],['Ayol',20,'Shahar',6,2],['Erkak',18,'Shahar',5,4],['Ayol',21,'Qishloq',2,5],['Erkak',22,'Qishloq',7,2],['Ayol',19,'Shahar',3,4],['Ayol',18,'Qishloq',5,3],['Erkak',20,'Shahar',4,5],['Ayol',23,'Shahar',8,1],['Erkak',19,'Qishloq',2,4],['Ayol',18,'Shahar',3,4]];
+  var H={A1:'№',B1:'Jinsi',C1:'Yoshi',D1:'Регион',E1:'Часов (в день)',F1:'Удовлетворённость (1–5)'};
+  var R=[['Женский',18,'Город',4,4],['Erkak',19,'Qishloq',3,3],['Женский',20,'Город',6,2],['Erkak',18,'Город',5,4],['Женский',21,'Qishloq',2,5],['Erkak',22,'Qishloq',7,2],['Женский',19,'Город',3,4],['Женский',18,'Qishloq',5,3],['Erkak',20,'Город',4,5],['Женский',23,'Город',8,1],['Erkak',19,'Qishloq',2,4],['Женский',18,'Город',3,4]];
   function base(extra,rows){var D={},k,i,j;for(k in H)D[k]=H[k];rows=rows||R;for(i=0;i<rows.length;i++){D['A'+(i+2)]=String(i+1);for(j=0;j<5;j++)if(rows[i][j]!==null)D['BCDEF'[j]+(i+2)]=String(rows[i][j]);}for(k in extra)D[k]=extra[k];return D;}
   var E=R.map(function(r){return r[3];}), F=R.map(function(r){return r[4];});
   function col(a,c,r1,r2,fn){for(var r=r1;r<=r2;r++){if(!fn(a.val(c+r),r-r1))return false;}return /^=/.test(a.raw(c+r2));}
@@ -1154,52 +1154,52 @@ code{color:var(--accent)}
     var w=document.getElementById(id); if(!w) return;
     var ms=w.querySelector('.a07-ms'), sm=w.querySelector('.a07-sum'), last=-1;
     cfg.onChange=function(a){var h='',n=0;for(var i=0;i<T.length;i++){var ok=false;try{ok=T[i].ok(a);}catch(e){}if(ok)n++;h+='<div class="'+(ok?'ok':'')+'">'+T[i].t+'</div>';}
-      ms.innerHTML=h; sm.textContent='Bajarildi: '+n+' / '+T.length+(n===T.length?' — barakalla! 🎉':'');
+      ms.innerHTML=h; sm.textContent='Выполнено: '+n+' / '+T.length+(n===T.length?' — молодец! 🎉':'');
       if(n!==last){last=n;if(window.KG&&window.KG.setScore&&n>0)window.KG.setScore(id,n,T.length,label);}};
     cfg.key='A07:'+id; rtSheet(w.querySelector('.a07-host'),cfg);
   }
   function lockData(a){var m=/^([A-Z]+)(\d+)$/.exec(a);return (+m[2]<=13&&'ABCDEF'.indexOf(m[1])>=0)||(+m[2]===1);}
   /* 1-varaq */
-  mk('a07-s1',{cols:9,rows:17,fillTo:13,start:'G2',data:base({G1:'Haftalik soat',H1:'Sutkadan %',A15:'Jami:',A16:'O‘rtacha:'}),locked:lockData,
+  mk('a07-s1',{cols:9,rows:17,fillTo:13,start:'G2',data:base({G1:'Часы в неделю',H1:'% суток',A15:'Jami:',A16:'Среднее:'}),locked:lockData,
     hl:function(a){return /^G([2-9]|1[0-3])$/.test(a)||/^H([2-9]|1[0-3])$/.test(a)||a==='E15'||a==='E16';}},[
-    {t:'<b>1.</b> G ustunida haftalik soat: G2 ga <code>=E2*7</code>, so‘ng G13 gacha to‘ldiring.',ok:function(a){return col(a,'G',2,13,function(v,i){return near(v,E[i]*7);});}},
-    {t:'<b>2.</b> H ustunida kunlik vaqt sutkaning necha foizi: <code>=E2/24*100</code>, H13 gacha.',ok:function(a){return col(a,'H',2,13,function(v,i){return near(v,E[i]/24*100);});}},
-    {t:'<b>3.</b> В E15 — общее число часов в день всех студентов (SUM).',ok:function(a){return near(a.val('E15'),52)&&/^=/.test(a.raw('E15'));}},
-    {t:'<b>4.</b> E16 da bir talabaga to‘g‘ri keladigan o‘rtacha soat — AVERAGE’siz: jami / talabalar soni (<code>=E15/12</code> yoki <code>=E15/COUNT(E2:E13)</code>).',ok:function(a){return near(a.val('E16'),52/12)&&/^=/.test(a.raw('E16'))&&!/AVERAGE|СРЗНАЧ/i.test(a.raw('E16'));}}
-  ],'7.2: matematik amallar (1-varaq)');
+    {t:'<b>1.</b> В столбце G — часы в неделю: в G2 введите <code>=E2*7</code> и протяните до G13.',ok:function(a){return col(a,'G',2,13,function(v,i){return near(v,E[i]*7);});}},
+    {t:'<b>2.</b> В столбце H — сколько процентов суток занимает дневное время: <code>=E2/24*100</code>, до H13.',ok:function(a){return col(a,'H',2,13,function(v,i){return near(v,E[i]/24*100);});}},
+    {t:'<b>3.</b> В E15 — суммарные часы всех студентов в день (SUM).',ok:function(a){return near(a.val('E15'),52)&&/^=/.test(a.raw('E15'));}},
+    {t:'<b>4.</b> В E16 — средние часы на одного студента без AVERAGE: сумма / число студентов (<code>=E15/12</code> или <code>=E15/COUNT(E2:E13)</code>).',ok:function(a){return near(a.val('E16'),52/12)&&/^=/.test(a.raw('E16'))&&!/AVERAGE|СРЗНАЧ/i.test(a.raw('E16'));}}
+  ],'7.2: математические действия (лист 1)');
   /* 2-varaq */
-  mk('a07-s2',{cols:9,rows:18,fillTo:13,start:'C15',data:base({G1:'Faollik',H1:'Xavf guruhi',A15:'Natijalar →'}),locked:lockData,
+  mk('a07-s2',{cols:9,rows:18,fillTo:13,start:'C15',data:base({G1:'Faollik',H1:'Группа риска',A15:'Результаты →'}),locked:lockData,
     hl:function(a){return ['C15','C16','F15','B15','B16','E17'].indexOf(a)>=0;}},[
     {t:'<b>5.</b> C15 — средний возраст (AVERAGE).',ok:function(a){return near(a.val('C15'),235/12)&&uses(a,'C15',/AVERAGE|СРЗНАЧ/i);}},
     {t:'<b>6.</b> C16 — размах возраста: наибольший возраст минус наименьший (MAX и MIN).',ok:function(a){return a.val('C16')===5&&uses(a,'C16',/MAX|МАКС/i)&&uses(a,'C16',/MIN|МИН/i);}},
     {t:'<b>7.</b> F15 — медиана оценки удовлетворённости (MEDIAN).',ok:function(a){return a.val('F15')===4&&uses(a,'F15',/MEDIAN|МЕДИАНА/i);}},
     {t:'<b>8.</b> B15 — число женщин (COUNTIF).',ok:function(a){return a.val('B15')===7&&uses(a,'B15',/COUNTIF|СЧ[ЁЕ]ТЕСЛИ/i);}},
     {t:'<b>9.</b> B16 — число женщин с удовлетворённостью 4 и выше (COUNTIFS, два условия).',ok:function(a){return a.val('B16')===4&&uses(a,'B16',/COUNTIFS|СЧ[ЁЕ]ТЕСЛИМН/i);}},
-    {t:'<b>10.</b> E17 — среднее число часов в день у студентов-горожан (AVERAGEIF).',ok:function(a){return near(a.val('E17'),33/7)&&uses(a,'E17',/AVERAGEIF|СРЗНАЧЕСЛИ/i);}},
-    {t:'<b>11.</b> Столбец G: если 5 и более часов в день — «Yuqori» [высокий], иначе «Oddiy» [обычный] (IF), до G13.',ok:function(a){return col(a,'G',2,13,function(v,i){return String(v).toLowerCase()===(E[i]>=5?'yuqori':'oddiy');})&&uses(a,'G2',/IF|ЕСЛИ/i);}},
-    {t:'<b>12.</b> Столбец H: если 5+ часов в день <i>и</i> удовлетворённость 3 или ниже — «Xavf» [риск], иначе пустой текст "" (IF + AND), до H13.',ok:function(a){return col(a,'H',2,13,function(v,i){var w=(E[i]>=5&&F[i]<=3);return w?String(v).toLowerCase()==='xavf':(v===''||v===null);})&&uses(a,'H2',/AND|И\(/i);}}
-  ],'7.3: statistik va mantiqiy funksiyalar (2-varaq)');
+    {t:'<b>10.</b> E17 — средние часы в день у городских студентов (AVERAGEIF).',ok:function(a){return near(a.val('E17'),33/7)&&uses(a,'E17',/AVERAGEIF|СРЗНАЧЕСЛИ/i);}},
+    {t:'<b>11.</b> Столбец G: если 5 часов в день и больше — «Yuqori», иначе «Oddiy» (IF), до G13.',ok:function(a){return col(a,'G',2,13,function(v,i){return String(v).toLowerCase()===(E[i]>=5?'yuqori':'oddiy');})&&uses(a,'G2',/IF|ЕСЛИ/i);}},
+    {t:'<b>12.</b> Столбец H: «Xavf», если 5+ часов в день <i>и</i> удовлетворённость 3 или ниже, иначе пустой текст "" (IF + AND), до H13.',ok:function(a){return col(a,'H',2,13,function(v,i){var w=(E[i]>=5&&F[i]<=3);return w?String(v).toLowerCase()==='xavf':(v===''||v===null);})&&uses(a,'H2',/AND|И\(/i);}}
+  ],'7.3: статистические и логические функции (лист 2)');
   /* 3-varaq */
-  var lab={H1:'Показатель',I1:'Ayol',J1:'Erkak',K1:'Итого',L1:'Nazorat',H2:'Soni',H3:'O‘rtacha soat',H4:'O‘rtacha qoniqish',H5:'Доля, %'};
+  var lab={H1:'Показатель',I1:'Женский',J1:'Erkak',K1:'Итого',L1:'Nazorat',H2:'Количество',H3:'Средние часы',H4:'Средняя удовлетворённость',H5:'Доля, %'};
   mk('a07-s3',{cols:12,rows:14,fillTo:13,start:'I2',data:base(lab),
     locked:function(a){return lockData(a)||/^H[1-5]$/.test(a);},hl:function(a){return /^[IJK][2-5]$/.test(a)||a==='L2';}},[
-    {t:'<b>13.</b> Строка 2: I2 — женщины, J2 — число мужчин (COUNTIF), K2 — всего (COUNTA или I2+J2).',ok:function(a){return a.val('I2')===7&&a.val('J2')===5&&a.val('K2')===12&&/^=/.test(a.raw('I2'))&&/^=/.test(a.raw('J2'))&&/^=/.test(a.raw('K2'));}},
-    {t:'<b>14.</b> Строка 3: среднее число часов в день у женщин, мужчин и всех студентов (AVERAGEIF / AVERAGE).',ok:function(a){return near(a.val('I3'),31/7)&&near(a.val('J3'),21/5)&&near(a.val('K3'),52/12)&&/^=/.test(a.raw('I3'));}},
+    {t:'<b>13.</b> Строка 2: I2 — число женщин, J2 — мужчин (COUNTIF), K2 — всего (COUNTA или I2+J2).',ok:function(a){return a.val('I2')===7&&a.val('J2')===5&&a.val('K2')===12&&/^=/.test(a.raw('I2'))&&/^=/.test(a.raw('J2'))&&/^=/.test(a.raw('K2'));}},
+    {t:'<b>14.</b> Строка 3: средние часы в день у женщин, мужчин и всех студентов (AVERAGEIF / AVERAGE).',ok:function(a){return near(a.val('I3'),31/7)&&near(a.val('J3'),21/5)&&near(a.val('K3'),52/12)&&/^=/.test(a.raw('I3'));}},
     {t:'<b>15.</b> Строка 4: средняя удовлетворённость женщин, мужчин и всех студентов.',ok:function(a){return near(a.val('I4'),23/7)&&near(a.val('J4'),18/5)&&near(a.val('K4'),41/12)&&/^=/.test(a.raw('I4'));}},
-    {t:'<b>16.</b> 5-qator: ulushi foizda — I5 ga <code>=I2/$K$2*100</code>, keyin J5 va K5 (K5 = 100 chiqishi kerak). Mutlaq havola shart!',ok:function(a){return near(a.val('I5'),700/12)&&near(a.val('J5'),500/12)&&near(a.val('K5'),100)&&/\$K\$2/i.test(a.raw('I5'))&&/\$K\$2/i.test(a.raw('J5'));}},
-    {t:'<b>17.</b> L2 — nazorat: ayollar + erkaklar = anketalar soni (COUNTA(A2:A13)) bo‘lsa «OK», aks holda «XATO».',ok:function(a){return String(a.val('L2')).toUpperCase()==='OK'&&uses(a,'L2',/IF|ЕСЛИ/i)&&/I2/i.test(a.raw('L2'));}}
-  ],'7.4: xulosa jadvali va nazorat (3-varaq)');
+    {t:'<b>16.</b> Строка 5: доля в процентах: в I5 <code>=I2/$K$2*100</code>, затем J5 и K5 (в K5 должно получиться 100). Абсолютная ссылка обязательна!',ok:function(a){return near(a.val('I5'),700/12)&&near(a.val('J5'),500/12)&&near(a.val('K5'),100)&&/\$K\$2/i.test(a.raw('I5'))&&/\$K\$2/i.test(a.raw('J5'));}},
+    {t:'<b>17.</b> L2 — контроль: «OK», если женщины + мужчины = числу анкет (COUNTA(A2:A13)), иначе «XATO».',ok:function(a){return String(a.val('L2')).toUpperCase()==='OK'&&uses(a,'L2',/IF|ЕСЛИ/i)&&/I2/i.test(a.raw('L2'));}}
+  ],'7.4: сводная таблица и контроль (лист 3)');
   /* Boss */
-  var BR=[['Ayol',19,'Shahar',4,4],['Erkak',20,'Qishloq',3,7],['Ayol',190,'Shahar',5,3],['Erkak',18,'Shahar',null,4],['Ayol',21,'Qishloq',6,2],['Erkak',22,'Shahar',2,0],['Ayol',18,'Qishloq',5,5],['Erkak',19,'Shahar',3,4],['Ayol',20,'Qishloq',7,3],['Erkak',23,'Shahar',4,5]];
+  var BR=[['Женский',19,'Город',4,4],['Erkak',20,'Qishloq',3,7],['Женский',190,'Город',5,3],['Erkak',18,'Город',null,4],['Женский',21,'Qishloq',6,2],['Erkak',22,'Город',2,0],['Женский',18,'Qishloq',5,5],['Erkak',19,'Город',3,4],['Женский',20,'Qishloq',7,3],['Erkak',23,'Город',4,5]];
   var bad=BR.map(function(r){return r[1]<14||r[1]>100||r[4]<1||r[4]>5;});
-  mk('a07-boss',{cols:8,rows:15,fillTo:11,start:'G2',data:base({G1:'Tekshiruv',A13:'Natijalar →'},BR),
+  mk('a07-boss',{cols:8,rows:15,fillTo:11,start:'G2',data:base({G1:'Проверка',A13:'Результаты →'},BR),
     locked:function(a){var m=/^([A-Z]+)(\d+)$/.exec(a);return (+m[2]<=11&&'ABCDEF'.indexOf(m[1])>=0)||(+m[2]===1);},
     hl:function(a){return /^G([2-9]|1[01])$/.test(a)||['G13','E13','E14'].indexOf(a)>=0;}},[
-    {t:'<b>B1.</b> Столбец G: если возраст меньше 14 или больше 100, <i>или</i> удовлетворённость меньше 1 или больше 5 — «XATO» [ошибка], иначе «OK» (IF + OR), до G11.',ok:function(a){var ok=col(a,'G',2,11,function(v,i){return String(v).toUpperCase()===(bad[i]?'XATO':'OK');});return ok&&uses(a,'G2',/OR|ИЛИ/i);}},
+    {t:'<b>B1.</b> Столбец G: «XATO», если возраст меньше 14 или больше 100, <i>или</i> удовлетворённость меньше 1 или больше 5, иначе «OK» (IF + OR), до G11.',ok:function(a){var ok=col(a,'G',2,11,function(v,i){return String(v).toUpperCase()===(bad[i]?'XATO':'OK');});return ok&&uses(a,'G2',/OR|ИЛИ/i);}},
     {t:'<b>B2.</b> G13 — сколько анкет с ошибкой (COUNTIF).',ok:function(a){return a.val('G13')===3&&uses(a,'G13',/COUNTIF|СЧ[ЁЕ]ТЕСЛИ/i);}},
-    {t:'<b>B3.</b> E13 — среднее число часов в день только по анкетам «OK» (AVERAGEIF по столбцу G).',ok:function(a){return near(a.val('E13'),29/6)&&uses(a,'E13',/AVERAGEIF|СРЗНАЧЕСЛИ/i);}},
-    {t:'<b>B4.</b> E14 — число анкет, где часы не введены (COUNTBLANK).',ok:function(a){return a.val('E14')===1&&uses(a,'E14',/COUNTBLANK|СЧИТАТЬПУСТОТЫ/i);}}
-  ],'Boss: охотник за «грязными» данными');
+    {t:'<b>B3.</b> E13 — средние часы в день только по анкетам «OK» (AVERAGEIF по столбцу G).',ok:function(a){return near(a.val('E13'),29/6)&&uses(a,'E13',/AVERAGEIF|СРЗНАЧЕСЛИ/i);}},
+    {t:'<b>B4.</b> E14 — число анкет без указанных часов (COUNTBLANK).',ok:function(a){return a.val('E14')===1&&uses(a,'E14',/COUNTBLANK|СЧИТАТЬПУСТОТЫ/i);}}
+  ],'Босс: охотник за грязными данными');
 })();
 </script>
 <section class="final" id="natija">
@@ -1399,7 +1399,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1411,7 +1411,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Запомните горячие клавиши');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' или ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1522,7 +1522,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

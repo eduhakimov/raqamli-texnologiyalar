@@ -660,14 +660,14 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Data visualization","d":"The process of expressing data through graphic forms to make patterns, differences and trends in it visible."},
-   {"t":"Infografika","d":"Visual material that combines numbers, charts, icons and short text into one story. For a wide audience."},
-   {"t":"Dashboard","d":"An interactive panel that gathers several key indicators and charts on one screen, often updating automatically."},
-   {"t":"Data-ink ratio","d":"E. Tufte's concept: what share of the \"ink\" in a picture actually shows data. The higher it is, the cleaner the picture."},
-   {"t":"Chartjunk","d":"Decorations that add nothing to the data: 3D effects, shadows, background images, extra lines."},
-   {"t":"Lie factor","d":"The ratio of the size of the change shown in the graphic to the actual change in the data. In an honest graphic it is ≈ 1."},
-   {"t":"Pre-attentive attributes","d":"Features the eye picks up in an instant without conscious attention: color, size, position, thickness."},
-   {"t":"Categorical / sequential palette","d":"Kategorial — turli toifalar uchun farqli ranglar; ketma-ket — bitta rangning ochdan to‘qqa o‘tishi (kam → ko‘p)."},
+   {"t":"Data visualization","d":"The process of representing data in graphic forms so that patterns, differences and trends become visible."},
+   {"t":"Infographic","d":"Visual material that combines numbers, charts, icons and short text into one story. Intended for a broad audience."},
+   {"t":"Dashboard","d":"An interactive panel gathering several key indicators and charts on one screen, often updated automatically."},
+   {"t":"Data-ink ratio","d":"E. Tufte’s concept: how much of the “ink” in a graphic actually shows data. The higher it is, the cleaner."},
+   {"t":"Chartjunk (visual noise)","d":"Decoration that adds nothing to the data: 3D effects, shadows, background pictures, extra lines."},
+   {"t":"Lie factor","d":"The ratio of the size of the change shown in a graphic to the actual change in the data. In an honest graphic it is ≈ 1."},
+   {"t":"Pre-attentive attributes","d":"Features the eye picks up in an instant, without conscious attention: colour, size, position, thickness."},
+   {"t":"Categorical / sequential palette","d":"Categorical: distinct colours for different categories; sequential: one colour going from light to dark (low → high)."},
    {"t":"Digital presentation","d":"Delivering results to an audience with slides (PowerPoint, Google Slides, Canva) together with spoken words."},
    {"t":"Data storytelling","d":"Arranging numbers and visuals into a logical plot: context → main finding → meaning → call to action."}
   ]
@@ -727,15 +727,15 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m11-ans'); if(!w) return;
     var X=[10,8,13,9,11,14,6,4,12,7,5];
-    var S=[{x:X,y:[8.04,6.95,7.58,8.81,8.33,9.96,7.24,4.26,10.84,4.82,5.68],t:'I mahalla',d:'A simple linear relationship + random scatter. The statistics describe the picture correctly.'},
-           {x:X,y:[9.14,8.14,8.74,8.77,9.26,8.10,6.13,3.10,9.13,7.26,4.74],t:'II mahalla',d:'The relationship is curved (a parabola): after a certain point y decreases. A straight line does not fit here.'},
-           {x:X,y:[7.46,6.77,12.74,7.11,7.81,8.84,6.08,5.39,8.15,6.42,5.73],t:'III mahalla',d:'An almost perfect line, but one sharp outlier has "pulled" all the indicators.'},
-           {x:[8,8,8,8,8,8,8,19,8,8,8],y:[6.58,5.76,7.71,8.84,8.47,7.04,5.25,12.50,5.56,7.91,6.89],t:'IV mahalla',d:'x deyarli o‘zgarmaydi; «bog‘liqlik»ni faqat bitta nuqta yaratmoqda. Bu yerda korrelyatsiya haqida gapirish ma’nosiz.'}];
+    var S=[{x:X,y:[8.04,6.95,7.58,8.81,8.33,9.96,7.24,4.26,10.84,4.82,5.68],t:'I mahalla',d:'A simple linear relationship plus random scatter. The statistics describe the picture correctly.'},
+           {x:X,y:[9.14,8.14,8.74,8.77,9.26,8.10,6.13,3.10,9.13,7.26,4.74],t:'II mahalla',d:'A curved relationship (parabola): beyond a certain point y decreases. A straight line does not fit here.'},
+           {x:X,y:[7.46,6.77,12.74,7.11,7.81,8.84,6.08,5.39,8.15,6.42,5.73],t:'III mahalla',d:'An almost perfect line, but one sharp outlier has “pulled” all the indicators.'},
+           {x:[8,8,8,8,8,8,8,19,8,8,8],y:[6.58,5.76,7.71,8.84,8.47,7.04,5.25,12.50,5.56,7.91,6.89],t:'IV mahalla',d:'x hardly varies; a single point creates the “relationship”. Talking about correlation here is meaningless.'}];
     function st(a){ var n=a.length,m=0; a.forEach(function(v){m+=v;}); m/=n; var s=0; a.forEach(function(v){s+=(v-m)*(v-m);}); return {m:m,v:s/(n-1)}; }
     function cor(x,y){ var a=st(x),b=st(y),s=0; for(var i=0;i<x.length;i++) s+=(x[i]-a.m)*(y[i]-b.m); return s/(x.length-1)/Math.sqrt(a.v*b.v); }
     function f(v,d){ return v.toFixed(d).replace('.',','); }
-    var h='<div class="table-wrap"><table><thead><tr><th>Ko‘rsatkich</th>'+S.map(function(s){return '<th>'+s.t+'</th>';}).join('')+'</tr></thead><tbody>';
-    var rows=[['x o‘rtachasi',function(s){return f(st(s.x).m,2);}],['y o‘rtachasi',function(s){return f(st(s.y).m,2);}],['x dispersiyasi',function(s){return f(st(s.x).v,2);}],['y dispersiyasi',function(s){return f(st(s.y).v,2);}],['Korrelyatsiya (r)',function(s){return f(cor(s.x,s.y),3);}]];
+    var h='<div class="table-wrap"><table><thead><tr><th>Measure</th>'+S.map(function(s){return '<th>'+s.t+'</th>';}).join('')+'</tr></thead><tbody>';
+    var rows=[['Mean of x',function(s){return f(st(s.x).m,2);}],['Mean of y',function(s){return f(st(s.y).m,2);}],['x dispersiyasi',function(s){return f(st(s.x).v,2);}],['y dispersiyasi',function(s){return f(st(s.y).v,2);}],['Correlation (r)',function(s){return f(cor(s.x,s.y),3);}]];
     rows.forEach(function(r){ h+='<tr><td>'+r[0]+'</td>'+S.map(function(s){return '<td>'+r[1](s)+'</td>';}).join('')+'</tr>'; });
     w.querySelector('.m11-t').innerHTML=h+'</tbody></table></div>';
     var showLine=false;
@@ -750,7 +750,7 @@ code{color:var(--accent)}
     }
     function render(on){ var g=w.querySelector('.m11-g'); g.innerHTML=S.map(function(s){return '<div class="m11-p'+(on?' on':'')+'" title="'+s.d+'">'+plot(s)+'</div>';}).join(''); }
     render(false);
-    w.querySelector('.m11-show').onclick=function(){ render(true); w.querySelector('.m11-o').innerHTML='<b>Four completely different pictures!</b><br>'+S.map(function(s){return '• <b>'+s.t+':</b> '+s.d;}).join('<br>')+'<br>Conclusion: the mean and the correlation do not show the shape of the data. Always start the analysis <b>with a chart</b>.'; };
+    w.querySelector('.m11-show').onclick=function(){ render(true); w.querySelector('.m11-o').innerHTML='<b>Four completely different pictures!</b><br>'+S.map(function(s){return '• <b>'+s.t+':</b> '+s.d;}).join('<br>')+'<br>Conclusion: the mean and correlation do not show the shape of data. Always start the analysis with a <b>chart</b>.'; };
     w.querySelector('.m11-line').onclick=function(){ showLine=!showLine; render(true); };
   })();
   </script>
@@ -758,9 +758,9 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">Sociological meaning</span><p>If the “average monthly income” comes out the same in two districts, it does not mean their living standards are the same. In one, most people earn about the average, while in the other a few rich families may have “pulled” the average up (as in mahalla III). Don’t draw conclusions without seeing the distribution in a histogram.</p></div>
 
   <div class="w-tf" data-title="Quick check: Topic 11.1"><script type="application/json">
-  [{"s":"Visualization for exploration is made mainly for the researcher themselves, and visualization for explanation is made for the audience.","a":true,"e":"The first is fast and plentiful; the second is few and careful."},
-   {"s":"If two sets have the same mean and correlation, their charts will look the same too.","a":false,"e":"Anscombe's quartet shows the opposite."},
-   {"s":"Visualization also helps to find entry errors in the data.","a":true,"e":"For example, a strange bar in a histogram or a distant point in a scatter chart."}]
+  [{"s":"Exploratory visualization is made mainly for the researcher; explanatory visualization is made for the audience.","a":true,"e":"The first is quick and plentiful; the second is few and carefully made."},
+   {"s":"If two datasets have the same mean and correlation, their charts also look the same.","a":false,"e":"Anscombe’s quartet shows the opposite."},
+   {"s":"Visualization also helps to find data entry errors.","a":true,"e":"For example, a strange column in a histogram or a distant point in a scatter plot."}]
   </script></div>
 </section>
 
@@ -827,10 +827,10 @@ code{color:var(--accent)}
       w.querySelector('.m11-bv').textContent=b;
       var W=520,H=300,X0=60,Y0=40,Y1=H-40,top=50;
       function Y(v){ return Y1-(Y1-Y0)*(v-b)/(top-b); }
-      var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:560px;height:auto;color:var(--text)" role="img" aria-label="Ikki universitet qoniqish diagrammasi"><g font-family="Nunito, sans-serif" font-size="13" fill="currentColor">';
-      s+='<text x="'+(W/2)+'" y="22" text-anchor="middle" font-weight="800">Yotoqxona sharoitidan qoniqqan talabalar, %</text>';
+      var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:560px;height:auto;color:var(--text)" role="img" aria-label="Chart of satisfaction at two universities"><g font-family="Nunito, sans-serif" font-size="13" fill="currentColor">';
+      s+='<text x="'+(W/2)+'" y="22" text-anchor="middle" font-weight="800">Students satisfied with dormitory conditions, %</text>';
       if(!hx){ for(var q=0;q<=5;q++){ var t=b+(top-b)*q/5; s+='<line x1="'+X0+'" x2="'+(W-20)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="currentColor" stroke-opacity=".12"/><text x="'+(X0-8)+'" y="'+(Y(t)+4)+'" text-anchor="end" fill-opacity=".7">'+Math.round(t)+'</text>'; } }
-      [[A,'A universitet',150],[B,'B universitet',320]].forEach(function(p,i){
+      [[A,'University A',150],[B,'University B',320]].forEach(function(p,i){
         var x=p[2],y=Y(p[0]),bw=90,c=cl?(i===1?'#FF5A4F':'#C9CED8'):'#7CB9E8';
         if(d3){ s+='<polygon points="'+(x+bw)+','+y+' '+(x+bw+18)+','+(y-14)+' '+(x+bw+18)+','+(Y1-14)+' '+(x+bw)+','+Y1+'" fill="'+c+'" fill-opacity=".55"/><polygon points="'+x+','+y+' '+(x+18)+','+(y-14)+' '+(x+bw+18)+','+(y-14)+' '+(x+bw)+','+y+'" fill="'+c+'" fill-opacity=".8"/>'; }
         s+='<rect x="'+x+'" y="'+y.toFixed(1)+'" width="'+bw+'" height="'+(Y1-y).toFixed(1)+'" fill="'+c+'"/>';
@@ -843,13 +843,13 @@ code{color:var(--accent)}
       if(d3) lf*=1.15; if(cl) lf*=1.2;
       w.querySelector('.m11-lf').textContent=lf.toFixed(1).replace('.',',');
       var pct=Math.min(100,(lf-1)/9*100); var bar=w.querySelector('.m11-meter i'); bar.style.width=Math.max(4,pct)+'%'; bar.style.background=lf<1.3?'var(--ok)':lf<3?'var(--warn)':'var(--bad)';
-      var o='Visible difference: bar B is taller than A by '+Math.round(visEff*100)+' %. Difference in the data: '+Math.round(dataEff*100)+' %. ';
-      if(lf<1.3) o+='✅ Honest picture: the difference the eye sees matches the real difference.';
-      else if(lf<3) o+='⚠️ Exaggeration has begun: the viewer perceives the difference as larger than it really is.';
-      else o+='❌ Manipulation! A 3 percentage point difference looks like a "huge lead". You meet exactly such charts in news and advertising.';
+      var o='Visible difference: column B is '+Math.round(visEff*100)+' % taller than A. Difference in the data: '+Math.round(dataEff*100)+' %. ';
+      if(lf<1.3) o+='✅ Honest picture: the difference the eye sees matches the real one.';
+      else if(lf<3) o+='⚠️ Exaggeration has begun: the viewer perceives the difference as bigger than it is.';
+      else o+='❌ Manipulation! A 3-point difference looks like “overwhelming superiority”. You meet exactly such charts in news and advertising.';
       if(hx) o+=' Because the scale is hidden, the viewer does not even notice the truncated axis.';
-      if(d3) o+=' The 3D effect makes bar heights harder to read and creates an illusion of volume.';
-      if(cl) o+=' Assigning the "winner" in advance through color is emotional pressure.';
+      if(d3) o+=' The 3D effect makes column heights harder to read and creates an illusion of volume.';
+      if(cl) o+=' Picking a “winner” in advance with colour is emotional pressure.';
       w.querySelector('.m11-o').textContent=o;
     }
     w.querySelectorAll('input').forEach(function(x){x.addEventListener('input',draw);x.addEventListener('change',draw);});
@@ -887,7 +887,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m11-toza'); if(!w) return;
-    var E=[['bg','Gradient fon',12],['sh','Soya va 3D',14],['grid','Thick gridlines',10],['leg','Ortiqcha legenda',8],['rain','Kamalak ranglar',9],['dec','4 xonali kasrlar',6],['ico','Bezak ikonkalari',9]];
+    var E=[['bg','Gradient fon',12],['sh','Shadows and 3D',14],['grid','Thick gridlines',10],['leg','Unnecessary legend',8],['rain','Rainbow colours',9],['dec','Figures with 4 decimals',6],['ico','Decorative icons',9]];
     var on={}; E.forEach(function(e){on[e[0]]=true;});
     var L=['Telegram','Instagram','YouTube','TV'],V=[43,21,17,14],R=['#E53935','#FB8C00','#FDD835','#43A047'];
     var tg=w.querySelector('.m11-tg');
@@ -896,7 +896,7 @@ code{color:var(--accent)}
       var W=560,H=280,X0=50,Y1=H-40,Y0=40;
       var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:600px;height:auto;color:var(--text)"><defs><linearGradient id="m11gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C084FC"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs><g font-family="Nunito, sans-serif" font-size="13" fill="currentColor">';
       if(on.bg) s+='<rect width="'+W+'" height="'+H+'" rx="14" fill="url(#m11gr)" fill-opacity=".45"/>';
-      s+='<text x="'+(W/2)+'" y="24" text-anchor="middle" font-weight="800">Talabalarning 43 % i yangilikni Telegram’dan oladi</text>';
+      s+='<text x="'+(W/2)+'" y="24" text-anchor="middle" font-weight="800">43 % of students get their news from Telegram</text>';
       if(on.grid){ for(var g=0;g<=50;g+=5){ var gy=Y1-(Y1-Y0)*g/50; s+='<line x1="'+X0+'" x2="'+(W-130)+'" y1="'+gy+'" y2="'+gy+'" stroke="currentColor" stroke-width="2" stroke-opacity=".45"/>'; } }
       L.forEach(function(l,i){
         var x=X0+20+i*95,h=(Y1-Y0)*V[i]/50,y=Y1-h,c=on.rain?R[i]:(i===0?'#2563EB':'#9DB4D6');
@@ -911,14 +911,14 @@ code{color:var(--accent)}
       w.querySelector('.m11-sv').innerHTML=s+'</g></svg>';
       var junk=0; E.forEach(function(e){ if(on[e[0]]) junk+=e[2]; });
       var r=Math.round(92-junk*0.7);
-      w.querySelector('.m11-r').textContent='Ma’lumot-siyoh nisbati ≈ '+r+' %'+(r>=80?' ✅ Toza! Endi diagramma bitta xulosani aniq aytmoqda; urg‘u rangi Telegram’ga diqqatni tortadi.':' — clean more (goal ≥ 80 %).');
+      w.querySelector('.m11-r').textContent='Data-ink ratio ≈ '+r+' %'+(r>=80?' ✅ Clean! The chart now states one conclusion clearly; the accent colour draws attention to Telegram.':' — clean it further (target ≥ 80 %).');
     }
     draw();
   })();
   </script>
 
   <div class="w-match" data-title="A trick and how it is exposed"><script type="application/json">
-  [["In a bar chart the axis starts at 38","The axis must start at 0"],["Only 2021–2023 are shown, 2019–2020 are hidden","Ask for the full period"],["Crimes in two districts are compared in absolute numbers","Calculate per 100,000 people"],["\"90 % of customers are satisfied\" (n not shown)","Find out the sample size and method"],["A pie chart that is 3D and tilted","A flat 2D chart or a bar chart"]]
+  [["The axis of a column chart starts at 38","The axis should start at 0"],["Only 2021–2023 are shown; 2019–2020 are hidden","Ask for the full period"],["Crimes in two districts are compared in absolute numbers","Calculate per 100,000 residents"],["“90 % of customers are satisfied” (n not given)","Find out the sample size and method"],["The pie chart is 3D and tilted","A flat 2D chart or a column chart"]]
   </script></div>
 </section>
 
@@ -938,7 +938,7 @@ code{color:var(--accent)}
 
   <h3>Structure of a research presentation</h3>
   <div class="w-order" data-title="Put the slides in order" data-desc="Arrange the slides of a 7-minute presentation on “Students’ use of social media” in a logical order."><script type="application/json">
-  ["Title: topic, author, group, date","Problem: why this question matters (one striking fact)","Metod: kim, qancha, qanday so‘raldi (n = 120, Google Forms, 2026-yil mart)","Result 1: 61 % of students are online for more than 4 hours a day","Result 2: this figure is higher in the first year","Summary and recommendation: 2–3 short points","Slide for questions and contact"]
+  ["Title: topic, author, group, date","Problem: why this question matters (1 striking fact)","Method: who, how many, how they were asked (n = 120, Google Forms, March 2026)","Result 1: 61 % of students are online for more than 4 hours a day","Result 2: the figure is higher in the first year","Conclusion and recommendation: 2–3 short points","Slide for questions and contacts"]
   </script></div>
 
   <h3>Rules of a good slide</h3>
@@ -985,21 +985,21 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m11-slayd'); if(!w) return;
     var F=[['title','Turn the title into a conclusion','The title is no longer the name of the topic but the main finding: the listener knows the conclusion in 3 seconds.'],
-           ['text','Shorten the wall of text','10 qatorli matn o‘rniga og‘zaki aytasiz; slaydda faqat 1 ta asosiy raqam qoldi.'],
-           ['chart','Replace the 3D pie with a bar chart','Kurslarni solishtirish uchun ustunlar aniqroq; 3D buzilish yo‘qoldi.'],
-           ['font','Increase the font and contrast','Even those in the back row can read it: at least 24 pt, dark text on a light background.'],
-           ['src','Add the source and n','Endi auditoriya natija qayerdan kelganini biladi: muallif so‘rovnomasi, n = 120.'],
-           ['anim','Remove excess animation and decoration','No distracting "fly-ins" and stars: the focus is on the data.']];
+           ['text','Cut down the wall of text','Instead of 10 lines of text you say it aloud; only 1 key figure stays on the slide.'],
+           ['chart','Replace the 3D pie with a column chart','Columns are clearer for comparing year groups; the 3D distortion is gone.'],
+           ['font','Larger font and more contrast','People in the back rows can read it too: at least 24 pt, dark text on a light background.'],
+           ['src','Add the source and n','Now the audience knows where the result comes from: the author’s survey, n = 120.'],
+           ['anim','Remove needless animation and decoration','No distracting “fly-ins” or little stars: attention stays on the data.']];
     var fx={};
     var box=w.querySelector('.m11-fx');
-    F.forEach(function(f){ var b=document.createElement('button'); b.type='button'; b.textContent='🩹 '+f[1]; b.onclick=function(){ fx[f[0]]=!fx[f[0]]; b.classList.toggle('done',!!fx[f[0]]); w.querySelector('.m11-msg').textContent=fx[f[0]]?'✓ '+f[2]:'The fix was undone.'; draw(); }; box.appendChild(b); });
+    F.forEach(function(f){ var b=document.createElement('button'); b.type='button'; b.textContent='🩹 '+f[1]; b.onclick=function(){ fx[f[0]]=!fx[f[0]]; b.classList.toggle('done',!!fx[f[0]]); w.querySelector('.m11-msg').textContent=fx[f[0]]?'✓ '+f[2]:'The fix has been undone.'; draw(); }; box.appendChild(b); });
     function bars(){
-      var V=[[ '1-kurs',72],['2-kurs',63],['3-kurs',55],['4-kurs',49]],s='<svg viewBox="0 0 300 170" style="width:100%;max-width:330px;height:auto"><g font-family="Nunito, sans-serif" font-size="12" fill="#1A2233">';
+      var V=[[ '1st year',72],['2nd year',63],['3rd year',55],['4th year',49]],s='<svg viewBox="0 0 300 170" style="width:100%;max-width:330px;height:auto"><g font-family="Nunito, sans-serif" font-size="12" fill="#1A2233">';
       V.forEach(function(v,i){ var h=v[1]*1.7,x=20+i*70; s+='<rect x="'+x+'" y="'+(150-h)+'" width="46" height="'+h+'" rx="4" fill="'+(i===0?'#2563EB':'#9DB4D6')+'"/><text x="'+(x+23)+'" y="'+(145-h)+'" text-anchor="middle" font-weight="800">'+v[1]+'%</text><text x="'+(x+23)+'" y="165" text-anchor="middle">'+v[0]+'</text>'; });
       return s+'</g></svg>';
     }
     function pie3d(){
-      return '<svg viewBox="0 0 240 160" style="width:100%;max-width:260px;height:auto"><ellipse cx="120" cy="92" rx="100" ry="40" fill="#8E24AA"/><ellipse cx="120" cy="80" rx="100" ry="40" fill="#E53935"/><path d="M120 80 L220 80 A100 40 0 0 1 90 118 Z" fill="#43A047"/><path d="M120 80 L90 118 A100 40 0 0 1 22 72 Z" fill="#FDD835"/><path d="M120 80 L22 72 A100 40 0 0 1 120 40 Z" fill="#1E88E5"/><text x="150" y="70" font-size="9" fill="#fff">1-kurs</text><text x="60" y="96" font-size="9">3-kurs</text></svg>';
+      return '<svg viewBox="0 0 240 160" style="width:100%;max-width:260px;height:auto"><ellipse cx="120" cy="92" rx="100" ry="40" fill="#8E24AA"/><ellipse cx="120" cy="80" rx="100" ry="40" fill="#E53935"/><path d="M120 80 L220 80 A100 40 0 0 1 90 118 Z" fill="#43A047"/><path d="M120 80 L90 118 A100 40 0 0 1 22 72 Z" fill="#FDD835"/><path d="M120 80 L22 72 A100 40 0 0 1 120 40 Z" fill="#1E88E5"/><text x="150" y="70" font-size="9" fill="#fff">1st year</text><text x="60" y="96" font-size="9">3rd year</text></svg>';
     }
     function draw(){
       var sl=w.querySelector('.m11-sl'),big=!!fx.font;
@@ -1007,14 +1007,14 @@ code{color:var(--accent)}
       sl.style.color=big?'#1A2233':'#F5D0FE';
       var h='';
       if(!fx.anim) h+='<div style="position:absolute;right:14px;top:10px;font-size:22px">✨⭐💫</div>';
-      h+='<h5 style="font-size:'+(big?'1.35rem':'.9rem')+'">'+(fx.title?'First-year students spend the most time online: 72 % for more than 4 hours a day':'Natijalar')+'</h5>';
+      h+='<h5 style="font-size:'+(big?'1.35rem':'.9rem')+'">'+(fx.title?'First-year students spend the most time online: 72 % for over 4 hours a day':'Results')+'</h5>';
       h+='<div class="m11-body">';
-      h+='<div style="flex:1;font-size:'+(big?'1.05rem':'.66rem')+';line-height:1.35">'+(fx.text?'<div style="font:800 2.4rem var(--f-display);color:#2563EB">72 %</div><div>in the first year, the highest of the 4 years</div>':'We conducted a survey in which students took part, and as a result we found that most students spend quite a lot of time on social networks, especially first-year students, in the second year this is somewhat less, in the third year even less, and in the fourth year the least, which shows that as the year of study increases, students become busier and distribute their time differently, and they also pay more attention to their studies…')+'</div>';
+      h+='<div style="flex:1;font-size:'+(big?'1.05rem':'.66rem')+';line-height:1.35">'+(fx.text?'<div style="font:800 2.4rem var(--f-display);color:#2563EB">72 %</div><div>in the first year, the highest of the 4 year groups</div>':'We carried out a survey in which students took part, and as a result we found that most students spend quite a lot of time on social media, especially first-year students, in the second year it is slightly less, in the third year less again, and in the fourth year the least, which shows that as the year of study goes up students become busier and allocate their time differently, and they also pay more attention to their studies…')+'</div>';
       h+='<div style="flex:1;'+(fx.anim?'':'transform:rotate(-6deg)')+'">'+(fx.chart?bars():pie3d())+'</div></div>';
       if(fx.src) h+='<div style="position:absolute;left:22px;bottom:10px;font-size:'+(big?'.8rem':'.6rem')+';opacity:.75">Manba: muallif so‘rovnomasi, 2026-yil mart, n = 120. 4 soatdan ortiq onlayn bo‘lganlar ulushi, %</div>';
       sl.innerHTML=h;
       var n=Object.keys(fx).filter(function(k){return fx[k];}).length;
-      w.querySelector('.m11-st').textContent='Tuzatilgan: '+n+' / 6'+(n===6?' 🎉 The slide is ready for the defense: the title is the conclusion, the chart is the evidence, the source is the trust.':'');
+      w.querySelector('.m11-st').textContent='Corrected: '+n+' / 6'+(n===6?' 🎉 The slide is ready for the defence: the title is the conclusion, the chart is the evidence, the source gives trust.':'');
     }
     draw();
   })();
@@ -1058,27 +1058,27 @@ code{color:var(--accent)}
     <div><span class="e">📱</span><b>Telegram channel</b>A survey result posted as one clean infographic is read more than a text post.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"In a bar chart the vertical axis must start at 0.","a":true,"e":"So that the bar length is proportional to the value."},
-   {"s":"A 3D effect makes a chart more professional and more precise.","a":false,"e":"3D distorts sizes and makes reading harder: this is visual noise."},
-   {"s":"It is recommended to write a slide title as a conclusion sentence.","a":true,"e":"Tinglovchi asosiy fikrni darhol oladi; diagramma uni isbotlaydi."},
-   {"s":"If the lie factor is 5, the chart exaggerates the real difference 5 times.","a":true,"e":"The change shown is 5 times larger than the real one."},
-   {"s":"The red-green color pair is equally distinguishable for all viewers.","a":false,"e":"People with color vision difficulties struggle exactly with this pair."}]
+  [{"s":"In a column chart the vertical axis should start at 0.","a":true,"e":"So that column length is proportional to the value."},
+   {"s":"A 3D effect makes a chart more professional and precise.","a":false,"e":"3D distorts sizes and makes reading harder: it is visual noise."},
+   {"s":"It is recommended to write a slide title as a sentence stating the conclusion.","a":true,"e":"The listener gets the main idea at once; the chart proves it."},
+   {"s":"With a lie factor of 5, a chart exaggerates the real difference fivefold.","a":true,"e":"The change shown is 5 times bigger than the real one."},
+   {"s":"A red–green colour pair is equally easy to tell apart for every viewer.","a":false,"e":"People with colour vision difficulties struggle with exactly this pair."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 11"><script type="application/json">
-  [{"q":"What is the main purpose of data visualization?","o":["To make the structure, differences and trends in the data visible and understandable","To decorate a report nicely","Raqamlarni yashirish","To increase the number of tables"],"a":0,"e":"Visualization is a tool for understanding and communicating."},
-   {"q":"Who is exploratory visualization made for?","o":["For the researcher themselves","Only for the management","For the general public","Only for a journal's editorial board"],"a":0,"e":"The researcher draws to study the data and find errors."},
-   {"q":"What does Anscombe's quartet prove?","o":["Identical statistics can hide completely different shapes of data","The mean is always reliable","A pie chart is the best","Correlation means causation"],"a":0,"e":"That is why analysis starts with a chart."},
-   {"q":"An indicator changed from 41 to 44, but in the chart the bar is 4 times taller. What trick is this?","o":["A truncated axis (not starting at 0)","A cherry-picked period","Two different axes","Manba yashirilgan"],"a":0,"e":"The axis starts at 40: a small difference is exaggerated."},
-   {"q":"What is the lie factor approximately equal to in an honest chart?","o":["1","0","10","100"],"a":0,"e":"If the change shown equals the real one, the ratio is 1."},
-   {"q":"Which of these is not \"chartjunk\"?","o":["Qiymat yorliqlari","3D soya","A gradient background image","Bezak ikonkalari"],"a":0,"e":"Value labels give information."},
-   {"q":"Which is the best option for a slide title?","o":["\"37 % of rural youth get their news from television\"","«3-slayd»","«Natijalar»","«Diagramma»"],"a":0,"e":"Sarlavha — xulosa-gap."},
-   {"q":"In a group project, which tool is convenient for several students to edit one presentation at the same time?","o":["Google Slides","Qog‘oz plakat","Bloknot (Notepad)","Kalkulyator"],"a":0,"e":"Cloud-based, team editing via a link."},
-   {"q":"In the \"10–20–30\" rule, what does 30 mean?","o":["Font at least 30 points","30 ta slayd","30 daqiqa","30 ta rang"],"a":0,"e":"10 slides, 20 minutes, font ≥ 30 pt."},
-   {"q":"Which recommendation is right for viewers with color vision difficulties?","o":["Use a label or pattern along with color","Use only red and green","Increase the number of colors","Remove the legend"],"a":0,"e":"Meaning must not depend on color alone."}]
+  [{"q":"What is the main aim of data visualization?","o":["To make the structure, differences and trends in data visible and understandable","To decorate a report nicely","To hide the figures","To increase the number of tables"],"a":0,"e":"Visualization is a tool for understanding and communicating."},
+   {"q":"Who is exploratory visualization made for?","o":["For the researcher themselves","Only for management","For the general public","Only for a journal’s editors"],"a":0,"e":"The researcher draws it to explore the data and find errors."},
+   {"q":"What does Anscombe’s quartet prove?","o":["The same statistics can hide completely different data shapes","The mean is always reliable","A pie chart is the best","Correlation means causation"],"a":0,"e":"That is why analysis starts with a chart."},
+   {"q":"An indicator changed from 41 to 44, yet on the chart the column is 4 times taller. What trick is this?","o":["A truncated axis (not starting at 0)","A cherry-picked period","Two different axes","A hidden source"],"a":0,"e":"The axis starts at 40: a small difference is exaggerated."},
+   {"q":"Roughly what is the lie factor of an honest chart?","o":["1","0","10","100"],"a":0,"e":"If the change shown equals the real one, the ratio is 1."},
+   {"q":"Which one is NOT “chartjunk” (visual noise)?","o":["Data labels","3D shadow","A gradient background picture","Decorative icons"],"a":0,"e":"Data labels give information."},
+   {"q":"Which is the best option for a slide title?","o":["“37 % of rural young people get their news from television”","“Slide 3”","“Results”","“Chart”"],"a":0,"e":"The title is a sentence stating the conclusion."},
+   {"q":"A convenient tool for several students to edit one presentation at the same time in a group project?","o":["Google Slides","A paper poster","Notepad","Calculator"],"a":0,"e":"Cloud-based team editing through a link."},
+   {"q":"What does 30 stand for in the “10–20–30” rule?","o":["A font of at least 30 points","30 slides","30 minutes","30 colours"],"a":0,"e":"10 slides, 20 minutes, font ≥ 30 pt."},
+   {"q":"Which recommendation is right for viewers with colour vision difficulties?","o":["Use labels or patterns together with colour","Use only red and green","Increase the number of colours","Remove the legend"],"a":0,"e":"Meaning should not depend on colour alone."}]
   </script></div>
 </section>
 
@@ -1108,7 +1108,7 @@ code{color:var(--accent)}
     <li>Turn the result into a 3-slide mini presentation (Google Slides or Canva): original chart → problems found → corrected version. The titles should be conclusion sentences.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["A chart on population or demographics from a news site.","A screenshot of a poll result from a Telegram channel.","A \"speed\" or \"profit\" chart from a mobile operator or bank advertisement.","An exchange-rate graph (check the choice of period and the axis start).","An infographic of a sports team's statistics.","A chart of education indicators (applicants, quotas).","An infographic about rising prices (inflation).","A \"viral\" infographic on social media (look for its source).","A graph on weather or ecology (air quality).","A picture of election or rating results (pay attention to the axis and colors).","An online shop's \"customer satisfaction\" indicator (check n and the method).","An interactive chart from a state statistics office (analyze it as a model honest example)."]
+  ["A chart about population or demographics on a news website.","A screenshot of poll results in a Telegram channel.","A “speed” or “benefit” chart in a mobile operator or bank advertisement.","An exchange rate chart (check the period chosen and where the axis starts).","An infographic of a sports team’s statistics.","A chart of education figures (applicants, admission quotas).","An infographic about rising prices (inflation).","A “viral” infographic on social media (look for its source).","A chart on weather or ecology (air quality).","A depiction of election or rating results (watch the axis and colours).","An online shop’s “customer satisfaction” figure (check n and the method).","An interactive chart from the state statistics agency (analyse it as a model honest example)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1329,7 +1329,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1452,7 +1452,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

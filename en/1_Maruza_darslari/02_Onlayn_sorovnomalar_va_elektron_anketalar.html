@@ -659,16 +659,16 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Online survey (CAWI)","d":"Computer-Assisted Web Interviewing — a survey mode in which the respondent fills in the questionnaire on their own over the internet."},
-   {"t":"Elektron anketa","d":"A survey instrument whose questions, answer options and rules are built in digital form (a Google Forms form, a KoboToolbox form)."},
-   {"t":"Respondent","d":"A person who answers in a survey."},
-   {"t":"Population","d":"All the people to whom the study’s conclusions apply: for example, students of higher education institutions in Andijan region."},
-   {"t":"Tanlanma (sample)","d":"The part of the population chosen for the survey. A good sample is a “small copy” of the population."},
-   {"t":"Reprezentativlik","d":"The composition of the sample (age, gender, region…) matching the population — a condition for applying the conclusions to the whole population."},
-   {"t":"Closed / open question","d":"Yopiq — tayyor variantlardan tanlanadi; ochiq — respondent o‘z so‘zi bilan yozadi."},
-   {"t":"Likert shkalasi","d":"A scale measuring the degree of agreement with a statement: “strongly disagree” (1) … “strongly agree” (5)."},
-   {"t":"Response rate","d":"The share of invited people who completed the questionnaire: 230 responses to 1000 invitations → 23%."},
-   {"t":"Self-selection bias","d":"A distortion of the result because only people interested in the topic or with strong opinions fill in the questionnaire."}
+   {"t":"Online survey (CAWI)","d":"Computer-Assisted Web Interviewing: a survey method in which respondents fill in the questionnaire themselves over the internet."},
+   {"t":"Electronic questionnaire","d":"A survey tool whose questions, answer options and rules are set up in digital form (a Google Forms form, a KoboToolbox form)."},
+   {"t":"Respondent","d":"A person who answers a survey."},
+   {"t":"Population","d":"All the people the research conclusions apply to: for example, university students of Andijan region."},
+   {"t":"Sample","d":"The part of the population selected for the survey. A good sample is a “small copy” of the population."},
+   {"t":"Representativeness","d":"The match between the sample’s make-up (age, sex, area…) and the population, a condition for applying conclusions to the whole population."},
+   {"t":"Closed / open question","d":"Closed: the answer is chosen from given options; open: respondents write in their own words."},
+   {"t":"Likert scale","d":"A scale measuring how far one agrees with a statement: “strongly disagree” (1) … “strongly agree” (5)."},
+   {"t":"Response rate","d":"The share of invited people who completed the questionnaire: 230 answers to 1000 invitations → 23%."},
+   {"t":"Self-selection bias","d":"Self-selection bias: results are skewed because only people interested in the topic or with strong opinions fill in the questionnaire."}
   ]
   </script></div>
 </section>
@@ -717,7 +717,7 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-order" data-title="Put the questionnaire blocks in order" data-desc="A questionnaire on “Students and mobile games”. Arrange the blocks in the correct order."><script type="application/json">
-  ["Hello! We are sociology students. The survey is anonymous and takes 5 minutes.","Are you currently studying at a university? (yes / no)","How many hours a week do you play mobile games?","How do you think games affect your studies?","Your age, gender, year of study","Thank you! The results will be published on the department’s Telegram channel."]
+  ["Hello! We are sociology students. The survey is anonymous and takes 5 minutes.","Are you currently studying at a university? (yes / no)","How many hours a week do you play mobile games?","How do you think games affect your studies?","Your age, sex, year of study","Thank you! The results will be published on the department’s Telegram channel."]
   </script></div>
 
   <h3>Platforms</h3>
@@ -751,7 +751,7 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-match" data-title="The question and the right type"><script type="application/json">
-  [["“How satisfied are you with the university canteen?”","Shkala (1–5)"],["“Which messengers do you use?”","Multiple answers (checkbox)"],["«Kursingiz?»","Single answer (round button)"],["“Your suggestions for improving the dormitory?”","Open question"],["“Rate Wi-Fi, the canteen and the library from 1 to 5”","Matritsa"],["“Where do you live?” (options + other)","Semi-closed"]]
+  [["“How satisfied are you with the university canteen?”","Scale (1–5)"],["“Which messengers do you use?”","Several answers (checkbox)"],["“Your year of study?”","One answer (radio button)"],["“What do you suggest to improve the dormitory?”","Open question"],["“Rate the Wi-Fi, canteen and library from 1 to 5”","Matrix"],["“Where do you live?” (options + other)","Semi-closed"]]
   </script></div>
 
   <h3>Golden rules of question writing</h3>
@@ -792,14 +792,14 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m02-doc'); if(!w) return;
-    var D=['Yo‘naltiruvchi savol','Two questions in one','Options overlap or are incomplete','Vague time/word','Qo‘shaloq inkor','Too sensitive, unprotected question'];
+    var D=['Leading question','Two questions merged into one','Options overlap or are incomplete','Vague time reference or wording','Double negative','Highly sensitive question with no safeguards'];
     var Q=[
-      {q:'“Like most students, are you dissatisfied with the class schedule?”',a:0,f:'“How satisfied are you with the class schedule?” (1 — not satisfied at all … 5 — completely satisfied)'},
-      {q:'“Are you satisfied with the university Wi-Fi and computer rooms?” (yes / no)',a:1,f:'Two separate questions: “Rate the quality of the Wi-Fi (1–5)” and “Rate the equipment of the computer rooms (1–5)”.'},
-      {q:'«Oylik xarajatingiz: 0–500 ming; 500 ming – 1 mln; 1–2 mln»',a:2,f:'«500 ming so‘mgacha; 501 ming – 1 mln; 1 mln dan ko‘p – 2 mln gacha; 2 mln dan ko‘p; javob bermaslikni afzal ko‘raman».'},
-      {q:'“Do you read books often?”',a:3,f:'“How many fiction or academic books did you finish in the last 30 days?” (0 / 1 / 2–3 / 4 or more)'},
-      {q:'“Don’t you think the library’s opening hours should not be shortened?”',a:4,f:'“What should the library’s opening hours be?” (shortened / unchanged / extended / don’t know)'},
-      {q:'Question 1 of the questionnaire: “Your name, phone number and your family’s monthly income?” (required)',a:5,f:'Do not ask for name and phone (anonymity). Ask about income later, with ranges and with a “I prefer not to answer” option, without making it required.'}
+      {q:'“Like most students, are you also unhappy with the class timetable?”',a:0,f:'“How satisfied are you with the class timetable?” (1 – not at all satisfied … 5 – completely satisfied)'},
+      {q:'“Are you satisfied with the university Wi-Fi and computer labs?” (yes / no)',a:1,f:'Two separate questions: “Rate the Wi-Fi quality (1–5)” and “Rate the equipment of the computer labs (1–5)”.'},
+      {q:'“Your monthly spending: 0–500 thousand; 500 thousand – 1 million; 1–2 million”',a:2,f:'“Up to 500 thousand soum; 501 thousand – 1 million; over 1 million – up to 2 million; over 2 million; I prefer not to answer”.'},
+      {q:'“Do you read books often?”',a:3,f:'“How many fiction or academic books have you finished in the last 30 days?” (0 / 1 / 2–3 / 4 or more)'},
+      {q:'“Don’t you think that the library’s opening hours should not fail to be left uncut?”',a:4,f:'“What should the library’s opening hours be?” (shorter / unchanged / longer / don’t know)'},
+      {q:'Question 1 of the questionnaire: “Your name, phone number and family’s monthly income?” (required)',a:5,f:'Do not ask for a name or phone number (anonymity). Ask about income nearer the end, in ranges, with a “prefer not to answer” option, and do not make it required.'}
     ];
     var i=0, sc=[], qEl=w.querySelector('.m02-q'), oEl=w.querySelector('.m02-o'), fx=w.querySelector('.m02-fx'), nx=w.querySelector('.m02-nx'), dots=w.querySelector('.m02-dots');
     Q.forEach(function(){ dots.appendChild(document.createElement('span')); });
@@ -815,7 +815,7 @@ code{color:var(--accent)}
       dots.children[i].className = sc[i]?'g':'r';
       var got=sc.reduce(function(s,v){return s+(v||0);},0);
       if(window.KG && window.KG.setScore) window.KG.setScore('m02-doc',got,Q.length,'Question doctor (first attempt)');
-      if(k===x.a && i===Q.length-1){ nx.textContent='Yakunlandi: '+got+' / '+Q.length+' birinchi urinishda ✔'; nx.disabled=true; }
+      if(k===x.a && i===Q.length-1){ nx.textContent='Finished: '+got+' / '+Q.length+' on the first attempt ✔'; nx.disabled=true; }
     }
     nx.addEventListener('click',function(){ if(i<Q.length-1){ i++; show(); } });
     show();
@@ -845,10 +845,10 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-tf" data-title="Quick check: topic 2.2"><script type="application/json">
-  [{"s":"“Do you pay attention to sports and proper nutrition?” — a good question.","a":false,"e":"Two questions are packed into one: sports and nutrition should be asked separately."},
-   {"s":"The age ranges “18–20, 21–25, 26 and older” are built correctly.","a":true,"e":"They do not overlap and (for people over 18) are complete."},
-   {"s":"The snowball method helps reach hard-to-find groups, but the sample may consist of people from the same circle.","a":true,"e":"People send it to acquaintances like themselves."},
-   {"s":"Making all questions required always improves data quality.","a":false,"e":"Excess requirements increase abandonment of the questionnaire and “random” answers."}]
+  [{"s":"“Do you pay attention to sport and healthy eating?” is a good question.","a":false,"e":"It merges two questions into one: sport and diet should be asked about separately."},
+   {"s":"The age ranges “18–20, 21–25, 26 and older” are correctly constructed.","a":true,"e":"They do not overlap and (for adults aged 18 and over) are complete."},
+   {"s":"The snowball method helps reach hard-to-find groups, but the sample may end up drawn from one and the same circle.","a":true,"e":"People forward it to acquaintances who are like themselves."},
+   {"s":"Making every question required always improves data quality.","a":false,"e":"Too many required questions increase drop-outs and “random” answers."}]
   </script></div>
 </section>
 
@@ -912,10 +912,10 @@ code{color:var(--accent)}
     var w=document.getElementById('m02-sim'); if(!w) return;
     var G=[{n:'18–29 yosh',sh:.35,tv:.15,c:'#93C5FD'},{n:'30–49 yosh',sh:.35,tv:.35,c:'#C4B5FD'},{n:'50+ yosh',sh:.30,tv:.65,c:'#FDBA74'}];
     var CH=[
-      {n:'🎲 Random (everyone is covered)',r:[1,1,1],m:'In a random sample the error comes only from “chance”: as the size grows, the result approaches the truth.'},
-      {n:'💬 Telegram kanal',r:[1,.6,.25],m:'Older people were barely covered — the television share dropped. Even if you increase the size, this shift will not disappear!'},
-      {n:'📸 Instagram reklama',r:[1,.35,.08],m:'The Instagram audience is young — the result is strongly skewed. This is coverage and self-selection error.'},
-      {n:'🎓 Talabalar chati',r:[1,.03,0],m:'Almost only young people! Such a survey gives conclusions about “students”, not about “the region’s population”.'}
+      {n:'🎲 Random (everyone is covered)',r:[1,1,1],m:'In a random sample the error comes only from chance: the larger the sample, the closer the result gets to the truth.'},
+      {n:'💬 Telegram channel',r:[1,.6,.25],m:'Older people were under-represented, so the share for television fell. Increasing the sample size will not remove this bias!'},
+      {n:'📸 Instagram ad',r:[1,.35,.08],m:'Instagram’s audience is young, so the result is strongly skewed. This is coverage and self-selection error.'},
+      {n:'🎓 Student chat',r:[1,.03,0],m:'Almost all young people! Such a survey tells us only about “students”, not about “the region’s population”.'}
     ];
     var ch=0, hist=[];
     var T=G.reduce(function(s,g){return s+g.sh*g.tv;},0);
@@ -936,11 +936,11 @@ code{color:var(--accent)}
       var e=(res.p-T)*100; w.querySelector('.m02-err').textContent=(e>0?'+':'')+e.toFixed(1);
       w.querySelector('.m02-moe').textContent='±'+(196*Math.sqrt(res.p*(1-res.p)/res.n)).toFixed(1);
       var bars=w.querySelector('.m02-bars'); bars.innerHTML='';
-      G.forEach(function(g,i){ var d=document.createElement('div'); d.className='m02-br'; var sp=res.cnt[i]/res.n; d.innerHTML='<span>'+g.n+'</span><span class="t"><i style="width:'+(g.sh*100)+'%;background:'+g.c+'"></i></span><span class="t"><i style="width:'+(sp*100)+'%;background:'+g.c+'"></i></span>'; d.title='Bosh to‘plam '+pct(g.sh)+' · tanlanma '+pct(sp); bars.appendChild(d); });
+      G.forEach(function(g,i){ var d=document.createElement('div'); d.className='m02-br'; var sp=res.cnt[i]/res.n; d.innerHTML='<span>'+g.n+'</span><span class="t"><i style="width:'+(g.sh*100)+'%;background:'+g.c+'"></i></span><span class="t"><i style="width:'+(sp*100)+'%;background:'+g.c+'"></i></span>'; d.title='Population '+pct(g.sh)+' · sample '+pct(sp); bars.appendChild(d); });
       var big=Math.abs(e)>2*196*Math.sqrt(res.p*(1-res.p)/res.n);
       var m=w.querySelector('.m02-msg'); m.style.background=big?'rgba(251,113,133,.14)':'rgba(52,211,153,.14)';
-      m.innerHTML=(big?'⚠ <b>The error is much larger than the formula’s limit — this is not chance but a systematic shift (bias).</b> ':'✅ <b>The error is within the range of random fluctuation.</b> ')+CH[ch].m;
-      hist.unshift(CH[ch].n.replace(/^\S+ /,'')+' | n='+res.n+' | natija '+pct(res.p)+' | xato '+(e>0?'+':'')+e.toFixed(1));
+      m.innerHTML=(big?'⚠ <b>The error is far beyond the formula’s margin: this is not chance but systematic bias.</b> ':'✅ <b>The error is within the range of random fluctuation.</b> ')+CH[ch].m;
+      hist.unshift(CH[ch].n.replace(/^\S+ /,'')+' | n='+res.n+' | result '+pct(res.p)+' | error '+(e>0?'+':'')+e.toFixed(1));
       w.querySelector('.m02-hist').textContent=hist.slice(0,30).join('\n');
     }
     w.querySelector('.m02-run').addEventListener('click',function(){ draw(one()); });
@@ -952,9 +952,9 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">Experiment task</span><p>1) In the “Random” channel, run the survey 10 times each with n = 100 and n = 2000 — how did the spread of results change? 2) Set n = 3000 for “Instagram ad”. Did the error decrease? Why? Compare your answer with the questions in the “Consolidation” section.</p></div>
 
   <div class="w-quiz" data-title="Quick check: Topic 2.3"><script type="application/json">
-  [{"q":"3000 people were surveyed through an Instagram ad, but the result differed from the truth by 15 points. What is the main reason?","o":["Coverage and self-selection error — the composition of the sample does not match the population","The sample is too small","There are too few questions","Respondents lied"],"a":0,"e":"Size does not fix systematic bias."},
-   {"q":"If we increase a random sample from 400 to 1600, how does the margin of error change approximately?","o":["2 barobar kamayadi","4 barobar kamayadi","o‘zgarmaydi","2 barobar oshadi"],"a":0,"e":"Xato √n ga teskari proporsional: √4 = 2."},
-   {"q":"Why is an “attention question” (“Please choose 3 here”) added?","o":["To identify inattentive responses clicked through quickly","To make the questionnaire longer","To give the respondent a grade as a test","To obtain demographic information"],"a":0,"e":"Low-quality responses are later removed from the analysis."}]
+  [{"q":"3000 people were surveyed through Instagram advertising, yet the result was 15 points off the truth. What is the main reason?","o":["Coverage and self-selection error: the sample’s make-up does not match the population","The sample is too small","There are too few questions","The respondents lied"],"a":0,"e":"Sample size does not correct systematic bias."},
+   {"q":"If we increase a random sample from 400 to 1600, roughly how does the margin of error change?","o":["Halves","It becomes 4 times smaller","It does not change","Doubles"],"a":0,"e":"The error is inversely proportional to √n: √4 = 2."},
+   {"q":"Why is an “attention check” (“Please select 3 here”) added?","o":["To spot careless answers clicked through quickly","To make the questionnaire longer","To test respondents and give them a mark","To collect demographic information"],"a":0,"e":"Poor-quality answers are later removed from the analysis."}]
   </script></div>
 </section>
 
@@ -986,11 +986,11 @@ code{color:var(--accent)}
     <div><span class="e">🏛</span><b>Government</b>Surveys rating the quality of public services — a quick way to gather citizens’ opinions.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"CATI is a mode in which the respondent fills in the questionnaire on the internet on their own.","a":false,"e":"CATI is a telephone interview. Self-completion online is CAWI."},
-   {"s":"A Telegram poll replaces a full electronic questionnaire for scientific research.","a":false,"e":"It has a single question and no demographics or sample control."},
+  [{"s":"CATI is a method in which respondents fill in the questionnaire themselves on the internet.","a":false,"e":"CATI is a telephone interview. Filling it in yourself online is CAWI."},
+   {"s":"A Telegram poll fully replaces an electronic questionnaire in scientific research.","a":false,"e":"It has just one question and no demographics or sample control."},
    {"s":"A pilot survey helps find unclear questions before the main survey.","a":true,"e":"Testing on 10–20 people is the cheapest “insurance”."},
-   {"s":"If the sample is large enough, it does not matter which channel it comes from.","a":false,"e":"Systematic bias does not depend on size — you saw this in the simulator."},
-   {"s":"In an online survey, more candid answers to sensitive questions can be obtained than in a face-to-face interview.","a":true,"e":"The absence of an interviewer reduces social desirability pressure."}]
+   {"s":"If the sample is large enough, it does not matter which channel it came from.","a":false,"e":"Systematic bias does not depend on sample size, as you saw in the simulator."},
+   {"s":"On sensitive questions, an online survey can get more candid answers than a face-to-face interview.","a":true,"e":"Without an interviewer, there is less pressure to give socially desirable answers."}]
   </script></div>
 </section>
 
@@ -998,15 +998,15 @@ code{color:var(--accent)}
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 2"><script type="application/json">
   [{"q":"What is the international abbreviation for an online survey?","o":["CAWI","CATI","CAPI","PAPI"],"a":0,"e":"Computer-Assisted Web Interviewing."},
-   {"q":"Where are demographic questions usually placed in an electronic questionnaire?","o":["Oxiriga","Eng boshiga","Inside the introduction text","At the start of every section"],"a":0,"e":"At the start they are boring and raise suspicion."},
-   {"q":"What is the main flaw of the question “Do you, too, think social networks are harmful to young people?”","o":["Yo‘naltiruvchi","Two questions in one","Qo‘shaloq inkor","Open question"],"a":0,"e":"“You, too” and “harmful” determine the answer in advance."},
-   {"q":"Which type is best for the question “Which social networks do you use?”","o":["Multiple answers (checkboxes)","Bitta javob","Chiziqli shkala","Sana"],"a":0,"e":"One person uses several networks."},
-   {"q":"Which of the age ranges is built correctly?","o":["18–20; 21–25; 26–30; 31 va undan katta","18–20; 20–25; 25–30","18–25; 22–30; 30+","18 gacha; 18–25; 24–30"],"a":0,"e":"They do not overlap and are complete."},
-   {"q":"How is the response rate calculated?","o":["Number of complete responses ÷ number of people invited","Number of questions ÷ number of responses","Javoblar soni × 100","Share of required questions"],"a":0,"e":"Masalan, 230 / 1000 = 23%."},
-   {"q":"What is the error called when only people interested in the topic fill in the questionnaire?","o":["Self-selection bias","Sample size error","Validatsiya","Skip logic"],"a":0,"e":"Self-selection bias."},
-   {"q":"What is skip logic (logical routing) for?","o":["To avoid showing the respondent questions that do not apply to them","Javoblarni o‘chirishga","To print the questionnaire","To hide the respondent’s name"],"a":0,"e":"Someone who says “I don’t work” is not asked questions about work."},
-   {"q":"Which error is it when population groups that do not use the internet are not covered at all?","o":["Qamrov xatosi","O‘lchov xatosi","Ijtimoiy maqbullik","Kodlash xatosi"],"a":0,"e":"Coverage error — it is reduced with a mixed mode."},
-   {"q":"Why did the 1936 “Literary Digest” survey predict wrongly?","o":["The sample did not reflect the population (mostly the wealthy segment)","There were too few respondents","There were too many questions","The results were not calculated on a computer"],"a":0,"e":"Even more than 2 million responses did not fix a skewed sample."}]
+   {"q":"Where are demographic questions usually placed in an electronic questionnaire?","o":["To the end","To the very beginning","Inside the introductory text","At the start of each section"],"a":0,"e":"At the start they are boring and arouse suspicion."},
+   {"q":"What is the main flaw of the question “Do you also think social media are harmful to young people?”","o":["It is leading","Two questions merged into one","Double negative","Open question"],"a":0,"e":"“Also” and “harmful” determine the answer in advance."},
+   {"q":"What type is most suitable for the question “Which social networks do you use?”","o":["Several answers (checkboxes)","Single answer","Linear scale","Date"],"a":0,"e":"One person uses several networks."},
+   {"q":"Which set of age ranges is constructed correctly?","o":["18–20; 21–25; 26–30; 31 and older","18–20; 20–25; 25–30","18–25; 22–30; 30+","up to 18; 18–25; 24–30"],"a":0,"e":"They do not overlap and are complete."},
+   {"q":"How is the response rate calculated?","o":["Number of complete responses ÷ number of people invited","Number of questions ÷ number of responses","Number of responses × 100","Share of required questions"],"a":0,"e":"For example, 230 / 1000 = 23%."},
+   {"q":"What is the error called that arises when only people interested in the topic fill in the questionnaire?","o":["Self-selection bias","Sample size error","Validation","Skip logic"],"a":0,"e":"Self-selection bias."},
+   {"q":"What is skip logic (conditional branching) for?","o":["To avoid showing respondents questions that do not apply to them","To delete answers","To print the questionnaire","To hide the respondent’s name"],"a":0,"e":"Someone who answers “I don’t work” is not asked about their salary."},
+   {"q":"Which error is it when population groups that do not use the internet are not covered at all?","o":["Coverage error","Measurement error","Social desirability","Coding error"],"a":0,"e":"Coverage error: it is reduced by using a mixed mode."},
+   {"q":"Why did the 1936 “Literary Digest” poll make a wrong prediction?","o":["The sample did not reflect the population (mostly the well-off)","There were very few respondents","There were too many questions","The results were not calculated on a computer"],"a":0,"e":"Even over 2 million responses did not fix a skewed sample."}]
   </script></div>
 </section>
 
@@ -1036,7 +1036,7 @@ code{color:var(--accent)}
     <li>Write a distribution plan: the channel, the expected respondents, who may be left out and how you will reduce this.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Ways students spend their free time","Satisfaction with living conditions in the dormitory","Students and dependence on social networks","Young people’s reading habits","Students’ part-time work","Online shopping habits (Uzum, OLX)","Quality of the university canteen’s services","Young people and doing sports","Factors that influenced students’ choice of profession","Mobile games and academic results","Students’ sources of news","Attitudes to distance education"]
+  ["Ways students spend their free time","Satisfaction with dormitory living conditions","Students and social media addiction","Young people’s book-reading habits","Students working part-time","Online shopping habits (Uzum, OLX)","Quality of university canteen services","Young people and taking part in sport","Factors that influenced students’ choice of profession","Mobile games and academic results","Where students get their news","Attitudes to distance learning"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1256,7 +1256,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1379,7 +1379,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">Сначала попробуйте сами вспомнить значение термина, а затем нажмите на карточку и проверьте себя.</p>
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
-   {"t":"SPSS","d":"IBM SPSS Statistics наиболее распространенное платное статистическое программное обеспечение в социальных науках. <code>.sav</code>."},
-   {"t":"PSPP","d":"GNU loyihasining bepul dasturi, SPSS’ga juda o‘xshash interfeys va sintaksisga ega; <code>.sav</code> fayllarini ochadi."},
-   {"t":"Jamovi / JASP","d":"Bepul, zamonaviy, menyu orqali ishlaydigan statistik dasturlar; natijalar tahrir paytida «jonli» yangilanadi."},
-   {"t":"Data View","d":"Окно данных: строки состояния (респонденты), столбцы переменные. Похож на таблицу Excel."},
-   {"t":"Variable View","d":"Окно переменных: в каждом из переменных указаны название, тип, ярлык, ярлики значений, нулевые значения и шкала."},
-   {"t":"Значок стоимости","d":"Kodning ma’nosi: 1 = «Erkak», 2 = «Ayol». Ma’lumot kod bilan saqlanadi, chiqishda esa yorliq ko‘rinadi."},
-   {"t":"Потерянное значение","d":"Специальный код, обозначающий отсутствие ответа (например, 99 или 98 не знаю)."},
-   {"t":"Sintaksis (syntax)","d":"Tahlil buyruqlarining matnli yozuvi: <code>FREQUENCIES VARIABLES=jins.</code> Takrorlanuvchanlikni ta’minlaydi."},
-   {"t":"Пересекающаяся таблица (crosstab)","d":"Совокупное распределение двух категорий: территория × онлайн-покупки. Группы показывают разницу."},
-   {"t":"p-qiymat (Sig.)","d":"Вероятность того, что наблюдаемая разница или больше - это случайность, если в действительности никакой связи нет. &lt; 0,05 статистически значимо."}
+   {"t":"SPSS","d":"IBM SPSS Statistics — самая распространённая платная статистическая программа в социальных науках. Расширение файла — <code>.sav</code>."},
+   {"t":"PSPP","d":"Бесплатная программа проекта GNU с интерфейсом и синтаксисом, очень похожими на SPSS; открывает файлы <code>.sav</code>."},
+   {"t":"Jamovi / JASP","d":"Бесплатные современные статистические программы с управлением через меню; результаты «вживую» обновляются при изменениях."},
+   {"t":"Data View","d":"Окно данных: строки — случаи (респонденты), столбцы — переменные. Похоже на таблицу Excel."},
+   {"t":"Variable View","d":"Окно переменных: задаются имя, тип, метка каждой переменной, метки значений, пропущенные значения и шкала."},
+   {"t":"Метка значения (value label)","d":"Значение кода: 1 = «Мужской», 2 = «Женский». Данные хранятся кодами, а в выводе видны метки."},
+   {"t":"Пропущенное значение (missing value)","d":"Специальный код, означающий отсутствие ответа (например, 99 или 98 «не знаю»). Если его задать, он исключается из расчётов."},
+   {"t":"Синтаксис (syntax)","d":"Текстовая запись команд анализа: <code>FREQUENCIES VARIABLES=jins.</code> Обеспечивает воспроизводимость."},
+   {"t":"Таблица сопряжённости (crosstab)","d":"Совместное распределение двух категориальных переменных: регион × онлайн-покупки. Показывает различия между группами."},
+   {"t":"p-значение (Sig.)","d":"Вероятность случайно получить такое или большее различие, если на самом деле связи нет. Обычно p &lt; 0,05 — «статистически значимо»."}
   ]
   </script></div>
 </section>
@@ -719,26 +719,26 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m09-pick'); if(!w) return; var st={};
     var R={
-      a:['Итого или PSPP','Бесплатный, с меню, все основные анализы данных опроса. PSPP самый близкий к SPSS интерфейс, Jamovi современные и живые результаты.'],
-      b:['IBM SPSS Statistics','Sotsiologik markazlar va universitetlarda eng ko‘p ishlatiladi; ish beruvchilar uni bilishni kutishi mumkin. Menyu + sintaksis — qulay va takrorlanuvchan.'],
-      c:['R yoki Python','Кодирование - это начальное препятствие, но оно непревзойденно в больших объемах данных, текстах, автоматизации и бесплатных возможностях. <b>w-py</b> В этом случае мы можем сразу же проверить их в блоках.'],
-      d:['В Excel или Google Sheets','Если вам нужны статистические тесты, перейдите в Jamovi/PSPP.'],
-      e:['Python (пандасы) + Ямови','Katta ma’lumotni Python bilan tozalab, jadval ko‘rinishiga keltirasiz; keyingi standart tahlilni menyuli dasturda bajarish mumkin. Lekin uzoq muddatda kod o‘rganish baribir kerak bo‘ladi.']
+      a:['Jamovi или PSPP','Бесплатные, управляются через меню, есть все основные анализы для анкетных данных. PSPP — интерфейс, самый близкий к SPSS; Jamovi — современный, с «живыми» результатами. Сегодняшняя практика построена по тому же принципу.'],
+      b:['IBM SPSS Statistics','Чаще всего используется в социологических центрах и вузах; работодатели могут ожидать, что вы его знаете. Меню + синтаксис — удобно и воспроизводимо.'],
+      c:['R или Python','Писать код — барьер на старте, но по большим данным, текстам, автоматизации и бесплатным возможностям равных нет. Python можно сразу попробовать в блоках <b>w-py</b> на странице.'],
+      d:['Excel или Google Sheets','Достаточно для небольшого объёма и быстрых расчётов (7-я лекция). Если нужны статистические тесты, переходите к Jamovi/PSPP.'],
+      e:['Python (pandas) + Jamovi','Большие данные очищаете и приводите к табличному виду в Python; дальнейший стандартный анализ можно выполнить в программе с меню. Но в долгосрочной перспективе код всё равно придётся освоить.']
     };
     function go(){
       if(st.b==null||st.k==null||st.v==null) return;
       var k;
       if(st.v===2) k='d'; else if(st.v===1) k=(st.k===1?'c':'e'); else if(st.k===1) k='c'; else k=(st.b===1?'b':'a');
-      w.querySelector('.m09-r').innerHTML='<h5>Tavsiya: '+R[k][0]+'</h5>'+R[k][1];
+      w.querySelector('.m09-r').innerHTML='<h5>Рекомендация: '+R[k][0]+'</h5>'+R[k][1];
     }
     w.querySelectorAll('.m09-q').forEach(function(q){ q.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ q.querySelectorAll('button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); st[q.getAttribute('data-k')]=+b.getAttribute('data-v'); go(); }); }); });
   })();
   </script>
   <div class="w-tf" data-title="Быстрая проверка: тема 9.1"><script type="application/json">
-  [{"s":"PSPP является бесплатным эквивалентом SPSS, <code>.sav</code> открывает файлы.","a":true,"e":"PSPP разработан в рамках проекта GNU и поддерживает формат файлов SPSS."},
-   {"s":"Статистическая программа вместо социолога сама выбирает правильный метод анализа.","a":false,"e":"Dastur faqat buyurilgan hisobni bajaradi; shkala, usul va talqin — tadqiqotchining mas’uliyati."},
-   {"s":"Работа с синтаксисом позволяет другому человеку точно повторить анализ.","a":true,"e":"Команды сохраняют текст - это основа научной повторяемости."},
-   {"s":"Вы не можете выполнить хи-квадрат или t-тест в Excel.","a":false,"e":"Excel’da <code>CHISQ.TEST</code>, <code>T.TEST</code> funksiyalari va Analysis ToolPak qo‘shimchasi bor, lekin ish noqulayroq va metama’lumot (yorliqlar, shkalalar) saqlanmaydi."}]
+  [{"s":"PSPP — бесплатная альтернатива SPSS и может открывать файлы <code>.sav</code>.","a":true,"e":"PSPP разработан в рамках проекта GNU и поддерживает формат файлов SPSS."},
+   {"s":"Статистическая программа сама выбирает за социолога правильный метод анализа.","a":false,"e":"Программа выполняет только заданный расчёт; шкала, метод и интерпретация — ответственность исследователя."},
+   {"s":"Работа с синтаксисом позволяет другому человеку в точности повторить анализ.","a":true,"e":"Текст команд сохраняется — это основа научной воспроизводимости."},
+   {"s":"В Excel вообще невозможно выполнить хи-квадрат или t-тест.","a":false,"e":"В Excel есть функции <code>CHISQ.TEST</code>, <code>T.TEST</code> и надстройка Analysis ToolPak, но работать неудобнее, а метаданные (метки, шкалы) не сохраняются."}]
   </script></div>
 </section>
 
@@ -805,13 +805,13 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m09-app'); if(!w) return;
     var VARS=[
-      {n:'id',l:'Respondent raqami',v:null,ok:'Nominal',m:''},
-      {n:'jins',l:'Jinsi',v:{1:'Erkak',2:'Ayol'},ok:'Nominal',m:''},
-      {n:'yosh',l:'Yoshi',v:null,ok:'Scale',m:''},
-      {n:'hudud',l:'Yashash joyi',v:{1:'Город',2:'Qishloq'},ok:'Nominal',m:''},
-      {n:'malumot',l:'Ma’lumoti',v:{1:'O‘rta',2:'O‘rta maxsus',3:'Oliy'},ok:'Ordinal',m:''},
-      {n:'qoniqish',l:'Turmushdan qoniqish',v:{1:'Umuman yo‘q',2:'Qisman yo‘q',3:'O‘rtacha',4:'Qisman ha',5:'To‘liq'},ok:'Ordinal',m:''},
-      {n:'daromad',l:'Месячный доход , млн. сум',v:{99:'Javob bermadi'},ok:'Scale',m:''}];
+      {n:'id',l:'Номер респондента',v:null,ok:'Nominal',m:''},
+      {n:'jins',l:'Пол',v:{1:'Erkak',2:'Женский'},ok:'Nominal',m:''},
+      {n:'yosh',l:'Возраст',v:null,ok:'Scale',m:''},
+      {n:'hudud',l:'Место жительства',v:{1:'Город',2:'Qishloq'},ok:'Nominal',m:''},
+      {n:'malumot',l:'Образование',v:{1:'Средний',2:'Среднее специальное',3:'Высшее'},ok:'Ordinal',m:''},
+      {n:'qoniqish',l:'Удовлетворённость жизнью',v:{1:'Совсем нет',2:'Скорее нет',3:'Средне',4:'Отчасти да',5:'Полная'},ok:'Ordinal',m:''},
+      {n:'daromad',l:'Месячный доход, млн сумов',v:{99:'Не ответил'},ok:'Scale',m:''}];
     var D=[[1,2,19,1,2,4,3.5],[2,1,24,2,3,5,6],[3,2,31,1,3,3,99],[4,1,22,1,2,4,4.2],[5,2,45,2,1,2,2.8],[6,1,28,1,3,5,99],[7,2,36,2,2,3,5.1],[8,1,19,1,1,4,2.4]];
     var meas=VARS.map(function(){return 'Scale';}), view='vv', lab=false, checked=false;
     var body=w.querySelector('.m09-body'), msg=w.querySelector('.m09-msg');
@@ -822,7 +822,7 @@ code{color:var(--accent)}
         h='<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Values</th><th>Missing</th><th>Measure</th></tr></thead><tbody>';
         VARS.forEach(function(v,i){
           var cls=checked?(meas[i]===v.ok?'ok':'no'):'';
-          h+='<tr><td>'+(i+1)+'</td><td>'+v.n+'</td><td>Numeric</td><td>'+v.l+'</td><td style="max-width:260px;white-space:normal">'+vals(v)+'</td><td>'+(v.n==='daromad'?'<input class="m09-mis" size="5" placeholder="None" value="'+v.m+'" aria-label="daromad uchun yo‘q qiymat">':'None')+'</td>'+
+          h+='<tr><td>'+(i+1)+'</td><td>'+v.n+'</td><td>Numeric</td><td>'+v.l+'</td><td style="max-width:260px;white-space:normal">'+vals(v)+'</td><td>'+(v.n==='daromad'?'<input class="m09-mis" size="5" placeholder="None" value="'+v.m+'" aria-label="пропущенное значение для daromad">':'None')+'</td>'+
             '<td class="'+cls+'"><select data-i="'+i+'" aria-label="'+v.n+' shkalasi">'+['Nominal','Ordinal','Scale'].map(function(o){return '<option'+(meas[i]===o?' selected':'')+'>'+o+'</option>';}).join('')+'</select></td></tr>';
         });
         h+='</tbody></table>';
@@ -833,25 +833,25 @@ code{color:var(--accent)}
       }
       body.innerHTML=h;
       body.querySelectorAll('select').forEach(function(s){ s.addEventListener('change',function(){ meas[+s.getAttribute('data-i')]=s.value; checked=false; draw(); }); });
-      var mi=body.querySelector('.m09-mis'); if(mi) mi.addEventListener('change',function(){ VARS[6].m=mi.value.trim(); msg.innerHTML=VARS[6].m?'✅ <b>доходы</b> значение null для: '+VARS[6].m+'. Endi Descriptives’ni qayta bajaring.':'Удалить значение null'; });
+      var mi=body.querySelector('.m09-mis'); if(mi) mi.addEventListener('change',function(){ VARS[6].m=mi.value.trim(); msg.innerHTML=VARS[6].m?'✅ Пропущенное значение для <b>daromad</b>: '+VARS[6].m+'. Теперь снова выполните Descriptives.':'Пропущенное значение убрано.'; });
       w.querySelector('.m09-dv').classList.toggle('on',view==='dv'); w.querySelector('.m09-vv').classList.toggle('on',view==='vv');
       w.querySelector('.m09-vl').classList.toggle('on',lab);
     }
     w.querySelector('.m09-dv').onclick=function(){view='dv';draw();};
     w.querySelector('.m09-vv').onclick=function(){view='vv';draw();};
-    w.querySelector('.m09-vl').onclick=function(){lab=!lab; if(view!=='dv'){view='dv';} draw(); msg.innerHTML=lab?'Включены ценные ярлыки: информация не изменилась (все равно 1, 2...), только внешний вид.':'Kodlar ko‘rsatilmoqda.';};
+    w.querySelector('.m09-vl').onclick=function(){lab=!lab; if(view!=='dv'){view='dv';} draw(); msg.innerHTML=lab?'🏷 Метки значений включены: данные не изменились (по-прежнему 1, 2…), изменилось только отображение.':'Показаны коды.';};
     w.querySelector('.m09-chk').onclick=function(){ checked=true; view='vv'; draw(); var n=0; VARS.forEach(function(v,i){ if(meas[i]===v.ok) n++; });
-      var hint={id:'id идентификатор: его среднее значение не имеет значения, поэтому Nominal.',malumot:'порядковый уровень данных → ординал.',qoniqish:'15 оценки упорядоченные → Ординал.',jins:'пол имена, без порядка → Номинальный.',hudud:'город/село Номинальный.',yosh:'возраст количественный, где натуральный нуль → Scale.',daromad:'daromad — Scale.'};
+      var hint={id:'id — идентификатор: его среднее бессмысленно, поэтому Nominal.',malumot:'уровни образования упорядочены → Ordinal.',qoniqish:'оценки 1–5 упорядочены → Ordinal.',jins:'jins — названия без порядка → Nominal.',hudud:'город/село — Nominal.',yosh:'yosh — количественный, есть естественный ноль → Scale.',daromad:'daromad — Scale.'};
       var bad=VARS.filter(function(v,i){return meas[i]!==v.ok;}).map(function(v){return hint[v.n];});
-      msg.innerHTML=(n===VARS.length?'Все 7 шкал верны!':'To‘g‘ri: <b>'+n+' / '+VARS.length+'</b>. Maslahat: '+bad.join(' '));
-      if(window.KG&&window.KG.setScore) window.KG.setScore('m09-app',n,VARS.length,'Мини-PSPP: шкалы измерений'); };
+      msg.innerHTML=(n===VARS.length?'🎉 Все 7 шкал верны!':'Верно: <b>'+n+' / '+VARS.length+'</b>. Подсказка: '+bad.join(' '));
+      if(window.KG&&window.KG.setScore) window.KG.setScore('m09-app',n,VARS.length,'Mini-PSPP: шкалы измерения'); };
     w.querySelector('.m09-an').onclick=function(){
       var mv=VARS[6].m, xs=D.map(function(r){return r[6];}).filter(function(x){return String(x)!==String(mv);});
       var n=xs.length, s=0; xs.forEach(function(x){s+=x;}); var mu=s/n, q=0; xs.forEach(function(x){q+=(x-mu)*(x-mu);}); var sd=Math.sqrt(q/(n-1));
-      var res='<table><thead><tr><th>Описательная статистика</th><th>N (полное)</th><th>Минимальный</th><th>Максимально</th><th>Средняя</th><th>Отклонение Std</th></tr></thead><tbody><tr><td>Месячный доход , млн. сум</td><td class="n">'+n+'</td><td class="n">'+Math.min.apply(null,xs).toFixed(2)+'</td><td class="n">'+Math.max.apply(null,xs).toFixed(2)+'</td><td class="n">'+mu.toFixed(2)+'</td><td class="n">'+sd.toFixed(2)+'</td></tr><tr><td>Valid N (listwise)</td><td class="n">'+n+'</td><td></td><td></td><td></td><td></td></tr></tbody></table>';
-      res+='<p style="margin:.6em 0 0;font-size:.9rem">'+(n===8?'⚠ O‘rtacha daromad <b>'+mu.toFixed(2)+' mln</b>, maksimum <b>99</b>! Ikki respondentning «javob bermadi» kodi haqiqiy daromad sifatida hisoblandi. Variable View’da Missing = 99 deb belgilang.':'✅ Endi N = 6: «javob bermadi» kodlari chiqarildi, o‘rtacha daromad <b>'+mu.toFixed(2)+' млн. сум .</b> настоящий пейзаж.')+'</p>';
+      var res='<table><thead><tr><th>Descriptive Statistics</th><th>N</th><th>Minimum</th><th>Maximum</th><th>Mean</th><th>Std. Deviation</th></tr></thead><tbody><tr><td>Месячный доход, млн сумов</td><td class="n">'+n+'</td><td class="n">'+Math.min.apply(null,xs).toFixed(2)+'</td><td class="n">'+Math.max.apply(null,xs).toFixed(2)+'</td><td class="n">'+mu.toFixed(2)+'</td><td class="n">'+sd.toFixed(2)+'</td></tr><tr><td>Valid N (listwise)</td><td class="n">'+n+'</td><td></td><td></td><td></td><td></td></tr></tbody></table>';
+      res+='<p style="margin:.6em 0 0;font-size:.9rem">'+(n===8?'⚠ Средний доход <b>'+mu.toFixed(2)+' млн</b>, максимум <b>99</b>! Код «не ответил» двух респондентов посчитан как настоящий доход. Задайте в Variable View Missing = 99.':'✅ Теперь N = 6: коды «не ответил» исключены, средний доход <b>'+mu.toFixed(2)+' млн сумов</b> — реальная картина.')+'</p>';
       w.querySelector('.m09-res').innerHTML=res;
-      if(n===6&&window.KG&&window.KG.toast) window.KG.toast('Определено значение null!');
+      if(n===6&&window.KG&&window.KG.toast) window.KG.toast('Пропущенное значение задано верно!');
     };
     draw();
   })();
@@ -927,7 +927,7 @@ print(f"  SD = {statistics.stdev(daromad):.2f}")
 
   <h3>Таблица частот (Frequencies)</h3>
   <div class="table-wrap"><div class="cap">Таблица 9.5. «Основной источник новостей» — вывод программы (n = 200)</div>
-  <table><thead><tr><th></th><th>Frequency</th><th>% в %</th><th>Valid Percent</th><th>Cumulative Percent</th></tr></thead><tbody>
+  <table><thead><tr><th></th><th>Frequency</th><th>Percent</th><th>Valid Percent</th><th>Cumulative Percent</th></tr></thead><tbody>
     <tr><td>Telegram</td><td>96</td><td>48,0</td><td>50,5</td><td>50,5</td></tr>
     <tr><td>Instagram</td><td>44</td><td>22,0</td><td>23,2</td><td>73,7</td></tr>
     <tr><td>Телевидение</td><td>32</td><td>16,0</td><td>16,8</td><td>90,5</td></tr>
@@ -983,25 +983,25 @@ print(f"  SD = {statistics.stdev(daromad):.2f}")
   (function(){
     var w=document.getElementById('m09-out'); if(!w) return;
     var X={
-      c1:'<b>Count = 78</b> — shaharda yashovchi va onlayn xarid qiladigan respondentlar soni (mutlaq ko‘rsatkich). Guruhlar hajmi har xil (120 va 80), shuning uchun sonlarni emas, foizlarni solishtiramiz.',
-      c2:'<b>42</b> Не покупают онлайн у горожан.',
-      t1:'<b>120</b> сумма (сумма строк) группы городов. Проценты строки рассчитываются относительно этого числа.',
-      c3:'<b>38</b> Люди, живущие в сельской местности и делающие покупки онлайн.',
-      p1:'<b>65,0%</b> — <i>В пределах %</i>: 65% городских жителей совершают покупки онлайн (78 / 120). Поскольку независимая переменная (территория) находится в строке, сопоставляются проценты строк.',
-      p2:'<b>47,5%</b> — qishloq yoshlarining 47,5 foizi onlayn xarid qiladi. Farq: 65,0 − 47,5 = <b>17,5 foiz punkti</b>. Bu farq tasodifmi? — xi-kvadrat testi javob beradi.',
-      p3:'<b>58,0%</b> Доля онлайн покупателей по всей выборке.',
-      n:'<b>N = 200</b> — tahlilga kirgan barcha holatlar. Hisobotda albatta keltiriladi.',
-      chi:'<b>χ² = 6,034</b> — kuzatilgan sonlar «agar bog‘liqlik bo‘lmaganda kutiladigan» sonlardan qanchalik farq qilishini ko‘rsatadi. Kutilgan son, masalan, shahar×Ha uchun: 120 × 116 / 200 = 69,6; kuzatilgani 78.',
-      df:'<b>df = 1</b> — erkinlik darajasi: (satrlar − 1) × (ustunlar − 1) = (2 − 1) × (2 − 1) = 1.',
-      p:'<b>p = 0,014</b> (dasturlar boshidagi nolni yozmaydi: ,014). Agar haqiqatda hudud va onlayn xarid o‘zaro bog‘liq bo‘lmaganida, bunday farq tasodifan chiqish ehtimoli 1,4%. p &lt; 0,05 bo‘lgani uchun bog‘liqlik <b>statistik ahamiyatli</b>. Lekin p — «farq qanchalik katta» yoki «nima sabab» degan savollarga javob bermaydi.',
-      v:'<b>Kramer V = 0,174</b> — bog‘liqlik <b>kuchi</b> (0 — yo‘q, 1 — to‘liq). 0,1–0,3 oralig‘idagi qiymat odatda <b>kuchsiz</b> bog‘liqlik deb talqin qilinadi. Xulosa: farq tasodif emas, lekin hudud onlayn xaridni tushuntiruvchi asosiy omil ham emas.'
+      c1:'<b>Count = 78</b> — число респондентов, живущих в городе и делающих онлайн-покупки (абсолютный показатель). Группы разного размера (120 и 80), поэтому сравниваем не числа, а проценты.',
+      c2:'<b>42</b> — горожане, не делающие онлайн-покупки.',
+      t1:'<b>120</b> — всего в городской группе (сумма по строке). Проценты по строке считаются от этого числа.',
+      c3:'<b>38</b> — живущие в селе и делающие онлайн-покупки.',
+      p1:'<b>65,0%</b> — <i>% within hudud</i>: 65 процентов горожан делают онлайн-покупки (78 / 120). Независимая переменная (регион) стоит в строках, поэтому сравнивают проценты по строке.',
+      p2:'<b>47,5%</b> — 47,5 процента сельской молодёжи делают онлайн-покупки. Разница: 65,0 − 47,5 = <b>17,5 процентного пункта</b>. Случайна ли она? Ответ даёт критерий хи-квадрат.',
+      p3:'<b>58,0%</b> — доля делающих онлайн-покупки по всей выборке.',
+      n:'<b>N = 200</b> — все случаи, вошедшие в анализ. В отчёте приводится обязательно.',
+      chi:'<b>χ² = 6,034</b> показывает, насколько наблюдаемые числа отличаются от «ожидаемых при отсутствии связи». Например, ожидаемое для город×Да: 120 × 116 / 200 = 69,6; наблюдаемое — 78.',
+      df:'<b>df = 1</b> — число степеней свободы: (строки − 1) × (столбцы − 1) = (2 − 1) × (2 − 1) = 1.',
+      p:'<b>p = 0,014</b> (программы не пишут начальный ноль: ,014). Если бы регион и онлайн-покупки на самом деле не были связаны, вероятность случайно получить такую разницу — 1,4%. Так как p &lt; 0,05, связь <b>статистически значима</b>. Но p не отвечает на вопросы «насколько велика разница» и «в чём причина».',
+      v:'<b>V Крамера = 0,174</b> — <b>сила</b> связи (0 — нет, 1 — полная). Значение 0,1–0,3 обычно трактуют как <b>слабую</b> связь. Вывод: разница не случайна, но регион и не главный фактор, объясняющий онлайн-покупки.'
     };
     var seen={};
     w.querySelectorAll('td.c').forEach(function(td){ td.addEventListener('click',function(){
       w.querySelectorAll('td.c').forEach(function(x){x.classList.remove('on');}); td.classList.add('on');
       var k=td.getAttribute('data-k'); w.querySelector('.m09-ex').innerHTML=X[k]; seen[k]=1;
       var n=Object.keys(seen).length, t=Object.keys(X).length;
-      w.querySelector('.m09-cnt').textContent='O‘rganilgan kataklar: '+n+' / '+t+(n===t?' Вы можете прочитать весь выпуск!':'');
+      w.querySelector('.m09-cnt').textContent='Изучено ячеек: '+n+' / '+t+(n===t?' — вы умеете читать весь вывод! 🎉':'');
     }); });
   })();
   </script>
@@ -1019,9 +1019,9 @@ print(f"  SD = {statistics.stdev(daromad):.2f}")
   </tbody></table></div>
 
   <div class="w-quiz" data-title="Чтение вывода"><script type="application/json">
-  [{"q":"Ikki guruh o‘rtacha qoniqishi solishtirildi: Sig. (2-tailed) = 0,38. To‘g‘ri xulosa?","o":["Разница не является статистически значимой может быть случайной","Разница слишком большая","Группы отличаются на 38%","Bog‘liqlik kuchli"],"a":0,"e":"p = 0,38 &gt; 0,05 — farqni tasodifdan ajratib bo‘lmaydi."},
-   {"q":"Yosh va ijtimoiy tarmoqdagi soat o‘rtasida Pearson r = −0,42, p &lt; 0,001. Ma’nosi?","o":["С возрастом наблюдается тенденция к уменьшению времени в социальных сетях (средняя сильная зависимость)","Молодежь доказала , что социальные сети сокращают время","Bog‘liqlik yo‘q","42% respondent yosh"],"a":0,"e":"Manfiy r — teskari yo‘nalish; |r| ≈ 0,4 — o‘rtacha kuch; sababiyat isbotlanmagan."},
-   {"q":"В таблице с пересечением, область в строках, ответы - в столбцах.","o":["% внутри территории (проценты строки)","Ustun foizlari","Umumiy foizlar","Count"],"a":0,"e":"Процентируется по независимой переменной: распределение ответов внутри каждой зоны."}]
+  [{"q":"Сравнили среднюю удовлетворённость двух групп: Sig. (2-tailed) = 0,38. Верный вывод?","o":["Разница статистически незначима — она может быть случайной","Разница очень большая","Группы различаются на 38%","Связь сильная"],"a":0,"e":"p = 0,38 &gt; 0,05 — разницу нельзя отличить от случайности."},
+   {"q":"Между возрастом и часами в социальных сетях Pearson r = −0,42, p &lt; 0,001. Что это значит?","o":["С ростом возраста время в социальных сетях имеет тенденцию сокращаться (связь средней силы)","Доказано, что возраст сокращает время в социальных сетях","Связи нет","42% респондентов молодые"],"a":0,"e":"Отрицательный r — обратное направление; |r| ≈ 0,4 — средняя сила; причинность не доказана."},
+   {"q":"В таблице сопряжённости регион — в строках, ответ — в столбцах. Какие проценты брать для сравнения групп?","o":["% within hudud (проценты по строке)","Проценты по столбцам","Общие проценты","Count"],"a":0,"e":"Проценты берут по независимой переменной: распределение ответов внутри каждого региона."}]
   </script></div>
 </section>
 
@@ -1036,9 +1036,9 @@ print(f"  SD = {statistics.stdev(daromad):.2f}")
     <tr><td>Отбрасывать контекст при переносе чисел из вывода</td><td>«48%» — это процент или валидный процент?</td><td>указать N и какой именно процент</td></tr>
   </tbody></table></div>
   <div class="w-trials" data-title="Спрогнозируйте: что сделает программа?" data-desc="Попробуйте в мини-PSPP или мысленно: сначала угадайте результат, потом откройте пояснение."><script type="application/json">
-  [{"t":"Сведения о метках","task":"<p>Включить Value Labels в Mini-PSPP. <code>jins</code> Теперь в колонке \"Женщина\" будет \"Мужчина\".</p>","predict":{"q":"Изменились ли значения в файле?","o":["Да, теперь сохранить текст","Нет, 1 и 2 все еще сохраняются, только их вид изменился","Изменен только первый ряд","Fayl buzildi"],"a":1},"result":"Qiymatlar o‘zgarmadi","why":"Значок ценности метаданные: код и его значение хранятся отдельно.","more":"Поэтому анализ быстрый и безошибочный: не будет различий в написании, таких как айол/Айол."},
-   {"t":"Missing belgilangach","task":"<p>Mini-PSPP’da <code>daromad</code> uchun Missing = 99 deb yozing va Descriptives’ni bajaring.</p>","predict":{"q":"N qanday o‘zgaradi?","o":["8 qoladi","6 bo‘ladi","0 bo‘ladi","10 bo‘ladi"],"a":1},"result":"N = 6, o‘rtacha 4,00 mln","why":"99 kodli ikki holat hisobdan chiqarildi; o‘rtacha 27,75 dan 4,00 ga tushdi.","more":"Это вывод listwise: все случаи, которые не имеют значения для этой переменной, исключаются из анализа."},
-   {"t":"Katta tanlanma","task":"<p>10 000 respondentli so‘rovda erkak va ayollarning o‘rtacha qoniqishi 3,52 va 3,49; t-test p = 0,03.</p>","predict":{"q":"Имеет ли это значение для общества?","o":["Да, п &lt; 0,05 означает, что важно","Статистически значимо, но практически незначительно.","Test xato","Ayollar baxtsizroq"],"a":1},"result":"Статистически значимое, практическое значение незначительное","why":"Разница в 0,03 на большом н не случайна, но она имеет значение с точки зрения социологии.","more":"Поэтому всегда учитывайте разницу."}]
+  [{"t":"Метка и данные","task":"<p>Включите в Mini-PSPP «Value Labels». В столбце <code>jins</code> в Data View теперь видно «Женский», «Мужской».</p>","predict":{"q":"Изменились ли значения в файле?","o":["Да, теперь хранится текст","Нет, хранятся всё те же 1 и 2, изменилось только отображение","Изменилась только первая строка","Файл повредился"],"a":1},"result":"Значения не изменились","why":"Метка значения — это метаданные: код и его смысл хранятся отдельно.","more":"Поэтому анализ быстрый и без ошибок: не бывает расхождений написания вроде «женский/Женский»."},
+   {"t":"Missing belgilangach","task":"<p>В Mini-PSPP задайте для <code>daromad</code> Missing = 99 и выполните Descriptives.</p>","predict":{"q":"Как изменится N?","o":["Останется 8","Станет 6","будет 0","Станет 10"],"a":1},"result":"N = 6, среднее 4,00 млн","why":"Два случая с кодом 99 исключены из расчёта; среднее упало с 27,75 до 4,00.","more":"Это исключение «listwise»: случаи без значения по этой переменной не входят в анализ."},
+   {"t":"Большая выборка","task":"<p>В опросе 10 000 респондентов средняя удовлетворённость мужчин и женщин — 3,52 и 3,49; t-тест p = 0,03.</p>","predict":{"q":"Важна ли эта разница для общества?","o":["Да, p &lt; 0,05 — значит, важна","Статистически значима, но практически очень мала","Тест не пройден","Женщины менее счастливы"],"a":1},"result":"Статистически значима, практическая значимость мала","why":"При большом n даже разница в 0,03 балла «не случайна», но социологически она незаметна.","more":"Поэтому всегда оценивайте и величину различия (размер эффекта)."}]
   </script></div>
 </section>
 
@@ -1058,27 +1058,27 @@ print(f"  SD = {statistics.stdev(daromad):.2f}")
     <div><span class="e">📱</span><b>Компании</b>Телеком- и банковские компании автоматически обрабатывают опросы клиентов на Python/R: каждую неделю новый отчёт одной кнопкой.</div>
   </div>
   <div class="w-tf" data-title="Верно или неверно?"><script type="application/json">
-  [{"s":"В Variable View столбец Measure сообщает программе масштаб переменной.","a":true,"e":"Программа Nominal / Ordinal / Scale предлагает соответствующий анализ и графики на этой основе."},
-   {"s":"Для респондента, который не ответил, лучше написать 0, чем 99 и пометить как \"Миссинг\".","a":false,"e":"0 может быть истинным значением (0 детей, 0 часов)."},
-   {"s":"Xi-kvadrat testi p = 0,014 bo‘lsa, hudud onlayn xaridning sababi ekani isbotlanadi.","a":false,"e":"Test faqat bog‘liqlik tasodif emasligini ko‘rsatadi; sababiyat haqida gapirmaydi."},
-   {"s":"Kramer V = 0,17 kuchsiz bog‘liqlikni bildiradi.","a":true,"e":"0,10,3 обычно рассматривается как слабая зависимость."},
-   {"s":"Анализ, выполненный через меню, можно преобразовать в синтаксис кнопкой Paste.","a":true,"e":"В диалоговом окне SPSS/PSPP команда Paste записывается в окно синтаксиса."}]
+  [{"s":"Столбец Measure в Variable View сообщает программе шкалу измерения переменной.","a":true,"e":"Nominal / Ordinal / Scale — на этой основе программа предлагает подходящие анализы и графики."},
+   {"s":"Для не ответившего респондента лучше записать 0, чем 99 с пометкой Missing.","a":false,"e":"0 может быть настоящим значением (0 детей, 0 часов). Безопасен специальный код с отметкой Missing."},
+   {"s":"Если критерий хи-квадрат дал p = 0,014, доказано, что регион — причина онлайн-покупок.","a":false,"e":"Тест показывает лишь, что связь не случайна; о причинности он не говорит."},
+   {"s":"V Крамера = 0,17 означает слабую связь.","a":true,"e":"0,1–0,3 обычно считают слабой связью."},
+   {"s":"Анализ, выполненный через меню, можно превратить в синтаксис кнопкой «Paste».","a":true,"e":"В диалоговых окнах SPSS/PSPP кнопка Paste записывает команду в окно синтаксиса."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 9"><script type="application/json">
-  [{"q":"Какая из следующих программ является бесплатной статистической программой?","o":["PSPP","IBM SPSS Statistics","Stata","SAS"],"a":0,"e":"PSPP — GNU loyihasining bepul dasturi; qolganlari pullik."},
-   {"q":"В каком окне устанавливаются имя, тип, ярлык и шкала переменной в SPSS?","o":["Variable View","Data View","Output","Syntax"],"a":0,"e":"Окно метаданных Variable View ."},
-   {"q":"«Jins: 1 = Erkak, 2 = Ayol» yozuvi qaysi xossaga kiritiladi?","o":["Values (ценовые ярлыки)","Label","Missing","Type"],"a":0,"e":"Values значение каждого кода."},
-   {"q":"Информация: правильно ли Measure для переменной средний / среднеспециальный / высший?","o":["Ordinal","Nominal","Scale","String"],"a":0,"e":"Darajalar tartiblangan."},
-   {"q":"Ответ \"не знаю\" в опросе кодируется как 98.","o":["Определить 98 как значение Missing","Заменить 98 на 0","Ustunni o‘chirish","Строка типов"],"a":0,"e":"Недостающие значения, введенные пользователем, будут исключены из анализа."},
-   {"q":"Обычный способ загрузки результатов Google Forms в статистическую программу?","o":["Экспортировать в CSV/XLSX и открывать с помощью импорта данных","Снять скриншот и сканировать вручную","Переместить только в Word","Не допускается"],"a":0,"e":"Forms → Sheets → CSV/XLSX → импортировать в приложение"},
-   {"q":"Kesishma jadvalda p = 0,014. Bu nimani bildiradi?","o":["Вероятность такого расхождения при отсутствии связи составляет 1,4% .","Bog‘liqlik kuchi 1,4%","1,4% респондентов отличаются","Ошибка выполнения теста"],"a":0,"e":"p-qiymat ta’rifi."},
-   {"q":"Какой показатель в таблице пересечения показывает силу зависимости?","o":["Kramer V","df","N","Count"],"a":0,"e":"Крамер V: от 0 до 1."},
-   {"q":"Каково главное преимущество работы с синтаксисом?","o":["Анализ можно точно воспроизвести и задокументировать","Программа будет бесплатной","Результат всегда имеет значение","Не обязательно вводить данные"],"a":0,"e":"Повторяемость основное требование научной работы."},
-   {"q":"Какой случай является наиболее вероятным основанием для выбора R или Python?","o":["Огромный объем текстовой информации , собранной из социальных сетей","Средняя из 20 опросов","Расчет одного процента","Создать таблицу в Word"],"a":0,"e":"Большие и сложные данные, автоматизация сильные стороны кодированных инструментов."}]
+  [{"q":"Какая из перечисленных статистических программ бесплатна?","o":["PSPP","IBM SPSS Statistics","Stata","SAS"],"a":0,"e":"PSPP — бесплатная программа проекта GNU; остальные платные."},
+   {"q":"В каком окне SPSS задаются имя, тип, метка и шкала переменной?","o":["Variable View","Data View","Output","Syntax"],"a":0,"e":"Variable View — окно метаданных."},
+   {"q":"В какое свойство вносится запись «Пол: 1 = Мужской, 2 = Женский»?","o":["Values (метки значений)","Label","Missing","Type"],"a":0,"e":"Values — значение каждого кода."},
+   {"q":"Какой Measure правилен для переменной «Образование: среднее / среднее специальное / высшее»?","o":["Ordinal","Номинальный (Nominal)","Scale","String"],"a":0,"e":"Уровни упорядочены."},
+   {"q":"В анкете ответ «не знаю» закодирован как 98. Что сделать, чтобы он не вошёл в среднее?","o":["Задать 98 как значение Missing","Заменить 98 на 0","Удалить столбец","Сделать Type — String"],"a":0,"e":"Заданные пользователем пропущенные значения исключаются из анализа."},
+   {"q":"Обычный способ перенести результаты Google Forms в статистическую программу?","o":["Экспортировать в CSV/XLSX и открыть через Import Data","Сделать скриншот и перепечатать вручную","Только перенести в Word","Такой возможности нет"],"a":0,"e":"Forms → Sheets → CSV/XLSX → импорт в программу."},
+   {"q":"В таблице сопряжённости p = 0,014. Что это означает?","o":["Вероятность случайно получить такую разницу при отсутствии связи — 1,4%","Сила связи равна 1,4%","Различаются 1,4% респондентов","Тест выполнен неверно"],"a":0,"e":"Определение p-значения."},
+   {"q":"Какой показатель отражает силу связи в таблице сопряжённости?","o":["V Крамера","df","N","Count"],"a":0,"e":"V Крамера: от 0 до 1."},
+   {"q":"Главное преимущество работы с синтаксисом?","o":["Анализ можно точно повторить и задокументировать","Программа становится бесплатной","Результат всегда получается значимым","Не нужно вводить данные"],"a":0,"e":"Воспроизводимость — основное требование научной работы."},
+   {"q":"Какая ситуация даёт больше всего оснований выбрать R или Python?","o":["Очень большой массив текстовых данных из социальных сетей","Среднее по 20 анкетам","Расчёт одного процента","Нарисовать таблицу в Word"],"a":0,"e":"Большие и сложные данные, автоматизация — сильная сторона инструментов с кодом."}]
   </script></div>
 </section>
 
@@ -1108,7 +1108,7 @@ print(f"  SD = {statistics.stdev(daromad):.2f}")
     <li>По результатам напишите вывод из 5–7 предложений по шаблону «От результата к выводу». Дополнительно: на 1 странице раскройте, что такое «вычислительная социология» (computational social science) и с какими данными она работает.</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Hudud (shahar/qishloq) × onlayn ta’limdan foydalanish (ha/yo‘q); qo‘shimcha: yosh, kunlik internet soati.","Jins × sport bilan shug‘ullanish (muntazam/ba’zan/yo‘q); qo‘shimcha: haftalik mashg‘ulotlar soni.","Kurs × ish bilan bandlik (ha/yo‘q); qo‘shimcha: haftalik ish soati, GPA.","Yashash joyi (TTJ/ijara/uy) × xarajatlardan qoniqish (1–5); qo‘shimcha: oylik xarajat.","Jins × asosiy yangilik manbai; qo‘shimcha: yangiliklarga ishonch (1–5).","Hudud × my.gov.uz xizmatlaridan foydalanish (ha/yo‘q); qo‘shimcha: qoniqish (1–5).","Ma’lumot darajasi × kitob o‘qish (oyiga kitoblar soni guruhlari); qo‘shimcha: yosh.","Jins × volontyorlikda ishtirok (ha/yo‘q); qo‘shimcha: yil davomidagi tadbirlar soni.","Yosh guruhi × afzal ko‘rilgan ijtimoiy tarmoq; qo‘shimcha: kunlik soat.","Kurs × uyqu yetarliligi (ha/yo‘q); qo‘shimcha: kunlik uyqu soati.","Hudud × chet tilini o‘rganish (ha/yo‘q); qo‘shimcha: haftalik o‘qish soati.","Jins × onlayn xarid chastotasi (hech qachon/ba’zan/tez-tez); qo‘shimcha: oylik xarid summasi."]
+  ["Регион (город/село) × использование онлайн-обучения (да/нет); дополнительно: возраст, часы в интернете в день.","Пол × занятия спортом (регулярно/иногда/нет); дополнительно: число тренировок в неделю.","Курс × занятость на работе (да/нет); дополнительно: рабочие часы в неделю, GPA.","Место проживания (общежитие/аренда/дом) × удовлетворённость расходами (1–5); дополнительно: расходы в месяц.","Пол × основной источник новостей; дополнительно: доверие к новостям (1–5).","Регион × пользование услугами my.gov.uz (да/нет); дополнительно: удовлетворённость (1–5).","Уровень образования × чтение книг (группы по числу книг в месяц); дополнительно: возраст.","Пол × участие в волонтёрстве (да/нет); дополнительно: число мероприятий за год.","Возрастная группа × предпочитаемая социальная сеть; дополнительно: часы в день.","Курс × достаточность сна (да/нет); дополнительно: часы сна в сутки.","Регион × изучение иностранного языка (да/нет); дополнительно: часы занятий в неделю.","Пол × частота онлайн-покупок (никогда/иногда/часто); дополнительно: сумма покупок в месяц."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1330,7 +1330,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1453,7 +1453,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

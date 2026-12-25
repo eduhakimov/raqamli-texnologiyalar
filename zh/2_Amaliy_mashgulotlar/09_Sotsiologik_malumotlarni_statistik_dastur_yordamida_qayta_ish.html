@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/2_Amaliy_mashgulotlar/09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/2_Amaliy_mashgulotlar/09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html">
 </head>
 <body data-prog="rat">
-<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "amaliy", "num": 9, "prog": "rat", "title": "使用统计软件处理社会学数据。将社会学数据录入或导入统计软件环境。定义变量并执行基本的统计处理操作。以表格形式查看所得结果并作初步解释", "lead": "16个人回答了你在Google Forms上的问卷，你把结果下载成了CSV文件。现在该把它导入<b>统计软件</b>，正确定义变量，把年龄分组，输出频数、描述统计和交叉表——然后阅读结果并写出初步结论。所有这些你将在页面上的<b>“Mini-Stat”</b>模拟器（按PSPP/Jamovi的逻辑）和Python中完成，回家后再用真正的免费软件重做一遍。", "duration": "2 个学时（80 分钟）", "goals": ["把问卷结果以 CSV 格式导入统计软件", "为变量设置简短名称、正确的测量尺度和缺失值代码", "将定量变量重新编码分组（Recode）", "执行 Frequencies、Descriptives 和 Crosstabs 分析并读懂输出表", "用 Python（csv、statistics、Counter）编程实现同样的操作", "在考虑小样本局限的前提下对结果作初步解读"], "plan": ["用统计软件处理社会学数据", "将社会学数据录入或导入统计软件环境", "定义变量并执行基本的统计处理操作", "以表格形式查看结果并作初步解读"], "file": "09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "amaliy", "num": 9, "prog": "rat", "title": "使用统计软件处理社会学数据。将社会学数据录入或导入统计软件环境。定义变量并执行基本的统计处理操作。以表格形式查看所得结果并作初步解释", "lead": "16个人回答了你在Google Forms上的问卷，你把结果下载成了CSV文件。现在该把它导入<b>统计软件</b>，正确定义变量，把年龄分组，输出频数、描述统计和交叉表——然后阅读结果并写出初步结论。所有这些你将在页面上的<b>“Mini-Stat”</b>模拟器（按PSPP/Jamovi的逻辑）和Python中完成，回家后再用真正的免费软件重做一遍。", "duration": "2课时（80分钟）", "goals": ["把问卷结果以 CSV 格式导入统计软件", "为变量设置简短名称、正确的测量尺度和缺失值代码", "将定量变量重新编码分组（Recode）", "执行 Frequencies、Descriptives 和 Crosstabs 分析并读懂输出表", "用 Python（csv、statistics、Counter）编程实现同样的操作", "在考虑小样本局限的前提下对结果作初步解读"], "plan": ["用统计软件处理社会学数据", "将社会学数据录入或导入统计软件环境", "定义变量并执行基本的统计处理操作", "以表格形式查看结果并作初步解读"], "file": "09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◎</span><span>数字信息技术</span></a>
@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"CSV （分为逗号的值）","d":"这是一个直线分隔的文本表.Google Forms，Excel 和所有统计程序都能读到它."},
-   {"t":"Import","d":"将外部文件导入应用程序：PSPP  File ▸ 进口数据，Jamowi  ▸ Open （CSV，XLSX，SAV）."},
-   {"t":"O‘zgaruvchi nomi","d":"一个简短的，没有空格的，以字母开始的ID： <code>yosh</code>, <code>q5_qoniqish</code>. 完整的问题文本标签 （label）."},
-   {"t":"测量类型 （Measure）","d":"标称，正数，尺度 （在Java中是连续的）. 该程序决定它提供哪些分析."},
-   {"t":"缺失值","d":"删除空格 （没有值） 或特殊代码 （99， 98） ."},
-   {"t":"进行重新编码","d":"从现有值中创建新的类别：年龄 → 1824， 2534， 35+.结果将被写入一个新变量."},
-   {"t":"Kutilgan chastota","d":"如果没有关系，那么单元中的预期数：行和 × 列和 / N.如果小于 5，则 xi-squared 会变得不可靠."},
-   {"t":"Output (chiqish)","d":"这是一个应用程序生成结果表的窗口. 您可以将其存储并移动到报告中."}
+   {"t":"CSV（Comma-Separated Values）","d":"用逗号分隔的纯文本表格。Google Forms、Excel 和所有统计软件都能读取。"},
+   {"t":"导入","d":"把外部文件导入软件：PSPP — File ▸ Import Data，Jamovi — ☰ ▸ Open（CSV、XLSX、SAV）。"},
+   {"t":"变量名","d":"以字母开头、不含空格的简短标识符：<code>yosh</code>、<code>q5_qoniqish</code>。完整的问题文本是标签（label）。"},
+   {"t":"测量尺度（Measure）","d":"Nominal、Ordinal、Scale（Jamovi 中为 Continuous）。它决定软件提供哪些分析。"},
+   {"t":"缺失值","d":"空单元格（系统缺失值）或特殊代码（99、98）会从分析中排除。"},
+   {"t":"Recode（重新编码）","d":"用现有的值生成新类别：年龄 → “18–24”“25–34”“35+”。结果写入新变量。"},
+   {"t":"期望频数","d":"在没有关联时单元格中的期望值：行合计 × 列合计 / N。若小于5，卡方检验就不可靠。"},
+   {"t":"Output（输出）","d":"软件显示结果表格的窗口。它可以保存并复制到报告中。"}
   ]
   </script></div>
 </section>
@@ -679,14 +679,14 @@ code{color:var(--accent)}
     <tr><td>定义变量</td><td>Variable View</td><td>Data ▸ Setup</td><td>字典（dict）、<code>astype</code></td></tr>
     <tr><td>缺失值</td><td>Missing ▸ Discrete: 99</td><td>Setup ▸ Missing values: <code>== 99</code></td><td><code>if x != 99</code>, <code>na_values=[99]</code></td></tr>
     <tr><td>重新编码</td><td>Transform ▸ Recode into Different Variables</td><td>Data ▸ Transform</td><td><code>if/elif</code> 或根据 <code>pd.cut</code></td></tr>
-    <tr><td>频率：</td><td>Analyze ▸ Descriptive Statistics ▸ Frequencies</td><td>Exploration ▸ Descriptives (Frequency tables)</td><td><code>Counter</code>, <code>value_counts()</code></td></tr>
+    <tr><td>频数</td><td>Analyze ▸ Descriptive Statistics ▸ Frequencies</td><td>Exploration ▸ Descriptives (Frequency tables)</td><td><code>Counter</code>, <code>value_counts()</code></td></tr>
     <tr><td>交叉表</td><td>Analyze ▸ Descriptive Statistics ▸ Crosstabs</td><td>Frequencies ▸ Independent Samples (χ² test)</td><td><code>pd.crosstab</code></td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"您的年龄 （全年）   好变量的名称.","a":false,"e":"这是一个标签 . 名称必须简短且没有空格： <code>yosh</code>."},
-   {"s":"建议将recode结果写入原来的变量.","a":false,"e":"输入新变量 （INTO）：保留原始值"},
-   {"s":"切线表中预期的频率小于5时，我们需要谨慎地看待chi平方结果.","a":true,"e":"这种情况需要费舍尔的精确测试或更大的样本."},
-   {"s":"应用程序在导入时会自动将1，2，3，4，5的价格定义为正数.","a":false,"e":"它们通常是Scale/Continuous，你自己调整."}]
+  [{"s":"“您的年龄（周岁）”是一个好的变量名。","a":false,"e":"这是标签（label）。变量名应简短且不含空格：<code>yosh</code>。"},
+   {"s":"建议把 Recode 结果写入原变量，覆盖原值。","a":false,"e":"应写入新变量（INTO），以保留原始值。"},
+   {"s":"交叉表中期望频数小于5时，应谨慎对待卡方检验结果。","a":true,"e":"这种情况需要使用 Fisher 精确检验或更大的样本。"},
+   {"s":"导入时，软件会把“1, 2, 3, 4, 5”这样的评分自动标记为 Ordinal。","a":false,"e":"软件通常把它们当作普通数值（Scale/Continuous）——尺度要自己改正。"}]
   </script></div>
 </section>
 
@@ -813,7 +813,7 @@ print("Nomlar: " + "; ".join(sarlavha))
   <script type="text/plain" class="kod">
 yoshlar = [int(t) for t in input().split()]
   </script>
-  <script type="application/json" class="testlar">[{"in":"19 22 20 18 25 99 31 21 19 35 20 23 28 19 42 20","out":"N = 15\nO‘rtacha = 24.13","nom":"16 respondent"},{"in":"20 99 99 30","out":"N = 2\nO‘rtacha = 25.00"},{"in":"18 19 20","out":"N = 3\nO‘rtacha = 19.00","nom":"99 yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"19 22 20 18 25 99 31 21 19 35 20 23 28 19 42 20","out":"N = 15\nO‘rtacha = 24.13","nom":"16 respondent"},{"in":"20 99 99 30","out":"N = 2\nO‘rtacha = 25.00"},{"in":"18 19 20","out":"N = 3\nO‘rtacha = 19.00","nom":"没有 99"}]</script>
   <script type="text/plain" class="yechim">
 yoshlar = [int(t) for t in input().split()]
 haqiqiy = [y for y in yoshlar if y != 99]
@@ -825,7 +825,7 @@ print(f"O‘rtacha = {sum(haqiqiy) / len(haqiqiy):.2f}")
   <script type="text/plain" class="kod">
 yoshlar = [int(t) for t in input().split()]
   </script>
-  <script type="application/json" class="testlar">[{"in":"19 22 20 18 25 99 31 21 19 35 20 23 28 19 42 20","out":"18–24: 10\n25–34: 3\n35+: 2\nYo‘q (99): 1"},{"in":"24 25 34 35","out":"18–24: 1\n25–34: 2\n35+: 1\nYo‘q (99): 0","nom":"chegaraviy yoshlar"},{"in":"99 99 60","out":"18–24: 0\n25–34: 0\n35+: 1\nYo‘q (99): 2"}]</script>
+  <script type="application/json" class="testlar">[{"in":"19 22 20 18 25 99 31 21 19 35 20 23 28 19 42 20","out":"18–24: 10\n25–34: 3\n35+: 2\nYo‘q (99): 1"},{"in":"24 25 34 35","out":"18–24: 1\n25–34: 2\n35+: 1\nYo‘q (99): 0","nom":"边界年龄"},{"in":"99 99 60","out":"18–24: 0\n25–34: 0\n35+: 1\nYo‘q (99): 2"}]</script>
   <script type="text/plain" class="yechim">
 yoshlar = [int(t) for t in input().split()]
 a = b = c = d = 0
@@ -876,17 +876,17 @@ print(f"Yo‘q (99): {d}")
   (function(){
     var w=document.getElementById('a09-q'); if(!w) return;
     var W={1:56.25,2:24.13,3:4.68,4:1,5:87.5,6:25,7:4}, T={1:0.06,2:0.011,3:0.011,4:0,5:0.06,6:0.06,7:0};
-    var H={1:'9 / 16 = 56,25% (valid foiz; bu savolda javobsizlar yo‘q).',2:'99 Missing bo‘lganda N = 15, o‘rtacha 24,13.',3:'28,81 − 24,13 = 4,68 yil.',4:'在满足列中，有一个空格.',5:'Shahar: 7 / 8.',6:'Qishloq: 2 / 8.',7:'预期的频率是4.5和3.5，四个都小于5.'};
+    var H={1:'9 / 16 = 56.25%（有效百分比；本题没有未作答者）。',2:'将99设为 Missing 后，N = 15，平均值为24.13。',3:'28,81 − 24,13 = 4,68 yil.',4:'满意度列中有一个空单元格。',5:'Shahar: 7 / 8.',6:'Qishloq: 2 / 8.',7:'期望频数：4.5 和 3.5——四个单元格全部小于5。'};
     w.querySelector('.a09-qc').onclick=function(){ var ok=0, bad=[]; w.querySelectorAll('input').forEach(function(i){ var k=i.getAttribute('data-k'), v=parseFloat(String(i.value).replace(',','.').replace('%','')); var g=!isNaN(v)&&Math.abs(v-W[k])<=T[k]+1e-9; i.className=g?'ok':'no'; if(g) ok++; else bad.push(k); });
-      w.querySelector('.a09-qr').innerHTML=ok===7?'，你读得很好！现在我们来看一下初步的解释.':'To‘g‘ri: <b>'+ok+' / 7</b>. Simulyatorda tegishli tahlilni bajaring va jadvalga qarang. '+(bad.length<=2?'Maslahat: '+bad.map(function(k){return k+') '+H[k];}).join(' '):'');
-      if(window.KG&&window.KG.setScore) window.KG.setScore('a09-q',ok,7,'Output’ni o‘qish'); };
+      w.querySelector('.a09-qr').innerHTML=ok===7?'🎉 你读 Output 读得非常好！现在进入初步解读。':'正确：<b>'+ok+' / 7</b>。请在模拟器中执行相应分析并查看表格。 '+(bad.length<=2?'提示： '+bad.map(function(k){return k+') '+H[k];}).join(' '):'');
+      if(window.KG&&window.KG.setScore) window.KG.setScore('a09-q',ok,7,'读懂 Output'); };
   })();
   </script>
 
   <h3>初步解读</h3>
   <div class="callout def"><span class="ct">范例</span><p>“本次调查共有 16 名受访者（平均年龄 24.1 岁，一人未透露年龄）。其中 56% 表示网购。8 名城市居民中有 7 人网购，而 8 名农村居民中只有 2 人。虽然差异看起来很大，但样本很小（n = 16），且所有单元格的期望频数都小于 5，因此卡方结果（χ² = 6.35；p ≈ 0.012）只能视为近似值。要检验这一结论，还需要更大的样本。”</p></div>
   <div class="w-order" data-title="给解读句子排序" data-desc="初步解读按以下顺序组织：基数 → 总体数字 → 分组 → 检验 → 局限。请把句子排好顺序。"><script type="application/json">
-  ["这项调查涉及16名受访者.","56%的受访者表示他们会在网上购物.","只有87.5%的城市人口和25%的农村人口在网上购物.","千平方测试显示了显著的差异 （p ≈ 0.012）.","但是样本很小，预期的频率低于5，所以结果是概算."]
+  ["共有16名受访者参加了调查。","其中56%表示会网上购物。","城市受访者中87.5%网购，农村受访者中25%网购。","卡方检验显示该差异显著（p ≈ 0.012）。","但样本量小且期望频数低于5——结果仅为近似。"]
   </script></div>
   <div class="w-py" id="py-4" data-title="4. 行百分比" data-desc="第一行输入 k，之后是 k 行「hudud,onlayn」。按字母顺序输出每个地区回答「Ha」的百分比：「Qishloq: 25.0%」。" data-stdin="4\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha">
   <script type="text/plain" class="kod">
@@ -916,9 +916,9 @@ for h in hududlar:
     <tr><td>用 Excel 打开 CSV、保存后再导入</td><td>日期和小数分隔符可能被改变</td><td>直接导入原始 CSV</td></tr>
   </tbody></table></div>
   <div class="w-trials" data-title="先预测，再在 Mini-Stat 中验证"><script type="application/json">
-  [{"t":"Missing’siz Recode","task":"<p>在 Variables 中 <code>yosh</code> 保持空格，然后执行Recode.</p>","predict":{"q":"35+组中有多少人？","o":["2","3","1","0"],"a":1},"result":"<b>3</b> (to‘g‘risi 2)","why":"99 不算是比 35 大的数字，属于 35+.","more":"Avval Missing = 99, keyin Recode — shunda 35+ da 2 kishi va 1 ta yo‘q qiymat."},
-   {"t":"标称变量的描述","task":"<p>分析 ▸ 在 Descriptives 中 <code>hudud</code> 您可以在下面的页面中选择</p>","predict":{"q":"Nima bo‘ladi?","o":["这是一个平均区域","表示程序无法计算文本变量的平均值","显示截图表","Dastur yopiladi"],"a":1},"result":"警告：仅用于大小变量","why":"城市/乡村是名义类别，其中的算法无意义.","more":"使用Frequencies作为名义变量."},
-   {"t":"旋转截图表","task":"<p>在交叉表格中，替换行和列：在线 × 区域</p>","predict":{"q":"χ² qiymati o‘zgaradimi?","o":["是的，是两倍.","没有，它仍然是相同的","Ha, 0 bo‘ladi","Hisoblab bo‘lmaydi"],"a":1},"result":"χ² = 6,35 — o‘zgarmaydi","why":"Xi-kvadrat jadval yo‘nalishiga bog‘liq emas; faqat foizlar (satr/ustun) ma’nosi o‘zgaradi.","more":"所以，请始终检查您的百分比计算方向."}]
+  [{"t":"未设 Missing 就 Recode","task":"<p>在 Variables 中把<code>yosh</code>的 Missing 留空，然后执行 Recode。</p>","predict":{"q":"“35+”组中会有多少人？","o":["2","3","1","0"],"a":1},"result":"<b>3</b>（正确应为2）","why":"代表“未告知”的代码99被当作大于35的数，归入了“35+”组。","more":"先设 Missing = 99，再 Recode——这样35+组有2人，另有1个缺失值。"},
+   {"t":"定类变量的 Descriptives","task":"<p>试着在 Analyze ▸ Descriptives 中选择<code>hudud</code>。</p>","predict":{"q":"会发生什么？","o":["计算出平均地区","软件提示无法为文本变量计算平均值","出现交叉表","软件关闭"],"a":1},"result":"警告：平均值仅适用于 Scale 变量","why":"“Shahar”/“Qishloq”是定类类别，对它们做算术运算没有意义。","more":"定类变量请使用 Frequencies。"},
+   {"t":"转置交叉表","task":"<p>在 Crosstabs 中交换行和列：onlayn × hudud。</p>","predict":{"q":"χ² 值会改变吗？","o":["会，变为两倍","不会，保持不变","会，变为0","无法计算"],"a":1},"result":"χ² = 6.35——不变","why":"卡方值与表格方向无关；改变的只是百分比（行/列）的含义。","more":"因此务必检查百分比是按哪个方向计算的。"}]
   </script></div>
 </section>
 
@@ -940,7 +940,7 @@ satrlar = sorted(set(s for s, _ in juftlar))
 ustunlar = sorted(set(u for _, u in juftlar))
 # kesishma jadval va xi-kvadratni hisoblang
     </script>
-    <script type="application/json" class="testlar">[{"in":"16\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Yo‘q\nQishloq,Ha\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Yo‘q\nShahar,Yo‘q","out":"Qishloq: Ha 2 (25.0%), Yo‘q 6 (75.0%)\nShahar: Ha 7 (87.5%), Yo‘q 1 (12.5%)\nXi-kvadrat = 6.35, df = 1","nom":"16 respondent"},{"in":"4\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha","out":"Qishloq: Ha 1 (50.0%), Yo‘q 1 (50.0%)\nShahar: Ha 2 (100.0%), Yo‘q 0 (0.0%)\nXi-kvadrat = 1.33, df = 1"},{"in":"6\nA,x\nA,y\nB,z\nB,x\nC,y\nC,z","out":"A: x 1 (50.0%), y 1 (50.0%), z 0 (0.0%)\nB: x 1 (50.0%), y 0 (0.0%), z 1 (50.0%)\nC: x 0 (0.0%), y 1 (50.0%), z 1 (50.0%)\nXi-kvadrat = 3.00, df = 4","nom":"3 × 3 jadval"}]</script>
+    <script type="application/json" class="testlar">[{"in":"16\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Yo‘q\nQishloq,Ha\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Yo‘q\nShahar,Yo‘q","out":"Qishloq: Ha 2 (25.0%), Yo‘q 6 (75.0%)\nShahar: Ha 7 (87.5%), Yo‘q 1 (12.5%)\nXi-kvadrat = 6.35, df = 1","nom":"16 respondent"},{"in":"4\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha","out":"Qishloq: Ha 1 (50.0%), Yo‘q 1 (50.0%)\nShahar: Ha 2 (100.0%), Yo‘q 0 (0.0%)\nXi-kvadrat = 1.33, df = 1"},{"in":"6\nA,x\nA,y\nB,z\nB,x\nC,y\nC,z","out":"A: x 1 (50.0%), y 1 (50.0%), z 0 (0.0%)\nB: x 1 (50.0%), y 0 (0.0%), z 1 (50.0%)\nC: x 0 (0.0%), y 1 (50.0%), z 1 (50.0%)\nXi-kvadrat = 3.00, df = 4","nom":"3 × 3 表格"}]</script>
     <script type="text/plain" class="yechim">
 k = int(input())
 juftlar = [input().split(",") for _ in range(k)]
@@ -969,11 +969,11 @@ print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"如何将Google Forms的结果输入到统计程序？","o":["从 Sheets 下载 CSV 并使用 File ▸ Import Data 打开","截图一个结果页面","手动重写每个答案","仅复制图表"],"a":0,"e":"CSV 是一个跨应用程序的通用格式."},
-   {"q":"哪个变量名称是正确的？","o":["<code>q5_qoniqish</code>","<code>5-savol</code>","<code>Internet sifati</code>","<code>qoniqish(1-5)</code>"],"a":0,"e":"一个字母，没有空格和特殊符号."},
-   {"q":"16名受访者中只有1人表示年龄为99岁.在 Missing 定义的描述词中， N 是多少？","o":["15","16","99","1"],"a":0,"e":"如果值为零，则将其从分析中删除."},
-   {"q":"切线表中的预期频率是什么？","o":["行总 × 列总 / N","kuzatilgan / N","行总和 + 列总和","N / kataklar soni"],"a":0,"e":"没有关系的预期数."},
-   {"q":"在所有单元格中，预期的频率都小于5.","o":["将结果显示为预测，更大的样本或费舍尔试验","时间 &lt; 写成固定的 ，因为它是0.05","Jadvalni o‘chirish","手动调整预期频率为 5"],"a":0,"e":"需要小心，因为它违反了正方形的使用规则."}]
+  [{"q":"把 Google Forms 结果导入统计软件的正确方法是什么？","o":["从 Sheets 下载 CSV，再通过 File ▸ Import Data 打开","对结果页面截图","手工重新录入每个回答","只复制图表"],"a":0,"e":"CSV 是各软件间通用的格式。"},
+   {"q":"哪个变量名是正确的？","o":["<code>q5_qoniqish</code>","<code>第5题</code>","<code>网络质量</code>","<code>qoniqish(1-5)</code>"],"a":0,"e":"以字母开头，不含空格和特殊字符。"},
+   {"q":"16名受访者中有一人把年龄填为99（未告知）。设置 Missing 后，Descriptives 中的 N 是多少？","o":["15","16","99","1"],"a":0,"e":"缺失值不参与分析。"},
+   {"q":"交叉表中的期望频数如何计算？","o":["行合计 × 列合计 / N","观察频数 / N","行合计 + 列合计","N / 单元格数"],"a":0,"e":"不存在关联时的期望值。"},
+   {"q":"所有单元格的期望频数都小于5。正确做法是什么？","o":["注明结果仅为近似；扩大样本或用 Fisher 检验","既然 p &lt; 0.05，就写出确定的结论","删除该表格","手工把期望频数改成5"],"a":0,"e":"卡方检验的适用条件不满足——需要谨慎。"}]
   </script></div>
 </section>
 
@@ -1001,7 +1001,7 @@ print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
     <li>写 3–4 句初步解读，并指出小样本的局限。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["Jins × kitob o‘qish (ha/yo‘q); miqdoriy: oyiga kitoblar soni; Recode: 0, 1–2, 3+.","Hudud × sport bilan shug‘ullanish; miqdoriy: haftalik soat; Recode: 0–2, 3–5, 6+.","Kurs × ishlash (ha/yo‘q); miqdoriy: haftalik ish soati; Recode: 0, 1–20, 21+.","Yashash joyi (TTJ/ijara/uy) × xarajatdan qoniqish; miqdoriy: oylik xarajat; Recode: 3 guruh.","Jins × asosiy yangilik manbai; miqdoriy: kunlik daqiqa; Recode: 0–30, 31–60, 61+.","Hudud × my.gov.uz’dan foydalanish; miqdoriy: yil davomidagi murojaatlar soni; Recode: 0, 1–3, 4+.","Jins × volontyorlik; miqdoriy: tadbirlar soni; Recode: 0, 1–2, 3+.","Yosh guruhi × afzal ijtimoiy tarmoq; miqdoriy: kunlik soat; Recode yoshdan.","Kurs × uyqu yetarliligi; miqdoriy: uyqu soati; Recode: &lt;6, 6–8, &gt;8.","Hudud × chet tili o‘rganish; miqdoriy: haftalik soat; Recode: 0, 1–4, 5+.","Jins × onlayn xarid chastotasi; miqdoriy: oylik summa; Recode: 3 guruh.","Kurs × kutubxonadan foydalanish; miqdoriy: oyiga tashriflar; Recode: 0, 1–3, 4+."]
+  ["性别 × 是否读书（是/否）；定量：每月读书本数；Recode：0、1–2、3+。","地区 × 是否运动；定量：每周小时数；Recode：0–2、3–5、6+。","年级 × 是否工作（是/否）；定量：每周工作小时数；Recode：0、1–20、21+。","住所（宿舍/租房/家里）× 支出满意度；定量：月支出；Recode：3组。","性别 × 主要新闻来源；定量：每天分钟数；Recode：0–30、31–60、61+。","地区 × 是否使用 my.gov.uz；定量：全年办事次数；Recode：0、1–3、4+。","性别 × 志愿服务；定量：活动次数；Recode：0、1–2、3+。","年龄组 × 偏好的社交网络；定量：每天小时数；对年龄做 Recode。","年级 × 睡眠是否充足；定量变量：睡眠时数；Recode：&lt;6，6–8，&gt;8。","地区 × 是否学外语；定量：每周小时数；Recode：0、1–4、5+。","性别 × 网购频率；定量：月消费金额；Recode：3组。","年级 × 图书馆使用情况；定量：每月到馆次数；Recode：0、1–3、4+。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1050,34 +1050,34 @@ print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
   function nameOk(n){return /^[A-Za-z][A-Za-z0-9_]{0,15}$/.test(n);}
   /* ---- tasks ---- */
   var T=[
-    ['导入： 16 行和 7 列已导入',function(){return S.rows.length===16&&S.vars.length>=7;}],
-    ['变量：所有 7 个原始列都被赋予一个简短，准确且不重复的名称',function(){if(S.vars.length<7)return false;var seen={};for(var i=0;i<7;i++){var n=S.vars[i].name;if(!nameOk(n)||seen[n.toLowerCase()])return false;seen[n.toLowerCase()]=1;}return true;}],
-    ['Variables： 测量类型与编码书相符 （注意id和满足！）',function(){if(S.vars.length<7)return false;for(var i=0;i<7;i++)if(S.vars[i].meas!==OKM[i])return false;return true;}],
-    ['变量： 年龄为零值 ，已设置99',function(){return S.vars.length>=7&&missSet(S.vars[2]).indexOf('99')>=0;}],
-    ['Recode： 1824 / 2534 / 35+年龄组正确创建 （35岁以上2人）',function(){return !!S.did.rc;}],
-    ['分析： 在线购物变量 Frequencies',function(){return !!S.did.fr;}],
-    ['Analyze: yosh bo‘yicha Descriptives (N = 15)',function(){return !!S.did.de;}],
-    ['分析：地区 × 在线购物 Crosstabs',function(){return !!S.did.ct;}]
+    ['Import：已导入16行、7列',function(){return S.rows.length===16&&S.vars.length>=7;}],
+    ['Variables：7个原始列全部取了简短、正确且不重复的名称',function(){if(S.vars.length<7)return false;var seen={};for(var i=0;i<7;i++){var n=S.vars[i].name;if(!nameOk(n)||seen[n.toLowerCase()])return false;seen[n.toLowerCase()]=1;}return true;}],
+    ['Variables：测量尺度与编码手册一致（注意 id 和满意度！）',function(){if(S.vars.length<7)return false;for(var i=0;i<7;i++)if(S.vars[i].meas!==OKM[i])return false;return true;}],
+    ['Variables：已将年龄的缺失值设为99',function(){return S.vars.length>=7&&missSet(S.vars[2]).indexOf('99')>=0;}],
+    ['Recode：已正确生成年龄组“18–24 / 25–34 / 35+”（35+组有2人）',function(){return !!S.did.rc;}],
+    ['Analyze：对网购变量做 Frequencies',function(){return !!S.did.fr;}],
+    ['Analyze：对年龄做 Descriptives（N = 15）',function(){return !!S.did.de;}],
+    ['Analyze：地区 × 网购的 Crosstabs',function(){return !!S.did.ct;}]
   ];
   var lastN=-1;
   function tasks(){var h='',n=0;T.forEach(function(t){var ok=false;try{ok=t[1]();}catch(e){}if(ok)n++;h+='<div class="'+(ok?'ok':'')+'">'+t[0]+'</div>';});
-    w.querySelector('.a09-ts').innerHTML='<b>Topshiriqlar: '+n+' / '+T.length+'</b>'+h;
-    if(n!==lastN){lastN=n;if(window.KG&&window.KG.setScore&&n>0)window.KG.setScore('a09-app',n,T.length,'Mini-Stat topshiriqlari');}}
+    w.querySelector('.a09-ts').innerHTML='<b>任务： '+n+' / '+T.length+'</b>'+h;
+    if(n!==lastN){lastN=n;if(window.KG&&window.KG.setScore&&n>0)window.KG.setScore('a09-app',n,T.length,'Mini-Stat 任务');}}
   /* ---- panels ---- */
   function show(p){panel=p;w.querySelectorAll('.a09-top button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-p')===p);});draw();}
-  function need(){if(!S.rows.length){P.innerHTML='<p class="a09-note">先在导入窗口中输入数据.</p>';return true;}return false;}
+  function need(){if(!S.rows.length){P.innerHTML='<p class="a09-note">请先在📥导入窗口中导入数据。</p>';return true;}return false;}
   function draw(){
     var h='';
     if(panel==='imp'){
-      h='<p class="a09-note">从Google Forms下载的CSV文本 （请不要更改或添加您自己的信息）. 点击"导入".</p><textarea class="a09-csv" spellcheck="false" aria-label="CSV matni">'+esc(CSV)+'</textarea><div class="a09-row"><button type="button" class="btn sm primary a09-do">导入</button><span class="a09-note">分隔符： 逗号 · 一行： 名字 · 编码： UTF-8</span></div>';
+      h='<p class="a09-note">从 Google Forms 下载的 CSV 文本（保持不变，或粘贴你自己的数据）。点击“导入”。</p><textarea class="a09-csv" spellcheck="false" aria-label="CSV matni">'+esc(CSV)+'</textarea><div class="a09-row"><button type="button" class="btn sm primary a09-do">📥 导入</button><span class="a09-note">分隔符：逗号 · 首行：名称 · 编码：UTF-8</span></div>';
       P.innerHTML=h;
       P.querySelector('.a09-do').onclick=function(){
         var lines=P.querySelector('.a09-csv').value.replace(/\r/g,'').split('\n').filter(function(l){return l.trim()!=='';});
-        if(lines.length<2){say('CSV 是空的，或仅包含标题.');return;}
+        if(lines.length<2){say('CSV 为空或只有表头。');return;}
         var head=lines[0].split(','), rows=lines.slice(1).map(function(l){var a=l.split(',');while(a.length<head.length)a.push('');return a.slice(0,head.length).map(function(x){x=x.trim();return x===''?null:(isNaN(x)?x:parseFloat(x));});});
         S.vars=head.map(function(t,i){var num=rows.every(function(r){return r[i]===null||typeof r[i]==='number';});return {lab:t.trim(),name:t.trim(),meas:num?'Scale':'Nominal',miss:''};});
         S.rows=rows; S.did={}; save(); outs=[];
-        say('✅ Import tugadi: <b>'+rows.length+'</b> satr, <b>'+head.length+'</b> 列. 该程序将数字列自动标记为"Scale"，文本列则是"Nominal". 在变量窗口中检查它.');
+        say('✅ 导入完成：<b>'+rows.length+'</b> 作为行，<b>'+head.length+'</b> 列。软件自动将数值列标记为“Scale”，文本列标记为“Nominal”——请在🏷 Variables 窗口中检查。');
         tasks(); show('dv');
       };
       return;
@@ -1086,32 +1086,32 @@ print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
     if(panel==='dv'){
       h='<table><thead><tr><th></th>'+S.vars.map(function(v){return '<th title="'+esc(v.lab)+'">'+esc(v.name.length>18?v.name.slice(0,17)+'…':v.name)+'</th>';}).join('')+'</tr></thead><tbody>';
       S.rows.forEach(function(r,j){h+='<tr><th>'+(j+1)+'</th>'+r.map(function(x,i){var m=isMiss(S.vars[i],x);return '<td class="'+(typeof x==='number'?'n ':'')+(m?'m':'')+'">'+(x===null?'':esc(x))+'</td>';}).join('')+'</tr>';});
-      P.innerHTML=h+'</tbody></table><p class="a09-note">红色斜标记为没有值的单元格.</p>';
+      P.innerHTML=h+'</tbody></table><p class="a09-note">红色斜体——被标记为缺失值的单元格。</p>';
       return;
     }
     if(panel==='vv'){
-      h='<table><thead><tr><th>#</th><th>Name</th><th>Label (savol)</th><th>Measure</th><th>Missing</th><th>Qiymatlar</th></tr></thead><tbody>';
-      S.vars.forEach(function(v,i){var u=cats(i);h+='<tr><td>'+(i+1)+'</td><td><input type="text" data-i="'+i+'" data-f="name" value="'+esc(v.name)+'" size="14" class="'+(nameOk(v.name)?'':'bad')+'" aria-label="nom"></td><td style="white-space:normal;max-width:240px">'+esc(v.lab)+'</td><td><select data-i="'+i+'" data-f="meas" aria-label="shkala">'+['Nominal','Ordinal','Scale'].map(function(o){return '<option'+(v.meas===o?' selected':'')+'>'+o+'</option>';}).join('')+'</select></td><td><input type="text" data-i="'+i+'" data-f="miss" value="'+esc(v.miss||'')+'" size="6" placeholder="None" aria-label="yo‘q qiymat"></td><td style="white-space:normal;max-width:200px">'+esc(u.slice(0,6).join(', ')+(u.length>6?' …':''))+'</td></tr>';});
-      P.innerHTML=h+'</tbody></table><p class="a09-note">名称：以字母开头，只有拉丁字母，数字和 _ （没有空格，≤16个符号）. 一些无值：98，99.</p>';
-      P.querySelectorAll('input,select').forEach(function(el){el.addEventListener('change',function(){var i=+el.getAttribute('data-i'),f=el.getAttribute('data-f');S.vars[i][f]=el.value.trim();if(f==='name'){el.className=nameOk(S.vars[i].name)?'':'bad';if(!nameOk(S.vars[i].name))say('⚠ «'+esc(S.vars[i].name)+'» — yaroqsiz nom.');else say('');}save();tasks();});});
+      h='<table><thead><tr><th>#</th><th>Name</th><th>Label（问题）</th><th>Measure</th><th>Missing</th><th>取值</th></tr></thead><tbody>';
+      S.vars.forEach(function(v,i){var u=cats(i);h+='<tr><td>'+(i+1)+'</td><td><input type="text" data-i="'+i+'" data-f="name" value="'+esc(v.name)+'" size="14" class="'+(nameOk(v.name)?'':'bad')+'" aria-label="nom"></td><td style="white-space:normal;max-width:240px">'+esc(v.lab)+'</td><td><select data-i="'+i+'" data-f="meas" aria-label="shkala">'+['Nominal','Ordinal','Scale'].map(function(o){return '<option'+(v.meas===o?' selected':'')+'>'+o+'</option>';}).join('')+'</select></td><td><input type="text" data-i="'+i+'" data-f="miss" value="'+esc(v.miss||'')+'" size="6" placeholder="None" aria-label="缺失值"></td><td style="white-space:normal;max-width:200px">'+esc(u.slice(0,6).join(', ')+(u.length>6?' …':''))+'</td></tr>';});
+      P.innerHTML=h+'</tbody></table><p class="a09-note">名称：以字母开头，只能用拉丁字母、数字和 _（无空格，≤ 16个字符）。多个缺失值写成“98, 99”。</p>';
+      P.querySelectorAll('input,select').forEach(function(el){el.addEventListener('change',function(){var i=+el.getAttribute('data-i'),f=el.getAttribute('data-f');S.vars[i][f]=el.value.trim();if(f==='name'){el.className=nameOk(S.vars[i].name)?'':'bad';if(!nameOk(S.vars[i].name))say('⚠ «'+esc(S.vars[i].name)+'» 不是有效的名称。');else say('');}save();tasks();});});
       return;
     }
     if(panel==='rc'){
       var sc=S.vars.map(function(v,i){return [v,i];}).filter(function(p){return p[0].meas==='Scale';});
-      h='<p class="a09-note">Transform ▸ Recode into Different Variables.规则： 1824 → 1824， 2534 → 2534， 35及以上 → 35+.没有值 → 没有值</p><div class="a09-row">来源： <select class="a09-src">'+sc.map(function(p){return '<option value="'+p[1]+'">'+esc(p[0].name)+'</option>';}).join('')+'</select> → 新的变量： <input type="text" class="a09-nn" value="yosh_guruh" size="12"><button type="button" class="btn sm primary a09-rc">▶ 工作情况</button></div>';
+      h='<p class="a09-note">Transform ▸ Recode into Different Variables。规则：18–24 → “18–24”，25–34 → “25–34”，35及以上 → “35+”。缺失值 → 缺失值。</p><div class="a09-row">来源：<select class="a09-src">'+sc.map(function(p){return '<option value="'+p[1]+'">'+esc(p[0].name)+'</option>';}).join('')+'</select> → 新变量：<input type="text" class="a09-nn" value="yosh_guruh" size="12"><button type="button" class="btn sm primary a09-rc">▶ 执行</button></div>';
       P.innerHTML=h;
       if(P.querySelector('.a09-src option[value="2"]')) P.querySelector('.a09-src').value='2';
       P.querySelector('.a09-rc').onclick=function(){
         var src=+P.querySelector('.a09-src').value, nn=P.querySelector('.a09-nn').value.trim(), v=S.vars[src];
-        if(!nameOk(nn)){say('新变量的名称是无效的.');return;}
+        if(!nameOk(nn)){say('新变量名称无效。');return;}
         var j=-1;S.vars.forEach(function(x,i){if(i>=7&&x.name.toLowerCase()===nn.toLowerCase())j=i;});
         var vals=S.rows.map(function(r){var x=r[src];if(isMiss(v,x))return null;return x<=24?'18–24':(x<=34?'25–34':'35+');});
         if(j<0){j=S.vars.length;S.vars.push({lab:v.lab+' (guruhlar)',name:nn,meas:'Ordinal',miss:''});S.rows.forEach(function(r){r.push(null);});}
         S.rows.forEach(function(r,k){r[j]=vals[k];});
-        var c={'18–24':0,'25–34':0,'35+':0,'yo‘q':0};vals.forEach(function(x){c[x===null?'yo‘q':x]++;});
+        var c={'18–24':0,'25–34':0,'35+':0,'否':0};vals.forEach(function(x){c[x===null?'否':x]++;});
         var good=(src===2&&c['35+']===2&&c['18–24']===10&&c['25–34']===3);
         if(good)S.did.rc=1; save(); tasks();
-        say((good?'✅ ':'⚠ ')+'Recode tayyor: 18–24 — <b>'+c['18–24']+'</b>, 25–34 — <b>'+c['25–34']+'</b>, 35+ — <b>'+c['35+']+'</b>, yo‘q — <b>'+c['yo‘q']+'</b>.'+(src===2&&c['35+']===3?' 35+ guruhida 3 kishi — 99 «aytmadi» kodi ham shu yerga tushdi! Avval Variables’da Missing = 99 qiling.':''));
+        say((good?'✅ ':'⚠ ')+'重新编码完成：18–24 — <b>'+c['18–24']+'</b>, 25–34 — <b>'+c['25–34']+'</b>, 35+ — <b>'+c['35+']+'</b>，否——<b>'+c['否']+'</b>.'+(src===2&&c['35+']===3?' 35+组中有3人——代表“未告知”的代码99也落在这里了！请先在 Variables 中设置 Missing = 99。':''));
       };
       return;
     }
@@ -1119,8 +1119,8 @@ print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
       var opts=S.vars.map(function(v,i){return '<option value="'+i+'">'+esc(v.name)+' ('+v.meas+')</option>';}).join('');
       h='<div class="a09-row"><b>Frequencies:</b> <select class="a09-fv">'+opts+'</select><button type="button" class="btn sm primary a09-fr">▶</button></div>'+
         '<div class="a09-row"><b>Descriptives:</b> <select class="a09-dv">'+opts+'</select><button type="button" class="btn sm primary a09-de">▶</button></div>'+
-        '<div class="a09-row"><b>Crosstabs:</b> satr <select class="a09-cr">'+opts+'</select> × ustun <select class="a09-cc">'+opts+'</select><button type="button" class="btn sm primary a09-ct">▶</button></div>'+
-        '<p class="a09-note">结果将记录在输出窗口中.</p>';
+        '<div class="a09-row"><b>Crosstabs:</b> 行 <select class="a09-cr">'+opts+'</select> × 列 <select class="a09-cc">'+opts+'</select><button type="button" class="btn sm primary a09-ct">▶</button></div>'+
+        '<p class="a09-note">结果会写入📄 Output 窗口。</p>';
       P.innerHTML=h;
       P.querySelector('.a09-cr').value='3'; P.querySelector('.a09-cc').value='4'; P.querySelector('.a09-fv').value='4'; P.querySelector('.a09-dv').value='2';
       P.querySelector('.a09-fr').onclick=function(){freq(+P.querySelector('.a09-fv').value);};
@@ -1129,34 +1129,34 @@ print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
       return;
     }
     if(panel==='out'){
-      P.innerHTML=outs.length?outs.join(''):'<p class="a09-note">输出空白. 在分析窗口中进行分析</p>';
+      P.innerHTML=outs.length?outs.join(''):'<p class="a09-note">Output 为空。请在📊 Analyze 窗口中执行分析。</p>';
       return;
     }
   }
   function emit(html){outs.unshift('<div class="a09-blk">'+html+'</div>');save();tasks();show('out');}
   function freq(i){
     var v=S.vars[i], xs=col(i), N=xs.length, miss=xs.filter(function(x){return isMiss(v,x);}).length, V=N-miss, u=cats(i), cum=0;
-    var h='<div class="a09-cap">Frequencies: '+esc(v.name)+'</div><div class="a09-note">'+esc(v.lab)+'</div><table><thead><tr><th></th><th>频率：</th><th>% 的值</th><th>有效的百分比</th><th>累积百分比</th></tr></thead><tbody>';
+    var h='<div class="a09-cap">Frequencies: '+esc(v.name)+'</div><div class="a09-note">'+esc(v.lab)+'</div><table><thead><tr><th></th><th>Frequency</th><th>Percent</th><th>Valid Percent</th><th>Cumulative Percent</th></tr></thead><tbody>';
     u.forEach(function(c){var f=xs.filter(function(x){return x===c;}).length, vp=f/V*100; cum+=vp; h+='<tr><td>'+esc(c)+'</td><td class="n">'+f+'</td><td class="n">'+f1(f/N*100)+'</td><td class="n">'+f1(vp)+'</td><td class="n">'+(v.meas==='Nominal'?'':f1(cum))+'</td></tr>';});
     h+='<tr><td><b>Total (valid)</b></td><td class="n">'+V+'</td><td class="n">'+f1(V/N*100)+'</td><td class="n">100.0</td><td></td></tr><tr><td class="m">Missing</td><td class="n">'+miss+'</td><td class="n">'+f1(miss/N*100)+'</td><td></td><td></td></tr><tr><td><b>Total</b></td><td class="n">'+N+'</td><td class="n">100.0</td><td></td><td></td></tr></tbody></table>';
-    if(v.meas==='Scale'&&u.length>8) h+='<div class="a09-warn">Scale变量有很多唯一的值，而 Descriptives 或 Recode 更为方便.</div>';
-    if(v.meas==='Nominal') h+='<div class="a09-note">没有指定名义变量的累积百分比.</div>';
+    if(v.meas==='Scale'&&u.length>8) h+='<div class="a09-warn">⚠ Scale 变量的不同取值很多——用 Descriptives 或 Recode 更方便。</div>';
+    if(v.meas==='Nominal') h+='<div class="a09-note">定类变量——未显示累计百分比。</div>';
     if(i===4) S.did.fr=1;
     emit(h);
   }
   function desc(i){
     var v=S.vars[i], xs=col(i), N=xs.length;
-    if(v.meas!=='Scale'||xs.some(function(x){return x!==null&&!isMiss(v,x)&&typeof x!=='number';})){emit('<div class="a09-cap">Descriptives: '+esc(v.name)+'</div><div class="a09-warn">⚠ '+esc(v.name)+' — '+v.meas+(xs.some(function(x){return typeof x==='string';})?', matnli':'')+' 一个变量. 平均值和SD仅适用于Scale （数量） 变量. 使用Frequencies来定义类别.</div>');return;}
+    if(v.meas!=='Scale'||xs.some(function(x){return x!==null&&!isMiss(v,x)&&typeof x!=='number';})){emit('<div class="a09-cap">Descriptives: '+esc(v.name)+'</div><div class="a09-warn">⚠ '+esc(v.name)+' — '+v.meas+(xs.some(function(x){return typeof x==='string';})?'，文本型':'')+' 变量。平均值和 SD 只对 Scale（定量）变量有意义。类别变量请使用 Frequencies。</div>');return;}
     var a=xs.filter(function(x){return !isMiss(v,x);}), n=a.length, s=0; a.forEach(function(x){s+=x;}); var mu=s/n, q=0; a.forEach(function(x){q+=(x-mu)*(x-mu);}); var b=a.slice().sort(function(p,r){return p-r;}), me=n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2;
-    var h='<div class="a09-cap">Descriptives: '+esc(v.name)+'</div><div class="a09-note">'+esc(v.lab)+'</div><table><thead><tr><th>没有 （有效）</th><th>没有了</th><th>平均值</th><th>中位数</th><th>时间偏差</th><th>最低值</th><th>最多的</th></tr></thead><tbody><tr><td class="n">'+n+'</td><td class="n">'+(N-n)+'</td><td class="n">'+f2(mu)+'</td><td class="n">'+f2(me)+'</td><td class="n">'+f2(Math.sqrt(q/(n-1)))+'</td><td class="n">'+b[0]+'</td><td class="n">'+b[n-1]+'</td></tr></tbody></table>';
-    if(i===2&&n===16) h+='<div class="a09-warn">⚠ Maximum = 99! «Aytmadi» kodi yosh sifatida hisoblandi. Variables’da Missing = 99 qiling.</div>';
+    var h='<div class="a09-cap">Descriptives: '+esc(v.name)+'</div><div class="a09-note">'+esc(v.lab)+'</div><table><thead><tr><th>N (valid)</th><th>Missing</th><th>Mean</th><th>Median</th><th>Std. Deviation</th><th>Minimum</th><th>Maximum</th></tr></thead><tbody><tr><td class="n">'+n+'</td><td class="n">'+(N-n)+'</td><td class="n">'+f2(mu)+'</td><td class="n">'+f2(me)+'</td><td class="n">'+f2(Math.sqrt(q/(n-1)))+'</td><td class="n">'+b[0]+'</td><td class="n">'+b[n-1]+'</td></tr></tbody></table>';
+    if(i===2&&n===16) h+='<div class="a09-warn">⚠ Maximum = 99！“未告知”代码被当作年龄计算了。请在 Variables 中设置 Missing = 99。</div>';
     if(i===2&&n===15) S.did.de=1;
     emit(h);
   }
   function cross(r,c){
-    if(r===c){say('选择不同的行和列变量.');return;}
+    if(r===c){say('请为行和列选择不同的变量。');return;}
     var vr=S.vars[r], vc=S.vars[c], R=cats(r), C=cats(c);
-    if(vr.meas==='Scale'||vc.meas==='Scale'){emit('<div class="a09-cap">交叉标签</div><div class="a09-warn">分值表适用于名义变量. 先重新编码缩放变量</div>');return;}
+    if(vr.meas==='Scale'||vc.meas==='Scale'){emit('<div class="a09-cap">Crosstabs</div><div class="a09-warn">⚠ 交叉表用于分类（Nominal/Ordinal）变量。Scale 变量请先做 Recode。</div>');return;}
     var O=R.map(function(){return C.map(function(){return 0;});}), N=0;
     S.rows.forEach(function(row){var a=row[r],b=row[c];if(isMiss(vr,a)||isMiss(vc,b))return;O[R.indexOf(a)][C.indexOf(b)]++;N++;});
     var rt=O.map(function(x){return x.reduce(function(p,q){return p+q;},0);}), ctot=C.map(function(_,j){return O.reduce(function(p,x){return p+x[j];},0);});
@@ -1166,14 +1166,14 @@ print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
     var x2=0, low=0;
     R.forEach(function(_,i){C.forEach(function(_,j){var e=rt[i]*ctot[j]/N; if(e<5) low++; if(e>0) x2+=(O[i][j]-e)*(O[i][j]-e)/e;});});
     var df=(R.length-1)*(C.length-1), p=df>0?gammq(df/2,x2/2):1;
-    h+='<div class="a09-cap">千平方测试</div><table><thead><tr><th></th><th>值 （%）</th><th>df 的值</th><th>标签： （2面）</th></tr></thead><tbody><tr><td>皮尔森千平方</td><td class="n">'+f2(x2)+'</td><td class="n">'+df+'</td><td class="n">'+(p<0.001?'&lt;.001':p.toFixed(3).replace(/^0/,''))+'</td></tr><tr><td>有效事件的数</td><td class="n">'+N+'</td><td></td><td></td></tr></tbody></table>';
-    h+='<div class="a09-note">'+low+' cells ('+f1(low/(R.length*C.length)*100)+'%） 预计数量小于5</div>';
-    if(low>0) h+='<div class="a09-warn">有小于5的预期频率. chi-square结果是大致的. 我们需要更大的样本或费舍尔精确测试.</div>';
+    h+='<div class="a09-cap">Chi-Square Tests</div><table><thead><tr><th></th><th>Value</th><th>df</th><th>Asymp. Sig. (2-sided)</th></tr></thead><tbody><tr><td>Pearson Chi-Square</td><td class="n">'+f2(x2)+'</td><td class="n">'+df+'</td><td class="n">'+(p<0.001?'&lt;.001':p.toFixed(3).replace(/^0/,''))+'</td></tr><tr><td>N of Valid Cases</td><td class="n">'+N+'</td><td></td><td></td></tr></tbody></table>';
+    h+='<div class="a09-note">'+low+' cells ('+f1(low/(R.length*C.length)*100)+'%) have expected count less than 5.</div>';
+    if(low>0) h+='<div class="a09-warn">⚠ 存在期望频数小于5的单元格——卡方结果仅为近似。需要更大样本或 Fisher 精确检验。</div>';
     if((r===3&&c===4)||(r===4&&c===3)) S.did.ct=1;
     emit(h);
   }
   w.querySelectorAll('.a09-top button').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-p'));});});
-  w.querySelector('.a09-reset').onclick=function(){if(!confirm('模拟器中的所有工作都将被删除. 请继续下去？'))return;S={vars:[],rows:[],did:{}};outs=[];save();say('');tasks();show('imp');};
+  w.querySelector('.a09-reset').onclick=function(){if(!confirm('你在模拟器中的所有操作都将被删除。是否继续？'))return;S={vars:[],rows:[],did:{}};outs=[];save();say('');tasks();show('imp');};
   tasks(); show(S.rows.length?'vv':'imp');
 })();
 </script>
@@ -1351,7 +1351,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1365,7 +1365,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1374,7 +1374,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1386,7 +1386,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1497,7 +1497,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

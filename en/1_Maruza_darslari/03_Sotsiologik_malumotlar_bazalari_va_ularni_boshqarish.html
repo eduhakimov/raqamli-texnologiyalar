@@ -659,16 +659,16 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Database","d":"An orderly structured and interconnected collection of data on a particular subject: respondents, answers, questions."},
-   {"t":"MBBT (DBMS)","d":"A database management system: software for creating, filling, querying and protecting a database (MS Access, MySQL, PostgreSQL, SQLite)."},
-   {"t":"Jadval (table)","d":"The main element of a relational database: a structure of rows and columns."},
-   {"t":"Yozuv (record)","d":"One row in a table — information about one object. In sociology, usually one respondent."},
-   {"t":"Maydon (field)","d":"A column in a table — one characteristic (variable): age, gender, region."},
-   {"t":"Primary key","d":"A field that uniquely identifies each record: respondent_id. It is not repeated and cannot be empty."},
-   {"t":"Foreign key","d":"Boshqa jadvalning birlamchi kalitiga ishora qiluvchi maydon: javoblar.respondent_id → respondentlar.id."},
-   {"t":"SQL","d":"Structured Query Language — the language for working with relational databases: SELECT, INSERT, UPDATE, DELETE."},
-   {"t":"CRUD","d":"Create, Read, Update, Delete — create, read (search), update, delete: the four basic operations in a database."},
-   {"t":"Codebook","d":"Har bir maydon nimani bildirishi, qanday kodlanganini (1 — erkak, 2 — ayol) tavsiflovchi hujjat; ma’lumotlar lug‘ati."}
+   {"t":"Database","d":"An organised, interrelated collection of data on a particular subject: respondents, answers, questions."},
+   {"t":"DBMS","d":"Database management system: software for creating, filling, querying and protecting a database (MS Access, MySQL, PostgreSQL, SQLite)."},
+   {"t":"Table","d":"The basic element of a relational database: a structure made of rows and columns."},
+   {"t":"Record (record)","d":"One row of a table holds data about one object. In sociology it is usually one respondent."},
+   {"t":"Field (field)","d":"A column of a table is one characteristic (variable): age, sex, area."},
+   {"t":"Primary key","d":"A field that uniquely identifies each record: respondent_id. It is never repeated and never empty."},
+   {"t":"Foreign key","d":"A field that refers to the primary key of another table: javoblar.respondent_id → respondentlar.id."},
+   {"t":"SQL","d":"Structured Query Language, the language for working with relational databases: SELECT, INSERT, UPDATE, DELETE."},
+   {"t":"CRUD","d":"Create, Read, Update, Delete: the four basic operations on a database (creating, reading or searching, updating, deleting)."},
+   {"t":"Codebook","d":"A document describing what each field means and how it is coded (1 = male, 2 = female); a data dictionary."}
   ]
   </script></div>
 </section>
@@ -687,7 +687,7 @@ code{color:var(--accent)}
         <rect x="40" y="78" width="460" height="30" rx="6" fill="#FDE68A"/>
         <g fill="#1A2233"><text x="60" y="98">1</text><text x="140" y="98">female</text><text x="220" y="98">19</text><text x="300" y="98">Andijan</text><text x="410" y="98">3.5</text></g>
         <rect x="40" y="112" width="460" height="30" rx="6" fill="#F7F5F0" stroke="#D6D3CC"/>
-        <g fill="#1A2233"><text x="60" y="132">2</text><text x="140" y="132">erkak</text><text x="220" y="132">21</text><text x="300" y="132">Asaka</text><text x="410" y="132">2.0</text></g>
+        <g fill="#1A2233"><text x="60" y="132">2</text><text x="140" y="132">male</text><text x="220" y="132">21</text><text x="300" y="132">Asaka</text><text x="410" y="132">2.0</text></g>
         <rect x="40" y="146" width="460" height="30" rx="6" fill="#F7F5F0" stroke="#D6D3CC"/>
         <g fill="#1A2233"><text x="60" y="166">3</text><text x="140" y="166">female</text><text x="220" y="166">20</text><text x="300" y="166">Xonobod</text><text x="410" y="166">4.0</text></g>
         <rect x="206" y="34" width="62" height="148" rx="10" fill="none" stroke="#F2706A" stroke-width="2.5" stroke-dasharray="6 4"/>
@@ -705,7 +705,7 @@ code{color:var(--accent)}
 
   <div class="table-wrap"><div class="cap">Table 3.1. Database terms and their sociological “translation”</div>
   <table><thead><tr><th>Database term</th><th>Synonym</th><th>In sociology</th></tr></thead><tbody>
-    <tr><td>Table</td><td>relation, table</td><td>the data array of survey results</td></tr>
+    <tr><td>Schedule</td><td>relation, table</td><td>the data array of survey results</td></tr>
     <tr><td>Record</td><td>row, record</td><td>one respondent (or one family, mahalla, post)</td></tr>
     <tr><td>Field</td><td>column, field, attribute</td><td>variable: age, sex, opinion</td></tr>
     <tr><td>Field type</td><td>data type</td><td>type of measurement: number (age), text (comment), date</td></tr>
@@ -725,12 +725,12 @@ code{color:var(--accent)}
     <svg viewBox="0 0 660 200" role="img" aria-label="Linked tables">
       <defs><marker id="m03-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#465068"/></marker></defs>
       <g font-family="Nunito, sans-serif" font-size="13">
-        <rect x="20" y="30" width="180" height="140" rx="14" fill="#99F6E4"/><text x="110" y="54" text-anchor="middle" font-weight="700" fill="#1A2233">respondentlar</text>
+        <rect x="20" y="30" width="180" height="140" rx="14" fill="#99F6E4"/><text x="110" y="54" text-anchor="middle" font-weight="700" fill="#1A2233">respondents</text>
         <g fill="#1A2233"><text x="36" y="82">🔑 id</text><text x="36" y="104">sex</text><text x="36" y="126">tug_yil</text><text x="36" y="148">region</text></g>
         <rect x="240" y="30" width="180" height="140" rx="14" fill="#FDE68A"/><text x="330" y="54" text-anchor="middle" font-weight="700" fill="#1A2233">javoblar</text>
         <g fill="#1A2233"><text x="256" y="82">🔑 javob_id</text><text x="256" y="104">🔗 respondent_id</text><text x="256" y="126">🔗 savol_id</text><text x="256" y="148">value</text></g>
         <rect x="460" y="30" width="180" height="140" rx="14" fill="#C4B5FD"/><text x="550" y="54" text-anchor="middle" font-weight="700" fill="#1A2233">questions</text>
-        <g fill="#1A2233"><text x="476" y="82">🔑 id</text><text x="476" y="104">text</text><text x="476" y="126">type</text><text x="476" y="148">shkala</text></g>
+        <g fill="#1A2233"><text x="476" y="82">🔑 id</text><text x="476" y="104">text</text><text x="476" y="126">type</text><text x="476" y="148">scale</text></g>
         <path d="M252,100 C215,100 100,100 70,82" fill="none" stroke="#465068" stroke-width="2" marker-end="url(#m03-ar)"/>
         <path d="M400,122 C440,122 470,100 488,84" fill="none" stroke="#465068" stroke-width="2" marker-end="url(#m03-ar)"/>
         <text x="330" y="192" text-anchor="middle" fill="#465068" font-size="12">one respondent — many answers (1 : N);  one question — many answers (1 : N)</text>
@@ -761,10 +761,10 @@ code{color:var(--accent)}
     var w=document.getElementById('m03-pk'); if(!w) return;
     var C=['anketa_kodi','ism','yosh','telefon','hudud'];
     var R=[['A-101','Dilnoza','19','+998 90 …12','Andijan'],['A-102','Jasur','20','','Asaka'],['A-103','Dilnoza','19','+998 93 …45','Andijan'],['A-104','Sardor','21','+998 90 …12','Xonobod'],['A-105','Malika','20','+998 97 …78','Asaka']];
-    var M={0:'✅ <b>anketa_kodi</b> — the right choice! Every value is unique and not empty. In addition, it does not reveal the respondent — an ideal key for a sociologist.',1:'❌ <b>ism</b> repeats (two “Dilnoza”s). Besides, a name is personal data: making it a key and spreading it through the whole database violates privacy.',2:'❌ <b>yosh</b> repeats a lot — it cannot be a key.',3:'❌ <b>telefon</b>: one value is empty and one repeats (a shared family phone). It is also personal data.',4:'❌ <b>hudud</b> is a category; many respondents come from the same region.'};
+    var M={0:'✅ <b>anketa_kodi</b> is the right choice! Every value is unique and non-empty. It also does not reveal who the respondent is: an ideal key for a sociologist.',1:'❌ <b>ism</b> repeats (two people called “Dilnoza”). A name is also personal data: making it a key and spreading it across the database breaches confidentiality.',2:'❌ <b>yosh</b> repeats many times, so it cannot be a key.',3:'❌ <b>telefon</b>: one value is empty and one repeats (a family phone). It is personal data too.',4:'❌ <b>hudud</b> is a category: many respondents come from the same area.'};
     var tr=w.querySelector('thead tr'), tb=w.querySelector('tbody');
     C.forEach(function(c,i){ var th=document.createElement('th'); th.textContent=c; th.addEventListener('click',function(){ chk(i); }); tr.appendChild(th); });
-    R.forEach(function(r){ var t=document.createElement('tr'); r.forEach(function(v){ var td=document.createElement('td'); td.textContent=v||'(bo‘sh)'; t.appendChild(td); }); tb.appendChild(t); });
+    R.forEach(function(r){ var t=document.createElement('tr'); r.forEach(function(v){ var td=document.createElement('td'); td.textContent=v||'(empty)'; t.appendChild(td); }); tb.appendChild(t); });
     function chk(i){
       var cnt={}; R.forEach(function(r){ cnt[r[i]]=(cnt[r[i]]||0)+1; });
       [].forEach.call(tb.rows,function(row,k){ [].forEach.call(row.cells,function(td,j){ td.className=''; if(j===i){ var v=R[k][i]; td.className= !v?'emp':(cnt[v]>1?'dup':'uni'); } }); });
@@ -821,9 +821,9 @@ code{color:var(--accent)}
     <h4 style="margin-top:0">🗄 Respondent database <small style="color:var(--muted)">(students and social networks)</small></h4>
     <div class="m03-ms"></div>
     <div class="m03-f">
-      <label>Gender<select class="f-j"><option value="ayol">female</option><option>erkak</option></select></label>
+      <label>Gender<select class="f-j"><option value="ayol">female</option><option value="erkak">male</option></select></label>
       <label>Age<input class="f-y" type="number" value="19"></label>
-      <label>Region<select class="f-h"><option value="Andijon">Andijan</option><option>Asaka</option><option>Xonobod</option><option>Shahrixon</option></select></label>
+      <label>Area<select class="f-h"><option value="Andijon">Andijan</option><option>Asaka</option><option>Xonobod</option><option>Shahrixon</option></select></label>
       <label>Year<select class="f-k"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
       <label>Hours a day on social networks<input class="f-s" type="number" step="0.5" value="3"></label>
       <label>&nbsp;<button class="btn primary sm f-go" type="button">➕ Add</button></label>
@@ -842,10 +842,10 @@ code{color:var(--accent)}
     var w=document.getElementById('m03-db'); if(!w) return;
     var D=[{id:1,j:'ayol',y:19,h:'Andijan',k:1,s:3.5},{id:2,j:'erkak',y:21,h:'Asaka',k:3,s:2},{id:3,j:'ayol',y:20,h:'Xonobod',k:2,s:4},{id:4,j:'erkak',y:18,h:'Andijan',k:1,s:5.5},{id:5,j:'ayol',y:22,h:'Asaka',k:4,s:1.5},{id:6,j:'erkak',y:20,h:'Shahrixon',k:2,s:3},{id:7,j:'ayol',y:19,h:'Asaka',k:2,s:6},{id:8,j:'ayol',y:20,h:'Xonobod',k:2,s:4}];
     var nid=9, edit=null;
-    var MS=[['ins','➕ Add a new respondent (INSERT)'],['val','🛡 Try entering a record with age 150 — what does the database do?'],['whr','🔎 Show only the respondents from Asaka (WHERE)'],['ord','↕ Sort by age in descending order (ORDER BY … DESC)'],['upd','✏ Edit any record and save it (UPDATE)'],['del','🗑 Record 8 is a duplicate of record 3 — delete it (DELETE)']];
+    var MS=[['ins','➕ Add a new respondent (INSERT)'],['val','🛡 Try entering a record with age 150: what will the database do?'],['whr','🔎 Show only the respondents from Asaka (WHERE)'],['ord','↕ Sort by age in descending order (ORDER BY … DESC)'],['upd','✏ Edit any record and save it (UPDATE)'],['del','🗑 Record 8 duplicates record 3: delete it (DELETE)']];
     var done={};
     var ms=w.querySelector('.m03-ms'); MS.forEach(function(m){ var d=document.createElement('div'); d.dataset.k=m[0]; d.textContent='⬜ '+m[1]; ms.appendChild(d); });
-    function ok(k){ if(done[k]) return; done[k]=1; var d=ms.querySelector('[data-k="'+k+'"]'); d.className='ok'; d.textContent=d.textContent.replace('⬜','✅'); var n=Object.keys(done).length; if(window.KG&&window.KG.setScore) window.KG.setScore('m03-db',n,MS.length,'Tasks for the respondents database'); }
+    function ok(k){ if(done[k]) return; done[k]=1; var d=ms.querySelector('[data-k="'+k+'"]'); d.className='ok'; d.textContent=d.textContent.replace('⬜','✅'); var n=Object.keys(done).length; if(window.KG&&window.KG.setScore) window.KG.setScore('m03-db',n,MS.length,'Respondent database tasks'); }
     var log=w.querySelector('.m03-log'), msg=w.querySelector('.m03-msg'), tb=w.querySelector('tbody');
     function L(s){ log.textContent+= '\n'+s; log.scrollTop=log.scrollHeight; }
     function q(s){ return w.querySelector(s); }
@@ -854,25 +854,25 @@ code{color:var(--accent)}
       var R=D.filter(function(r){ return !hv || r.h===hv; });
       R.sort(function(a,b){ return o==='yosh_a'? a.y-b.y || a.id-b.id : o==='yosh_d'? b.y-a.y || a.id-b.id : o==='soat_d'? b.s-a.s || a.id-b.id : a.id-b.id; });
       tb.innerHTML='';
-      R.forEach(function(r){ var t=document.createElement('tr'); if(edit===r.id) t.className='ed'; t.innerHTML='<td>'+r.id+'</td><td>'+r.j+'</td><td>'+r.y+'</td><td>'+r.h+'</td><td>'+r.k+'</td><td>'+r.s+'</td><td><button type="button" title="Tahrirlash" data-e="'+r.id+'">✏</button><button type="button" title="O‘chirish" data-d="'+r.id+'">🗑</button></td>'; tb.appendChild(t); });
-      q('.q-n').textContent='Topildi: '+R.length+' ta yozuv';
+      R.forEach(function(r){ var t=document.createElement('tr'); if(edit===r.id) t.className='ed'; t.innerHTML='<td>'+r.id+'</td><td>'+r.j+'</td><td>'+r.y+'</td><td>'+r.h+'</td><td>'+r.k+'</td><td>'+r.s+'</td><td><button type="button" title="Tahrirlash" data-e="'+r.id+'">✏</button><button type="button" title="Delete" data-d="'+r.id+'">🗑</button></td>'; tb.appendChild(t); });
+      q('.q-n').textContent='Found: '+R.length+' entries';
     }
     function sqlSel(){ var hv=q('.q-h').value, o=q('.q-o').value; var s='SELECT * FROM respondentlar'; if(hv) s+=" WHERE hudud = '"+hv+"'"; s+= o==='yosh_a'?' ORDER BY yosh':o==='yosh_d'?' ORDER BY yosh DESC':o==='soat_d'?' ORDER BY soat DESC':''; return s+';'; }
     q('.q-h').addEventListener('change',function(){ render(); L(sqlSel()); if(this.value==='Asaka') ok('whr'); });
     q('.q-o').addEventListener('change',function(){ render(); L(sqlSel()); if(this.value==='yosh_d') ok('ord'); });
     q('.f-go').addEventListener('click',function(){
       var y=parseInt(q('.f-y').value,10), s=parseFloat(q('.f-s').value);
-      if(isNaN(y)||y<16||y>99){ msg.innerHTML='⛔ <b>Rejected:</b> age must be a whole number from 16 to 99 (a field constraint — CHECK). The wrong data did not enter the database.'; L("-- ERROR: CHECK (yosh BETWEEN 16 AND 99) violated, record not added"); if(y>=100) ok('val'); return; }
-      if(isNaN(s)||s<0||s>24){ msg.innerHTML='⛔ <b>Rejected:</b> hours per day must be between 0 and 24.'; L('-- ERROR: CHECK (soat BETWEEN 0 AND 24)'); return; }
+      if(isNaN(y)||y<16||y>99){ msg.innerHTML='⛔ <b>Rejected:</b> age must be a whole number from 16 to 99 (a field constraint, CHECK). The bad data did not get into the database.'; L("-- ERROR: CHECK (yosh BETWEEN 16 AND 99) violated, record not added"); if(y>=100) ok('val'); return; }
+      if(isNaN(s)||s<0||s>24){ msg.innerHTML='⛔ <b>Rejected:</b> hours per day must be from 0 to 24.'; L('-- ERROR: CHECK (soat BETWEEN 0 AND 24)'); return; }
       var r={j:q('.f-j').value,y:y,h:q('.f-h').value,k:+q('.f-k').value,s:s};
-      if(edit){ var x=D.filter(function(z){return z.id===edit;})[0]; if(x){ x.j=r.j;x.y=r.y;x.h=r.h;x.k=r.k;x.s=r.s; L("UPDATE respondentlar SET jins='"+r.j+"', yosh="+r.y+", hudud='"+r.h+"', kurs="+r.k+", soat="+r.s+" WHERE id = "+edit+';'); msg.innerHTML='✅ '+edit+'-yozuv yangilandi. <b>WHERE id = '+edit+'</b> were missing, the whole table would have changed!'; ok('upd'); } edit=null; q('.f-go').textContent='➕ Add'; }
-      else { r.id=nid++; D.push(r); L("INSERT INTO respondentlar (jins, yosh, hudud, kurs, soat) VALUES ('"+r.j+"', "+r.y+", '"+r.h+"', "+r.k+", "+r.s+");   -- id = "+r.id+" (avtomatik)"); msg.innerHTML='✅ Yangi yozuv qo‘shildi, id = '+r.id+' avtomatik berildi.'; ok('ins'); }
+      if(edit){ var x=D.filter(function(z){return z.id===edit;})[0]; if(x){ x.j=r.j;x.y=r.y;x.h=r.h;x.k=r.k;x.s=r.s; L("UPDATE respondentlar SET jins='"+r.j+"', yosh="+r.y+", hudud='"+r.h+"', kurs="+r.k+", soat="+r.s+" WHERE id = "+edit+';'); msg.innerHTML='✅ '+edit+'-yozuv yangilandi. <b>WHERE id = '+edit+'Without </b> the whole table would have changed!'; ok('upd'); } edit=null; q('.f-go').textContent='➕ Add'; }
+      else { r.id=nid++; D.push(r); L("INSERT INTO respondentlar (jins, yosh, hudud, kurs, soat) VALUES ('"+r.j+"', "+r.y+", '"+r.h+"', "+r.k+", "+r.s+");   -- id = "+r.id+" (automatic)"); msg.innerHTML='✅ New record added, id = '+r.id+' was assigned automatically.'; ok('ins'); }
       render();
     });
     tb.addEventListener('click',function(e){
       var b=e.target.closest('button'); if(!b) return;
-      if(b.dataset.e){ var id=+b.dataset.e, x=D.filter(function(z){return z.id===id;})[0]; edit=id; q('.f-j').value=x.j; q('.f-y').value=x.y; q('.f-h').value=x.h; q('.f-k').value=x.k; q('.f-s').value=x.s; q('.f-go').textContent='💾 Saqlash (id '+id+')'; msg.textContent='Formada '+id+'— editing this record. Change it and press “Save”.'; render(); }
-      if(b.dataset.d){ var id2=+b.dataset.d; D=D.filter(function(z){return z.id!==id2;}); L('DELETE FROM respondentlar WHERE id = '+id2+';'); msg.innerHTML= id2===8 ? '✅ The duplicate record was deleted. In a real project, make a backup copy first!' : '⚠ '+id2+'— record deleted. It was not a duplicate — a real respondent’s answer was lost. That is why you check before deleting and keep a backup.'; if(id2===8) ok('del'); if(edit===id2){ edit=null; q('.f-go').textContent='➕ Add'; } render(); }
+      if(b.dataset.e){ var id=+b.dataset.e, x=D.filter(function(z){return z.id===id;})[0]; edit=id; q('.f-j').value=x.j; q('.f-y').value=x.y; q('.f-h').value=x.h; q('.f-k').value=x.k; q('.f-s').value=x.s; q('.f-go').textContent='💾 Save (id '+id+')'; msg.textContent='In the form '+id+'— this record is open. Change it and click “Save”.'; render(); }
+      if(b.dataset.d){ var id2=+b.dataset.d; D=D.filter(function(z){return z.id!==id2;}); L('DELETE FROM respondentlar WHERE id = '+id2+';'); msg.innerHTML= id2===8 ? '✅ The duplicate record has been deleted. In a real project, make a backup first!' : '⚠ '+id2+'— this record has been deleted. It was not a duplicate: a real respondent’s answer is lost. So check before deleting and keep a backup.'; if(id2===8) ok('del'); if(edit===id2){ edit=null; q('.f-go').textContent='➕ Add'; } render(); }
     });
     render();
   })();
@@ -984,7 +984,7 @@ UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
   <div class="callout info"><span class="ct">Did you know?</span><p>Popular statistical programs for sociologists (SPSS, PSPP, Stata, R) also essentially work on a “one-table database” logic: a row is an observation, a column is a variable, and a separate “Variable View” window stores the codebook (variable name, label, value labels). We discuss this in detail in Lecture 9.</p></div>
 
   <div class="w-match" data-title="Situation and the right solution"><script type="application/json">
-  [["One respondent takes part in the survey every year","A separate “answers” table, linked through respondent_id"],["Names and phone numbers were collected too","Store them in a separate, protected key table"],["The value “99” appears often in the database","Check its meaning in the codebook (usually “no answer”)"],["Three interviewers enter data at the same time","DBMS access rights and one shared database"],["The risk of the laptop breaking","Regular backup copies in another place"],["Comparison with other countries is needed","International databases such as WVS or ESS"]]
+  [["One respondent takes part in the survey every year","A separate “javoblar” table linked through respondent_id"],["Names and phone numbers have also been collected","Store them in a separate protected key table"],["The value “99” occurs often in the database","Check its meaning in the codebook (usually “no answer”)"],["Three interviewers enter data at the same time","DBMS access rights and one shared database"],["Risk of the laptop breaking down","Regular backups kept in another location"],["You need to compare with other countries","International databases such as WVS or ESS"]]
   </script></div>
 </section>
 
@@ -1016,10 +1016,10 @@ UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
     <div><span class="e">🏥</span><b>Polyclinic</b>The patient card number is the primary key; visits are in a separate table.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"Primary key values may repeat, but must not be empty.","a":false,"e":"A key must be both unique and not empty."},
-   {"s":"ORDER BY changes the data in the database itself.","a":false,"e":"It only changes the display order of the result."},
-   {"s":"In a sociological survey table, usually one record is one respondent.","a":true,"e":"A row is the unit of observation, a column is a variable."},
-   {"s":"A codebook explains the meaning of the codes in a database.","a":true,"e":"Masalan, 1 = erkak, 2 = ayol, 99 = javob yo‘q."},
+  [{"s":"Primary key values may repeat but must not be empty.","a":false,"e":"A key must be both unique and non-empty."},
+   {"s":"ORDER BY changes the data in the database itself.","a":false,"e":"It only changes the order in which the result is displayed."},
+   {"s":"In a sociological survey table, one record is usually one respondent.","a":true,"e":"A row is a unit of observation, a column is a variable."},
+   {"s":"A codebook explains what the codes in the database mean.","a":true,"e":"For example, 1 = male, 2 = female, 99 = no answer."},
    {"s":"The relational model appeared in the 21st century.","a":false,"e":"Edgar Codd proposed it in 1970."}]
   </script></div>
 </section>
@@ -1027,16 +1027,16 @@ UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 3"><script type="application/json">
-  [{"q":"MBBT nima?","o":["A program for creating and managing a database","A single table in a database","Respondentlar ro‘yxati","Statistik formula"],"a":0,"e":"For example, MS Access, MySQL, PostgreSQL, SQLite."},
-   {"q":"What does a <b>record</b> (row) usually mean in a sociological survey table?","o":["Bitta respondentni","Bitta savolni","Bitta hududni","Butun so‘rovni"],"a":0,"e":"A row is the unit of observation."},
-   {"q":"Which field is best suited to be a primary key?","o":["An anonymous respondent code (R-001)","Ism","Age","Region"],"a":0,"e":"Unique, not empty and does not reveal the person."},
-   {"q":"What is the role of a foreign key?","o":["Linking one table to the primary key of another table","Protecting the database with a password","Jadvalni tartiblash","Ma’lumotni o‘chirish"],"a":0,"e":"javoblar.respondent_id → respondentlar.id"},
-   {"q":"Which part of SQL is needed to show only the respondents from Asaka?","o":["WHERE hudud = 'Asaka'","ORDER BY hudud","GROUP BY hudud","INSERT INTO hudud"],"a":0,"e":"WHERE is the filter condition."},
-   {"q":"<code>UPDATE respondentlar SET soat = 0;</code> buyrug‘ining xavfi nimada?","o":["There is no WHERE — the hours become 0 in all records","Nothing changes","Jadval o‘chadi","Only the first record changes"],"a":0,"e":"That is why you should first check with SELECT … WHERE."},
-   {"q":"What does the letter R in the abbreviation CRUD stand for?","o":["Read — reading (searching)","Remove","Repeat","Report"],"a":0,"e":"Create, Read, Update, Delete."},
-   {"q":"Who proposed the relational data model?","o":["Edgar Codd","Jorj Gellap","Bill Geyts","Tim Berners-Li"],"a":0,"e":"1970-yil, IBM."},
-   {"q":"What kind of database is the “World Values Survey”?","o":["A database of international surveys on values across the countries of the world","A census of the population of Uzbekistan","Kutubxona katalogi","Ijtimoiy tarmoq"],"a":0,"e":"It has been conducted in waves since 1981."},
-   {"q":"What is the consequence of filling empty answers with “0”?","o":["“No answer” and a true 0 get mixed up, and the average is spoiled","It has no effect","The database works faster","A key is created automatically"],"a":0,"e":"Empty should be NULL or a special code."}]
+  [{"q":"What is a DBMS?","o":["Software for creating and managing a database","A single table in the database","A list of respondents","Statistical formula"],"a":0,"e":"For example, MS Access, MySQL, PostgreSQL, SQLite."},
+   {"q":"What does a <b>record</b> (row) usually represent in a sociological survey table?","o":["One respondent","One question","One region","The whole survey"],"a":0,"e":"A row is a unit of observation."},
+   {"q":"Which field is best suited to be a primary key?","o":["Anonymous respondent code (R-001)","Ism","Age","Area"],"a":0,"e":"It is unique, non-empty and does not reveal identity."},
+   {"q":"What does a foreign key do?","o":["Links one table to the primary key of another","Protects the database with a password","Sorting the table","Deletes data"],"a":0,"e":"javoblar.respondent_id → respondentlar.id"},
+   {"q":"Which part of SQL is needed to show only the respondents from Asaka?","o":["WHERE hudud = 'Asaka'","ORDER BY hudud","GROUP BY hudud","INSERT INTO hudud"],"a":0,"e":"WHERE sets the filter condition."},
+   {"q":"What is the danger of the command <code>UPDATE respondentlar SET soat = 0;</code>?","o":["There is no WHERE, so soat becomes 0 in every record","Nothing changes","The table is deleted","Only the first record changes"],"a":0,"e":"So you should first check with SELECT … WHERE."},
+   {"q":"What does the letter R in the abbreviation CRUD stand for?","o":["Read (searching)","Remove","Repeat","Report"],"a":0,"e":"Create, Read, Update, Delete."},
+   {"q":"Who proposed the relational data model?","o":["Edgar Codd","George Gallup","Bill Geyts","Tim Berners-Li"],"a":0,"e":"1970, IBM."},
+   {"q":"What kind of database is the “World Values Survey”?","o":["A database of international surveys on values in countries around the world","A register of Uzbekistan’s population","Library catalog","Social network"],"a":0,"e":"It has been carried out in waves since 1981."},
+   {"q":"What happens if empty answers are filled with “0”?","o":["“No answer” gets mixed up with a real 0 and distorts the average","It has no effect at all","The database runs faster","A key is created automatically"],"a":0,"e":"An empty value should be NULL or a special code."}]
   </script></div>
 </section>
 
@@ -1066,7 +1066,7 @@ UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
     <li>A short essay (1 page): the difference between a small survey database and Big Data (for example, millions of posts); what questions can computational sociology answer?</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Students’ living conditions in the dormitory","Young people’s job-search channels","Mahalla residents’ use of government services","Students’ reading habits","Families’ online shopping","Young people’s participation in sports","Students’ stipends and expenses","Trust in news on social networks","Students’ motives for choosing a profession","Older people and digital services","Labor migration and the family","Participation in university events"]
+  ["Students’ living conditions in dormitories","Young people’s job-search channels","Use of public services by mahalla residents","Students’ book-reading habits","Online shopping by families","Young people’s participation in sport","Students’ scholarships and spending","Trust in news on social media","Students’ motives for choosing a profession","Older people and digital services","Labour migration and the family","Participation in university events"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1286,7 +1286,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1409,7 +1409,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

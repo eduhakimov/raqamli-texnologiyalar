@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Analysis plan","d":"A document that determines in advance, for each research question, which variables and which table and chart will be used."},
-   {"t":"Codebook","d":"A list of the name of each question (variable), the answer options and their codes (1 — Female, 2 — Male)."},
-   {"t":"Recoding","d":"Converting responses into new, broader categories: exact age → age group, Likert 1–5 → 3 groups."},
-   {"t":"Pivot table (PivotTable, сводная таблица)","d":"A tool that creates a summary table automatically from a large table by choosing row, column and value fields."},
-   {"t":"Likert shkalasi","d":"An ordinal scale measuring the degree of agreement with a statement: 1 — strongly disagree … 5 — strongly agree."},
-   {"t":"Diverging chart","d":"A 100% stacked column that spreads Likert responses from the center to the left (disagree) and to the right (agree)."},
-   {"t":"Net score","d":"The share of those who agree minus the share of those who disagree: +30 — overall agreement prevails."},
-   {"t":"Triangulyatsiya","d":"Checking a conclusion with several sources or methods (a table, a chart, open-ended answers)."}
+   {"t":"Analysis plan","d":"A document that decides in advance which variables, table and chart will be used for each research question."},
+   {"t":"Codebook","d":"A list of each question (variable) name, the answer options and their codes (1 — Female, 2 — Male)."},
+   {"t":"Recoding","d":"Moving answers into new, broader categories: exact age → age group, Likert 1–5 → 3 groups."},
+   {"t":"PivotTable","d":"A tool that creates a summary table automatically from a large table once you choose the row, column and value fields."},
+   {"t":"Likert scale","d":"An ordinal scale measuring agreement with a statement: 1 — strongly disagree … 5 — strongly agree."},
+   {"t":"Diverging chart","d":"A 100 % stacked bar that spreads Likert answers from the centre to the left (disagree) and right (agree)."},
+   {"t":"Net score","d":"The share who agree minus the share who disagree: +30 means agreement prevails overall."},
+   {"t":"Triangulation","d":"Checking a conclusion with several sources or methods (table, chart, open answers)."}
   ]
   </script></div>
 </section>
@@ -674,17 +674,17 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
   <div class="table-wrap"><div class="cap">Table 12.1. The main tables of survey analysis</div>
-  <table><thead><tr><th>Table</th><th>Question it answers</th><th>Chart</th></tr></thead><tbody>
+  <table><thead><tr><th>Schedule</th><th>Question it answers</th><th>Chart</th></tr></thead><tbody>
     <tr><td>Frequency table (one variable)</td><td>“How many?”, “Which option is the most frequent?”</td><td>Column / horizontal bar / pie</td></tr>
     <tr><td>Cross-tabulation (two variables, % by group)</td><td>“Do the groups differ?”</td><td>Clustered or 100 % stacked column</td></tr>
     <tr><td>Table of means (group × quantitative variable)</td><td>“In which group is the indicator higher?”</td><td>Column (means), box-and-whisker plot</td></tr>
     <tr><td>Likert table (several statements × 5 levels)</td><td>“Which statement do they agree with more?”</td><td>Diverging stacked column</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"To compare groups in a cross-tabulation, percentages are calculated within each group.","a":true,"e":"If group sizes are not equal, absolute numbers are misleading."},
-   {"s":"A pie chart is the best choice for responses on a Likert scale.","a":false,"e":"A diverging stacked column is much more convenient for comparing several statements."},
-   {"s":"The result of a 60-person survey is enough to draw a conclusion about “the students of Uzbekistan”.","a":false,"e":"Natija faqat so‘ralgan tanlanma haqida; umumlashtirish uchun reprezentativ tanlanma kerak."},
-   {"s":"A pivot table (PivotTable) does not change the raw data, it only summarizes it.","a":true,"e":"Asl jadval o‘zgarmaydi; yig‘ma jadval alohida joyda yaratiladi."}]
+  [{"s":"To compare groups in a crosstab, percentages are calculated within each group.","a":true,"e":"If group sizes differ, absolute numbers are misleading."},
+   {"s":"A pie chart is the best choice for Likert scale answers.","a":false,"e":"A diverging stacked bar is much handier for comparing several statements."},
+   {"s":"The results of a 60-person survey are enough to draw conclusions about “students of Uzbekistan”.","a":false,"e":"The result concerns only the sample surveyed; generalising requires a representative sample."},
+   {"s":"A PivotTable does not change the raw data; it only summarises it.","a":true,"e":"The original table stays unchanged; the PivotTable is created in a separate place."}]
   </script></div>
 </section>
 
@@ -699,18 +699,18 @@ code{color:var(--accent)}
     <tr><td>year</td><td>What year of study are you in?</td><td>1, 2, 3, 4</td><td>Ordinal</td></tr>
     <tr><td>region</td><td>Your permanent place of residence</td><td>City, Village</td><td>Nominal</td></tr>
     <tr><td>hour</td><td>How many hours a day are you online?</td><td>1 … 9 (hours)</td><td>Quantitative</td></tr>
-    <tr><td>platforma</td><td>The platform you use most</td><td>Telegram, Instagram, YouTube, TikTok</td><td>Nominal</td></tr>
+    <tr><td>platform</td><td>The platform you use most</td><td>Telegram, Instagram, YouTube, TikTok</td><td>Nominal</td></tr>
     <tr><td>interference</td><td>“Social networks get in the way of my studies”</td><td>1 — strongly disagree … 5 — strongly agree</td><td>Ordinal (Likert)</td></tr>
   </tbody></table></div>
   <div class="table-wrap"><div class="cap">Table 12.3. Analysis plan</div>
-  <table><thead><tr><th>Research question</th><th>Variables</th><th>Table</th><th>Chart</th></tr></thead><tbody>
-    <tr><td>T1. Which platform do students choose most?</td><td>platforma</td><td>Frequency</td><td>Horizontal bar</td></tr>
+  <table><thead><tr><th>Research question</th><th>Variables</th><th>Schedule</th><th>Chart</th></tr></thead><tbody>
+    <tr><td>T1. Which platform do students choose most?</td><td>platform</td><td>Frequency</td><td>Horizontal bar</td></tr>
     <tr><td>T2. Does time online change as the year of study goes up?</td><td>year × hours</td><td>Means</td><td>Column (in year order)</td></tr>
     <tr><td>T3. Do women and men differ in their choice of platform?</td><td>jins × platforma</td><td>Cross-tabulation, row %</td><td>Clustered column</td></tr>
     <tr><td>T4. Do students think social networks get in the way of study?</td><td>xalaqit (recoded)</td><td>Frequencies, by group</td><td>Diverging stacked column</td></tr>
   </tbody></table></div>
   <div class="w-order" data-title="1. Stages of analysis" data-desc="Put the stages of analysing survey results in the correct order."><script type="application/json">
-  ["Draw up an analysis plan based on the research questions","Export the responses and check them for completeness and errors","Recode (group) the necessary variables","Pivot tables: frequency, cross-tabulation, means","Show the main indicators in a chart","Compare the numbers and the picture, and write a conclusion that takes n and the limitations into account"]
+  ["Drawing up an analysis plan based on the research questions","Exporting the answers and checking completeness and errors","Recoding (grouping) the variables needed","PivotTables: frequencies, crosstabs, averages","Showing the key indicators in charts","Comparing numbers with pictures and writing a conclusion that accounts for n and limitations"]
   </script></div>
 </section>
 
@@ -735,7 +735,7 @@ for i in range(n):
 
 # natijani chiqaring
   </script>
-  <script type="application/json" class="testlar">[{"in":"8\n1\n4\n5\n3\n2\n4\n4\n5","out":"Rozi emas: 2 (25%)\nNeytral: 1 (12%)\nRozi: 5 (62%)\nNetto: +37","nom":"8 javob"},{"in":"4\n1\n2\n2\n4","out":"Rozi emas: 3 (75%)\nNeytral: 0 (0%)\nRozi: 1 (25%)\nNetto: -50","nom":"salbiy netto"},{"in":"2\n3\n3","out":"Rozi emas: 0 (0%)\nNeytral: 2 (100%)\nRozi: 0 (0%)\nNetto: +0","nom":"hammasi neytral"}]</script>
+  <script type="application/json" class="testlar">[{"in":"8\n1\n4\n5\n3\n2\n4\n4\n5","out":"Rozi emas: 2 (25%)\nNeytral: 1 (12%)\nRozi: 5 (62%)\nNetto: +37","nom":"8 answers"},{"in":"4\n1\n2\n2\n4","out":"Rozi emas: 3 (75%)\nNeytral: 0 (0%)\nRozi: 1 (25%)\nNetto: -50","nom":"negative net"},{"in":"2\n3\n3","out":"Rozi emas: 0 (0%)\nNeytral: 2 (100%)\nRozi: 0 (0%)\nNetto: +0","nom":"all neutral"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 guruh = {"Rozi emas": 0, "Neytral": 0, "Rozi": 0}
@@ -825,18 +825,18 @@ print(f"Netto: {foiz['Rozi'] - foiz['Rozi emas']:+d}")
       var soat=Math.max(1,Math.min(9,Math.round((k===1?5.4:k===2?4.6:k===3?4.0:3.4)+(rnd()-0.5)*4)));
       var p=j==='Ayol'?pick(['Telegram','Instagram','YouTube','TikTok'],[.38,.36,.12,.14]):pick(['Telegram','Instagram','YouTube','TikTok'],[.42,.14,.3,.14]);
       var x=Math.max(1,Math.min(5,Math.round(1+soat*0.45+(rnd()-0.5)*2.2)));
-      D.push({jins:j,kurs:k+'-kurs',hudud:h,soat:soat,platforma:p,xalaqit:x,sg:soat<=2?'2 soatgacha':soat<=4?'3–4 soat':'5+ soat',lg:x<=2?'Rozi emas':x===3?'Neytral':'Rozi'});
+      D.push({jins:j,kurs:k+'-kurs',hudud:h,soat:soat,platforma:p,xalaqit:x,sg:soat<=2?'2 soatgacha':soat<=4?'3–4 hours':'5+ hours',lg:x<=2?'Disagree':x===3?'Neytral':'Rozi'});
     }
-    var F={jins:['Jins',['Ayol','Erkak']],kurs:['Kurs',['1-kurs','2-kurs','3-kurs','4-kurs']],hudud:['Hudud',['Shahar','Qishloq']],platforma:['Platforma',['Telegram','Instagram','YouTube','TikTok']],sg:['Online time (group)',['2 soatgacha','3–4 soat','5+ soat']],lg:['“Distracts me” (group)',['Rozi emas','Neytral','Rozi']]};
-    w.querySelector('.a12-raw').textContent='№ | jins | kurs | hudud | soat | platforma | xalaqit\n'+D.map(function(d,i){return (i+1)+' | '+d.jins+' | '+d.kurs+' | '+d.hudud+' | '+d.soat+' | '+d.platforma+' | '+d.xalaqit;}).join('\n');
+    var F={jins:['Gender',['Ayol','Erkak']],kurs:['Year',['1-kurs','2-kurs','3-kurs','4-kurs']],hudud:['Area',['Shahar','Qishloq']],platforma:['Platforma',['Telegram','Instagram','YouTube','TikTok']],sg:['Online time (group)',['2 soatgacha','3–4 hours','5+ hours']],lg:['“Distracts” (group)',['Disagree','Neytral','Rozi']]};
+    w.querySelector('.a12-raw').textContent='No. | gender | year | region | hours | platform | obstacle\n'+D.map(function(d,i){return (i+1)+' | '+d.jins+' | '+d.kurs+' | '+d.hudud+' | '+d.soat+' | '+d.platforma+' | '+d.xalaqit;}).join('\n');
     var rs=w.querySelector('.a12-r'),cs=w.querySelector('.a12-c'),fl=w.querySelector('.a12-fl');
     Object.keys(F).forEach(function(k){ rs.add(new Option(F[k][0],k)); cs.add(new Option(F[k][0],k)); });
-    cs.add(new Option('(yo‘q)','none'));
-    fl.add(new Option('(hammasi)','none')); Object.keys(F).forEach(function(k){ F[k][1].forEach(function(v){ fl.add(new Option(F[k][0]+' = '+v,k+'|'+v)); }); });
+    cs.add(new Option('(none)','none'));
+    fl.add(new Option('(all)','none')); Object.keys(F).forEach(function(k){ F[k][1].forEach(function(v){ fl.add(new Option(F[k][0]+' = '+v,k+'|'+v)); }); });
     var M=[
-      {n:'1. Year of study and online time',t:'Question T2: build a table of <b>average online hours by year of study</b> (rows — year of study, columns — none, value — average hours, no filter). Then describe the trend by looking at the table.',c:function(s){var e=[]; if(s.r!=='kurs') e.push('qatorlar — Kurs'); if(s.c!=='none') e.push('ustunlar — (yo‘q)'); if(s.v!=='avg') e.push('value — average hours'); if(s.f!=='none') e.push('remove the filter'); return e;}},
-      {n:'2. Sex and platform',t:'Question T3: compare <b>the platform choices of women and men</b>: rows — Sex, columns — Platform, value — <b>a percentage suitable for comparing groups</b>.',c:function(s){var e=[]; if(s.r!=='jins') e.push('qatorlar — Jins'); if(s.c!=='platforma') e.push('ustunlar — Platforma'); if(s.v!=='row') e.push('value — % by row (the groups are in the rows!)'); if(s.f!=='none') e.push('filtrsiz'); return e;}},
-      {n:'3. Faqat 1-kurs',t:'1-kurs talabalarining <b>onlayn vaqt guruhi</b> va <b>«xalaqit beradi» fikri</b> bog‘liqligini ko‘ring: qatorlar — Onlayn vaqt (guruh), ustunlar — «Xalaqit beradi» (guruh), qiymat — % qator bo‘yicha, <b>filtr — Kurs = 1-kurs</b>.',c:function(s){var e=[]; if(s.r!=='sg') e.push('rows — Online time (group)'); if(s.c!=='lg') e.push('columns — “Distracts me” (group)'); if(s.v!=='row') e.push('value — % by row'); if(s.f!=='kurs|1-kurs') e.push('filtr — Kurs = 1-kurs'); return e;}}
+      {n:'1. Year and time online',t:'Question T2: build a table of <b>average hours online by year</b> (rows: year, columns: none, value: average hours, no filter). Then look at the table and state the trend.',c:function(s){var e=[]; if(s.r!=='kurs') e.push('rows: Year'); if(s.c!=='none') e.push('columns: (none)'); if(s.v!=='avg') e.push('value: average hours'); if(s.f!=='none') e.push('remove the filter'); return e;}},
+      {n:'2. Gender and platform',t:'Question T3: compare <b>the platform choice of women and men</b>: rows: Gender, columns: Platform, value: <b>a percentage suited to comparing groups</b>.',c:function(s){var e=[]; if(s.r!=='jins') e.push('rows: Gender'); if(s.c!=='platforma') e.push('columns: Platform'); if(s.v!=='row') e.push('value: % of row (the groups are in rows!)'); if(s.f!=='none') e.push('filtrsiz'); return e;}},
+      {n:'3. Year 1 only',t:'Look at the link between year 1 students\' <b>online time group</b> and the <b>“distracts” opinion</b>: rows: Online time (group), columns: “Distracts” (group), value: % of row, <b>filter: Year = Year 1</b>.',c:function(s){var e=[]; if(s.r!=='sg') e.push('rows: Online time (group)'); if(s.c!=='lg') e.push('columns: “Distracts” (group)'); if(s.v!=='row') e.push('value: % of row'); if(s.f!=='kurs|1-kurs') e.push('filtr — Kurs = 1-kurs'); return e;}}
     ];
     var cur=0,done={},msb=w.querySelector('.a12-ms');
     M.forEach(function(m,i){ var b=document.createElement('button'); b.type='button'; b.textContent=m.n; b.onclick=function(){cur=i;sel();}; msb.appendChild(b); });
@@ -851,7 +851,7 @@ print(f"Netto: {foiz['Rozi'] - foiz['Rozi emas']:+d}")
       X.forEach(function(d){ var a=d[s.r],b=C.length===1?'Jami':d[s.c]; cnt[a][b]++; sum[a][b]+=d.soat; rt[a]++; ct[b]++; });
       function val(a,b){ var n=cnt[a][b]; if(s.v==='cnt') return n; if(s.v==='row') return rt[a]?f1(100*n/rt[a])+' %':'–'; if(s.v==='col') return ct[b]?f1(100*n/ct[b])+' %':'–'; return n?f1(sum[a][b]/n):'–'; }
       function num(a,b){ var n=cnt[a][b]; if(s.v==='cnt') return n; if(s.v==='row') return rt[a]?100*n/rt[a]:0; if(s.v==='col') return ct[b]?100*n/ct[b]:0; return n?sum[a][b]/n:0; }
-      var h='<p style="margin:4px 0;color:var(--text-2)">n = '+N+(s.f!=='none'?' (filtr: '+s.f.replace('|',' = ')+')':'')+'</p><div class="table-wrap"><table><thead><tr><th>'+F[s.r][0]+'</th>'+C.map(function(b){return '<th>'+b+'</th>';}).join('')+(C.length>1?'<th>n</th>':'<th>n</th>')+'</tr></thead><tbody>';
+      var h='<p style="margin:4px 0;color:var(--text-2)">n = '+N+(s.f!=='none'?' (filter: '+s.f.replace('|',' = ')+')':'')+'</p><div class="table-wrap"><table><thead><tr><th>'+F[s.r][0]+'</th>'+C.map(function(b){return '<th>'+b+'</th>';}).join('')+(C.length>1?'<th>n</th>':'<th>n</th>')+'</tr></thead><tbody>';
       R.forEach(function(a){ h+='<tr><td>'+a+'</td>'+C.map(function(b){return '<td>'+val(a,b)+'</td>';}).join('')+'<td>'+rt[a]+'</td></tr>'; });
       h+='</tbody></table></div>';
       w.querySelector('.a12-tab').innerHTML=h;
@@ -866,10 +866,10 @@ print(f"Netto: {foiz['Rozi'] - foiz['Rozi emas']:+d}")
     }
     [rs,cs,fl,w.querySelector('.a12-v')].forEach(function(x){x.addEventListener('change',draw);});
     w.querySelector('.a12-chk').onclick=function(){ var e=M[cur].c(st()),r=w.querySelector('.a12-res');
-      if(!e.length){ done[cur]=1; r.className='a12-res ok'; r.textContent='✅ Missiya bajarildi! '+(cur===0?'Look at the table: does the average online time fall as the year of study goes up?':cur===1?'Which platform has a higher share among women, and among men?':'Is the share of “Agree” higher among those who spend many hours online? But n is small — be careful!'); }
-      else { r.className='a12-res no'; r.textContent='Hali: '+e.join('; ')+'.'; }
+      if(!e.length){ done[cur]=1; r.className='a12-res ok'; r.textContent='✅ Mission accomplished! '+(cur===0?'Look at the table: does average time online decrease as the year of study rises?':cur===1?'Which platform has a higher share among women, and which among men?':'Is the share of “Agree” higher among those online many hours? But n is small, so be careful!'); }
+      else { r.className='a12-res no'; r.textContent='Remaining: '+e.join('; ')+'.'; }
       msb.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('ok',!!done[i]);});
-      if(Object.keys(done).length===3) r.textContent+=' 🏆 3 / 3 missiya!';
+      if(Object.keys(done).length===3) r.textContent+=' 🏆 3 / 3 missions!';
     };
     rs.value='platforma'; cs.value='none'; sel(); draw();
   })();
@@ -881,7 +881,7 @@ print(f"Netto: {foiz['Rozi'] - foiz['Rozi emas']:+d}")
   <p class="lead-p">You do not chart every table in a report, only the <b>key indicators</b> that answer the research questions. Usually 4–6 charts are enough.</p>
 
   <div class="w-match" data-title="3. Indicator → chart" data-desc="Match each result in the analysis plan with a suitable chart."><script type="application/json">
-  [["Ranking of platforms (one answer, %)","Sorted horizontal column"],["Average online hours by year of study","Column (in year order)"],["Female/male × platform (row %)","Clustered or 100 % stacked column"],["Level of agreement with 5 statements (Likert)","Diverging stacked column"],["Distribution of daily online hours (1–9 hours)","Gistogramma"]]
+  [["Platform ranking (single answer, %)","Sorted horizontal bar chart"],["Average hours online by year","Column (in year order)"],["Women/men × platform (row %)","Clustered or 100 % stacked column"],["Level of agreement with 5 statements (Likert)","Diverging stacked bar"],["Distribution of hours online per day (1–9 hours)","Histogram"]]
   </script></div>
 
   <h3>Simulator: Likert chart</h3>
@@ -905,8 +905,8 @@ print(f"Netto: {foiz['Rozi'] - foiz['Rozi emas']:+d}")
   <script>
   (function(){
     var w=document.getElementById('a12-lk'); if(!w) return;
-    var S=[['Social networks distract me from studying',[10,18,24,30,18]],['I use online sources for my studies',[4,8,16,40,32]],['I share news without checking it',[30,32,20,12,6]],['I want to use my phone less',[6,12,22,34,26]],['Online friendship can replace real friendship',[28,30,22,14,6]]];
-    var C=['#C0392B','#F1948A','#D5D8DC','#7FB3D5','#1F618D'],L=['Strongly disagree','Rozi emas','Neytral','Rozi','To‘liq rozi'];
+    var S=[['Social networks distract me from my studies',[10,18,24,30,18]],['I use online sources in my studies',[4,8,16,40,32]],['I share news without checking it',[30,32,20,12,6]],['I want to use my phone less',[6,12,22,34,26]],['Online friendship can replace real friendship',[28,30,22,14,6]]];
+    var C=['#C0392B','#F1948A','#D5D8DC','#7FB3D5','#1F618D'],L=['Strongly disagree','Disagree','Neytral','Rozi','Strongly agree'];
     function draw(){
       var m=w.querySelector('input[name=a12m]:checked').value,srt=w.querySelector('.a12-srt').checked,net=w.querySelector('.a12-net').checked;
       var A=S.slice(); if(srt) A.sort(function(a,b){return (b[1][3]+b[1][4])-(a[1][3]+a[1][4]);});
@@ -921,9 +921,9 @@ print(f"Netto: {foiz['Rozi'] - foiz['Rozi emas']:+d}")
       });
       if(m==='div') o+='<line x1="'+cx+'" x2="'+cx+'" y1="28" y2="'+(H-6)+'" stroke="currentColor" stroke-opacity=".6" stroke-dasharray="4 3"/>';
       w.querySelector('.a12-sv').innerHTML=o+'</g></svg>';
-      var t=m==='div'?'The center line is the middle of the neutral responses. Rows that extend to the right are supported statements, to the left — rejected ones. “I use online sources” (72% agree) and “I share news without checking it” (62% disagree) differ sharply.':'In a plain 100% stacked chart the “agree” parts start at different places — rows are harder to compare. Compare it with the diverging version.';
-      if(net) t+=' Netto = (rozi + to‘liq rozi) − (rozi emas + mutlaqo rozi emas), foiz punktda.';
-      if(srt) t+=' Sorting brought the most supported statement to the top — convenient for a presentation.';
+      var t=m==='div'?'The centre line is the middle of the neutral answers. Rows stretching right are supported statements, to the left rejected ones. “I use online sources” (72 % agree) and “I share news without checking it” (62 % disagree) differ sharply.':'In an ordinary 100 % stacked bar the “agree” parts start at different points, so rows are harder to compare. Compare with the diverging version.';
+      if(net) t+=' Net = (agree + strongly agree) − (disagree + strongly disagree), in percentage points.';
+      if(srt) t+=' Sorting moved the most supported statement to the top, which is handy for a presentation.';
       w.querySelector('.a12-o').textContent=t;
     }
     w.addEventListener('change',draw); draw();
@@ -931,8 +931,8 @@ print(f"Netto: {foiz['Rozi'] - foiz['Rozi emas']:+d}")
   </script>
 
   <div class="w-trials" data-title="Test cases: predict first, then check"><script type="application/json">
-  [{"t":"Likert and the mean","task":"<p>The mean score for the “distracts me” statement is 3.0. Half of the answers are 1, half are 5.</p>","predict":{"q":"What does the mean score hide?","o":["Nothing — everyone is neutral","Students are split into two poles (polarization)","Ko‘pchilik rozi","Ma’lumot xato"],"a":1},"result":"Polarization: the mean is 3, but nobody said “3”","why":"For a Likert scale, do not look only at the mean — look at the distribution (the chart).","more":"In a report, give the shares of “agree/neutral/disagree” together with the mean."},
-   {"t":"Kichik guruh","task":"<p>In year 4, 3 of 15 people are online “5+ hours” (20%). In year 1, it is 7 of 15 (47%).</p>","predict":{"q":"Which conclusion is correct?","o":["1-kursda ulush yuqoriroq, lekin guruhlar kichik (n = 15) — natija taxminiy","Year 4 students do not use their phones","The difference is firmly proven","Farq yo‘q"],"a":0},"result":"There is a trend, but handle it with caution","why":"With 15 people in each group, one person changes the share by 6–7 percentage points.","more":"Methods for testing statistical significance are covered in the statistical analysis in topics 8–9."}]
+  [{"t":"Likert and the mean","task":"<p>The mean score for the statement “it distracts” is 3.0. Half of the answers are 1 and half are 5.</p>","predict":{"q":"What does the mean score hide?","o":["Nothing: everyone is neutral","The students are split into two poles (polarisation)","Most agree","The data are wrong"],"a":1},"result":"Polarisation: the mean is 3, but nobody said “3”","why":"Do not look only at the mean for Likert data; look at the distribution (the chart).","more":"In the report, give the shares of “agree/neutral/disagree” along with the mean."},
+   {"t":"A small group","task":"<p>In year 4, 3 of 15 people are online “5+ hours” (20 %). In year 1 it is 7 of 15 (47 %).</p>","predict":{"q":"Which conclusion is correct?","o":["The share is higher in year 1, but the groups are small (n = 15), so the result is tentative","Year 4 students do not use phones","The difference is clearly proven","No difference"],"a":0},"result":"There is a trend, but treat it with caution","why":"With 15 people per group, one person shifts the figure by 6–7 percentage points.","more":"Methods of testing statistical significance are covered in the statistical analysis of topics 8–9."}]
   </script></div>
 </section>
 
@@ -978,27 +978,27 @@ print(f"Netto: {foiz['Rozi'] - foiz['Rozi emas']:+d}")
   <script>
   (function(){
     var w=document.getElementById('a12-hakam'); if(!w) return;
-    var O=['Asosli','Ehtiyot kerak','Asossiz'];
-    var S=[['Among the survey participants, the average online time tends to decrease as the year of study goes up (5.2 → 3.5 hours).',0,'Diagramma ham, jadval ham bir yo‘nalishni ko‘rsatadi; tanlanma doirasi aniq aytilgan.'],
-           ['Studying at university cures students’ dependence on social networks.',2,'Bu — sababiy da’vo. Kesim so‘rovi turli kurslardagi turli odamlarni solishtiradi; vaqt o‘tishi bilan bir xil odamlarni kuzatmagan.'],
-           ['47% of all students in Uzbekistan are online more than 5 hours a day.',2,'47 % — faqat 15 kishilik 1-kurs guruhi ulushi; butun mamlakatga umumlashtirib bo‘lmaydi.'],
-           ['4-kursda «5+ soat» ulushi 20 % — ya’ni 15 kishidan 3 tasi; kichik guruh bo‘lgani uchun bu ulush taxminiy.',1,'To‘g‘ri hisob, lekin n = 15 — bitta odam 7 p.p. ga ta’sir qiladi. Ehtiyotkor ifoda to‘g‘ri tanlangan, biroq kuchli xulosa chiqarib bo‘lmaydi.'],
-           ['The women participants named Instagram as their main platform considerably more often than the men (37% vs 13%).',0,'Farq katta (24 p.p.), guruhlar teng (n = 30), ifoda tanlanma doirasida.'],
-           ['In years 3 and 4, Telegram is clearly more popular than in years 1–2 (47% vs 40%).',1,'Farq 7 p.p., ya’ni 15 kishilik guruhda bor-yo‘g‘i 1 kishi. «Aniq» deyish uchun asos yetarli emas.'],
-           ['In years with a lot of online time, agreement with the “distracts me” statement is also higher — these two indicators change together.',0,'This is a cautious, observation-based wording about an association (nothing is said about a cause).']];
+    var O=['Asosli','Caution needed','Asossiz'];
+    var S=[['Among the survey participants, average time online tends to fall as the year of study rises (5.2 → 3.5 hours).',0,'Both the chart and the table point the same way, and the limits of the sample are clearly stated.'],
+           ['Studying at university cures students\' dependence on social networks.',2,'This is a causal claim. A cross-sectional survey compares different people in different years; it did not follow the same people over time.'],
+           ['47 % of all students in Uzbekistan are online for more than 5 hours a day.',2,'47 % is only the share in the year 1 group of 15 people; it cannot be generalised to the whole country.'],
+           ['In year 4 the “5+ hours” share is 20 %, that is, 3 of 15; because the group is small, this share is approximate.',1,'The calculation is correct, but with n = 15 one person affects it by 7 p.p. The cautious wording is well chosen, yet no strong conclusion can be drawn.'],
+           ['Female participants named Instagram as their main platform much more often than male ones (37 % vs 13 %).',0,'The difference is large (24 p.p.), the groups are equal (n = 30), and the wording stays within the sample.'],
+           ['In years 3 and 4 Telegram is clearly more popular than in years 1–2 (47 % vs 40 %).',1,'The difference is 7 p.p., just 1 person in a group of 15. There is not enough ground to say “clearly”.'],
+           ['In years with more time online, agreement with “it distracts” is also higher: the two indicators change together.',0,'A cautious, observation-based statement about an association (no claim about cause).']];
     var a={},list=w.querySelector('.a12-list');
     S.forEach(function(s,i){ var d=document.createElement('div'); d.className='a12-s'; d.innerHTML='<b>'+(i+1)+'.</b> '+s[0]+'<div class="a12-b">'+O.map(function(o,k){return '<button type="button" data-i="'+i+'" data-k="'+k+'">'+o+'</button>';}).join('')+'</div><div class="a12-e"></div>'; list.appendChild(d); });
     list.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; var i=+b.dataset.i; a[i]=+b.dataset.k; b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);}); });
     w.querySelector('.a12-hk').onclick=function(){ var ok=0;
-      S.forEach(function(s,i){ var e=list.children[i].querySelector('.a12-e'); if(a[i]===undefined){ e.textContent='— baholanmagan'; return; } if(a[i]===s[1]){ ok++; e.innerHTML='✅ <b>'+O[s[1]]+'.</b> '+s[2]; } else e.innerHTML='❌ To‘g‘ri javob: <b>'+O[s[1]]+'.</b> '+s[2]; });
-      w.querySelector('.a12-tot').textContent='Natija: '+ok+' / '+S.length+(ok===S.length?' 🎉 You can be a “judge” of conclusions!':ok>=5?' — yaxshi!':''); };
+      S.forEach(function(s,i){ var e=list.children[i].querySelector('.a12-e'); if(a[i]===undefined){ e.textContent='— not rated'; return; } if(a[i]===s[1]){ ok++; e.innerHTML='✅ <b>'+O[s[1]]+'.</b> '+s[2]; } else e.innerHTML='❌ Correct answer: <b>'+O[s[1]]+'.</b> '+s[2]; });
+      w.querySelector('.a12-tot').textContent='Result: '+ok+' / '+S.length+(ok===S.length?' 🎉 You can be the “judge” of conclusions!':ok>=5?' — good!':''); };
   })();
   </script>
 
   <div class="w-quiz" data-title="4. Rules for writing conclusions"><script type="application/json">
-  [{"q":"Which phrase correctly shows the limit of the sample?","o":["“Among the participants of this survey…”","«Barcha yoshlar…»","«Hamma biladiki…»","«O‘zbekiston jamiyatida…»"],"a":0,"e":"The result is only about those who were asked."},
-   {"q":"Diagrammada farq katta ko‘rinyapti, jadvalda esa u 2 p.p. Nima qilish kerak?","o":["Check the axis limit: perhaps the axis does not start at 0","Diagrammaga ishonish","Jadvalni o‘chirish","Write that the difference is “sharp”"],"a":0,"e":"Vizual va sonli natija mos kelishi kerak; nomuvofiqlik — xato belgisi."},
-   {"q":"Why is a conclusion written together with n?","o":["So that the reader can judge how reliable the result is","To make the text longer","It is a requirement with no meaning","To hide the percentage"],"a":0,"e":"60% — is it 3 out of 5 people or 300 out of 500 — it makes a big difference."}]
+  [{"q":"Which phrase correctly shows the limits of the sample?","o":["“Among the participants of this survey…”","“All young people…”","“Everyone knows that…”","“In Uzbek society…”"],"a":0,"e":"The result is only about those surveyed."},
+   {"q":"The difference looks large on the chart, but in the table it is 2 p.p. What should you do?","o":["Check the axis limit: the axis probably does not start at 0","Trust the chart","Delete the table","Call the difference “dramatic”"],"a":0,"e":"The visual and numerical results must match; a mismatch is a sign of an error."},
+   {"q":"Why is a conclusion written together with n?","o":["So that the reader can judge how reliable the result is","To make the text longer","It is just a requirement with no meaning","To hide the percentage"],"a":0,"e":"60 %: whether it is 3 out of 5 people or 300 out of 500 makes a big difference."}]
   </script></div>
 </section>
 
@@ -1032,7 +1032,7 @@ guruhlar = sorted(set(g for g, j in juftlar))
 javoblar = sorted(set(j for g, j in juftlar))
 # har bir guruh uchun qator foizlarini chiqaring
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\nAyol Instagram\nErkak YouTube\nAyol Telegram\nAyol Instagram\nErkak Telegram\nAyol Telegram","out":"Ayol (n=4): Instagram 50.0% | Telegram 50.0% | YouTube 0.0%\nErkak (n=2): Instagram 0.0% | Telegram 50.0% | YouTube 50.0%","nom":"namuna"},{"in":"5\nShahar Rozi\nQishloq Neytral\nShahar Rozi\nShahar Neytral\nQishloq Rozi","out":"Qishloq (n=2): Neytral 50.0% | Rozi 50.0%\nShahar (n=3): Neytral 33.3% | Rozi 66.7%","nom":"hudud × fikr"},{"in":"3\n1-kurs TikTok\n1-kurs TikTok\n1-kurs Telegram","out":"1-kurs (n=3): Telegram 33.3% | TikTok 66.7%","nom":"bitta guruh"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\nAyol Instagram\nErkak YouTube\nAyol Telegram\nAyol Instagram\nErkak Telegram\nAyol Telegram","out":"Ayol (n=4): Instagram 50.0% | Telegram 50.0% | YouTube 0.0%\nErkak (n=2): Instagram 0.0% | Telegram 50.0% | YouTube 50.0%","nom":"example"},{"in":"5\nShahar Rozi\nQishloq Neytral\nShahar Rozi\nShahar Neytral\nQishloq Rozi","out":"Qishloq (n=2): Neytral 50.0% | Rozi 50.0%\nShahar (n=3): Neytral 33.3% | Rozi 66.7%","nom":"district × opinion"},{"in":"3\n1-kurs TikTok\n1-kurs TikTok\n1-kurs Telegram","out":"1-kurs (n=3): Telegram 33.3% | TikTok 66.7%","nom":"one group"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 juftlar = []
@@ -1055,11 +1055,11 @@ for g in guruhlar:
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"Where do you choose “percentage by row” in an Excel pivot table?","o":["Параметры полей значений → Дополнительные вычисления → % от суммы по строке","Вставка → Диаграмма","Данные → Фильтр","Главная → Шрифт"],"a":0,"e":"In the Values field settings."},
-   {"q":"How are Likert 1–5 responses recoded into 3 groups?","o":["1–2 disagree, 3 neutral, 4–5 agree","1 disagree, 2–4 neutral, 5 agree","1–3 disagree, 4–5 agree","Qayta kodlanmaydi"],"a":0,"e":"The standard symmetric grouping."},
-   {"q":"What does a net score of +40 mean?","o":["Rozilar ulushi rozi emaslardan 40 p.p. ko‘p","40 kishi rozi","40 % neytral","O‘rtacha ball 4,0"],"a":0,"e":"Netto = rozi % − rozi emas %."},
-   {"q":"Why is the “Filter” field needed in a pivot table?","o":["To see the result for only the selected group (for example, year 1)","To change colors","To delete data","To add a chart"],"a":0,"e":"A filter limits the whole table to the selected value."},
-   {"q":"If the result of the chart and the table seem to contradict each other, what do you check first?","o":["The chart settings (axis limit, percentage direction, range)","Respondentlar ismlarini","Shrift o‘lchamini","Fayl nomini"],"a":0,"e":"The error is most often in the chart settings."}]
+  [{"q":"Where is “percentage of row” selected in an Excel PivotTable?","o":["Value Field Settings → Show Values As → % of Row Total","Вставка → Диаграмма","Данные → Фильтр","Главная → Шрифт"],"a":0,"e":"In the settings of the Values field."},
+   {"q":"How are Likert 1–5 answers recoded into 3 groups?","o":["1–2 disagree, 3 neutral, 4–5 agree","1 disagree, 2–4 neutral, 5 agree","1–3 disagree, 4–5 agree","Not recoded"],"a":0,"e":"The standard symmetrical grouping."},
+   {"q":"What does a net score of +40 mean?","o":["The share who agree exceeds those who disagree by 40 p.p.","40 people agree","40% neutral","The mean score is 4.0"],"a":0,"e":"Net = agree % − disagree %."},
+   {"q":"What is the “Filter” field in a PivotTable for?","o":["To see the result for a selected group only (for example, year 1)","To change the colours","To delete data","To add a chart"],"a":0,"e":"The filter restricts the whole table to the selected value."},
+   {"q":"If the chart and table results seem to contradict each other, what do you check first?","o":["The chart settings (axis limit, percentage direction, range)","The respondents' names","The font size","File name"],"a":0,"e":"The error is often in the chart settings."}]
   </script></div>
 </section>
 
@@ -1081,7 +1081,7 @@ for g in guruhlar:
   <h2>Independent work</h2>
   <p>Independent study topic from the course syllabus: <b>“Methods of digital sociological research and online data collection”</b> (12 hours). According to your variant, run a Google Forms survey of 6–8 questions (at least 30 respondents) or use ready-made data given by your teacher. Prepare an analysis plan, a codebook, at least 3 pivot tables (frequency, cross-tabulation, means or Likert) and 3 charts, and write a 5–7 sentence conclusion. Send the Google Sheets link to the lesson post on Discord.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Students’ opinions about their sleep routine and study effectiveness (by year of study and sex).","Students’ news sources and their level of trust in them (Likert).","Online shopping habits: platforms and purchase frequency (by region).","Satisfaction with campus services (canteen, library, Wi-Fi) — a Likert scale.","Students’ free time: types of activities and differences by sex.","Students’ part-time work and how it fits with study (by year of study).","The habit of reading books: books per month and genres (means by year of study).","Sport and a healthy lifestyle: weekly sessions (by sex).","Future career plans: public sector, private sector, abroad, own business (by region).","Digital security habits: passwords, two-step verification (Likert).","Use of artificial intelligence tools in studying and attitudes toward them.","Use of public transport and satisfaction (by region)."]
+  ["Students' views on sleep patterns and study performance (by year and gender).","Students' news sources and their level of trust in them (Likert).","Online shopping habits: platforms and purchase frequency (by district).","Satisfaction with campus services (canteen, library, Wi-Fi): Likert scale.","Students' free time: types of activity and differences by gender.","Students' extra jobs and how they combine them with study (by year).","Reading habits: books per month and genres (averages by year).","Sport and a healthy lifestyle: weekly workouts (by gender).","Future career plans: public sector, private sector, abroad, own business (by district).","Digital security habits: passwords, two-factor authentication (Likert).","Use of artificial intelligence tools in study and attitudes to them.","Use of and satisfaction with public transport (by district)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1301,7 +1301,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1313,7 +1313,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1424,7 +1424,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

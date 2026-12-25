@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Research ethics","d":"A system of moral norms that protects participants’ rights, the public interest and scientific integrity when planning and conducting research and publishing its results."},
-   {"t":"Respondent","d":"A person who answers a survey, interview or other study and provides information (in Russian — респондент)."},
-   {"t":"Informed consent","d":"Consent given <b>voluntarily</b> by a participant after receiving clear information about the purpose, procedure, risks and rights involved in the study."},
-   {"t":"Anonimlik (anonymity)","d":"A situation in which even the researcher does not know who the respondent is: nobody can link the data to a specific person."},
-   {"t":"Konfidensiallik (confidentiality)","d":"The researcher knows who the respondent is, but undertakes not to disclose this information and to protect it."},
-   {"t":"Psevdonimlashtirish (pseudonymisation)","d":"Replacing names and other direct identifiers with codes (R01, R02…). Because a key table is kept, the data is still considered personal."},
-   {"t":"Kvazi-identifikator","d":"Characteristics that cannot identify a person on their own but may do so in combination: age, gender, district, faculty, occupation."},
-   {"t":"k-anonimlik","d":"A situation in which every respondent looks the same as at least (k−1) other people on the quasi-identifiers. The larger k is, the lower the risk of re-identification."},
-   {"t":"Plagiat (plagiarism)","d":"Presenting another author’s text, idea, data or image as your own without citing the source."},
-   {"t":"Creative Commons (CC)","d":"A family of open licences in which the author sets in advance the terms under which their work may be used: BY, SA, NC, ND."}
+   {"t":"Research ethics","d":"A system of ethical norms ensuring participants’ rights, the public interest and academic integrity when planning, conducting and publishing research."},
+   {"t":"Respondent","d":"A person who answers and provides information in a survey, interview or other study."},
+   {"t":"Informed consent","d":"Consent given <b>voluntarily</b> by a participant after receiving clear information about the purpose, procedure, risks and their rights."},
+   {"t":"Anonymity","d":"A situation in which even the researcher does not know who the respondent is: nobody can link the data to a specific person."},
+   {"t":"Confidentiality","d":"The researcher knows who the respondent is but undertakes not to disclose this information and to protect it."},
+   {"t":"Pseudonymisation","d":"Replacing the name and other direct identifiers with a code (R01, R02…). Because a key table is kept, the data still count as personal."},
+   {"t":"Quasi-identifier","d":"Features that do not identify a person on their own but may do so in combination: age, gender, district, faculty, profession."},
+   {"t":"k-anonymity","d":"A state in which each respondent looks the same by quasi-identifiers as at least (k−1) others. The larger k is, the lower the risk of being recognised."},
+   {"t":"Plagiarism","d":"Presenting another author’s text, idea, data or picture as your own without citing the source."},
+   {"t":"Creative Commons (CC)","d":"A family of open licences by which an author states in advance on what terms the work may be used: BY, SA, NC, ND."}
   ]
   </script></div>
 </section>
@@ -742,19 +742,19 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m16-rz'); if(!w) return;
     var E=[
-      {k:'maq',g:1,t:'Tadqiqot maqsadi',p:'This survey studies students’ rental housing costs and their effect on studies.',f:'The purpose is not stated — the respondent does not know what they are agreeing to.'},
-      {k:'kim',g:1,t:'Researcher’s identity and contact',p:'Researcher: a 1st-year student of the ADU Sociology programme. For questions: @tadqiqotchi_nik.',f:'It is not stated who is running the study or whom to contact with questions.'},
-      {k:'vaq',g:1,t:'How long it takes',p:'The survey takes about 5 minutes (12 questions).',f:'The time is not stated — people get tired halfway and quit, which is both an ethical and a quality problem.'},
-      {k:'ixt',g:1,t:'Ishtirok ixtiyoriyligi',p:'Participation is entirely voluntary. Not taking part will have no negative consequences for you.',f:'Voluntariness is not mentioned — the main condition of consent is missing.'},
-      {k:'chiq',g:1,t:'Right to withdraw at any time and skip a question',p:'You may skip any question or stop the survey at any time.',f:'The right to withdraw is not stated.'},
-      {k:'nim',g:1,t:'What data is collected',p:'Your name, phone number and group are not requested. There are only questions about age range, year of study and expenses.',f:'It is unknown what data is collected.'},
-      {k:'max',g:1,t:'Confidentiality and use of results',p:'Answers will be used in the coursework paper only in aggregated form (percentages, charts). Individual answers will not be shown to anyone.',f:'It is not stated how the results will be used or who will see them.'},
-      {k:'saq',g:1,t:'Where and how long data is stored',p:'The data is stored in a password-protected account and will be deleted in June 2027.',f:'The storage period and location are not stated.'},
-      {k:'xav',g:1,t:'Warning about possible discomfort',p:'Ba’zi savollar oilaviy moliyaviy ahvolga tegishli; noqulay bo‘lsa, javob bermasligingiz mumkin.',f:'There is no warning that sensitive questions are included.'},
+      {k:'maq',g:1,t:'Purpose of the research',p:'This survey studies students’ rented housing costs and their effect on study.',f:'The purpose is not stated: the respondent does not know what they are consenting to.'},
+      {k:'kim',g:1,t:'Who the researcher is and how to contact them',p:'Researcher: a first-year Sociology student of Andijan State University. Questions: @tadqiqotchi_nik.',f:'It does not say who is conducting the research or whom to contact with questions.'},
+      {k:'vaq',g:1,t:'How long it takes',p:'The survey takes about 5 minutes (12 questions).',f:'No time is given: people get tired halfway and drop out, which is both an ethics and a quality problem.'},
+      {k:'ixt',g:1,t:'Voluntary participation',p:'Participation is entirely voluntary. Not taking part has no negative consequences for you.',f:'Voluntariness is not stated: the main condition of consent is missing.'},
+      {k:'chiq',g:1,t:'The right to quit at any time and to skip a question',p:'You may skip any question or stop the survey.',f:'The right to withdraw is not mentioned.'},
+      {k:'nim',g:1,t:'What information is collected',p:'Name, phone and group are not asked. There are only questions about age range, year of study and expenses.',f:'It is unknown what data are collected.'},
+      {k:'max',g:1,t:'Confidentiality and use of the results',p:'The answers are used in a course paper only in aggregated form (percentages, charts). Individual answers are not shown to anyone.',f:'It does not say how the results will be used or who will see them.'},
+      {k:'saq',g:1,t:'Where and how long the data are stored',p:'The data are stored in a password-protected account and deleted in June 2027.',f:'The retention period and place are not stated.'},
+      {k:'xav',g:1,t:'Warning about possible discomfort',p:'Some questions concern the family’s financial situation; if this is uncomfortable, you may leave them unanswered.',f:'There is no warning that there are sensitive questions.'},
       {k:'maj',g:0,t:'“All students MUST fill it in”',p:'All students MUST fill it in!',f:'❌ Coercion violates the principle of voluntariness.'},
-      {k:'sti',g:0,t:'“The list of those who did not fill it in will be given to the dean’s office”',p:'The list of those who did not fill it in will be given to the dean’s office.',f:'❌ Threats and pressure — the consent stops being valid.'},
-      {k:'ism',g:0,t:'“Write your full name and phone number”',p:'Enter your full name and phone number.',f:'❌ The data minimisation principle is violated: this study does not need a name or phone number.'},
-      {k:'yur',g:0,t:'3 pages of legal text (small font)',p:'[3 sahifa yuridik matn, 8-shrift…]',f:'❌ Incomprehensible text does not give “informed” consent: consent must be in plain language.'}
+      {k:'sti',g:0,t:'“A list of those who do not fill it in will go to the dean’s office”',p:'A list of those who do not fill it in will be given to the dean’s office.',f:'❌ With threats and pressure, consent is no longer genuine.'},
+      {k:'ism',g:0,t:'“Write your full name and phone number”',p:'Enter your full name and phone number.',f:'❌ This breaks the data minimisation principle: name and phone are not needed for this research.'},
+      {k:'yur',g:0,t:'3 pages of legal text (small print)',p:'[3 sahifa yuridik matn, 8-shrift…]',f:'❌ Incomprehensible text does not give “informed” consent: it must be written in plain language.'}
     ];
     var L=w.querySelector('.m16-list'), on={};
     E.forEach(function(e){
@@ -765,15 +765,15 @@ code{color:var(--accent)}
     function sc(){ var g=0,b=0; E.forEach(function(e){ if(on[e.k]){ if(e.g) g++; else b++; } }); var s=Math.round(g/9*100)-b*20; return Math.max(0,Math.min(100,s)); }
     function upd(){
       var h=''; E.forEach(function(e){ if(on[e.k]) h+='<p class="'+(e.g?'':'bad')+'">'+e.p+'</p>'; });
-      w.querySelector('.m16-prev').innerHTML=h||'<p style="color:var(--muted)">(hali hech narsa yo‘q)</p>';
-      w.querySelector('.m16-btns').innerHTML=on.ixt?'<span class="y">✅ I agree, continue</span><span>I do not agree</span>':'<span class="y">Boshlash ▶</span>';
+      w.querySelector('.m16-prev').innerHTML=h||'<p style="color:var(--muted)">(nothing here yet)</p>';
+      w.querySelector('.m16-btns').innerHTML=on.ixt?'<span class="y">✅ I agree and continue</span><span>I do not agree</span>':'<span class="y">Start ▶</span>';
       var s=sc(); w.querySelector('.m16-sc').textContent=s; var bar=w.querySelector('.m16-bar i'); bar.style.width=s+'%';
       bar.style.background=s>=90?'var(--ok)':s>=50?'var(--warn)':'var(--bad)';
     }
     w.querySelector('.m16-chk').addEventListener('click',function(){
       var m=[]; E.forEach(function(e){ if(e.g&&!on[e.k]) m.push('• '+e.f); if(!e.g&&on[e.k]) m.push(e.f); });
       var fb=w.querySelector('.m16-fb');
-      fb.textContent = m.length? 'Ethics committee conclusion: needs revision ('+m.length+' ta izoh)\n'+m.join('\n') : '✅ Approved! The consent form is complete: it has the purpose, researcher, time, voluntariness, right to withdraw, data collected, confidentiality, storage period and warning. There is no coercion or unnecessary data. +40 XP';
+      fb.textContent = m.length? 'Ethics committee decision: needs revision ('+m.length+' comments)\n'+m.join('\n') : '✅ Approved! The consent form is complete: purpose, researcher, time, voluntariness, right to withdraw, data collected, confidentiality, retention period and warning are all there. No coercion and no excess data. +40 XP';
     });
     upd();
   })();
@@ -791,16 +791,16 @@ code{color:var(--accent)}
   </ol>
 
   <div class="w-order" data-title="Put the stages of ethical research in order" data-desc="A student wants to run a survey on “Dormitory conditions”. Put the steps in the correct order."><script type="application/json">
-  ["Define the research purpose and the necessary questions","Remove unnecessary personal questions (minimisation)","Prepare the informed consent text","Agree the ethical aspects with the academic supervisor","Distribute the survey and collect responses","Code the data and store it in a protected place","Publish the results in aggregated form","Delete the raw data by the promised date"]
+  ["Define the research purpose and the necessary questions","Remove unnecessary personal questions (minimisation)","Prepare the informed consent text","Agree the ethical aspects with the research supervisor","Distribute the survey and collect answers","Code the data and store it in a protected place","Publish the results in aggregated form","Delete the raw data within the promised period"]
   </script></div>
 
   <div class="callout warn"><span class="ct">Caution: vulnerable groups</span><p>Requirements are stricter when working with minors, people with disabilities, sick people, prisoners, migrants and victims of violence. For example, a survey among school pupils needs parental consent and permission from the school administration. “Medical”, “religious”, “political” and “sex life” questions require special care — in many legal systems (for example, the European Union’s GDPR) they count as <b>special-category</b> data.</p></div>
 
   <div class="w-tf" data-title="Quick check: topic 16.1"><script type="application/json">
   [{"s":"If a survey is voluntary, there is no need to write a consent text.","a":false,"e":"Voluntariness is part of consent, but the respondent must also know the purpose, time, confidentiality and their rights."},
-   {"s":"A sentence such as “If you do not fill it in, it will affect your scholarship” makes the consent invalid.","a":true,"e":"Consent given under pressure or threat is not voluntary."},
-   {"s":"The “justice” principle in the Belmont Report requires that the burdens and benefits of research be shared fairly.","a":true,"e":"One group should not always be made the “object of experiments” and another only the “beneficiary”."},
-   {"s":"The researcher’s responsibility ends once the survey is closed.","a":false,"e":"Responsibility continues through the storage, publication and deletion stages as well."}]
+   {"s":"The sentence “If you do not fill it in, it will affect your scholarship” makes the consent invalid.","a":true,"e":"Consent given under pressure or threat is not voluntary."},
+   {"s":"The “justice” principle of the Belmont Report requires the burdens and benefits of research to be shared fairly.","a":true,"e":"One group must not always be the “test subject” while another only “benefits”."},
+   {"s":"The researcher’s responsibility ends when the survey closes.","a":false,"e":"Responsibility continues through storage, publication and deletion."}]
   </script></div>
 </section>
 
@@ -886,7 +886,7 @@ code{color:var(--accent)}
     </style>
     <h4 style="margin-top:0">🕶 Anonymisation lab</h4>
     <div class="m16-ctl"></div>
-    <div class="m16-tw"><table><thead><tr><th>#</th><th>Ism</th><th>Age</th><th>Gender</th><th>Region</th><th>Area</th><th>Financial hardship</th></tr></thead><tbody class="m16-tb"></tbody></table></div>
+    <div class="m16-tw"><table><thead><tr><th>#</th><th>Ism</th><th>Age</th><th>Gender</th><th>Area</th><th>Area</th><th>Financial hardship</th></tr></thead><tbody class="m16-tb"></tbody></table></div>
     <div class="m16-m">
       <div><div style="color:var(--text-2)">k-anonymity (smallest group)</div><div class="m16-k">k = 1</div><div class="m16-risk"></div></div>
       <div><div style="color:var(--text-2)">Usefulness for analysis</div><div class="m16-bar"><i style="width:100%"></i></div><div class="m16-ut" style="margin-top:4px;font-family:var(--f-mono)"></div></div>
@@ -898,23 +898,23 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m16-an'); if(!w) return;
     var D=[
-      ['Dilnoza Karimova',19,'Ayol','Andijon sh.','Sotsiologiya','Yo‘q'],
-      ['Javohir Tursunov',18,'Erkak','Asaka tumani','Sotsiologiya','Yo‘q'],
-      ['Madina Yo‘ldosheva',20,'Ayol','Andijon sh.','Psixologiya','Ha'],
-      ['Sardor Aliyev',19,'Erkak','Andijon sh.','Sotsiologiya','Yo‘q'],
-      ['Nilufar Ergasheva',18,'Ayol','Xo‘jaobod tumani','Sotsiologiya','Ha'],
-      ['Bekzod Rahimov',21,'Erkak','Asaka tumani','Psixologiya','Yo‘q'],
-      ['Shahnoza Qodirova',19,'Ayol','Andijon sh.','Sotsiologiya','Yo‘q'],
-      ['Otabek Mirzayev',24,'Erkak','Xo‘jaobod tumani','Sotsiologiya','Ha'],
-      ['Gulnoza Hasanova',20,'Ayol','Asaka tumani','Psixologiya','Yo‘q'],
+      ['Dilnoza Karimova',19,'Female','Andijon sh.','Sotsiologiya','No'],
+      ['Javohir Tursunov',18,'Erkak','Asaka District','Sotsiologiya','No'],
+      ['Madina Yo‘ldosheva',20,'Female','Andijon sh.','Psixologiya','Ha'],
+      ['Sardor Aliyev',19,'Erkak','Andijon sh.','Sotsiologiya','No'],
+      ['Nilufar Ergasheva',18,'Female','Xo‘jaobod district','Sotsiologiya','Ha'],
+      ['Bekzod Rahimov',21,'Erkak','Asaka District','Psixologiya','No'],
+      ['Shahnoza Qodirova',19,'Female','Andijon sh.','Sotsiologiya','No'],
+      ['Otabek Mirzayev',24,'Erkak','Xo‘jaobod district','Sotsiologiya','Ha'],
+      ['Gulnoza Hasanova',20,'Female','Asaka District','Psixologiya','No'],
       ['Jasur Nazarov',18,'Erkak','Andijon sh.','Psixologiya','Ha']
     ];
     var C=[
-      {n:'Ism',o:[['ochiq',3],['kod (R01…)',1],['o‘chirish',0]]},
-      {n:'Age',o:[['aniq',3],['5 yillik oraliq',2],['10 yillik oraliq',1],['o‘chirish',0]]},
-      {n:'Gender',o:[['ochiq',2],['o‘chirish',0]]},
-      {n:'Region',o:[['aniq tuman',2],['viloyat',1],['o‘chirish',0]]},
-      {n:'Area',o:[['ochiq',2],['o‘chirish',0]]}
+      {n:'Ism',o:[['ochiq',3],['kod (R01…)',1],['delete',0]]},
+      {n:'Age',o:[['aniq',3],['5-year range',2],['10-year range',1],['delete',0]]},
+      {n:'Gender',o:[['ochiq',2],['delete',0]]},
+      {n:'Area',o:[['exact district',2],['viloyat',1],['delete',0]]},
+      {n:'Area',o:[['ochiq',2],['delete',0]]}
     ];
     var ctl=w.querySelector('.m16-ctl'), sel=[];
     C.forEach(function(c,i){
@@ -927,7 +927,7 @@ code{color:var(--accent)}
       if(i===0) return c===0?r[0]:c===1?'R'+(D.indexOf(r)+1<10?'0':'')+(D.indexOf(r)+1):'—';
       if(i===1){ var a=r[1]; return y===0?String(a):y===1?(a<=22?'18–22':'23–27'):y===2?'18–27':'—'; }
       if(i===2) return g===0?r[2]:'—';
-      if(i===3) return h===0?r[3]:h===1?'Andijon vil.':'—';
+      if(i===3) return h===0?r[3]:h===1?'Andijan Region':'—';
       if(i===4) return f===0?r[4]:'—';
     }
     function upd(){
@@ -944,15 +944,15 @@ code{color:var(--accent)}
       var p=Math.round(ut/mx*100);
       w.querySelector('.m16-k').textContent='k = '+k;
       w.querySelector('.m16-k').style.color=k>=3?'var(--ok)':k===2?'var(--warn)':'var(--bad)';
-      w.querySelector('.m16-risk').textContent=k>=3?'Risk of re-identification is low ✅':k===2?'Medium risk: even “one of two” reveals a lot':'High risk: at least one respondent is unique!';
+      w.querySelector('.m16-risk').textContent=k>=3?'Low risk of recognition ✅':k===2?'Medium risk: even “one of two” reveals a lot':'High risk: at least one respondent is unique!';
       w.querySelector('.m16-bar i').style.width=p+'%';
-      w.querySelector('.m16-ut').textContent=p+'% (the name is not counted — it is not needed for analysis)';
+      w.querySelector('.m16-ut').textContent=p+'% (the name is not counted: it is not needed for analysis)';
       var m;
-      if(nameOpen) m='❌ The name is exposed — this is a direct identifier. It must not appear in any report.';
-      else if(k===1) m='⚠ There are still unique rows (red). For example, the 24-year-old man from Khojaobod is the only one in his group. Try generalising age into a range or the area into a region.';
-      else if(k===2) m='🟡 Good, but “two twins” is too few: if one recognises themselves, they will guess the other too. Aim for k ≥ 3.';
-      else if(p>=50) m='🏆 Ajoyib! k = '+k+' va foydalilik '+p+'%. You found the balance between privacy and scientific value. '+(+sel[0].value===1?'If you kept the code (pseudonym), lock the key table away separately. ':'')+'+50 XP';
-      else m='✅ Xavfsiz (k = '+k+'), but too much information was lost ('+p+'%). Now try restoring one column and check whether k ≥ 3 still holds.';
+      if(nameOpen) m='❌ The name is in plain view: it is a direct identifier. It must not appear in any report.';
+      else if(k===1) m='⚠ There are still unique rows (red). For example, the 24-year-old man from Xo‘jaobod is the only one in the group. Try generalising age into ranges or the area to the region.';
+      else if(k===2) m='🟡 Good, but just “two twins” is not enough: if one recognises themselves, they can guess the other too. Reach k ≥ 3.';
+      else if(p>=50) m='🏆 Ajoyib! k = '+k+' and usefulness '+p+'%. You have found the balance between confidentiality and scientific value. '+(+sel[0].value===1?'If you kept a code (pseudonym), lock the key table away separately. ':'')+'+50 XP';
+      else m='✅ Safe (k = '+k+'), but too much data has been lost ('+p+'%). Now put back one of the columns and check whether k ≥ 3 still holds.';
       w.querySelector('.m16-msg').textContent=m;
     }
     w.querySelector('.m16-rs').addEventListener('click',function(){ sel.forEach(function(s){ s.value=0; }); upd(); });
@@ -973,9 +973,9 @@ code{color:var(--accent)}
   <p>If the number “1” is shown, classmates will easily find that single student. But be careful: if the total and the other cells are given, the hidden value can be recovered <b>by subtraction</b>. That is why you sometimes have to hide a second cell as well (secondary suppression).</p>
 
   <div class="w-trials" data-title="Predict: is the data protected?"><script type="application/json">
-  [{"t":"Kodlangan jadval","task":"<p>Talaba ismlarni R01…R40 kodlari bilan almashtirdi va «kod — ism» jadvalini o‘sha papkadagi <code>kalit.xlsx</code> faylida qoldirdi. Papka butun guruhga ochiq.</p>","predict":{"q":"Respondentlar himoyalanganmi?","o":["Yes, the data is now anonymous","No — a pseudonym sitting next to its key gives no protection","Safe, simply because it is an Excel file"],"a":1},"result":"Himoyalanmagan","why":"Pseudonymisation helps only if the key table is stored <b>separately and with restricted access</b>. Here, anyone who opens the folder can turn the codes into names."},
-   {"t":"Google Forms setting","task":"<p>The survey text says “anonymous”, but “Collect email addresses” is switched on in Google Forms.</p>","predict":{"q":"Is this survey anonymous?","o":["Yes, because the text says so","No — the system is recording email addresses","Anonymous only for the researcher"],"a":1},"result":"Anonim emas","why":"The promise and the technical setting must match. If emails are being collected, you should tell the respondent it is “confidential” and explain why the email is needed — or turn the setting off."},
-   {"t":"Intervyudan iqtibos","task":"<p>In the coursework: “Respondent 5 (the only female taxi driver in Andijan city, aged 31): ‘Customers make fun of me’”.</p>","predict":{"q":"Is the quotation ethical?","o":["Yes, no name is given","No — “the only female taxi driver” identifies her","Yes, because the city is big"],"a":1},"result":"Noto‘g‘ri","why":"A unique description is a strong quasi-identifier. It should be generalised to “Respondent 5, female, aged 30–35, transport-sector worker”."}]
+  [{"t":"Coded table","task":"<p>A student replaced the names with codes R01…R40 and left the “code — name” table in the file <code>kalit.xlsx</code> in the same folder. The folder is open to the whole group.</p>","predict":{"q":"Are the respondents protected?","o":["Yes, the data are now anonymous","No: a pseudonym stored next to its key gives no protection","It is safe just because it is an Excel file"],"a":1},"result":"Unprotected","why":"Pseudonymisation helps only if the key table is kept <b>separately and with restricted access</b>. Here anyone who opens the folder can turn a code back into a name."},
+   {"t":"A Google Forms setting","task":"<p>The survey text says “anonymous”, but “Collect email addresses” is turned on in Google Forms.</p>","predict":{"q":"Is this survey anonymous?","o":["Yes, because the text says so","No: the system is recording email addresses","Anonymous only to the researcher"],"a":1},"result":"Not anonymous","why":"The promise and the technical setting must match. If emails are collected, tell respondents it is “confidential” and explain why the email is needed, or turn the setting off."},
+   {"t":"A quote from an interview","task":"<p>In a course paper: “Respondent 5 (the only female taxi driver in Andijan city, age 31): ‘Customers make fun of me’”.</p>","predict":{"q":"Is the quote ethically correct?","o":["Yes, no name is written","No: “the only female taxi driver” identifies her","Yes, because the city is big"],"a":1},"result":"Wrong","why":"A unique description is a strong quasi-identifier. It should be generalised to “Respondent 5, female, age 30–35, works in transport”."}]
   </script></div>
 </section>
 
@@ -1023,7 +1023,7 @@ code{color:var(--accent)}
   </div>
   <p><b>CC0</b> means the author has waived all rights as far as possible, a status close to the “public domain”. Wikipedia texts are mostly under the CC BY-SA licence.</p>
   <div class="w-match" data-title="Licence and the matching situation"><script type="application/json">
-  [["CC BY","May be modified and used for any purpose, just credit the author"],["CC BY-SA","Your modified chart must also be distributed under this licence"],["CC BY-NC","Allowed in coursework, not in a paid booklet"],["CC BY-ND","The picture may not be cropped or written over"],["CC0","May be used without any conditions (a reference is a matter of courtesy)"]]
+  [["CC BY","May be adapted and used for any purpose, just credit the author"],["CC BY-SA","Your modified chart must also be shared under this licence"],["CC BY-NC","Allowed in a course paper, not in a paid booklet"],["CC BY-ND","The picture may not be cropped or written over"],["CC0","May be used without any conditions (a credit is just courtesy)"]]
   </script></div>
 
   <h3>“Open” does not mean “anything goes”</h3>
@@ -1065,30 +1065,30 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m16-dl'); if(!w) return;
     var S=[
-      {t:'Screenshots from a Telegram group',d:'You are studying “Students and renting”. In a closed Telegram group of 2,000 members, tenants are complaining about landlords. The posts are very interesting.',
-       c:[['I will put the screenshots with nicknames and avatars into the coursework — there are 2,000 people in the group anyway.','b','Yopiq guruh — ommaviy maydon emas. Odamlar shikoyatlari ismlari bilan tadqiqotda chiqishini kutmagan; uy egasi bilan nizo kuchayishi mumkin.'],
-          ['I ask the group admin for permission, inform the members, and anonymise and paraphrase the quotations.','g','Correct: permission, notification and anonymisation — all three requirements are met.'],
-          ['I only delete the nicknames and leave the text word for word.','m','A half-solution: verbatim text is easily recognised through search or by group members, and permission has not been obtained either.']]},
-      {t:'Kam respondent',d:'The deadline is tomorrow. Only 18 people filled in the survey; the supervisor had said “at least 50”.',
-       c:[['I will fill in the remaining 32 answers myself — the result will come out similar anyway.','b','This is fabrication, the most serious violation of academic integrity.'],
-          ['I analyse with 18 answers, state the limitation openly and ask the supervisor to extend the deadline.','g','The honest way: a small sample is not a mistake; hiding it is.'],
-          ['I ask each of my friends to fill it in 2–3 times.','b','Duplicate answers distort the result — this is also falsification.']]},
-      {t:'Dekanat so‘rovi',d:'You conducted confidential interviews about dormitory conditions. The head of the student dormitory (TTJ) asked: “Who complained? Give me the names.”',
-       c:[['The head is in charge, so I give the names.','b','The promise of confidentiality is broken and respondents could be punished.'],
-          ['Ismlarni bermayman; muammolarni umumlashtirilgan, tanib bo‘lmaydigan holda hisobot qilib beraman.','g','Keeping the promise and helping to solve the problem — both are preserved.'],
-          ['I do not give names, but I hint: “2 girls on the 3rd floor”.','b','This is indirect disclosure: people are easily identified through quasi-identifiers.']]},
-      {t:'Maktab o‘quvchilari',d:'You are interested in teenagers’ use of social networks. You want to run an online survey among 9th-grade pupils.',
-       c:[['I post the link in the school chat — pupils will fill it in themselves.','b','Minors are a vulnerable group: it cannot be done without parental consent and school permission.'],
-          ['I obtain permission from the school administration, consent from parents and the pupils’ own consent, and review the questions with my academic supervisor.','g','Correct: enhanced protection for a vulnerable group.'],
-          ['I only get the homeroom teacher’s verbal permission.','m','Not enough: parental consent and a written agreement are needed.']]},
-      {t:'Chiroyli diagramma',d:'You found a great infographic on an international organisation’s website for your presentation.',
-       c:[['I crop out the logo and put it on my own slide.','b','Hiding the author is plagiarism, and the licence may also be violated.'],
-          ['Litsenziyasini tekshiraman, ruxsat bo‘lsa manbasi bilan qo‘yaman; bo‘lmasa raqamlar asosida o‘z diagrammamni chizib, manbani ko‘rsataman.','g','Facts (numbers) are not protected — drawing your own chart and referencing the source is the safest way.'],
-          ['I write “from the internet” in small letters at the bottom.','m','“From the internet” is not a source. You need the exact organisation, title, year and link.']]},
-      {t:'SI yordami',d:'You have no time to write the theoretical part. You asked an artificial intelligence chatbot for a 3-page text.',
-       c:[['I submit the text as my own.','b','Muallifni yashirish — akademik halollik buzilishi; bundan tashqari SI uydirma manbalar yozishi mumkin.'],
-          ['I use AI for an outline and ideas, write the text myself, check the facts against sources and state how I used AI.','g','Transparent and responsible use. (This topic is covered in detail in Lecture 18.)'],
-          ['I change the text with synonyms and submit it.','b','Paraphrase plagiarism: the idea and structure are still not your own.']]}
+      {t:'Screenshots from a Telegram group',d:'You are studying the topic “Students and rented housing”. In a closed Telegram group of 2000 members, tenants are complaining about landlords. The posts are very interesting.',
+       c:[['I will put the screenshots, with nicknames and avatars, into my course paper: there are 2000 people in the group anyway.','b','A closed group is not a public square. People did not expect their complaints to appear in research under their names; it may worsen a dispute with the landlord.'],
+          ['I will ask the group admin for permission, inform the members, and anonymise and paraphrase the quotes.','g','Correct: permission, informing and anonymisation — all three requirements are met.'],
+          ['I will just delete the nicknames and keep the text word for word.','m','A half measure: word-for-word text is easily recognised by search or by group members, and no permission was obtained.']]},
+      {t:'Few respondents',d:'The deadline is tomorrow. Only 18 people have filled in the survey, and your supervisor said “have at least 50”.',
+       c:[['I will fill in the other 32 myself: the result would come out about the same anyway.','b','This is fabricating data, the gravest breach of academic integrity.'],
+          ['I will analyse the 18 answers, state the limitation openly and ask my supervisor for more time.','g','The honest way: a small sample is not the mistake, hiding it is.'],
+          ['I will ask each of my friends to fill it in 2–3 times.','b','Repeated answers distort the result: this is falsification too.']]},
+      {t:'A request from the dean’s office',d:'You held confidential interviews about dormitory conditions. The dormitory manager asked: “Who complained? Give me the names”.',
+       c:[['The manager is in charge, so I will give the names.','b','The promise of confidentiality is broken, and respondents may be punished.'],
+          ['I will not give names; I will report the problems in summarised, unrecognisable form.','g','Loyalty to the promise and help in solving the problem: both are preserved.'],
+          ['I will not give names but will hint at “2 girls on the 3rd floor”.','b','This is indirect disclosure: the quasi-identifiers make the people easy to identify.']]},
+      {t:'School pupils',d:'You are interested in teenagers’ use of social networks. You want to run an online survey among 9th-grade pupils.',
+       c:[['I will drop the link into the school chat: the pupils will fill it in themselves.','b','Minors are a vulnerable group: it cannot be done without parental consent and the school’s permission.'],
+          ['I will get the school administration’s permission, parents’ consent and the pupils’ own consent, and go through the questions with my supervisor.','g','Correct: stronger protection for a vulnerable group.'],
+          ['I will only get the class teacher’s verbal permission.','m','Not enough: parental consent and a written agreement are needed.']]},
+      {t:'A beautiful chart',d:'You have found an excellent infographic for your presentation on an international organisation’s website.',
+       c:[['I will crop off the logo and put it on my slide.','b','Hiding the author is plagiarism, and the licence may be violated too.'],
+          ['I will check the licence and use it with the source if allowed; if not, I will draw my own chart from the figures and cite the source.','g','Facts (figures) are not protected: drawing your own chart and citing the source is the safest way.'],
+          ['I will write “from the internet” in small letters at the bottom.','m','“From the internet” is not a source. The exact organisation, title, year and link are needed.']]},
+      {t:'AI assistance',d:'There is no time to write the theory section. You asked an AI chatbot for 3 pages of text.',
+       c:[['I will submit the text as my own.','b','Hiding the author breaches academic integrity; besides, AI may invent sources.'],
+          ['I will use AI for an outline and ideas, write the text myself, check the facts against sources and state how I used AI.','g','Transparent and responsible use. (This topic is covered in detail in Lecture 18.)'],
+          ['I will reword the text with synonyms and submit it.','b','Paraphrase plagiarism: the idea and structure are still not yours.']]}
     ];
     var i=0, res=[];
     var card=w.querySelector('.m16-card'), nx=w.querySelector('.m16-nx'), mt=w.querySelector('.m16-meter');
@@ -1103,8 +1103,8 @@ code{color:var(--accent)}
         b.addEventListener('click',function(){
           card.querySelectorAll('.m16-ch button').forEach(function(x){ x.disabled=true; });
           b.className=c[1]; res[i]=c[1]; meter();
-          card.querySelector('.m16-ex').innerHTML=(c[1]==='g'?'✅ <b>Etik qaror.</b> ':c[1]==='m'?'🟡 <b>Qisman to‘g‘ri.</b> ':'❌ <b>Etik xato.</b> ')+c[2];
-          nx.disabled=false; if(i===S.length-1) nx.textContent='Natijani ko‘rish';
+          card.querySelector('.m16-ex').innerHTML=(c[1]==='g'?'✅ <b>Ethical decision.</b> ':c[1]==='m'?'🟡 <b>Partly correct.</b> ':'❌ <b>Ethical mistake.</b> ')+c[2];
+          nx.disabled=false; if(i===S.length-1) nx.textContent='See the result';
         });
         ch.appendChild(b);
       });
@@ -1115,18 +1115,18 @@ code{color:var(--accent)}
       if(done){ done=false; i=0; res=[]; nx.textContent='Next situation →'; show(); return; }
       if(i<S.length-1){ i++; show(); return; }
       var g=res.filter(function(x){return x==='g';}).length;
-      card.innerHTML='<h5>Yakun: '+g+' / '+S.length+' etik qaror</h5><p>'+(g===S.length?'🏆 Perfect! You are ready to join an ethics committee. +50 XP':g>=4?'👍 A good result. Re-read the explanations for the situations where you made mistakes.':'📚 Review the principles of respect for the respondent, voluntariness and honesty once more and try again.')+'</p>';
-      nx.textContent='↺ Qaytadan'; done=true; nx.disabled=false;
+      card.innerHTML='<h5>Result: '+g+' / '+S.length+' ethical decisions</h5><p>'+(g===S.length?'🏆 Perfect! You are ready to join an ethics committee. +50 XP':g>=4?'👍 Good result. Re-read the explanations for the situations you got wrong.':'📚 Review the principles of respect for respondents, voluntariness and honesty once more and try again.')+'</p>';
+      nx.textContent='↺ Start over'; done=true; nx.disabled=false;
     });
     show();
   })();
   </script>
 
   <div class="w-tf" data-title="Quick check: topic 16.3"><script type="application/json">
-  [{"s":"Statistical numbers (facts) are not protected by copyright, but citing the source is a requirement of academic integrity.","a":true,"e":"Facts are not protected, but stating who collected them and when is a condition of scientific courtesy and verifiability."},
-   {"s":"If you change the text with synonyms, you do not need to cite the source.","a":false,"e":"This is paraphrase plagiarism. If the idea is someone else’s, a reference is mandatory."},
-   {"s":"You may crop an image under CC BY-ND and add your own text on top.","a":false,"e":"ND — NoDerivatives: modifying the work is prohibited."},
-   {"s":"When using posts from a public Instagram profile in research, the author’s privacy must still be taken into account.","a":true,"e":"The author of a “public” post may not have expected to become an object of research — anonymisation and care are needed."}]
+  [{"s":"Statistical figures (facts) are not protected by copyright, but citing the source is a requirement of academic integrity.","a":true,"e":"Facts are not protected, but showing who collected them and when is a matter of scholarly courtesy and verifiability."},
+   {"s":"If you reword the text with synonyms, you do not need to cite the source.","a":false,"e":"This is paraphrase plagiarism. Since the idea is someone else’s, a citation is mandatory."},
+   {"s":"You may crop a picture under a CC BY-ND licence and add your own caption on it.","a":false,"e":"ND — NoDerivatives: modifying the work is prohibited."},
+   {"s":"The author’s privacy must be considered even when using posts from a public Instagram profile in research.","a":true,"e":"The author of a “public” post may not have expected to become a research subject: anonymisation and care are needed."}]
   </script></div>
 </section>
 
@@ -1159,30 +1159,30 @@ code{color:var(--accent)}
     <div><span class="e">🎓</span><b>Course paper</b>An anti-plagiarism system only finds copied text; invented respondents are “checked” by your conscience alone.</div>
   </div>
   <div class="w-match" data-title="Situation and method of protection"><script type="application/json">
-  [["Exact age in the report: 19, 20, 24…","Generalise age into ranges"],["A name in the interview recording","Replace it with a pseudonym (Respondent 7)"],["A cell with 1 person in a table","Hide or merge the small cell"],["Code — name table","Store in a separate, password-protected place"],["An unnecessary “date of birth” question","Data minimisation — delete the question"]]
+  [["Exact ages 19, 20, 24… in the report","Generalise age into ranges"],["A name in an interview transcript","Replace it with a pseudonym (Respondent 7)"],["A cell with 1 person in a table","Hide or merge the small cell"],["The “code — name” table","Keep it separately in a password-protected place"],["An unneeded “date of birth” question","Data minimisation: delete the question"]]
   </script></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"Promising focus-group participants “this conversation is completely anonymous” is correct.","a":false,"e":"Participants see each other — the correct term is “confidential”."},
-   {"s":"k = 1 bo‘lsa, kamida bitta respondent noyob va tanib olinishi mumkin.","a":true,"e":"k — eng kichik «egizaklar» guruhining hajmi; 1 — yolg‘iz qator."},
-   {"s":"The longer and more legalistic the informed consent text, the better.","a":false,"e":"Rozilik tushunarli bo‘lishi kerak; tushunilmagan matn «xabardor» rozilik bermaydi."},
-   {"s":"Openly admitting a small sample is a sign of scientific integrity.","a":true,"e":"The limitation should be explained, not hidden."},
-   {"s":"Under the GDPR, pseudonymised data is still considered personal data.","a":true,"e":"Because it can be traced back to a person through the key."}]
+  [{"s":"It is right to promise focus group participants that “this conversation is completely anonymous”.","a":false,"e":"Participants see each other: the correct term is “confidential”."},
+   {"s":"If k = 1, at least one respondent is unique and can be recognised.","a":true,"e":"k is the size of the smallest group of “twins”; 1 means a lone row."},
+   {"s":"The longer and more legalistic the informed consent text, the better.","a":false,"e":"Consent must be understandable; a text that is not understood does not give “informed” consent."},
+   {"s":"Openly admitting a small sample is a sign of academic honesty.","a":true,"e":"A limitation should be explained, not hidden."},
+   {"s":"Under GDPR, pseudonymised data are still personal data.","a":true,"e":"Because they can be traced back to a person with the key."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 16"><script type="application/json">
-  [{"q":"What are the three main conditions of informed consent?","o":["Being informed, voluntariness, competence","First name, surname, signature","Speed, convenience, being free of charge","Anonymity, encryption, backup copy"],"a":0,"e":"The respondent understands, decides without pressure and is competent to make decisions."},
-   {"q":"Which are the principles of the Belmont Report?","o":["Respect for persons, beneficence/non-maleficence, justice","Speed, accuracy, economy","Transparency, competition, profit","Confidentiality, integrity, openness"],"a":0,"e":"The three principles of the 1979 Belmont Report."},
-   {"q":"The researcher knows who the respondent is but does not disclose it to anyone. This is…","o":["Konfidensiallik","Anonimlik","Plagiat","Generalizatsiya"],"a":0,"e":"In anonymity, even the researcher does not know."},
-   {"q":"What is it called when names are replaced with codes R01, R02?","o":["Psevdonimlashtirish","To‘liq anonimlashtirish","Shifrlash","Minimallashtirish"],"a":0,"e":"The key table is kept — this is pseudonymisation."},
-   {"q":"Which of the following is a quasi-identifier?","o":["District and exact age","Telefon raqami","Pasport raqami","An answer to the question “How do you rate the quality of service?”"],"a":0,"e":"It does not identify on its own but does so in combination."},
-   {"q":"k-anonimlikda k = 4 nimani bildiradi?","o":["Every respondent looks the same as at least 3 other people","The table has 4 columns","4 respondents have been identified","The data has been encrypted 4 times"],"a":0,"e":"The smallest group consists of 4 people."},
-   {"q":"A student added 30 questionnaires they invented themselves to 20 real answers. This is…","o":["Fabricating data (fabrication)","Parafraz","Iqtibos","Minimallashtirish"],"a":0,"e":"Creating data that does not exist — the most serious violation."},
-   {"q":"Where may an image under CC BY-NC NOT be used?","o":["In a paid advertising brochure","In a coursework presentation (author credited)","On a free academic blog (author credited)","On a seminar slide (author credited)"],"a":0,"e":"NC — non-commercial use."},
-   {"q":"A report table has the cell “Psychology, year 4: 1 person”. What is the right action?","o":["Hide the cell or merge it with another group","Add the name as well","Change the number to 5","Colour the table"],"a":0,"e":"Suppress small cells — changing the number would be falsification."},
-   {"q":"What is the most correct way to use posts from a closed Telegram group in research?","o":["Admin permission, notifying members and anonymising quotations","Post screenshots with nicknames","Rewrite the posts as my own","Secretly join the group and download everything"],"a":0,"e":"Permission, notification, anonymisation."}]
+  [{"q":"What are the three main conditions of informed consent?","o":["Being informed, voluntariness, capacity","First name, surname, signature","Speed, convenience, no cost","Anonymity, encryption, backup copy"],"a":0,"e":"The respondent understands, decides without pressure and is capable of deciding."},
+   {"q":"What are the principles of the Belmont Report?","o":["Respect for persons, beneficence/non-maleficence, justice","Promptness, accuracy, economy","Transparency, competition, profit","Confidentiality, integrity, openness"],"a":0,"e":"The three principles of the 1979 Belmont Report."},
+   {"q":"The researcher knows who the respondent is but discloses it to no one. This is…","o":["Confidentiality","Anonymity","Plagiarism","Generalizatsiya"],"a":0,"e":"With anonymity, the researcher does not know either."},
+   {"q":"What is it called to replace names with codes R01, R02?","o":["Pseudonymization","Full anonymisation","Encryption","Minimisation"],"a":0,"e":"The key table is kept: this is pseudonymisation."},
+   {"q":"Which of these is a quasi-identifier?","o":["District and exact age","Phone number","Passport number","The answer to “How do you rate the quality of service?”"],"a":0,"e":"Not on its own, but in combination it can identify."},
+   {"q":"What does k = 4 mean in k-anonymity?","o":["Each respondent looks the same as at least 3 others","The table has 4 columns","4 respondents have been identified","The data are encrypted 4 times"],"a":0,"e":"The smallest group consists of 4 people."},
+   {"q":"A student added 30 made-up questionnaires to 20 real answers. This is…","o":["Data fabrication","Paraphrase","Quotation","Minimisation"],"a":0,"e":"Creating data that do not exist is the gravest breach."},
+   {"q":"Where may a picture under a CC BY-NC licence NOT be used?","o":["In a paid advertising booklet","In a course paper presentation (author credited)","In a free academic blog (author credited)","On a seminar slide (author credited)"],"a":0,"e":"NC means non-commercial use."},
+   {"q":"A report table has the cell “Psychology, year 4: 1 person”. What is the right action?","o":["Hide the cell or merge it with another group","Add the person’s name as well","Change the number to 5","Make the table coloured"],"a":0,"e":"Small cells are hidden; changing the number would be falsification."},
+   {"q":"What is the most appropriate way to use posts from a closed Telegram group in research?","o":["Admin’s permission, informing members and anonymising quotes","Posting screenshots with the nicknames","Rewriting the posts as my own","Joining the group secretly and downloading everything"],"a":0,"e":"Permission, informing, anonymisation."}]
   </script></div>
 </section>
 
@@ -1212,7 +1212,7 @@ code{color:var(--accent)}
     <li>Format 3 sources on the topic in APA style and find one CC-licensed image (state its licence).</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Students’ rental housing costs and academic performance","Satisfaction with dormitory (TTJ) conditions","Students’ involvement in part-time work","The role of the scholarship in a student’s budget","Time spent on social networks and sleep patterns","Forms of leisure among young people in the mahalla","Young people’s habits in online shopping (Uzum, Telegram shops)","Cyberbullying cases among students (a sensitive topic!)","Young people’s views on gender roles in the family (a sensitive topic!)","Davlat interaktiv xizmatlari (my.gov.uz) dan foydalanish tajribasi","Use of and satisfaction with public transport (Andijan city)","Young people’s attitude to labour migration"]
+  ["Students’ rented housing costs and academic performance","Satisfaction with dormitory conditions","Students’ part-time employment","The role of the scholarship in a student’s budget","Time spent on social networks and sleep patterns","Ways young people in the mahalla spend free time","Young people’s online shopping habits (Uzum, Telegram shops)","Cases of cyberbullying among students (a sensitive topic!)","Young people’s views on gender roles in the family (a sensitive topic!)","Experience of using interactive government services (my.gov.uz)","Public transport use and satisfaction (Andijan city)","Young people’s attitudes to labour migration"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1433,7 +1433,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1556,7 +1556,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">First recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Sun’iy intellekt (artificial intelligence, AI; рус. искусственный интеллект)","d":"Computer systems that perform tasks that usually require human intelligence (recognising, understanding, predicting, making decisions, generating text), and the field of creating them."},
-   {"t":"Machine learning","d":"A branch of AI: a program learns rules not from the programmer but by itself, from <b>patterns in data</b>."},
-   {"t":"Deep learning","d":"Machine learning based on multi-layer artificial neural networks. Speech recognition, image recognition and language models are built on it."},
-   {"t":"Generative AI","d":"AI systems that <b>create</b> new content — text, images, audio, video: ChatGPT, Gemini, Claude, Copilot, image generators."},
-   {"t":"Large language model (LLM)","d":"A neural network trained on a very large collection of text. It produces an answer by predicting probabilistically which token comes after the given text."},
-   {"t":"Token","d":"A piece of text a language model works with: a word, part of a word or a character. “Sotsiologiya” may be split into several tokens."},
-   {"t":"Prompt (request, instruction)","d":"The text of the task given to AI. The more precise the prompt (role, context, task, format), the more useful the result."},
-   {"t":"Gallyutsinatsiya (hallucination)","d":"When AI gives <b>wrong or invented</b> information in a confident tone: a non-existent book, fake statistics, a wrong date."},
-   {"t":"Bias (in Russian — предвзятость)","d":"One-sidedness in the data a model was trained on carrying over into the result: depicting some groups, languages or cultures wrongly or stereotypically."},
-   {"t":"Sentiment analysis","d":"Automatically detecting the attitude in a text — positive, negative or neutral. Widely used to analyse social network comments."}
+   {"t":"Artificial intelligence (AI)","d":"Computer systems that perform tasks usually requiring human intelligence (recognition, understanding, prediction, decision-making, text creation), and the field that creates them."},
+   {"t":"Machine learning","d":"A branch of AI in which a program learns rules by itself <b>from patterns in data</b> rather than from a programmer."},
+   {"t":"Deep learning","d":"Machine learning based on multi-layer artificial neural networks. Speech recognition, image recognition and language models rely on it."},
+   {"t":"Generative AI","d":"AI systems that <b>create</b> new content (text, images, audio, video): ChatGPT, Gemini, Claude, Copilot, image generators."},
+   {"t":"Large language model (LLM)","d":"A neural network trained on a very large body of text. It builds an answer by predicting, in terms of probability, which token comes after the given text."},
+   {"t":"Token","d":"A piece of text that a language model works with: a word, part of a word or a symbol. “Sotsiologiya” may be split into several tokens."},
+   {"t":"Prompt (request, instruction)","d":"The text of the task given to AI. The clearer the prompt (role, context, task, format), the more useful the result."},
+   {"t":"Hallucination","d":"AI giving <b>wrong or made-up</b> information in a confident tone: a non-existent book, fake statistics, a wrong date."},
+   {"t":"Bias","d":"One-sidedness in a model’s training data carried over into its results: portraying some groups, languages or cultures wrongly or stereotypically."},
+   {"t":"Sentiment analysis","d":"Automatically determining the attitude in a text: positive, negative or neutral. Widely used to analyse social media comments."}
   ]
   </script></div>
 </section>
@@ -739,7 +739,7 @@ code{color:var(--accent)}
     </style>
     <h4 style="margin-top:0">🔮 Mini model that predicts the next word</h4>
     <div class="m18-row"><span>Starting word:</span>
-      <select class="m18-start" aria-label="Starting word"><option value="talabalar">students</option><option value="so‘rovnoma">survey</option><option>yoshlar</option><option>internet</option><option>respondentlar</option></select>
+      <select class="m18-start" aria-label="Starting word"><option value="talabalar">students</option><option value="so‘rovnoma">survey</option><option value="yoshlar">youth</option><option>internet</option><option value="respondentlar">respondents</option></select>
       <span>Temperature:</span><input class="m18-temp" type="range" min="0.2" max="2" step="0.1" value="1" aria-label="Temperature"><span class="m18-t">1.0</span>
     </div>
     <div class="m18-out" aria-live="polite"></div>
@@ -757,25 +757,25 @@ code{color:var(--accent)}
     var w=document.getElementById('m18-nx'); if(!w) return;
     var korpus=[
       "students spend three hours a day on social networks",
-      "students took active part in the survey",
+      "students took an active part in the survey",
       "students expressed opinions about the scholarship",
       "students read news on social networks",
-      "students are dissatisfied with internet prices",
-      "survey results showed students’ opinion",
-      "survey results were unexpected",
-      "survey was conducted online",
-      "survey was conducted anonymously",
-      "youth spend more time on social networks",
-      "youth look for jobs through the internet",
-      "youth strive for social activity",
-      "youth took part in the survey",
-      "internet prices are important for students",
-      "internet is convenient for collecting data",
-      "internet survey was conducted",
+      "students are unhappy with the price of the internet",
+      "the survey results showed the students’ opinion",
+      "the survey results were unexpected",
+      "the survey was conducted online",
+      "the survey was conducted anonymously",
+      "young people spend more time on social networks",
+      "young people look for work through the internet",
+      "young people strive to be socially active",
+      "young people took part in the survey",
+      "the price of the internet matters to students",
+      "collecting data through the internet is convenient",
+      "the survey was conducted through the internet",
       "respondents answered anonymously",
-      "respondents are dissatisfied with internet quality",
-      "respondents expressed their opinion openly",
-      "respondents took active part in the survey"
+      "respondents are unhappy with the quality of the internet",
+      "respondents expressed their opinions openly",
+      "respondents took an active part in the survey"
     ];
     var big={};
     korpus.forEach(function(g){var s=g.split(' ');for(var i=0;i<s.length-1;i++){big[s[i]]=big[s[i]]||{};big[s[i]][s[i+1]]=(big[s[i]][s[i+1]]||0)+1;} var l=s[s.length-1]; big[l]=big[l]||{}; big[l]['.']=(big[l]['.']||0)+1;});
@@ -789,7 +789,7 @@ code{color:var(--accent)}
     function chiz(yangi){
       out.innerHTML=soz.map(function(x,i){return (i===soz.length-1&&yangi)?'<span class="new">'+x+'</span>':x;}).join(' ')+(tugadi?' <b>■</b>':'');
       var e=tugadi?[]:ehtimol(soz[soz.length-1]);
-      cand.innerHTML=e.length?e.slice(0,6).map(function(c){return '<span>'+(c.w==='.'?'(gap tugaydi)':c.w)+'</span><div class="m18-bar" style="width:'+Math.max(2,Math.round(c.p*100))+'%"></div><span>'+Math.round(c.p*100)+'%</span>';}).join(''):'<span style="grid-column:1/-1;color:var(--text-2)">The sentence has ended. Click “Restart”.</span>';
+      cand.innerHTML=e.length?e.slice(0,6).map(function(c){return '<span>'+(c.w==='.'?'(the sentence ends)':c.w)+'</span><div class="m18-bar" style="width:'+Math.max(2,Math.round(c.p*100))+'%"></div><span>'+Math.round(c.p*100)+'%</span>';}).join(''):'<span style="grid-column:1/-1;color:var(--text-2)">The sentence is finished. Press “Start over”.</span>';
     }
     function qadam(){
       if(tugadi) return; var e=ehtimol(soz[soz.length-1]); if(!e.length){tugadi=true;chiz(false);return;}
@@ -821,13 +821,13 @@ code{color:var(--accent)}
   <h3>Place in the system of digital technologies</h3>
   <p>AI is not a separate “magic box”: it is built on the technologies you studied in earlier lessons: <b>data</b> (databases, Big Data), <b>computing power</b> (cloud servers, graphics cards), <b>the internet</b> (texts for training, service delivery) and <b>applications</b> (assistants built into Word, Excel, Google Docs and Telegram bots). Today AI has also entered office software: Microsoft 365 Copilot and Gemini in Google Workspace work inside the Word and Excel you have learned.</p>
   <div class="w-match" data-title="Real-life example ↔ AI capability"><script type="application/json">
-  [["The order of posts in your Instagram feed","Tavsiya tizimi"],["Unlocking a phone with your face","Tasvirni tanish"],["Converting interview audio into text","Speech recognition (transcription)"],["Sorting comments into “positive / negative”","Tonallik tahlili"],["Writing a draft of questions for a questionnaire","Generativ SI"],["The spam folder in Gmail","Classification (machine learning)"]]
+  [["The order of posts in an Instagram feed","Recommender system"],["Unlocking a phone with your face","Image recognition"],["Turning interview audio into text","Speech recognition (transcription)"],["Sorting comments into “positive / negative”","Sentiment analysis"],["Drafting questions for a questionnaire","Generative AI"],["The spam folder in Gmail","Classification (machine learning)"]]
   </script></div>
   <div class="w-tf" data-title="Quick check: topic 18.1"><script type="application/json">
-  [{"s":"Any machine learning is part of artificial intelligence.","a":true,"e":"Mashinali o‘qitish SI’ning ichidagi yo‘nalish (18.1-rasm)."},
-   {"s":"ChatGPT is considered artificial general intelligence (AGI).","a":false,"e":"Bugungi barcha tizimlar, jumladan LLM’lar ham, tor SI’ga kiradi; AGI hozircha gipotetik."},
-   {"s":"A language model always looks up the answer on the internet.","a":false,"e":"The main job is predicting the next token. Some services add a search tool, but the model itself is not a “knowledge base”."},
-   {"s":"If the temperature is raised, the model’s answers become more random.","a":true,"e":"At low temperature the most likely word is chosen; at higher temperature less likely words are chosen too."}]
+  [{"s":"All machine learning is part of artificial intelligence.","a":true,"e":"Machine learning is a branch within AI (figure 18.1)."},
+   {"s":"ChatGPT is artificial general intelligence (AGI).","a":false,"e":"All of today’s systems, including LLMs, are narrow AI; AGI is still hypothetical."},
+   {"s":"A language model always finds its answer by searching the internet.","a":false,"e":"Its main job is predicting the next token. Some services have an extra search tool, but the model itself is not a “knowledge base”."},
+   {"s":"If the temperature is raised, the model’s answers become more random.","a":true,"e":"At a low temperature the most probable word is chosen; at a high one, less probable words are chosen too."}]
   </script></div>
 </section>
 
@@ -845,7 +845,7 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-order" data-title="Procedure for analysing comments with the help of AI" data-desc="Put in the correct order the steps of categorising 500 social media comments with AI."><script type="application/json">
-  ["Define the research question and the list of categories (the codebook)","Remove names, phone numbers and other personal data from the comments","Give AI a precise instruction (prompt) and the definitions of the categories","Code 50 random comments by hand and compare them with the AI result","If agreement is low — refine the instruction and run it again","Show the final result in a table and a chart, and state in the methodology that AI was used"]
+  ["Define the research question and the list of categories (codebook)","Remove names, phone numbers and other personal data from the comments","Give AI a clear instruction (prompt) and definitions of the categories","Hand-code 50 random comments and compare with the AI result","If agreement is low, refine the instruction and run it again","Show the final result in a table and chart, and state in the methodology that AI was used"]
   </script></div>
 
   <h3>Coding open answers: human versus AI</h3>
@@ -876,28 +876,28 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m18-kd'); if(!w) return;
-    var T=["Internet","Issiqlik/suv","Shovqin/tartib","Ovqat/oshxona","Muammo yo‘q"];
+    var T=["Internet","Heating/water","Noise/order","Food/kitchen","There is no problem"];
     var D=[
-      {t:"Wi-Fi kechqurun umuman ishlamaydi, dars tayyorlay olmayman [The Wi-Fi does not work at all in the evening, I cannot prepare for class]",r:0},
-      {t:"Qishda xonalar sovuq, issiq suv ham har doim bo‘lavermaydi [In winter the rooms are cold, and there is not always hot water either]",r:1},
-      {t:"Internet zo‘r, lekin oshxonada ovqat qimmat va mazasiz [The internet is great, but the food in the canteen is expensive and tasteless]",r:3,why:"«internet» so‘zi birinchi uchradi, lekin u maqtalgan; asosiy muammo — oshxona"},
-      {t:"Qo‘shni xonadagilar tunda baland musiqa qo‘yishadi [The people in the next room play loud music at night]",r:2},
-      {t:"Hech qanday muammo yo‘q, hammasi joyida [There is no problem at all, everything is fine]",r:4},
-      {t:"Issiq-issiq choy damlab, Wi-Fi’ni kutamiz — sahifa ochilguncha choy ham sovib qoladi 🙃 [We brew hot tea and wait for the Wi-Fi — by the time the page opens, the tea has gone cold too]",r:0,why:"kinoya: «issiq», «sovib» so‘zlari bor, lekin gap aslida sekin Wi-Fi haqida; kalit so‘z qoidalari kinoyani tushunmaydi"},
-      {t:"Dush xonada suv sovuq, ertalab navbat ham katta [The water in the shower room is cold, and the morning queue is long too]",r:1},
-      {t:"Muammo yo‘q deb bo‘lmaydi: kechasi koridorda shovqin ko‘p [You cannot say there is no problem: at night there is a lot of noise in the corridor]",r:2,why:"«muammo yo‘q» iborasi bor, lekin inkor bilan; aslida muammo — shovqin"},
-      {t:"Oshxona erta yopiladi, kechki ovqatni tashqaridan olamiz [The canteen closes early, so we get dinner from outside]",r:3},
-      {t:"Batareyalar issiq emas [The radiators are not warm]",r:1}
+      {t:"Wi-Fi does not work at all in the evening, I cannot prepare for classes",r:0},
+      {t:"The rooms are cold in winter, and there is not always hot water",r:1},
+      {t:"The internet is great, but the canteen food is expensive and tasteless",r:3,why:"The word “internet” comes first, but it is praised; the main problem is the canteen"},
+      {t:"The people in the next room play loud music at night",r:2},
+      {t:"No problems at all, everything is fine",r:4},
+      {t:"We brew hot tea and wait for the Wi-Fi: by the time the page opens, the tea has gone cold 🙃",r:0,why:"Irony: the words “hot” and “cold” appear, but the comment is really about slow Wi-Fi; keyword rules do not understand irony"},
+      {t:"The water in the shower room is cold, and there is a long queue in the morning",r:1},
+      {t:"You cannot say there is no problem: the corridor is very noisy at night",r:2,why:"The phrase “no problem” is there, but negated; the real problem is noise"},
+      {t:"The canteen closes early, so we get dinner from outside",r:3},
+      {t:"The radiators are not warm",r:1}
     ];
-    var qoida=[["muammo yo‘q",4],["internet",0],["wi-fi",0],["issiq",1],["sovuq",1],["suv",1],["shovqin",2],["musiqa",2],["oshxona",3],["ovqat",3]];
+    var qoida=[["no problem",4],["internet",0],["wi-fi",0],["issiq",1],["sovuq",1],["suv",1],["shovqin",2],["musiqa",2],["oshxona",3],["ovqat",3]];
     function ai(t){t=t.toLowerCase(); var best=null,pos=1e9; qoida.forEach(function(q){var i=t.indexOf(q[0]); if(i>=0&&i<pos){pos=i;best=q[1];}}); return best===null?4:best;}
     var tb=w.querySelector('.m18-body'), sum=w.querySelector('.m18-sum'), aiOn=false;
-    tb.innerHTML=D.map(function(d,i){return '<tr><td>'+(i+1)+'</td><td>'+d.t+'<span class="m18-why" data-i="'+i+'"></span></td><td><select data-i="'+i+'"><option value="">— tanlang —</option>'+T.map(function(x,j){return '<option value="'+j+'">'+x+'</option>';}).join('')+'</select></td><td class="m18-ai" data-i="'+i+'">…</td></tr>';}).join('');
-    w.querySelector('.m18-run').addEventListener('click',function(){aiOn=true; D.forEach(function(d,i){w.querySelector('td.m18-ai[data-i="'+i+'"]').textContent=T[ai(d.t)];}); sum.textContent='The “AI” coded 10 answers in 0.01 seconds. Now click “Compare”.';});
+    tb.innerHTML=D.map(function(d,i){return '<tr><td>'+(i+1)+'</td><td>'+d.t+'<span class="m18-why" data-i="'+i+'"></span></td><td><select data-i="'+i+'"><option value="">— select —</option>'+T.map(function(x,j){return '<option value="'+j+'">'+x+'</option>';}).join('')+'</select></td><td class="m18-ai" data-i="'+i+'">…</td></tr>';}).join('');
+    w.querySelector('.m18-run').addEventListener('click',function(){aiOn=true; D.forEach(function(d,i){w.querySelector('td.m18-ai[data-i="'+i+'"]').textContent=T[ai(d.t)];}); sum.textContent='The “AI” coded 10 responses in 0.01 seconds. Now press “Compare”.';});
     w.querySelector('.m18-cmp').addEventListener('click',function(){
       var sel=w.querySelectorAll('select'), bosh=0; sel.forEach(function(s){if(s.value==='') bosh++;});
-      if(bosh){sum.textContent='Yana '+bosh+' answers are uncategorised. First code them all yourself.';return;}
-      if(!aiOn){sum.textContent='First click “Let AI code”.';return;}
+      if(bosh){sum.textContent='Another '+bosh+' response(s) not yet categorised. First code them all yourself.';return;}
+      if(!aiOn){sum.textContent='First press “Let AI code”.';return;}
       var s=0,a=0,birx=0;
       D.forEach(function(d,i){
         var v=parseInt(sel[i].value,10), x=ai(d.t), td=w.querySelector('td.m18-ai[data-i="'+i+'"]'), wy=w.querySelector('.m18-why[data-i="'+i+'"]');
@@ -906,7 +906,7 @@ code{color:var(--accent)}
         td.innerHTML=T[x]+' '+(x===d.r?'<span class="ok">✓</span>':'<span class="no">✗</span>');
         wy.textContent=(x!==d.r&&d.why)?'💡 Why the “AI” got it wrong: '+d.why:'';
       });
-      sum.textContent='Ekspert kodlashi bilan moslik:\n• Siz: '+s+'/10 ('+s*10+'%)\n• «SI»: '+a+'/10 ('+a*10+'%)\n• Siz va «SI» bir-biriga mos: '+birx+'/10\n\n'+(a<s?'Conclusion: the fast automatic coding went wrong on sarcasm, negation and sentences starting with “but”. Modern LLMs understand such cases much better, but they make mistakes too. That is why a researcher always checks a random sample by hand.':'Conclusion: you too made mistakes on some answers — coding differs even between people. That is why a clear codebook and the level of agreement between two coders (inter-coder agreement) matter.');
+      sum.textContent='Agreement with the expert coding:\n• You: '+s+'/10 ('+s*10+'%)\n• «SI»: '+a+'/10 ('+a*10+'%)\n• You and the “AI” agree on: '+birx+'/10\n\n'+(a<s?'Conclusion: fast automatic coding went wrong on irony, negation and sentences starting with “but”. Modern LLMs understand such cases much better, but they make mistakes too. So a researcher always checks a random sample by hand.':'Conclusion: you also got some responses wrong: coding differs between people too. That is why a clear codebook and the level of agreement between two coders (inter-coder agreement) matter.');
     });
   })();
   </script>
@@ -921,9 +921,9 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-trials" data-title="Predict: how will AI handle this task?"><script type="application/json">
-  [{"t":"Izohlardagi kinoya","task":"<p>Comment: <i>“Great, the bus was only an hour late!”</i> How will a simple keyword-based sentiment analyser rate it?</p>","predict":{"q":"What will the result be?","o":["Salbiy","Ijobiy","Neytral","Cannot be analysed"],"a":1},"result":"Usually <b>positive</b> (because of the word “great”).","why":"Kinoyada so‘zlar ijobiy, ma’no esa salbiy. Kalit so‘zli usullar buni sezmaydi; LLM’lar yaxshiroq, lekin ular ham adashadi.","more":"Before publishing a sentiment result, check a random sample by hand."},
-   {"t":"Manba so‘rash","task":"<p>You tell a chatbot: <i>“Write 5 scientific articles on youth migration in Uzbekistan with authors and years”</i> (the search function is off).</p>","predict":{"q":"What is the biggest risk?","o":["Javob bermaydi","Some articles may not exist at all","It writes only in English","The articles will be very old"],"a":1},"result":"Confident-looking but <b>invented</b> references may appear.","why":"Model «maqolaga o‘xshash» matnni davom ettiradi; muallif ismi, jurnal nomi va yil real ko‘rinsa ham, birikmasi soxta bo‘lishi mumkin.","more":"Check every source on Google Scholar, an electronic library or the journal’s site."},
-   {"t":"O‘rtacha qiymat","task":"<p>You give AI 12 numbers as text and say “calculate the average”.</p>","predict":{"q":"Which way is more reliable?","o":["Take the AI’s answer directly","Ask AI for an Excel formula or code and do the calculation in the program","Javobni yaxlitlash","Asking twice"],"a":1},"result":"Calculating with a formula or code.","why":"A language model predicts numbers “as text” and may make arithmetic mistakes. Excel or Python, on the other hand, calculate exactly.","more":"Many modern chatbots use an internal code tool for calculations — but still check the result."}]
+  [{"t":"Irony in the comments","task":"<p>Comment: <i>“Oh great, the bus was only an hour late!”</i> How will a simple keyword-based sentiment analyser rate it?</p>","predict":{"q":"What will the result be?","o":["Negative","Positive","Neutral","It cannot be analysed"],"a":1},"result":"Often as <b>positive</b> (because of the word “great”).","why":"In irony the words are positive but the meaning is negative. Keyword methods do not notice this; LLMs do better but also make mistakes.","more":"Before publishing sentiment results, check a random sample by hand."},
+   {"t":"Asking for a source","task":"<p>You tell a chatbot: <i>“List 5 research articles on youth migration in Uzbekistan with authors and years”</i> (the search function is off).</p>","predict":{"q":"What is the biggest risk?","o":["It does not respond","Some of the articles may not exist at all","It will write only in English","The articles will be very old"],"a":1},"result":"References that look convincing but are <b>made up</b> may appear.","why":"The model continues “article-like” text; the author name, journal title and year may look real, yet the combination may be fake.","more":"Check every source in Google Scholar, an e-library or on the journal’s website."},
+   {"t":"Average value","task":"<p>You give AI 12 numbers as text and say “calculate the average”.</p>","predict":{"q":"Which way is more reliable?","o":["Take the AI’s answer directly","Ask AI for an Excel formula or code and do the calculation in a program","Rounding the answer","Ask twice"],"a":1},"result":"Calculate with a formula or code.","why":"A language model predicts numbers “as text” and can slip up in arithmetic. Excel or Python calculates exactly.","more":"Many modern chatbots use a built-in code tool for calculations, but check the result anyway."}]
   </script></div>
 </section>
 
@@ -988,13 +988,13 @@ code{color:var(--accent)}
     var S=[
       {t:"120 students took part in the survey.",f:0},
       {t:"38 percent of respondents spend more than 3 hours a day on social networks.",f:0},
-      {t:"The most popular platform is Instagram, used by 71 percent of students.",f:1,e:"In the data, 71% is Telegram and Instagram is 58%. AI swapped the platforms."},
-      {t:"64 percent of students get news from social networks.",f:0},
-      {t:"This result confirms the conclusions published by Karimov and Smith (2021) in the “Journal of Central Asian Youth Studies”.",f:1,e:"There is no such reference in the original data. The author, journal and year were not verified — a typical sign of an invented source."},
-      {t:"The majority of respondents (41 percent) believe that social networks interfere with study.",f:1,e:"41% is not a majority (less than 50%). The number is right, the interpretation is wrong."},
-      {t:"Women spend more time on social networks than men.",f:1,e:"The table has no time distribution by gender — only the number of participants. This conclusion does not follow from the data."},
+      {t:"The most popular platform is Instagram, used by 71 percent of students.",f:1,e:"In the data 71% is Telegram and Instagram is 58%. AI swapped the platforms."},
+      {t:"64 percent of students get their news from social networks.",f:0},
+      {t:"This result confirms the findings published by Karimov and Smith (2021) in the “Journal of Central Asian Youth Studies”.",f:1,e:"There is no such reference in the original data. The author, journal and year are unverified: a typical sign of an invented source."},
+      {t:"Most respondents (41 percent) believe that social networks interfere with study.",f:1,e:"41% is not a majority (it is under 50%). The figure is right, the interpretation is wrong."},
+      {t:"Women spend more time on social networks than men.",f:1,e:"The table has no breakdown of time by gender, only the number of participants. This conclusion does not follow from the data."},
       {t:"68 women and 52 men took part in the study.",f:0},
-      {t:"Thus it has been proven that all students in Uzbekistan are addicted to social networks.",f:1,e:"Saying “proven” about the whole country from a sample of 120 people at one university is over-generalisation."}
+      {t:"Thus it has been proven that all students in Uzbekistan are addicted to social networks.",f:1,e:"Saying something is “proven” about a whole country from a sample of 120 at one university is overgeneralisation."}
     ];
     var box=w.querySelector('.m18-txt'), res=w.querySelector('.m18-res');
     function chiz(){box.innerHTML=S.map(function(s,i){return '<span class="m18-s" data-i="'+i+'" role="button" tabindex="0">'+s.t+'</span>';}).join(' '); res.innerHTML='';
@@ -1005,7 +1005,7 @@ code{color:var(--accent)}
         if(s.f){jami++; if(on){hit++;sp.classList.add('hit');}else{miss++;sp.classList.add('miss');} li.push('<li>'+(on?'✅':'❌')+' '+s.e+'</li>');}
         else if(on){fp++;sp.classList.add('fp');}
       });
-      res.innerHTML='<b>Natija: '+hit+' / '+jami+' problems found'+(fp?', '+fp+' correct sentences were wrongly marked':'')+'.</b><ul>'+li.join('')+'</ul>'+(hit===jami&&!fp?'🏆 Great! You checked the AI text like a professional editor.':'Maslahat: har bir raqamni jadval bilan solishtiring; «ko‘pchilik», «isbotlandi», «barcha» so‘zlariga va havolalarga alohida e’tibor bering.');
+      res.innerHTML='<b>Result: '+hit+' / '+jami+' problem(s) found'+(fp?', '+fp+' correct sentence(s) marked wrongly':'')+'.</b><ul>'+li.join('')+'</ul>'+(hit===jami&&!fp?'🏆 Great! You checked the AI text like a professional editor.':'Tip: compare every figure with the table; pay special attention to the words “majority”, “proven”, “all” and to references.');
     });
     w.querySelector('.m18-rs').addEventListener('click',chiz);
     chiz();
@@ -1043,33 +1043,33 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m18-sv'); if(!w) return;
     var Q=[
-      ["Using AI to help translate questionnaire questions from an English article into Uzbek.",1,"Allowed, but the translation must be checked by a person who knows the subject: terms and cultural nuances may come out wrong."],
-      ["Uploading an Excel file with respondents’ full names and phone numbers in full to a public chatbot.",2,"Passing personal data to a third party without consent and protection goes against ethical and legal requirements."],
-      ["Asking AI for a formula to calculate percentages in Excel.",0,"This is safe and useful: the formula works in your own file and you can check the result yourself."],
-      ["Having AI write the whole text of a coursework paper and submitting it under your own name.",2,"This goes against academic integrity: you are not the author, and the analysis is not yours either."],
-      ["Categorising 400 anonymised open answers with AI, then checking 50 of them by hand.",0,"This is a model of responsible use: anonymisation + a control sample + disclosure in the methodology."],
-      ["Asking AI for the reference list of a report and adding it without checking.",2,"The sources may be invented. Every source must be found in its original."],
-      ["Using an AI service to transcribe focus-group audio.",1,"Participants must agree to the audio being processed, the service’s privacy terms must be studied, and the transcript must be checked."],
-      ["Asking AI for headline options for a presentation.",0,"Creative help is safe. The final choice and responsibility for the content are yours."]
+      ["Using AI to help translate questionnaire items from an English article into Uzbek.",1,"Acceptable, but someone who knows the topic must check the translation: terms and cultural nuances may come out wrong."],
+      ["Uploading an Excel file with respondents’ full names and phone numbers, as it is, to a public chatbot.",2,"Passing personal data to a third party without consent or protection violates ethics and the law."],
+      ["Asking AI for a formula to calculate percentages in Excel.",0,"Safe and useful: the formula runs in your own file and you can check the result yourself."],
+      ["Having AI write the whole course paper and submitting it under your name.",2,"This breaks academic integrity: you are not the author and the analysis is not yours."],
+      ["Categorising 400 anonymised open answers with AI, then checking 50 of them by hand.",0,"An example of responsible use: anonymisation + a control sample + disclosure in the methodology."],
+      ["Asking AI for the report’s reference list and adding it without checking.",2,"The sources may be made up. Every source must be found in the original."],
+      ["Using an AI service to transcribe focus group audio.",1,"Participants must agree to the audio being processed, the service’s privacy terms must be studied and the transcript checked."],
+      ["Asking AI for title options for a presentation.",0,"Creative help is safe. The final choice and responsibility for the content are yours."]
     ];
     var i=0,ball=0,javob=false, q=w.querySelector('.m18-q'), fb=w.querySelector('.m18-fb'), pr=w.querySelector('.m18-pr'), R=['🟢 Allowed','🟡 With caution','🔴 Not allowed'];
-    function chiz(){ if(i>=Q.length){q.textContent='Tugadi! Natija: '+ball+' / '+Q.length+'.'; fb.textContent=ball>=7?'🏆 You know the rules of responsible AI use well.':'Yana bir bor 18.3-mavzuni ko‘rib chiqing va qaytadan urinib ko‘ring (sahifani yangilang).'; pr.textContent=''; return;}
-      q.textContent=(i+1)+'. '+Q[i][0]; pr.textContent=(i+1)+'/'+Q.length+' · ball: '+ball; fb.textContent='Rangni tanlang.'; javob=false; }
+    function chiz(){ if(i>=Q.length){q.textContent='Done! Result: '+ball+' / '+Q.length+'.'; fb.textContent=ball>=7?'🏆 You know the rules of responsible AI use well.':'Review section 18.3 once more and try again (refresh the page).'; pr.textContent=''; return;}
+      q.textContent=(i+1)+'. '+Q[i][0]; pr.textContent=(i+1)+'/'+Q.length+' · points: '+ball; fb.textContent='Choose a color.'; javob=false; }
     w.querySelectorAll('.m18-btns button').forEach(function(b){b.addEventListener('click',function(){
       if(i>=Q.length) return;
       if(javob){i++;chiz();return;}
       var v=+b.dataset.v, ok=v===Q[i][1]; if(ok) ball++; javob=true;
-      fb.innerHTML=(ok?'✅ To‘g‘ri! ':'❌ To‘g‘ri javob: '+R[Q[i][1]]+'. ')+Q[i][2]+'<br><small>Click any button to continue.</small>';
+      fb.innerHTML=(ok?'✅ Correct! ':'❌ Correct answer: '+R[Q[i][1]]+'. ')+Q[i][2]+'<br><small>Press any button to continue.</small>';
     });});
     chiz();
   })();
   </script>
 
   <div class="w-tf" data-title="Quick check: topic 18.3"><script type="application/json">
-  [{"s":"If an AI text contains precise numbers and sources, it is considered reliable.","a":false,"e":"Hallucination comes precisely in the form of precise-looking numbers and references. Each one must be checked."},
-   {"s":"Disclosing the use of AI in the report is a requirement of academic integrity.","a":true,"e":"State which tool was used, at which stage and with what oversight."},
+  [{"s":"If an AI text contains precise figures and sources, it is reliable.","a":false,"e":"Hallucinations come precisely as figures and references that look exact. Each must be checked."},
+   {"s":"Disclosing the use of AI in a report is a requirement of academic integrity.","a":true,"e":"State which tool was used, at what stage and with what checks."},
    {"s":"If the respondent’s name is not written, it is safe to upload any data to a chatbot.","a":false,"e":"A person can also be identified through indirect identifiers (faculty, year, district, age) (Lecture 16)."},
-   {"s":"The same prompt is not guaranteed to give exactly the same answer every time.","a":true,"e":"Answers may differ because of randomness in selection (temperature) and model updates."}]
+   {"s":"The same prompt is not guaranteed to give exactly the same answer each time.","a":true,"e":"Answers may differ because of randomness in selection (temperature) and model updates."}]
   </script></div>
 </section>
 
@@ -1102,23 +1102,23 @@ code{color:var(--accent)}
     <div><span class="e">📊</span><b>Excel</b>AI suggests the right formula, and Excel does the calculation.</div>
   </div>
   <div class="w-match" data-title="Risk ↔ its sign"><script type="application/json">
-  [["Gallyutsinatsiya","A reference to a non-existent journal article"],["Tarafkashlik","A gender-stereotyped answer about professions"],["Maxfiylik buzilishi","A respondent’s phone number was sent to a chatbot"],["Akademik halolsizlik","An essay written by AI was submitted as one’s own work"],["Ortiqcha umumlashtirish","A conclusion about “all young people” from a sample of 120 people"]]
+  [["Hallucination","A reference to a journal article that does not exist"],["Bias","A gender-stereotyped answer about professions"],["Breach of privacy","A respondent’s phone number sent to a chatbot"],["Academic dishonesty","An AI-written essay submitted as one’s own work"],["Over-generalisation","A conclusion about “all young people” from a sample of 120"]]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 18"><script type="application/json">
-  [{"q":"Which of the following concepts is the broadest?","o":["Artificial intelligence","Machine learning","Deep learning","Large language model"],"a":0,"e":"The others are branches within AI."},
-   {"q":"How does a large language model (LLM) mainly produce an answer?","o":["By predicting the next token probabilistically","By searching a database of ready-made answers","By copying from the internet each time","Based on rules written by a programmer"],"a":0,"e":"The model continues the text token by token."},
-   {"q":"What is meant by “hallucination”?","o":["AI giving wrong or invented information in a confident tone","AI working slowly","AI not responding","AI creating a picture"],"a":0,"e":"A fake fact, number or source."},
-   {"q":"A sociologist coded 500 open answers with AI. What is the most correct next step?","o":["Code a random sample by hand and check the agreement","Publish the result immediately","Ask AI “is it correct?”","Delete the answers"],"a":0,"e":"Human oversight and the level of agreement guarantee quality."},
-   {"q":"What happens if the temperature parameter is lowered?","o":["Answers become more stable and predictable","Answers become more random","The model reads faster","The model connects to the internet"],"a":0,"e":"Low temperature — the most likely tokens are chosen."},
-   {"q":"Which situation violates respondent privacy?","o":["Uploading a questionnaire with names and phone numbers to a public chatbot","Analysing anonymous answers in Excel","Giving aggregated percentages in a report","Asking AI for a formula"],"a":0,"e":"Personal data is being passed to a third party."},
-   {"q":"In which comment is keyword-based automatic sentiment analysis most likely to go wrong?","o":["“Great, the bus was an hour late!”","“The bus was very late, bad”","“The bus came on time, thank you”","“I took the bus today”"],"a":0,"e":"Sarcasm: the word is positive, the meaning is negative."},
-   {"q":"When was the Transformer architecture proposed?","o":["2017-yilda","1956-yilda","1997-yilda","2022-yilda"],"a":0,"e":"The paper “Attention Is All You Need” — 2017."},
-   {"q":"What does academic integrity require when using AI?","o":["Disclosing at which stage AI was used","Not using AI at all","Listing AI as a co-author","Submitting AI text after changing it slightly"],"a":0,"e":"Disclosure and responsibility stay with the human."},
-   {"q":"Based on a result from 120 students, AI wrote “All students in Uzbekistan…”. What kind of mistake is this?","o":["Ortiqcha umumlashtirish","Tarjima xatosi","Transkripsiya xatosi","Harorat xatosi"],"a":0,"e":"A sample does not represent the whole population."}]
+  [{"q":"Which of these concepts is the broadest?","o":["Artificial intelligence","Machine learning","Deep learning","Large language model"],"a":0,"e":"The rest are branches within AI."},
+   {"q":"How does a large language model (LLM) mainly produce an answer?","o":["By predicting the next token in terms of probability","By searching a database of ready answers","By copying from the internet each time","On the basis of rules written by a programmer"],"a":0,"e":"The model continues the text token by token."},
+   {"q":"What is meant by “hallucination”?","o":["AI giving wrong or invented information in a confident tone","AI working slowly","AI not answering","AI creating pictures"],"a":0,"e":"A fake fact, figure or source."},
+   {"q":"A sociologist coded 500 open answers with AI. What is the best next step?","o":["Hand-code a random sample and check the agreement","Publish the result at once","Ask AI “is it correct?”","Delete the answers"],"a":0,"e":"Human control and the level of agreement guarantee quality."},
+   {"q":"What happens if the temperature parameter is lowered?","o":["Answers become more stable and predictable","Answers become more random","The model reads faster","The model connects to the Internet"],"a":0,"e":"Low temperature: the most probable tokens are chosen."},
+   {"q":"Which situation violates respondents’ privacy?","o":["Uploading a questionnaire with names and phones to a public chatbot","Analysing anonymous answers in Excel","Giving aggregated percentages in a report","Asking AI for a formula"],"a":0,"e":"Personal data are being passed to a third party."},
+   {"q":"On which comment does keyword-based automatic sentiment analysis err more often?","o":["“Oh great, the bus was an hour late!”","“The bus was very late, bad”","“The bus came on time, thank you”","“I took the bus today”"],"a":0,"e":"Irony: the word is positive, the meaning negative."},
+   {"q":"When was the Transformer architecture proposed?","o":["In 2017","In 1956","In 1997","In 2022"],"a":0,"e":"The paper “Attention Is All You Need”, 2017."},
+   {"q":"What does academic integrity require when using AI?","o":["Disclosing at which stage AI was used","Not using AI at all","Listing AI as a co-author","Submitting AI text after changing it a little"],"a":0,"e":"Openness is required, and the responsibility stays with the human."},
+   {"q":"Based on a result from 120 students, AI wrote “All students in Uzbekistan…”. What kind of error is this?","o":["Over-generalisation","Translation error","Transcription error","Temperature error"],"a":0,"e":"The sample does not represent the whole population."}]
   </script></div>
 </section>
 
@@ -1147,7 +1147,7 @@ code{color:var(--accent)}
     <li>Write a 1–2 page essay: how AI helps a sociologist in this area, what risks it creates and what ethical rules are needed. At the end, disclose how you used AI.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Sentiment analysis of social network comments with AI: opportunities and errors (sarcasm, dialect).","Transcribing focus-group and interview audio with AI: issues of accuracy and privacy.","Coding open questionnaire answers with AI: compare human and AI coding on 20 answers.","AI and the labour market: which professions will change? A sociological analysis plan using the example of Andijan region.","AI bias: ask a chatbot to describe representatives of 10 professions and analyse the gender stereotypes.","How do students use AI? Draft a 10-question mini-survey in your group.","AI and academic integrity: compare university rules (at least 3 foreign or local universities).","Deepfakes and disinformation: the effect on public opinion and ways of detection.","Searching scientific literature with AI: check 5 sources given by a chatbot and analyse the result.","AI in public services (chatbots, digital assistants): the issue of citizens’ trust.","Topic modelling: sort 30 news headlines into topics with AI and compare with your own grouping.","The older generation and AI: a research idea on the digital divide."]
+  ["Sentiment analysis of social media comments with AI: possibilities and errors (irony, dialect).","Transcribing focus group and interview audio with AI: issues of accuracy and privacy.","Coding open questionnaire answers with AI: compare human and AI coding on 20 answers.","AI and the labour market: which professions will change? A plan of sociological analysis using Andijan region as an example.","AI bias: ask a chatbot to describe people in 10 professions and analyse the gender stereotypes.","How do students use AI? Draft a 10-question mini-survey in your group.","AI and academic integrity: compare university rules (at least 3 foreign or local universities).","Deepfakes and disinformation: their effect on public opinion and ways to detect them.","Searching academic literature with AI: check 5 sources given by a chatbot and analyse the result.","AI in public services (chatbots, digital assistants): the question of citizens’ trust.","Topic modelling: group 30 news headlines into topics with AI and compare with your own grouping.","The older generation and AI: a research idea on the digital divide."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1368,7 +1368,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1380,7 +1380,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1491,7 +1491,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

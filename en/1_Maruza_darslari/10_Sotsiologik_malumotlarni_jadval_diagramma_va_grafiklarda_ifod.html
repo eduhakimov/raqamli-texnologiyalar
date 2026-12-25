@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Statistik jadval","d":"A form that presents data in rows and columns in an orderly, summarized way. Each one has a number, a title, a unit and a source."},
-   {"t":"Table subject (подлежащее)","d":"What the table is about: the groups or objects being studied. Usually written in the left column: \"City\", \"Village\"."},
-   {"t":"Table predicate (сказуемое)","d":"The indicators that describe the subject: the column headings, such as \"Number of respondents\", \"Share, %\"."},
-   {"t":"Frequency table","d":"A table showing how many times each answer option occurred (absolute frequency) and its share (relative frequency, %)."},
-   {"t":"Kross-jadval (crosstab)","d":"A table showing two variables together, for example \"gender × news source\". The main tool for seeing differences between groups."},
-   {"t":"Diagramma (chart)","d":"A visual representation of numerical data through geometric shapes (bars, slices, points)."},
-   {"t":"Line graph","d":"A picture that shows how an indicator changes over time or over another continuous variable, using a line."},
-   {"t":"Gistogramma (histogram)","d":"A chart showing the distribution of a numerical variable by intervals, with bars that touch each other (age, income)."},
-   {"t":"Tendensiya (trend)","d":"The long-term general direction of an indicator: growth, decline or stability."},
-   {"t":"Legenda (legend)","d":"A note block that explains what a color or symbol in a chart means."}
+   {"t":"Statistical table","d":"A form that presents data in an orderly, summarised way in rows and columns. Each has a number, title, unit and source."},
+   {"t":"Table subject","d":"What the table is about: the groups or objects studied. Usually written in the left column: “Urban”, “Rural”."},
+   {"t":"Table predicate","d":"The indicators describing the subject, given as column headings: “Number of respondents”, “Share, %”."},
+   {"t":"Frequency table","d":"A table showing how many times each answer option occurs (absolute frequency) and its share (relative frequency, %)."},
+   {"t":"Crosstab","d":"A table showing two characteristics together: for example, “sex × news source”. The main tool for seeing differences between groups."},
+   {"t":"Chart","d":"A visual representation of numeric data through geometric shapes (bars, slices, points)."},
+   {"t":"Line graph","d":"A picture that uses a line to show how an indicator changes over time or another continuous variable."},
+   {"t":"Histogram","d":"A chart showing the distribution of a numeric characteristic by intervals, with adjoining bars (age, income)."},
+   {"t":"Trend","d":"The general long-term direction of an indicator: growth, decline or stability."},
+   {"t":"Legend","d":"A block explaining what each colour or symbol in a chart means."}
   ]
   </script></div>
 </section>
@@ -683,7 +683,7 @@ code{color:var(--accent)}
   <h3>From raw data to table</h3>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">📥 Raw data (first 6 rows)</h4>
-      <div class="table-wrap"><table><thead><tr><th>№</th><th>Gender</th><th>Region</th><th>Main source of news</th></tr></thead><tbody>
+      <div class="table-wrap"><table><thead><tr><th>№</th><th>Gender</th><th>Area</th><th>Main source of news</th></tr></thead><tbody>
         <tr><td>1</td><td>Female</td><td>Urban</td><td>Telegram</td></tr>
         <tr><td>2</td><td>Male</td><td>Rural</td><td>Television</td></tr>
         <tr><td>3</td><td>Male</td><td>Urban</td><td>YouTube</td></tr>
@@ -711,7 +711,7 @@ code{color:var(--accent)}
       <g font-family="Nunito, sans-serif" font-size="13" fill="currentColor">
         <text x="20" y="26" font-weight="700">Table 10.2. Students’ main source of news (by area), %</text>
         <rect x="20" y="40" width="440" height="34" rx="6" fill="#7CB9E8" fill-opacity=".25" stroke="#7CB9E8"/>
-        <text x="32" y="62">Region</text><text x="150" y="62">Telegram</text><text x="250" y="62">Instagram</text><text x="345" y="62">TV</text><text x="400" y="62">Total</text>
+        <text x="32" y="62">Area</text><text x="150" y="62">Telegram</text><text x="250" y="62">Instagram</text><text x="345" y="62">TV</text><text x="400" y="62">Total</text>
         <rect x="20" y="74" width="110" height="102" rx="6" fill="#FF8A80" fill-opacity=".22" stroke="#FF8A80"/>
         <text x="32" y="100">Urban</text><text x="32" y="132">Rural</text><text x="32" y="164" font-weight="700">Total</text>
         <rect x="130" y="74" width="330" height="102" rx="6" fill="#9ADBC5" fill-opacity=".22" stroke="#9ADBC5"/>
@@ -768,7 +768,7 @@ code{color:var(--accent)}
     <h4 style="margin-top:0">🧮 Cross-tabulation builder</h4>
     <div class="m10-raw" aria-label="Raw data"></div>
     <div class="m10-ctl">
-      <label>Rows (group): <select class="m10-r"><option value="hudud">Region</option><option value="jins">Gender</option><option value="kurs">Year</option></select></label>
+      <label>Rows (group): <select class="m10-r"><option value="hudud">Area</option><option value="jins">Gender</option><option value="kurs">Year</option></select></label>
       <label>Columns: <select class="m10-c"><option value="manba">News source</option><option value="vaqt">Daily time online</option></select></label>
       <label>Indicator: <select class="m10-m"><option value="n">Count</option><option value="row">Row %</option><option value="col">Column %</option></select></label>
     </div>
@@ -784,11 +784,11 @@ code{color:var(--accent)}
     for(var i=0;i<40;i++){
       var h=i<22?'Shahar':'Qishloq', j=(i%2===0)?'Ayol':'Erkak', k=(i%4)+1+'-kurs';
       var m=h==='Shahar'?pick(['Telegram','Instagram','YouTube','Television'],[.45,.3,.17,.08]):pick(['Telegram','Instagram','YouTube','Television'],[.4,.15,.15,.3]);
-      var v=pick(['2 soatgacha','2–4 soat','4 soatdan ko‘p'], k==='1-kurs'?[.2,.4,.4]:[.35,.4,.25]);
+      var v=pick(['2 soatgacha','2–4 hours','More than 4 hours'], k==='1-kurs'?[.2,.4,.4]:[.35,.4,.25]);
       D.push({hudud:h,jins:j,kurs:k,manba:m,vaqt:v});
     }
-    var ORD={manba:['Telegram','Instagram','YouTube','Television'],vaqt:['2 soatgacha','2–4 soat','4 soatdan ko‘p'],hudud:['Shahar','Qishloq'],jins:['Ayol','Erkak'],kurs:['1-kurs','2-kurs','3-kurs','4-kurs']};
-    var NOM={hudud:'Region',jins:'Gender',kurs:'Year',manba:'News source',vaqt:'Onlayn vaqt'};
+    var ORD={manba:['Telegram','Instagram','YouTube','Television'],vaqt:['2 soatgacha','2–4 hours','More than 4 hours'],hudud:['Shahar','Qishloq'],jins:['Ayol','Erkak'],kurs:['1-kurs','2-kurs','3-kurs','4-kurs']};
+    var NOM={hudud:'Area',jins:'Gender',kurs:'Year',manba:'News source',vaqt:'Online time'};
     w.querySelector('.m10-raw').textContent=D.map(function(d,i){return (i+1)+'. '+d.jins+', '+d.hudud+', '+d.kurs+', '+d.manba+', '+d.vaqt;}).join('\n');
     function f1(x){ return (Math.round(x*10)/10).toFixed(1).replace('.',','); }
     function draw(){
@@ -810,8 +810,8 @@ code{color:var(--accent)}
       w.querySelector('.m10-tab').innerHTML=h;
       var note;
       if(m==='n') note='ℹ️ Absolute numbers. The groups differ in size ('+R.map(function(a){return a+': '+rt[a];}).join(', ')+'), so they cannot be compared directly. Switch to percentages!';
-      else if(m==='row') note='✅ Right choice: each “'+NOM[r]+'” group adds up to 100 %. Now you can answer the question: how do the groups differ by “'+NOM[c].toLowerCase()+'”? The bold number is the most common answer in each group.';
-      else note='⚠️ Column percentage answers a different question: “For example, what percentage of Telegram users are '+R[0].toLowerCase()+'?” To compare groups, you usually need the row percentage (when the group is in the rows).';
+      else if(m==='row') note='✅ Right choice: every “'+NOM[r]+'” group is 100 %. Now you can answer the question: how do the groups differ in “'+NOM[c].toLowerCase()+'”? The bold number is the most frequent answer in each group.';
+      else note='⚠️ Column percentages answer a different question: “For example, what percentage of Telegram users belong to the group '+R[0].toLowerCase()+'?” To compare groups you usually need row percentages (when the groups are in the rows).';
       w.querySelector('.m10-note').textContent=note;
     }
     w.querySelectorAll('select').forEach(function(s){s.addEventListener('change',draw);});
@@ -839,10 +839,10 @@ print(f"{'Jami':<12}{n:>6}{100:>12.1f}")
   </script></div>
 
   <div class="w-tf" data-title="Quick check: Topic 10.1"><script type="application/json">
-  [{"s":"The unit of measurement (for example, %) does not have to be shown in a table title.","a":false,"e":"Without a unit, it is unclear whether \"43\" means 43 people or 43 percent. The unit is written in the title or in the column name."},
-   {"s":"In a cross-table, to compare groups the percentage is usually calculated by the group (the independent variable).","a":true,"e":"For example, if the region is in the rows, each region row is made equal to 100 %."},
-   {"s":"Age groups in a table should be arranged starting with the group that has the most respondents.","a":false,"e":"Age is an ordinal variable, so it is given in natural order (18–24, 25–34 …). Descending order suits only nominal variables."},
-   {"s":"Below the table, the source of the data and the sample size (n) are shown.","a":true,"e":"The source and n let the reader judge how far the result can be trusted."}]
+  [{"s":"A table title need not state the unit of measurement (for example, %).","a":false,"e":"Without a unit it is unclear whether “43” means 43 people or 43 per cent. The unit goes in the title or the column name."},
+   {"s":"To compare groups in a crosstab, percentages are usually calculated by group (the independent variable).","a":true,"e":"For example, if area is in the rows, each area row is made to total 100 %."},
+   {"s":"Age groups in a table should be ordered starting with the group that has the most respondents.","a":false,"e":"Age is ordinal and is given in its natural order (18–24, 25–34 …). Descending order by size suits only nominal characteristics."},
+   {"s":"The data source and sample size (n) are given below the table.","a":true,"e":"The source and n let the reader judge how far the result can be trusted."}]
   </script></div>
 </section>
 
@@ -946,19 +946,19 @@ print(f"{'Jami':<12}{n:>6}{100:>12.1f}")
       return s+'</g></svg>';
     }
     var DS=[
-      {k:'A',t:'Talabalar bo‘sh vaqtini asosan qanday o‘tkazadi? (n = 400, bitta javob, %)',L:['Ijtimoiy tarmoqlar','Do‘stlar bilan','O‘yinlar','Sport','Qo‘shimcha ish','Kitob o‘qish'],V:[34,18,15,14,10,9],u:'%',nominal:true,
-       g:{hbar:[3,'A nominal variable, 6 categories, long names: a horizontal bar chart is the most readable option. Turn on sorting and the "ranking" is visible at once.'],bar:[2,'Not bad, but the long category names do not fit under the bars. For a nominal variable the horizontal version is more convenient.'],pie:[2,'The total is 100 %, so a pie is possible. But it is hard to compare 6 similar slices (14, 15, 18 %) by eye.'],line:[1,'Wrong: there is no time or order among the categories. Connecting the points with a line gives the false impression of "growth from games to sports".']}},
-      {k:'B',t:'Share of young people who use the internet every day, % (hypothetical data)',L:['2018','2019','2020','2021','2022','2023','2024','2025'],V:[52,58,67,74,79,83,86,89],u:'%',
-       g:{line:[3,'A time series is the "home" of the line graph. The slowing growth rate (saturation) is also visible in the bending of the line.'],bar:[2,'Possible: with 8 points, bars are readable too. But a line shows the trend better.'],hbar:[1,'Time is usually read from left to right. Placing the years from top to bottom hides the dynamics.'],pie:[1,'A gross mistake: each year\'s share is taken from its own 100 %, so they cannot be added into one circle.']}},
-      {k:'C',t:'Oilada muhim qarorlarni kim qabul qiladi? (n = 300, %)',L:['Birgalikda','Ota','Ona','Other'],V:[41,38,17,4],u:'%',
-       g:{pie:[3,'4 parts of a whole, total 100 %: the ideal case for a pie chart. The conclusion "almost half decide together" is visible at a glance.'],bar:[3,'A bar chart is also very good: the parts can be compared precisely (the difference between 41 and 38 is clearer than in a circle).'],hbar:[2,'Correct, but it takes up too much space for 4 short categories.'],line:[1,'Wrong: there is no sequence among the answer options.']}},
+      {k:'A',t:'How do students mainly spend their free time? (n = 400, one answer, %)',L:['Social networks','With friends','Games','Sport','Extra work','Reading books'],V:[34,18,15,14,10,9],u:'%',nominal:true,
+       g:{hbar:[3,'A nominal characteristic with 6 categories and long names: a horizontal bar chart is the most readable option. Turn on sorting and the “ranking” appears at once.'],bar:[2,'Not bad, but long category names do not fit under the columns. For a nominal characteristic the horizontal version is handier.'],pie:[2,'The total is 100 %, so a pie is possible. But comparing 6 similar slices (14, 15, 18 %) by eye is hard.'],line:[1,'Wrong: there is no time or order between the categories. Joining the points with a line gives a false impression of “growth from games to sport”.']}},
+      {k:'B',t:'Share of young people using the internet daily, % (illustrative data)',L:['2018','2019','2020','2021','2022','2023','2024','2025'],V:[52,58,67,74,79,83,86,89],u:'%',
+       g:{line:[3,'A time series is the “home” of the line graph. Slowing growth (saturation) also shows in the bend of the line.'],bar:[2,'Possible: columns are also readable for 8 points. But a line shows the trend better.'],hbar:[1,'Time is usually read from left to right. Placing years from top to bottom hides the change over time.'],pie:[1,'A gross error: each year’s share is taken from its own 100 %, so they cannot be combined into one pie.']}},
+      {k:'C',t:'Who makes the important decisions in the family? (n = 300, %)',L:['Together','Ota','Ona','Other'],V:[41,38,17,4],u:'%',
+       g:{pie:[3,'Four parts of one whole adding up to 100 %: an ideal case for a pie chart. The conclusion “almost half decide together” is visible at a glance.'],bar:[3,'A column chart is also very good: the parts can be compared precisely (the difference between 41 and 38 is clearer than in a pie).'],hbar:[2,'Correct, but it takes up too much space for 4 short categories.'],line:[1,'Wrong: there is no sequence among the answer options.']}},
       {k:'D',t:'Distribution of respondents by age group (people)',L:['18–24','25–34','35–44','45–54','55 and older'],V:[120,95,80,60,45],u:'',ord:true,
-       g:{bar:[3,'An ordinal variable: vertical bars in natural order (from young to old). The shape of the distribution is visible.'],hbar:[2,'Possible, but it is more usual to see the age scale on the horizontal axis.'],line:[2,'Partly acceptable: the groups are ordered, but this is not a time series, so bars are more correct.'],pie:[1,'Doira yosh guruhlarining tartibini yo‘qotadi; «yoshlar ko‘pchilik» xulosasini ustunlar yaxshiroq ko‘rsatadi.']}}
+       g:{bar:[3,'An ordinal characteristic: vertical columns in natural order (from younger to older). The shape of the distribution is visible.'],hbar:[2,'Possible, but an age scale is more customarily shown on the horizontal axis.'],line:[2,'Partly acceptable: the groups are ordered, but this is not a time series, so columns are more correct.'],pie:[1,'A pie loses the order of the age groups; columns show “most are young” better.']}}
     ];
-    var TY=[['bar','Ustunli'],['hbar','Gorizontal'],['line','Linear'],['pie','Doiraviy']];
+    var TY=[['bar','Column-oriented'],['hbar','Horizontal'],['line','Linear'],['pie','Pie']];
     var cur=0,typ='bar',best={};
     var dsb=w.querySelector('.m10-dsb'),tb=w.querySelector('.m10-tb');
-    DS.forEach(function(d,i){ var b=document.createElement('button'); b.type='button'; b.className='m10-b'; b.textContent='To‘plam '+d.k; b.onclick=function(){cur=i;draw();}; dsb.appendChild(b); });
+    DS.forEach(function(d,i){ var b=document.createElement('button'); b.type='button'; b.className='m10-b'; b.textContent='Dataset '+d.k; b.onclick=function(){cur=i;draw();}; dsb.appendChild(b); });
     TY.forEach(function(t){ var b=document.createElement('button'); b.type='button'; b.className='m10-b'; b.textContent=t[1]; b.dataset.t=t[0]; b.onclick=function(){typ=t[0];draw();}; tb.appendChild(b); });
     w.querySelector('.m10-sort').onchange=draw; w.querySelector('.m10-lab').onchange=draw;
     function draw(){
@@ -966,13 +966,13 @@ print(f"{'Jami':<12}{n:>6}{100:>12.1f}")
       if(srt){ var ix=L.map(function(_,i){return i;}).sort(function(a,b){return V[b]-V[a];}); L=ix.map(function(i){return d.L[i];}); V=ix.map(function(i){return d.V[i];}); }
       dsb.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('on',i===cur);});
       tb.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t===typ);});
-      w.querySelector('.m10-ds').textContent='To‘plam '+d.k+': '+d.t;
+      w.querySelector('.m10-ds').textContent='Dataset '+d.k+': '+d.t;
       w.querySelector('.m10-chart').innerHTML=chart(typ,L,V,{title:d.t.split(' (')[0],u:d.u,labels:w.querySelector('.m10-lab').checked});
-      var g=d.g[typ],v=w.querySelector('.m10-v'),txt=(g[0]===3?'⭐ Eng mos. ':g[0]===2?'🟡 Qoniqarli. ':'❌ Mos emas. ')+g[1];
-      if(srt&&(d.ord||d.k==='B')) { txt+=' ⚠ Warning: in this set the order has meaning, and sorting broke it!'; }
+      var g=d.g[typ],v=w.querySelector('.m10-v'),txt=(g[0]===3?'⭐ Eng mos. ':g[0]===2?'🟡 Satisfactory. ':'❌ Not suitable. ')+g[1];
+      if(srt&&(d.ord||d.k==='B')) { txt+=' ⚠ Note: the order in this dataset is meaningful, and sorting broke it!'; }
       v.className='m10-v g'+g[0]; v.textContent=txt;
       if(g[0]===3) best[d.k]=1;
-      var n=Object.keys(best).length; w.querySelector('.m10-prog').textContent='Natija: '+n+' / 4 to‘plam uchun eng mos tur topildi'+(n===4?' 🎉 Great! You speak the "language" of choosing charts.':'');
+      var n=Object.keys(best).length; w.querySelector('.m10-prog').textContent='Result: '+n+' / 4 datasets matched with the most suitable chart type'+(n===4?' 🎉 Great! You know the “language” of choosing charts.':'');
     }
     draw();
   })();
@@ -988,11 +988,11 @@ print(f"{'Jami':<12}{n:>6}{100:>12.1f}")
     <li><div class="st-title">Check and comment</div><p>Does the axis start at 0? Are the colours meaningful? Write the number, source and n under the chart; state the main conclusion in one sentence in the text.</p></li>
   </ol>
   <div class="w-order" data-title="Put the steps in order" data-desc="Put the steps for creating a chart from questionnaire results in Google Sheets into the correct order."><script type="application/json">
-  ["Javoblarni chastota jadvaliga keltirish (toifa | soni | %)","Select the range together with the headings","Add the chart via Insert → Chart","Choose the type that suits the data in Chart type","Adjust the title, axis titles and data labels","Write the source and n under the chart and explain the conclusion"]
+  ["Turn the answers into a frequency table (category | count | %)","Select the range together with the headers","Add a chart with Insert → Chart","Choose the type that suits the data in Chart type","Set the title, axis names and data labels","Write the source and n below the chart and comment on the conclusion"]
   </script></div>
 
   <div class="w-match" data-title="Question → chart" data-desc="Match each research question with the most suitable chart type."><script type="application/json">
-  [["How did the number of marriages change in 2015–2025?","Line chart"],["How is the respondents' monthly income distributed?","Gistogramma"],["What share of the family budget goes to food?","Doiraviy diagramma"],["Which are the 8 most popular apps among students?","Horizontal bar chart"],["Are time on social networks and time spent reading books related?","Scatter chart"]]
+  [["How did the number of marriages change in 2015–2025?","Line chart"],["How is respondents’ monthly income distributed?","Histogram"],["What share of the family budget goes on food?","Pie chart"],["Which are the 8 most popular apps among students?","Horizontal bar chart"],["Are time on social media and time reading books related?","Scatter plot"]]
   </script></div>
 </section>
 
@@ -1041,7 +1041,7 @@ print(f"{'Jami':<12}{n:>6}{100:>12.1f}")
       w.querySelector('.m10-wv').textContent=k;
       var W=640,H=300,X0=50,X1=W-15,Y0=20,Y1=H-45,lo=180,hi=340,n=Y.length;
       function X(i){return X0+(X1-X0)*i/(n-1);} function Yp(v){return Y1-(Y1-Y0)*(v-lo)/(hi-lo);}
-      var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;color:var(--text)" role="img" aria-label="Faol a’zolar soni grafigi"><g font-family="Nunito, sans-serif" font-size="11" fill="currentColor">';
+      var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;color:var(--text)" role="img" aria-label="Chart of the number of active members"><g font-family="Nunito, sans-serif" font-size="11" fill="currentColor">';
       if(ss){ for(var i=0;i<n;i++){ if(i%12>=5&&i%12<=7){ s+='<rect x="'+(X(i)-12)+'" y="'+Y0+'" width="24" height="'+(Y1-Y0)+'" fill="#FFD27F" fill-opacity=".28"/>'; } } }
       for(var t=lo;t<=hi;t+=40){ s+='<line x1="'+X0+'" x2="'+X1+'" y1="'+Yp(t)+'" y2="'+Yp(t)+'" stroke="currentColor" stroke-opacity=".12"/><text x="'+(X0-6)+'" y="'+(Yp(t)+4)+'" text-anchor="end" fill-opacity=".7">'+t+'</text>'; }
       for(i=0;i<n;i+=3){ s+='<text x="'+X(i)+'" y="'+(Y1+16)+'" text-anchor="middle">'+M[i%12]+'</text>'; }
@@ -1052,11 +1052,11 @@ print(f"{'Jami':<12}{n:>6}{100:>12.1f}")
       if(tr) s+='<line x1="'+X(0)+'" y1="'+Yp(r.a)+'" x2="'+X(n-1)+'" y2="'+Yp(r.a+r.b*(n-1))+'" stroke="#2E9E7E" stroke-width="2.5" stroke-dasharray="7 5"/>';
       w.querySelector('.m10-svg').innerHTML=s+'</g></svg>';
       var o='';
-      if(k===1) o='Raw data: there are many month-to-month jumps. For example, 214 in June and 201 in July: do not rush to the conclusion "the group is in crisis."';
-      else o='Sirg‘aluvchi o‘rtacha ('+k+' months) smooths out random fluctuations: the red line shows steady growth.';
-      if(tr) o+=' By the trend line, the average growth is ≈ '+r.b.toFixed(1).replace('.',',')+' a’zo (2 yilda ≈ '+Math.round(r.b*23)+' a’zo).';
-      if(ss) o+=' The yellow bars are June–August: there is a dip in both years. This is seasonality: summer holidays, trips, the wedding season.';
-      if(k>1&&tr&&ss) o+=' 🎯 You separated three layers: trend + seasonality + random noise. This is exactly how time-series analysis begins.';
+      if(k===1) o='Raw data: many jumps from month to month. For example, 214 in June and 201 in July: do not rush to conclude that “the group is in crisis”.';
+      else o='The moving average ('+k+' months) smooths random fluctuations: the red line shows steady growth.';
+      if(tr) o+=' According to the trend line, average monthly growth ≈ '+r.b.toFixed(1).replace('.',',')+' members (over 2 years ≈ '+Math.round(r.b*23)+' members).';
+      if(ss) o+=' The yellow columns are June–August: both years show a dip. This is seasonality: summer holidays, travel, wedding season.';
+      if(k>1&&tr&&ss) o+=' 🎯 You have separated three layers: trend + seasonality + random noise. That is exactly where time series analysis begins.';
       w.querySelector('.m10-out').textContent=o;
     }
     w.querySelectorAll('input').forEach(function(x){x.addEventListener('input',draw);});
@@ -1082,9 +1082,9 @@ print(f"{'Jami':<12}{n:>6}{100:>12.1f}")
   <div class="callout info"><span class="ct">Did you know?</span><p>In his Gapminder project, the Swedish physician and statistician Hans Rosling (1948–2017) showed the income and life expectancy of the world’s countries in an animated bubble chart and helped millions of people change their outdated ideas about the world. His lectures are a vivid example of how powerful data visualisation can be.</p></div>
 
   <div class="w-quiz" data-title="Read the graph"><script type="application/json">
-  [{"q":"In the graph, the number of weddings rises every year from June to September and falls in winter. What kind of pattern is this?","o":["Mavsumiylik","A long-term trend","Tasodifiy shovqin","Korrelyatsiya"],"a":0,"e":"A fluctuation that repeats at the same time every year is seasonality."},
-   {"q":"The distance between the two lines (city and village) is shrinking year by year. Which interpretation is correct?","o":["The difference between regions is decreasing (convergence)","Both indicators are decreasing","The indicator is falling in the village","The graph was drawn incorrectly"],"a":0,"e":"Chiziqlar orasidagi masofa — guruhlar farqi; uning qisqarishi yaqinlashishni bildiradi."},
-   {"q":"What is a moving average used for?","o":["To smooth out random fluctuations and show the trend","To increase the amount of data","To strengthen seasonality","To calculate percentages"],"a":0,"e":"The average of neighboring points is taken: noise decreases, the direction becomes visible."}]
+  [{"q":"On a chart the number of weddings rises every June–September and falls in winter. What pattern is this?","o":["Seasonality","A long-term trend","Random noise","Correlation"],"a":0,"e":"A fluctuation that repeats at the same time every year is seasonality."},
+   {"q":"The gap between two lines (urban and rural) is narrowing year by year. Which interpretation is correct?","o":["The gap between the areas is shrinking (convergence)","Both indicators are falling","The indicator is falling in rural areas","The chart is drawn wrongly"],"a":0,"e":"The distance between the lines is the difference between groups; its shrinking means convergence."},
+   {"q":"What is a moving average used for?","o":["To smooth random fluctuations and show the trend","To increase the amount of data","To strengthen seasonality","To calculate percentages"],"a":0,"e":"The average of neighbouring points is taken: the noise falls and the direction shows."}]
   </script></div>
 </section>
 
@@ -1115,27 +1115,27 @@ print(f"{'Jami':<12}{n:>6}{100:>12.1f}")
     <div><span class="e">🎓</span><b>Your course paper</b>Give every table and figure a number, title and source: this is the first thing your supervisor looks at.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"In a histogram the bars usually touch each other, because they represent continuous intervals.","a":true,"e":"Intervals such as age 18–24, 25–34 follow one another with no gap between them."},
-   {"s":"A line graph is the best choice for comparing nominal categories (Telegram, Instagram, YouTube).","a":false,"e":"Nominal toifalar orasida tartib yo‘q; chiziq yolg‘on «o‘zgarish» taassurotini beradi."},
-   {"s":"If two indicators are growing together, it is proven that one is the cause of the other.","a":false,"e":"This is correlation. Causation requires a special research design."},
-   {"s":"In a combined table the subject is grouped by two or more variables.","a":true,"e":"In sociology such a table is also called a cross-table."},
-   {"s":"A chart must always have a legend.","a":false,"e":"Bitta ma’lumot qatori bo‘lsa, legenda ortiqcha joy egallaydi; sarlavha yetarli."}]
+  [{"s":"In a histogram the columns usually touch, because they represent continuous intervals.","a":true,"e":"Age intervals such as 18–24 and 25–34 follow one another with no gap."},
+   {"s":"A line graph is the best choice for comparing nominal categories (Telegram, Instagram, YouTube).","a":false,"e":"Nominal categories have no order; a line gives a false impression of “change”."},
+   {"s":"If two indicators rise together, it is proven that one causes the other.","a":false,"e":"This is correlation. Establishing causation needs a special research design."},
+   {"s":"In a combination table the subject is grouped by two or more characteristics.","a":true,"e":"In sociology such a table is also called a crosstab."},
+   {"s":"A chart must always have a legend.","a":false,"e":"With a single data series a legend wastes space; the title is enough."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 10"><script type="application/json">
-  [{"q":"What is the \"subject\" in a statistical table?","o":["The groups or objects being studied (usually the left column)","The indicators in the column headings","Jadvalning sarlavhasi","Jami qatori"],"a":0,"e":"Ega — nima haqida gap ketayotgani; kesim — uni tavsiflovchi ko‘rsatkichlar."},
-   {"q":"For the question \"Where do urban and rural young people get their news?\", the region is in the rows of the cross-table. Which percentage is needed?","o":["Row percentage","Column percentage","Percentage of the grand total","Absolute numbers are enough"],"a":0,"e":"The group (region) is in the row, so each row must add up to 100 %."},
-   {"q":"Which chart suits the results of a question where several answers could be ticked?","o":["Gorizontal ustunli","Doiraviy","Linear","Gistogramma"],"a":0,"e":"The percentages add up to more than 100, so a pie is not suitable."},
-   {"q":"Which type is best for showing the dynamics of the unemployment rate over 10 years?","o":["Line chart","Doiraviy diagramma","Nuqtali diagramma","Gorizontal ustunli"],"a":0,"e":"A time series calls for a line graph."},
-   {"q":"Which chart is best for the distribution of respondents' monthly income?","o":["Gistogramma","Doiraviy","Linear","Legenda"],"a":0,"e":"The distribution of a quantitative variable calls for a histogram."},
-   {"q":"When is a pie chart appropriate?","o":["A few parts of a whole, with a total of 100 %","For any percentage data","Vaqt qatorida","When there are more than 10 categories"],"a":0,"e":"Showing composition, with up to 5–6 slices."},
-   {"q":"How are answers on an ordinal scale arranged in a chart?","o":["In the natural order of the scale","Kamayish tartibida","Alifbo tartibida","Tasodifiy"],"a":0,"e":"The order \"completely dissatisfied → completely satisfied\" is preserved."},
-   {"q":"What does a curve in a graph that keeps growing but more slowly mean?","o":["To‘yinish","Mavsumiylik","Keskin sakrash","Korrelyatsiya"],"a":0,"e":"Growth slows down as the indicator approaches an upper limit."},
-   {"q":"Which table title is the most complete?","o":["\"Main news source of Andijan students, 2026, %\"","«Natijalar»","«1-jadval»","«So‘rovnoma»"],"a":0,"e":"It states what, who, where, when and the unit."},
-   {"q":"How is it correct to write the result \"Those who spend a lot of time on social networks have lower grades\"?","o":["A relationship is observed between the two indicators","Social networks lower grades","Low grades force a student onto social networks","It is a coincidence and should be ignored"],"a":0,"e":"Korrelyatsiya sababni isbotlamaydi; ehtiyotkor ifoda kerak."}]
+  [{"q":"What is the “subject” in a statistical table?","o":["The groups or objects studied (usually the left column)","The indicators in the column headings","The title of the table","Total row"],"a":0,"e":"The subject is what is being discussed; the predicate is the indicators that describe it."},
+   {"q":"For “From which source do urban and rural young people get news?”, area is in the rows of the crosstab. Which percentage is needed?","o":["Row percentage","Column percentage","Percentage of the grand total","Absolute numbers are enough"],"a":0,"e":"The group (area) is in the rows, so each row must total 100 %."},
+   {"q":"Which chart suits the results of a question that allows several answers?","o":["Horizontal bar","Pie","Linear","Histogram"],"a":0,"e":"The percentages add up to more than 100, so a pie is not suitable."},
+   {"q":"What type is best for showing 10 years of change in the unemployment rate?","o":["Line chart","Pie chart","Scatter chart","Horizontal bar"],"a":0,"e":"A time series calls for a line graph."},
+   {"q":"Which chart best suits the distribution of respondents’ monthly income?","o":["Histogram","Pie","Linear","Legend"],"a":0,"e":"The distribution of a quantitative characteristic calls for a histogram."},
+   {"q":"When is a pie chart appropriate?","o":["A few parts of one whole adding up to 100 %","For any percentage data","In a time series","When there are more than 10 categories"],"a":0,"e":"Showing composition, up to 5–6 slices."},
+   {"q":"How are answers on an ordinal scale arranged in a chart?","o":["In the natural order of the scale","In descending order","In alphabetical order","Random"],"a":0,"e":"The order “not at all satisfied → completely satisfied” is kept."},
+   {"q":"What does a curve that is still rising but slowing down mean on a chart?","o":["Saturation","Seasonality","A sharp jump","Correlation"],"a":0,"e":"Growth slows as the indicator approaches its upper limit."},
+   {"q":"Which table title is the most complete?","o":["“Main news source of Andijan students, 2026, %”","“Results”","“Table 1”","“Survey”"],"a":0,"e":"It states what, who, where, when and the unit."},
+   {"q":"How should the result “heavy social media users have lower grades” be worded?","o":["An association is observed between the two indicators","Social media lower grades","Low grades push students to social media","It is chance and should be ignored"],"a":0,"e":"Correlation does not prove causation; cautious wording is needed."}]
   </script></div>
 </section>
 
@@ -1165,7 +1165,7 @@ print(f"{'Jami':<12}{n:>6}{100:>12.1f}")
     <li>Under each chart, write a 3–4-sentence interpretation following the scheme “What? How much? For whom? Why does it matter?”.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Students' main news source (cross-table by gender).","Daily time spent on social networks (distribution by year of study, histogram).","Students' leisure activities (a multiple-answer question, horizontal bar chart).","The family decision-making model (composition; compare pie and 100 % stacked bar charts).","Students' employment (by those from cities and villages).","Satisfaction with studies (5-point ordinal scale, by year of study).","Frequency of online shopping and the platforms used (Uzum, OLX and others).","Book-reading habit: the number of books read per month (distribution).","The structure of monthly expenses of students living in dormitories and in rented housing.","Open data: the dynamics of marriages or births in your region over the last 5–10 years (line graph).","Open data: population or population density by region (sorted bar chart).","Students' future career plans (public sector, private sector, abroad, own business)."]
+  ["Students’ main news source (crosstab by sex).","Time spent daily on social media (distribution by year of study, histogram).","Students’ free-time activities (multiple-answer question, horizontal bar chart).","Decision-making model in the family (composition; compare a pie with a 100 % stacked column chart).","Students’ employment (by whether they come from urban or rural areas).","Level of satisfaction with studies (5-point ordinal scale, by year of study).","Frequency of online shopping and platforms used (Uzum, OLX and others).","Reading habits: number of books read per month (distribution).","Composition of monthly spending of students living in dormitories and rented housing.","Open data: change in the number of marriages or births in your region over the last 5–10 years (line graph).","Open data: population or population density by region (sorted column chart).","Students’ future career plans (public sector, private sector, abroad, own business)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1386,7 +1386,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1509,7 +1509,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/03_Onlayn_sorovnoma_natijalarini_yigish_va_eksport_qilish_Onlayn.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/2_Amaliy_mashgulotlar/03_Onlayn_sorovnoma_natijalarini_yigish_va_eksport_qilish_Onlayn.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/2_Amaliy_mashgulotlar/03_Onlayn_sorovnoma_natijalarini_yigish_va_eksport_qilish_Onlayn.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/03_Onlayn_sorovnoma_natijalarini_yigish_va_eksport_qilish_Onlayn.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/03_Onlayn_sorovnoma_natijalarini_yigish_va_eksport_qilish_Onlayn.html">
 </head>
 <body data-prog="rat">
-<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "rat", "title": "收集并导出在线调查结果。查看通过在线调查收到的答案并进行初步检查。将结果导出到电子表格，并检查数据的结构和完整性。为后续的统计处理准备所得数据", "lead": "调查结束了——237份回答！现在是最重要却常被遗忘的阶段：<b>查看、检查、导出和清洗</b>回答。重复回答、“150岁”的受访者、没通过注意力检测题的人、同一地区的三种不同写法，如“andijon”“Andijon sh.”“ANDIJON”……今天你将找出这些“垃圾”，把数据整理到可以进行统计分析的状态。", "duration": "2 个学时（80 分钟）", "goals": ["在摘要、按问题、个别三种视图中查看Google Forms的回答，并进行初步检查", "识别重复、超出范围、相互矛盾以及未通过注意力检测题的回答", "将回答关联到Google Sheets，导出为CSV或XLSX格式，并解决编码（UTF-8）问题", "按“一行一名受访者、一列一个变量”的规则检查表格结构及数据完整性", "对回答进行编码（李克特 → 1–5，复选框 → 0/1列），编制编码簿和匿名的“干净”文件"], "plan": ["在线问卷结果的收集与导出", "查看在线问卷收到的回答并进行初步检查", "将结果导出到电子表格，并检查数据的结构和完整性", "为后续统计处理准备所获数据"], "file": "03_Onlayn_sorovnoma_natijalarini_yigish_va_eksport_qilish_Onlayn.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "rat", "title": "收集并导出在线调查结果。查看通过在线调查收到的答案并进行初步检查。将结果导出到电子表格，并检查数据的结构和完整性。为后续的统计处理准备所得数据", "lead": "调查结束了——237份回答！现在是最重要却常被遗忘的阶段：<b>查看、检查、导出和清洗</b>回答。重复回答、“150岁”的受访者、没通过注意力检测题的人、同一地区的三种不同写法，如“andijon”“Andijon sh.”“ANDIJON”……今天你将找出这些“垃圾”，把数据整理到可以进行统计分析的状态。", "duration": "2课时（80分钟）", "goals": ["在摘要、按问题、个别三种视图中查看Google Forms的回答，并进行初步检查", "识别重复、超出范围、相互矛盾以及未通过注意力检测题的回答", "将回答关联到Google Sheets，导出为CSV或XLSX格式，并解决编码（UTF-8）问题", "按“一行一名受访者、一列一个变量”的规则检查表格结构及数据完整性", "对回答进行编码（李克特 → 1–5，复选框 → 0/1列），编制编码簿和匿名的“干净”文件"], "plan": ["在线问卷结果的收集与导出", "查看在线问卷收到的回答并进行初步检查", "将结果导出到电子表格，并检查数据的结构和完整性", "为后续统计处理准备所获数据"], "file": "03_Onlayn_sorovnoma_natijalarini_yigish_va_eksport_qilish_Onlayn.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◎</span><span>数字信息技术</span></a>
@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"Eksport (export)","d":"将数据输出到一个可以在其他应用程序中打开的文件：Google Forms → CSV或Google Sheets → XLSX."},
-   {"t":"CSV","d":"逗号分隔值 （Comma-Separated Values） 是一个带有点分隔的简单文本表文件.几乎任何程序都可以读取它."},
-   {"t":"时间","d":"这是 Google 表单的第一列，它会自动记录回复日期和时间."},
-   {"t":"清洁数据 （tidy data）","d":"每行一个观察 （respondent），每列一个变量，每个单元一个值."},
-   {"t":"缺失的值","d":"没有答案的单元格. 它不能被0替换，它表示\"没有答案\"."},
-   {"t":"Ma’lumotlarni tozalash","d":"检测，纠正或删除重复性，错误性，范围外和低质量的答案."},
-   {"t":"Kodlash (coding)","d":"将答案转换为数字： 是 → 1， 不是 → 0， 好想 → 4. 数据软件使用数."},
-   {"t":"Anonimlashtirish","d":"删除可识别个人信息 （如电子邮件，姓名和电话） 或用代码替换."}
+   {"t":"导出（export）","d":"把数据从一个软件导出为另一个软件能打开的文件：Google Forms → CSV，或 Google Sheets → XLSX。"},
+   {"t":"CSV","d":"Comma-Separated Values：以逗号（或分号）分隔的纯文本表格文件，几乎任何软件都能读取。"},
+   {"t":"时间戳（Timestamp）","d":"Google Forms 自动记录回复提交日期和时间的第一列。"},
+   {"t":"整洁数据（tidy data）","d":"每行是一个观测（受访者），每列是一个变量，每个单元格是一个值。"},
+   {"t":"缺失值（missing）","d":"没有作答的单元格。不能用0代替，它表示“无回答”。"},
+   {"t":"数据清理","d":"找出重复、错误、超范围和劣质答卷并加以更正或剔除的过程。"},
+   {"t":"编码（coding）","d":"把回答转换为数字：“是” → 1，“否” → 0，“满意” → 4。统计软件处理的是数字。"},
+   {"t":"匿名化","d":"删除可识别身份的信息（邮箱、姓名、电话）或用代码替换。"}
   ]
   </script></div>
 </section>
@@ -695,10 +695,10 @@ code{color:var(--accent)}
     <tr><td>XLSX</td><td>Excel格式，支持多个工作表和格式设置</td><td>某些统计软件导入时需要进行设置</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"在 Google 表单的回复表中 ，第一个列是时间 （Timestamp）.","a":true,"e":"每个回复的日期和时间."},
-   {"s":"用0填写空格是清理的正确方法.","a":false,"e":"0 — haqiqiy qiymat; bo‘sh — «javob yo‘q». Ular aralashsa, o‘rtacha buziladi."},
-   {"s":"在原始答案表中最方便地进行清理.","a":false,"e":"原始文件不能被更改  在副本上工作"},
-   {"s":"单元格问题答案在表中以一个分隔.","a":true,"e":"例如： Telegram， Instagram. 我们需要将它们分成单独的0/1列来进行分析."}]
+  [{"s":"Google Forms 回复表格的第一列是时间戳（Timestamp）。","a":true,"e":"每条回复提交的日期和时间。"},
+   {"s":"用0填充空单元格是正确的清理方法。","a":false,"e":"0是真实数值，空白表示“无回答”。两者混淆会使平均值失真。"},
+   {"s":"直接在原始回复表上清理最方便。","a":false,"e":"原始（未处理）文件不能改动，应在副本上操作。"},
+   {"s":"复选框题的回答在表格中挤在一个单元格里，用逗号分隔。","a":true,"e":"例如“Telegram, Instagram”。分析时需要拆成单独的0/1列。"}]
   </script></div>
 </section>
 
@@ -710,12 +710,12 @@ code{color:var(--accent)}
     <li><div class="st-title">打开“回答”标签页</div><p>Google Forms → <b>回答</b>（Responses）。顶部显示回答数量。关闭“正在接收回复”，数据就此“冻结”。</p></li>
     <li><div class="st-title">关联到Sheets</div><p><b>“关联到表格”</b>（Link to Sheets） → “新建电子表格”。Google Sheets中会打开一张表：第1列是时间戳，后面各列是问题（列标题 = 问题文字）。</p></li>
     <li><div class="st-title">保护原始工作表</div><p>把工作表命名为“Javoblar_xom”，不要改动它。右键单击 → “复制” → 把副本命名为“Toza”。所有清洗都在这里进行。</p></li>
-    <li><div class="st-title">下载时间：</div><p>Sheets：<b>文件 → 下载 → Microsoft Excel（.xlsx）</b>或<b>逗号分隔值（.csv）</b>。也可直接从Forms下载：回答 → ⋮ → “下载回复（.csv）”。</p></li>
+    <li><div class="st-title">请下载</div><p>Sheets：<b>文件 → 下载 → Microsoft Excel（.xlsx）</b>或<b>逗号分隔值（.csv）</b>。也可直接从Forms下载：回答 → ⋮ → “下载回复（.csv）”。</p></li>
     <li><div class="st-title">在Excel中正确打开</div><p>如果双击打开CSV时“o‘”“g‘”等字母显示为乱码（例如“oâ€˜”），请在Excel中使用：<b>数据 → 从文本/CSV</b>（Data → From Text/CSV） → 编码：<b>65001: Unicode (UTF-8)</b>，分隔符：逗号。</p></li>
     <li><div class="st-title">命名并保存文件</div><p><code>2025-10_kitob_sorov_XOM.csv</code>和<code>2025-10_kitob_sorov_TOZA.xlsx</code>。两者放在同一研究文件夹中，并留备份。</p></li>
   </ol>
   <div class="w-order" data-title="为导出步骤排序"><script type="application/json">
-  ["接收回复","将答案链接到 Google 页面","复制原始文件","作为XLSX或CSV下载副本","在 Excel 中打开并使用 UTF-8 编码验证"]
+  ["关闭“接收回复”","把回复关联到 Google Sheets","复制原始工作表","把副本下载为 XLSX 或 CSV","在 Excel 中以 UTF-8 编码打开并检查"]
   </script></div>
 </section>
 
@@ -754,29 +754,29 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a03-tz'); if(!w) return;
-    var O=[['ok','✅ Toza'],['dup','🔁 Takror'],['range','📏 超出范围'],['attn','注意问题错误'],['contra','⚖ Ziddiyatli'],['empty','⬜ 缺少关键回答']];
+    var O=[['ok','✅ 无问题'],['dup','🔁 重复'],['range','📏 超出范围'],['attn','👀 注意力检测题答错'],['contra','⚖ 存在冲突'],['empty','⬜ 缺少关键回答']];
     var R=[
-      ['02.10.2025 09:14:05','19','1','Andijon','3','4','Kutubxona yaxshi','ok',''],
+      ['02.10.2025 09:14:05','19','1','安集延','3','4','图书馆很好','ok',''],
       ['02.10.2025 09:15:40','20','2','Asaka','3','2','Wi-Fi sust','ok',''],
-      ['02.10.2025 09:15:40','20','2','Asaka','3','2','Wi-Fi sust','dup','时间和答案都相同.'],
-      ['02.10.2025 09:21:11','150','3','Xonobod','3','5','','range','150岁是不可能的，因为没有验证.'],
-      ['02.10.2025 09:25:02','18','1','Andijon','5','1','asdfgh','attn','在注意问题中选出5个，注释没有意义被忽略.'],
-      ['02.10.2025 09:31:47','17','4','Shahrixon','3','4','','contra','17岁，四年级 很可疑，需要检查.'],
-      ['02.10.2025 09:40:12','21','3','Andijon','3','','','empty','没有答复的关键问题 （笑声）.'],
-      ['02.10.2025 09:44:30','22','4','Asaka','3','3','O‘rtacha','ok',''],
-      ['02.10.2025 10:02:15','19','1','andijon sh.','3','4','','ok','这个行是干净的！ 区域的写法不同，但这并不是因为删除而被统一.'],
-      ['02.10.2025 10:05:51','20','2','Xonobod','1','5','zo‘r','attn','在注意力问题中，选号为1.'],
+      ['02.10.2025 09:15:40','20','2','Asaka','3','2','Wi-Fi sust','dup','时间和回答都与第2行相同，是重复提交。'],
+      ['02.10.2025 09:21:11','150','3','Xonobod','3','5','','range','年龄150不可能。因为没有设置验证才混了进来。'],
+      ['02.10.2025 09:25:02','18','1','安集延','5','1','asdfgh','attn','注意力检测题选了5，评语毫无意义，属于敷衍作答。'],
+      ['02.10.2025 09:31:47','17','4','Shahrixon','3','4','','contra','17岁读四年级，逻辑上非常可疑，需要核实。'],
+      ['02.10.2025 09:40:12','21','3','安集延','3','','','empty','核心问题（满意度）没有作答。'],
+      ['02.10.2025 09:44:30','22','4','Asaka','3','3','中等','ok',''],
+      ['02.10.2025 10:02:15','19','1','andijon sh.','3','4','','ok','这一行没问题！地区写法不同，但这不是剔除理由，之后统一即可。'],
+      ['02.10.2025 10:05:51','20','2','Xonobod','1','5','很棒','attn','注意力检测题选了1。'],
       ['02.10.2025 10:09:03','19','2','Asaka','3','4','Oshxona qimmat','ok',''],
-      ['02.10.2025 10:11:28','-5','1','Andijon','3','3','','range','输入负年龄的错误']
+      ['02.10.2025 10:11:28','-5','1','安集延','3','3','','range','年龄为负数，是输入错误。']
     ];
     var tb=w.querySelector('tbody');
-    R.forEach(function(r,i){ var t=document.createElement('tr'); t.innerHTML='<td>'+(i+2)+'</td>'+r.slice(0,7).map(function(v){return '<td>'+(v||'<span style="color:var(--muted)">—</span>')+'</td>';}).join('')+'<td><select aria-label="tashxis"><option value="">— tanlang —</option>'+O.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join('')+'</select></td>'; tb.appendChild(t); });
+    R.forEach(function(r,i){ var t=document.createElement('tr'); t.innerHTML='<td>'+(i+2)+'</td>'+r.slice(0,7).map(function(v){return '<td>'+(v||'<span style="color:var(--muted)">—</span>')+'</td>';}).join('')+'<td><select aria-label="tashxis"><option value="">— 请选择 —</option>'+O.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join('')+'</select></td>'; tb.appendChild(t); });
     w.querySelector('.a03-chk').addEventListener('click',function(){
       var got=0, msg=[];
-      [].forEach.call(tb.rows,function(t,i){ var v=t.querySelector('select').value, ok=v===R[i][7]; if(ok) got++; t.className=v?(ok?'ok':'no'):''; if(v && !ok) msg.push('<b>'+(i+2)+'- 行：</b> 正确诊断 '+O.filter(function(o){return o[0]===R[i][7];})[0][1]+(R[i][8]?'. '+R[i][8]:'.')); });
+      [].forEach.call(tb.rows,function(t,i){ var v=t.querySelector('select').value, ok=v===R[i][7]; if(ok) got++; t.className=v?(ok?'ok':'no'):''; if(v && !ok) msg.push('<b>'+(i+2)+'号行：</b>正确的判断是： '+O.filter(function(o){return o[0]===R[i][7];})[0][1]+(R[i][8]?'. '+R[i][8]:'.')); });
       var fb=w.querySelector('.a03-fb'); fb.style.display='block';
-      fb.innerHTML='<b>Natija: '+got+' / '+R.length+'</b>'+(got===R.length?' ，你是个真正的数据分析师！请记住：在12个答案中，有6个被排除 （1重复，2范围，2注意点，1矛盾），其中1个没有关键答案.':'')+(msg.length?'<br>'+msg.join('<br>'):'');
-      if(window.KG&&window.KG.setScore) window.KG.setScore('a03-tz',got,R.length,'Javoblar nazoratchisi');
+      fb.innerHTML='<b>结果： '+got+' / '+R.length+'</b>'+(got===R.length?' 🎉 你是真正的数据分析员！请在报告中写明：12份回答剔除了6份（1份重复、2份超范围、2份注意力题、1份自相矛盾），另有1份缺少核心回答。':'')+(msg.length?'<br>'+msg.join('<br>'):'');
+      if(window.KG&&window.KG.setScore) window.KG.setScore('a03-tz',got,R.length,'答卷检查员');
     });
   })();
   </script>
@@ -815,7 +815,7 @@ print("Jami:", n)
 print("Bo‘sh:", bosh)
 print("To‘liq:", n - bosh)
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\n19\n\n20\n\n21","out":"Jami: 5\nBo‘sh: 2\nTo‘liq: 3","nom":"2 ta bo‘sh"},{"in":"3\n18\n19\n20","out":"Jami: 3\nBo‘sh: 0\nTo‘liq: 3","nom":"bo‘sh yo‘q"},{"in":"4\n\n\n\n22","out":"Jami: 4\nBo‘sh: 3\nTo‘liq: 1","nom":"ko‘p bo‘sh"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\n19\n\n20\n\n21","out":"Jami: 5\nBo‘sh: 2\nTo‘liq: 3","nom":"2 个空值"},{"in":"3\n18\n19\n20","out":"Jami: 3\nBo‘sh: 0\nTo‘liq: 3","nom":"没有空值"},{"in":"4\n\n\n\n22","out":"Jami: 4\nBo‘sh: 3\nTo‘liq: 1","nom":"很多空值"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 bosh = 0
@@ -829,9 +829,9 @@ print("To‘liq:", n - bosh)
   </script></div>
 
   <div class="w-trials" data-title="导出测验：先预测"><script type="application/json">
-  [{"t":"CSV 和 乌兹别克字母","task":"<p>您刚在Excel中双击打开一个CSV文件，里面包含\"孩子\".</p>","predict":{"q":"它们可能是什么？","o":["失调的符号，例如：","一切都是正确的","Fayl ochilmaydi","仅显示数字"],"a":0},"result":"标志可能会被扭曲.","why":"有时候，Excel会读取CSV的编码不是UTF-8，而是不同的.","more":"解决方案： 数据 → 从文本/CSV → 65001： Unicode （UTF-8）."},
-   {"t":"Katakchali savol","task":"<p>你使用哪些网络？ （鼓掌） 受访者选择了Telegram和YouTube.</p>","predict":{"q":"在表格中看起来如何？","o":["在一个单元格中： Telegram， YouTube","Ikki qatorda","自动在两个单独的列中","只有保存第一个"],"a":0},"result":"在一个单元格中，用小数点.","why":"Tahlil uchun har bir tarmoq — alohida 0/1 ustun (3.4-bo‘lim)."},
-   {"t":"Shkala yorliqlari","task":"<p>标尺为15，边缘有\"不满意\"和\"完全满意\"的标签.</p>","predict":{"q":"在出口时会发生什么？","o":["Faqat raqam (1–5)","Yorliq matni","包含数字和标签","Bo‘sh"],"a":0},"result":"Raqam.","why":"字符串是数字变量，不需要编码. 字符串的文本类型是，其中一个选择."}]
+  [{"t":"CSV 与乌兹别克字母","task":"<p>你双击用 Excel 打开了一个写有“O‘g‘il bolalar”的 CSV 文件。</p>","predict":{"q":"可能看到什么？","o":["类似“Oâ€˜gâ€˜il”的乱码","永远都显示正确","文件打不开","只能看到数字"],"a":0},"result":"字符可能出现乱码。","why":"Excel 有时不按 UTF-8 而按其他编码读取 CSV。","more":"解决办法：数据 → 从文本/CSV → 65001: Unicode (UTF-8)。"},
+   {"t":"复选框题","task":"<p>“你使用哪些社交平台？”（复选框）。受访者勾选了 Telegram 和 YouTube。</p>","predict":{"q":"在表格中是什么样子？","o":["在一个单元格里：“Telegram, YouTube”","分两行","自动分成两列","只保存第一个"],"a":0},"result":"在一个单元格里，用逗号分隔。","why":"分析时每个平台单设一个0/1列（3.4节）。"},
+   {"t":"量表标签","task":"<p>1–5线性量表，两端标注“非常不满意”和“非常满意”。</p>","predict":{"q":"导出后是什么？","o":["只有数字（1–5）","标签文本","数字和标签一起","空"],"a":0},"result":"Raqam.","why":"量表导出后是数值变量，无需编码。而单选题型的文字量表则需要编码。"}]
   </script></div>
 </section>
 
@@ -862,7 +862,7 @@ print("To‘liq:", n - bosh)
     </style>
     <h4 style="margin-top:0">🔀 虚拟变量列生成器</h4>
     <div class="a03-g">
-      <div><small style="color:var(--text-2)">“你使用哪些社交网络？”（导出数据）</small><textarea aria-label="javoblar">Telegram, Instagram
+      <div><small style="color:var(--text-2)">“你使用哪些社交网络？”（导出数据）</small><textarea aria-label="回复">Telegram, Instagram
 Telegram, YouTube
 Instagram, TikTok, YouTube
 Telegram
@@ -906,7 +906,7 @@ for i in range(n):
 for nom in sorted(sanoq):
     print(nom, sanoq[nom])
   </script>
-  <script type="application/json" class="testlar">[{"in":"6\nAndijon\n andijon\nANDIJON\nAndijon sh.\nAsaka\nasaka shahri","out":"Andijon 4\nAsaka 2","nom":"Andijon/Asaka"},{"in":"3\nXonobod\nxonobod sh.\nShahrixon","out":"Shahrixon 1\nXonobod 2","nom":"Xonobod/Shahrixon"},{"in":"2\nASAKA SHAHRI\nasaka","out":"Asaka 2","nom":"katta harflar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6\nAndijon\n andijon\nANDIJON\nAndijon sh.\nAsaka\nasaka shahri","out":"Andijon 4\nAsaka 2","nom":"Andijon/Asaka"},{"in":"3\nXonobod\nxonobod sh.\nShahrixon","out":"Shahrixon 1\nXonobod 2","nom":"Xonobod/Shahrixon"},{"in":"2\nASAKA SHAHRI\nasaka","out":"Asaka 2","nom":"大写字母"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 sanoq = {}
@@ -945,7 +945,7 @@ print("O‘rtacha baho:", round(yigindi / n, 2))
   </script></div>
 
   <div class="w-match" data-title="编码簿：取值与代码"><script type="application/json">
-  [["jins = «ayol»","2"],["q3_ishlaydi = «Ha»","1"],["q3_ishlaydi = «Yo‘q»","0"],["q5_kutubxona = «to‘liq qoniqaman»","5"],["q5_kutubxona = «Bilmayman»","9 (missing)"],["email ustuni","将被删除 （匿名）"]]
+  [["jins = «ayol»","2"],["q3_ishlaydi = «Ha»","1"],["q3_ishlaydi = “否”","0"],["q5_kutubxona = “非常满意”","5"],["q5_kutubxona = «Bilmayman»","9 (missing)"],["email 列","删除（匿名化）"]]
   </script></div>
 </section>
 
@@ -953,13 +953,13 @@ print("O‘rtacha baho:", round(yigindi / n, 2))
   <h2>自主任务</h2>
   <p class="lead-p">自动检查的任务：<b>1</b>为回答检查员（3.2），<b>2–4</b>为Python任务（3.3–3.4），<b>5</b>为编码簿（3.4），<b>6–7</b>见下文，<b>8</b>为终极关卡。</p>
   <div class="w-order" data-title="6. 清洗顺序" data-desc="还原最安全、最合理的顺序。"><script type="application/json">
-  ["复制原始文件","删除重复回复","标记未经过注意问题且在范围之外的答案","将文本值统一","将答案转换为数字代码","删除电子邮件和个人数据","写代码本并保持清洁的文件"]
+  ["复制原始数据文件","删除重复回复","标记未通过注意力题和超范围的答卷","统一文本取值","把回答转换为数字代码","删除邮箱和个人数据","编写编码手册并保存清理后的文件"]
   </script></div>
   <div class="w-quiz" data-title="7. 情境题"><script type="application/json">
-  [{"q":"在237个回答中，有15个是关于月度支出的问题.","o":["我会留空 （missing） 并且在报告中写下15人没有回复","0 bilan to‘ldiraman","用平均值填写，然后不告诉任何人","取消整个请求"],"a":0,"e":"透明度是基本的原则.隐藏一个错误，也不是一个错误."},
-   {"q":"Ikki javobning vaqt belgisi 09:15:40 va 09:15:43, barcha javoblar bir xil. Bu nima?","o":["可能的重复 需要省略一个","两种不同的受访者，","注意问题错误","Diapazon xatosi"],"a":0,"e":"在几秒钟之内，你可能会在同一条调查问卷上按两次."},
-   {"q":"您将要向同事发送一个干净的文件.哪些列确实会被删除？","o":["电子邮件和电话","年龄和课程","Qoniqish baholari","时间戳"],"a":0,"e":"个人身份信息.时间标记通常会被删除或缩短为日期."},
-   {"q":"对于SPSS/PSPP，哪个是最好的列名？","o":["q5_kutubxona","5-savol kutubxona?","您对图书馆服务的满意程度","q 5"],"a":0,"e":"没有空格，以一个字母开始."}]
+  [{"q":"237份回答中有15份“每月支出”为空。你怎么办？","o":["保持空白（缺失值），并在报告中写明“15人未作答”","用0填充","用平均值填充，不告诉任何人","取消整个调查"],"a":0,"e":"透明是基本原则。隐瞒缺失值或把它当作0都不对。"},
+   {"q":"两条回复的时间戳是09:15:40和09:15:43，回答完全相同。这是什么？","o":["很可能是重复提交，应只保留一条","肯定是两位不同的受访者","注意力检测题出错","范围错误"],"a":0,"e":"几秒内出现完全相同的问卷，可能是按钮被点了两次。"},
+   {"q":"你想把清理后的文件发给同事。哪些列必须删除？","o":["邮箱和电话","年龄和年级","满意度评分","时间戳"],"a":0,"e":"可识别身份的数据。时间戳通常保留或只精确到日期。"},
+   {"q":"哪个适合作 SPSS/PSPP 的列名？","o":["q5_kutubxona","第5题：图书馆？","你对图书馆服务有多满意","q 5"],"a":0,"e":"简短、拉丁字母、无空格、以字母开头。"}]
   </script></div>
 </section>
 
@@ -996,7 +996,7 @@ for i in range(n):
 print("Toza qatorlar:", len(baholar))
 print("O‘rtacha baho:", round(sum(baholar) / len(baholar), 2))
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\n19;Andijon;4\n19;Andijon;4\n150;Asaka;5\n20;Asaka;3\n;Xonobod;2\n21;andijon;5","out":"Toza qatorlar: 3\nO‘rtacha baho: 4.0","nom":"takror, 150, bo‘sh yosh"},{"in":"4\n18;Asaka;2\n18;Asaka;2\n17;Asaka;5\n200;Asaka;1","out":"Toza qatorlar: 2\nO‘rtacha baho: 3.5","nom":"takror va 200"},{"in":"3\n25;Asaka;1\n30;Asaka;2\n40;Asaka;4","out":"Toza qatorlar: 3\nO‘rtacha baho: 2.33","nom":"hammasi toza"},{"in":"4\n15;Asaka;5\n16;Asaka;3\n99;Asaka;4\n100;Asaka;1","out":"Toza qatorlar: 2\nO‘rtacha baho: 3.5","nom":"chegaralar 15/16/99/100"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\n19;Andijon;4\n19;Andijon;4\n150;Asaka;5\n20;Asaka;3\n;Xonobod;2\n21;andijon;5","out":"Toza qatorlar: 3\nO‘rtacha baho: 4.0","nom":"重复、150、年龄为空"},{"in":"4\n18;Asaka;2\n18;Asaka;2\n17;Asaka;5\n200;Asaka;1","out":"Toza qatorlar: 2\nO‘rtacha baho: 3.5","nom":"takror va 200"},{"in":"3\n25;Asaka;1\n30;Asaka;2\n40;Asaka;4","out":"Toza qatorlar: 3\nO‘rtacha baho: 2.33","nom":"全部正常"},{"in":"4\n15;Asaka;5\n16;Asaka;3\n99;Asaka;4\n100;Asaka;1","out":"Toza qatorlar: 2\nO‘rtacha baho: 3.5","nom":"边界值 15/16/99/100"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 korilgan = set()
@@ -1019,11 +1019,11 @@ print("O‘rtacha baho:", round(sum(baholar) / len(baholar), 2))
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"如何将Google Forms的回复传输到 Google Sheets？","o":["链接到答案标签 → Sheets","Sozlamalar → Email","Preview → Yuborish","Mavzu → Rang"],"a":0,"e":"链接到新的或现有的表格"},
-   {"q":"什么是\"数据净化法则\"？","o":["1 行  1 名受访者， 1 列  1 个变量","1 qator — 1 savol","每个单元格多个值","在表末尾的行全部"],"a":0,"e":"这就是统计软件所期望的."},
-   {"q":"如果答案没有经过注意力问题，该怎么办？","o":["这样就会被排除在分析之外，并写出原因.","获得最高分数","删除关注问题","Hech narsa"],"a":0,"e":"过度填写的调查结果会导致错误."},
-   {"q":"如何准备一个复杂的问题进行分析？","o":["每个选项分别为0/1 列","保持单一的列","仅获取第一个选项","O‘chirib tashlash"],"a":0,"e":"每个选项的比例都很简单."},
-   {"q":"如果CSV文件在Excel中看起来像是O，那为什么呢？","o":["错误的编码 （不是 UTF-8）","Fayl virusli","问题是错误的","Internet sekin"],"a":0,"e":"在导入时，请选择 65001： Unicode （UTF-8）."}]
+  [{"q":"怎样把 Google Forms 的回复导入 Google Sheets？","o":["“回复”标签页 → “关联到 Sheets”","设置 → Email","预览 → 提交","主题 → 颜色"],"a":0,"e":"可关联到新建或已有的表格。"},
+   {"q":"“整洁数据”（tidy data）的规则是什么？","o":["1行对应1位受访者，1列对应1个变量","1 行 — 1 个问题","每个单元格放多个值","表格末尾加“合计”行"],"a":0,"e":"统计软件要求的就是这种格式。"},
+   {"q":"未通过注意力检测题的答卷如何处理？","o":["从分析中剔除并记录原因","给它打最高分","删掉注意力检测题","什么都没有"],"a":0,"e":"敷衍填写的问卷会扭曲结果。"},
+   {"q":"复选框题怎样处理后才能分析？","o":["每个选项单设一个0/1列","保留在一列里","只取第一个选项","直接删除"],"a":0,"e":"这样每个选项的占比就很容易计算。"},
+   {"q":"CSV 文件在 Excel 中显示成“Oâ€˜”，原因是什么？","o":["编码选错了（不是 UTF-8）","文件带病毒","题目写错了","网速慢"],"a":0,"e":"导入时选择 65001: Unicode (UTF-8)。"}]
   </script></div>
 </section>
 
@@ -1052,7 +1052,7 @@ print("O‘rtacha baho:", round(sum(baholar) / len(baholar), 2))
     <li>针对你题号对应的数字卫生问题写一份简短指南（0.5至1页）：你的问卷文件是如何保护的？</li>
   </ol>
   <div class="w-variant" data-title="个人任务（数字卫生）"><script type="application/json">
-  ["用匿名代码替换邮件列并保护密钥文件","设置 Google Sheets 的访问权限 （查看 / 编辑）","查询文件的 3-2-1 备份计划","强密码和两步验证：保护您的 Google 帐户","隐藏公开回复中的姓名和电话","通过 Telegram 发送纯文件的风险和安全替代方案","删除测试答案和个人数据","在研究结束后保存和删除原始数据","在通用计算机 （计算机类） 上运行时的退出规则","在问卷文本中写出答复者保密承诺","删除文件名中的个人信息","在与同事共享数据之前的检查清单"]
+  ["用匿名代码替换邮箱列，并保护密钥文件","设置 Google Sheets 文件的访问权限（查看 / 编辑）","问卷文件的3-2-1备份方案","强密码与双重身份验证：保护 Google 账号","隐去开放题回答中出现的姓名和电话","通过 Telegram 发送清理后文件的风险及安全的替代方式","删除测试回复和个人数据的流程","研究结束后原始数据的保存期限与销毁","在公用电脑（机房）上工作时的退出登录规则","在问卷中写明对受访者的保密承诺","文件名中不保留个人信息","向同事分享数据前的检查清单"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1249,7 +1249,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1263,7 +1263,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1272,7 +1272,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1284,7 +1284,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1395,7 +1395,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

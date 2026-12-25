@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/16_Sotsiologik_tadqiqot_natijalarini_malumotlarni_vizuallashtiri.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/2_Amaliy_mashgulotlar/16_Sotsiologik_tadqiqot_natijalarini_malumotlarni_vizuallashtiri.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/2_Amaliy_mashgulotlar/16_Sotsiologik_tadqiqot_natijalarini_malumotlarni_vizuallashtiri.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/16_Sotsiologik_tadqiqot_natijalarini_malumotlarni_vizuallashtiri.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/16_Sotsiologik_tadqiqot_natijalarini_malumotlarni_vizuallashtiri.html">
 </head>
 <body data-prog="rat">
-<script type="application/json" id="lesson-meta">{"id": "A16", "kind": "amaliy", "num": 16, "prog": "rat", "title": "借助数据可视化工具展示社会学研究结果。从研究结果中选出需要以可视化方式呈现的主要指标。创建表格、图表、曲线图及其他可视化元素，并整合为统一的逻辑结构。基于做好的可视化材料，以简明易懂的形式展示研究结果", "lead": "调查做完了，Excel里有40张表和25个图。院长却问“那么，你们发现了什么？”，只给你3分钟。今天你将学习把结果变成<b>仪表板</b>和<b>视觉故事</b>：选择关键指标、为每个指标配上合适的图、建立统一的逻辑结构，以及30秒就能说完的结论。", "duration": "2 个学时（80 分钟）", "goals": ["挑选3–5个与研究问题相符的关键指标（KPI），并区分次要数据", "有理有据地为每个指标选择合适的可视化形式（柱形图、折线图、饼图、表格、“大数字”）", "把可视化元素组织成统一的仪表板或信息图结构（标题 → 核心数字 → 证据 → 来源）", "发现并改正误导性图表的问题（坐标轴被截断、颜色过多、图表没有标题）", "用 Python 自动生成频数和百分比表", "把结果做成带有简短结论式标题的1–3分钟演示"], "plan": ["用数据可视化工具呈现社会学研究结果", "从研究结果中挑选需要可视化呈现的关键指标", "制作表格、图表、曲线图及其他可视化元素，并组成统一的逻辑结构", "基于做好的可视化材料，简明清晰地呈现研究结果"], "file": "16_Sotsiologik_tadqiqot_natijalarini_malumotlarni_vizuallashtiri.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A16", "kind": "amaliy", "num": 16, "prog": "rat", "title": "借助数据可视化工具展示社会学研究结果。从研究结果中选出需要以可视化方式呈现的主要指标。创建表格、图表、曲线图及其他可视化元素，并整合为统一的逻辑结构。基于做好的可视化材料，以简明易懂的形式展示研究结果", "lead": "调查做完了，Excel里有40张表和25个图。院长却问“那么，你们发现了什么？”，只给你3分钟。今天你将学习把结果变成<b>仪表板</b>和<b>视觉故事</b>：选择关键指标、为每个指标配上合适的图、建立统一的逻辑结构，以及30秒就能说完的结论。", "duration": "2课时（80分钟）", "goals": ["挑选3–5个与研究问题相符的关键指标（KPI），并区分次要数据", "有理有据地为每个指标选择合适的可视化形式（柱形图、折线图、饼图、表格、“大数字”）", "把可视化元素组织成统一的仪表板或信息图结构（标题 → 核心数字 → 证据 → 来源）", "发现并改正误导性图表的问题（坐标轴被截断、颜色过多、图表没有标题）", "用 Python 自动生成频数和百分比表", "把结果做成带有简短结论式标题的1–3分钟演示"], "plan": ["用数据可视化工具呈现社会学研究结果", "从研究结果中挑选需要可视化呈现的关键指标", "制作表格、图表、曲线图及其他可视化元素，并组成统一的逻辑结构", "基于做好的可视化材料，简明清晰地呈现研究结果"], "file": "16_Sotsiologik_tadqiqot_natijalarini_malumotlarni_vizuallashtiri.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◎</span><span>数字信息技术</span></a>
@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"关键绩效指标 （KPI）","d":"直接回答研究问题的最重要数字是：每天3个多小时，占48%."},
-   {"t":"Dashboard（仪表板）","d":"一个视觉面板 （Looker Studio，Excel，Power BI） 在一个屏幕上显示几个主要指标和图表."},
-   {"t":"Infografika","d":"视觉故事通常只有一页，包含数据，图形，图标和简短的文字."},
-   {"t":"Vizual ierarxiya","d":"最重要的元素是最大和最明显的：尺寸，颜色，位置上的顺序."},
-   {"t":"总结标题 （动作标题）","d":"这不是图表的标题，而是你从中得到的结论."},
-   {"t":"数据与数字的比率 （data-ink ratio）","d":"爱德华·塔菲特 （Edward Taft） 的想法是，图表中的黑色部分尽可能多地显示信息，而不是装饰."},
-   {"t":"截断轴 （truncated axis）","d":"如果Y线不是从0开始，比如40开始的柱形图，那么差异就会显得太大了."},
-   {"t":"Kross-jadval (crosstab)","d":"两个符号的分布：例如，课程 × 书阅读量. 这是对比组的主要工具."}
+   {"t":"关键指标（KPI，key performance indicator）","d":"直接回答研究问题、对决策最重要的数字：“每天上网3小时以上——48%”。"},
+   {"t":"Dashboard（仪表板）","d":"在一个屏幕上按统一逻辑展示多个关键指标和图表的可视化面板（Looker Studio、Excel、Power BI）。"},
+   {"t":"信息图","d":"把数据、图表、图标和简短文字结合起来的可视化叙事，通常为一页。"},
+   {"t":"视觉层次","d":"最重要的元素应最大、最醒目：通过大小、颜色和位置建立层次。"},
+   {"t":"结论式标题（action title）","d":"不是说图表展示了什么，而是说从中得出什么结论的标题。"},
+   {"t":"数据墨水比（data-ink ratio）","d":"Edward Tufte 的观点：图表中的“墨水”应尽可能多地用于呈现数据，而非装饰。"},
+   {"t":"截断坐标轴（truncated axis）","d":"柱形图的 Y 轴不从0而从比如40开始——差异看起来被过分放大。"},
+   {"t":"交叉表（crosstab）","d":"按两个变量的分布：例如年级 × “是否读书”。比较各组的主要工具。"}
   ]
   </script></div>
 </section>
@@ -681,13 +681,13 @@ code{color:var(--accent)}
     <tr><td>随时间的变化</td><td>折线图</td><td>各月图书馆到访人次</td></tr>
     <tr><td>比较不同群体</td><td>簇状柱形图、交叉表</td><td>各年级3小时以上者占比</td></tr>
     <tr><td>一个重要数字</td><td>“大数字”卡片（KPI 卡片）</td><td>“37%的大学生在空闲时间读书”</td></tr>
-    <tr><td>需要精确数值</td><td>表格</td><td>附录中的完整频数表</td></tr>
+    <tr><td>需要精确数值</td><td>排班表</td><td>附录中的完整频数表</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"在演示文稿中，最完整和最佳的方式是对调查中的所有问题进行图表.","a":false,"e":"Asosiy ko‘rsatkichlar tanlanadi; qolganlari ilovaga (jadval sifatida) o‘tadi."},
-   {"s":"图表可以显示月度变化.","a":true,"e":"时间线是线性图的经典函数."},
-   {"s":"在列式图中，Y轴不从0开始可以显示差异.","a":true,"e":"为了使列长度与值成正比，箭头从0开始."},
-   {"s":"这是一个很好的比较图.","a":false,"e":"难以读取多段圆圈，所以选的列图更好."}]
+  [{"s":"在演示中为问卷的每个问题都展示图表，是最完整、最好的做法。","a":false,"e":"只选关键指标；其余放到附录（以表格形式）。"},
+   {"s":"展示按月变化适合用折线图。","a":true,"e":"时间序列是折线图的经典用途。"},
+   {"s":"柱形图的 Y 轴不从0开始可能夸大差异。","a":true,"e":"坐标轴从0开始，柱长才能与数值成比例。"},
+   {"s":"有9个扇区的饼图便于比较。","a":false,"e":"扇区多的饼图难以阅读——排序柱形图更好。"}]
   </script></div>
 </section>
 
@@ -696,7 +696,7 @@ code{color:var(--accent)}
   <p class="lead-p">整节课我们围绕一项研究开展工作，最后做出一页仪表板和3张幻灯片的简短演示。</p>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">🎯 实验目的</h4><p>从社会学问卷结果中挑选关键指标，用合适的可视化形式组成统一的逻辑结构（仪表板/信息图），并以简明清晰的演示传达结果。</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">工具</h4><ul>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">🧰 工具</h4><ul>
       <li><b>Excel / Google Sheets</b>——表格、图表、简单仪表板</li>
       <li><b>Looker Studio</b>（Google）——可连接 Sheets 的免费在线仪表板</li>
       <li><b>Datawrapper</b>、<b>Flourish</b>——记者和研究者使用的在线制图工具</li>
@@ -781,34 +781,34 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a16-kp'); if(!w) return;
     var K=[
-      ["每日网络时间分配","4 guruh: <1, 1–3, 3–5, 5+ soat",1,"问题在于：时间是多少？"],
-      ["主要平台","Telegram、Instagram、YouTube、TikTok",1,"时间是我们花在什么上."],
-      ["各年级3小时以上者占比","56% → 38%",1,"两组之间的差异是最有趣的发现."],
-      ["读者占比","37%",1,"与其他休活动的相关性 （结果）."],
-      ["Respondentlar jinsi","88 yigit / 112 qiz",0,"背景：只需要注释行，不需要单独的图表."],
-      ["查询时间","o‘rtacha 7 daqiqa",0,"对于方法学来说很有用，但却没有回答研究问题的答案."],
-      ["回答者身份证号码","R001…R200",0,"Texnik maydon; vizuallashtirilmaydi."],
-      ["Kutubxonaga tashriflar","sentabr–dekabr",0,"Boshqa manba (ma’muriy) va mavsumiy (imtihon) omil; asosiy KPI emas, ehtiyotkor izoh bilan ilovaga."],
-      ["Smartfon brendi","查询中没有",0,"无法在数据库中添加一个缺失的指标."],
-      ["平均睡眠时间","6.4小时",0,"Qiziq, lekin tarmoq vaqti bilan bog‘liqligi tekshirilmagan; kelgusi tadqiqot uchun."]
+      ["每日上网时间分布","4 guruh: <1, 1–3, 3–5, 5+ soat",1,"问题的核心：花了多少时间？"],
+      ["主要平台","Telegram、Instagram、YouTube、TikTok",1,"展示空闲时间花在哪里。"],
+      ["各年级3小时以上者占比","56% → 38%",1,"组间差异是最有意思的发现。"],
+      ["读书者比例","37%",1,"与其他闲暇活动的关联（结果）。"],
+      ["受访者性别","88 yigit / 112 qiz",0,"属于背景信息：在备注行注明即可，无需单独作图。"],
+      ["填写问卷所用时间","平均7分钟",0,"对方法说明有用，但不回答研究问题。"],
+      ["受访者 ID 号","R001…R200",0,"Texnik maydon; vizuallashtirilmaydi."],
+      ["图书馆到访次数","9月至12月",0,"来源不同（行政数据）且受季节（考试）因素影响；不是主要 KPI，附谨慎说明后放入附录。"],
+      ["智能手机品牌","问卷中没有",0,"数据中没有的指标无法添加。"],
+      ["平均睡眠小时数","6.4小时",0,"有意思，但与上网时间的关系尚未检验；留待今后研究。"]
     ];
     var L=w.querySelector('.a16-l'), S=w.querySelector('.a16-s'), N=w.querySelector('.a16-n'), lock=false;
     function chiz(){lock=false;S.textContent='';L.innerHTML=K.map(function(k,i){return '<div class="a16-c" data-i="'+i+'" role="button" tabindex="0"><b>'+k[0]+'</b><small>'+k[1]+'</small><div class="a16-e">'+k[3]+'</div></div>';}).join('');
-      L.querySelectorAll('.a16-c').forEach(function(c){function t(){if(lock) return; if(!c.classList.contains('on')&&L.querySelectorAll('.on').length>=4){S.textContent='只有4个可以选择.';return;} c.classList.toggle('on'); N.textContent=L.querySelectorAll('.on').length+'/4'; S.textContent='';} c.addEventListener('click',t); c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});}); N.textContent='0/4';}
+      L.querySelectorAll('.a16-c').forEach(function(c){function t(){if(lock) return; if(!c.classList.contains('on')&&L.querySelectorAll('.on').length>=4){S.textContent='只能选4个。';return;} c.classList.toggle('on'); N.textContent=L.querySelectorAll('.on').length+'/4'; S.textContent='';} c.addEventListener('click',t); c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});}); N.textContent='0/4';}
     w.querySelector('.a16-go').addEventListener('click',function(){
-      var on=L.querySelectorAll('.on'); if(on.length<4){S.textContent='选择四个指标.';return;} lock=true; var s=0;
+      var on=L.querySelectorAll('.on'); if(on.length<4){S.textContent='请选择4个指标。';return;} lock=true; var s=0;
       L.querySelectorAll('.a16-c').forEach(function(c){var k=K[+c.dataset.i],o=c.classList.contains('on'); c.classList.remove('on'); if(o&&k[2]){s++;c.classList.add('ok');} else if(o){c.classList.add('no');} else if(k[2]){c.classList.add('mis');}});
-      S.textContent='Natija: '+s+'/4 to‘g‘ri. '+(s===4?'这四个关键数据点将会成为主题.':'黄色点是未选的KPI，红色点是次要指标.请阅读注释.');
+      S.textContent='结果： '+s+'/4 正确。 '+(s===4?'🏆 正是这4个 KPI 应放在仪表板中心。':'黄色虚线为漏选的 KPI，红色为次要指标。请阅读说明。');
     });
     w.querySelector('.a16-rs').addEventListener('click',chiz); chiz();
   })();
   </script>
 
   <div class="w-quiz" data-title="任务2：指标选择情境题"><script type="application/json">
-  [{"q":"调查问题：学生对大学餐厅的满意度有多高？","o":["满意度分布 （15分）","受访者出生月份","在哪个浏览器中填写","查询链接的点击次数"],"a":0,"e":"这是一个直接回答问题的指标."},
-   {"q":"现在，你有六个几乎相同的图表.","o":["现在，我会把12留下来，这就是最准确的结果.","一个接一个地显示","让我把每一个颜色都改一下","让我把它们缩小到一个单一的幻灯片"],"a":0,"e":"重复的视觉效果会让听者感到疲."},
-   {"q":"n = 200 va jins tarkibi qayerda ko‘rsatiladi?","o":["在仪表板下方的注释/源行中","在单独的大圆形图中","Umuman ko‘rsatilmaydi","只有口头语音"],"a":0,"e":"背景信息总是出现，但不是中心的."},
-   {"q":"哪个发现最符合意想不到的标准？","o":["随着课程的增加 ，网络上3+小时的人数比例会下降","学生使用社交网络","受访者填写了调查","这份调查问卷有15个问题"],"a":0,"e":"这是一个值得讨论的新规律."}]
+  [{"q":"研究问题：“学生对大学食堂的满意度如何？”哪个是主要 KPI？","o":["满意度分布（1–5分）","受访者出生月份","填写问卷所用浏览器","问卷链接被点击次数"],"a":0,"e":"直接回答问题的指标。"},
+   {"q":"同一份数据做出了6张几乎一样的图表。你怎么办？","o":["保留结论最清晰的1–2张，其余移到附录","全部依次展示","每张用不同颜色","全部缩小放到一张幻灯片上"],"a":0,"e":"重复的图形让听众疲劳。"},
+   {"q":"n = 200 和性别构成应标在哪里？","o":["在仪表板底部的备注/来源行","单独做一个大饼图","完全不显示","只口头说明"],"a":0,"e":"背景信息应始终可见，但不放在中心。"},
+   {"q":"哪个发现最符合“出人意料”的标准？","o":["年级越高，每天上网3小时以上者的比例越低","大学生使用社交网络","受访者填写了问卷","问卷共有15个问题"],"a":0,"e":"值得讨论的新规律。"}]
   </script></div>
 </section>
 
@@ -839,7 +839,7 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-match" data-title="任务3：指标 ↔ 最合适的形式"><script type="application/json">
-  [["各月图书馆到访人次","折线图"],["阅读 / 不阅读 （2部分）","循环或圆形图"],["4 个平台上的用户","渐变的列式图"],["37%的学生阅读书籍","大号卡"],["所有 40 个问题的确切频率","Ilovadagi jadval"],["课程 × 阅读","交叉表或分组列"]]
+  [["各月图书馆到访人次","折线图"],["读书 / 不读书（2部分）","饼图或环形图"],["4个平台的用户","降序柱形图"],["“37% 的学生读书”——一个核心数字","大数字卡片"],["全部40个问题的精确频数","附录中的表格"],["年级 × 是否读书","交叉表或簇状柱形图"]]
   </script></div>
 
   <h3>仪表板构建器</h3>
@@ -869,13 +869,13 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a16-db'); if(!w) return;
-    var TUR={bar:'Ustunli diagramma',pie:'Doiraviy diagramma',line:'折线图',tab:'表格',kpi:'Katta raqam'};
+    var TUR={bar:'柱形图',pie:'饼图',line:'折线图',tab:'排班表',kpi:'大数字'};
     var D=[
-      {n:'每天使用社交网络的时间',l:['<1 soat','1–3','3–5','5+'],v:[18,86,64,32],u:'kishi',best:['bar'],ok:['tab'],e:{bar:'没错，有序的组在列中很好地匹配.',pie:'4个部分是可以的，但是 （少 → 多） 的顺序会消失.',line:'线是错误的趋势，而不是时间轴.',tab:'显而易见，但在仪表板上并非如此.',kpi:'一个数字不代表分布.'}},
-      {n:'主要平台',l:['Telegram','Instagram','YouTube','TikTok'],v:[92,58,34,16],u:'kishi',best:['bar','pie'],ok:['tab'],e:{bar:'图表是以逐渐减少的顺序排列.',pie:'好的：它可以连接到一个整体圆，有4个部分.',line:'平台不是时间，这条线是错误的.',tab:'虽然很明显，但视觉上却不太清楚.',kpi:'你只能看到Telegram，其他的都消失了.'}},
-      {n:'各年级3小时以上者占比',l:['1-kurs','2-kurs','3-kurs','4-kurs'],v:[56,50,44,38],u:'%',best:['bar'],ok:['line','tab'],e:{bar:'正确的是：对比组.',pie:'错误：这些百分比不是一个整体的部分 （总共为188%）.',line:'可以 （课程顺序），但请注意这不是时间线.',tab:'显而易见，但没有任何下降趋势.',kpi:'不能用一个数字来表示四个组.'}},
-      {n:'Kitob o‘qiydiganlar',l:['Ha','Yo‘q'],v:[74,126],u:'kishi',best:['kpi','pie'],ok:['bar'],e:{kpi:'37%是一个很强的数字.',pie:'好的：一个两部分整体.',bar:'可能是，但不必要.',line:'不是时间线.',tab:'两个数字的表是视觉上的弱点.'}},
-      {n:'Kutubxonaga tashriflar',l:['Sen','Okt','Noy','Dek'],v:[320,410,380,520],u:'tashrif',best:['line'],ok:['bar'],e:{line:'这是正确的：月度变化.',bar:'可能是，但动力图中更明显.',pie:'错误：作为整体的一部分，月份是没有意义的.',tab:'显然，但没有任何趋势.',kpi:'只有一个月亮可见.'}}
+      {n:'每天使用社交网络的时间',l:['<1 soat','1–3','3–5','5+'],v:[18,86,64,32],u:'kishi',best:['bar'],ok:['tab'],e:{bar:'正确：有序组别用柱形图便于比较。',pie:'分成4部分可以，但顺序（少 → 多）会丢失。',line:'这不是时间序列——折线会呈现虚假的“趋势”。',tab:'精确，但对仪表板来说不够直观。',kpi:'单个数字无法展示分布。'}},
+      {n:'主要平台',l:['Telegram','Instagram','YouTube','TikTok'],v:[92,58,34,16],u:'kishi',best:['bar','pie'],ok:['tab'],e:{bar:'很好：按降序排列的柱子。',pie:'不错：由4部分组成的整体——适合饼图。',line:'平台不是时间——用折线是错的。',tab:'精确，但不够直观。',kpi:'只看得到 Telegram，其余都丢失了。'}},
+      {n:'各年级3小时以上者占比',l:['一年级','二年级','三年级','四年级'],v:[56,50,44,38],u:'%',best:['bar'],ok:['line','tab'],e:{bar:'正确：用于组间比较。',pie:'错误：这些百分比不是一个整体的组成部分（总和 188%）。',line:'可以（年级是有序的），但这不是时间序列——要谨慎。',tab:'精确，但下降趋势不够醒目。',kpi:'一个数字无法表示四个组。'}},
+      {n:'读书的人',l:['Ha','否'],v:[74,126],u:'kishi',best:['kpi','pie'],ok:['bar'],e:{kpi:'很好：“37%”是一个有力的数字。',pie:'不错：由2部分组成的整体。',bar:'可以，但多余。',line:'这不是时间序列。',tab:'两个数字用表格——呈现效果差。'}},
+      {n:'图书馆到访次数',l:['Sen','Okt','Noy','Dek'],v:[320,410,380,520],u:'tashrif',best:['line'],ok:['bar'],e:{line:'正确：按月变化。',bar:'可以，但动态用折线更清楚。',pie:'错误：把月份当作整体的组成部分没有意义。',tab:'精确，但看不出趋势。',kpi:'只能看到一个月。'}}
     ];
     var G=w.querySelector('.a16-gr'), sum=w.querySelector('.a16-sum'), RANG=['var(--accent)','#94A3B8','#94A3B8','#94A3B8','#94A3B8'];
     function bar(d){var mx=Math.max.apply(null,d.v),h='';d.v.forEach(function(x,i){var bw=Math.round(x/mx*170);h+='<text x="0" y="'+(22+i*26)+'" font-size="12">'+d.l[i]+'</text><rect x="62" y="'+(10+i*26)+'" width="'+bw+'" height="16" rx="4" fill="'+(i===d.v.indexOf(mx)?'var(--accent)':'#94A3B8')+'"/><text x="'+(66+bw)+'" y="'+(22+i*26)+'" font-size="12">'+x+(d.u==='%'?'%':'')+'</text>';});return '<svg viewBox="0 0 270 '+(14+d.v.length*26)+'">'+h+'</svg>';}
@@ -884,10 +884,10 @@ code{color:var(--accent)}
     function tab(d){return '<table style="width:100%;border-collapse:collapse;font-size:.85rem">'+d.l.map(function(x,i){return '<tr><td style="border:1px solid var(--line);padding:3px 6px">'+x+'</td><td style="border:1px solid var(--line);padding:3px 6px;text-align:right">'+d.v[i]+(d.u==='%'?'%':'')+'</td></tr>';}).join('')+'</table>';}
     function kpi(d){var s=d.v.reduce(function(a,b){return a+b;},0),val=d.u==='%'?d.v[0]+'%':Math.round(d.v[0]/s*100)+'%';return '<div style="text-align:center;padding:14px 0"><div style="font:800 2.6rem var(--f-display);color:var(--accent)">'+val+'</div><div style="color:var(--text-2);font-size:.88rem">'+d.n+': '+d.l[0]+'</div></div>';}
     var F={bar:bar,pie:pie,line:line,tab:tab,kpi:kpi};
-    G.innerHTML=D.map(function(d,i){return '<div class="a16-t" data-i="'+i+'"><b>'+(i+1)+'. '+d.n+'</b><select aria-label="'+d.n+' uchun shakl"><option value="">— shaklni tanlang —</option>'+Object.keys(TUR).map(function(k){return '<option value="'+k+'">'+TUR[k]+'</option>';}).join('')+'</select><div class="a16-v" style="min-height:60px"></div><div class="a16-fb"></div></div>';}).join('');
+    G.innerHTML=D.map(function(d,i){return '<div class="a16-t" data-i="'+i+'"><b>'+(i+1)+'. '+d.n+'</b><select aria-label="'+d.n+' 的图表类型"><option value="">— 请选择类型 —</option>'+Object.keys(TUR).map(function(k){return '<option value="'+k+'">'+TUR[k]+'</option>';}).join('')+'</select><div class="a16-v" style="min-height:60px"></div><div class="a16-fb"></div></div>';}).join('');
     G.querySelectorAll('.a16-t').forEach(function(t){var d=D[+t.dataset.i],s=t.querySelector('select');s.addEventListener('change',function(){t.classList.remove('ok','mid','no');t.querySelector('.a16-fb').textContent='';t.querySelector('.a16-v').innerHTML=s.value?F[s.value](d):'';});});
     w.querySelector('.a16-go').addEventListener('click',function(){var b=0,bo=0,j=0;G.querySelectorAll('.a16-t').forEach(function(t){var d=D[+t.dataset.i],v=t.querySelector('select').value;t.classList.remove('ok','mid','no');if(!v){bo++;return;}var c=d.best.indexOf(v)>=0?'ok':d.ok.indexOf(v)>=0?'mid':'no';if(c==='ok')b+=2;else if(c==='mid')b+=1;t.classList.add(c);t.querySelector('.a16-fb').textContent=(c==='ok'?'✅ ':c==='mid'?'🟡 ':'❌ ')+d.e[v];});
-      sum.textContent=bo?'Yana '+bo+' 没有选择ta指标的形式':'Ball: '+b+' / 10. '+(b>=9?'🏆 Professional dashboard!':b>=6?'阅读黄色和红色的注释并进行修改.':'16.1-jadvalni qayta ko‘rib chiqing.');});
+      sum.textContent=bo?'还有 '+bo+' 个指标尚未选择图表类型。':'得分： '+b+' / 10. '+(b>=9?'🏆 Professional dashboard!':b>=6?'不错。请阅读黄色和红色说明并改正。':'请重新查看表16.1。');});
   })();
   </script>
 
@@ -924,13 +924,13 @@ code{color:var(--accent)}
     function chiz(){
       var a=d.slice(); if(K.sort) a.sort(function(x,y){return y[1]-x[1];});
       var y0=K.ax?0:10, mx=100, H=170, top=50, rb=['#EF4444','#F59E0B','#10B981','#8B5CF6'];
-      var h='<svg viewBox="0 0 360 290"><text x="14" y="26" font-size="'+(K.ttl?14:13)+'" font-weight="700">'+(K.ttl?'电报是学生的主要平台 （46%）':'Diagramma 1')+'</text>';
+      var h='<svg viewBox="0 0 360 290"><text x="14" y="26" font-size="'+(K.ttl?14:13)+'" font-weight="700">'+(K.ttl?'Telegram 是大学生的主要平台（46%）':'图表1')+'</text>';
       for(var t=y0;t<=mx;t+=(K.ax?25:30)){var yy=top+H-(t-y0)/(mx-y0)*H;h+='<line x1="40" x2="345" y1="'+yy.toFixed(0)+'" y2="'+yy.toFixed(0)+'" stroke="#CBD5E1" stroke-width="0.6"/><text x="34" y="'+(yy+4).toFixed(0)+'" font-size="10" text-anchor="end">'+t+'</text>';}
       a.forEach(function(r,i){var bh=Math.max(0,(r[1]-y0)/(mx-y0)*H),x=55+i*72,c=K.col?(r[0]==='Telegram'?'var(--accent)':'#94A3B8'):rb[i];h+='<rect x="'+x+'" y="'+(top+H-bh).toFixed(0)+'" width="50" height="'+bh.toFixed(0)+'" rx="4" fill="'+c+'"/><text x="'+(x+25)+'" y="'+(top+H+16)+'" font-size="11" text-anchor="middle">'+r[0]+'</text>';if(K.lbl)h+='<text x="'+(x+25)+'" y="'+(top+H-bh-5).toFixed(0)+'" font-size="11" font-weight="700" text-anchor="middle">'+r[1]+'</text>';});
-      if(K.src) h+='<text x="14" y="280" font-size="10" fill="#64748B">Manba: onlayn so‘rovnoma, n = 200, 2026 (tasavvuriy). Kishi soni.</text>';
+      if(K.src) h+='<text x="14" y="280" font-size="10" fill="#64748B">来源：在线调查，n = 200，2026年（虚构）。单位：人。</text>';
       ch.innerHTML=h+'</svg>';
       var n=Object.keys(K).filter(function(k){return K[k];}).length;
-      st.textContent=n===6?'，图表变得更好了！现在它是诚实的 （从0开始），可以快速阅读并总结.':'Tuzatildi: '+n+' / 6'+(K.ax?'':' · 注意：矢印从 10 开始时，TikTok 的柱子看起来比实际小得多.');
+      st.textContent=n===6?'🏆 图表治好了！现在它诚实（坐标轴从0起）、易读，还说出了结论。':'已更正： '+n+' / 6'+(K.ax?'':' · 注意：坐标轴从10开始时，TikTok 的柱子看起来比实际小得多。');
     }
     w.querySelectorAll('input').forEach(function(i){i.addEventListener('change',function(){K[i.dataset.k]=i.checked;i.parentNode.classList.toggle('on',i.checked);chiz();});});
     chiz();
@@ -960,7 +960,7 @@ n = int(input())
 javoblar = [input() for i in range(n)]
 # shu yerdan davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"<1;1-3;3-5;5+\n6\n1-3\n3-5\n1-3\n5+\n1-3\n3-5","out":"<1: 0 (0.0%)\n1-3: 3 (50.0%)\n3-5: 2 (33.3%)\n5+: 1 (16.7%)\nJami: 6","nom":"bo‘sh kategoriya bilan"},{"in":"Ha;Yo‘q\n4\nYo‘q\nHa\nYo‘q\nYo‘q","out":"Ha: 1 (25.0%)\nYo‘q: 3 (75.0%)\nJami: 4","nom":"Ha/Yo‘q"},{"in":"1;2;3;4;5\n3\n5\n5\n4","out":"1: 0 (0.0%)\n2: 0 (0.0%)\n3: 0 (0.0%)\n4: 1 (33.3%)\n5: 2 (66.7%)\nJami: 3","nom":"Likert shkala"}]</script>
+  <script type="application/json" class="testlar">[{"in":"<1;1-3;3-5;5+\n6\n1-3\n3-5\n1-3\n5+\n1-3\n3-5","out":"<1: 0 (0.0%)\n1-3: 3 (50.0%)\n3-5: 2 (33.3%)\n5+: 1 (16.7%)\nJami: 6","nom":"含空类别"},{"in":"Ha;Yo‘q\n4\nYo‘q\nHa\nYo‘q\nYo‘q","out":"Ha: 1 (25.0%)\nYo‘q: 3 (75.0%)\nJami: 4","nom":"是/否"},{"in":"1;2;3;4;5\n3\n5\n5\n4","out":"1: 0 (0.0%)\n2: 0 (0.0%)\n3: 0 (0.0%)\n4: 1 (33.3%)\n5: 2 (66.7%)\nJami: 3","nom":"李克特量表"}]</script>
   <script type="text/plain" class="yechim">
 tartib = input().split(';')
 n = int(input())
@@ -972,9 +972,9 @@ print(f"Jami: {n}")
   </script></div>
 
   <div class="w-trials" data-title="预测一下：观众会看到什么？"><script type="application/json">
-  [{"t":"Kesilgan o‘q","task":"<p>在\"图表修改器\"，只删除第一个子：比较 TikTok （16） 和 Telegram （92） 列，因为 Y 轴是 10 和 0 .</p>","predict":{"q":"当箭头从 10 开始时，Telegram 的柱子看起来比 TikTok 高多少倍？","o":["大约是5.7倍 （实际比例）","Taxminan 14 baravar","Bir xil","2 baravar"],"a":1},"result":"(92−10)/(16−10) ≈ 13,7 baravar — haqiqiy nisbat esa 92/16 ≈ 5,75.","why":"Ustun uzunligi «qiymat − o‘q boshi»ga proporsional bo‘lib qoladi; farq bo‘rttiriladi.","more":"在柱状图中，轴始终为0.在线形图中，有时不希望从0开始 （以显示变化），但请明确这一点."},
-   {"t":"Rang ma’nosi","task":"<p>在仪表板上，图1显示Telegram是蓝色的，图2显示TikTok.</p>","predict":{"q":"观众们会怎么做？","o":["什么都察觉不到","错误地认为这两个图表中的蓝色是相同的","忽略颜色","阅读标题，一切都好"],"a":1},"result":"混：颜色变成了\"含义\".","why":"在单一的仪表板上，一个类别一个颜色违反了规则.","more":"预先设定一个调色板：Telegram的总是蓝色，其他的则是灰色."},
-   {"t":"Foizlar yig‘indisi","task":"<p>您使用哪些平台？ （可以选择几种） 调查结果： Telegram 95%，Instagram 80%，YouTube 70%.</p>","predict":{"q":"哪个形状是不对的？","o":["Doiraviy diagramma","Gorizontal ustunlar","表格","每个单独的进度线"],"a":0},"result":"循环图是错误的：累计245% .","why":"在多项选择题中，百分比不是整数的一部分.","more":"这类问题有列图和\"多个可选答案\"的注释."}]
+  [{"t":"截断的坐标轴","task":"<p>在“图表医生”中只需取消再勾选第一个复选框：比较 Y 轴从10和从0开始时 TikTok（16）与 Telegram（92）的柱子。</p>","predict":{"q":"坐标轴从10开始时，Telegram 的柱子看起来是 TikTok 的几倍高？","o":["约5.7倍（真实比值）","约14倍","两者相同","2 倍"],"a":1},"result":"(92−10)/(16−10) ≈ 13.7 倍——而真实比值是 92/16 ≈ 5.75。","why":"柱长与“数值 − 坐标轴起点”成比例；差异被夸大。","more":"柱形图的坐标轴总是从0开始。折线图有时可以不从0开始（为了显示变化），但要清楚标明。"},
+   {"t":"颜色的含义","task":"<p>仪表板上，图1中蓝色是 Telegram，图2中蓝色却是 TikTok。</p>","predict":{"q":"观众会怎样？","o":["什么都察觉不到","以为两张图里的蓝色指同一事物而弄错","不注意颜色","看了图例就一切正常"],"a":1},"result":"会弄错：颜色已经变成了“含义”。","why":"违反了同一仪表板上“一个类别一种颜色”的规则。","more":"事先确定配色：Telegram 永远用蓝色，其他用灰色。"},
+   {"t":"百分比之和","task":"<p>“你使用哪些平台？（可多选）”的结果：Telegram 95%、Instagram 80%、YouTube 70%。</p>","predict":{"q":"哪种图形是错误的？","o":["饼图","条形图","排班表","每个平台单独一条进度条"],"a":0},"result":"饼图是错的：总和为 245%。","why":"在多选题中，百分比不是整体的组成部分。","more":"这类问题应用柱形图，并注明“可多选”。"}]
   </script></div>
 </section>
 
@@ -990,7 +990,7 @@ print(f"Jami: {n}")
   <div class="callout tip"><span class="ct">“那又怎样？”（So what?）测试</span><p>每看一张图，都问自己：“那又怎样？”如果答不上来，这张图在演示中就是多余的。“Telegram——46%” → <b>那又怎样？</b> → “可见，向学生传达信息最有效的渠道是 Telegram；院系通知应当发在那里。”</p></div>
 
   <div class="w-order" data-title="任务7：1分钟演讲的结构" data-desc="将演示讲稿的各部分按正确顺序排列。"><script type="application/json">
-  ["我们问了200名学生关于社交网络和休时间的问题.","其中一个主要发现是，48%的学生每天在网上花费超过3小时.","一年级学生的比例最高为56%，而四年级学生则高达38%.","只有37%的人在暇时间阅读书籍.","我们提供：一年级的阅读和数字排毒活动.","限制：一个大学和在线调查总结结果时要小心."]
+  ["我们就社交网络和空闲时间调查了200名大学生。","主要发现：48% 的学生每天上网超过3小时。","这一比例一年级最高，为 56%，四年级为 38%。","与此同时，空闲时间读书的只有 37%。","我们的建议：为一年级学生开展阅读和“数字排毒”活动。","局限：仅一所大学且为在线调查——推广结果需谨慎。"]
   </script></div>
 
   <h3>标题工坊</h3>
@@ -1015,12 +1015,12 @@ print(f"Jami: {n}")
   (function(){
     var w=document.getElementById('a16-pc'); if(!w) return;
     var R=[
-      {q:'图表：各个平台的排名 （Telegram 46%，Instagram 29%，YouTube 17%，TikTok 8%）',o:['Telegram 是学生的主要平台：几乎每两个人中就有一个','Platformalar diagrammasi','社交媒体非常重要！！！','2-savol natijalari'],a:0,e:'Xulosali sarlavha raqam bilan aniq fikr aytadi; «diagrammasi» — tavsif, undovli sarlavha — hissiyot, «2-savol» — texnik nom.'},
-      {q:'图： 3+ 小时的课程比例 （56% → 50% → 44% → 38%）.',o:['根据课程的分布','随着课程的增加 ，在网络上花费时间的人数减少： 1 年 56% ， 4 年 38%','高级课程不使用网络','收集了4个课程数据'],a:1,e:'没有使用 过分概括 （38%仍然很高！）. 正确的标题说明了趋势和边际数字.'},
-      {q:'图表：阅读37% / 不阅读63%',o:['Kitob o‘qish','学生没有阅读书籍','只有37%的学生在暇时间阅读书籍','循环图： 是否'],a:2,e:'«Kitob o‘qimaydi» — 37% ni inkor qiluvchi umumlashtirish; to‘g‘ri sarlavha aniq ulushni beradi.'}
+      {q:'图表：按平台的柱形图（Telegram 46%、Instagram 29%、YouTube 17%、TikTok 8%）。',o:['Telegram 是大学生的主要平台：近一半人首选','平台图表','社交网络非常重要！！！','第2题结果'],a:0,e:'结论式标题用数字表达明确观点；“某某图表”只是描述，带感叹号的标题是情绪，“第2题”是技术性名称。'},
+      {q:'图表：各年级上网3小时以上的比例（56% → 50% → 44% → 38%）。',o:['按年级分布','年级越高，长时间上网者越少：一年级 56%，四年级 38%','高年级学生不使用社交网络','数据按4个年级收集'],a:1,e:'“不使用”是过度概括（38% 仍然很多！）。正确的标题应说明趋势和首尾数字。'},
+      {q:'图表：读书 37% / 不读书 63%。',o:['读书','大学生不读书','空闲时间读书的大学生仅占 37%','饼图：是和否'],a:2,e:'“不读书”是否定了那 37% 的概括；正确的标题应给出确切比例。'}
     ];
     var i=0,b=0,done=false,Q=w.querySelector('.a16-q'),O=w.querySelector('.a16-o'),F=w.querySelector('.a16-f'),P=w.querySelector('.a16-p'),NX=w.querySelector('.a16-nx');
-    function chiz(){done=false;F.textContent='';if(i>=R.length){Q.textContent='Yakun: '+b+' / '+R.length+'. '+(b===R.length?'，你就是标题大师！':'记住这个规则：想法加数字，不要太概括.');O.innerHTML='';P.textContent='';NX.style.display='none';return;}
+    function chiz(){done=false;F.textContent='';if(i>=R.length){Q.textContent='总计： '+b+' / '+R.length+'. '+(b===R.length?'🏆 你是标题大师！':'记住规则：观点 + 数字，不过度概括。');O.innerHTML='';P.textContent='';NX.style.display='none';return;}
       P.textContent=(i+1)+'/'+R.length;Q.textContent=R[i].q;O.innerHTML=R[i].o.map(function(x,j){return '<button type="button" data-j="'+j+'">'+x+'</button>';}).join('');
       O.querySelectorAll('button').forEach(function(bt){bt.addEventListener('click',function(){if(done) return;done=true;var j=+bt.dataset.j,ok=j===R[i].a;if(ok)b++;bt.classList.add(ok?'ok':'no');O.querySelector('[data-j="'+R[i].a+'"]').classList.add('ok');F.textContent=(ok?'✅ ':'❌ ')+R[i].e;});});}
     NX.addEventListener('click',function(){if(!done&&i<R.length){F.textContent='请先选择答案。';return;}i++;chiz();});
@@ -1054,7 +1054,7 @@ print(f"Jami: {n}")
 n = int(input())
 # maslahat: lug‘at {kurs: [ha_soni, jami]}
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\n1;ha\n1;yo‘q\n2;ha\n2;ha\n1;yo‘q\n2;yo‘q","out":"1-kurs: 1/3 (33.3%)\n2-kurs: 2/3 (66.7%)\nEng yuqori: 2-kurs\nFarq: 33.3 p.p.","nom":"2 kurs"},{"in":"5\n3;ha\n1;ha\n4;yo‘q\n3;yo‘q\n1;ha","out":"1-kurs: 2/2 (100.0%)\n3-kurs: 1/2 (50.0%)\n4-kurs: 0/1 (0.0%)\nEng yuqori: 1-kurs\nFarq: 100.0 p.p.","nom":"tartibsiz kiritish"},{"in":"4\n2;ha\n1;ha\n2;yo‘q\n1;yo‘q","out":"1-kurs: 1/2 (50.0%)\n2-kurs: 1/2 (50.0%)\nEng yuqori: 1-kurs\nFarq: 0.0 p.p.","nom":"teng ulush"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\n1;ha\n1;yo‘q\n2;ha\n2;ha\n1;yo‘q\n2;yo‘q","out":"1-kurs: 1/3 (33.3%)\n2-kurs: 2/3 (66.7%)\nEng yuqori: 2-kurs\nFarq: 33.3 p.p.","nom":"2 个年级"},{"in":"5\n3;ha\n1;ha\n4;yo‘q\n3;yo‘q\n1;ha","out":"1-kurs: 2/2 (100.0%)\n3-kurs: 1/2 (50.0%)\n4-kurs: 0/1 (0.0%)\nEng yuqori: 1-kurs\nFarq: 100.0 p.p.","nom":"乱序输入"},{"in":"4\n2;ha\n1;ha\n2;yo‘q\n1;yo‘q","out":"1-kurs: 1/2 (50.0%)\n2-kurs: 1/2 (50.0%)\nEng yuqori: 1-kurs\nFarq: 0.0 p.p.","nom":"占比相等"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 d = {}
@@ -1081,11 +1081,11 @@ print(f"Farq: {max(ulush.values()) - min(ulush.values()):.1f} p.p.")
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"那么，在一页的仪表板上最上面是什么呢？","o":["Xulosali sarlavha","Manba","所有频率表","标识和背景颜色"],"a":0,"e":"编辑：标题 → 大数字 → 图表 → 来源."},
-   {"q":"你使用的是哪些网络？ （几个） 这个问题是正确的吗？","o":["Ustunli diagramma","Doiraviy diagramma","折线图","Katta raqam"],"a":0,"e":"总和超过100% 不适合这个圈子"},
-   {"q":"哪个标题是最简单的？","o":["3+小时网络使用率最高  56%","课程图表","Natijalar","3-rasm"],"a":0,"e":"Fikr + raqam."},
-   {"q":"为什么要从0开始？","o":["要使列长与值成正比","让它看起来更漂亮","因为Excel要求这样做","让颜色更好地显示"],"a":0,"e":"不然，差异就会变得很大."},
-   {"q":"五个KPI中的一个是\"填表时间\".","o":["Metodika/ilovaga","Dashboard markaziga","放大到第一个幻灯片","删除任何地方"],"a":0,"e":"方法指标不是结果，但会被存储在报告中."}]
+  [{"q":"单页仪表板的最上方放什么？","o":["结论式标题","来源","所有频数表","标志和彩色背景"],"a":0,"e":"结构：标题 → 大数字 → 图表 → 来源。"},
+   {"q":"“你使用哪些社交网络？（可多选）”适合用什么图形？","o":["柱形图","饼图","折线图","大数字"],"a":0,"e":"总和超过 100%——不适合用饼图。"},
+   {"q":"哪个是结论式标题？","o":["一年级上网3小时以上者最多——56%","按年级的图表","结果","图3"],"a":0,"e":"观点 + 数字。"},
+   {"q":"柱形图的 Y 轴为什么要从0开始？","o":["为了让柱长与数值成比例","为了好看","因为 Excel 要求这样","为了让颜色好看"],"a":0,"e":"否则差异会被夸大。"},
+   {"q":"5个 KPI 中有一个是“填写问卷所用时间”。你把它放在哪里？","o":["Metodika/ilovaga","放到仪表板中央","放大放在第一张幻灯片上","哪里也不放——删掉"],"a":0,"e":"这是方法性指标，不是研究结果，但报告中应保留。"}]
   </script></div>
 </section>
 
@@ -1108,7 +1108,7 @@ print(f"Farq: {max(ulush.values()) - min(ulush.values()):.1f} p.p.")
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习题目：<b>“数字数据处理、大数据与计算社会学”</b>（12课时）。针对你题目的数据（自己收集或来自开放来源，例如 data.gov.uz 开放数据门户、stat.uz），挑选3–5个 KPI，在 Looker Studio、Excel 或 Canva 中制作一页仪表板，并准备3张幻灯片的演示。在简短说明中写出：在大数据时代，这类仪表板可以如何扩展（自动更新、海量社交网络数据）。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["学生在社交媒体上的时间和掌握 （小组中的微调查，n ≥ 25）.","社区的年轻人暇时间：体育，书籍，网络.","美国大学餐厅的满意度：价格，质量和服务.","城市公共交通：等待时间和满意度.","学生的兼职工作：比例，动机和时间.","Viloyat aholisi soni dinamikasi (stat.uz ochiq ma’lumotlari asosida).","青年失业率 （根据公开数据，请明确来源）.","学生的在线购物习惯 （Uzum，Telegram商店）.","阅读量：每个月阅读的书籍数和类型.","学生的睡眠时间和课程安排 （n ≥ 25）.","通过5个方面获得了创新环境的满足.","Raqamli davlat xizmatlaridan foydalanish (my.gov.uz) — yosh guruhlari bo‘yicha."]
+  ["大学生的社交网络时间与学业成绩（在本班做小调查，n ≥ 25）。","社区青年的空闲时间：运动、读书、社交网络。","对大学食堂的满意度：价格、质量、服务。","城市公共交通：候车时间与满意度。","大学生兼职：比例、原因、工时。","州人口数量变化趋势（基于 stat.uz 开放数据）。","青年失业指标（基于开放数据，要明确注明来源）。","大学生网购习惯（Uzum、Telegram 店铺）。","阅读情况：每月读书本数和类型。","大学生睡眠与课程表（n ≥ 25）。","对宿舍条件的满意度：分5个方面。","按年龄组看数字政务服务（my.gov.uz）的使用情况。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1306,7 +1306,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1320,7 +1320,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1329,7 +1329,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1341,7 +1341,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1452,7 +1452,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

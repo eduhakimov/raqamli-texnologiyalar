@@ -659,16 +659,16 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Personal data","d":"Information, recorded in any form, that relates to a specific individual or makes it possible to identify them."},
-   {"t":"Subyekt","d":"An individual whose personal data is being processed. In research — the respondent."},
-   {"t":"Identifikator","d":"Shaxsni to‘g‘ridan-to‘g‘ri aniqlovchi belgi: F.I.Sh., pasport raqami, JSHSHIR, telefon, yuz surati."},
-   {"t":"Kvazi-identifikator","d":"A characteristic that does not identify a person on its own but can do so together with others: age, gender, neighborhood, workplace."},
-   {"t":"Special-category data","d":"Data that can cause serious harm if disclosed, such as racial or ethnic origin, political and religious views, health, intimate life."},
-   {"t":"Anonimlashtirish","d":"Removing the possibility of identifying a person from the data in an irreversible way."},
-   {"t":"Psevdonimlashtirish","d":"Replacing an identifier with a code (Aziz Karimov → R01). The “key” that links the code to the person is stored separately in a protected place."},
-   {"t":"k-anonimlik","d":"Every record in a table being indistinguishable, by quasi-identifiers, from at least k−1 other records. The larger k is, the harder it is to identify a person."},
-   {"t":"Data breach","d":"Protected data falling into the hands of unauthorized persons, being disclosed or being lost."},
-   {"t":"Two-factor authentication (2FA)","d":"Requiring a second proof (an SMS code, an app code, a key) in addition to the password when signing in to an account."}
+   {"t":"Personal data","d":"Information recorded in any form that relates to a specific individual or makes it possible to identify them."},
+   {"t":"Data subject","d":"The individual whose personal data are being processed. In research, the respondent."},
+   {"t":"Identifier","d":"A feature that identifies a person directly: full name, passport number, personal ID number (PINFL), phone number, face photo."},
+   {"t":"Quasi-identifier","d":"A feature that does not identify a person on its own but can do so together with others: age, gender, mahalla, workplace."},
+   {"t":"Special category data","d":"Data that can cause serious harm if disclosed, such as racial or ethnic origin, political and religious views, health and intimate life."},
+   {"t":"Anonymization","d":"Irreversibly removing the possibility of identifying a person from the data."},
+   {"t":"Pseudonymization","d":"Replacing an identifier with a code (Aziz Karimov → R01). The “key” linking the code to the person is kept separately in a protected place."},
+   {"t":"k-anonymity","d":"Every record in a table is indistinguishable by its quasi-identifiers from at least k−1 other records. The larger k is, the harder it is to identify a person."},
+   {"t":"Data breach","d":"Protected information falling into unauthorised hands, being disclosed or being lost."},
+   {"t":"Two-factor authentication (2FA)","d":"Requiring a second proof besides the password to sign in to an account (an SMS code, an app code, a key)."}
   ]
   </script></div>
 </section>
@@ -724,8 +724,8 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m15-sort'); if(!w) return;
-    var K=['To‘g‘ridan-to‘g‘ri','Kvazi-identifikator','Maxsus toifa','Shaxsiy emas'];
-    var D=[['Respondentning F.I.Sh.',0,'A full name directly identifies a person.'],['Age (in full years)',1,'It does not identify on its own, but together with neighborhood and gender it can.'],['Do you have a chronic illness?',2,'Health information — a special category.'],['Telefon raqami',0,'A person can be found directly through a phone number.'],['Yashash mahallasi',1,'A quasi-identifier: it can be very risky in a small neighborhood.'],['Diniy e’tiqodi',2,'Religious views — a special category.'],['Total number of students in Andijan region (statistics)',3,'An aggregated statistical figure does not relate to a specific person.'],['Voice recording of an interview',0,'A voice is an identifying (biometric) characteristic of a person.'],['Faculty and year of study',1,'In a small group, together with other characteristics, it identifies.'],['Attitude toward a political party',2,'Political views — a special category.'],['JSHSHIR (personal identification number)',0,'Each citizen’s unique number — one of the most dangerous identifiers.'],['The text of the questionnaire questions',3,'This is the researcher’s document, not information about a respondent.']];
+    var K=['Direct','Kvazi-identifikator','Special category','Not personal'];
+    var D=[['Respondent’s full name',0,'A first and last name identify a person directly.'],['Age (full years)',1,'It does not identify on its own, but can together with mahalla and gender.'],['Do you have a chronic illness?',2,'Health information is a special category.'],['Phone number',0,'A person is found directly by their phone number.'],['Neighbourhood of residence',1,'A quasi-identifier: in a small mahalla it can be very dangerous.'],['Religious beliefs',2,'Religious views are a special category.'],['Total number of students in Andijan region (statistics)',3,'An aggregated statistical figure does not relate to a particular person.'],['An audio recording of an interview',0,'A voice is an identifying (biometric) feature.'],['Faculty and year of study',1,'In a small group it identifies a person together with other features.'],['Attitude to a political party',2,'Political views are a special category.'],['PINFL (personal identification number)',0,'Each citizen’s unique number: one of the most dangerous identifiers.'],['The wording of the questionnaire items',3,'This is the researcher’s document, not information about a respondent.']];
     var list=w.querySelector('.m15s-list'), ok=0, done=0;
     D.forEach(function(d){
       var it=document.createElement('div'); it.className='m15s-item';
@@ -734,8 +734,8 @@ code{color:var(--accent)}
       K.forEach(function(k,i){ var b=document.createElement('button'); b.type='button'; b.textContent=k; b.addEventListener('click',function(){
         if(it.classList.contains('done')) return; it.classList.add('done'); done++;
         if(i===d[1]){ b.className='ok'; ok++; } else { b.className='no'; bx.children[d[1]].className='ok'; }
-        it.querySelector('.m15s-e').textContent=(i===d[1]?'✅ ':'❌ To‘g‘risi: «'+K[d[1]]+'». ')+d[2];
-        w.querySelector('.m15s-sc').textContent='Natija: '+ok+' / '+done+(done===D.length?(ok>=10?' — excellent! You have a good “nose” for data 🕵️':' — yana bir bor 15.1-jadvalni ko‘rib chiqing.'):'');
+        it.querySelector('.m15s-e').textContent=(i===d[1]?'✅ ':'❌ Correct answer: “'+K[d[1]]+'». ')+d[2];
+        w.querySelector('.m15s-sc').textContent='Result: '+ok+' / '+done+(done===D.length?(ok>=10?' — excellent! You have a good “nose” for data 🕵️':' — take another look at table 15.1.'):'');
       }); bx.appendChild(b); });
       list.appendChild(it);
     });
@@ -791,14 +791,14 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m15-anonim'); if(!w) return;
-    var R=[['Aziz Karimov','+998 90 000 00 01',18,'Erkak','Gulzor','Tarix','Ha'],['Bekzod Tursunov','+998 90 000 00 02',19,'Erkak','Navro‘z','Ijtimoiy fanlar','Yo‘q'],['Sardor Aliyev','+998 90 000 00 03',17,'Erkak','Gulzor','Filologiya','Yo‘q'],['Malika Qodirova','+998 90 000 00 04',18,'Ayol','Yangiobod','Ijtimoiy fanlar','Ha'],['Dilnoza Ergasheva','+998 90 000 00 05',19,'Ayol','Do‘stlik','Tarix','Yo‘q'],['Gulnora Hasanova','+998 90 000 00 06',19,'Ayol','Yangiobod','Filologiya','Ha'],['Javohir Rahimov','+998 90 000 00 07',21,'Erkak','Tinchlik','Ijtimoiy fanlar','Ha'],['Otabek Nazarov','+998 90 000 00 08',20,'Erkak','Bahor','Tarix','Yo‘q'],['Jasur Yo‘ldoshev','+998 90 000 00 09',22,'Erkak','Tinchlik','Filologiya','Yo‘q'],['Nilufar Saidova','+998 90 000 00 10',20,'Ayol','Navro‘z','Tarix','Ha'],['Shahnoza Umarova','+998 90 000 00 11',21,'Ayol','Gulzor','Ijtimoiy fanlar','Yo‘q'],['Zarina Mirzayeva','+998 90 000 00 12',22,'Ayol','Navro‘z','Filologiya','Ha']];
+    var R=[['Aziz Karimov','+998 90 000 00 01',18,'Erkak','Gulzor','History','Ha'],['Bekzod Tursunov','+998 90 000 00 02',19,'Erkak','Navro‘z','Social sciences','No'],['Sardor Aliyev','+998 90 000 00 03',17,'Erkak','Gulzor','Filologiya','No'],['Malika Qodirova','+998 90 000 00 04',18,'Female','Yangiobod','Social sciences','Ha'],['Dilnoza Ergasheva','+998 90 000 00 05',19,'Female','Do‘stlik','History','No'],['Gulnora Hasanova','+998 90 000 00 06',19,'Female','Yangiobod','Filologiya','Ha'],['Javohir Rahimov','+998 90 000 00 07',21,'Erkak','Tinchlik','Social sciences','Ha'],['Otabek Nazarov','+998 90 000 00 08',20,'Erkak','Bahor','History','No'],['Jasur Yo‘ldoshev','+998 90 000 00 09',22,'Erkak','Tinchlik','Filologiya','No'],['Nilufar Saidova','+998 90 000 00 10',20,'Female','Navro‘z','History','Ha'],['Shahnoza Umarova','+998 90 000 00 11',21,'Female','Gulzor','Social sciences','No'],['Zarina Mirzayeva','+998 90 000 00 12',22,'Female','Navro‘z','Filologiya','Ha']];
     var TUMAN={'Gulzor':'Andijon sh.','Navro‘z':'Andijon sh.','Yangiobod':'Asaka t.','Do‘stlik':'Asaka t.','Tinchlik':'Shahrixon t.','Bahor':'Shahrixon t.'};
-    var C=[{n:'Ism',o:[['keep','Qoldirish'],['ps','Psevdonim (R01…)'],['del','O‘chirish']]},
-           {n:'Telefon',o:[['keep','Qoldirish'],['del','O‘chirish']]},
-           {n:'Yosh',o:[['keep','Qoldirish'],['gen','Guruhlash (17–19, 20–22)'],['del','O‘chirish']]},
-           {n:'Jins',o:[['keep','Qoldirish'],['del','O‘chirish']]},
-           {n:'Mahalla',o:[['keep','Qoldirish'],['gen','Tumangacha umumlashtirish'],['del','O‘chirish']]},
-           {n:'Fakultet',o:[['keep','Qoldirish'],['del','O‘chirish']]}];
+    var C=[{n:'Ism',o:[['keep','Keep'],['ps','Pseudonym (R01…)'],['del','Delete']]},
+           {n:'Phone',o:[['keep','Keep'],['del','Delete']]},
+           {n:'Age',o:[['keep','Keep'],['gen','Grouping (17–19, 20–22)'],['del','Delete']]},
+           {n:'Gender',o:[['keep','Keep'],['del','Delete']]},
+           {n:'Mahalla',o:[['keep','Keep'],['gen','Generalise to district level'],['del','Delete']]},
+           {n:'Faculty',o:[['keep','Keep'],['del','Delete']]}];
     var ctl=w.querySelector('.m15a-ctl');
     C.forEach(function(c,i){ var d=document.createElement('div'); var s='<label>'+c.n+'</label><select data-i="'+i+'">'; c.o.forEach(function(o){ s+='<option value="'+o[0]+'">'+o[1]+'</option>'; }); d.innerHTML=s+'</select>'; ctl.appendChild(d); });
     function val(i){ return ctl.querySelector('[data-i="'+i+'"]').value; }
@@ -811,7 +811,7 @@ code{color:var(--accent)}
       return v;
     }
     function upd(){
-      w.querySelector('thead').innerHTML='<tr>'+C.map(function(c){return '<th>'+c.n+'</th>';}).join('')+'<th>Moddiy qiyinchilik</th></tr>';
+      w.querySelector('thead').innerHTML='<tr>'+C.map(function(c){return '<th>'+c.n+'</th>';}).join('')+'<th>Financial difficulty</th></tr>';
       var rows=R.map(function(r,ri){ return C.map(function(c,i){ return cell(r,i,ri); }); });
       var qi=[2,3,4,5], keys=rows.map(function(x){ return qi.map(function(i){return x[i]===null?'*':x[i];}).join('|'); }), cnt={};
       keys.forEach(function(k){ cnt[k]=(cnt[k]||0)+1; });
@@ -826,15 +826,15 @@ code{color:var(--accent)}
       eK.textContent=k; eK.style.color=k>=3?'var(--ok)':'var(--bad)';
       eU.textContent=u; eU.style.color=u>=4?'var(--ok)':(u>=2?'var(--warn)':'var(--bad)');
       var v=w.querySelector('.m15a-v');
-      if(direct){ v.style.background='rgba(220,38,38,.10)'; v.innerHTML='🔴 <b>High risk.</b> Remaining in the table: '+(val(0)==='keep'?'ism':'')+(direct===2?' va ':'')+(val(1)==='keep'?'telefon':'')+' — every respondent is clearly visible.'; }
+      if(direct){ v.style.background='rgba(220,38,38,.10)'; v.innerHTML='🔴 <b>High risk.</b> Still in the table: '+(val(0)==='keep'?'ism':'')+(direct===2?' va ':'')+(val(1)==='keep'?'telefon':'')+' . It is plain to see who gave each answer.'; }
       else if(k<3){
         var ix=keys.findIndex(function(x){return cnt[x]===1;}); if(ix<0) ix=keys.findIndex(function(x){return cnt[x]<3;});
-        var r=R[ix], tav=[]; if(rows[ix][2]!==null) tav.push(rows[ix][2]+' yosh'); if(rows[ix][3]!==null) tav.push(rows[ix][3].toLowerCase()); if(rows[ix][4]!==null) tav.push(val(4)==='gen'?rows[ix][4]:rows[ix][4]+' mahallasidan'); if(rows[ix][5]!==null) tav.push(rows[ix][5]+' fakulteti');
+        var r=R[ix], tav=[]; if(rows[ix][2]!==null) tav.push(rows[ix][2]+' yosh'); if(rows[ix][3]!==null) tav.push(rows[ix][3].toLowerCase()); if(rows[ix][4]!==null) tav.push(val(4)==='gen'?rows[ix][4]:rows[ix][4]+' mahalla'); if(rows[ix][5]!==null) tav.push(rows[ix][5]+' faculty');
         v.style.background='rgba(251,191,36,.15)';
-        v.innerHTML='🕵️ <b>Re-identification attack:</b> a groupmate sees the “'+tav.join(', ')+'” row in the table. The number of people matching such a description: <b>'+cnt[keys[ix]]+'</b>. U bu '+r[0]+' , and they know the answer (“'+r[6]+'”). The red rows are at risk. Generalize the quasi-identifiers!';
+        v.innerHTML='🕵️ <b>Re-identification attack:</b> a groupmate sees the row “'+tav.join(', ')+'” in the table. Number of people matching this description: <b>'+cnt[keys[ix]]+'</b>. U bu '+r[0]+' , so they can guess who it is and learn that answer (“'+r[6]+'”). Red rows are at risk. Generalise the quasi-identifiers!';
       }
-      else if(u<4){ v.style.background='rgba(37,99,235,.10)'; v.innerHTML='🛡 Xavfsiz (k = '+k+'), but the table has become almost useless for analysis: you deleted the important columns. Instead of deleting some of them, try <b>generalizing</b>.'; }
-      else { v.style.background='rgba(5,150,105,.12)'; v.innerHTML='✅ <b>Great!</b> There are no direct identifiers, every row is “hidden” among at least '+k+' similar rows, and the table is still fit for analysis (utility '+u+'/8). Endi «17–19 yoshli ayollar orasida moddiy qiyinchilik ulushi» kabi xulosalarni xavfsiz chiqarish mumkin.'; }
+      else if(u<4){ v.style.background='rgba(37,99,235,.10)'; v.innerHTML='🛡 Safe (k = '+k+'), but the table has become almost useless for analysis: you deleted important columns. Try <b>generalising</b> some of them instead of deleting.'; }
+      else { v.style.background='rgba(5,150,105,.12)'; v.innerHTML='✅ <b>Great!</b> There are no direct identifiers, each row is “hidden” among at least '+k+' similar rows, and the table is still fit for analysis (usefulness '+u+'/8). Now you can safely draw conclusions such as “the share of financial difficulty among women aged 17–19”.'; }
     }
     ctl.addEventListener('change',upd); upd();
   })();
@@ -842,7 +842,7 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">The lesson from the lab</span><p>Deleting the name is the <b>beginning</b> of anonymisation, not the end. There is always a balance between safety and usefulness: delete everything and there is no risk, but no research either. The art lies in <b>generalisation</b>. Even if a pseudonym (R01) is chosen, the key file must be separate and protected.</p></div>
 
   <div class="w-order" data-title="Restore the safe workflow" data-desc="Put the stages of working with respondent data in the right order."><script type="application/json">
-  ["Minimize the list of data needed for the research aim","Obtain the respondent’s informed consent","Collect the answers and separate the identifiers into a separate key file","Prepare a pseudonymized table for analysis","Publish only aggregated results in the report","Securely destroy the identifiers when the retention period ends"]
+  ["Minimise the list of data needed for the research purpose","Obtain informed consent from the respondent","Collect the answers and split identifiers into a separate key file","Prepare a pseudonymised table for analysis","Publish only aggregated results in the report","Securely destroy the identifiers when the retention period ends"]
   </script></div>
 </section>
 
@@ -894,22 +894,22 @@ code{color:var(--accent)}
     var inp=w.querySelector('input'), bar=w.querySelector('.m15p-bar i');
     var KEN=['123456','12345678','123456789','qwerty','password','parol','111111','000000','abc123','iloveyou','admin','qwerty123','1q2w3e','p@ssw0rd','password1'];
     function vaqt(s){
-      if(s<1) return 'bir zumda'; if(s<60) return Math.round(s)+' soniya'; if(s<3600) return Math.round(s/60)+' daqiqa'; if(s<86400) return Math.round(s/3600)+' soat';
-      if(s<86400*365) return Math.round(s/86400)+' kun'; var y=s/(86400*365); if(y<1000) return Math.round(y)+' yil'; if(y<1e6) return Math.round(y/1000)+' ming yil'; if(y<1e9) return Math.round(y/1e6)+' million yil'; return 'more than a billion years';
+      if(s<1) return 'instantly'; if(s<60) return Math.round(s)+' s'; if(s<3600) return Math.round(s/60)+' min'; if(s<86400) return Math.round(s/3600)+' h';
+      if(s<86400*365) return Math.round(s/86400)+' kun'; var y=s/(86400*365); if(y<1000) return Math.round(y)+' yil'; if(y<1e6) return Math.round(y/1000)+' thousand years'; if(y<1e9) return Math.round(y/1e6)+' million yil'; return 'more than a billion years';
     }
     function upd(){
       var p=inp.value, c=0, iz=[];
       if(/[a-z]/.test(p)) c+=26; if(/[A-Z]/.test(p)) c+=26; if(/[0-9]/.test(p)) c+=10; if(/[^A-Za-z0-9]/.test(p)) c+=33;
       var e=p.length?p.length*Math.log2(Math.max(c,1)):0, low=p.toLowerCase();
-      if(KEN.indexOf(low)>=0){ e=Math.min(e,10); iz.push('⛔ This is one of the most widely used passwords in the world. An attacker’s dictionary tries it first.'); }
-      else if(/(19|20)\d\d$/.test(p) && /^[a-zA-Z]+/.test(p)){ e=Math.min(e,28); iz.push('⚠️ The “name + year” pattern: attackers find such passwords very quickly with dictionaries of names and years.'); }
-      if(/p@ss|passw|parol/i.test(p) && KEN.indexOf(low)<0){ e=Math.min(e,22); iz.push('⚠️ Replacing letters in a familiar word with symbols (a→@, o→0) is well known to attackers.'); }
-      if(p.length && p.length<8) iz.push('📏 Shorter than 8 characters — very weak.');
-      if(p.length>=16 && e>=60) iz.push('💡 A long passphrase: easy to remember, very hard to crack. Choose passwords like this!');
+      if(KEN.indexOf(low)>=0){ e=Math.min(e,10); iz.push('⛔ This is one of the most used passwords in the world. Attackers’ dictionaries try it first.'); }
+      else if(/(19|20)\d\d$/.test(p) && /^[a-zA-Z]+/.test(p)){ e=Math.min(e,28); iz.push('⚠️ The “name + year” pattern: with dictionaries of names and years, attackers find such passwords very quickly.'); }
+      if(/p@ss|passw|parol/i.test(p) && KEN.indexOf(low)<0){ e=Math.min(e,22); iz.push('⚠️ Swapping letters in a common word for symbols (a→@, o→0) is well known to attackers.'); }
+      if(p.length && p.length<8) iz.push('📏 Shorter than 8 characters: very weak.');
+      if(p.length>=16 && e>=60) iz.push('💡 A long passphrase is easy to remember and very hard to crack. Choose passwords like this!');
       var s=Math.pow(2,e)/1e10/2;
       w.querySelector('.m15p-l').textContent=p.length; w.querySelector('.m15p-c').textContent=c; w.querySelector('.m15p-e').textContent=Math.round(e); w.querySelector('.m15p-v').textContent=p.length?vaqt(s):'—';
       var pr=Math.min(100,e/80*100); bar.style.width=pr+'%'; bar.style.background=e<35?'var(--bad)':e<60?'var(--warn)':'var(--ok)';
-      w.querySelector('.m15p-t').innerHTML=iz.join('<br>')||(p.length?'Do not forget to turn on 2FA on the service for your password too.':'');
+      w.querySelector('.m15p-t').innerHTML=iz.join('<br>')||(p.length?'Do not forget to turn on 2FA for your password on a separate service too.':'');
     }
     inp.addEventListener('input',upd);
     w.querySelectorAll('.m15p-ex button').forEach(function(b){ b.addEventListener('click',function(){ inp.value=b.textContent; upd(); }); });
@@ -925,10 +925,10 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-quiz" data-title="Situational test: data protector"><script type="application/json">
-  [{"q":"An unknown person on Telegram: “I’m from the dean’s office, drop the survey spreadsheet here.” What do you do?","o":["I refuse and verify by calling the dean’s office through an official channel","I send it right away — it’s the dean’s office, after all","I only delete the names and send it","I drop the spreadsheet into the group chat"],"a":0,"e":"This is a classic social-engineering technique. Confirm the person through an independent channel."},
-   {"q":"You signed in to your Google account on a shared computer in the university library and worked with the survey spreadsheet. Before leaving…","o":["I sign out of the account and check that no password has been saved in the browser","I just close the browser","I leave without shutting down the computer","I let the next student use it too"],"a":0,"e":"If a session is left open on a shared computer, the next user gets into all your files."},
-   {"q":"Where should the audio recordings of a focus group be stored?","o":["In a folder with restricted access, protected by a password and 2FA","In a public Telegram channel","On YouTube, open to everyone","In the phone’s gallery, with no password"],"a":0,"e":"Ovoz — shaxsni aniqlovchi ma’lumot; kirish qat’iy cheklanishi kerak."},
-   {"q":"Why is it risky to write “1 22-year-old student of the Faculty of History…” in a report?","o":["A person may be identified because of the small group","The report will become too long","The percentages will come out wrong","There is no risk"],"a":0,"e":"Groups of 1–2 people are not shown in the results or are merged."}]
+  [{"q":"A stranger on Telegram: “I am from the dean’s office, send the survey spreadsheet here”. What do you do?","o":["Refuse, then call the dean’s office through an official channel to check","Send it at once, it is the dean’s office","Delete only the names and send it","Drop the spreadsheet into the group chat"],"a":0,"e":"This is a classic social engineering technique. Verify the identity through an independent channel."},
+   {"q":"On a shared computer in the university library you signed in to your Google account and worked with the survey spreadsheet. Before leaving…","o":["I sign out and check that the password was not saved in the browser","I just close the browser","I leave without switching off the computer","I let the next student use it too"],"a":0,"e":"If a session stays open on a shared computer, the next user gets into all the files."},
+   {"q":"Where should focus group audio recordings be stored?","o":["In a folder with restricted access, protected by a password and 2FA","In a public Telegram channel","On YouTube, open to everyone","In the phone gallery, without a password"],"a":0,"e":"A voice is identifying data; access must be strictly limited."},
+   {"q":"Why is it dangerous to write “One 22-year-old student of the History Faculty…” in a report?","o":["Because the group is small, the person may be identified","The report becomes too long","The percentages come out wrong","There is no risk"],"a":0,"e":"Groups of 1–2 people are not shown in the results or are merged."}]
   </script></div>
 </section>
 
@@ -960,29 +960,29 @@ code{color:var(--accent)}
     <div><span class="e">📋</span><b>University surveys</b>Now you know that even if no name is asked, “group + sex + age” can identify you.</div>
   </div>
   <div class="w-match" data-title="Match the concept and the definition"><script type="application/json">
-  [["Anonimlashtirish","Removing the possibility of identifying a person in an irreversible way"],["Psevdonimlashtirish","Replacing a name with a code, with the key stored separately"],["Minimallashtirish","Collecting only the data needed for the purpose"],["Fishing","Obtaining a password or code through a fake message"],["2FA","Requiring a second confirmation in addition to the password"],["Agregatlash","Summarizing results as percentages and averages"]]
+  [["Anonymization","Irreversibly removing the possibility of identifying a person"],["Pseudonymization","Replacing the name with a code and keeping the key separately"],["Minimisation","Collecting only the data needed for the purpose"],["Phishing","Obtaining a password or code through a fake message"],["2FA","Requiring a second confirmation besides the password"],["Aggregation","Summarising results as percentages and averages"]]
   </script></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"Pseudonymized data counts as fully anonymous.","a":false,"e":"A person can be re-identified through the key file — so it is still personal data."},
-   {"s":"If biometric data (a fingerprint) leaks, it cannot be replaced like a password.","a":true,"e":"That is why biometric data is protected at the highest level."},
-   {"s":"In k-anonymity, the larger k is, the easier it is to identify a person.","a":false,"e":"On the contrary: with a large k, each row is hidden among more similar rows."},
-   {"s":"A long passphrase is usually stronger than a short complex password.","a":true,"e":"Length raises entropy quickly and is also easy to remember."}]
+  [{"s":"Pseudonymised data are considered fully anonymous.","a":false,"e":"A person can be re-identified with the key file, so it is still personal data."},
+   {"s":"If biometric data (a fingerprint) leak, you cannot change them the way you change a password.","a":true,"e":"That is why biometric data are protected at the highest level."},
+   {"s":"In k-anonymity, the larger k is, the easier it is to identify a person.","a":false,"e":"On the contrary: with a large k each row is hidden among more similar rows."},
+   {"s":"A long passphrase is usually stronger than a short complex password.","a":true,"e":"Length raises entropy quickly, and it is also easy to remember."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 15"><script type="application/json">
-  [{"q":"When was the main law on personal data in Uzbekistan adopted?","o":["2019-yil","2005-yil","2012-yil","2023-yil"],"a":0,"e":"The Law “On Personal Data” — 2 July 2019, ZRU-547."},
-   {"q":"Which of the following is a direct identifier?","o":["Telefon raqami","Yosh guruhi","Jins","Viloyat"],"a":0,"e":"A person can be found directly through a phone number."},
-   {"q":"An example of special-category data?","o":["Information about their health","Sevimli rangi","Kursi","O‘qish tili"],"a":0,"e":"Health, religious and political views — special category."},
-   {"q":"The researcher knows who the respondent is but guarantees not to disclose it. This is…","o":["Konfidensiallik","Anonimlik","Agregatlash","Fishing"],"a":0,"e":"In anonymity, even the researcher does not know."},
-   {"q":"What is replacing “Aziz Karimov” with “R01” and storing the key separately called?","o":["Psevdonimlashtirish","Anonimlashtirish","Shifrlash","Minimallashtirish"],"a":0,"e":"It can be re-linked through the key — this is pseudonymization."},
-   {"q":"Jadvalda k = 1 bo‘lsa, bu nimani anglatadi?","o":["At least one respondent is unique by their quasi-identifiers — they can be identified","The table is completely safe","The table has only one column","All the answers are the same"],"a":0,"e":"A unique row — a re-identification risk."},
+  [{"q":"When was the main law on personal data adopted in Uzbekistan?","o":["2019","2005","2012","2023"],"a":0,"e":"The Law “On Personal Data”: 2 July 2019, No. ZRU-547."},
+   {"q":"Which of the following is a direct identifier?","o":["Phone number","Age group","Gender","Region"],"a":0,"e":"A person is found directly by phone."},
+   {"q":"Which is an example of special category data?","o":["Information about their health","Favorite color","Their year of study","Language of study"],"a":0,"e":"Health, religious and political views are special categories."},
+   {"q":"The researcher knows who the respondent is but guarantees not to disclose it. This is…","o":["Confidentiality","Anonymity","Aggregation","Phishing"],"a":0,"e":"With anonymity, even the researcher does not know."},
+   {"q":"What is it called to replace “Aziz Karimov” with “R01” and keep the key separately?","o":["Pseudonymization","Anonymization","Encryption","Minimisation"],"a":0,"e":"It can be re-linked through the key: this is a pseudonym."},
+   {"q":"What does it mean if k = 1 in a table?","o":["At least one respondent is unique by quasi-identifiers and can be identified","The table is completely safe","The table has one column","All the answers are the same"],"a":0,"e":"A unique row means a risk of re-identification."},
    {"q":"What are the three pillars of information security?","o":["Confidentiality, integrity, availability","Speed, price, quality","Password, login, link","Collection, storage, deletion"],"a":0,"e":"The CIA triad: Confidentiality, Integrity, Availability."},
-   {"q":"What does the “minimization” principle require in data collection?","o":["Collecting only the data needed for the research aim","Collecting as much data as possible","Writing the data in a small font","Making the questionnaire short"],"a":0,"e":"Extra data means extra risk."},
-   {"q":"A message saying “Your account has been blocked, confirm your password at this link” is…?","o":["Fishing","2FA","Psevdonim","Zaxira nusxa"],"a":0,"e":"Rushing you and asking for a password are typical signs of phishing."},
-   {"q":"Which measure helps most to protect an account even if the password is stolen?","o":["Two-factor authentication","Writing the password down on paper","Using the same password everywhere","Saving the password in the browser"],"a":0,"e":"Without the second factor (a phone code), the attacker cannot sign in."}]
+   {"q":"What does the principle of “minimisation” in data collection require?","o":["Collecting only the data needed for the research purpose","Collecting as much data as possible","Writing the data in small print","Making the questionnaire short"],"a":0,"e":"Excess data means excess risk."},
+   {"q":"A message saying “Your account is blocked, confirm your password at this link” is what?","o":["Phishing","2FA","Pseudonym","Backup copy"],"a":0,"e":"Rushing you and asking for a password are typical signs of phishing."},
+   {"q":"Which measure best helps protect an account even if the password is stolen?","o":["Two-factor authentication","Writing the password on paper","Using the same password everywhere","Saving the password in the browser"],"a":0,"e":"Without the second factor (a phone code) the attacker cannot get in."}]
   </script></div>
 </section>
 
@@ -1010,7 +1010,7 @@ code{color:var(--accent)}
     <li><b>Digital hygiene.</b> Turn on 2FA in your own Google (or other main) account and go through the “Security Checkup”. In the report write only the list of steps completed, not passwords or codes.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment: research topic"><script type="application/json">
-  ["Mental health and stress levels among students","Young people’s attitudes toward religious values","Attitudes toward domestic violence in families","Students’ financial situation and part-time work","The life of family members in labor migration","The educational environment of students with disabilities","Young people’s participation in elections","Satisfaction with medical services among patients with chronic illnesses","The problem of credit dependence in neighborhoods","Students’ attitudes toward online gambling and games","Experience of cyberbullying on social networks","Use of social protection programs by large families"]
+  ["Mental health and stress levels among students","Attitudes of young people to religious values","Attitudes to domestic violence in families","Students’ financial situation and part-time work","The lives of families of labour migrants","The learning environment of students with disabilities","Young people’s participation in elections","Satisfaction of chronically ill patients with medical services","The problem of dependence on credit in mahallas","Students’ attitudes to online gambling and games","Experience of cyberbullying on social networks","Use of social protection programmes by large families"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1231,7 +1231,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1354,7 +1354,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

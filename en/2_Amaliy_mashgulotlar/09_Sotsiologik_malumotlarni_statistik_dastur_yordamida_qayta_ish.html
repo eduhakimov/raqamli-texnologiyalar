@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"CSV (Comma-Separated Values)","d":"A plain-text table separated by commas. Google Forms, Excel and all statistical programs can read it."},
+   {"t":"CSV (Comma-Separated Values)","d":"A plain-text table with values separated by commas. Google Forms, Excel and all statistical programs can read it."},
    {"t":"Import","d":"Bringing an external file into the program: PSPP — File ▸ Import Data, Jamovi — ☰ ▸ Open (CSV, XLSX, SAV)."},
-   {"t":"O‘zgaruvchi nomi","d":"A short identifier with no spaces, starting with a letter: <code>yosh</code>, <code>q5_qoniqish</code>. The full question text is the label."},
-   {"t":"Measure","d":"Nominal, Ordinal, Scale (Continuous in Jamovi). It determines which analysis the program offers."},
-   {"t":"Missing value","d":"An empty cell (system-missing) or a special code (99, 98) — excluded from the analysis."},
+   {"t":"Variable name","d":"A short identifier without spaces that starts with a letter: <code>yosh</code>, <code>q5_qoniqish</code>. The full question text is the label."},
+   {"t":"Level of measurement (Measure)","d":"Nominal, Ordinal, Scale (Continuous in Jamovi). It determines which analyses the program offers."},
+   {"t":"Missing value","d":"An empty cell (system missing value) or a special code (99, 98) is excluded from the analysis."},
    {"t":"Recode","d":"Making new categories from existing values: age → «18–24», «25–34», «35+». The result is written to a new variable."},
-   {"t":"Kutilgan chastota","d":"The number expected in a cell when there is no association: row total × column total / N. If it is below 5, chi-square becomes unreliable."},
-   {"t":"Output (chiqish)","d":"The window where the program prints the result tables. It can be saved and copied into a report."}
+   {"t":"Expected frequency","d":"The number expected in a cell if there were no association: row total × column total / N. If it is below 5, chi-square becomes unreliable."},
+   {"t":"Output","d":"The window where the program shows result tables. It can be saved and copied into a report."}
   ]
   </script></div>
 </section>
@@ -683,10 +683,10 @@ code{color:var(--accent)}
     <tr><td>Cross-tabulation</td><td>Analyze ▸ Descriptive Statistics ▸ Crosstabs</td><td>Frequencies ▸ Independent Samples (χ² test)</td><td><code>pd.crosstab</code></td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"«Your age (full years)» is a good variable name.","a":false,"e":"That is a label. A name must be short and without spaces: <code>yosh</code>."},
-   {"s":"It is recommended to write the Recode result in place of the original variable.","a":false,"e":"Write it to a new variable (INTO): the original values should be preserved."},
-   {"s":"If the expected frequencies in a crosstab are below 5, the chi-square result should be treated with caution.","a":true,"e":"In that case Fisher’s exact test or a larger sample is needed."},
-   {"s":"On import, the program automatically marks ratings of the form «1, 2, 3, 4, 5» as Ordinal.","a":false,"e":"It often takes them as plain numbers (Scale/Continuous) — you correct the scale yourself."}]
+  [{"s":"“Your age (full years)” is a good variable name.","a":false,"e":"That is a label. A name must be short and have no spaces: <code>yosh</code>."},
+   {"s":"It is recommended to write the Recode result over the original variable.","a":false,"e":"Write it into a new variable (INTO) so the original values are kept."},
+   {"s":"If expected frequencies in a crosstab are below 5, treat the chi-square result with caution.","a":true,"e":"In that case Fisher's exact test or a larger sample is needed."},
+   {"s":"On import, the program automatically marks ratings such as “1, 2, 3, 4, 5” as Ordinal.","a":false,"e":"It often treats them as ordinary numbers (Scale/Continuous), so you correct the scale yourself."}]
   </script></div>
 </section>
 
@@ -813,7 +813,7 @@ print("Nomlar: " + "; ".join(sarlavha))
   <script type="text/plain" class="kod">
 yoshlar = [int(t) for t in input().split()]
   </script>
-  <script type="application/json" class="testlar">[{"in":"19 22 20 18 25 99 31 21 19 35 20 23 28 19 42 20","out":"N = 15\nO‘rtacha = 24.13","nom":"16 respondent"},{"in":"20 99 99 30","out":"N = 2\nO‘rtacha = 25.00"},{"in":"18 19 20","out":"N = 3\nO‘rtacha = 19.00","nom":"99 yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"19 22 20 18 25 99 31 21 19 35 20 23 28 19 42 20","out":"N = 15\nO‘rtacha = 24.13","nom":"16 respondent"},{"in":"20 99 99 30","out":"N = 2\nO‘rtacha = 25.00"},{"in":"18 19 20","out":"N = 3\nO‘rtacha = 19.00","nom":"no 99"}]</script>
   <script type="text/plain" class="yechim">
 yoshlar = [int(t) for t in input().split()]
 haqiqiy = [y for y in yoshlar if y != 99]
@@ -825,7 +825,7 @@ print(f"O‘rtacha = {sum(haqiqiy) / len(haqiqiy):.2f}")
   <script type="text/plain" class="kod">
 yoshlar = [int(t) for t in input().split()]
   </script>
-  <script type="application/json" class="testlar">[{"in":"19 22 20 18 25 99 31 21 19 35 20 23 28 19 42 20","out":"18–24: 10\n25–34: 3\n35+: 2\nYo‘q (99): 1"},{"in":"24 25 34 35","out":"18–24: 1\n25–34: 2\n35+: 1\nYo‘q (99): 0","nom":"chegaraviy yoshlar"},{"in":"99 99 60","out":"18–24: 0\n25–34: 0\n35+: 1\nYo‘q (99): 2"}]</script>
+  <script type="application/json" class="testlar">[{"in":"19 22 20 18 25 99 31 21 19 35 20 23 28 19 42 20","out":"18–24: 10\n25–34: 3\n35+: 2\nYo‘q (99): 1"},{"in":"24 25 34 35","out":"18–24: 1\n25–34: 2\n35+: 1\nYo‘q (99): 0","nom":"boundary ages"},{"in":"99 99 60","out":"18–24: 0\n25–34: 0\n35+: 1\nYo‘q (99): 2"}]</script>
   <script type="text/plain" class="yechim">
 yoshlar = [int(t) for t in input().split()]
 a = b = c = d = 0
@@ -876,17 +876,17 @@ print(f"Yo‘q (99): {d}")
   (function(){
     var w=document.getElementById('a09-q'); if(!w) return;
     var W={1:56.25,2:24.13,3:4.68,4:1,5:87.5,6:25,7:4}, T={1:0.06,2:0.011,3:0.011,4:0,5:0.06,6:0.06,7:0};
-    var H={1:'9 / 16 = 56,25% (valid foiz; bu savolda javobsizlar yo‘q).',2:'99 Missing bo‘lganda N = 15, o‘rtacha 24,13.',3:'28,81 − 24,13 = 4,68 yil.',4:'There is one empty cell in the qoniqish column.',5:'Shahar: 7 / 8.',6:'Qishloq: 2 / 8.',7:'Expected frequencies: 4.5 and 3.5 — all four cells are below 5.'};
+    var H={1:'9 / 16 = 56.25% (valid percentage; this question has no non-responses).',2:'With 99 set as Missing, N = 15 and the mean is 24.13.',3:'28,81 − 24,13 = 4,68 yil.',4:'The satisfaction column has one empty cell.',5:'Shahar: 7 / 8.',6:'Qishloq: 2 / 8.',7:'Expected frequencies: 4.5 and 3.5 — all four cells are below 5.'};
     w.querySelector('.a09-qc').onclick=function(){ var ok=0, bad=[]; w.querySelectorAll('input').forEach(function(i){ var k=i.getAttribute('data-k'), v=parseFloat(String(i.value).replace(',','.').replace('%','')); var g=!isNaN(v)&&Math.abs(v-W[k])<=T[k]+1e-9; i.className=g?'ok':'no'; if(g) ok++; else bad.push(k); });
-      w.querySelector('.a09-qr').innerHTML=ok===7?'🎉 You read the Output excellently! Now move on to the preliminary interpretation.':'To‘g‘ri: <b>'+ok+' / 7</b>. Simulyatorda tegishli tahlilni bajaring va jadvalga qarang. '+(bad.length<=2?'Maslahat: '+bad.map(function(k){return k+') '+H[k];}).join(' '):'');
-      if(window.KG&&window.KG.setScore) window.KG.setScore('a09-q',ok,7,'Output’ni o‘qish'); };
+      w.querySelector('.a09-qr').innerHTML=ok===7?'🎉 You read Output excellently! Now move on to the preliminary interpretation.':'Correct: <b>'+ok+' / 7</b>. Run the relevant analysis in the simulator and look at the table. '+(bad.length<=2?'Tip: '+bad.map(function(k){return k+') '+H[k];}).join(' '):'');
+      if(window.KG&&window.KG.setScore) window.KG.setScore('a09-q',ok,7,'Reading the Output'); };
   })();
   </script>
 
   <h3>Preliminary interpretation</h3>
   <div class="callout def"><span class="ct">Sample</span><p>“16 respondents took part in the survey (mean age 24.1; one person did not state their age). 56 percent of them said they shop online. 7 of the 8 city residents shop online, but only 2 of the 8 village residents. Although the difference looks large, the sample is very small (n = 16) and the expected count is below 5 in all cells, so the chi-square result (χ² = 6.35; p ≈ 0.012) is only approximate. A larger sample is needed to test the conclusion.”</p></div>
   <div class="w-order" data-title="Put the interpretation sentences in order" data-desc="A preliminary interpretation is built in this order: base → overall number → groups → test → limitation. Put the sentences in order."><script type="application/json">
-  ["16 respondents took part in the survey.","56 percent of them said they shop online.","87.5 percent of city residents and 25 percent of village residents shop online.","The chi-square test showed the difference to be significant (p ≈ 0.012).","However, the sample is small and the expected frequencies are below 5 — the result is approximate."]
+  ["16 respondents took part in the survey.","56 percent of them said they shop online.","87.5 percent of urban and 25 percent of rural respondents shop online.","The chi-square test showed the difference to be significant (p ≈ 0.012).","However, the sample is small and expected frequencies are below 5, so the result is approximate."]
   </script></div>
   <div class="w-py" id="py-4" data-title="4. Row percentages" data-desc="The first line gives k, then k lines: «hudud,onlayn». For each area (in alphabetical order) print the percentage of «Ha» answers: «Qishloq: 25.0%»." data-stdin="4\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha">
   <script type="text/plain" class="kod">
@@ -916,9 +916,9 @@ for h in hududlar:
     <tr><td>Opening a CSV in Excel, saving it and importing it again</td><td>dates and decimal separators may get changed</td><td>import the original CSV directly</td></tr>
   </tbody></table></div>
   <div class="w-trials" data-title="Predict first, then check in Mini-Stat"><script type="application/json">
-  [{"t":"Missing’siz Recode","task":"<p>In Variables leave Missing empty for <code>yosh</code> and run Recode.</p>","predict":{"q":"How many people will be in the «35+» group?","o":["2","3","1","0"],"a":1},"result":"<b>3</b> (to‘g‘risi 2)","why":"The «did not say» code 99 fell into the «35+» group as a number greater than 35.","more":"Avval Missing = 99, keyin Recode — shunda 35+ da 2 kishi va 1 ta yo‘q qiymat."},
-   {"t":"Descriptives of a nominal variable","task":"<p>Try selecting <code>hudud</code> in Analyze ▸ Descriptives.</p>","predict":{"q":"Nima bo‘ladi?","o":["The average region is calculated","The program says it cannot calculate a mean for a text variable","A crosstab appears","Dastur yopiladi"],"a":1},"result":"Warning: the mean is only for Scale variables","why":"«Shahar» (city)/«Qishloq» (village) are nominal categories; arithmetic on them is meaningless.","more":"Use Frequencies for a nominal variable."},
-   {"t":"Flipping a crosstab","task":"<p>In Crosstabs swap rows and columns: onlayn × hudud.</p>","predict":{"q":"χ² qiymati o‘zgaradimi?","o":["Yes, it doubles","No, it stays the same","Ha, 0 bo‘ladi","Hisoblab bo‘lmaydi"],"a":1},"result":"χ² = 6,35 — o‘zgarmaydi","why":"Xi-kvadrat jadval yo‘nalishiga bog‘liq emas; faqat foizlar (satr/ustun) ma’nosi o‘zgaradi.","more":"So always check in which direction you calculated the percentages."}]
+  [{"t":"Recode without Missing","task":"<p>In Variables, leave Missing empty for <code>yosh</code> and run Recode.</p>","predict":{"q":"How many people will be in the «35+» group?","o":["2","3","1","0"],"a":1},"result":"<b>3</b> (the correct number is 2)","why":"The code 99 “did not say” fell into the «35+» group as a number greater than 35.","more":"First set Missing = 99, then Recode: then 35+ has 2 people and 1 missing value."},
+   {"t":"Descriptives of a nominal variable","task":"<p>Try selecting <code>hudud</code> in Analyze ▸ Descriptives.</p>","predict":{"q":"What happens?","o":["An average district is calculated","The program says it cannot calculate a mean for a text variable","A crosstab appears","The program closes"],"a":1},"result":"Warning: the mean is only for Scale variables","why":"«Shahar»/«Qishloq» are nominal categories; arithmetic on them is meaningless.","more":"Use Frequencies for a nominal variable."},
+   {"t":"Flipping the crosstab","task":"<p>In Crosstabs, swap the row and column: onlayn × hudud.</p>","predict":{"q":"Does the χ² value change?","o":["Yes, it doubles","No, it stays the same","Yes, it becomes 0","It cannot be computed"],"a":1},"result":"χ² = 6.35 does not change","why":"Chi-square does not depend on the orientation of the table; only the meaning of the (row/column) percentages changes.","more":"So always check in which direction you calculated the percentages."}]
   </script></div>
 </section>
 
@@ -940,7 +940,7 @@ satrlar = sorted(set(s for s, _ in juftlar))
 ustunlar = sorted(set(u for _, u in juftlar))
 # kesishma jadval va xi-kvadratni hisoblang
     </script>
-    <script type="application/json" class="testlar">[{"in":"16\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Yo‘q\nQishloq,Ha\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Yo‘q\nShahar,Yo‘q","out":"Qishloq: Ha 2 (25.0%), Yo‘q 6 (75.0%)\nShahar: Ha 7 (87.5%), Yo‘q 1 (12.5%)\nXi-kvadrat = 6.35, df = 1","nom":"16 respondent"},{"in":"4\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha","out":"Qishloq: Ha 1 (50.0%), Yo‘q 1 (50.0%)\nShahar: Ha 2 (100.0%), Yo‘q 0 (0.0%)\nXi-kvadrat = 1.33, df = 1"},{"in":"6\nA,x\nA,y\nB,z\nB,x\nC,y\nC,z","out":"A: x 1 (50.0%), y 1 (50.0%), z 0 (0.0%)\nB: x 1 (50.0%), y 0 (0.0%), z 1 (50.0%)\nC: x 0 (0.0%), y 1 (50.0%), z 1 (50.0%)\nXi-kvadrat = 3.00, df = 4","nom":"3 × 3 jadval"}]</script>
+    <script type="application/json" class="testlar">[{"in":"16\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Yo‘q\nQishloq,Ha\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Yo‘q\nShahar,Yo‘q","out":"Qishloq: Ha 2 (25.0%), Yo‘q 6 (75.0%)\nShahar: Ha 7 (87.5%), Yo‘q 1 (12.5%)\nXi-kvadrat = 6.35, df = 1","nom":"16 respondent"},{"in":"4\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha","out":"Qishloq: Ha 1 (50.0%), Yo‘q 1 (50.0%)\nShahar: Ha 2 (100.0%), Yo‘q 0 (0.0%)\nXi-kvadrat = 1.33, df = 1"},{"in":"6\nA,x\nA,y\nB,z\nB,x\nC,y\nC,z","out":"A: x 1 (50.0%), y 1 (50.0%), z 0 (0.0%)\nB: x 1 (50.0%), y 0 (0.0%), z 1 (50.0%)\nC: x 0 (0.0%), y 1 (50.0%), z 1 (50.0%)\nXi-kvadrat = 3.00, df = 4","nom":"3 × 3 table"}]</script>
     <script type="text/plain" class="yechim">
 k = int(input())
 juftlar = [input().split(",") for _ in range(k)]
@@ -969,11 +969,11 @@ print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What is the correct way to bring Google Forms results into statistical software?","o":["Download a CSV from Sheets and open it via File ▸ Import Data","Take a screenshot of the results page","Retype every answer by hand","Copy only the charts"],"a":0,"e":"CSV is a universal format between programs."},
-   {"q":"Which variable name is correct?","o":["<code>q5_qoniqish</code>","<code>5-savol</code>","<code>Internet sifati</code>","<code>qoniqish(1-5)</code>"],"a":0,"e":"It starts with a letter, with no spaces or special characters."},
-   {"q":"One of 16 respondents entered age as 99 (did not say). After Missing is marked, what is N in Descriptives?","o":["15","16","99","1"],"a":0,"e":"The missing value is excluded from the analysis."},
-   {"q":"How is the expected frequency calculated in a crosstab?","o":["row total × column total / N","kuzatilgan / N","row total + column total","N / kataklar soni"],"a":0,"e":"The expected number when there is no association."},
-   {"q":"The expected frequency is below 5 in all cells. What is the right way?","o":["Present the result as approximate, use a larger sample or Fisher’s test","Since p &lt; 0.05, write the conclusion as definitive","Jadvalni o‘chirish","Manually change the expected frequencies to 5"],"a":0,"e":"The condition for using chi-square is violated — caution is needed."}]
+  [{"q":"What is the right way to bring Google Forms results into a statistical program?","o":["Download a CSV from Sheets and open it via File ▸ Import Data","Take a screenshot of the results page","Retype every answer by hand","Copy only the charts"],"a":0,"e":"CSV is a universal format across programs."},
+   {"q":"Which variable name is correct?","o":["<code>q5_qoniqish</code>","<code>Question 5</code>","<code>Internet quality</code>","<code>qoniqish(1-5)</code>"],"a":0,"e":"It starts with a letter and has no spaces or special characters."},
+   {"q":"One of 16 respondents gave their age as 99 (did not say). What is N in Descriptives after Missing is set?","o":["15","16","99","1"],"a":0,"e":"A missing value is excluded from the analysis."},
+   {"q":"How is the expected frequency in a crosstab calculated?","o":["row total × column total / N","observed / N","row total + column total","N / number of cells"],"a":0,"e":"The number expected when there is no association."},
+   {"q":"The expected frequency is below 5 in all cells. What is the right approach?","o":["Report the result as approximate; use a larger sample or Fisher's test","State a firm conclusion because p &lt; 0.05","Delete the table","Change the expected frequencies to 5 by hand"],"a":0,"e":"The condition for applying chi-square is violated, so caution is needed."}]
   </script></div>
 </section>
 
@@ -1001,7 +1001,7 @@ print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
     <li>Write a 3–4 sentence preliminary interpretation and state the limitations of a small sample.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Jins × kitob o‘qish (ha/yo‘q); miqdoriy: oyiga kitoblar soni; Recode: 0, 1–2, 3+.","Hudud × sport bilan shug‘ullanish; miqdoriy: haftalik soat; Recode: 0–2, 3–5, 6+.","Kurs × ishlash (ha/yo‘q); miqdoriy: haftalik ish soati; Recode: 0, 1–20, 21+.","Yashash joyi (TTJ/ijara/uy) × xarajatdan qoniqish; miqdoriy: oylik xarajat; Recode: 3 guruh.","Jins × asosiy yangilik manbai; miqdoriy: kunlik daqiqa; Recode: 0–30, 31–60, 61+.","Hudud × my.gov.uz’dan foydalanish; miqdoriy: yil davomidagi murojaatlar soni; Recode: 0, 1–3, 4+.","Jins × volontyorlik; miqdoriy: tadbirlar soni; Recode: 0, 1–2, 3+.","Yosh guruhi × afzal ijtimoiy tarmoq; miqdoriy: kunlik soat; Recode yoshdan.","Kurs × uyqu yetarliligi; miqdoriy: uyqu soati; Recode: &lt;6, 6–8, &gt;8.","Hudud × chet tili o‘rganish; miqdoriy: haftalik soat; Recode: 0, 1–4, 5+.","Jins × onlayn xarid chastotasi; miqdoriy: oylik summa; Recode: 3 guruh.","Kurs × kutubxonadan foydalanish; miqdoriy: oyiga tashriflar; Recode: 0, 1–3, 4+."]
+  ["Gender × reads books (yes/no); quantitative: books per month; Recode: 0, 1–2, 3+.","District × does sport; quantitative: hours per week; Recode: 0–2, 3–5, 6+.","Year × employed (yes/no); quantitative: working hours per week; Recode: 0, 1–20, 21+.","Residence (dormitory/rented/home) × satisfaction with spending; quantitative: monthly expenses; Recode: 3 groups.","Gender × main news source; quantitative: minutes per day; Recode: 0–30, 31–60, 61+.","District × use of my.gov.uz; quantitative: number of requests in a year; Recode: 0, 1–3, 4+.","Gender × volunteering; quantitative: number of events; Recode: 0, 1–2, 3+.","Age group × preferred social network; quantitative: hours per day; Recode from age.","Year of study × sleep sufficiency; quantitative: hours of sleep; Recode: &lt;6, 6–8, &gt;8.","District × learns a foreign language; quantitative: hours per week; Recode: 0, 1–4, 5+.","Gender × frequency of online shopping; quantitative: monthly amount; Recode: 3 groups.","Year × library use; quantitative: visits per month; Recode: 0, 1–3, 4+."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1050,34 +1050,34 @@ print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
   function nameOk(n){return /^[A-Za-z][A-Za-z0-9_]{0,15}$/.test(n);}
   /* ---- tasks ---- */
   var T=[
-    ['Import: 16 rows and 7 columns were brought in',function(){return S.rows.length===16&&S.vars.length>=7;}],
-    ['Variables: all 7 original columns were given short, correct, unique names',function(){if(S.vars.length<7)return false;var seen={};for(var i=0;i<7;i++){var n=S.vars[i].name;if(!nameOk(n)||seen[n.toLowerCase()])return false;seen[n.toLowerCase()]=1;}return true;}],
-    ['Variables: the measures match the codebook (be careful with id and qoniqish!)',function(){if(S.vars.length<7)return false;for(var i=0;i<7;i++)if(S.vars[i].meas!==OKM[i])return false;return true;}],
-    ['Variables: the missing value 99 was set for yosh',function(){return S.vars.length>=7&&missSet(S.vars[2]).indexOf('99')>=0;}],
-    ['Recode: the groups «18–24 / 25–34 / 35+» were created correctly from age (2 people in 35+)',function(){return !!S.did.rc;}],
-    ['Analyze: Frequencies for the online-shopping variable',function(){return !!S.did.fr;}],
-    ['Analyze: yosh bo‘yicha Descriptives (N = 15)',function(){return !!S.did.de;}],
-    ['Analyze: Crosstabs of hudud × online shopping',function(){return !!S.did.ct;}]
+    ['Import: 16 rows and 7 columns were imported',function(){return S.rows.length===16&&S.vars.length>=7;}],
+    ['Variables: all 7 original columns were given short, correct and unique names',function(){if(S.vars.length<7)return false;var seen={};for(var i=0;i<7;i++){var n=S.vars[i].name;if(!nameOk(n)||seen[n.toLowerCase()])return false;seen[n.toLowerCase()]=1;}return true;}],
+    ['Variables: measurement levels match the codebook (watch id and satisfaction!)',function(){if(S.vars.length<7)return false;for(var i=0;i<7;i++)if(S.vars[i].meas!==OKM[i])return false;return true;}],
+    ['Variables: missing value 99 set for age',function(){return S.vars.length>=7&&missSet(S.vars[2]).indexOf('99')>=0;}],
+    ['Recode: age groups “18–24 / 25–34 / 35+” created correctly (2 people in 35+)',function(){return !!S.did.rc;}],
+    ['Analyze: Frequencies for the online shopping variable',function(){return !!S.did.fr;}],
+    ['Analyze: Descriptives for age (N = 15)',function(){return !!S.did.de;}],
+    ['Analyze: Crosstabs of district × online shopping',function(){return !!S.did.ct;}]
   ];
   var lastN=-1;
   function tasks(){var h='',n=0;T.forEach(function(t){var ok=false;try{ok=t[1]();}catch(e){}if(ok)n++;h+='<div class="'+(ok?'ok':'')+'">'+t[0]+'</div>';});
-    w.querySelector('.a09-ts').innerHTML='<b>Topshiriqlar: '+n+' / '+T.length+'</b>'+h;
-    if(n!==lastN){lastN=n;if(window.KG&&window.KG.setScore&&n>0)window.KG.setScore('a09-app',n,T.length,'Mini-Stat topshiriqlari');}}
+    w.querySelector('.a09-ts').innerHTML='<b>Tasks: '+n+' / '+T.length+'</b>'+h;
+    if(n!==lastN){lastN=n;if(window.KG&&window.KG.setScore&&n>0)window.KG.setScore('a09-app',n,T.length,'Mini-Stat tasks');}}
   /* ---- panels ---- */
   function show(p){panel=p;w.querySelectorAll('.a09-top button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-p')===p);});draw();}
-  function need(){if(!S.rows.length){P.innerHTML='<p class="a09-note">First bring the data in on the 📥 Import window.</p>';return true;}return false;}
+  function need(){if(!S.rows.length){P.innerHTML='<p class="a09-note">First import the data in the 📥 Import window.</p>';return true;}return false;}
   function draw(){
     var h='';
     if(panel==='imp'){
-      h='<p class="a09-note">The CSV text downloaded from Google Forms (do not change it, or put in your own data). Click «Import».</p><textarea class="a09-csv" spellcheck="false" aria-label="CSV matni">'+esc(CSV)+'</textarea><div class="a09-row"><button type="button" class="btn sm primary a09-do">📥 Import</button><span class="a09-note">Separator: comma · First row: names · Encoding: UTF-8</span></div>';
+      h='<p class="a09-note">CSV text downloaded from Google Forms (leave it as it is or paste your own data). Press “Import”.</p><textarea class="a09-csv" spellcheck="false" aria-label="CSV matni">'+esc(CSV)+'</textarea><div class="a09-row"><button type="button" class="btn sm primary a09-do">📥 Import</button><span class="a09-note">Delimiter: comma · First row: names · Encoding: UTF-8</span></div>';
       P.innerHTML=h;
       P.querySelector('.a09-do').onclick=function(){
         var lines=P.querySelector('.a09-csv').value.replace(/\r/g,'').split('\n').filter(function(l){return l.trim()!=='';});
-        if(lines.length<2){say('The CSV is empty or consists only of a header.');return;}
+        if(lines.length<2){say('The CSV is empty or contains only the header.');return;}
         var head=lines[0].split(','), rows=lines.slice(1).map(function(l){var a=l.split(',');while(a.length<head.length)a.push('');return a.slice(0,head.length).map(function(x){x=x.trim();return x===''?null:(isNaN(x)?x:parseFloat(x));});});
         S.vars=head.map(function(t,i){var num=rows.every(function(r){return r[i]===null||typeof r[i]==='number';});return {lab:t.trim(),name:t.trim(),meas:num?'Scale':'Nominal',miss:''};});
         S.rows=rows; S.did={}; save(); outs=[];
-        say('✅ Import tugadi: <b>'+rows.length+'</b> satr, <b>'+head.length+'</b> columns. The program automatically marked numeric columns as «Scale» and text ones as «Nominal» — check this in the 🏷 Variables window.');
+        say('✅ Import complete: <b>'+rows.length+'</b> in rows, <b>'+head.length+'</b> columns. The program automatically marked numeric columns as “Scale” and text columns as “Nominal”; check this in the 🏷 Variables window.');
         tasks(); show('dv');
       };
       return;
@@ -1086,19 +1086,19 @@ print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
     if(panel==='dv'){
       h='<table><thead><tr><th></th>'+S.vars.map(function(v){return '<th title="'+esc(v.lab)+'">'+esc(v.name.length>18?v.name.slice(0,17)+'…':v.name)+'</th>';}).join('')+'</tr></thead><tbody>';
       S.rows.forEach(function(r,j){h+='<tr><th>'+(j+1)+'</th>'+r.map(function(x,i){var m=isMiss(S.vars[i],x);return '<td class="'+(typeof x==='number'?'n ':'')+(m?'m':'')+'">'+(x===null?'':esc(x))+'</td>';}).join('')+'</tr>';});
-      P.innerHTML=h+'</tbody></table><p class="a09-note">Red italics — cells marked as missing values.</p>';
+      P.innerHTML=h+'</tbody></table><p class="a09-note">Red italics: cells marked as missing values.</p>';
       return;
     }
     if(panel==='vv'){
-      h='<table><thead><tr><th>#</th><th>Name</th><th>Label (savol)</th><th>Measure</th><th>Missing</th><th>Qiymatlar</th></tr></thead><tbody>';
-      S.vars.forEach(function(v,i){var u=cats(i);h+='<tr><td>'+(i+1)+'</td><td><input type="text" data-i="'+i+'" data-f="name" value="'+esc(v.name)+'" size="14" class="'+(nameOk(v.name)?'':'bad')+'" aria-label="nom"></td><td style="white-space:normal;max-width:240px">'+esc(v.lab)+'</td><td><select data-i="'+i+'" data-f="meas" aria-label="shkala">'+['Nominal','Ordinal','Scale'].map(function(o){return '<option'+(v.meas===o?' selected':'')+'>'+o+'</option>';}).join('')+'</select></td><td><input type="text" data-i="'+i+'" data-f="miss" value="'+esc(v.miss||'')+'" size="6" placeholder="None" aria-label="yo‘q qiymat"></td><td style="white-space:normal;max-width:200px">'+esc(u.slice(0,6).join(', ')+(u.length>6?' …':''))+'</td></tr>';});
-      P.innerHTML=h+'</tbody></table><p class="a09-note">Name: starts with a letter, only Latin letters, digits and _ (no spaces, ≤ 16 characters). Several missing values: «98, 99».</p>';
-      P.querySelectorAll('input,select').forEach(function(el){el.addEventListener('change',function(){var i=+el.getAttribute('data-i'),f=el.getAttribute('data-f');S.vars[i][f]=el.value.trim();if(f==='name'){el.className=nameOk(S.vars[i].name)?'':'bad';if(!nameOk(S.vars[i].name))say('⚠ «'+esc(S.vars[i].name)+'» — yaroqsiz nom.');else say('');}save();tasks();});});
+      h='<table><thead><tr><th>#</th><th>Name</th><th>Label (question)</th><th>Measure</th><th>Missing</th><th>Values</th></tr></thead><tbody>';
+      S.vars.forEach(function(v,i){var u=cats(i);h+='<tr><td>'+(i+1)+'</td><td><input type="text" data-i="'+i+'" data-f="name" value="'+esc(v.name)+'" size="14" class="'+(nameOk(v.name)?'':'bad')+'" aria-label="nom"></td><td style="white-space:normal;max-width:240px">'+esc(v.lab)+'</td><td><select data-i="'+i+'" data-f="meas" aria-label="shkala">'+['Nominal','Ordinal','Scale'].map(function(o){return '<option'+(v.meas===o?' selected':'')+'>'+o+'</option>';}).join('')+'</select></td><td><input type="text" data-i="'+i+'" data-f="miss" value="'+esc(v.miss||'')+'" size="6" placeholder="None" aria-label="missing value"></td><td style="white-space:normal;max-width:200px">'+esc(u.slice(0,6).join(', ')+(u.length>6?' …':''))+'</td></tr>';});
+      P.innerHTML=h+'</tbody></table><p class="a09-note">Name: starts with a letter; only Latin letters, digits and _ (no spaces, ≤ 16 characters). Several missing values: “98, 99”.</p>';
+      P.querySelectorAll('input,select').forEach(function(el){el.addEventListener('change',function(){var i=+el.getAttribute('data-i'),f=el.getAttribute('data-f');S.vars[i][f]=el.value.trim();if(f==='name'){el.className=nameOk(S.vars[i].name)?'':'bad';if(!nameOk(S.vars[i].name))say('⚠ «'+esc(S.vars[i].name)+'» is not a valid name.');else say('');}save();tasks();});});
       return;
     }
     if(panel==='rc'){
       var sc=S.vars.map(function(v,i){return [v,i];}).filter(function(p){return p[0].meas==='Scale';});
-      h='<p class="a09-note">Transform ▸ Recode into Different Variables. Rules: 18–24 → «18–24», 25–34 → «25–34», 35 and older → «35+». Missing values → missing.</p><div class="a09-row">Source: <select class="a09-src">'+sc.map(function(p){return '<option value="'+p[1]+'">'+esc(p[0].name)+'</option>';}).join('')+'</select> → New variable: <input type="text" class="a09-nn" value="yosh_guruh" size="12"><button type="button" class="btn sm primary a09-rc">▶ Run</button></div>';
+      h='<p class="a09-note">Transform ▸ Recode into Different Variables. Rules: 18–24 → «18–24», 25–34 → «25–34», 35 and over → «35+». Missing values → missing value.</p><div class="a09-row">Source: <select class="a09-src">'+sc.map(function(p){return '<option value="'+p[1]+'">'+esc(p[0].name)+'</option>';}).join('')+'</select> → New variable: <input type="text" class="a09-nn" value="yosh_guruh" size="12"><button type="button" class="btn sm primary a09-rc">▶ Execute</button></div>';
       P.innerHTML=h;
       if(P.querySelector('.a09-src option[value="2"]')) P.querySelector('.a09-src').value='2';
       P.querySelector('.a09-rc').onclick=function(){
@@ -1108,10 +1108,10 @@ print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
         var vals=S.rows.map(function(r){var x=r[src];if(isMiss(v,x))return null;return x<=24?'18–24':(x<=34?'25–34':'35+');});
         if(j<0){j=S.vars.length;S.vars.push({lab:v.lab+' (guruhlar)',name:nn,meas:'Ordinal',miss:''});S.rows.forEach(function(r){r.push(null);});}
         S.rows.forEach(function(r,k){r[j]=vals[k];});
-        var c={'18–24':0,'25–34':0,'35+':0,'yo‘q':0};vals.forEach(function(x){c[x===null?'yo‘q':x]++;});
+        var c={'18–24':0,'25–34':0,'35+':0,'no':0};vals.forEach(function(x){c[x===null?'no':x]++;});
         var good=(src===2&&c['35+']===2&&c['18–24']===10&&c['25–34']===3);
         if(good)S.did.rc=1; save(); tasks();
-        say((good?'✅ ':'⚠ ')+'Recode tayyor: 18–24 — <b>'+c['18–24']+'</b>, 25–34 — <b>'+c['25–34']+'</b>, 35+ — <b>'+c['35+']+'</b>, yo‘q — <b>'+c['yo‘q']+'</b>.'+(src===2&&c['35+']===3?' 35+ guruhida 3 kishi — 99 «aytmadi» kodi ham shu yerga tushdi! Avval Variables’da Missing = 99 qiling.':''));
+        say((good?'✅ ':'⚠ ')+'Recode is ready: 18–24 — <b>'+c['18–24']+'</b>, 25–34 — <b>'+c['25–34']+'</b>, 35+ — <b>'+c['35+']+'</b>, no — <b>'+c['no']+'</b>.'+(src===2&&c['35+']===3?' There are 3 people in the 35+ group: the code 99 “did not say” landed here too! First set Missing = 99 in Variables.':''));
       };
       return;
     }
@@ -1119,8 +1119,8 @@ print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
       var opts=S.vars.map(function(v,i){return '<option value="'+i+'">'+esc(v.name)+' ('+v.meas+')</option>';}).join('');
       h='<div class="a09-row"><b>Frequencies:</b> <select class="a09-fv">'+opts+'</select><button type="button" class="btn sm primary a09-fr">▶</button></div>'+
         '<div class="a09-row"><b>Descriptives:</b> <select class="a09-dv">'+opts+'</select><button type="button" class="btn sm primary a09-de">▶</button></div>'+
-        '<div class="a09-row"><b>Crosstabs:</b> satr <select class="a09-cr">'+opts+'</select> × ustun <select class="a09-cc">'+opts+'</select><button type="button" class="btn sm primary a09-ct">▶</button></div>'+
-        '<p class="a09-note">The results are written to the 📄 Output window.</p>';
+        '<div class="a09-row"><b>Crosstabs:</b> rows <select class="a09-cr">'+opts+'</select> × columns <select class="a09-cc">'+opts+'</select><button type="button" class="btn sm primary a09-ct">▶</button></div>'+
+        '<p class="a09-note">Results are written to the 📄 Output window.</p>';
       P.innerHTML=h;
       P.querySelector('.a09-cr').value='3'; P.querySelector('.a09-cc').value='4'; P.querySelector('.a09-fv').value='4'; P.querySelector('.a09-dv').value='2';
       P.querySelector('.a09-fr').onclick=function(){freq(+P.querySelector('.a09-fv').value);};
@@ -1129,7 +1129,7 @@ print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
       return;
     }
     if(panel==='out'){
-      P.innerHTML=outs.length?outs.join(''):'<p class="a09-note">The Output is empty. Run an analysis in the 📊 Analyze window.</p>';
+      P.innerHTML=outs.length?outs.join(''):'<p class="a09-note">Output is empty. Run an analysis in the 📊 Analyze window.</p>';
       return;
     }
   }
@@ -1139,24 +1139,24 @@ print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
     var h='<div class="a09-cap">Frequencies: '+esc(v.name)+'</div><div class="a09-note">'+esc(v.lab)+'</div><table><thead><tr><th></th><th>Frequency</th><th>Percent</th><th>Valid Percent</th><th>Cumulative Percent</th></tr></thead><tbody>';
     u.forEach(function(c){var f=xs.filter(function(x){return x===c;}).length, vp=f/V*100; cum+=vp; h+='<tr><td>'+esc(c)+'</td><td class="n">'+f+'</td><td class="n">'+f1(f/N*100)+'</td><td class="n">'+f1(vp)+'</td><td class="n">'+(v.meas==='Nominal'?'':f1(cum))+'</td></tr>';});
     h+='<tr><td><b>Total (valid)</b></td><td class="n">'+V+'</td><td class="n">'+f1(V/N*100)+'</td><td class="n">100.0</td><td></td></tr><tr><td class="m">Missing</td><td class="n">'+miss+'</td><td class="n">'+f1(miss/N*100)+'</td><td></td><td></td></tr><tr><td><b>Total</b></td><td class="n">'+N+'</td><td class="n">100.0</td><td></td><td></td></tr></tbody></table>';
-    if(v.meas==='Scale'&&u.length>8) h+='<div class="a09-warn">⚠ A Scale variable has many unique values — Descriptives or Recode is more convenient.</div>';
-    if(v.meas==='Nominal') h+='<div class="a09-note">Nominal variable — cumulative percent was not shown.</div>';
+    if(v.meas==='Scale'&&u.length>8) h+='<div class="a09-warn">⚠ A Scale variable has many unique values; Descriptives or Recode is more convenient.</div>';
+    if(v.meas==='Nominal') h+='<div class="a09-note">Nominal variable, so cumulative percentage is not shown.</div>';
     if(i===4) S.did.fr=1;
     emit(h);
   }
   function desc(i){
     var v=S.vars[i], xs=col(i), N=xs.length;
-    if(v.meas!=='Scale'||xs.some(function(x){return x!==null&&!isMiss(v,x)&&typeof x!=='number';})){emit('<div class="a09-cap">Descriptives: '+esc(v.name)+'</div><div class="a09-warn">⚠ '+esc(v.name)+' — '+v.meas+(xs.some(function(x){return typeof x==='string';})?', matnli':'')+' variable. The mean and SD are meaningful only for Scale (quantitative) variables. Use Frequencies for categories.</div>');return;}
+    if(v.meas!=='Scale'||xs.some(function(x){return x!==null&&!isMiss(v,x)&&typeof x!=='number';})){emit('<div class="a09-cap">Descriptives: '+esc(v.name)+'</div><div class="a09-warn">⚠ '+esc(v.name)+' — '+v.meas+(xs.some(function(x){return typeof x==='string';})?', text':'')+' variable. Mean and SD are meaningful only for Scale (quantitative) variables. Use Frequencies for categories.</div>');return;}
     var a=xs.filter(function(x){return !isMiss(v,x);}), n=a.length, s=0; a.forEach(function(x){s+=x;}); var mu=s/n, q=0; a.forEach(function(x){q+=(x-mu)*(x-mu);}); var b=a.slice().sort(function(p,r){return p-r;}), me=n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2;
     var h='<div class="a09-cap">Descriptives: '+esc(v.name)+'</div><div class="a09-note">'+esc(v.lab)+'</div><table><thead><tr><th>N (valid)</th><th>Missing</th><th>Mean</th><th>Median</th><th>Std. Deviation</th><th>Minimum</th><th>Maximum</th></tr></thead><tbody><tr><td class="n">'+n+'</td><td class="n">'+(N-n)+'</td><td class="n">'+f2(mu)+'</td><td class="n">'+f2(me)+'</td><td class="n">'+f2(Math.sqrt(q/(n-1)))+'</td><td class="n">'+b[0]+'</td><td class="n">'+b[n-1]+'</td></tr></tbody></table>';
-    if(i===2&&n===16) h+='<div class="a09-warn">⚠ Maximum = 99! «Aytmadi» kodi yosh sifatida hisoblandi. Variables’da Missing = 99 qiling.</div>';
+    if(i===2&&n===16) h+='<div class="a09-warn">⚠ Maximum = 99! The “did not say” code was counted as an age. Set Missing = 99 in Variables.</div>';
     if(i===2&&n===15) S.did.de=1;
     emit(h);
   }
   function cross(r,c){
     if(r===c){say('Choose different variables for the row and the column.');return;}
     var vr=S.vars[r], vc=S.vars[c], R=cats(r), C=cats(c);
-    if(vr.meas==='Scale'||vc.meas==='Scale'){emit('<div class="a09-cap">Crosstabs</div><div class="a09-warn">⚠ A crosstab is for categorical (Nominal/Ordinal) variables. Recode a Scale variable first.</div>');return;}
+    if(vr.meas==='Scale'||vc.meas==='Scale'){emit('<div class="a09-cap">Crosstabs</div><div class="a09-warn">⚠ A crosstab is for categorical (Nominal/Ordinal) variables. Recode the Scale variable first.</div>');return;}
     var O=R.map(function(){return C.map(function(){return 0;});}), N=0;
     S.rows.forEach(function(row){var a=row[r],b=row[c];if(isMiss(vr,a)||isMiss(vc,b))return;O[R.indexOf(a)][C.indexOf(b)]++;N++;});
     var rt=O.map(function(x){return x.reduce(function(p,q){return p+q;},0);}), ctot=C.map(function(_,j){return O.reduce(function(p,x){return p+x[j];},0);});
@@ -1168,12 +1168,12 @@ print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
     var df=(R.length-1)*(C.length-1), p=df>0?gammq(df/2,x2/2):1;
     h+='<div class="a09-cap">Chi-Square Tests</div><table><thead><tr><th></th><th>Value</th><th>df</th><th>Asymp. Sig. (2-sided)</th></tr></thead><tbody><tr><td>Pearson Chi-Square</td><td class="n">'+f2(x2)+'</td><td class="n">'+df+'</td><td class="n">'+(p<0.001?'&lt;.001':p.toFixed(3).replace(/^0/,''))+'</td></tr><tr><td>N of Valid Cases</td><td class="n">'+N+'</td><td></td><td></td></tr></tbody></table>';
     h+='<div class="a09-note">'+low+' cells ('+f1(low/(R.length*C.length)*100)+'%) have expected count less than 5.</div>';
-    if(low>0) h+='<div class="a09-warn">⚠ There are cells with an expected frequency below 5 — the chi-square result is approximate. A larger sample or Fisher’s exact test is needed.</div>';
+    if(low>0) h+='<div class="a09-warn">⚠ Some cells have an expected frequency below 5, so the chi-square result is approximate. A larger sample or Fisher\'s exact test is needed.</div>';
     if((r===3&&c===4)||(r===4&&c===3)) S.did.ct=1;
     emit(h);
   }
   w.querySelectorAll('.a09-top button').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-p'));});});
-  w.querySelector('.a09-reset').onclick=function(){if(!confirm('All your work in the simulator will be erased. Continue?'))return;S={vars:[],rows:[],did:{}};outs=[];save();say('');tasks();show('imp');};
+  w.querySelector('.a09-reset').onclick=function(){if(!confirm('All your work in the simulator will be deleted. Continue?'))return;S={vars:[],rows:[],did:{}};outs=[];save();say('');tasks();show('imp');};
   tasks(); show(S.rows.length?'vv':'imp');
 })();
 </script>
@@ -1374,7 +1374,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1386,7 +1386,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1497,7 +1497,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

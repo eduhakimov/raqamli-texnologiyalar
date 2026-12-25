@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">The English and Russian interface names of Excel are given next to the terms.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Workbook (Workbook / Книга)","d":"A single Excel file (.xlsx). It may consist of several worksheets."},
-   {"t":"Worksheet (Worksheet / Лист)","d":"One table page inside a workbook. You switch between them using the tabs at the bottom: \"Raw_data\", \"Codes\", \"Analysis\"."},
-   {"t":"Cell (Cell / Ячейка)","d":"The intersection of a column and a row. The smallest \"nest\" of data: one value in one cell."},
-   {"t":"Cell address (Address)","d":"Column letter + row number: C7 — column C, row 7. It is shown in the Name Box."},
-   {"t":"Range (Range / Диапазон)","d":"Kataklar to‘plami: A2:F301 — A2 dan F301 gacha to‘rtburchak soha."},
-   {"t":"Formula bar (Formula bar)","d":"The line where the real content of the selected cell is shown and edited. What is displayed in the cell may differ from the value inside it!"},
-   {"t":"O‘zgaruvchi (variable)","d":"In the sociological sense: a characteristic that varies across respondents (gender, age, region, answer). In a table — one column."},
-   {"t":"Kodlash (coding)","d":"Expressing answer options as numbers: 1 — \"Male\", 2 — \"Female\". Numbers are easy to count and analyze."},
-   {"t":"Data Validation (Data Validation)","d":"An Excel tool that ensures that only an allowed value (for example, years 1–4) is entered in a cell."},
-   {"t":"Smart table (Format as Table, Ctrl+T)","d":"Turning a range into a named table: automatic filter, banded rows, and the format spreading to new rows by itself."}
+   {"t":"Workbook","d":"One Excel file (.xlsx). It can contain several worksheets."},
+   {"t":"Worksheet","d":"One sheet of cells inside a workbook. You switch between them with the tabs at the bottom: “Raw_data”, “Codes”, “Analysis”."},
+   {"t":"Cell","d":"The intersection of a column and a row. The smallest “box” for data: one value per cell."},
+   {"t":"Cell address","d":"Column letter + row number: C7 is column C, row 7. It is shown in the Name Box."},
+   {"t":"Range","d":"A block of cells: A2:F301 is the rectangle from A2 to F301."},
+   {"t":"Formula bar","d":"The line where the real content of the selected cell is shown and edited. What a cell displays may differ from the value inside it!"},
+   {"t":"Variable","d":"In sociological terms: a characteristic that varies across respondents (sex, age, area, answer). In a table it is one column."},
+   {"t":"Coding","d":"Expressing answer options as numbers: 1 = “Male”, 2 = “Female”. Numbers are easy to count and analyse."},
+   {"t":"Data Validation","d":"An Excel tool that ensures only allowed values can be entered in a cell (for example, year of study 1–4)."},
+   {"t":"Smart table (Format as Table, Ctrl+T)","d":"Turning a range into a named table: automatic filter, banded rows, formatting that spreads to new rows by itself."}
   ]
   </script></div>
 </section>
@@ -698,7 +698,7 @@ code{color:var(--accent)}
       <rect x="40" y="174" width="960" height="168" fill="#fff"/>
       <g stroke="#E1DFDD"><path d="M40 198H1000M40 222H1000M40 246H1000M40 270H1000M40 294H1000M40 318H1000M40 342H1000"/><path d="M145 174V342M265 174V342M385 174V342M505 174V342M625 174V342M745 174V342M865 174V342"/></g>
       <g font-family="Calibri,Segoe UI,sans-serif" font-size="13" fill="#323130"><text x="48" y="191" font-weight="700">ID</text><text x="150" y="191" font-weight="700">sex</text><text x="270" y="191" font-weight="700">yosh</text><text x="390" y="191" font-weight="700">year</text><text x="510" y="191" font-weight="700">region</text><text x="630" y="191" font-weight="700">hour</text>
-        <text x="48" y="215">R001</text><text x="150" y="215">1</text><text x="378" y="215" text-anchor="end">18</text><text x="498" y="215" text-anchor="end">1</text><text x="510" y="215">Andijan city</text><text x="738" y="215" text-anchor="end">3,5</text>
+        <text x="48" y="215">R001</text><text x="150" y="215">1</text><text x="378" y="215" text-anchor="end">18</text><text x="498" y="215" text-anchor="end">1</text><text x="510" y="215">Andijon sh.</text><text x="738" y="215" text-anchor="end">3,5</text>
         <text x="48" y="239">R002</text><text x="150" y="239">2</text><text x="378" y="239" text-anchor="end">19</text><text x="498" y="239" text-anchor="end">2</text><text x="510" y="239">Asaka</text><text x="738" y="239" text-anchor="end">2</text></g>
       <rect x="265" y="222" width="120" height="24" fill="none" stroke="#107C41" stroke-width="2.5"/><rect x="380" y="241" width="6" height="6" fill="#107C41"/>
       <rect y="342" width="1000" height="170" fill="#fff"/>
@@ -708,15 +708,15 @@ code{color:var(--accent)}
       <g font-family="Segoe UI,sans-serif" font-size="12" fill="#fff"><text x="12" y="531">Ready</text><text x="560" y="531">Average: 18,5    Count: 2    Sum: 37</text><text x="860" y="531">▦ ▤ ─●─ 100%</text></g>
     </svg>
     <script type="application/json">
-    [{"x":36,"y":10,"t":"Data tab (Data / Данные)","d":"The most important tab for a sociologist: getting data from CSV and other sources, sorting, filtering, splitting text into columns, removing duplicates, data validation, grouping."},
-     {"x":4,"y":25,"t":"Name Box (Name Box)","d":"The address of the selected cell (C3) or the name of a range. If you type <code>F300</code> into it and press Enter, you jump straight to that cell."},
-     {"x":15,"y":25,"t":"Formula bar (Formula bar)","d":"The real content of the cell. A cell may show \"19\" while holding a formula or \"19 \" (text with a space) — if in doubt, look at the formula bar."},
-     {"x":32.5,"y":31,"t":"Ustun sarlavhasi (A, B, C…)","d":"Columns are marked with letters: A…Z, AA…AZ… the last is XFD (column 16 384). In a sociological table each column is one variable."},
-     {"x":2,"y":44.5,"t":"Satr raqami (1, 2, 3…)","d":"Rows are numbered from 1 to 1 048 576. In a sociological table row 1 holds the headers and each of the rest is one respondent."},
-     {"x":32.5,"y":43.5,"t":"Faol katak","d":"The cell with the green frame is where you are working now. The square in the bottom-right corner is the fill handle: if you drag it, the value or series continues."},
-     {"x":5,"y":47,"t":"Text on the left, numbers on the right","d":"By default Excel aligns text to the left and numbers and dates to the right. If a number \"sticks\" to the left — it means Excel understood it as <b>text</b>!"},
-     {"x":5,"y":93.5,"t":"Worksheet tabs","d":"Bitta kitobda bir nechta varaq: xom ma’lumot, kodlar ro‘yxati, tozalangan nusxa, tahlil. ⊕ — yangi varaq; ikki marta bosib — nomini o‘zgartirish."},
-     {"x":62,"y":98,"t":"Status bar (Status bar)","d":"If you select several numeric cells, Excel shows the average, count and sum even without a formula — very handy for a quick check."}]
+    [{"x":36,"y":10,"t":"Data tab","d":"The most important tab for a sociologist: importing data from CSV and other sources, sorting, filtering, Text to Columns, removing duplicates, data validation, grouping."},
+     {"x":4,"y":25,"t":"Name Box","d":"The address of the selected cell (C3) or the name of a range. Type <code>F300</code> there and press Enter to jump straight to that cell."},
+     {"x":15,"y":25,"t":"Formula bar","d":"The real content of a cell. A cell may show “19” while holding a formula or “19 ” (text with a space): if in doubt, check the formula bar."},
+     {"x":32.5,"y":31,"t":"Column header (A, B, C…)","d":"Columns are labelled with letters: A…Z, AA…AZ… the last is XFD (column 16,384). In a sociological table each column is one variable."},
+     {"x":2,"y":44.5,"t":"Row number (1, 2, 3…)","d":"Rows are numbered from 1 to 1,048,576. In a sociological table row 1 holds the headers and every other row is one respondent."},
+     {"x":32.5,"y":43.5,"t":"Active cell","d":"The cell with a green border is where you are working now. The square at its bottom-right corner is the fill handle: drag it to continue a value or a series."},
+     {"x":5,"y":47,"t":"Text on the left, numbers on the right","d":"By default Excel aligns text to the left and numbers and dates to the right. If a number “sticks” to the left, Excel has read it as <b>text</b>!"},
+     {"x":5,"y":93.5,"t":"Worksheet tabs","d":"Several sheets in one workbook: raw data, code list, cleaned copy, analysis. ⊕ adds a new sheet; double-click to rename."},
+     {"x":62,"y":98,"t":"Status bar","d":"When several numeric cells are selected, Excel shows the average, count and sum without any formula: very handy for a quick check."}]
     </script>
   </div>
 
@@ -761,7 +761,7 @@ code{color:var(--accent)}
   </div>
 
   <h3>Simulator: mini Excel</h3>
-  <p>Click a cell: the name box and the formula bar change. Type a value in the formula bar and press <b>Enter</b>. Try different values: <code>3,5</code>, <code>3.5</code>, <code>007</code>, <code>'007</code>, <code>18 years</code>, <code>2026-11-10</code>, <code>+998901234567</code>. Then turn on <b>“Data Validation”</b> and try entering <code>30</code> in column F or <code>erkak</code> in column B. If you click a column letter, the status bar shows the statistics for that column.</p>
+  <p>Click a cell: the name box and the formula bar change. Type a value in the formula bar and press <b>Enter</b>. Try different values: <code>3,5</code>, <code>3.5</code>, <code>007</code>, <code>'007</code>, <code>18 years</code>, <code>2026-11-10</code>, <code>+998901234567</code>. Then turn on <b>“Data Validation”</b> and try entering <code>30</code> in column F or <code>male</code> in column B. If you click a column letter, the status bar shows the statistics for that column.</p>
   <div class="card" id="m06-sheet">
     <style>
       #m06-sheet .m06-bar{display:flex;gap:8px;align-items:center;margin-bottom:8px}
@@ -800,37 +800,37 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m06-sheet'); if(!w) return;
     var C=['A','B','C','D','E','F'], R=9;
-    var INIT=[['ID','jins','yosh','kurs','hudud','soat'],['R001','1','18','1','Andijan city','3,5'],['R002','2','19','2','Asaka','2'],['R003','2','18','1','Xonobod','4,5'],['R004','1','20','3','Andijan city','1,5'],['R005','2','21','4','Shahrixon','5'],['','','','','',''],['','','','','',''],['','','','','','']];
+    var INIT=[['ID','jins','yosh','kurs','hudud','soat'],['R001','1','18','1','Andijon sh.','3,5'],['R002','2','19','2','Asaka','2'],['R003','2','18','1','Xonobod','4,5'],['R004','1','20','3','Andijon sh.','1,5'],['R005','2','21','4','Shahrixon','5'],['','','','','',''],['','','','','',''],['','','','','','']];
     var D, sr=1, sc=0, col=-1;
-    var RULE={1:{t:'list: 1 (male) or 2 (female)',f:function(v){return v.n!==null&&(v.n===1||v.n===2);}},2:{t:'whole number, from 16 to 60',f:function(v){return v.n!==null&&v.n%1===0&&v.n>=16&&v.n<=60;}},3:{t:'whole number, from 1 to 4',f:function(v){return v.n!==null&&v.n%1===0&&v.n>=1&&v.n<=4;}},5:{t:'number, from 0 to 24 (hours)',f:function(v){return v.n!==null&&v.n>=0&&v.n<=24;}}};
-    function parse(s){ var r={raw:s,n:null,type:'bo‘sh',show:s,note:''};
+    var RULE={1:{t:'list: 1 (male) or 2 (female)',f:function(v){return v.n!==null&&(v.n===1||v.n===2);}},2:{t:'a whole number from 16 to 60',f:function(v){return v.n!==null&&v.n%1===0&&v.n>=16&&v.n<=60;}},3:{t:'a whole number from 1 to 4',f:function(v){return v.n!==null&&v.n%1===0&&v.n>=1&&v.n<=4;}},5:{t:'a number from 0 to 24 (hours)',f:function(v){return v.n!==null&&v.n>=0&&v.n<=24;}}};
+    function parse(s){ var r={raw:s,n:null,type:'empty',show:s,note:''};
       if(s===''){ return r; }
-      if(s.charAt(0)==='='){ r.type='formula'; r.note='We will work with formulas in Lecture 7. This simulator does not calculate them.'; return r; }
-      if(s.charAt(0)==='\''){ r.type='matn'; r.show=s.slice(1); r.note='Apostrof (\') — «buni matn deb saqla» degan belgi. Katakda ko‘rinmaydi, boshidagi nollar saqlanadi.'; return r; }
+      if(s.charAt(0)==='='){ r.type='formula'; r.note='We work with formulas in Lecture 7. This simulator does not calculate them.'; return r; }
+      if(s.charAt(0)==='\''){ r.type='matn'; r.show=s.slice(1); r.note='An apostrophe (\') means “store this as text”. It is not visible in the cell, and leading zeros are kept.'; return r; }
       var m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/)||null, m2=s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
-      if(m||m2){ var y=m?+m[1]:+m2[3], mo=m?+m[2]:+m2[2], d=m?+m[3]:+m2[1]; var dt=Date.UTC(y,mo-1,d), base=Date.UTC(1899,11,30); if(mo>=1&&mo<=12&&d>=1&&d<=31){ r.type='sana'; r.n=Math.round((dt-base)/864e5); r.show=(d<10?'0':'')+d+'.'+(mo<10?'0':'')+mo+'.'+y; r.note='Excel stores a date as a number: inside it is '+r.n+' (1900-yildan beri kunlar). Shuning uchun u o‘ngga tekislangan.'; return r; } }
+      if(m||m2){ var y=m?+m[1]:+m2[3], mo=m?+m[2]:+m2[2], d=m?+m[3]:+m2[1]; var dt=Date.UTC(y,mo-1,d), base=Date.UTC(1899,11,30); if(mo>=1&&mo<=12&&d>=1&&d<=31){ r.type='sana'; r.n=Math.round((dt-base)/864e5); r.show=(d<10?'0':'')+d+'.'+(mo<10?'0':'')+mo+'.'+y; r.note='Excel stores a date as a number: internally it is '+r.n+' (days since 1900). That is why it is right-aligned.'; return r; } }
       if(/^[+-]?\d+(,\d+)?$/.test(s)){ var t=s.replace(',','.'); r.n=parseFloat(t); r.type='son'; r.show=String(r.n).replace('.',',');
-        if(/^\+?\d{11,}$/.test(s)){ r.show=(r.n/Math.pow(10,String(Math.floor(r.n)).length-1)).toFixed(5).replace('.',',')+'E+'+(String(Math.floor(r.n)).length-1); r.note='A 12-digit number — Excel shows it in exponential form and drops the "+" sign. A phone number must be text!'; }
-        else if(/^0\d/.test(s)){ r.note='Boshidagi nol(lar) yo‘qoldi: «'+s+'» → '+r.show+'. ID yoki kod uchun bu xato! Apostrof qo‘ying: \''+s; }
-        else r.note='A number — is right-aligned and takes part in calculations.'; return r; }
-      if(/^\d+\.\d+$/.test(s)){ r.type='matn'; r.note='In the Uzbek/Russian regional settings the decimal separator is a <b>comma</b>. «'+s+'» is not a number, it has become text (sometimes it turns into a date!). Note that it is left-aligned.'; return r; }
-      if(/^\d+\s*\/\s*\d+$/.test(s)){ r.type='sana'; r.note='Excel «'+s+'» as a <b>date</b>, not a fraction! For a fraction, type 0,5.'; return r; }
-      r.type='matn'; if(/\d/.test(s)) r.note='Digits and letters mixed — this is <b>text</b>. It does not take part in calculations. Put the unit in the header and leave only the number in the cell.'; else if(s!==s.trim()) r.note='There is a space at the end/beginning — "Andijon" and "Andijon " are two different values for Excel!'; else r.note='Text — is left-aligned.'; return r; }
+        if(/^\+?\d{11,}$/.test(s)){ r.show=(r.n/Math.pow(10,String(Math.floor(r.n)).length-1)).toFixed(5).replace('.',',')+'E+'+(String(Math.floor(r.n)).length-1); r.note='A 12-digit number: Excel shows it in exponential form and drops the “+” sign. A phone number must be text!'; }
+        else if(/^0\d/.test(s)){ r.note='Leading zero(s) lost: «'+s+'» → '+r.show+'. For an ID or code this is an error! Add an apostrophe: \''+s; }
+        else r.note='A number is right-aligned and takes part in calculations.'; return r; }
+      if(/^\d+\.\d+$/.test(s)){ r.type='matn'; r.note='In Uzbek/Russian regional settings the decimal separator is a <b>comma</b>. «'+s+'» has become text, not a number (sometimes it even turns into a date!). Notice that it is left-aligned.'; return r; }
+      if(/^\d+\s*\/\s*\d+$/.test(s)){ r.type='sana'; r.note='Excel «'+s+'» is read by Excel as a <b>date</b>, not a fraction! For a fraction type 0,5.'; return r; }
+      r.type='matn'; if(/\d/.test(s)) r.note='Digits and letters mixed: this is <b>text</b>. It takes no part in calculations. Put the unit in the header and leave only the number in the cell.'; else if(s!==s.trim()) r.note='There is a space at the start or end: to Excel “Andijon” and “Andijon ” are two different values!'; else r.note='Text is left-aligned.'; return r; }
     function draw(){
       var h=w.querySelector('.m06-h'); h.innerHTML='<th></th>'; C.forEach(function(c,j){ var th=document.createElement('th'); th.textContent=c; if(j===col) th.className='on'; th.addEventListener('click',function(){ col=(col===j?-1:j); draw(); stat(); }); h.appendChild(th); });
       var b=w.querySelector('.m06-b'); b.innerHTML='';
       for(var i=0;i<R;i++){ var tr=document.createElement('tr'); var th=document.createElement('th'); th.textContent=i+1; tr.appendChild(th);
         for(var j=0;j<C.length;j++){ (function(i,j){ var td=document.createElement('td'); var v=parse(D[i][j]); td.textContent=v.show; var cl=[]; if(i===0&&D[i][j]) cl.push('hd'); if(v.type==='son'||v.type==='sana') cl.push('num'); if(i===sr&&j===sc) cl.push('sel'); if(j===col) cl.push('colsel'); if(D.bad&&D.bad[i+'_'+j]) cl.push('bad'); td.className=cl.join(' '); td.addEventListener('click',function(){ sr=i; sc=j; draw(); info(); }); tr.appendChild(td); })(i,j); }
         b.appendChild(tr); } }
-    function info(r,c,pre){ w.querySelector('.m06-nb').value=C[sc]+(sr+1); w.querySelector('.m06-in').value=D[sr][sc]; if(r===undefined){r=sr;c=sc;} var v=parse(D[r][c]); var t=r===0?'Header (variable name)':'Turi: <b>'+v.type+'</b>'; w.querySelector('.m06-info').innerHTML=(pre||'')+'<b>'+C[c]+(r+1)+'</b> · '+t+(v.note?' — '+v.note:''); }
+    function info(r,c,pre){ w.querySelector('.m06-nb').value=C[sc]+(sr+1); w.querySelector('.m06-in').value=D[sr][sc]; if(r===undefined){r=sr;c=sc;} var v=parse(D[r][c]); var t=r===0?'Header (variable name)':'Type: <b>'+v.type+'</b>'; w.querySelector('.m06-info').innerHTML=(pre||'')+'<b>'+C[c]+(r+1)+'</b> · '+t+(v.note?' — '+v.note:''); }
     function stat(){ var s=w.querySelector('.m06-s1'); if(col<0){ s.textContent='Ready'; return; } var n=0,k=0,sum=0; for(var i=1;i<R;i++){ var v=parse(D[i][col]); if(D[i][col]!=='') k++; if(v.type==='son'){ n++; sum+=v.n; } }
-      s.textContent=n?('O‘rtacha: '+(Math.round(sum/n*100)/100).toString().replace('.',',')+'    Soni: '+k+'    Yig‘indi: '+(Math.round(sum*100)/100).toString().replace('.',',')):('Soni: '+k+'   (sonli qiymat yo‘q — o‘rtacha hisoblanmaydi)'); }
+      s.textContent=n?('Average: '+(Math.round(sum/n*100)/100).toString().replace('.',',')+'    Count: '+k+'    Sum: '+(Math.round(sum*100)/100).toString().replace('.',',')):('Count: '+k+'   (no numeric value: the average is not calculated)'); }
     function commit(){ var val=w.querySelector('.m06-in').value, al=w.querySelector('.m06-alert'); al.classList.remove('on');
-      if(sr>0&&RULE[sc]&&w.querySelector('.m06-dv').checked&&val!==''&&!RULE[sc].f(parse(val))){ al.classList.add('on'); w.querySelector('.m06-am').innerHTML='«'+val.replace(/</g,'&lt;')+'» qiymati '+C[sc]+' — it breaks the rule: <b>'+RULE[sc].t+'</b>. Qayta kiriting.'; return; }
-      D[sr][sc]=val; if(D.bad) delete D.bad[sr+'_'+sc]; var pr=sr; if(sr<R-1) sr++; draw(); info(pr,sc,'Kiritildi → '); stat(); }
+      if(sr>0&&RULE[sc]&&w.querySelector('.m06-dv').checked&&val!==''&&!RULE[sc].f(parse(val))){ al.classList.add('on'); w.querySelector('.m06-am').innerHTML='«'+val.replace(/</g,'&lt;')+'” value '+C[sc]+' does not fit the column rule: <b>'+RULE[sc].t+'</b>. Enter it again.'; return; }
+      D[sr][sc]=val; if(D.bad) delete D.bad[sr+'_'+sc]; var pr=sr; if(sr<R-1) sr++; draw(); info(pr,sc,'Entered → '); stat(); }
     w.querySelector('.m06-in').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); commit(); } });
     w.querySelector('.m06-ok').addEventListener('click',commit);
-    w.querySelector('.m06-circ').addEventListener('click',function(){ D.bad={}; var n=0; for(var i=1;i<R;i++) for(var j in RULE){ if(D[i][j]!==''&&!RULE[j].f(parse(D[i][j]))){ D.bad[i+'_'+j]=1; n++; } } draw(); w.querySelector('.m06-info').innerHTML=n?('⭕ '+n+' cells do not match the rule (red circles). Validation was turned off when they were entered, or they were pasted in.'):'✅ All values match the rules.'; });
+    w.querySelector('.m06-circ').addEventListener('click',function(){ D.bad={}; var n=0; for(var i=1;i<R;i++) for(var j in RULE){ if(D[i][j]!==''&&!RULE[j].f(parse(D[i][j]))){ D.bad[i+'_'+j]=1; n++; } } draw(); w.querySelector('.m06-info').innerHTML=n?('⭕ '+n+' cell(s) break the rules (red circle). They were entered with validation off or pasted in.'):'✅ All values comply with the rules.'; });
     w.querySelector('.m06-rs').addEventListener('click',reset);
     function reset(){ D=INIT.map(function(r){return r.slice();}); sr=1; sc=0; col=-1; w.querySelector('.m06-alert').classList.remove('on'); draw(); info(); stat(); }
     reset();
@@ -838,10 +838,10 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-tf" data-title="Quick check: Topic 6.1"><script type="application/json">
-  [{"s":"D15 — the cell at the intersection of column D and row 15.","a":true,"e":"Address: first the column letter, then the row number."},
-   {"s":"If a number in a cell is left-aligned, Excel may have understood it as text.","a":true,"e":"By default numbers are right-aligned and text is left-aligned."},
-   {"s":"If you simply type the ID number \"007\", Excel keeps it unchanged.","a":false,"e":"It turns into 7 as a number. To keep it as text, use '007 or set the column format to \"Text\"."},
-   {"s":"One Excel file may contain several worksheets.","a":true,"e":"Kitob — varaqlar to‘plami: xom ma’lumot, kodlar, tahlil va h.k."}]
+  [{"s":"D15 is the cell where column D meets row 15.","a":true,"e":"An address is the column letter first, then the row number."},
+   {"s":"If a number in a cell is left-aligned, Excel may have read it as text.","a":true,"e":"By default numbers are right-aligned and text is left-aligned."},
+   {"s":"If you type the ID number “007” in the usual way, Excel stores it unchanged.","a":false,"e":"As a number it becomes 7. To keep it as text, type '007 or set the column format to “Text”."},
+   {"s":"One Excel file can contain several worksheets.","a":true,"e":"A workbook is a set of sheets: raw data, codes, analysis and so on."}]
   </script></div>
 </section>
 
@@ -918,10 +918,10 @@ code{color:var(--accent)}
   </ol>
 
   <div class="w-quiz" data-title="Which table is structured correctly?"><script type="application/json">
-  [{"q":"The gender and age of three respondents. Which structure is right for analysis?","o":["Satrlar: R001, R002, R003; ustunlar: id | jins | yosh","Satrlar: jins, yosh; ustunlar: R001, R002, R003","Bitta katakda: «R001: erkak, 18; R002: ayol, 19…»","Each respondent on a separate sheet"],"a":0,"e":"Row — respondent, column — variable. This structure can be sorted, filtered and analyzed."},
-   {"q":"How is the question \"Which networks do you use? (multiple answers)\" entered?","o":["Each network — a separate column, 1/0","In one cell: \"Telegram, YouTube\"","Only the first ticked answer","A new row for each answer"],"a":0,"e":"Each option is a separate binary (1/0) variable — then the percentage of each network is easy to calculate."},
-   {"q":"A respondent did not answer the \"monthly income\" question. What goes in the cell?","o":["It is left empty, or a special code from the codebook (for example, 99)","0","«yo‘q» so‘zi","O‘rtacha daromad"],"a":0,"e":"0 is counted as a real value and distorts the result. A missing value is marked separately."},
-   {"q":"Which variable name in the header row is the most convenient?","o":["q5_chastota","5. How often do you use the digital library?","Question 5 (frequency) — important!","(birlashtirilgan katak) 5-savol"],"a":0,"e":"A short, space-free, unique name. The full text goes in the codebook."}]
+  [{"q":"The sex and age of three respondents. Which layout is right for analysis?","o":["Rows: R001, R002, R003; columns: id | jins | yosh","Rows: jins, yosh; columns: R001, R002, R003","In one cell: “R001: male, 18; R002: female, 19…”","Each respondent on a separate sheet"],"a":0,"e":"A row is a respondent, a column is a variable. This layout can be sorted, filtered and analysed."},
+   {"q":"How is the question “Which networks do you use? (several answers)” entered?","o":["Each network in its own column, 1/0","“Telegram, YouTube” in one cell","Only the first answer ticked","A new row for each answer"],"a":0,"e":"Each option is a separate binary (1/0) variable, so the percentage for each network is then easy to calculate."},
+   {"q":"A respondent did not answer the question about monthly income. What goes in the cell?","o":["It is left blank or given a special code from the codebook (for example, 99)","0","the word “no”","Average income"],"a":0,"e":"0 would be counted as a real value and distort the result. A missing value is marked separately."},
+   {"q":"Which variable name is most convenient in the header row?","o":["q5_chastota","5. How often do you use the digital library?","Question 5 (frequency): important!","(merged cell) Question 5"],"a":0,"e":"A short, unique name with no spaces. The full wording goes in the codebook."}]
   </script></div>
 </section>
 
@@ -963,11 +963,11 @@ code{color:var(--accent)}
   <p>Validation (<span class="menu">Data → Data Validation</span>) has three parts: the <b>criteria</b> (which values are allowed), the <b>input message</b> (a tip shown when you move to the cell) and the <b>error alert</b> (for a wrong value: “Stop”, “Warning” or “Information”). As you saw in the simulator, wrong values entered before validation was turned on are marked with red circles by the “Circle Invalid Data” command.</p>
 
   <div class="w-match" data-title="Tasks and Excel tools"><script type="application/json">
-  [["Only 1–4 may be entered in the year column","Data validation"],["Headers stay visible even at row 300","Sohalarni mahkamlash"],["One questionnaire has been entered twice","Dublikatlarni o‘chirish"],["Seeing only the answers from Asaka district","Filtr"],["A gender × year table in a few clicks","PivotTable"],["Values above 6 hours a day automatically in color","Conditional formatting"],["Importing a Google Forms CSV file","Get Data (Power Query)"]]
+  [["Only 1–4 may be entered in the year-of-study column","Data validation"],["Headers stay visible even at row 300","Freeze panes"],["One questionnaire was entered twice","Remove Duplicates"],["Viewing only the answers from Asaka district","Filter"],["A sex × year-of-study table in a few clicks","PivotTable"],["Values above 6 hours a day highlighted automatically","Conditional formatting"],["Importing a Google Forms CSV file","Get Data (Power Query)"]]
   </script></div>
 
   <div class="w-kbd" data-title="Excel: buttons for working with data"><script type="application/json">
-  [{"k":"Ctrl+T","d":"Turn a range into a smart table"},{"k":"Ctrl+Shift+L","d":"Turn the filter on/off"},{"k":"Ctrl+1","d":"The Format Cells window"},{"k":"Ctrl+Down","d":"Jump down to the end of the data"},{"k":"Ctrl+Home","d":"A1 katakka qaytish"},{"k":"F2","d":"Cell edit mode"},{"k":"Alt+Enter","d":"A new line inside a cell"},{"k":"Ctrl+;","d":"Insert today’s date"},{"k":"Ctrl+E","d":"Flash Fill"},{"k":"Ctrl+Space","d":"Select the whole column"},{"k":"Shift+Space","d":"Select the whole row"},{"k":"Ctrl+D","d":"Copy the cell above downwards"}]
+  [{"k":"Ctrl+T","d":"Convert a range into a smart table"},{"k":"Ctrl+Shift+L","d":"Turn the filter on or off"},{"k":"Ctrl+1","d":"Format Cells dialog"},{"k":"Ctrl+Down","d":"Jump down to the end of the data"},{"k":"Ctrl+Home","d":"Return to cell A1"},{"k":"F2","d":"Cell editing mode"},{"k":"Alt+Enter","d":"New line inside a cell"},{"k":"Ctrl+;","d":"Insert today’s date"},{"k":"Ctrl+E","d":"Flash Fill"},{"k":"Ctrl+Space","d":"Select the whole column"},{"k":"Shift+Space","d":"Select the whole row"},{"k":"Ctrl+D","d":"Copy the cell above down"}]
   </script></div>
 
   <div class="callout info"><span class="ct">Is it only Excel?</span><p>Google Sheets is free, runs in the browser and supports collaborative editing; Google Forms answers go straight into it. LibreOffice Calc is a free installable alternative. For large-scale and complex statistical analysis, SPSS, jamovi, R or Python are used (Lecture 9). But the principle “one row, one respondent” is the same everywhere.</p></div>
@@ -1002,26 +1002,26 @@ code{color:var(--accent)}
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"Excel stores a date internally as a number.","a":true,"e":"The number of days since 1900: 2026-11-10 → 46336."},
-   {"s":"Coding a \"don’t know\" answer as 0 is the best method.","a":false,"e":"0 counts as a number in calculations. Use a special code (9 or 99) and a note in the codebook."},
+   {"s":"Coding the answer “don’t know” as 0 is the best method.","a":false,"e":"0 is counted as a number. Use a special code (9 or 99) and note it in the codebook."},
    {"s":"A smart table (Ctrl+T) adds filter buttons automatically.","a":true,"e":"Filter buttons appear in the header row."},
-   {"s":"A data validation rule also automatically deletes values entered before it was set up.","a":false,"e":"Eski qiymatlar qoladi; ularni «Noto‘g‘ri ma’lumotlarni belgilash» bilan topish mumkin."},
-   {"s":"When several numbers are selected, the status bar shows the average and sum without a formula.","a":true,"e":"Handy for a quick check."}]
+   {"s":"A data validation rule also automatically deletes values entered before it was set.","a":false,"e":"Old values remain; they can be found with “Circle Invalid Data”."},
+   {"s":"When several numbers are selected, the status bar shows the average and sum without formulas.","a":true,"e":"Handy for a quick check."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 6"><script type="application/json">
-  [{"q":"What does the address B12 mean?","o":["The cell at the intersection of column B and row 12","Column 12 and row B","The range from B to 12","12-varaqdagi B katak"],"a":0,"e":"First the column letter, then the row number."},
-   {"q":"A2:F301 diapazonida nechta satr bor?","o":["300","301","6","299"],"a":0,"e":"2 dan 301 gacha: 301 − 2 + 1 = 300."},
-   {"q":"What does a single row represent in a sociological data table?","o":["One respondent (one questionnaire)","Bitta savolni","One answer option","Bitta hududni"],"a":0,"e":"A row is the unit of observation (the respondent), a column is a variable."},
-   {"q":"A number in a cell is left-aligned. What might this mean?","o":["Excel recognized it as text","The number is too large","Katak himoyalangan","Bu sana"],"a":0,"e":"By default numbers are right-aligned and text is left-aligned."},
-   {"q":"How can the ID number \"0045\" be kept with its leading zeros?","o":["Enter it as text ('0045 or the column format \"Text\")","Shunchaki 0045 yozish","Shriftni o‘zgartirish","Katakni birlashtirish"],"a":0,"e":"As a number it becomes 45."},
-   {"q":"How is a \"multiple answers possible\" question represented in a table?","o":["Each option as a separate 0/1 column","In one column, separated by commas","Only the first answer","A separate sheet for each answer"],"a":0,"e":"Binary (dummy) variables."},
-   {"q":"What is a codebook?","o":["A list of variables, their questions and codes","A list of respondents’ names","A notebook of Excel passwords","Formulalar ro‘yxati"],"a":0,"e":"It explains what each code means."},
-   {"q":"So that the header stays visible even when you reach row 300?","o":["View → Freeze Panes","Filtr","Conditional formatting","Varaqni himoyalash"],"a":0,"e":"Freeze the top row."},
-   {"q":"Which tool ensures that only the values 1–4 are entered in the year column?","o":["Data Validation (Data Validation)","Dublikatlarni o‘chirish","Saralash","Smart table"],"a":0,"e":"Rule: whole number, from 1 to 4."},
-   {"q":"What is the main harm of merged (merge) cells in a sociological table?","o":["It breaks sorting and filtering","Faylni og‘irlashtiradi","Rangni o‘zgartiradi","Chop etilmaydi"],"a":0,"e":"Merge is the enemy of an analysis table."}]
+  [{"q":"What does the address B12 mean?","o":["The cell where column B meets row 12","Column 12 and row B","The range from B to 12","Cell B on sheet 12"],"a":0,"e":"The column letter first, then the row number."},
+   {"q":"How many rows are in the range A2:F301?","o":["300","301","6","299"],"a":0,"e":"From 2 to 301: 301 − 2 + 1 = 300."},
+   {"q":"What does one row represent in a sociological data table?","o":["One respondent (one questionnaire)","One question","One answer option","One region"],"a":0,"e":"A row is a unit of observation (respondent), a column is a variable."},
+   {"q":"A number in a cell is left-aligned. What might this mean?","o":["Excel has recognised it as text","The number is very large","The cell is protected","This date"],"a":0,"e":"By default numbers are right-aligned and text is left-aligned."},
+   {"q":"How do you keep the leading zeros of the ID number “0045”?","o":["Enter it as text ('0045 or column format “Text”)","Simply type 0045","Change the font","Merge the cell"],"a":0,"e":"As a number it becomes just 45."},
+   {"q":"How is a “several answers possible” question represented in a table?","o":["A separate 0/1 column for each option","In one column, separated by commas","Only the first answer","A separate sheet for each answer"],"a":0,"e":"Binary (dummy) variables."},
+   {"q":"What is a codebook?","o":["A list of variables with their questions and codes","A list of respondents’ names","A notebook of Excel passwords","A list of formulas"],"a":0,"e":"It explains what each code means."},
+   {"q":"What do you do to keep the header visible when you scroll down to row 300?","o":["View → Freeze Panes","Filter","Conditional formatting","Protect the sheet"],"a":0,"e":"Freeze Top Row."},
+   {"q":"Which tool ensures that only the values 1–4 are entered in the year-of-study column?","o":["Data Validation","Remove Duplicates","Sorting","Smart table"],"a":0,"e":"Condition: a whole number from 1 to 4."},
+   {"q":"What is the main harm of merged cells in a sociological table?","o":["They break sorting and filtering","They make the file heavier","They change the colour","It is not printed"],"a":0,"e":"Merge is the enemy of an analysis table."}]
   </script></div>
 </section>
 
@@ -1050,7 +1050,7 @@ code{color:var(--accent)}
     <li>On the “Tozalangan” (cleaned) sheet: a smart table, a frozen header, number formats and data validation in at least 2 columns. In the README, write down the cleaning steps you performed.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["The time students spend on social networks (hours per day, main platform, year, gender).","Students’ part-time work (whether they work, field, weekly hours, income range).","Living conditions in the student dormitory (satisfaction level on a Likert scale).","Reading habits (books read per month, genre — multiple answers, format: paper/electronic).","Use of urban public transport (route type, weekly trips, satisfaction).","Online shopping (platforms — multiple answers, monthly number of purchases, payment method).","Students’ involvement in sport (type, weekly sessions, reasons).","Use of messengers in communication with parents (platform, daily messages, language).","Frequency of use of the digital library and satisfaction (Likert matrix, 4 statements).","Students’ free time (activities — multiple answers, weekly hours).","Eating habits (meals per day, frequency of fast food, rating of the canteen).","Motives for choosing a profession (Likert rating of 5 motives, year, gender)."]
+  ["Students’ time on social media (hours per day, main platform, year of study, sex).","Students’ part-time work (whether they work, field, hours per week, income range).","Living conditions in student dormitories (satisfaction on a Likert scale).","Reading habits (books read per month, genre with several answers, format: paper or electronic).","Use of city public transport (type of route, trips per week, satisfaction).","Online shopping (platforms with several answers, purchases per month, payment method).","Students’ participation in sport (type, sessions per week, reasons).","Using messengers to communicate with parents (platform, messages per day, language).","Frequency of digital library use and satisfaction (Likert matrix, 4 statements).","Students’ free time (activities with several answers, hours per week).","Eating habits (meals per day, frequency of fast food, canteen rating).","Motives for choosing a profession (Likert ratings of 5 motives, year of study, sex)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1271,7 +1271,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1394,7 +1394,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

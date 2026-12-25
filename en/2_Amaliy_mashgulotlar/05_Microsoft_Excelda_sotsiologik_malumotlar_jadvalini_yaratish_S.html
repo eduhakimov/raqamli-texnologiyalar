@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"O‘zgaruvchi (variable)","d":"Respondentlar bo‘yicha o‘zgaradigan belgi; jadvalda — bitta ustun. Nomi qisqa: <code>jins</code>, <code>q5_tg</code>."},
-   {"t":"Kod","d":"The number of an answer option: 1 — male, 2 — female. Numbers are quick to enter and easy to count."},
-   {"t":"Codebook","d":"A list of variables, questions, codes and missing-value markers. Kept on a separate «Kodlar» sheet."},
-   {"t":"Nominal o‘zgaruvchi","d":"Tartibsiz toifalar: jins, yashash joyi, platforma. Kod raqami faqat «nom», 2 > 1 degani emas."},
-   {"t":"Ordinal variable","d":"Categories with an order: year of study, the «completely agree … completely disagree» scale."},
-   {"t":"Binary (dummy) variable","d":"A column with only the value 1 or 0: 1 — option selected, 0 — not selected. Used for «multiple answer» questions."},
-   {"t":"Missing value","d":"No answer. Marked with an empty cell or a special code (9, 99), but never with 0."},
-   {"t":"Data Validation","d":"A rule that ensures only permitted values can be entered into a cell: a list, a number range."}
+   {"t":"Variable","d":"A characteristic that varies between respondents; in the table it is one column. The name is short: <code>jins</code>, <code>q5_tg</code>."},
+   {"t":"Code","d":"The number of an answer option: 1 — male, 2 — female. Numbers are quick to enter and easy to count."},
+   {"t":"Codebook","d":"A list of variables, questions, codes and missing value markers. On a separate “Codes” sheet."},
+   {"t":"Nominal variable","d":"Unordered categories: gender, place of residence, platform. The code number is only a “name”; 2 > 1 does not apply."},
+   {"t":"Ordinal variable","d":"The categories have an order: year of study, a “strongly agree … strongly disagree” scale."},
+   {"t":"Binary (dummy) variable","d":"A column with only 1 or 0: 1 means the option is ticked, 0 not ticked. For multiple-response questions."},
+   {"t":"Missing value","d":"There is no answer. It is marked by an empty cell or a special code (9, 99), but never by 0."},
+   {"t":"Data Validation","d":"A rule ensuring that only permitted values are entered in a cell: a list, a number range."}
   ]
   </script></div>
 </section>
@@ -682,10 +682,10 @@ code{color:var(--accent)}
     <tr><td>Open-ended (text)</td><td>Your suggestion</td><td>1 ta</td><td>text (coded later)</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"In a nominal variable, code 2 means «greater» than code 1.","a":false,"e":"Nominal kodlar faqat nom: 2 — ayol, 1 — erkak; tartib yo‘q."},
-   {"s":"A «multiple-answer» question with 7 options takes 7 columns in the table.","a":true,"e":"Each option is a separate 1/0 column."},
-   {"s":"You can type «19 yosh» (19 years old) in the age column, and Excel will understand.","a":false,"e":"It stays as text. Only a number: 19."},
-   {"s":"It is correct to write 0 in the cell of a respondent who gave no answer.","a":false,"e":"0 is a real value. Use an empty cell or the code 9/99."}]
+  [{"s":"In a nominal variable, code 2 means “more” than code 1.","a":false,"e":"Nominal codes are only names: 2 — female, 1 — male; there is no order."},
+   {"s":"A multiple-response question with 7 options takes up 7 columns in the table.","a":true,"e":"Each option is a separate 1/0 column."},
+   {"s":"You can write “19 years” in the age column, Excel will understand.","a":false,"e":"It stays text. A number only: 19."},
+   {"s":"It is right to write 0 in the cell of a respondent who did not answer.","a":false,"e":"0 is a real value. Use an empty cell or the code 9/99."}]
   </script></div>
 </section>
 
@@ -710,7 +710,7 @@ code{color:var(--accent)}
 
   <h3>Procedure</h3>
   <div class="w-order" data-title="Work sequence" data-desc="Put the steps in the correct order."><script type="application/json">
-  ["Analyze the questionnaire questions and build a list of variables","Write the codebook on the «Kodlar» sheet","Write the variable names in row 1 of the «Ma’lumotlar» sheet","Set number formats and validation rules on the columns","Code and enter the questionnaires one by one, row by row","Smart table, freeze panes, set column widths","Check the entered data (wrong values, duplicates)"]
+  ["Analyse the questionnaire items and draw up a list of variables","Write the codebook on the “Codes” sheet","Write the variable names in row 1 of the “Data” sheet","Set number formats and validation rules on the columns","Code and enter the questionnaires one by one, row by row","Set up a smart table, freezing and column widths","Check the entered data (wrong values, duplicates)"]
   </script></div>
 
   <h3>Report format</h3>
@@ -768,12 +768,12 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a05-kod'); if(!w) return;
-    var TY=['— tanlang —','Nominal (kodlar)','Tartibli (shkala)','Son (miqdor)','Multiple answer (0/1)','Text (open answer)'];
-    var Q=[['1. Jinsingiz?',[1],1,'Two categories, unordered.'],['2. Your age (full years)',[3],1,'Miqdor — son.'],['3. Kursingiz?',[2,3],1,'Kurs tartibga ega (1 < 2 < 3 < 4); son sifatida ham qabul qilinadi.'],['4. Qayerda yashaysiz?',[1],1,'Four categories, unordered.'],['5. Which networks do you use? (several)',[4],4,'Each network is a separate 0/1 column: 4 in total.'],['6. How many hours a day?',[3],1,'A quantity — a number (may be fractional).'],['7. «…gets in the way of my studies» (1–4, 9)',[2],1,'Likert shkala — tartibli; 9 — maxsus kod.'],['8. Taklifingiz',[5],1,'Erkin matn; keyinchalik mazmun bo‘yicha kodlanadi.']];
+    var TY=['— choose —','Nominal (codes)','Ordinal (scale)','Number (quantity)','Multiple response (0/1)','Text (open answer)'];
+    var Q=[['1. Your sex?',[1],1,'Two categories, unordered.'],['2. Your age (full years)',[3],1,'A quantity is a number.'],['3. Your year of study?',[2,3],1,'Year of study is ordered (1 < 2 < 3 < 4); it is also accepted as a number.'],['4. Where do you live?',[1],1,'Four categories, unordered.'],['5. Which networks do you use? (several)',[4],4,'Each network gets its own 0/1 column: 4 in all.'],['6. How many hours a day?',[3],1,'A quantity is a number (it may be a fraction).'],['7. “…interferes with my study” (1–4, 9)',[2],1,'The Likert scale is ordinal; 9 is a special code.'],['8. Taklifingiz',[5],1,'Free text; later coded by content.']];
     var L=w.querySelector('.a05-l');
-    Q.forEach(function(q){ var r=document.createElement('div'); r.className='a05-r'; r.innerHTML='<span>'+q[0]+'</span>'; var s=document.createElement('select'); s.setAttribute('aria-label','Type'); TY.forEach(function(t,i){ var o=document.createElement('option'); o.value=i; o.textContent=t; s.appendChild(o); }); var c=document.createElement('select'); c.setAttribute('aria-label','Ustunlar soni'); ['—','1','2','3','4','5','8'].forEach(function(t){ var o=document.createElement('option'); o.textContent=t; c.appendChild(o); }); r.appendChild(s); r.appendChild(c); L.appendChild(r); });
+    Q.forEach(function(q){ var r=document.createElement('div'); r.className='a05-r'; r.innerHTML='<span>'+q[0]+'</span>'; var s=document.createElement('select'); s.setAttribute('aria-label','Type'); TY.forEach(function(t,i){ var o=document.createElement('option'); o.value=i; o.textContent=t; s.appendChild(o); }); var c=document.createElement('select'); c.setAttribute('aria-label','Number of columns'); ['—','1','2','3','4','5','8'].forEach(function(t){ var o=document.createElement('option'); o.textContent=t; c.appendChild(o); }); r.appendChild(s); r.appendChild(c); L.appendChild(r); });
     w.querySelector('.a05-kc').addEventListener('click',function(){ var ok=0, tot=0, xs=[]; w.querySelectorAll('.a05-l .a05-r').forEach(function(r,i){ var ss=r.querySelectorAll('select'), t=+ss[0].value, c=+ss[1].value, q=Q[i]; var good=q[1].indexOf(t)>=0&&c===q[2]; r.className='a05-r '+(good?'ok':'no'); if(good) ok++; else xs.push('• '+q[0]+' — '+q[3]); tot+=(c||0); });
-      w.querySelector('.a05-o').innerHTML='<b>'+ok+' / 8</b> to‘g‘ri. Siz tanlagan ustunlar jami: <b>'+tot+'</b> (+1 ta ID ustuni).'+(ok===8?' 🏆 To‘g‘ri: 8 savol → 11 ta o‘zgaruvchi ustuni + ID = 12 ustun.':'<div style="color:var(--text-2);margin-top:6px">'+xs.join('<br>')+'</div>'); });
+      w.querySelector('.a05-o').innerHTML='<b>'+ok+' / 8</b> correct. Total columns for your choices: <b>'+tot+'</b> (+1 ID column).'+(ok===8?' 🏆 Correct: 8 questions → 11 variable columns + ID = 12 columns.':'<div style="color:var(--text-2);margin-top:6px">'+xs.join('<br>')+'</div>'); });
   })();
   </script>
 </section>
@@ -825,18 +825,18 @@ code{color:var(--accent)}
     var B=w.querySelector('.a05-b');
     A.forEach(function(r){ var tr=document.createElement('tr'); r.forEach(function(v,j){ var td=document.createElement('td'); if(j===0){ td.className='id'; td.textContent=v; } else { var i=document.createElement('input'); i.setAttribute('aria-label',r[0]+' '+H[j]); i.setAttribute('inputmode','decimal'); td.appendChild(i); } tr.appendChild(td); }); B.appendChild(tr); });
     function nv(s){ s=String(s).trim(); if(s==='') return ''; var t=s.replace(',','.'); return /^-?\d+(\.\d+)?$/.test(t)?String(parseFloat(t)):'#'+s; }
-    var why={'0_9':'decimal with a comma: 3,5','1_10':'«Don’t know» — special code 9','2_2':'age not written — the cell stays empty (not 0!)','1_6':'Instagram not selected — 0 (not empty)','2_5':'Telegram belgilanmagan — 0'};
+    var why={'0_9':'a fraction with a decimal comma: 3,5','1_10':'“I don’t know” is the special code 9','2_2':'age not written: the cell stays empty (not 0!)','1_6':'Instagram not ticked: 0 (not empty)','2_5':'Telegram not marked — 0'};
     w.querySelector('.a05-ck').addEventListener('click',function(){ var ok=0, tot=0, xs=[]; B.querySelectorAll('tr').forEach(function(tr,i){ tr.querySelectorAll('td').forEach(function(td,j){ if(j===0) return; tot++; var v=td.querySelector('input').value; var good=nv(v)===nv(A[i][j])&&!(A[i][j]===''&&v.trim()!==''); td.className=good?'ok':'no'; if(good) ok++; else xs.push('• '+A[i][0]+', '+H[j]+(why[i+'_'+j]?' — '+why[i+'_'+j]:'')); }); });
-      w.querySelector('.a05-o').innerHTML='<b>'+ok+' / '+tot+'</b> katak to‘g‘ri.'+(ok===tot?' 🏆 Mukammal kiritish!':'<div style="color:var(--text-2);margin-top:6px">'+xs.slice(0,10).join('<br>')+'</div>'); });
+      w.querySelector('.a05-o').innerHTML='<b>'+ok+' / '+tot+'</b> cells correct.'+(ok===tot?' 🏆 Perfect data entry!':'<div style="color:var(--text-2);margin-top:6px">'+xs.slice(0,10).join('<br>')+'</div>'); });
     w.querySelector('.a05-cl').addEventListener('click',function(){ B.querySelectorAll('input').forEach(function(i){ i.value=''; i.parentNode.className=''; }); w.querySelector('.a05-o').textContent=''; });
   })();
   </script>
 
   <div class="w-quiz" data-title="Task 3. Find the error in the structure"><script type="application/json">
-  [{"q":"Talaba jadvalni shunday tuzdi: 1-satrda R001, R002, R003…; A ustunda «jins», «yosh», «kurs». Nima xato?","o":["The table is «flipped»: respondents should be in rows and variables in columns","Nothing — this is correct too","IDs must be numbers","The table must be colored"],"a":0,"e":"Sorting, filters and statistical programs expect the «row = respondent» structure."},
-   {"q":"In the «soat» column: 3, 2,5, «4 soat», 1. Which value causes a problem?","o":["«4 soat» — it is text and is not counted in calculations","2,5 — because it is a fraction","1 — juda kichik","3 — butun son"],"a":0,"e":"Birlik sarlavhada; katakda faqat son."},
-   {"q":"Sarlavha ikki qatorli: 1-satrda birlashtirilgan «5-savol», 2-satrda «Telegram | Instagram…». Nima qilasiz?","o":["Reduce it to one row: q5_tg, q5_ig, q5_yt, q5_tt","Shunday qoldirish","Extend the merge to the third row as well","5-savolni o‘chirish"],"a":0,"e":"Merged and multi-row headers break filters and import."},
-   {"q":"In a multiple-answer question, how is the cell of an unselected option filled?","o":["0","Bo‘sh qoldiriladi","Written as «no»","99"],"a":0,"e":"Bo‘sh — «javob yo‘q»; 0 — «bu variant tanlanmagan». Ma’nolari farqli."}]
+  [{"q":"A student built the table like this: R001, R002, R003… in row 1; “jins”, “yosh”, “kurs” in column A. What is wrong?","o":["The table is “flipped”: respondents must be in rows, variables in columns","Nothing: this is also correct","The IDs must be numbers","The table must be coloured"],"a":0,"e":"Sorting, filtering and statistical programs expect the “one row per respondent” structure."},
+   {"q":"In the “soat” column: 3, 2,5, “4 hours”, 1. Which value causes a problem?","o":["“4 hours” is text and is left out of calculations","2,5, because it is a fraction","1 is too small","3 — a whole number"],"a":0,"e":"The unit goes in the header; the cell holds only the number."},
+   {"q":"The header has two rows: a merged “Question 5” in row 1, “Telegram | Instagram…” in row 2. What do you do?","o":["Make it one row: q5_tg, q5_ig, q5_yt, q5_tt","Leave it as it is","Extend the merging to a third row","Delete question 5"],"a":0,"e":"Merged and multi-row headers break filtering and import."},
+   {"q":"In a multiple-response question, how is the cell of an unticked option filled in?","o":["0","Left empty","“no” is written","99"],"a":0,"e":"Empty means “no answer”; 0 means “this option was not chosen”. The meanings differ."}]
   </script></div>
 </section>
 
@@ -856,13 +856,13 @@ code{color:var(--accent)}
   <div class="callout warn"><span class="ct">List separator</span><p>The list source in a validation rule depends on the regional settings: with Uzbek/Russian settings it is <code>1;2</code> (semicolon), with US settings <code>1,2</code>. If one way does not work, try the other, or take the list from a range on the “Kodlar” sheet.</p></div>
 
   <div class="w-trials" data-title="Predict first, then check in Excel"><script type="application/json">
-  [{"t":"A new row in a smart table","task":"A table was created with <p><kbd>Ctrl</kbd>+<kbd>T</kbd>. In the first cell after the last row type <code>R016</code> and press Enter.</p>","predict":{"q":"Nima bo‘ladi?","o":["It stays an ordinary cell","The table expands automatically: the new row gets the format and validation rules","Xato chiqadi","Jadval o‘chadi"],"a":1},"result":"Jadval kengayadi.","why":"A smart table tracks its own boundary and spreads the format, formulas and validation to the new row.","more":"That is why later charts and summary tables also pick up the new data automatically."},
-   {"t":"Bypassing validation","task":"The <p><code>kurs</code> column has a 1–4 rule. Copy a <code>7</code> written elsewhere (<kbd>Ctrl</kbd>+<kbd>C</kbd>) and paste it into a <code>kurs</code> cell (<kbd>Ctrl</kbd>+<kbd>V</kbd>).</p>","predict":{"q":"What does Excel do?","o":["Shows an error message","Accepts the value — a plain paste also overwrites the rule","Katakni o‘chiradi","Changes 7 to 4"],"a":1},"result":"It accepts it (and often removes the rule too).","why":"Tekshiruv qo‘lda kiritishni nazorat qiladi; nusxalab qo‘yish uni chetlab o‘tadi.","more":"After entering data, check it with <span class=\"menu\">Data Validation → Circle Invalid Data</span>."},
-   {"t":"Merged cells and sorting","task":"<p>Sarlavhada A1:B1 birlashtirilgan. Butun jadvalni tanlab, <code>yosh</code> bo‘yicha saralashga urining.</p>","predict":{"q":"Natija?","o":["Saralanadi","Excel gives the error «merged cells must be identically sized»","Only column A is sorted","The table color changes"],"a":1},"result":"Sorting stops with an error.","why":"Merged cells break sorting and filtering.","more":"Yechim: birlashtirishni bekor qiling; vizual markazlash uchun «Tanlov markazida» tekislash."}]
+  [{"t":"A new row in a smart table","task":"<p><kbd>A table has been created with </kbd>Ctrl<kbd>+</kbd>T. In the first cell after the last row type <code>R016</code> and press Enter.</p>","predict":{"q":"What happens?","o":["It remains an ordinary cell","The table expands automatically: the new row gets the format and validation rules","An error occurs","The table is deleted"],"a":1},"result":"The table expands.","why":"A smart table tracks its own boundary and carries formatting, formulas and validation over to the new row.","more":"So later charts and pivot tables also pick up the new data automatically."},
+   {"t":"Getting round validation","task":"<p><code>kurs</code> column has the rule 1–4. Copy a <code>7</code> written elsewhere (<kbd>Ctrl</kbd>+<kbd>C</kbd>) and paste it into a <code>kurs</code> cell (<kbd>Ctrl</kbd>+<kbd>V</kbd>).</p>","predict":{"q":"What does Excel do?","o":["Shows an error message","Accepts the value: an ordinary paste overwrites the rule as well","Deletes the cell","Changes 7 to 4"],"a":1},"result":"It accepts it (and often removes the rule too).","why":"Validation controls manual entry; pasting bypasses it.","more":"After the data are entered, check them with <span class=\"menu\">Data Validation → Circle Invalid Data</span>."},
+   {"t":"A merged cell and sorting","task":"<p>A1:B1 is merged in the header. Select the whole table and try to sort by <code>yosh</code>.</p>","predict":{"q":"Result?","o":["It is sorted","Excel gives the error “merged cells need to be the same size”","Only column A is sorted","The table colour changes"],"a":1},"result":"Sorting stops with an error.","why":"Merged cells break sorting and filtering.","more":"Fix: unmerge; to centre visually use the “Center Across Selection” alignment."}]
   </script></div>
 
   <div class="w-match" data-title="Task 4. A column and its format"><script type="application/json">
-  [["id (R001)","Matn"],["telefon (+998…)","Matn"],["soat (3,5)","Number, 1 decimal place"],["ulush (0,555)","Foiz (55,5 %)"],["anketa sanasi","Sana"],["jins (1/2)","General, list validation"]]
+  [["id (R001)","Text"],["phone (+998…)","Text"],["hours (3.5)","Number, 1 decimal place"],["fraction (0.555)","Percent (55.5%)"],["survey date","Date"],["gender (1/2)","General, list validation"]]
   </script></div>
 </section>
 
@@ -871,7 +871,7 @@ code{color:var(--accent)}
   <p class="lead-p">Tasks 1–4 are above (codebook, data entry, structure errors, formats). Below are four more — checked automatically.</p>
 
   <div class="w-order" data-title="5. Set up a list validation rule" data-desc="Only 1 or 2 may be entered in the jins column. Put the steps in order."><script type="application/json">
-  ["Select the data cells of the jins column","Data → Data Validation","Choose «List» from the «Allow» list","«Manba» maydoniga 1;2 yozish","On the «Error Alert» tab write the text: «Only 1 (male) or 2 (female)»","Click OK and test by entering 3"]
+  ["Select the data cells of the jins column","Data → Data Validation","Choose “List” from the “Allow” list","Type 1;2 into the “Source” box","Type the text on the “Error Alert” tab: “Only 1 (male) or 2 (female)”","Press OK and test by entering 3"]
   </script></div>
 
   <h3>6. Calculate</h3>
@@ -893,23 +893,23 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a05-hisob'); if(!w) return;
     w.querySelectorAll('.a05-q').forEach(function(q){ var inp=q.querySelector('input'), fb=q.querySelector('.fb');
-      function chk(){ var v=inp.value.trim().toUpperCase().replace(',','.'), a=q.dataset.a.toUpperCase(); var ok=(isNaN(+a)?v===a:(v!==''&&+v===+a)); q.className='a05-q '+(ok?'ok':'no'); fb.innerHTML=ok?'✅ To‘g‘ri. '+q.dataset.e:'❌ Think again.'; }
+      function chk(){ var v=inp.value.trim().toUpperCase().replace(',','.'), a=q.dataset.a.toUpperCase(); var ok=(isNaN(+a)?v===a:(v!==''&&+v===+a)); q.className='a05-q '+(ok?'ok':'no'); fb.innerHTML=ok?'✅ Correct. '+q.dataset.e:'❌ Think again.'; }
       q.querySelector('button').addEventListener('click',chk); inp.addEventListener('keydown',function(e){ if(e.key==='Enter') chk(); }); });
   })();
   </script>
 
   <div class="w-quiz" data-title="7. Situational questions"><script type="application/json">
-  [{"q":"An operator enters 200 paper questionnaires. What is the most effective way to reduce errors?","o":["Set a validation rule on every coded column","Give the operator more coffee","Make the table colorful","Check everything by eye after entry"],"a":0,"e":"Rules stop a wrong value at the moment of entry."},
-   {"q":"What do you do with answers to the open question («suggestion»)?","o":["Store them in a text column, then group and code them by content","O‘chirib tashlanadi","Write them together into one common cell","Each word into a separate column"],"a":0,"e":"The original text is kept for content analysis, and the codes go in a separate column."},
-   {"q":"In Excel, when you reach row 300 the headers are no longer visible. The solution?","o":["View → Freeze Panes → Freeze Top Row","Repeat the header every 20 rows","Shriftni kattalashtirish","Split the table"],"a":0,"e":"Freezing is the simplest solution."},
-   {"q":"Why is a respondent ID needed?","o":["To link each row to the original questionnaire and to find duplicates","To make the table longer","Because Excel requires it","Not to hide the respondent’s name"],"a":0,"e":"ID — satrning «pasporti»; shaxsiy ma’lumotni ham almashtiradi."}]
+  [{"q":"An operator enters 200 paper questionnaires. The most effective way to reduce errors?","o":["Set a validation rule on every coded column","Give the operator more coffee","Make the table coloured","Check everything by eye after entry"],"a":0,"e":"Rules stop a wrong value at the very moment of entry."},
+   {"q":"What is done with answers to an open question (“suggestion”)?","o":["Kept in a text column, then grouped by content and coded","They are deleted","They are all written into one common cell","Each word goes into a separate column"],"a":0,"e":"The original text is kept for content analysis, the codes go in a separate column."},
+   {"q":"In Excel, at row 300 the headers are no longer visible. The fix?","o":["View → Freeze Panes → Freeze Top Row","Repeat the header every 20 rows","Make the font bigger","Split the table up"],"a":0,"e":"Freezing is the simplest fix."},
+   {"q":"Why is a respondent ID needed?","o":["To link each row to the original questionnaire and to find duplicates","To make the table longer","Because Excel requires it","It is not for hiding the respondent’s name"],"a":0,"e":"The ID is the row’s “passport”; it also replaces personal data."}]
   </script></div>
 
   <div class="w-tf" data-title="8. True or false?"><script type="application/json">
-  [{"s":"If a new row is added to a smart table, the validation rules are also spread automatically.","a":true,"e":"The table’s format and rules pass on to the new row."},
-   {"s":"A copied and pasted value can bypass a validation rule.","a":true,"e":"That is why it is re-checked with «Circle Invalid Data»."},
-   {"s":"The «Kodlar» sheet is needed only for printing.","a":false,"e":"It is the «dictionary» of the data for the analyst, the operator and other researchers."},
-   {"s":"O‘zbekiston hududiy sozlamasida ro‘yxatli tekshiruv manbai ko‘pincha 1;2 ko‘rinishida yoziladi.","a":true,"e":"The list separator is a semicolon."}]
+  [{"s":"When a new row is added to a smart table, the validation rules spread to it automatically too.","a":true,"e":"The table format and rules carry over to the new row."},
+   {"s":"A pasted value can get round a validation rule.","a":true,"e":"That is why it is rechecked with “Circle Invalid Data”."},
+   {"s":"The “Codes” sheet is needed only for printing.","a":false,"e":"It is the “dictionary” of the data for the analyst, the operator and other researchers."},
+   {"s":"With Uzbek regional settings, the source of a list validation is often written as 1;2.","a":true,"e":"The list separator is a semicolon."}]
   </script></div>
 </section>
 
@@ -944,11 +944,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"How many columns does «Where do you live?» (4 options, single answer) take in the table?","o":["1 ta","4 ta","2 ta","0 — u matn"],"a":0,"e":"A single-answer question — one column, with a code 1–4 inside."},
-   {"q":"How is the answer «Don’t know» coded?","o":["With the special code set in the codebook (for example, 9)","0","Bo‘sh katak","The largest scale value"],"a":0,"e":"It is also an answer, but it is not part of the scale."},
-   {"q":"Which variable name is the most convenient?","o":["q7_xalaqit","Question 7: gets in the way of studies","Savol 7","q 7"],"a":0,"e":"Short, no spaces, meaningful."},
-   {"q":"How do you make sure no value other than 1–4 can be entered for year of study?","o":["Data Validation: whole number 1–4","Shartli formatlash","Saralash","Muzlatish"],"a":0,"e":"A validation rule restricts input."},
-   {"q":"When entering values into a row in Excel from left to right, which key moves to the next cell?","o":["Tab","Enter","Esc","F2"],"a":0,"e":"Tab — o‘ngga; satr oxirida Enter — keyingi satr boshiga."}]
+  [{"q":"How many columns does “Where do you live?” (4 options, one answer) take up in the table?","o":["1 ta","4 ta","2 ta","0 — it is text"],"a":0,"e":"A single-answer question is one column containing a code 1–4."},
+   {"q":"How is the answer “I don’t know” coded?","o":["A special code set in the codebook (for example, 9)","0","An empty cell","The highest scale value"],"a":0,"e":"It is also an answer but does not belong to the scale."},
+   {"q":"Which variable name is the handiest?","o":["q7_xalaqit","Question 7: interferes with study","Question 7","q 7"],"a":0,"e":"Short, without spaces, meaningful."},
+   {"q":"To stop any value other than 1–4 being entered for year of study?","o":["Data validation: a whole number 1–4","Conditional formatting","Sorting","Freezing"],"a":0,"e":"A validation rule restricts input."},
+   {"q":"Entering values left to right along a row in Excel, which key moves to the next cell?","o":["Tab","Enter","Esc","F2"],"a":0,"e":"Tab goes right; Enter at the end of the row goes to the start of the next."}]
   </script></div>
 </section>
 
@@ -970,7 +970,7 @@ code{color:var(--accent)}
   <h2>Independent work</h2>
   <p>Independent study topic from the course syllabus: <b>“Methods of digital sociological research and online data collection”</b> (12 hours). According to your variant, draw up a questionnaire of 8–10 questions, collect data from at least 20 respondents (online or on paper) and create a workbook in Excel based on the requirements of this lesson. The report should briefly describe how the data were collected and how they were coded.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Students’ reading habits: number of books per month, genres (multiple answer), format.","Students’ part-time work: whether they work, field, weekly hours, income range.","City transport: type of transport (multiple answer), weekly trips, satisfaction (Likert).","Online shopping: platforms (multiple answer), number of purchases per month, payment method.","Sports and healthy lifestyle: type of sport, weekly training, hours of sleep.","Student dormitory: satisfaction level on 5 aspects (Likert matrix).","Leisure: activities (multiple answer), weekly hours, who they spend it with.","Communication with parents: messengers (multiple answer), daily messages, language of communication.","Eating habits: daily meals, frequency of fast food, canteen rating (1–5).","Motives for choosing a profession: Likert on 6 motives, year of study, gender.","Digital literacy: self-assessment (1–5) on 5 skills, devices (multiple answer).","Environmental behavior: plastic use, waste sorting, participation in environmental campaigns."]
+  ["Students’ reading habits: number of books a month, genres (multiple response), format.","Students’ part-time work: whether they work, field, weekly hours, income range.","City transport: type of transport (multiple response), weekly trips, satisfaction (Likert).","Online shopping: platforms (multiple response), purchases a month, payment method.","Sport and healthy living: type of sport, training per week, hours of sleep.","The student dormitory: satisfaction on 5 aspects (Likert matrix).","Free time: activities (multiple response), hours a week, whom it is spent with.","Communication with parents: messengers (multiple response), messages a day, language of communication.","Eating habits: meals a day, frequency of fast food, canteen rating (1–5).","Motives for choosing a profession: Likert on 6 motives, year of study, gender.","Digital literacy: self-assessment (1–5) on 5 skills, devices (multiple response).","Environmental behaviour: plastic use, waste sorting, taking part in environmental campaigns."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1189,7 +1189,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1312,7 +1312,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

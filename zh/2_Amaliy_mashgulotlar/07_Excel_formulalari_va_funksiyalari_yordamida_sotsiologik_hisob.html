@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/07_Excel_formulalari_va_funksiyalari_yordamida_sotsiologik_hisob.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/2_Amaliy_mashgulotlar/07_Excel_formulalari_va_funksiyalari_yordamida_sotsiologik_hisob.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/2_Amaliy_mashgulotlar/07_Excel_formulalari_va_funksiyalari_yordamida_sotsiologik_hisob.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/07_Excel_formulalari_va_funksiyalari_yordamida_sotsiologik_hisob.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/07_Excel_formulalari_va_funksiyalari_yordamida_sotsiologik_hisob.html">
 </head>
 <body data-prog="rat">
-<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "rat", "title": "使用 Excel 公式和函数进行社会学计算。借助 Excel 公式对社会学数据进行简单的数学计算。通过统计函数和逻辑函数求出总值、平均值及其他结果。检查计算结果的正确性并在表格中汇总", "lead": "讲座上你看到了公式的构成。今天是“动手”日。你手上有<b>“学生与社交网络”</b>调查的12份问卷。你将在页面上的Excel模拟器中进行计算：周度指标和百分比指标、均值、中位数、分组计数、用IF划出“风险群体”，最后是经校验合计检查过的汇总表。每项任务都会<b>自动检查</b>。", "duration": "2 个学时（80 分钟）", "goals": ["针对社会学数据编写加法、乘法、占比和百分比公式，并填充到所有受访者", "用 SUM、AVERAGE、MEDIAN、MIN、MAX、COUNTIF、COUNTIFS、AVERAGEIF 函数求出总体和分组指标", "用 IF 和 AND 将受访者分类", "计算百分比时正确使用绝对引用", "用控制总数和校验公式证明结果的正确性", "将计算结果汇总成按女/男/合计划分的汇总表"], "plan": ["用 Excel 公式和函数进行社会学计算", "用 Excel 公式对社会学数据进行简单的数学计算", "用统计函数和逻辑函数求出总值、平均值及其他结果", "检查计算结果是否正确，并汇总到表格中"], "file": "07_Excel_formulalari_va_funksiyalari_yordamida_sotsiologik_hisob.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "rat", "title": "使用 Excel 公式和函数进行社会学计算。借助 Excel 公式对社会学数据进行简单的数学计算。通过统计函数和逻辑函数求出总值、平均值及其他结果。检查计算结果的正确性并在表格中汇总", "lead": "讲座上你看到了公式的构成。今天是“动手”日。你手上有<b>“学生与社交网络”</b>调查的12份问卷。你将在页面上的Excel模拟器中进行计算：周度指标和百分比指标、均值、中位数、分组计数、用IF划出“风险群体”，最后是经校验合计检查过的汇总表。每项任务都会<b>自动检查</b>。", "duration": "2课时（80分钟）", "goals": ["针对社会学数据编写加法、乘法、占比和百分比公式，并填充到所有受访者", "用 SUM、AVERAGE、MEDIAN、MIN、MAX、COUNTIF、COUNTIFS、AVERAGEIF 函数求出总体和分组指标", "用 IF 和 AND 将受访者分类", "计算百分比时正确使用绝对引用", "用控制总数和校验公式证明结果的正确性", "将计算结果汇总成按女/男/合计划分的汇总表"], "plan": ["用 Excel 公式和函数进行社会学计算", "用 Excel 公式对社会学数据进行简单的数学计算", "用统计函数和逻辑函数求出总值、平均值及其他结果", "检查计算结果是否正确，并汇总到表格中"], "file": "07_Excel_formulalari_va_funksiyalari_yordamida_sotsiologik_hisob.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◎</span><span>数字信息技术</span></a>
@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"填充柄（fill handle）","d":"选择的单元格右下角的一个小方块，如果拖向下或双击它，则公式会被复制到其他行中."},
-   {"t":"Hosilaviy o‘zgaruvchi","d":"Xom ma’lumotdan formula bilan hisoblangan yangi ustun: haftalik soat (=E2*7), yosh guruhi (=IF(…))."},
-   {"t":"分数和百分比","d":"Ulush = qism / jami (0 dan 1 gacha). Foiz = ulush × 100. Excel’da ulushga «%» formatini berish ham mumkin."},
-   {"t":"Shartli funksiya","d":"仅根据条件对应的行进行计算： COUNTIF， COUNTIFS， AVERAGEIF， SUMIF."},
-   {"t":"Mutlaq havola ($)","d":"<code>$K$2</code> — nusxalanganda o‘zgarmaydigan havola. Foiz hisoblashda jami son shunday yoziladi."},
-   {"t":"校验合计","d":"Natija to‘g‘riligini tekshiruvchi hisob: guruhlar soni yig‘indisi = jami anketalar, foizlar yig‘indisi = 100."},
-   {"t":"Validatsiya formulasi","d":"Qiymat ruxsat etilgan oraliqda ekanini tekshiradi: <code>=IF(OR(F2&lt;1;F2&gt;5);\"XATO\";\"OK\")</code>."},
-   {"t":"Umumlashtiruvchi jadval","d":"小表格，主要指标分组 （女性/男性/总体） 报告的下方."}
+   {"t":"填充柄（fill handle）","d":"所选单元格右下角的小方块。向下拖动或双击它，公式就会复制到其余各行。"},
+   {"t":"派生变量","d":"用公式从原始数据计算出的新列：每周小时数（=E2*7）、年龄组（=IF(…)）。"},
+   {"t":"比例与百分比","d":"比例 = 部分 / 总数（0到1之间）。百分比 = 比例 × 100。在 Excel 中也可以直接给比例设置“%”格式。"},
+   {"t":"条件函数","d":"只对符合条件的行进行计算：COUNTIF、COUNTIFS、AVERAGEIF、SUMIF。"},
+   {"t":"绝对引用（$）","d":"<code>$K$2</code> 是复制时保持不变的引用。计算百分比时，总数就这样书写。"},
+   {"t":"校验合计","d":"用来核对结果的计算：各组人数之和 = 问卷总数，百分比之和 = 100。"},
+   {"t":"数据验证公式","d":"检查值是否在允许范围内：<code>=IF(OR(F2&lt;1;F2&gt;5);\"XATO\";\"OK\")</code>。"},
+   {"t":"汇总表","d":"把各组（女/男/总计）主要指标汇总在一起的小表——报告的“心脏”。"}
   ]
   </script></div>
 </section>
@@ -686,10 +686,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout warn"><span class="ct">模拟器使用规则</span><p>点击单元格 → 在上方的 <b>fx</b> 栏输入公式 → <b>Enter</b>。编写公式时点击其他单元格，它的地址会加入公式（Shift + 点击可选区域）。“⬇ 向下填充”会把选中单元格的公式复制到第 13 行。灰色单元格是原始数据，不能修改。参数之间用 <code>;</code> 或 <code>,</code> 分隔，小数用点。俄语函数名也可以用：<code>СУММ</code>、<code>СРЗНАЧ</code>、<code>СЧЁТЕСЛИ</code>、<code>ЕСЛИ</code>。你的操作保存在本浏览器中。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"<code>=AVERAGE(E2:E13)</code> va <code>=SUM(E2:E13)/12</code> 12 ta to‘liq javobda bir xil natija beradi.","a":true,"e":"O‘rtacha = yig‘indi / soni. Lekin bo‘sh katak bo‘lsa, AVERAGE uni hisobga olmaydi, /12 esa oladi — natija farq qiladi."},
-   {"s":"<code>=COUNTIF(B2:B13;\"ayol\")</code> «Ayol» deb yozilgan kataklarni ham sanaydi.","a":true,"e":"在文本条件中，COUNTIF 不区分大小写."},
-   {"s":"<code>=E2/E15</code> formulani pastga to‘ldirsangiz, maxraj har doim E15 bo‘lib qoladi.","a":false,"e":"Nisbiy havola suriladi: E16, E17… To‘g‘risi <code>=E2/$E$15</code>."},
-   {"s":"AVERAGEIF 必须有相同的条件和平均值.","a":false,"e":"它们可能有所不同，通常是这样的：城市在D列中，平均线在E列中."}]
+  [{"s":"当12个回答都完整时，<code>=AVERAGE(E2:E13)</code> 和 <code>=SUM(E2:E13)/12</code> 结果相同。","a":true,"e":"平均值 = 总和 / 个数。但如果有空单元格，AVERAGE 不计它，而 /12 仍会计入，结果就不同。"},
+   {"s":"<code>=COUNTIF(B2:B13;\"ayol\")</code> 也会统计写成“Ayol”的单元格。","a":true,"e":"COUNTIF 的文本条件不区分大小写。"},
+   {"s":"把公式 <code>=E2/E15</code> 向下填充时，分母始终是 E15。","a":false,"e":"相对引用会移动：E16、E17……正确写法是 <code>=E2/$E$15</code>。"},
+   {"s":"在 AVERAGEIF 中，设条件的列与求平均的列必须是同一列。","a":false,"e":"两者可以不同，通常也确实不同：“城市”条件在 D 列，而平均值取自 E 列。"}]
   </script></div>
 </section>
 
@@ -715,12 +715,12 @@ code{color:var(--accent)}
   <p>在安集延市某高校一年级学生中开展的虚构（教学用）问卷调查。每一行代表一名学生。</p>
   <div class="table-wrap"><div class="cap">表 7.2　变量（编码簿）</div>
   <table><thead><tr><th>列</th><th>变量</th><th>取值</th><th>类型</th></tr></thead><tbody>
-    <tr><td>一个</td><td>序号（受访者标识）</td><td>1–12</td><td>identifikator</td></tr>
-    <tr><td>B 时间</td><td>性别：</td><td>女 / 男</td><td>nominal</td></tr>
-    <tr><td>C 类型</td><td>年龄</td><td>周岁</td><td>miqdoriy</td></tr>
-    <tr><td>没有</td><td>地区（常住地）</td><td>Shahar（城市）/ Qishloq（农村）</td><td>nominal</td></tr>
-    <tr><td>没有</td><td>每天花在社交网络上的时间</td><td>小时</td><td>miqdoriy</td></tr>
-    <tr><td>在F</td><td>对大学生活的满意度</td><td>1 — 完全不满意 …… 5 — 非常满意</td><td>定序变量</td></tr>
+    <tr><td>A</td><td>序号（受访者标识）</td><td>1–12</td><td>标识符</td></tr>
+    <tr><td>B</td><td>性别</td><td>女 / 男</td><td>nominal</td></tr>
+    <tr><td>C</td><td>年龄</td><td>周岁</td><td>定量</td></tr>
+    <tr><td>D</td><td>地区（常住地）</td><td>Shahar（城市）/ Qishloq（农村）</td><td>nominal</td></tr>
+    <tr><td>E</td><td>每天花在社交网络上的时间</td><td>小时</td><td>定量</td></tr>
+    <tr><td>F</td><td>对大学生活的满意度</td><td>1 — 完全不满意 …… 5 — 非常满意</td><td>定序变量</td></tr>
   </tbody></table></div>
   <h3>示范任务：正确地“生出”一个公式</h3>
   <ol class="steps">
@@ -771,9 +771,9 @@ code{color:var(--accent)}
     <div class="a07-ms"></div><div class="a07-sum"></div>
   </div>
   <div class="w-trials" data-title="先预测，再在工作表 1 中验证" data-desc="把公式写在工作表 1 的空白单元格（例如 I2）中。先预测结果，再验证。"><script type="application/json">
-  [{"t":"Qavssiz o‘rtacha","task":"<p>Yozing: <code>=E2+E3/2</code></p>","predict":{"q":"学生1和2的平均时间是多少？","o":["Ha, 3.5","Yo‘q, 5.5","Yo‘q, 3.5","#VALUE!"],"a":1},"result":"<code>5.5</code>","why":"Bo‘lish qo‘shishdan oldin bajariladi: 4 + 3/2 = 4 + 1,5 = 5,5.","more":"To‘g‘risi: <code>=(E2+E3)/2</code> → 3,5 yoki <code>=AVERAGE(E2:E3)</code>."},
-   {"t":"Foiz belgisi","task":"<p>Yozing: <code>=E2*50%</code></p>","predict":{"q":"Natija?","o":["200","2","0.5","#XATO!"],"a":1},"result":"<code>2</code>","why":"<code>50%</code> = 0,5. 4 × 0,5 = 2.","more":"Foiz belgisi raqamni 100 ga bo‘ladi: <code>=12%</code> → 0,12."},
-   {"t":"在文本中添加数字","task":"<p>Yozing: <code>=B2+1</code></p>","predict":{"q":"Nima bo‘ladi?","o":["Ayol1","1","#VALUE!","#NAME?"],"a":2},"result":"<code>#VALUE!</code>","why":"在B2中，有女的文字，不能加上数字.","more":"Matnlarni ulash uchun <code>&amp;</code>: <code>=B2&amp;\" (\"&amp;C2&amp;\")\"</code> → «Ayol (18)»."}]
+  [{"t":"不加括号的平均值","task":"<p>请输入：<code>=E2+E3/2</code></p>","predict":{"q":"这样能得到第1、2名学生的平均小时数吗？","o":["Ha, 3.5","不对，是 5.5","不对，是 3.5","#VALUE!"],"a":1},"result":"<code>5.5</code>","why":"除法先于加法：4 + 3/2 = 4 + 1.5 = 5.5。","more":"正确写法：<code>=(E2+E3)/2</code> → 3.5，或 <code>=AVERAGE(E2:E3)</code>。"},
+   {"t":"百分号","task":"<p>请输入：<code>=E2*50%</code></p>","predict":{"q":"结果是什么？","o":["200","2","0.5","#XATO!"],"a":1},"result":"<code>2</code>","why":"<code>50%</code> = 0,5. 4 × 0,5 = 2.","more":"百分号将数字除以100：<code>=12%</code> → 0.12。"},
+   {"t":"文本与数字相加","task":"<p>请输入：<code>=B2+1</code></p>","predict":{"q":"会发生什么？","o":["Ayol1","1","#VALUE!","#NAME?"],"a":2},"result":"<code>#VALUE!</code>","why":"B2 中是文本“Ayol”，不能给文本加数字。","more":"连接文本用 <code>&amp;</code>：<code>=B2&amp;\" (\"&amp;C2&amp;\")\"</code> → “Ayol (18)”。"}]
   </script></div>
 </section>
 
@@ -787,12 +787,12 @@ code{color:var(--accent)}
     <div class="a07-ms"></div><div class="a07-sum"></div>
   </div>
   <div class="w-match" data-title="结果 ↔ 社会学解读"><script type="application/json">
-  [["C15 = 19,58","受访者的平均年龄约为19.6"],["C16 = 5","最年轻和最年长的受访者之间的差距为5年"],["F15 = 4","满意度估计的中位数值 4"],["B16 = 4","满意生活的妇女人数 （45评价） 4名"],["E17 ≈ 4,71","城市学生平均每天在社交媒体上花费4.7小时"]]
+  [["C15 = 19,58","受访者的平均年龄约为19.6岁"],["C16 = 5","年龄最小与最大的受访者相差5岁"],["F15 = 4","满意度评分的中位数是4"],["B16 = 4","对生活感到满意（评分4–5）的女性有4人"],["E17 ≈ 4,71","城市学生平均每天使用社交网络4.7小时"]]
   </script></div>
   <div class="w-quiz" data-title="关于工作表 2 的问题"><script type="application/json">
-  [{"q":"满意度是 （15） 级的. 哪个数值最适合表示它的中心值？","o":["媒体或时尚","Yig‘indi","Oraliq","Standart chetlanish"],"a":0,"e":"Tartibli shkalada «5 va 3 ning o‘rtasi 4» degan arifmetik ma’no shartli; mediana va moda xavfsizroq. Amalda o‘rtacha ham ko‘p ishlatiladi, lekin izoh bilan."},
-   {"q":"<code>=IF(AND(E2&gt;=5;F2&lt;=3);\"Xavf\";\"\")</code> qaysi talabalarni belgilaydi?","o":["每天5个小时以上的坐着时间 ， 身体满足度3或以下","每天5个小时以上的坐着时间或低","只有低满意度","Hammasini"],"a":0,"e":"AND 必须同时满足两个条件."},
-   {"q":"COUNTIFS(B2:B13;\"Ayol\";F2:F13;\"&gt;=4\") da diapazonlar o‘lchami har xil bo‘lsa (masalan, F2:F12)?","o":["#VALUE! xatosi","Avtomatik to‘g‘rilanadi","只有第一个条件有效","0 chiqadi"],"a":0,"e":"在 COUNTIFS 中，所有范围都必须具有相同的大小."}]
+  [{"q":"满意度（1–5）是顺序量表。用哪个指标表示其中心值最恰当？","o":["中位数或众数","总和","区域","标准差"],"a":0,"e":"在顺序量表中，“4是5和3的中点”这种算术含义只是约定；中位数和众数更稳妥。实践中也常用平均值，但需加以说明。"},
+   {"q":"<code>=IF(AND(E2&gt;=5;F2&lt;=3);\"Xavf\";\"\")</code> 会标记哪些学生？","o":["每天上网5小时以上且满意度为3或更低的","每天上网5小时以上或满意度较低的","仅满意度较低的","全部"],"a":0,"e":"AND 表示两个条件必须同时满足。"},
+   {"q":"如果 COUNTIFS(B2:B13;\"Ayol\";F2:F13;\"&gt;=4\") 中各区域大小不同（例如 F2:F12），会怎样？","o":["#VALUE! 错误","会自动进行修正","只有第一个条件生效","输出 0"],"a":0,"e":"COUNTIFS 中的所有区域必须大小相同。"}]
   </script></div>
 </section>
 
@@ -819,7 +819,7 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout note"><span class="ct">报告中的舍入</span><p>计算过程中不要舍入，只在报告显示时保留 1 位小数（用 Excel 的“Decrease Decimal”按钮或 <code>ROUND</code>）。否则舍入误差累积，百分比之和会变成 99.9 或 100.1。</p></div>
   <div class="w-order" data-title="结果检查流程" data-desc="把检查计算的步骤按正确顺序排列。"><script type="application/json">
-  ["手动验证每个受访者的公式","填写所有行并查看最后一行的链接","用第二种方法重新计算","组总和对比 （控制总和）","将结果汇总到结论表中，并写出社会学解释"]
+  ["对一名受访者手工验算公式","将公式填充到所有行，查看最后一行的引用","用第二种方法重新计算指标","将各组之和与总数比对（控制总数）","把结果汇总成表并写出社会学解读"]
   </script></div>
 </section>
 
@@ -851,11 +851,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"计算女性比例的正确公式是 （I2  女性，K2 总和）？","o":["<code>=I2/$K$2*100</code>","<code>=I2*$K$2/100</code>","<code>=$I$2/K2</code>","<code>=COUNT(I2)/K2</code>"],"a":0,"e":"Qism / jami × 100; jami mutlaq havola bilan."},
-   {"q":"12名受访者中有7人是女性. 百分比为多少？","o":["58,3%","7%","41,7%","70%"],"a":0,"e":"7/12 = 0,5833… → 58,3%."},
-   {"q":"Bir talabaning soati kiritilmagan (bo‘sh). <code>=AVERAGE(E2:E11)</code> o‘rtachani nechta qiymat bo‘yicha hisoblaydi?","o":["9","10","11","0"],"a":0,"e":"Bo‘sh katak AVERAGE’da hisobga olinmaydi: 10 − 1 = 9."},
-   {"q":"什么公式能找到城市学生的平均满意度？","o":["<code>=AVERAGEIF(D2:D13;\"Shahar\";F2:F13)</code>","<code>=COUNTIF(D2:D13;\"Shahar\")</code>","<code>=AVERAGE(F2:F13;\"Shahar\")</code>","<code>=SUMIF(F2:F13;\"Shahar\")</code>"],"a":0,"e":"AVERAGEIF(shart diapazoni; shart; o‘rtacha diapazoni)."},
-   {"q":"Nazorat formulasi <code>=IF(I2+J2=COUNTA(A2:A13);\"OK\";\"XATO\")</code> «XATO» berdi. Eng ehtimolli sabab?","o":["性别的答案不同于\"女性\"或\"男性\".","不正确的公式 不能在 IF 中使用 +","COUNTA 不能计数文本","Excel xatosi"],"a":0,"e":"例如，字符串A或W不属于COUNTIF，但Counta可以计算它们."}]
+  [{"q":"计算女性百分比的正确公式是哪一个（I2 为女性人数，K2 为总数）？","o":["<code>=I2/$K$2*100</code>","<code>=I2*$K$2/100</code>","<code>=$I$2/K2</code>","<code>=COUNT(I2)/K2</code>"],"a":0,"e":"部分 / 总数 × 100；总数用绝对引用。"},
+   {"q":"12名受访者中有7名女性。女性占百分之几（保留1位小数）？","o":["58,3%","7%","41,7%","70%"],"a":0,"e":"7/12 = 0,5833… → 58,3%."},
+   {"q":"有一名学生的小时数未录入（空白）。<code>=AVERAGE(E2:E11)</code> 按几个值计算平均值？","o":["9","10","11","0"],"a":0,"e":"AVERAGE 不计空单元格：10 − 1 = 9。"},
+   {"q":"用哪个公式求城市学生的平均满意度？","o":["<code>=AVERAGEIF(D2:D13;\"Shahar\";F2:F13)</code>","<code>=COUNTIF(D2:D13;\"Shahar\")</code>","<code>=AVERAGE(F2:F13;\"Shahar\")</code>","<code>=SUMIF(F2:F13;\"Shahar\")</code>"],"a":0,"e":"AVERAGEIF(条件区域; 条件; 求平均区域)。"},
+   {"q":"校验公式 <code>=IF(I2+J2=COUNTA(A2:A13);\"OK\";\"XATO\")</code> 返回了“XATO”。最可能的原因是什么？","o":["性别列中有写法不同于“Ayol”/“Erkak”的回答","公式有误：IF 内部不能使用 + 号","COUNTA 不会统计文本单元格","Excel 错误"],"a":0,"e":"例如写成“ayol ”或“A”的行，COUNTIF 统计不到，但 COUNTA 会计入。"}]
   </script></div>
 </section>
 
@@ -884,7 +884,7 @@ code{color:var(--accent)}
     <li>按组划分的汇总表：人数、平均值、百分比（用绝对引用）和控制公式。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["学生每月的支出：性别，住宿 （房租/房屋），食物，交通和通讯费用.","阅读：性别，课程，每月的书籍数量，每天的阅读时间.","睡眠时间：性别，课程，入睡和起床的时间，每日睡眠时间. 分类：不到7小时  不够","Sport faolligi: jins, yosh, haftalik mashg‘ulotlar, bir mashg‘ulot davomiyligi. Hosilaviy: haftalik daqiqa; toifa: 150 daqiqadan ko‘p — «Faol».","Mobil internet sarfi: jins, hudud, oylik GB, tarif narxi. Hosilaviy: 1 GB narxi; toifa: 20 GB dan ko‘p — «Faol foydalanuvchi».","Ish va o‘qish: jins, kurs, haftalik ish soati, oylik daromad. Hosilaviy: 1 soatlik daromad; toifa: 20 soatdan ko‘p — «To‘liq band».","Onlayn xaridlar: jins, yosh, oyiga buyurtmalar, o‘rtacha chek. Hosilaviy: oylik xarid summasi; toifa: «Faol xaridor».","Davlat xizmatlari: yosh, hudud, my.gov.uz orqali olingan xizmatlar, qoniqish (1–5). Toifa: qoniqish ≤ 2 — «Muammo».","志愿者：性别，课程，每年活动数量，花费的时间.","运输：区域，距离 （公里），行程时间 （分钟），每日成本.衍生值：平均速度 （公里/小时），每月成本.","语言学习：性别，语言数量，每周的小时，证书分.类别：根据证书分的等级 （内部IF）.","Kino va seriallar: jins, yosh, haftalik ko‘rish soati, obuna xizmatlari soni. Hosilaviy: oylik soat; toifa: «Ko‘p tomosha qiluvchi»."]
+  ["学生月支出：性别、住所（宿舍/租房/家里）、餐饮、交通、通信支出。派生：总支出、餐饮占比（%）。","阅读情况：性别、年级、每月读书本数、每天阅读分钟数。派生：年读书量、每周小时数。","睡眠作息：性别、年级、入睡和起床时间、每日睡眠时长。类别：少于7小时为“不足”。","运动情况：性别、年龄、每周锻炼次数、单次时长。派生：每周分钟数；类别：超过150分钟为“活跃”。","移动流量使用：性别、地区、月流量（GB）、套餐价格。派生：每 GB 价格；类别：超过 20 GB 为“活跃用户”。","工作与学习：性别、年级、每周工作小时数、月收入。派生：时薪；类别：超过20小时为“满负荷”。","网上购物：性别、年龄、每月订单数、平均订单金额。派生：月购物总额；类别：“活跃买家”。","政务服务：年龄、地区、通过 my.gov.uz 办理的服务、满意度（1–5）。类别：满意度 ≤ 2 为“问题”。","志愿服务：性别、年级、全年活动次数、投入小时数。派生：每次活动平均小时数。","交通出行：地区、距离（公里）、路上时间（分钟）、每日花费。派生：平均速度（公里/小时）、月花费。","语言学习：性别、语言数量、每周小时数、证书分数。类别：按证书分数分级（嵌套 IF）。","电影与剧集：性别、年龄、每周观看小时数、订阅服务数量。派生：月小时数；类别：“重度观众”。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1078,7 +1078,7 @@ code{color:var(--accent)}
     /* --- UI --- */
     root.classList.add('rts');
     var html='<div class="rts-bar"><span class="rts-nb">A1</span><span class="rts-fx">fx</span><input class="rts-in" spellcheck="false" autocomplete="off" aria-label="Formula satri"><button type="button" class="btn sm primary rts-ok">✓</button></div>'+
-      '<div class="rts-tools"><button type="button" class="btn sm rts-fill">向下填写</button><button type="button" class="btn sm rts-sf">显示 ƒx 的公式</button><button type="button" class="btn sm rts-rs">原始状态</button></div>'+
+      '<div class="rts-tools"><button type="button" class="btn sm rts-fill">⬇ 向下填充</button><button type="button" class="btn sm rts-sf">ƒx 显示公式</button><button type="button" class="btn sm rts-rs">↺ 恢复原状</button></div>'+
       '<div class="rts-wrap"><table class="rts-t"><thead><tr><th></th>';
     for(var ci=0;ci<NC;ci++)html+='<th>'+colName(ci)+'</th>';
     html+='</tr></thead><tbody>';
@@ -1102,7 +1102,7 @@ code{color:var(--accent)}
     function select(a){sel=a;nb.textContent=a;var raw=cells[a];inp.value=raw==null?'':raw;render();}
     function commit(){
       var raw=inp.value;
-      if(cfg.locked&&cfg.locked(sel)&&raw!==(cells[sel]==null?'':String(cells[sel]))){say('🔒 '+sel+' 原始数据单元格.请不要更改它：将公式写入空单元格','bad');inp.value=cells[sel]==null?'':cells[sel];return false;}
+      if(cfg.locked&&cfg.locked(sel)&&raw!==(cells[sel]==null?'':String(cells[sel]))){say('🔒 '+sel+' 是原始数据单元格。请勿改动：把公式写在空单元格里。','bad');inp.value=cells[sel]==null?'':cells[sel];return false;}
       if(raw===''){delete edits[sel];if(init[sel]!==undefined)edits[sel]='';}else edits[sel]=raw;
       merge();save();cache={};vis={};
       var v=evalCell(sel);
@@ -1111,7 +1111,7 @@ code{color:var(--accent)}
       else say('');
       render();return true;
     }
-    var EXP={'#DIV/0!':'分为零 （即无数或0）.','#NAME?':'Excel 无法识别这个名称：函数名字的拼写错误或文本没有附加词.','#VALUE!':'操作对错误类型的值进行了应用 （例如，添加数字到文本中）.','#XATO!':'formula sintaksisi buzilgan: qavslar, ; yoki qo‘shtirnoqni tekshiring (Excel buni ogohlantirish oynasi bilan bildiradi).','#SIKL!':'循环引用：公式试图自行计算 （Excel会发出一个警告 ，即Circular reference）.','#REF!':'链接已经超出了表的边界.','#N/A':'没有找到相应的值.','#NUM!':'数值是错误的 （例如，负数根）.'};
+    var EXP={'#DIV/0!':'除以零（分母为空或为0）。','#NAME?':'Excel无法识别此名称：函数名拼错或文本没加引号。','#VALUE!':'运算用在了类型不对的值上（例如给文本加数字）。','#XATO!':'公式语法错误：请检查括号、分号（;）和引号（Excel会弹出警告框提示）。','#SIKL!':'循环引用：公式试图计算自身（Excel会给出“Circular reference”警告）。','#REF!':'引用超出了表格边界。','#N/A':'未找到匹配的值。','#NUM!':'数值无效（例如对负数开方）。'};
     for(var i=0;i<tds.length;i++){
       tds[i].addEventListener('mousedown',function(e){
         var a=this.getAttribute('data-a');
@@ -1129,14 +1129,14 @@ code{color:var(--accent)}
       else if(e.key==='Escape'){inp.value=cells[sel]==null?'':cells[sel];}
     });
     box.querySelector('.rts-fill').addEventListener('click',function(){
-      var raw=cells[sel];if(raw==null||raw===''){say('首先选择一个包含公式的单元格.','bad');return;}
+      var raw=cells[sel];if(raw==null||raw===''){say('请先选择含公式的单元格。','bad');return;}
       var m=/^([A-Z]+)(\d+)$/.exec(sel),r0=parseInt(m[2],10),to=cfg.fillTo||NR,n=0;
-      if(r0>=to){say('Pastga to‘ldirish '+to+'选择最上方的单元格.','bad');return;}
+      if(r0>=to){say('向下填充最多到第 '+to+'行：请选择更靠上的单元格。','bad');return;}
       for(var r=r0+1;r<=to;r++){var a=m[1]+r;if(cfg.locked&&cfg.locked(a))continue;edits[a]=shift(raw,r-r0,0);n++;}
-      merge();save();render();say('⬇ '+sel+' dagi formula '+n+' 点击下面的单元格，以查看链接是如何转换的.','ok');
+      merge();save();render();say('⬇ '+sel+' 中的公式 '+n+' 个单元格已复制填充。单击下方单元格，查看引用如何变化。','ok');
     });
-    box.querySelector('.rts-sf').addEventListener('click',function(){showF=!showF;this.textContent=showF?'123 Qiymatlarni ko‘rsatish':'ƒx Formulalarni ko‘rsatish';render();});
-    box.querySelector('.rts-rs').addEventListener('click',function(){if(!confirm('将会删除您在表中的所有更改. 请继续？'))return;edits={};merge();save();say('表格已恢复为原始状态。');select('A1');});
+    box.querySelector('.rts-sf').addEventListener('click',function(){showF=!showF;this.textContent=showF?'123 显示数值':'ƒx 显示公式';render();});
+    box.querySelector('.rts-rs').addEventListener('click',function(){if(!confirm('你对表格所做的全部修改将被删除。是否继续？'))return;edits={};merge();save();say('表格已恢复为原始状态。');select('A1');});
     var api={val:function(a){cache={};vis={};return evalCell(a);},raw:function(a){return cells[a]==null?'':String(cells[a]);},isE:isE,fmt:fmt,
       set:function(a,v){edits[a]=v;merge();save();select(a);},goto:function(a){select(a);inp.focus();}};
     select(cfg.start||'A1');
@@ -1145,8 +1145,8 @@ code{color:var(--accent)}
 
   function near(v,x,t){return typeof v==='number'&&Math.abs(v-x)<(t||0.01);}
   function uses(a,c,re){return /^=/.test(a.raw(c))&&re.test(a.raw(c));}
-  var H={A1:'№',B1:'Jinsi',C1:'Yoshi',D1:'Hudud',E1:'Soat (kuniga)',F1:'Qoniqish (1–5)'};
-  var R=[['Ayol',18,'Shahar',4,4],['Erkak',19,'Qishloq',3,3],['Ayol',20,'Shahar',6,2],['Erkak',18,'Shahar',5,4],['Ayol',21,'Qishloq',2,5],['Erkak',22,'Qishloq',7,2],['Ayol',19,'Shahar',3,4],['Ayol',18,'Qishloq',5,3],['Erkak',20,'Shahar',4,5],['Ayol',23,'Shahar',8,1],['Erkak',19,'Qishloq',2,4],['Ayol',18,'Shahar',3,4]];
+  var H={A1:'№',B1:'Jinsi',C1:'Yoshi',D1:'地区',E1:'小时（每天）',F1:'满意度（1–5）'};
+  var R=[['女',18,'城市',4,4],['Erkak',19,'Qishloq',3,3],['女',20,'城市',6,2],['Erkak',18,'城市',5,4],['女',21,'Qishloq',2,5],['Erkak',22,'Qishloq',7,2],['女',19,'城市',3,4],['女',18,'Qishloq',5,3],['Erkak',20,'城市',4,5],['女',23,'城市',8,1],['Erkak',19,'Qishloq',2,4],['女',18,'城市',3,4]];
   function base(extra,rows){var D={},k,i,j;for(k in H)D[k]=H[k];rows=rows||R;for(i=0;i<rows.length;i++){D['A'+(i+2)]=String(i+1);for(j=0;j<5;j++)if(rows[i][j]!==null)D['BCDEF'[j]+(i+2)]=String(rows[i][j]);}for(k in extra)D[k]=extra[k];return D;}
   var E=R.map(function(r){return r[3];}), F=R.map(function(r){return r[4];});
   function col(a,c,r1,r2,fn){for(var r=r1;r<=r2;r++){if(!fn(a.val(c+r),r-r1))return false;}return /^=/.test(a.raw(c+r2));}
@@ -1154,52 +1154,52 @@ code{color:var(--accent)}
     var w=document.getElementById(id); if(!w) return;
     var ms=w.querySelector('.a07-ms'), sm=w.querySelector('.a07-sum'), last=-1;
     cfg.onChange=function(a){var h='',n=0;for(var i=0;i<T.length;i++){var ok=false;try{ok=T[i].ok(a);}catch(e){}if(ok)n++;h+='<div class="'+(ok?'ok':'')+'">'+T[i].t+'</div>';}
-      ms.innerHTML=h; sm.textContent='Bajarildi: '+n+' / '+T.length+(n===T.length?' — barakalla! 🎉':'');
+      ms.innerHTML=h; sm.textContent='已完成： '+n+' / '+T.length+(n===T.length?' ——真棒！🎉':'');
       if(n!==last){last=n;if(window.KG&&window.KG.setScore&&n>0)window.KG.setScore(id,n,T.length,label);}};
     cfg.key='A07:'+id; rtSheet(w.querySelector('.a07-host'),cfg);
   }
   function lockData(a){var m=/^([A-Z]+)(\d+)$/.exec(a);return (+m[2]<=13&&'ABCDEF'.indexOf(m[1])>=0)||(+m[2]===1);}
   /* 1-varaq */
-  mk('a07-s1',{cols:9,rows:17,fillTo:13,start:'G2',data:base({G1:'Haftalik soat',H1:'Sutkadan %',A15:'Jami:',A16:'O‘rtacha:'}),locked:lockData,
+  mk('a07-s1',{cols:9,rows:17,fillTo:13,start:'G2',data:base({G1:'每周小时数',H1:'占全天 %',A15:'Jami:',A16:'平均值：'}),locked:lockData,
     hl:function(a){return /^G([2-9]|1[0-3])$/.test(a)||/^H([2-9]|1[0-3])$/.test(a)||a==='E15'||a==='E16';}},[
-    {t:'<b>1.</b> G ustunida haftalik soat: G2 ga <code>=E2*7</code>, so‘ng G13 gacha to‘ldiring.',ok:function(a){return col(a,'G',2,13,function(v,i){return near(v,E[i]*7);});}},
-    {t:'<b>2.</b> H ustunida kunlik vaqt sutkaning necha foizi: <code>=E2/24*100</code>, H13 gacha.',ok:function(a){return col(a,'H',2,13,function(v,i){return near(v,E[i]/24*100);});}},
-    {t:'<b>3.</b> 所有学生在E15的总日工作时间 （SUM）.',ok:function(a){return near(a.val('E15'),52)&&/^=/.test(a.raw('E15'));}},
-    {t:'<b>4.</b> E16 da bir talabaga to‘g‘ri keladigan o‘rtacha soat — AVERAGE’siz: jami / talabalar soni (<code>=E15/12</code> yoki <code>=E15/COUNT(E2:E13)</code>).',ok:function(a){return near(a.val('E16'),52/12)&&/^=/.test(a.raw('E16'))&&!/AVERAGE|СРЗНАЧ/i.test(a.raw('E16'));}}
-  ],'7.2: matematik amallar (1-varaq)');
+    {t:'<b>1.</b> G 列为每周小时数：在 G2 输入 <code>=E2*7</code>，然后填充到 G13。',ok:function(a){return col(a,'G',2,13,function(v,i){return near(v,E[i]*7);});}},
+    {t:'<b>2.</b> H 列为每天用时占全天的百分比：<code>=E2/24*100</code>，填充到 H13。',ok:function(a){return col(a,'H',2,13,function(v,i){return near(v,E[i]/24*100);});}},
+    {t:'<b>3.</b> 在 E15 中求全体学生每天小时数之和（SUM）。',ok:function(a){return near(a.val('E15'),52)&&/^=/.test(a.raw('E15'));}},
+    {t:'<b>4.</b> 在 E16 中不用 AVERAGE 求人均小时数：总和 / 学生人数（<code>=E15/12</code> 或 <code>=E15/COUNT(E2:E13)</code>）。',ok:function(a){return near(a.val('E16'),52/12)&&/^=/.test(a.raw('E16'))&&!/AVERAGE|СРЗНАЧ/i.test(a.raw('E16'));}}
+  ],'7.2：数学运算（工作表1）');
   /* 2-varaq */
-  mk('a07-s2',{cols:9,rows:18,fillTo:13,start:'C15',data:base({G1:'Faollik',H1:'Xavf guruhi',A15:'Natijalar →'}),locked:lockData,
+  mk('a07-s2',{cols:9,rows:18,fillTo:13,start:'C15',data:base({G1:'Faollik',H1:'风险组',A15:'结果 →'}),locked:lockData,
     hl:function(a){return ['C15','C16','F15','B15','B16','E17'].indexOf(a)>=0;}},[
-    {t:'<b>5.</b> C15  年龄平均 .',ok:function(a){return near(a.val('C15'),235/12)&&uses(a,'C15',/AVERAGE|СРЗНАЧ/i);}},
-    {t:'<b>6.</b> C16  年龄范围：最大年龄减小年龄 （MAX和MIN）.',ok:function(a){return a.val('C16')===5&&uses(a,'C16',/MAX|МАКС/i)&&uses(a,'C16',/MIN|МИН/i);}},
-    {t:'<b>7.</b> F15 满足率的中位数 （MEDIAN）.',ok:function(a){return a.val('F15')===4&&uses(a,'F15',/MEDIAN|МЕДИАНА/i);}},
-    {t:'<b>8.</b> B15  女性数量 （COUNTIF）.',ok:function(a){return a.val('B15')===7&&uses(a,'B15',/COUNTIF|СЧ[ЁЕ]ТЕСЛИ/i);}},
-    {t:'<b>9.</b> B16 满足率为4及以上的女性数 （COUNTIFS，两个条件）.',ok:function(a){return a.val('B16')===4&&uses(a,'B16',/COUNTIFS|СЧ[ЁЕ]ТЕСЛИМН/i);}},
-    {t:'<b>10.</b> E17 城市学生平均每日工作时间 （AVERAGEIF）.',ok:function(a){return near(a.val('E17'),33/7)&&uses(a,'E17',/AVERAGEIF|СРЗНАЧЕСЛИ/i);}},
-    {t:'<b>11.</b> G列：每天5个小时或更长时间，如果是高，否则是低 （IF），至G13.',ok:function(a){return col(a,'G',2,13,function(v,i){return String(v).toLowerCase()===(E[i]>=5?'yuqori':'oddiy');})&&uses(a,'G2',/IF|ЕСЛИ/i);}},
-    {t:'<b>12.</b> 列H： 每天5+小时 <i>和第</i> 如果满意度为3或以下，则是危险;否则则是空白文本" （IF + AND），直到H13.',ok:function(a){return col(a,'H',2,13,function(v,i){var w=(E[i]>=5&&F[i]<=3);return w?String(v).toLowerCase()==='xavf':(v===''||v===null);})&&uses(a,'H2',/AND|И\(/i);}}
-  ],'7.3: statistik va mantiqiy funksiyalar (2-varaq)');
+    {t:'<b>5.</b> C15：平均年龄（AVERAGE）。',ok:function(a){return near(a.val('C15'),235/12)&&uses(a,'C15',/AVERAGE|СРЗНАЧ/i);}},
+    {t:'<b>6.</b> C16：年龄极差，即最大年龄减最小年龄（MAX 和 MIN）。',ok:function(a){return a.val('C16')===5&&uses(a,'C16',/MAX|МАКС/i)&&uses(a,'C16',/MIN|МИН/i);}},
+    {t:'<b>7.</b> F15：满意度评分的中位数（MEDIAN）。',ok:function(a){return a.val('F15')===4&&uses(a,'F15',/MEDIAN|МЕДИАНА/i);}},
+    {t:'<b>8.</b> B15：女性人数（COUNTIF）。',ok:function(a){return a.val('B15')===7&&uses(a,'B15',/COUNTIF|СЧ[ЁЕ]ТЕСЛИ/i);}},
+    {t:'<b>9.</b> B16：满意度为4及以上的女性人数（COUNTIFS，两个条件）。',ok:function(a){return a.val('B16')===4&&uses(a,'B16',/COUNTIFS|СЧ[ЁЕ]ТЕСЛИМН/i);}},
+    {t:'<b>10.</b> E17：城市学生的日均小时数（AVERAGEIF）。',ok:function(a){return near(a.val('E17'),33/7)&&uses(a,'E17',/AVERAGEIF|СРЗНАЧЕСЛИ/i);}},
+    {t:'<b>11.</b> G 列：每天5小时及以上为“Yuqori”，否则为“Oddiy”（IF），填充到 G13。',ok:function(a){return col(a,'G',2,13,function(v,i){return String(v).toLowerCase()===(E[i]>=5?'yuqori':'oddiy');})&&uses(a,'G2',/IF|ЕСЛИ/i);}},
+    {t:'<b>12.</b> H 列：若每天5小时以上<i>且</i>满意度为3或更低，则为“Xavf”，否则为空文本 ""（IF + AND），填充到 H13。',ok:function(a){return col(a,'H',2,13,function(v,i){var w=(E[i]>=5&&F[i]<=3);return w?String(v).toLowerCase()==='xavf':(v===''||v===null);})&&uses(a,'H2',/AND|И\(/i);}}
+  ],'7.3：统计函数与逻辑函数（工作表2）');
   /* 3-varaq */
-  var lab={H1:'指标',I1:'Ayol',J1:'Erkak',K1:'合计',L1:'Nazorat',H2:'Soni',H3:'O‘rtacha soat',H4:'O‘rtacha qoniqish',H5:'占比，%'};
+  var lab={H1:'指标',I1:'女',J1:'Erkak',K1:'合计',L1:'Nazorat',H2:'数量',H3:'平均小时数',H4:'平均满意度',H5:'占比，%'};
   mk('a07-s3',{cols:12,rows:14,fillTo:13,start:'I2',data:base(lab),
     locked:function(a){return lockData(a)||/^H[1-5]$/.test(a);},hl:function(a){return /^[IJK][2-5]$/.test(a)||a==='L2';}},[
-    {t:'<b>13.</b> 第二行：I2 女性，J2 男性 （COUNTIF），K2 总和 （COUNTA 或 I2+J2）.',ok:function(a){return a.val('I2')===7&&a.val('J2')===5&&a.val('K2')===12&&/^=/.test(a.raw('I2'))&&/^=/.test(a.raw('J2'))&&/^=/.test(a.raw('K2'));}},
-    {t:'<b>14.</b> 3行：女性，男性和所有学生的平均每日工作时间 （AVERAGEIF / AVERAGE）.',ok:function(a){return near(a.val('I3'),31/7)&&near(a.val('J3'),21/5)&&near(a.val('K3'),52/12)&&/^=/.test(a.raw('I3'));}},
-    {t:'<b>15.</b> 第4列：女性，男性和所有学生的平均满意度.',ok:function(a){return near(a.val('I4'),23/7)&&near(a.val('J4'),18/5)&&near(a.val('K4'),41/12)&&/^=/.test(a.raw('I4'));}},
-    {t:'<b>16.</b> 5-qator: ulushi foizda — I5 ga <code>=I2/$K$2*100</code>, keyin J5 va K5 (K5 = 100 chiqishi kerak). Mutlaq havola shart!',ok:function(a){return near(a.val('I5'),700/12)&&near(a.val('J5'),500/12)&&near(a.val('K5'),100)&&/\$K\$2/i.test(a.raw('I5'))&&/\$K\$2/i.test(a.raw('J5'));}},
-    {t:'<b>17.</b> L2 — nazorat: ayollar + erkaklar = anketalar soni (COUNTA(A2:A13)) bo‘lsa «OK», aks holda «XATO».',ok:function(a){return String(a.val('L2')).toUpperCase()==='OK'&&uses(a,'L2',/IF|ЕСЛИ/i)&&/I2/i.test(a.raw('L2'));}}
-  ],'7.4: xulosa jadvali va nazorat (3-varaq)');
+    {t:'<b>13.</b> 第2行：I2 为女性人数，J2 为男性人数（COUNTIF），K2 为总数（COUNTA 或 I2+J2）。',ok:function(a){return a.val('I2')===7&&a.val('J2')===5&&a.val('K2')===12&&/^=/.test(a.raw('I2'))&&/^=/.test(a.raw('J2'))&&/^=/.test(a.raw('K2'));}},
+    {t:'<b>14.</b> 第3行：女生、男生和全体学生的日均小时数（AVERAGEIF / AVERAGE）。',ok:function(a){return near(a.val('I3'),31/7)&&near(a.val('J3'),21/5)&&near(a.val('K3'),52/12)&&/^=/.test(a.raw('I3'));}},
+    {t:'<b>15.</b> 第4行：女生、男生和全体学生的平均满意度。',ok:function(a){return near(a.val('I4'),23/7)&&near(a.val('J4'),18/5)&&near(a.val('K4'),41/12)&&/^=/.test(a.raw('I4'));}},
+    {t:'<b>16.</b> 第5行：百分比：在 I5 输入 <code>=I2/$K$2*100</code>，再做 J5 和 K5（K5 应为100）。必须使用绝对引用！',ok:function(a){return near(a.val('I5'),700/12)&&near(a.val('J5'),500/12)&&near(a.val('K5'),100)&&/\$K\$2/i.test(a.raw('I5'))&&/\$K\$2/i.test(a.raw('J5'));}},
+    {t:'<b>17.</b> L2 为核对：若女性 + 男性 = 问卷数（COUNTA(A2:A13)），则为“OK”，否则为“XATO”。',ok:function(a){return String(a.val('L2')).toUpperCase()==='OK'&&uses(a,'L2',/IF|ЕСЛИ/i)&&/I2/i.test(a.raw('L2'));}}
+  ],'7.4：汇总表与核对（工作表3）');
   /* Boss */
-  var BR=[['Ayol',19,'Shahar',4,4],['Erkak',20,'Qishloq',3,7],['Ayol',190,'Shahar',5,3],['Erkak',18,'Shahar',null,4],['Ayol',21,'Qishloq',6,2],['Erkak',22,'Shahar',2,0],['Ayol',18,'Qishloq',5,5],['Erkak',19,'Shahar',3,4],['Ayol',20,'Qishloq',7,3],['Erkak',23,'Shahar',4,5]];
+  var BR=[['女',19,'城市',4,4],['Erkak',20,'Qishloq',3,7],['女',190,'城市',5,3],['Erkak',18,'城市',null,4],['女',21,'Qishloq',6,2],['Erkak',22,'城市',2,0],['女',18,'Qishloq',5,5],['Erkak',19,'城市',3,4],['女',20,'Qishloq',7,3],['Erkak',23,'城市',4,5]];
   var bad=BR.map(function(r){return r[1]<14||r[1]>100||r[4]<1||r[4]>5;});
-  mk('a07-boss',{cols:8,rows:15,fillTo:11,start:'G2',data:base({G1:'Tekshiruv',A13:'Natijalar →'},BR),
+  mk('a07-boss',{cols:8,rows:15,fillTo:11,start:'G2',data:base({G1:'检查',A13:'结果 →'},BR),
     locked:function(a){var m=/^([A-Z]+)(\d+)$/.exec(a);return (+m[2]<=11&&'ABCDEF'.indexOf(m[1])>=0)||(+m[2]===1);},
     hl:function(a){return /^G([2-9]|1[01])$/.test(a)||['G13','E13','E14'].indexOf(a)>=0;}},[
-    {t:'<b>B1 没有</b> 列G：年龄在14岁以下或100岁以上 <i>或根据</i> 如果满意度小于1或大于5，则错误，否则OK （IF+OR），直到G11.',ok:function(a){var ok=col(a,'G',2,11,function(v,i){return String(v).toUpperCase()===(bad[i]?'XATO':'OK');});return ok&&uses(a,'G2',/OR|ИЛИ/i);}},
-    {t:'<b>B2 时间</b> G13  多个查询错误 （COUNTIF）.',ok:function(a){return a.val('G13')===3&&uses(a,'G13',/COUNTIF|СЧ[ЁЕ]ТЕСЛИ/i);}},
-    {t:'<b>B3. 没有</b> E13 仅对调查的每日平均小时 （按G列的AVERAGEIF）.',ok:function(a){return near(a.val('E13'),29/6)&&uses(a,'E13',/AVERAGEIF|СРЗНАЧЕСЛИ/i);}},
-    {t:'<b>B4 没有.</b> E14  小时未输入的调查问卷数量 （COUNTBLANK）',ok:function(a){return a.val('E14')===1&&uses(a,'E14',/COUNTBLANK|СЧИТАТЬПУСТОТЫ/i);}}
-  ],'主人： 垃圾数据搜索器');
+    {t:'<b>B1.</b> G 列：若年龄小于14或大于100，<i>或</i>满意度小于1或大于5，则为“XATO”，否则为“OK”（IF + OR），填充到 G11。',ok:function(a){var ok=col(a,'G',2,11,function(v,i){return String(v).toUpperCase()===(bad[i]?'XATO':'OK');});return ok&&uses(a,'G2',/OR|ИЛИ/i);}},
+    {t:'<b>B2.</b> G13：有错误的问卷数（COUNTIF）。',ok:function(a){return a.val('G13')===3&&uses(a,'G13',/COUNTIF|СЧ[ЁЕ]ТЕСЛИ/i);}},
+    {t:'<b>B3.</b> E13：仅按“OK”问卷求日均小时数（按 G 列用 AVERAGEIF）。',ok:function(a){return near(a.val('E13'),29/6)&&uses(a,'E13',/AVERAGEIF|СРЗНАЧЕСЛИ/i);}},
+    {t:'<b>B4.</b> E14：未填写小时数的问卷数（COUNTBLANK）。',ok:function(a){return a.val('E14')===1&&uses(a,'E14',/COUNTBLANK|СЧИТАТЬПУСТОТЫ/i);}}
+  ],'首领关：脏数据猎手');
 })();
 </script>
 <section class="final" id="natija">
@@ -1376,7 +1376,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1390,7 +1390,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1399,7 +1399,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1411,7 +1411,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1522,7 +1522,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"SPSS","d":"IBM SPSS Statistics — the most widespread paid statistical program in the social sciences. File extension: <code>.sav</code>."},
-   {"t":"PSPP","d":"GNU loyihasining bepul dasturi, SPSS’ga juda o‘xshash interfeys va sintaksisga ega; <code>.sav</code> fayllarini ochadi."},
-   {"t":"Jamovi / JASP","d":"Bepul, zamonaviy, menyu orqali ishlaydigan statistik dasturlar; natijalar tahrir paytida «jonli» yangilanadi."},
-   {"t":"Data View","d":"The data window: rows are cases (respondents), columns are variables. It looks like an Excel table."},
-   {"t":"Variable View","d":"The variables window: each variable’s name, type, label, value labels, missing values and scale are defined here."},
-   {"t":"Value label","d":"Kodning ma’nosi: 1 = «Erkak», 2 = «Ayol». Ma’lumot kod bilan saqlanadi, chiqishda esa yorliq ko‘rinadi."},
-   {"t":"Missing value","d":"A special code meaning there is no answer (for example, 99, or 98 “don’t know”). Once defined, it is excluded from calculations."},
-   {"t":"Sintaksis (syntax)","d":"Tahlil buyruqlarining matnli yozuvi: <code>FREQUENCIES VARIABLES=jins.</code> Takrorlanuvchanlikni ta’minlaydi."},
-   {"t":"Crosstab","d":"The joint distribution of two categorical variables: area × online shopping. It shows the difference between groups."},
-   {"t":"p-qiymat (Sig.)","d":"The probability that, if there were really no relationship, a difference as large as the observed one or larger would appear by chance. Usually p &lt; 0.05 — “statistically significant”."}
+   {"t":"SPSS","d":"IBM SPSS Statistics is the most widespread paid statistical program in the social sciences. Its file extension is <code>.sav</code>."},
+   {"t":"PSPP","d":"A free program of the GNU project with an interface and syntax very similar to SPSS; it opens <code>.sav</code> files."},
+   {"t":"Jamovi / JASP","d":"Free, modern, menu-driven statistical programs; results update “live” as you edit."},
+   {"t":"Data View","d":"Data View: rows are cases (respondents), columns are variables. It resembles an Excel table."},
+   {"t":"Variable View","d":"Variable View: here you set each variable’s name, type, label, value labels, missing values and scale of measurement."},
+   {"t":"Value label","d":"The meaning of a code: 1 = “Male”, 2 = “Female”. Data is stored as codes, while the output shows the label."},
+   {"t":"Missing value","d":"A special code meaning there is no answer (for example, 99, or 98 for “don’t know”). Once declared, it is excluded from calculations."},
+   {"t":"Syntax","d":"The text form of analysis commands: <code>FREQUENCIES VARIABLES=jins.</code> It makes work reproducible."},
+   {"t":"Crosstab","d":"The joint distribution of two categorical variables: area × online shopping. It shows differences between groups."},
+   {"t":"p-value (Sig.)","d":"The probability of getting a difference as large as observed, or larger, by chance if there is in fact no association. Usually p &lt; 0,05 is “statistically significant”."}
   ]
   </script></div>
 </section>
@@ -719,26 +719,26 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m09-pick'); if(!w) return; var st={};
     var R={
-      a:['Jamovi or PSPP','Free, menu-driven, with all the main analyses for questionnaire data. PSPP has the interface closest to SPSS, Jamovi is modern with live results. Today’s practical class follows the same principle.'],
-      b:['IBM SPSS Statistics','Sotsiologik markazlar va universitetlarda eng ko‘p ishlatiladi; ish beruvchilar uni bilishni kutishi mumkin. Menyu + sintaksis — qulay va takrorlanuvchan.'],
-      c:['R yoki Python','Writing code is an initial barrier, but it is unmatched for big data, texts, automation and free capabilities. Python can be tried immediately in the <b>w-py</b> blocks on this page.'],
-      d:['Excel or Google Sheets','Enough for small volumes and quick calculations (Lecture 7). If you need statistical tests, you then move on to Jamovi/PSPP.'],
-      e:['Python (pandas) + Jamovi','Katta ma’lumotni Python bilan tozalab, jadval ko‘rinishiga keltirasiz; keyingi standart tahlilni menyuli dasturda bajarish mumkin. Lekin uzoq muddatda kod o‘rganish baribir kerak bo‘ladi.']
+      a:['Jamovi or PSPP','Free, menu-driven, with all the main analyses for questionnaire data. PSPP has the interface closest to SPSS; Jamovi is modern with live results. Today’s practice follows the same principle.'],
+      b:['IBM SPSS Statistics','The most used in sociological centres and universities; employers may expect you to know it. Menus plus syntax: convenient and reproducible.'],
+      c:['R or Python','Writing code is an initial hurdle, but for big data, texts, automation and free capabilities it is unrivalled. You can try Python straight away in the <b>w-py</b> blocks on the page.'],
+      d:['Excel or Google Sheets','Enough for small datasets and quick calculations (Lecture 7). If you need statistical tests, you move on to Jamovi or PSPP.'],
+      e:['Python (pandas) + Jamovi','Clean large data with Python and shape it into a table; the standard analysis can then be done in a menu-driven program. In the long run, though, you will still need to learn code.']
     };
     function go(){
       if(st.b==null||st.k==null||st.v==null) return;
       var k;
       if(st.v===2) k='d'; else if(st.v===1) k=(st.k===1?'c':'e'); else if(st.k===1) k='c'; else k=(st.b===1?'b':'a');
-      w.querySelector('.m09-r').innerHTML='<h5>Tavsiya: '+R[k][0]+'</h5>'+R[k][1];
+      w.querySelector('.m09-r').innerHTML='<h5>Recommendation: '+R[k][0]+'</h5>'+R[k][1];
     }
     w.querySelectorAll('.m09-q').forEach(function(q){ q.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ q.querySelectorAll('button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); st[q.getAttribute('data-k')]=+b.getAttribute('data-v'); go(); }); }); });
   })();
   </script>
   <div class="w-tf" data-title="Quick check: Topic 9.1"><script type="application/json">
-  [{"s":"PSPP is a free alternative to SPSS and can open <code>.sav</code> files.","a":true,"e":"PSPP is developed within the GNU project and supports the SPSS file format."},
-   {"s":"A statistical program itself chooses the right analysis method in place of the sociologist.","a":false,"e":"Dastur faqat buyurilgan hisobni bajaradi; shkala, usul va talqin — tadqiqotchining mas’uliyati."},
-   {"s":"Working with syntax allows another person to repeat the analysis exactly.","a":true,"e":"The text of the commands is saved — this is the basis of scientific reproducibility."},
-   {"s":"Chi-square or a t-test cannot be done in Excel at all.","a":false,"e":"Excel’da <code>CHISQ.TEST</code>, <code>T.TEST</code> funksiyalari va Analysis ToolPak qo‘shimchasi bor, lekin ish noqulayroq va metama’lumot (yorliqlar, shkalalar) saqlanmaydi."}]
+  [{"s":"PSPP is a free alternative to SPSS and can open <code>.sav</code> files.","a":true,"e":"PSPP was developed within the GNU project and supports the SPSS file format."},
+   {"s":"A statistical program chooses the right method of analysis for the sociologist by itself.","a":false,"e":"The program only performs the calculation it is told to; scale, method and interpretation are the researcher’s responsibility."},
+   {"s":"Working with syntax lets another person reproduce the analysis exactly.","a":true,"e":"The text of the commands is saved, which is the basis of scientific reproducibility."},
+   {"s":"Excel cannot run a chi-square test or a t-test at all.","a":false,"e":"Excel has the <code>CHISQ.TEST</code> and <code>T.TEST</code> functions and the Analysis ToolPak add-in, but the work is less convenient and metadata (labels, scales) is not stored."}]
   </script></div>
 </section>
 
@@ -805,13 +805,13 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m09-app'); if(!w) return;
     var VARS=[
-      {n:'id',l:'Respondent raqami',v:null,ok:'Nominal',m:''},
-      {n:'jins',l:'Jinsi',v:{1:'Erkak',2:'Ayol'},ok:'Nominal',m:''},
-      {n:'yosh',l:'Yoshi',v:null,ok:'Scale',m:''},
-      {n:'hudud',l:'Yashash joyi',v:{1:'Urban',2:'Qishloq'},ok:'Nominal',m:''},
-      {n:'malumot',l:'Ma’lumoti',v:{1:'O‘rta',2:'O‘rta maxsus',3:'Oliy'},ok:'Ordinal',m:''},
-      {n:'qoniqish',l:'Turmushdan qoniqish',v:{1:'Umuman yo‘q',2:'Qisman yo‘q',3:'O‘rtacha',4:'Qisman ha',5:'To‘liq'},ok:'Ordinal',m:''},
-      {n:'daromad',l:'Monthly income, million soum',v:{99:'Javob bermadi'},ok:'Scale',m:''}];
+      {n:'id',l:'Respondent number',v:null,ok:'Nominal',m:''},
+      {n:'jins',l:'Gender',v:{1:'Erkak',2:'Female'},ok:'Nominal',m:''},
+      {n:'yosh',l:'Age',v:null,ok:'Scale',m:''},
+      {n:'hudud',l:'Place of residence',v:{1:'Urban',2:'Qishloq'},ok:'Nominal',m:''},
+      {n:'malumot',l:'Education',v:{1:'Medium',2:'Specialised secondary',3:'Higher education'},ok:'Ordinal',m:''},
+      {n:'qoniqish',l:'Life satisfaction',v:{1:'Not at all',2:'Not really',3:'Moderately often',4:'Partly yes',5:'Full'},ok:'Ordinal',m:''},
+      {n:'daromad',l:'Monthly income, million soum',v:{99:'No answer'},ok:'Scale',m:''}];
     var D=[[1,2,19,1,2,4,3.5],[2,1,24,2,3,5,6],[3,2,31,1,3,3,99],[4,1,22,1,2,4,4.2],[5,2,45,2,1,2,2.8],[6,1,28,1,3,5,99],[7,2,36,2,2,3,5.1],[8,1,19,1,1,4,2.4]];
     var meas=VARS.map(function(){return 'Scale';}), view='vv', lab=false, checked=false;
     var body=w.querySelector('.m09-body'), msg=w.querySelector('.m09-msg');
@@ -822,7 +822,7 @@ code{color:var(--accent)}
         h='<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Values</th><th>Missing</th><th>Measure</th></tr></thead><tbody>';
         VARS.forEach(function(v,i){
           var cls=checked?(meas[i]===v.ok?'ok':'no'):'';
-          h+='<tr><td>'+(i+1)+'</td><td>'+v.n+'</td><td>Numeric</td><td>'+v.l+'</td><td style="max-width:260px;white-space:normal">'+vals(v)+'</td><td>'+(v.n==='daromad'?'<input class="m09-mis" size="5" placeholder="None" value="'+v.m+'" aria-label="daromad uchun yo‘q qiymat">':'None')+'</td>'+
+          h+='<tr><td>'+(i+1)+'</td><td>'+v.n+'</td><td>Numeric</td><td>'+v.l+'</td><td style="max-width:260px;white-space:normal">'+vals(v)+'</td><td>'+(v.n==='daromad'?'<input class="m09-mis" size="5" placeholder="None" value="'+v.m+'" aria-label="missing value for daromad">':'None')+'</td>'+
             '<td class="'+cls+'"><select data-i="'+i+'" aria-label="'+v.n+' shkalasi">'+['Nominal','Ordinal','Scale'].map(function(o){return '<option'+(meas[i]===o?' selected':'')+'>'+o+'</option>';}).join('')+'</select></td></tr>';
         });
         h+='</tbody></table>';
@@ -833,25 +833,25 @@ code{color:var(--accent)}
       }
       body.innerHTML=h;
       body.querySelectorAll('select').forEach(function(s){ s.addEventListener('change',function(){ meas[+s.getAttribute('data-i')]=s.value; checked=false; draw(); }); });
-      var mi=body.querySelector('.m09-mis'); if(mi) mi.addEventListener('change',function(){ VARS[6].m=mi.value.trim(); msg.innerHTML=VARS[6].m?'✅ Missing value for <b>daromad</b>: '+VARS[6].m+'. Endi Descriptives’ni qayta bajaring.':'The missing value was removed.'; });
+      var mi=body.querySelector('.m09-mis'); if(mi) mi.addEventListener('change',function(){ VARS[6].m=mi.value.trim(); msg.innerHTML=VARS[6].m?'✅ Missing value for <b>daromad</b>: '+VARS[6].m+'. Now run Descriptives again.':'The missing value has been removed.'; });
       w.querySelector('.m09-dv').classList.toggle('on',view==='dv'); w.querySelector('.m09-vv').classList.toggle('on',view==='vv');
       w.querySelector('.m09-vl').classList.toggle('on',lab);
     }
     w.querySelector('.m09-dv').onclick=function(){view='dv';draw();};
     w.querySelector('.m09-vv').onclick=function(){view='vv';draw();};
-    w.querySelector('.m09-vl').onclick=function(){lab=!lab; if(view!=='dv'){view='dv';} draw(); msg.innerHTML=lab?'🏷 Value labels turned on: the data did not change (still 1, 2…), only the display changed.':'Kodlar ko‘rsatilmoqda.';};
+    w.querySelector('.m09-vl').onclick=function(){lab=!lab; if(view!=='dv'){view='dv';} draw(); msg.innerHTML=lab?'🏷 Value labels are on: the data has not changed (still 1, 2…), only its appearance.':'Codes are shown.';};
     w.querySelector('.m09-chk').onclick=function(){ checked=true; view='vv'; draw(); var n=0; VARS.forEach(function(v,i){ if(meas[i]===v.ok) n++; });
-      var hint={id:'id is an identifier: its mean is meaningless, so Nominal.',malumot:'education levels are ordered → Ordinal.',qoniqish:'1–5 ratings are ordered → Ordinal.',jins:'jins — names, no order → Nominal.',hudud:'city/countryside — Nominal.',yosh:'yosh — quantitative, has a natural zero → Scale.',daromad:'daromad — Scale.'};
+      var hint={id:'id is an identifier: its mean is meaningless, so it is Nominal.',malumot:'levels of education are ordered → Ordinal.',qoniqish:'ratings 1–5 are ordered → Ordinal.',jins:'jins: names with no order → Nominal.',hudud:'urban/rural: Nominal.',yosh:'yosh is quantitative with a natural zero → Scale.',daromad:'daromad — Scale.'};
       var bad=VARS.filter(function(v,i){return meas[i]!==v.ok;}).map(function(v){return hint[v.n];});
-      msg.innerHTML=(n===VARS.length?'🎉 All 7 scales are correct!':'To‘g‘ri: <b>'+n+' / '+VARS.length+'</b>. Maslahat: '+bad.join(' '));
-      if(window.KG&&window.KG.setScore) window.KG.setScore('m09-app',n,VARS.length,'Mini-PSPP: measurement scales'); };
+      msg.innerHTML=(n===VARS.length?'🎉 All 7 scales are correct!':'Correct: <b>'+n+' / '+VARS.length+'</b>. Hint: '+bad.join(' '));
+      if(window.KG&&window.KG.setScore) window.KG.setScore('m09-app',n,VARS.length,'Mini-PSPP: scales of measurement'); };
     w.querySelector('.m09-an').onclick=function(){
       var mv=VARS[6].m, xs=D.map(function(r){return r[6];}).filter(function(x){return String(x)!==String(mv);});
       var n=xs.length, s=0; xs.forEach(function(x){s+=x;}); var mu=s/n, q=0; xs.forEach(function(x){q+=(x-mu)*(x-mu);}); var sd=Math.sqrt(q/(n-1));
       var res='<table><thead><tr><th>Descriptive Statistics</th><th>N</th><th>Minimum</th><th>Maximum</th><th>Mean</th><th>Std. Deviation</th></tr></thead><tbody><tr><td>Monthly income, million soum</td><td class="n">'+n+'</td><td class="n">'+Math.min.apply(null,xs).toFixed(2)+'</td><td class="n">'+Math.max.apply(null,xs).toFixed(2)+'</td><td class="n">'+mu.toFixed(2)+'</td><td class="n">'+sd.toFixed(2)+'</td></tr><tr><td>Valid N (listwise)</td><td class="n">'+n+'</td><td></td><td></td><td></td><td></td></tr></tbody></table>';
-      res+='<p style="margin:.6em 0 0;font-size:.9rem">'+(n===8?'⚠ O‘rtacha daromad <b>'+mu.toFixed(2)+' mln</b>, maksimum <b>99</b>! Ikki respondentning «javob bermadi» kodi haqiqiy daromad sifatida hisoblandi. Variable View’da Missing = 99 deb belgilang.':'✅ Endi N = 6: «javob bermadi» kodlari chiqarildi, o‘rtacha daromad <b>'+mu.toFixed(2)+' million soum</b> — a realistic picture.')+'</p>';
+      res+='<p style="margin:.6em 0 0;font-size:.9rem">'+(n===8?'⚠ Mean income <b>'+mu.toFixed(2)+' million</b>, maximum <b>99</b>! The “no answer” code of two respondents was counted as real income. Set Missing = 99 in Variable View.':'✅ Now N = 6: the “no answer” codes are excluded, mean income <b>'+mu.toFixed(2)+' million soum</b>, the real picture.')+'</p>';
       w.querySelector('.m09-res').innerHTML=res;
-      if(n===6&&window.KG&&window.KG.toast) window.KG.toast('The missing value was set correctly!');
+      if(n===6&&window.KG&&window.KG.toast) window.KG.toast('The missing value is set correctly!');
     };
     draw();
   })();
@@ -983,25 +983,25 @@ print(f"  SD = {statistics.stdev(daromad):.2f}")
   (function(){
     var w=document.getElementById('m09-out'); if(!w) return;
     var X={
-      c1:'<b>Count = 78</b> — shaharda yashovchi va onlayn xarid qiladigan respondentlar soni (mutlaq ko‘rsatkich). Guruhlar hajmi har xil (120 va 80), shuning uchun sonlarni emas, foizlarni solishtiramiz.',
-      c2:'<b>42</b> — city residents who do not shop online.',
-      t1:'<b>120</b> — the total of the urban (Shahar) group (the row total). The row percentages are calculated relative to this number.',
-      c3:'<b>38</b> — those who live in the countryside (Qishloq) and shop online.',
-      p1:'<b>65.0%</b> — <i>% within hudud</i>: 65 percent of city residents shop online (78 / 120). Because the independent variable (hudud, area) is in the rows, the row percentages are compared.',
-      p2:'<b>47,5%</b> — qishloq yoshlarining 47,5 foizi onlayn xarid qiladi. Farq: 65,0 − 47,5 = <b>17,5 foiz punkti</b>. Bu farq tasodifmi? — xi-kvadrat testi javob beradi.',
-      p3:'<b>58.0%</b> — the share of online shoppers in the whole sample.',
-      n:'<b>N = 200</b> — tahlilga kirgan barcha holatlar. Hisobotda albatta keltiriladi.',
-      chi:'<b>χ² = 6,034</b> — kuzatilgan sonlar «agar bog‘liqlik bo‘lmaganda kutiladigan» sonlardan qanchalik farq qilishini ko‘rsatadi. Kutilgan son, masalan, shahar×Ha uchun: 120 × 116 / 200 = 69,6; kuzatilgani 78.',
-      df:'<b>df = 1</b> — erkinlik darajasi: (satrlar − 1) × (ustunlar − 1) = (2 − 1) × (2 − 1) = 1.',
-      p:'<b>p = 0,014</b> (dasturlar boshidagi nolni yozmaydi: ,014). Agar haqiqatda hudud va onlayn xarid o‘zaro bog‘liq bo‘lmaganida, bunday farq tasodifan chiqish ehtimoli 1,4%. p &lt; 0,05 bo‘lgani uchun bog‘liqlik <b>statistik ahamiyatli</b>. Lekin p — «farq qanchalik katta» yoki «nima sabab» degan savollarga javob bermaydi.',
-      v:'<b>Kramer V = 0,174</b> — bog‘liqlik <b>kuchi</b> (0 — yo‘q, 1 — to‘liq). 0,1–0,3 oralig‘idagi qiymat odatda <b>kuchsiz</b> bog‘liqlik deb talqin qilinadi. Xulosa: farq tasodif emas, lekin hudud onlayn xaridni tushuntiruvchi asosiy omil ham emas.'
+      c1:'<b>Count = 78</b> is the number of respondents who live in towns and shop online (an absolute figure). The groups differ in size (120 and 80), so we compare percentages, not counts.',
+      c2:'<b>42</b> is the number of urban residents who do not shop online.',
+      t1:'<b>120</b> is the total of the urban group (row total). Row percentages are calculated on this number.',
+      c3:'<b>38</b> is the number living in rural areas who shop online.',
+      p1:'<b>65,0%</b> is <i>% within hudud</i>: 65 per cent of urban residents shop online (78 / 120). Since the independent variable (area) is in the rows, row percentages are compared.',
+      p2:'<b>47,5%</b>: 47,5 per cent of rural young people shop online. Difference: 65,0 − 47,5 = <b>17,5 percentage points</b>. Is this difference due to chance? The chi-square test answers that.',
+      p3:'<b>58,0%</b> is the share of online shoppers in the whole sample.',
+      n:'<b>N = 200</b> is all the cases included in the analysis. It must be reported.',
+      chi:'<b>χ² = 6,034</b> shows how far the observed counts differ from those “expected if there were no association”. The expected count for urban×Yes, for instance, is 120 × 116 / 200 = 69,6; the observed one is 78.',
+      df:'<b>df = 1</b> is the degrees of freedom: (rows − 1) × (columns − 1) = (2 − 1) × (2 − 1) = 1.',
+      p:'<b>p = 0,014</b> (programs omit the leading zero: ,014). If area and online shopping were in fact unrelated, the chance of such a difference arising at random would be 1,4%. Since p &lt; 0,05, the association is <b>statistically significant</b>. But p does not answer “how big is the difference” or “what causes it”.',
+      v:'<b>Cramér’s V = 0,174</b> is the <b>strength</b> of the association (0 = none, 1 = perfect). A value of 0,1–0,3 is usually read as a <b>weak</b> association. Conclusion: the difference is not chance, but area is not the main factor explaining online shopping either.'
     };
     var seen={};
     w.querySelectorAll('td.c').forEach(function(td){ td.addEventListener('click',function(){
       w.querySelectorAll('td.c').forEach(function(x){x.classList.remove('on');}); td.classList.add('on');
       var k=td.getAttribute('data-k'); w.querySelector('.m09-ex').innerHTML=X[k]; seen[k]=1;
       var n=Object.keys(seen).length, t=Object.keys(X).length;
-      w.querySelector('.m09-cnt').textContent='O‘rganilgan kataklar: '+n+' / '+t+(n===t?' — you can read the whole output! 🎉':'');
+      w.querySelector('.m09-cnt').textContent='Cells explored: '+n+' / '+t+(n===t?' — you can read the whole output! 🎉':'');
     }); });
   })();
   </script>
@@ -1019,9 +1019,9 @@ print(f"  SD = {statistics.stdev(daromad):.2f}")
   </tbody></table></div>
 
   <div class="w-quiz" data-title="Reading the output"><script type="application/json">
-  [{"q":"Ikki guruh o‘rtacha qoniqishi solishtirildi: Sig. (2-tailed) = 0,38. To‘g‘ri xulosa?","o":["The difference is not statistically significant — it may be a coincidence","The difference is very large","The groups differ by 38%","Bog‘liqlik kuchli"],"a":0,"e":"p = 0,38 &gt; 0,05 — farqni tasodifdan ajratib bo‘lmaydi."},
-   {"q":"Yosh va ijtimoiy tarmoqdagi soat o‘rtasida Pearson r = −0,42, p &lt; 0,001. Ma’nosi?","o":["As age rises there is a tendency for time on social media to fall (a moderately strong relationship)","It has been proven that age reduces social media time","Bog‘liqlik yo‘q","42% respondent yosh"],"a":0,"e":"Manfiy r — teskari yo‘nalish; |r| ≈ 0,4 — o‘rtacha kuch; sababiyat isbotlanmagan."},
-   {"q":"In a crosstab, area is in the rows and the answer in the columns. Which percentages are used to compare the groups?","o":["% within hudud (row percentages)","Ustun foizlari","Umumiy foizlar","Count"],"a":0,"e":"Percentages are taken by the independent variable: the distribution of answers within each area."}]
+  [{"q":"The mean satisfaction of two groups was compared: Sig. (2-tailed) = 0,38. What is the correct conclusion?","o":["The difference is not statistically significant: it may be chance","The difference is very large","The groups differ by 38%","The association is strong"],"a":0,"e":"p = 0,38 &gt; 0,05: the difference cannot be told apart from chance."},
+   {"q":"Between age and hours on social media, Pearson r = −0,42, p &lt; 0,001. What does it mean?","o":["There is a tendency for time on social media to fall as age rises (a moderate association)","It is proven that age reduces time on social media","No relationship","42% of respondents are young"],"a":0,"e":"A negative r means an inverse direction; |r| ≈ 0,4 is moderate strength; causation is not proven."},
+   {"q":"In a crosstab, area is in the rows and the answer in the columns. Which percentages are used to compare the groups?","o":["% within hudud (row percentages)","Column percentages","Total percentages","Count"],"a":0,"e":"Percentages are taken on the independent variable: the distribution of answers within each area."}]
   </script></div>
 </section>
 
@@ -1036,9 +1036,9 @@ print(f"  SD = {statistics.stdev(daromad):.2f}")
     <tr><td>Dropping the context when copying numbers from the output</td><td>“48%”: is it the percent or the valid percent?</td><td>state N and which percentage it is</td></tr>
   </tbody></table></div>
   <div class="w-trials" data-title="Predict: what will the program do?" data-desc="Try it in Mini-PSPP or in your head: first guess the result, then open the explanation."><script type="application/json">
-  [{"t":"Label and data","task":"<p>In Mini-PSPP turn on “Value Labels”. The <code>jins</code> (gender) column in Data View now shows “Ayol” (female) and “Erkak” (male).</p>","predict":{"q":"Did the values in the file change?","o":["Yes, text is now stored","No, 1 and 2 are still stored, only the display changed","Only the first row changed","Fayl buzildi"],"a":1},"result":"Qiymatlar o‘zgarmadi","why":"A value label is metadata: the code and its meaning are stored separately.","more":"That is why the analysis is fast and error-free: there are no spelling differences like “ayol/Ayol”."},
-   {"t":"Missing belgilangach","task":"<p>Mini-PSPP’da <code>daromad</code> uchun Missing = 99 deb yozing va Descriptives’ni bajaring.</p>","predict":{"q":"N qanday o‘zgaradi?","o":["8 qoladi","6 bo‘ladi","0 bo‘ladi","10 bo‘ladi"],"a":1},"result":"N = 6, o‘rtacha 4,00 mln","why":"99 kodli ikki holat hisobdan chiqarildi; o‘rtacha 27,75 dan 4,00 ga tushdi.","more":"This is “listwise” exclusion: cases with no value on this variable do not enter the analysis."},
-   {"t":"Katta tanlanma","task":"<p>10 000 respondentli so‘rovda erkak va ayollarning o‘rtacha qoniqishi 3,52 va 3,49; t-test p = 0,03.</p>","predict":{"q":"Is this difference important for society?","o":["Yes, p &lt; 0.05 — so it is important","Statistically significant, but very small in practical terms","Test xato","Ayollar baxtsizroq"],"a":1},"result":"Statistically significant, with little practical importance","why":"With a large n, even a 0.03-point difference is “not a coincidence”, but it is sociologically negligible.","more":"That is why always assess the size of the difference (the effect size) as well."}]
+  [{"t":"Label and data","task":"<p>Turn on “Value Labels” in Mini-PSPP. The <code>jins</code> column in Data View now shows “Female”, “Male”.</p>","predict":{"q":"Have the values in the file changed?","o":["Yes, text is stored now","No, 1 and 2 are still stored; only the display changed","Only the first row changed","The file got corrupted"],"a":1},"result":"The values have not changed","why":"A value label is metadata: the code and its meaning are stored separately.","more":"That makes analysis fast and error-free: there are no spelling variants like “female/Female”."},
+   {"t":"Missing belgilangach","task":"<p>In Mini-PSPP, set Missing = 99 for <code>daromad</code> and run Descriptives.</p>","predict":{"q":"How does N change?","o":["It stays 8","It becomes 6","are 0","It becomes 10"],"a":1},"result":"N = 6, mean 4,00 million","why":"The two cases coded 99 were excluded; the mean fell from 27,75 to 4,00.","more":"This is “listwise” exclusion: cases with no value for this variable are left out of the analysis."},
+   {"t":"A large sample","task":"<p>In a survey of 10,000 respondents, mean satisfaction is 3,52 for men and 3,49 for women; t-test p = 0,03.</p>","predict":{"q":"Does this difference matter for society?","o":["Yes, p &lt; 0,05, so it matters","Statistically significant but practically very small","Test failed","Women are less happy"],"a":1},"result":"Statistically significant, of little practical importance","why":"With a large n even a 0,03-point difference is “not chance”, but sociologically it is negligible.","more":"So always assess the size of the difference (effect size) as well."}]
   </script></div>
 </section>
 
@@ -1058,27 +1058,27 @@ print(f"  SD = {statistics.stdev(daromad):.2f}")
     <div><span class="e">📱</span><b>Companies</b>Telecom and banking companies process customer surveys automatically in Python/R: a new report every week at the push of a button.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"The Measure column in Variable View tells the program the measurement scale of the variable.","a":true,"e":"Nominal / Ordinal / Scale — on this basis the program offers suitable analyses and graphs."},
-   {"s":"For a respondent who did not answer, typing 0 is better than typing 99 and defining it as Missing.","a":false,"e":"0 can be a real value (0 children, 0 hours). A special code and the Missing flag are safe."},
-   {"s":"Xi-kvadrat testi p = 0,014 bo‘lsa, hudud onlayn xaridning sababi ekani isbotlanadi.","a":false,"e":"Test faqat bog‘liqlik tasodif emasligini ko‘rsatadi; sababiyat haqida gapirmaydi."},
-   {"s":"Kramer V = 0,17 kuchsiz bog‘liqlikni bildiradi.","a":true,"e":"0.1–0.3 is usually regarded as a weak association."},
-   {"s":"An analysis run through the menus can be turned into syntax with the “Paste” button.","a":true,"e":"In SPSS/PSPP dialog windows, Paste writes the command to the syntax window."}]
+  [{"s":"The Measure column in Variable View tells the program a variable’s scale of measurement.","a":true,"e":"Nominal / Ordinal / Scale: on this basis the program offers suitable analyses and charts."},
+   {"s":"For a respondent who did not answer, typing 0 is better than typing 99 and declaring it Missing.","a":false,"e":"0 may be a real value (0 children, 0 hours). A special code declared as Missing is safe."},
+   {"s":"If the chi-square test gives p = 0,014, it is proven that area causes online shopping.","a":false,"e":"The test only shows that the association is not due to chance; it says nothing about causation."},
+   {"s":"Cramér’s V = 0,17 indicates a weak association.","a":true,"e":"0,1–0,3 is usually considered a weak association."},
+   {"s":"An analysis run from the menus can be turned into syntax with the “Paste” button.","a":true,"e":"In SPSS/PSPP dialogs, Paste writes the command to the syntax window."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 9"><script type="application/json">
-  [{"q":"Which of the following is a free statistical program?","o":["PSPP","IBM SPSS Statistics","Stata","SAS"],"a":0,"e":"PSPP — GNU loyihasining bepul dasturi; qolganlari pullik."},
-   {"q":"In SPSS, in which window are a variable’s name, type, label and scale defined?","o":["Variable View","Data View","Output","Syntax"],"a":0,"e":"Variable View is the metadata window."},
-   {"q":"«Jins: 1 = Erkak, 2 = Ayol» yozuvi qaysi xossaga kiritiladi?","o":["Values (value labels)","Label","Missing","Type"],"a":0,"e":"Values — the meaning of each code."},
-   {"q":"What is the correct Measure for the variable “Education: secondary / vocational / higher”?","o":["Ordinal","Nominal","Scale","String"],"a":0,"e":"Darajalar tartiblangan."},
-   {"q":"In a questionnaire the answer “don’t know” is coded as 98. What do you do so it is not included in the mean?","o":["Define 98 as a Missing value","Replace 98 with 0","Ustunni o‘chirish","Set Type to String"],"a":0,"e":"Missing values defined by the user are excluded from the analysis."},
-   {"q":"What is the usual way to bring Google Forms results into a statistical program?","o":["Export to CSV/XLSX and open it through Import Data","Take a screenshot and retype by hand","Only copy it into Word","This is not possible"],"a":0,"e":"Forms → Sheets → CSV/XLSX → import into the program."},
-   {"q":"Kesishma jadvalda p = 0,014. Bu nimani bildiradi?","o":["If there were no relationship, the probability of such a difference appearing by chance is 1.4%","Bog‘liqlik kuchi 1,4%","1.4% of respondents differ","The test was performed incorrectly"],"a":0,"e":"p-qiymat ta’rifi."},
-   {"q":"Which indicator in a crosstab shows the strength of the association?","o":["Kramer V","df","N","Count"],"a":0,"e":"Cramér’s V: from 0 to 1."},
-   {"q":"What is the main advantage of working with syntax?","o":["The analysis can be repeated exactly and documented","The program becomes free","The result always comes out significant","Data entry is not needed"],"a":0,"e":"Reproducibility is a basic requirement of scientific work."},
-   {"q":"Which case is the strongest reason to choose R or Python?","o":["Very large text data collected from social media","The mean of 20 questionnaires","Calculating a single percentage","Drawing a table in Word"],"a":0,"e":"Large and complex data, automation — these are the strengths of code-based tools."}]
+  [{"q":"Which of the following is free statistical software?","o":["PSPP","IBM SPSS Statistics","Stata","SAS"],"a":0,"e":"PSPP is a free program of the GNU project; the others are paid."},
+   {"q":"In which SPSS window are a variable’s name, type, label and scale set?","o":["Variable View","Data View","Output","Syntax"],"a":0,"e":"Variable View is the metadata window."},
+   {"q":"In which property do you enter “Sex: 1 = Male, 2 = Female”?","o":["Values (value labels)","Label","Missing","Type"],"a":0,"e":"Values holds the meaning of each code."},
+   {"q":"What is the correct Measure for the variable “Education: secondary / specialised secondary / higher”?","o":["Ordinal","Nominal","Scale","String"],"a":0,"e":"The levels are ordered."},
+   {"q":"In the questionnaire “don’t know” is coded 98. What do you do to keep it out of the mean?","o":["Declare 98 as a Missing value","Replace 98 with 0","Delete the column","Change the Type to String"],"a":0,"e":"User-defined missing values are excluded from the analysis."},
+   {"q":"What is the usual way to bring Google Forms results into a statistical program?","o":["Export to CSV/XLSX and open it with Import Data","Take screenshots and type the data in by hand","Only copy them into Word","It cannot be done"],"a":0,"e":"Forms → Sheets → CSV/XLSX → import into the program."},
+   {"q":"In a crosstab p = 0,014. What does this mean?","o":["With no association, the chance of such a difference arising at random is 1,4%","The strength of the association is 1,4%","1,4% of respondents differ","The test was carried out incorrectly"],"a":0,"e":"The definition of a p-value."},
+   {"q":"Which measure shows the strength of an association in a crosstab?","o":["Cramér's V","df","N","Count"],"a":0,"e":"Cramér’s V: from 0 to 1."},
+   {"q":"What is the main advantage of working with syntax?","o":["The analysis can be repeated exactly and documented","The program becomes free","The result always turns out significant","No data needs to be entered"],"a":0,"e":"Reproducibility is a basic requirement of scientific work."},
+   {"q":"Which situation gives the strongest reason to choose R or Python?","o":["A very large body of text data collected from social media","The average of 20 questionnaires","Calculating a single percentage","Drawing a table in Word"],"a":0,"e":"Large, complex data and automation are where code-based tools are strong."}]
   </script></div>
 </section>
 
@@ -1108,7 +1108,7 @@ print(f"  SD = {statistics.stdev(daromad):.2f}")
     <li>Based on the results, write a 5–7-sentence conclusion following the “From result to conclusion” template. Additionally, explain on 1 page what “computational sociology” (computational social science) is and what kind of data it works with.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Hudud (shahar/qishloq) × onlayn ta’limdan foydalanish (ha/yo‘q); qo‘shimcha: yosh, kunlik internet soati.","Jins × sport bilan shug‘ullanish (muntazam/ba’zan/yo‘q); qo‘shimcha: haftalik mashg‘ulotlar soni.","Kurs × ish bilan bandlik (ha/yo‘q); qo‘shimcha: haftalik ish soati, GPA.","Yashash joyi (TTJ/ijara/uy) × xarajatlardan qoniqish (1–5); qo‘shimcha: oylik xarajat.","Jins × asosiy yangilik manbai; qo‘shimcha: yangiliklarga ishonch (1–5).","Hudud × my.gov.uz xizmatlaridan foydalanish (ha/yo‘q); qo‘shimcha: qoniqish (1–5).","Ma’lumot darajasi × kitob o‘qish (oyiga kitoblar soni guruhlari); qo‘shimcha: yosh.","Jins × volontyorlikda ishtirok (ha/yo‘q); qo‘shimcha: yil davomidagi tadbirlar soni.","Yosh guruhi × afzal ko‘rilgan ijtimoiy tarmoq; qo‘shimcha: kunlik soat.","Kurs × uyqu yetarliligi (ha/yo‘q); qo‘shimcha: kunlik uyqu soati.","Hudud × chet tilini o‘rganish (ha/yo‘q); qo‘shimcha: haftalik o‘qish soati.","Jins × onlayn xarid chastotasi (hech qachon/ba’zan/tez-tez); qo‘shimcha: oylik xarid summasi."]
+  ["Area (urban/rural) × use of online learning (yes/no); additionally: age, hours of internet per day.","Sex × doing sport (regularly/sometimes/no); additionally: number of sessions per week.","Year of study × employment (yes/no); additionally: working hours per week, GPA.","Place of residence (dormitory/rented/home) × satisfaction with spending (1–5); additionally: monthly spending.","Sex × main news source; additionally: trust in the news (1–5).","Area × use of my.gov.uz services (yes/no); additionally: satisfaction (1–5).","Level of education × book reading (groups by number of books per month); additionally: age.","Sex × volunteering (yes/no); additionally: number of events during the year.","Age group × preferred social network; additionally: hours per day.","Year of study × enough sleep (yes/no); additionally: hours of sleep per day.","Area × learning a foreign language (yes/no); additionally: hours of study per week.","Sex × frequency of online shopping (never/sometimes/often); additionally: monthly purchase amount."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1330,7 +1330,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1453,7 +1453,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

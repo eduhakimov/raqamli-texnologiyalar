@@ -660,15 +660,15 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"Digital platform","d":"A digital environment that connects different groups of users (seller and buyer, author and reader, driver and passenger) over the internet and sets the rules of interaction between them."},
-   {"t":"Onlayn kommunikatsiya","d":"The exchange of information, opinions and feelings between people through the internet and digital devices."},
-   {"t":"Synchronous / asynchronous communication","d":"Synchronous — participants at the same time (video call). Asynchronous — each person at a convenient time (message, comment, email)."},
-   {"t":"Network effect","d":"The growth in a platform’s value for each user as the number of users grows. You are on Telegram because everyone is on Telegram."},
-   {"t":"Algoritmik lenta","d":"A feed in which posts are shown not in chronological order, but in the order the platform’s algorithm considers “interesting” for you."},
-   {"t":"Filter bubble","d":"Informational isolation that arises when an algorithm shows a user only content that matches their views (a term by Eli Pariser, 2011)."},
-   {"t":"Echo chamber","d":"An online group in which like-minded people repeat and amplify one another’s opinions and other views do not enter."},
-   {"t":"Weak ties","d":"Not-so-close connections, such as acquaintances and former classmates. As M. Granovetter (1973) showed, new information and opportunities often come precisely through them."},
-   {"t":"Digital divide","d":"Inequality between social groups in access to digital technologies, skills in using them and benefiting from them."},
-   {"t":"Kiberbulling","d":"The systematic humiliation, intimidation, ridicule or stalking of a person through digital means."}
+   {"t":"Online communication","d":"The exchange of information, ideas and feelings between people through the internet and digital devices."},
+   {"t":"Synchronous / asynchronous communication","d":"Synchronous: participants take part at the same time (a video call). Asynchronous: each at a time convenient for them (a message, comment, email)."},
+   {"t":"Network effect","d":"The more users a platform has, the more valuable it becomes for each of them. You are on Telegram because everyone is on Telegram."},
+   {"t":"Algorithmic feed","d":"A feed in which posts are shown not in time order but in the order the platform’s algorithm considers “interesting” to you."},
+   {"t":"Filter bubble","d":"The information isolation that arises when an algorithm shows a user only content matching their views (a term by Eli Pariser, 2011)."},
+   {"t":"Echo chamber","d":"An online group where like-minded people repeat and amplify each other’s opinions and other views do not get in."},
+   {"t":"Weak ties","d":"Not very close ties, such as acquaintances and former classmates. As M. Granovetter (1973) showed, new information and opportunities often come precisely through them."},
+   {"t":"Digital divide","d":"Inequality between social groups in having digital technologies, in the skills to use them and in the benefits gained from them."},
+   {"t":"Cyberbullying","d":"Repeatedly humiliating, threatening, mocking or harassing a person through digital means."}
   ]
   </script></div>
 </section>
@@ -743,20 +743,20 @@ code{color:var(--accent)}
       pts.forEach(function(p,i){ h+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(n>14?7:10)+'" fill="'+(i===n-1?'#F2706A':'#2563EB')+'"/>'; });
       sv.innerHTML=h; w.querySelector('.m14t-n').textContent=n; w.querySelector('.m14t-big').textContent=e;
       var oldin=(n-1)*(n-2)/2;
-      w.querySelector('.m14t-t').innerHTML='With the last (red) user joining, connections grew from <b>'+oldin+'</b> tadan <b>'+e+'</b> taga oshdi (+'+(n-1)+'). Each new member makes the platform a little more “valuable” for everyone — that is why people go “where everyone is”.';
+      w.querySelector('.m14t-t').innerHTML='When the latest (red) user joined, the number of connections rose from <b>'+oldin+'</b> to <b>'+e+'</b> more (+'+(n-1)+'). Each new member makes the platform a little more “valuable” for everyone, which is why people go “where everyone is”.';
     }
     sl.addEventListener('input',upd); upd();
   })();
   </script>
 
   <div class="w-match" data-title="Match the platform and its type"><script type="application/json">
-  [["Uzum Market","Marketplace"],["Telegram","Messenjer"],["my.gov.uz","Government services platform"],["Yandex Go","Service (“gig”) platform"],["LinkedIn","Professional social network"],["Payme","To‘lov platformasi"]]
+  [["Uzum Market","Marketplace"],["Telegram","Messenger"],["my.gov.uz","Government services platform"],["Yandex Go","Service (“gig”) platform"],["LinkedIn","Professional social network"],["Payme","Payment platform"]]
   </script></div>
   <div class="w-tf" data-title="Quick check: Topic 14.1"><script type="application/json">
-  [{"s":"A post in a Telegram channel is “one-to-many” asynchronous communication.","a":true,"e":"One author writes to many subscribers, and they read it at their own time."},
-   {"s":"A seminar on Google Meet is asynchronous communication.","a":false,"e":"The participants connect at the same time — this is synchronous communication."},
-   {"s":"Thanks to the network effect, a platform with many users becomes even more attractive.","a":true,"e":"Each new member increases the possibilities of connection for the others."},
-   {"s":"A digital platform usually produces goods itself and sells them.","a":false,"e":"A platform’s main function is to connect different groups and regulate their interaction."}]
+  [{"s":"A post in a Telegram channel is “one-to-many” asynchronous communication.","a":true,"e":"One author writes to many subscribers, who read it in their own time."},
+   {"s":"A seminar on Google Meet is asynchronous communication.","a":false,"e":"Participants join at the same time, so it is synchronous communication."},
+   {"s":"Thanks to the network effect, a platform with many users becomes even more attractive.","a":true,"e":"Each new member increases the others’ opportunities to connect."},
+   {"s":"A digital platform usually produces goods itself and sells them.","a":false,"e":"The main task of a platform is to connect different groups and regulate their interaction."}]
   </script></div>
 </section>
 
@@ -811,13 +811,13 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m14-lenta'); if(!w) return;
-    var T=[['Sport','#2563EB',['The next win of the “Andijan” football club ⚽','5 tips for a morning run','The futsal tournament has ended']],
-           ['Ta’lim','#059669',['Deadline for submitting grant documents','IELTS 7.0: talaba tajribasi','A list of free online courses']],
-           ['Musiqa','#DB2777',['A new Uzbek pop music video is out 🎵','Learning to play the dutar: lesson 1','Concert tickets are on sale']],
-           ['Oshxona','#D97706',['A recipe for choyxona plov 🍚','5 daqiqalik nonushta','The secrets of samsa dough']],
-           ['Ekologiya','#16A34A',['A tree-planting campaign in the neighborhood 🌳','Experience of giving up plastic','A documentary about the Aral Sea tragedy']],
-           ['Texnologiya','#7C3AED',['A new smartphone review 📱','Is it possible to write an essay with artificial intelligence?','Taking care of your phone battery']],
-           ['Sayohat','#0891B2',['Winter holiday in Chimyon 🏔','Khiva — an open-air museum','7 tips for budget travel']]];
+    var T=[['Sport','#2563EB',['Another victory for the football club “Andijon” ⚽','5 tips for a morning run','The futsal tournament is over']],
+           ['Education','#059669',['Grant application deadline','IELTS 7.0: a student’s experience','A list of free online courses']],
+           ['Music','#DB2777',['A new Uzbek pop music video is out 🎵','Learning to play the dutar: lesson 1','Concert tickets on sale']],
+           ['Oshxona','#D97706',['Teahouse plov recipe 🍚','A 5-minute breakfast','Secrets of samsa dough']],
+           ['Ekologiya','#16A34A',['A tree-planting drive in the mahalla 🌳','The experience of giving up plastic','A documentary about the Aral Sea disaster']],
+           ['Texnologiya','#7C3AED',['A review of a new smartphone 📱','Can you write an essay with artificial intelligence?','Saving your phone battery']],
+           ['Travel','#0891B2',['A winter break in Chimgan 🏔','Khiva, an open-air museum','7 tips for cheap travel']]];
     var feed=w.querySelector('.m14l-feed'), bars=w.querySelector('.m14l-bars'), mode='algo', wt, round, cur, liked;
     function reset(){ wt=T.map(function(){return 1;}); round=0; liked={}; draw(pick()); stat(); w.querySelector('.m14l-r').textContent=0; }
     function rnd(a){ return a[Math.floor(Math.random()*a.length)]; }
@@ -845,7 +845,7 @@ code{color:var(--accent)}
       var idx=Math.round(H/Math.log(6)*100); var el=w.querySelector('.m14l-div'); el.textContent=idx+'%';
       el.style.color=idx<40?'var(--bad)':idx<70?'var(--warn)':'var(--ok)';
       var top=cnt.indexOf(Math.max.apply(null,cnt));
-      w.querySelector('.m14l-txt').textContent= idx<40 ? 'You are inside a bubble: most of the feed is “'+T[top][0]+'”. Other topics are almost invisible.' : (idx<70 ? 'The feed is narrowing — the algorithm has “recognized” you.' : 'The feed is still diverse.');
+      w.querySelector('.m14l-txt').textContent= idx<40 ? 'You are inside a bubble: most of your feed is “'+T[top][0]+'”. Other topics are almost invisible.' : (idx<70 ? 'Your feed is narrowing: the algorithm has “figured you out”.' : 'Your feed is still varied.');
     }
     w.querySelector('.m14l-go').addEventListener('click',function(){
       if(mode==='algo'){ cur.forEach(function(t,i){ if(liked[i]) wt[t]*=2.2; else wt[t]=Math.max(0.15,wt[t]*0.8); }); }
@@ -937,7 +937,7 @@ code{color:var(--accent)}
     function start(){
       stop(); st=[]; for(var i=0;i<N;i++) st.push(0);
       st[Math.floor(Math.random()*N)]=1; hist=[1]; draw();
-      w.querySelector('.m14m-res').textContent='The message is with 1 person. Click “Spread” or “1 step”.';
+      w.querySelector('.m14m-res').textContent='1 person has the message. Press “Forward” or “1 step”.';
     }
     var COL=['#94A3B8','#F2706A','#FBBF24','#059669'];
     function draw(){
@@ -955,7 +955,7 @@ code{color:var(--accent)}
           if(Math.random()<f) yangi[j]=3; else if(Math.random()<p) yangi[j]=1; else yangi[j]=2; }); }
       st=yangi; var reach=st.filter(function(x){return x!==0;}).length; hist.push(reach); draw();
       var ul=st.filter(function(x){return x===1;}).length, rad=st.filter(function(x){return x===3;}).length;
-      w.querySelector('.m14m-res').innerHTML='Step '+(hist.length-1)+': xabar <b>'+reach+'</b> / '+N+' kishiga yetdi ('+Math.round(reach/N*100)+'%), <b>'+ul+'</b> kishi ulashdi, <b>'+rad+'</b> people checked and rejected it).'+(oz?'':' <b>Tarqalish to‘xtadi.</b>');
+      w.querySelector('.m14m-res').innerHTML='Step '+(hist.length-1)+': message <b>'+reach+'</b> / '+N+' people reached ('+Math.round(reach/N*100)+'%), <b>'+ul+'</b> people shared, <b>'+rad+'</b> people checked it and rejected it.'+(oz?'':' <b>The spread has stopped.</b>');
       return oz;
     }
     function stop(){ if(timer){ clearInterval(timer); timer=null; } }
@@ -978,10 +978,10 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-quiz" data-title="Assess the situation as a sociologist"><script type="application/json">
-  [{"q":"In a neighborhood Telegram group, 300 people helped find blood for a neighbor in one day. What is this an example of?","o":["Social capital and the possibility of mutual aid","Raqamli qaramlik","Kiberbulling","Axborot pufagi"],"a":0,"e":"The digital community is strengthening traditional solidarity."},
-   {"q":"A student reads only channels with the same political views and considers other opinions “false”. What is this?","o":["Aks-sado xonasi","Network effect","Zaif aloqalar","Raqamli tafovut"],"a":0,"e":"Like-minded views reinforce one another and other views do not get in."},
-   {"q":"An elderly mother cannot make an online payment even though she has a phone. Which level of the digital divide is this?","o":["Level 2: skills","Level 1: introduction","Level 3: result","Tafovut emas"],"a":0,"e":"She has the device, but lacks the skill to use it."},
-   {"q":"A sociologist wants to draw conclusions about “the opinion of the whole society” from social-network posts. What is the main risk?","o":["Because of the network’s users and the algorithm, the sample does not fully reflect society","The posts are too short","Postlar bepul","There is no risk"],"a":0,"e":"The representativeness problem: not everyone is on the network, and the visible posts are chosen by an algorithm."}]
+  [{"q":"In a mahalla Telegram group, 300 people helped a neighbour find blood donors in one day. Which aspect does this illustrate?","o":["Social capital and opportunities for mutual help","Digital dependence","Cyberbullying","Filter bubble"],"a":0,"e":"A digital community is strengthening traditional solidarity."},
+   {"q":"A student reads only channels with the same political views and considers other opinions “lies”. What is this?","o":["Echo chamber","Network effect","Weak ties","Digital divide"],"a":0,"e":"Similar opinions reinforce each other and other views do not get in."},
+   {"q":"An elderly woman has a phone but cannot make an online payment. Which level of the digital divide is this?","o":["Level 2: skills","Level 1: introduction","Level 3: result","Not a divide"],"a":0,"e":"She has the device but lacks the skills to use it."},
+   {"q":"A sociologist wants to draw conclusions about the “opinion of the whole society” from social media posts. What is the main risk?","o":["Because of who uses the network and the algorithm, the sample does not fully reflect society","The posts are too short","The posts are free","There is no risk"],"a":0,"e":"A problem of representativeness: not everyone is on the network, and the algorithm chooses which posts are visible."}]
   </script></div>
 </section>
 
@@ -1013,29 +1013,29 @@ code{color:var(--accent)}
     <div><span class="e">✈️</span><b>Migrant families</b>Video calls maintain the bond between parents abroad and their children.</div>
   </div>
   <div class="w-order" data-title="Put the rumour chain in order" data-desc="Restore the usual sequence in which fake news spreads."><script type="application/json">
-  ["Someone drops an unverified message (a screenshot) into a group","An emotional reaction appears: fear or anger","People forward it to loved ones “just in case”","The message spreads to several groups and channels","An official source or a fact-checker issues a rebuttal","The rebuttal reaches fewer people than the original message"]
+  ["Someone drops an unverified report (a screenshot) into the group","An emotional reaction: fear or anger appears","People send it to their loved ones “just in case”","The message spreads to several groups and channels","An official source or a fact-checker issues a refutation","The refutation reaches fewer people than the original message"]
   </script></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"An Instagram live stream is “one-to-many” synchronous communication.","a":true,"e":"One author with many viewers at the same time."},
-   {"s":"According to Granovetter, new job opportunities most often come through the closest friends.","a":false,"e":"On the contrary — through weak ties (more distant acquaintances)."},
-   {"s":"In a chronological feed, a filter bubble forms more slowly than in an algorithmic feed.","a":true,"e":"A chronological feed does not sort content by the user’s likes."},
-   {"s":"The digital divide consists only of having or not having the internet.","a":false,"e":"There are also levels of skills and of benefiting from it."}]
+   {"s":"According to Granovetter, new job opportunities often come through one’s closest friends.","a":false,"e":"On the contrary, they come through weak ties (more distant acquaintances)."},
+   {"s":"In a chronological feed a filter bubble forms more slowly than in an algorithmic one.","a":true,"e":"A chronological feed does not sort content according to the user’s likes."},
+   {"s":"The digital divide consists only of having or not having the internet.","a":false,"e":"There are also the levels of skills and of benefiting from it."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Control">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 14"><script type="application/json">
-  [{"q":"What is the main function of a digital platform?","o":["Connecting different groups of users and setting the rules of interaction","Only placing advertisements","Manufacturing computers","Increasing internet speed"],"a":0,"e":"A platform is a “digital marketplace”."},
-   {"q":"Which type of communication does messaging in a Telegram group belong to?","o":["Ko‘pdan-ko‘pga, asinxron","Birdan-birga, sinxron","Birdan-ko‘pga, sinxron","Mass information only"],"a":0,"e":"Many participants, each writes at their own time."},
-   {"q":"How many possible pairwise connections are there in a network of 10 users?","o":["45","10","20","100"],"a":0,"e":"10 × 9 / 2 = 45."},
-   {"q":"Who popularized the term “filter bubble”?","o":["Eli Parayzer","Erving Gofman","Mark Granovetter","Robin Danbar"],"a":0,"e":"The book “The Filter Bubble”, 2011."},
-   {"q":"According to Goffman’s theory, what is an Instagram profile like?","o":["The front stage — an arena of self-presentation","Rasmiy hujjat","Ilmiy maqola","Shaxsiy kundalik"],"a":0,"e":"A person presents a chosen image."},
-   {"q":"Who is the concept of the “network society” associated with?","o":["Manuel Kastels","Eli Parayzer","Robin Danbar","Mark Granovetter"],"a":0,"e":"Castells analyzed modern society on the basis of information networks."},
-   {"q":"Which of the following is a social opportunity of digital communication?","o":["Regular contact with family members abroad","Kiberbulling","Dezinformatsiya","Raqamli qaramlik"],"a":0,"e":"Qolganlari — muammolar."},
-   {"q":"In the rumor simulator, what is observed when the share of fact-checkers rises?","o":["The spread slows down and the reach decreases","The message spreads faster","Nothing changes","Tarmoq yo‘qoladi"],"a":0,"e":"People who check break the chain."},
-   {"q":"An elderly citizen has a smartphone but cannot use an online service. This is?","o":["The skills level of the digital divide","Network effect","Aks-sado xonasi","Zaif aloqalar"],"a":0,"e":"There is access, but no skills."},
-   {"q":"Why must a sociologist working with social-network data be careful?","o":["The sample is not representative and is shaped by the algorithm","The data is always false","Reading posts is forbidden","Raqamlar bo‘lmaydi"],"a":0,"e":"Tarmoq — jamiyatning qiyshiq ko‘zgusi; cheklovlarni hisobga olish shart."}]
+  [{"q":"What is the main task of a digital platform?","o":["Connecting different user groups and setting the rules of interaction","Only placing advertisements","Manufacturing computers","Increasing internet speed"],"a":0,"e":"A platform is a “digital marketplace square”."},
+   {"q":"What type of communication is chatting in a Telegram group?","o":["Many-to-many, asynchronous","One-to-one, synchronous","One-to-many, synchronous","Mass media only"],"a":0,"e":"Many participants, each writing in their own time."},
+   {"q":"How many pairwise connections are possible in a network of 10 users?","o":["45","10","20","100"],"a":0,"e":"10 × 9 / 2 = 45."},
+   {"q":"Who popularised the term “filter bubble”?","o":["Eli Pariser","Erving Goffman","Mark Granovetter","Robin Dunbar"],"a":0,"e":"The book “The Filter Bubble”, 2011."},
+   {"q":"According to Goffman’s theory, what is an Instagram profile like?","o":["The front stage: a space for self-presentation","Official document","Scientific article","A personal diary"],"a":0,"e":"A person displays a chosen image."},
+   {"q":"Who is the concept of the “network society” associated with?","o":["Manuel Castells","Eli Pariser","Robin Dunbar","Mark Granovetter"],"a":0,"e":"Castells analysed modern society on the basis of information networks."},
+   {"q":"Which of the following is a social opportunity of digital communication?","o":["Regular contact with family members abroad","Cyberbullying","Disinformation","Digital dependence"],"a":0,"e":"The rest are problems."},
+   {"q":"What happens in the rumour simulator when the share of fact-checkers grows?","o":["The spread slows down and the reach shrinks","The message spreads faster","Nothing changes","The network disappears"],"a":0,"e":"People who check break the chain."},
+   {"q":"An elderly citizen has a smartphone but cannot use online services. What is this?","o":["The skills level of the digital divide","Network effect","Echo chamber","Weak ties"],"a":0,"e":"There is access but no skill."},
+   {"q":"Why should a sociologist working with social media data be cautious?","o":["The sample is not representative and is shaped by the algorithm","The data are always false","Reading the posts is forbidden","There are no numbers"],"a":0,"e":"A network is a distorted mirror of society; its limitations must be taken into account."}]
   </script></div>
 </section>
 
@@ -1063,7 +1063,7 @@ code{color:var(--accent)}
     <li>Write a 1.5–2 page sociological essay on your variant: use at least one theoretical concept (Goffman, Granovetter, Castells, Pariser) and give an example from your own observation.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment: essay topic"><script type="application/json">
-  ["Neighborhood Telegram groups: a digital form of the traditional community","TikTok and the free time of Uzbek youth","The parents’ chat: a new dialogue between school and family","Marketplaces and women’s entrepreneurship from home","Taxi aggregators and the social aspects of “gig” labor","Parenting through video calls in migrant families","“Open Budget” and digital civic participation","Instagram and self-presentation: based on Goffman’s theory","The norms and rules of a student group chat","The older generation and digital platforms: the divide and solutions","Rumors and fake news in neighborhood groups","Online charity and volunteering initiatives"]
+  ["Mahalla Telegram groups: the digital form of the traditional community","TikTok and the free time of Uzbek youth","Parents’ chat: a new form of communication between school and family","Marketplaces and women’s home-based entrepreneurship","Taxi aggregators and the social aspects of “gig” work","Parenting by video call in migrant families","“Open Budget” and digital civic participation","Instagram and self-presentation: based on Goffman’s theory","Norms and rules of a student group chat","The older generation and digital platforms: the divide and solutions","Rumours and fake news in mahalla groups","Online charity and volunteering initiatives"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1285,7 +1285,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1408,7 +1408,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

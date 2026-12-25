@@ -659,16 +659,16 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
-   {"t":"База данных (database)","d":"Набор упорядоченных и взаимосвязанных данных по определённой теме: респонденты, ответы, вопросы."},
-   {"t":"MBBT (DBMS)","d":"Система управления базами данных: программа для создания, наполнения, запросов и защиты базы (MS Access, MySQL, PostgreSQL, SQLite)."},
-   {"t":"Jadval (table)","d":"Основной элемент реляционной базы: структура из строк и столбцов."},
-   {"t":"Yozuv (record)","d":"Одна строка таблицы — данные об одном объекте. В социологии обычно один респондент."},
-   {"t":"Maydon (field)","d":"Столбец таблицы — одно свойство (переменная): возраст, пол, регион."},
+   {"t":"База данных (database)","d":"Упорядоченная и взаимосвязанная совокупность данных по определённой теме: респонденты, ответы, вопросы."},
+   {"t":"СУБД (DBMS)","d":"Система управления базами данных: программа для создания, наполнения базы, запросов к ней и её защиты (MS Access, MySQL, PostgreSQL, SQLite)."},
+   {"t":"Таблица (table)","d":"Основной элемент реляционной базы: структура из строк и столбцов."},
+   {"t":"Запись (record)","d":"Одна строка таблицы — данные об одном объекте. В социологии обычно это один респондент."},
+   {"t":"Поле (field)","d":"Столбец таблицы — один признак (переменная): возраст, пол, регион."},
    {"t":"Первичный ключ (primary key)","d":"Поле, однозначно определяющее каждую запись: respondent_id. Оно не повторяется и не бывает пустым."},
-   {"t":"Внешний ключ (foreign key)","d":"Boshqa jadvalning birlamchi kalitiga ishora qiluvchi maydon: javoblar.respondent_id → respondentlar.id."},
+   {"t":"Внешний ключ (foreign key)","d":"Поле, ссылающееся на первичный ключ другой таблицы: javoblar.respondent_id → respondentlar.id."},
    {"t":"SQL","d":"Structured Query Language — язык работы с реляционными базами: SELECT, INSERT, UPDATE, DELETE."},
    {"t":"CRUD","d":"Create, Read, Update, Delete — создание, чтение (поиск), обновление, удаление: четыре основные операции с базой."},
-   {"t":"Кодовая книга (codebook)","d":"Har bir maydon nimani bildirishi, qanday kodlanganini (1 — erkak, 2 — ayol) tavsiflovchi hujjat; ma’lumotlar lug‘ati."}
+   {"t":"Кодовая книга (codebook)","d":"Документ, описывающий, что означает каждое поле и как оно закодировано (1 — мужчина, 2 — женщина); словарь данных."}
   ]
   </script></div>
 </section>
@@ -687,7 +687,7 @@ code{color:var(--accent)}
         <rect x="40" y="78" width="460" height="30" rx="6" fill="#FDE68A"/>
         <g fill="#1A2233"><text x="60" y="98">1</text><text x="140" y="98">женский</text><text x="220" y="98">19</text><text x="300" y="98">Андижан</text><text x="410" y="98">3.5</text></g>
         <rect x="40" y="112" width="460" height="30" rx="6" fill="#F7F5F0" stroke="#D6D3CC"/>
-        <g fill="#1A2233"><text x="60" y="132">2</text><text x="140" y="132">erkak</text><text x="220" y="132">21</text><text x="300" y="132">Asaka</text><text x="410" y="132">2.0</text></g>
+        <g fill="#1A2233"><text x="60" y="132">2</text><text x="140" y="132">мужчина</text><text x="220" y="132">21</text><text x="300" y="132">Asaka</text><text x="410" y="132">2.0</text></g>
         <rect x="40" y="146" width="460" height="30" rx="6" fill="#F7F5F0" stroke="#D6D3CC"/>
         <g fill="#1A2233"><text x="60" y="166">3</text><text x="140" y="166">женский</text><text x="220" y="166">20</text><text x="300" y="166">Xonobod</text><text x="410" y="166">4.0</text></g>
         <rect x="206" y="34" width="62" height="148" rx="10" fill="none" stroke="#F2706A" stroke-width="2.5" stroke-dasharray="6 4"/>
@@ -705,7 +705,7 @@ code{color:var(--accent)}
 
   <div class="table-wrap"><div class="cap">Таблица 3.1. Термины баз данных и их социологический «перевод»</div>
   <table><thead><tr><th>Термин базы</th><th>Синоним</th><th>В социологии</th></tr></thead><tbody>
-    <tr><td>Таблица</td><td>relation, table</td><td>массив данных с результатами опроса</td></tr>
+    <tr><td>Расписание</td><td>relation, table</td><td>массив данных с результатами опроса</td></tr>
     <tr><td>Запись</td><td>строка, record, row</td><td>один респондент (или одна семья, махалля, пост)</td></tr>
     <tr><td>Поле</td><td>столбец, field, column, атрибут</td><td>переменная (variable): возраст, пол, мнение</td></tr>
     <tr><td>Тип поля</td><td>data type</td><td>тип измерения: число (возраст), текст (комментарий), дата</td></tr>
@@ -725,12 +725,12 @@ code{color:var(--accent)}
     <svg viewBox="0 0 660 200" role="img" aria-label="Связанные таблицы">
       <defs><marker id="m03-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#465068"/></marker></defs>
       <g font-family="Nunito, sans-serif" font-size="13">
-        <rect x="20" y="30" width="180" height="140" rx="14" fill="#99F6E4"/><text x="110" y="54" text-anchor="middle" font-weight="700" fill="#1A2233">respondentlar</text>
+        <rect x="20" y="30" width="180" height="140" rx="14" fill="#99F6E4"/><text x="110" y="54" text-anchor="middle" font-weight="700" fill="#1A2233">респондентов</text>
         <g fill="#1A2233"><text x="36" y="82">🔑 id</text><text x="36" y="104">пол</text><text x="36" y="126">tug_yil</text><text x="36" y="148">регион</text></g>
         <rect x="240" y="30" width="180" height="140" rx="14" fill="#FDE68A"/><text x="330" y="54" text-anchor="middle" font-weight="700" fill="#1A2233">javoblar</text>
         <g fill="#1A2233"><text x="256" y="82">🔑 javob_id</text><text x="256" y="104">🔗 respondent_id</text><text x="256" y="126">🔗 savol_id</text><text x="256" y="148">значение</text></g>
         <rect x="460" y="30" width="180" height="140" rx="14" fill="#C4B5FD"/><text x="550" y="54" text-anchor="middle" font-weight="700" fill="#1A2233">вопросы</text>
-        <g fill="#1A2233"><text x="476" y="82">🔑 id</text><text x="476" y="104">текст</text><text x="476" y="126">тип</text><text x="476" y="148">shkala</text></g>
+        <g fill="#1A2233"><text x="476" y="82">🔑 id</text><text x="476" y="104">текст</text><text x="476" y="126">тип</text><text x="476" y="148">шкала</text></g>
         <path d="M252,100 C215,100 100,100 70,82" fill="none" stroke="#465068" stroke-width="2" marker-end="url(#m03-ar)"/>
         <path d="M400,122 C440,122 470,100 488,84" fill="none" stroke="#465068" stroke-width="2" marker-end="url(#m03-ar)"/>
         <text x="330" y="192" text-anchor="middle" fill="#465068" font-size="12">один респондент — много ответов (1 : N);  один вопрос — много ответов (1 : N)</text>
@@ -761,10 +761,10 @@ code{color:var(--accent)}
     var w=document.getElementById('m03-pk'); if(!w) return;
     var C=['anketa_kodi','ism','yosh','telefon','hudud'];
     var R=[['A-101','Dilnoza','19','+998 90 …12','Андижан'],['A-102','Jasur','20','','Asaka'],['A-103','Dilnoza','19','+998 93 …45','Андижан'],['A-104','Sardor','21','+998 90 …12','Xonobod'],['A-105','Malika','20','+998 97 …78','Asaka']];
-    var M={0:'✅ <b>anketa_kodi</b> — правильный выбор! Каждое значение уникально и не пусто. Кроме того, он не раскрывает респондента — идеальный ключ для социолога.',1:'❌ <b>ism</b> повторяется (две «Дильнозы»). Кроме того, имя — личные данные: если сделать его ключом и разнести по всей базе, нарушится конфиденциальность.',2:'❌ <b>yosh</b> часто повторяется — ключом быть не может.',3:'❌ <b>telefon</b>: одно значение пусто, одно повторяется (телефон одной семьи). Это ещё и личные данные.',4:'❌ <b>hudud</b> — категория, много респондентов из одного региона.'};
+    var M={0:'✅ <b>anketa_kodi</b> — верный выбор! Каждое значение уникально и не пустое. К тому же оно не раскрывает личность респондента — идеальный ключ для социолога.',1:'❌ <b>ism</b> повторяется (две «Дильнозы»). Кроме того, имя — персональные данные: сделать его ключом и разнести по всей базе значит нарушить конфиденциальность.',2:'❌ <b>yosh</b> часто повторяется — ключом быть не может.',3:'❌ <b>telefon</b>: одно значение пустое, одно повторяется (семейный телефон). К тому же это персональные данные.',4:'❌ <b>hudud</b> — категория, многие респонденты из одного региона.'};
     var tr=w.querySelector('thead tr'), tb=w.querySelector('tbody');
     C.forEach(function(c,i){ var th=document.createElement('th'); th.textContent=c; th.addEventListener('click',function(){ chk(i); }); tr.appendChild(th); });
-    R.forEach(function(r){ var t=document.createElement('tr'); r.forEach(function(v){ var td=document.createElement('td'); td.textContent=v||'(bo‘sh)'; t.appendChild(td); }); tb.appendChild(t); });
+    R.forEach(function(r){ var t=document.createElement('tr'); r.forEach(function(v){ var td=document.createElement('td'); td.textContent=v||'(пусто)'; t.appendChild(td); }); tb.appendChild(t); });
     function chk(i){
       var cnt={}; R.forEach(function(r){ cnt[r[i]]=(cnt[r[i]]||0)+1; });
       [].forEach.call(tb.rows,function(row,k){ [].forEach.call(row.cells,function(td,j){ td.className=''; if(j===i){ var v=R[k][i]; td.className= !v?'emp':(cnt[v]>1?'dup':'uni'); } }); });
@@ -821,7 +821,7 @@ code{color:var(--accent)}
     <h4 style="margin-top:0">🗄 База респондентов <small style="color:var(--muted)">(студенты и социальные сети)</small></h4>
     <div class="m03-ms"></div>
     <div class="m03-f">
-      <label>Пол<select class="f-j"><option value="ayol">женский</option><option>erkak</option></select></label>
+      <label>Пол<select class="f-j"><option value="ayol">женский</option><option value="erkak">мужчина</option></select></label>
       <label>Возраст<input class="f-y" type="number" value="19"></label>
       <label>Регион<select class="f-h"><option value="Andijon">Андижан</option><option>Asaka</option><option>Xonobod</option><option>Shahrixon</option></select></label>
       <label>Курс<select class="f-k"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
@@ -842,10 +842,10 @@ code{color:var(--accent)}
     var w=document.getElementById('m03-db'); if(!w) return;
     var D=[{id:1,j:'ayol',y:19,h:'Андижан',k:1,s:3.5},{id:2,j:'erkak',y:21,h:'Asaka',k:3,s:2},{id:3,j:'ayol',y:20,h:'Xonobod',k:2,s:4},{id:4,j:'erkak',y:18,h:'Андижан',k:1,s:5.5},{id:5,j:'ayol',y:22,h:'Asaka',k:4,s:1.5},{id:6,j:'erkak',y:20,h:'Shahrixon',k:2,s:3},{id:7,j:'ayol',y:19,h:'Asaka',k:2,s:6},{id:8,j:'ayol',y:20,h:'Xonobod',k:2,s:4}];
     var nid=9, edit=null;
-    var MS=[['ins','Добавить нового респондента (INSERT)'],['val','Введите запись возрастом 150 лет Что делает база?'],['whr','Показывать только респондентов Asaka (WHERE)'],['ord','Отсортировать по возрасту (ORDER BY ... DESC)'],['upd','Сохранить и отредактировать запись (UPDATE)'],['del','запись 8 повторение записи 3 удалить (DELETE)']];
+    var MS=[['ins','➕ Добавьте нового респондента (INSERT)'],['val','🛡 Попробуйте ввести запись с возрастом 150 — что сделает база?'],['whr','🔎 Покажите только респондентов из Асаки (WHERE)'],['ord','↕ Отсортируйте по убыванию возраста (ORDER BY … DESC)'],['upd','✏ Измените любую запись и сохраните (UPDATE)'],['del','🗑 8-я запись повторяет 3-ю — удалите её (DELETE)']];
     var done={};
     var ms=w.querySelector('.m03-ms'); MS.forEach(function(m){ var d=document.createElement('div'); d.dataset.k=m[0]; d.textContent='⬜ '+m[1]; ms.appendChild(d); });
-    function ok(k){ if(done[k]) return; done[k]=1; var d=ms.querySelector('[data-k="'+k+'"]'); d.className='ok'; d.textContent=d.textContent.replace('⬜','✅'); var n=Object.keys(done).length; if(window.KG&&window.KG.setScore) window.KG.setScore('m03-db',n,MS.length,'Задания базы респондентов'); }
+    function ok(k){ if(done[k]) return; done[k]=1; var d=ms.querySelector('[data-k="'+k+'"]'); d.className='ok'; d.textContent=d.textContent.replace('⬜','✅'); var n=Object.keys(done).length; if(window.KG&&window.KG.setScore) window.KG.setScore('m03-db',n,MS.length,'Задания по базе респондентов'); }
     var log=w.querySelector('.m03-log'), msg=w.querySelector('.m03-msg'), tb=w.querySelector('tbody');
     function L(s){ log.textContent+= '\n'+s; log.scrollTop=log.scrollHeight; }
     function q(s){ return w.querySelector(s); }
@@ -854,25 +854,25 @@ code{color:var(--accent)}
       var R=D.filter(function(r){ return !hv || r.h===hv; });
       R.sort(function(a,b){ return o==='yosh_a'? a.y-b.y || a.id-b.id : o==='yosh_d'? b.y-a.y || a.id-b.id : o==='soat_d'? b.s-a.s || a.id-b.id : a.id-b.id; });
       tb.innerHTML='';
-      R.forEach(function(r){ var t=document.createElement('tr'); if(edit===r.id) t.className='ed'; t.innerHTML='<td>'+r.id+'</td><td>'+r.j+'</td><td>'+r.y+'</td><td>'+r.h+'</td><td>'+r.k+'</td><td>'+r.s+'</td><td><button type="button" title="Tahrirlash" data-e="'+r.id+'">✏</button><button type="button" title="O‘chirish" data-d="'+r.id+'">🗑</button></td>'; tb.appendChild(t); });
-      q('.q-n').textContent='Topildi: '+R.length+' ta yozuv';
+      R.forEach(function(r){ var t=document.createElement('tr'); if(edit===r.id) t.className='ed'; t.innerHTML='<td>'+r.id+'</td><td>'+r.j+'</td><td>'+r.y+'</td><td>'+r.h+'</td><td>'+r.k+'</td><td>'+r.s+'</td><td><button type="button" title="Tahrirlash" data-e="'+r.id+'">✏</button><button type="button" title="Удалить" data-d="'+r.id+'">🗑</button></td>'; tb.appendChild(t); });
+      q('.q-n').textContent='Найдено: '+R.length+' записей';
     }
-    function sqlSel(){ var hv=q('.q-h').value, o=q('.q-o').value; var s='SELECT * FROM респонденты'; if(hv) s+=" WHERE hudud = '"+hv+"'"; s+= o==='yosh_a'?' ORDER BY yosh':o==='yosh_d'?' ORDER BY yosh DESC':o==='soat_d'?' ORDER BY soat DESC':''; return s+';'; }
+    function sqlSel(){ var hv=q('.q-h').value, o=q('.q-o').value; var s='SELECT * FROM respondentlar'; if(hv) s+=" WHERE hudud = '"+hv+"'"; s+= o==='yosh_a'?' ORDER BY yosh':o==='yosh_d'?' ORDER BY yosh DESC':o==='soat_d'?' ORDER BY soat DESC':''; return s+';'; }
     q('.q-h').addEventListener('change',function(){ render(); L(sqlSel()); if(this.value==='Asaka') ok('whr'); });
     q('.q-o').addEventListener('change',function(){ render(); L(sqlSel()); if(this.value==='yosh_d') ok('ord'); });
     q('.f-go').addEventListener('click',function(){
       var y=parseInt(q('.f-y').value,10), s=parseFloat(q('.f-s').value);
-      if(isNaN(y)||y<16||y>99){ msg.innerHTML='⛔ <b>Отказано:</b> возраст должен быть целым числом в диапазоне от 1699 (ограничение поля CHECK). Ошибка не вошла в базу данных.'; L("-- Ошибка: CHECK (возраст BETWEEN 16 AND 99) поврежден, запись не добавлена"); if(y>=100) ok('val'); return; }
-      if(isNaN(s)||s<0||s>24){ msg.innerHTML='⛔ <b>Отказано:</b> в сутки от 024 часов.'; L('-- Ошибка: CHECK (между 0 и 24)'); return; }
+      if(isNaN(y)||y<16||y>99){ msg.innerHTML='⛔ <b>Отклонено:</b> возраст должен быть целым числом от 16 до 99 (ограничение поля — CHECK). Ошибочные данные в базу не попали.'; L("-- ОШИБКА: нарушено CHECK (yosh BETWEEN 16 AND 99), запись не добавлена"); if(y>=100) ok('val'); return; }
+      if(isNaN(s)||s<0||s>24){ msg.innerHTML='⛔ <b>Отклонено:</b> число часов в день должно быть от 0 до 24.'; L('-- ОШИБКА: CHECK (soat BETWEEN 0 AND 24)'); return; }
       var r={j:q('.f-j').value,y:y,h:q('.f-h').value,k:+q('.f-k').value,s:s};
-      if(edit){ var x=D.filter(function(z){return z.id===edit;})[0]; if(x){ x.j=r.j;x.y=r.y;x.h=r.h;x.k=r.k;x.s=r.s; L("UPDATE respondentlar SET jins='"+r.j+"', yosh="+r.y+", hudud='"+r.h+"', kurs="+r.k+", soat="+r.s+" WHERE id = "+edit+';'); msg.innerHTML='✅ '+edit+'-yozuv yangilandi. <b>WHERE id = '+edit+'</b> если бы не это, весь график изменился бы!'; ok('upd'); } edit=null; q('.f-go').textContent='➕ Добавить'; }
-      else { r.id=nid++; D.push(r); L("INSERT VALUES (пол, возраст, регион, курс, час) респондентов INTO ('"+r.j+"', "+r.y+", '"+r.h+"', "+r.k+", "+r.s+");   -- id = "+r.id+" (avtomatik)"); msg.innerHTML='✅ Yangi yozuv qo‘shildi, id = '+r.id+' avtomatik berildi.'; ok('ins'); }
+      if(edit){ var x=D.filter(function(z){return z.id===edit;})[0]; if(x){ x.j=r.j;x.y=r.y;x.h=r.h;x.k=r.k;x.s=r.s; L("UPDATE respondentlar SET jins='"+r.j+"', yosh="+r.y+", hudud='"+r.h+"', kurs="+r.k+", soat="+r.s+" WHERE id = "+edit+';'); msg.innerHTML='✅ '+edit+'-yozuv yangilandi. <b>WHERE id = '+edit+'Без </b> изменилась бы вся таблица!'; ok('upd'); } edit=null; q('.f-go').textContent='➕ Добавить'; }
+      else { r.id=nid++; D.push(r); L("INSERT INTO respondentlar (jins, yosh, hudud, kurs, soat) VALUES ('"+r.j+"', "+r.y+", '"+r.h+"', "+r.k+", "+r.s+");   -- id = "+r.id+" (автоматически)"); msg.innerHTML='✅ Новая запись добавлена, id = '+r.id+' присвоен автоматически.'; ok('ins'); }
       render();
     });
     tb.addEventListener('click',function(e){
       var b=e.target.closest('button'); if(!b) return;
-      if(b.dataset.e){ var id=+b.dataset.e, x=D.filter(function(z){return z.id===id;})[0]; edit=id; q('.f-j').value=x.j; q('.f-y').value=x.y; q('.f-h').value=x.h; q('.f-k').value=x.k; q('.f-s').value=x.s; q('.f-go').textContent='💾 Saqlash (id '+id+')'; msg.textContent='Formada '+id+'Затем нажмите "Сохранить".'; render(); }
-      if(b.dataset.d){ var id2=+b.dataset.d; D=D.filter(function(z){return z.id!==id2;}); L('DELETE FROM respondentlar WHERE id = '+id2+';'); msg.innerHTML= id2===8 ? '✅ Рекомендуется удалить дублирование. Сначала сделайте резервную копию реального проекта!' : '⚠ '+id2+'-запись удалена. Она не была дубликатом Ответ респондента был утерян, поэтому проверьте и сохраните резервную копию до ее удаления.'; if(id2===8) ok('del'); if(edit===id2){ edit=null; q('.f-go').textContent='➕ Добавить'; } render(); }
+      if(b.dataset.e){ var id=+b.dataset.e, x=D.filter(function(z){return z.id===id;})[0]; edit=id; q('.f-j').value=x.j; q('.f-y').value=x.y; q('.f-h').value=x.h; q('.f-k').value=x.k; q('.f-s').value=x.s; q('.f-go').textContent='💾 Сохранить (id '+id+')'; msg.textContent='В форме '+id+'-я запись. Измените и нажмите «Сохранить».'; render(); }
+      if(b.dataset.d){ var id2=+b.dataset.d; D=D.filter(function(z){return z.id!==id2;}); L('DELETE FROM respondentlar WHERE id = '+id2+';'); msg.innerHTML= id2===8 ? '✅ Повторная запись удалена. В реальном проекте сначала сделайте резервную копию!' : '⚠ '+id2+'-я запись удалена. Она не была повтором — потерян ответ настоящего респондента. Поэтому проверяйте перед удалением и храните резервную копию.'; if(id2===8) ok('del'); if(edit===id2){ edit=null; q('.f-go').textContent='➕ Добавить'; } render(); }
     });
     render();
   })();
@@ -984,7 +984,7 @@ UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
   <div class="callout info"><span class="ct">Знаете ли вы?</span><p>Популярные у социологов статистические программы (SPSS, PSPP, Stata, R) по сути тоже работают по логике «базы из одной таблицы»: строка — наблюдение, столбец — переменная, а в отдельном окне «Variable View» хранится кодировочная книга (имя переменной, её метка, метки значений). Подробно поговорим об этом на 9-й лекции.</p></div>
 
   <div class="w-match" data-title="Ситуация и правильное решение"><script type="application/json">
-  [["Один респондент ежегодно участвует в опросе","Отдельная таблица ответов, ссылка через respondent_id"],["Имена и телефоны также собраны","Сохранить защищенный ключ в таблице"],["Иногда 99 является наиболее распространенным","Проверить значение в книге кодирования (обычно Ответ отсутствует)"],["Одновременно вводить три анкетолога","Права доступа и одна общая база данных"],["Опасность поломки ноутбука","Регулярное резервное копирование в другом месте"],["Сравнение с другими странами","Международные базы , такие как WVS или ESS"]]
+  [["Один респондент участвует в опросе каждый год","Отдельная таблица «javoblar», связь через respondent_id"],["Собраны также имена и телефоны","Хранить в отдельной защищённой таблице-ключе"],["В базе часто встречается значение «99»","Проверить значение по кодовой книге (обычно «нет ответа»)"],["Три анкетёра вводят данные одновременно","Права доступа СУБД и одна общая база"],["Риск поломки ноутбука","Регулярная резервная копия в другом месте"],["Нужно сравнить с другими странами","Международные базы вроде WVS или ESS"]]
   </script></div>
 </section>
 
@@ -1016,27 +1016,27 @@ UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
     <div><span class="e">🏥</span><b>Поликлиника</b>Номер карты пациента — первичный ключ; визиты в отдельной таблице.</div>
   </div>
   <div class="w-tf" data-title="Верно или неверно?"><script type="application/json">
-  [{"s":"Значения первичного ключа могут повторяться, но не должны быть пустыми.","a":false,"e":"Ключ не должен быть ни уникальным, ни пустым."},
-   {"s":"ORDER BY изменяет саму базу данных.","a":false,"e":"Просто меняет порядок, в котором будут отображаться результаты."},
-   {"s":"В таблице социологического опроса обычно одна запись один респондент.","a":true,"e":"Ряд является единицей наблюдения, столбец - переменной."},
-   {"s":"Книга кодирования объясняет значение кодов в базе данных.","a":true,"e":"Masalan, 1 = erkak, 2 = ayol, 99 = javob yo‘q."},
-   {"s":"Реляционная модель появилась в XXI веке.","a":false,"e":"Эдгар Кодд предложил его в 1970 году."}]
+  [{"s":"Значения первичного ключа могут повторяться, но не должны быть пустыми.","a":false,"e":"Ключ обязан быть и уникальным, и непустым."},
+   {"s":"ORDER BY изменяет сами данные в базе.","a":false,"e":"Меняется только порядок отображения результата."},
+   {"s":"В таблице социологического опроса одна запись обычно — один респондент.","a":true,"e":"Строка — единица наблюдения, столбец — переменная."},
+   {"s":"Кодовая книга объясняет значение кодов в базе.","a":true,"e":"Например, 1 = мужчина, 2 = женщина, 99 = нет ответа."},
+   {"s":"Реляционная модель появилась в XXI веке.","a":false,"e":"Эдгар Кодд предложил её в 1970 году."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 3"><script type="application/json">
-  [{"q":"MBBT nima?","o":["Программа для создания и управления базами данных","Одна таблица в базе данных","Respondentlar ro‘yxati","Statistik formula"],"a":0,"e":"Например, MS Access, MySQL, PostgreSQL и SQLite."},
-   {"q":"В таблице социологического опроса <b>запись</b> Что это обычно означает?","o":["Bitta respondentni","Bitta savolni","Bitta hududni","Butun so‘rovni"],"a":0,"e":"Ряд единицы наблюдения."},
-   {"q":"Какое поле лучше всего подходит для первичного ключа?","o":["Код анонимного респондента (R-001)","Ism","Возраст","Регион"],"a":0,"e":"Она уникальна, не пуста и не раскрывает личность."},
-   {"q":"Функция внешнего ключа?","o":["Привязать одну таблицу к первичному ключу другой","Защитить базу паролем","Jadvalni tartiblash","Ma’lumotni o‘chirish"],"a":0,"e":"javoblar.respondent_id → respondentlar.id"},
-   {"q":"Какая часть SQL нужна для отображения только респондентов Asaka?","o":["WHERE hudud = 'Asaka'","ORDER BY hudud","Территория GROUP BY","Территория INSERT INTO"],"a":0,"e":"WHERE условие фильтра."},
-   {"q":"<code>UPDATE respondentlar SET soat = 0;</code> buyrug‘ining xavfi nimada?","o":["WHERE нет время 0 во всех записях","Ничего не изменится","Jadval o‘chadi","Изменить только первую запись"],"a":0,"e":"Поэтому сначала нужно проверить SELECT ... WHERE."},
-   {"q":"Что означает буква R в аббревиатуре CRUD?","o":["Read чтение (поиск)","Remove","Repeat","Report"],"a":0,"e":"Создавать, читать, обновлять и удалять."},
-   {"q":"Кто предложил модель относительных данных?","o":["Edgar Codd","Jorj Gellap","Bill Geyts","Tim Berners-Li"],"a":0,"e":"1970-yil, IBM."},
-   {"q":"Что такое \"Обзор мировых ценностей\"?","o":["База международных запросов по ценностям в странах мира","Перечень населения Узбекистана","Kutubxona katalogi","Ijtimoiy tarmoq"],"a":0,"e":"С 1981 года проводится в волнах."},
-   {"q":"Каков результат заполнения пробелов 0?","o":["Нет ответа и реальный 0 смешиваются, нарушая среднее значение.","Никаких последствий","База будет работать быстрее","Автоматическое создание ключа"],"a":0,"e":"Пустое должно быть NULL или специальным кодом."}]
+  [{"q":"Что такое СУБД?","o":["Программа для создания базы данных и управления ею","Одна таблица в базе","Список респондентов","Статистическая формула"],"a":0,"e":"Например, MS Access, MySQL, PostgreSQL, SQLite."},
+   {"q":"Что обычно означает <b>запись</b> (строка) в таблице социологического опроса?","o":["Одного респондента","Один вопрос","Один регион","Весь опрос"],"a":0,"e":"Строка — единица наблюдения."},
+   {"q":"Какое поле лучше всего подходит для первичного ключа?","o":["Анонимный код респондента (R-001)","Ism","Возраст","Регион"],"a":0,"e":"Уникален, не пуст и не раскрывает личность."},
+   {"q":"Функция внешнего ключа (foreign key)?","o":["Связывает одну таблицу с первичным ключом другой","Защищает базу паролем","Сортировка таблицы","Удаляет данные"],"a":0,"e":"javoblar.respondent_id → respondentlar.id"},
+   {"q":"Какая часть SQL нужна, чтобы показать только респондентов из Асаки?","o":["WHERE hudud = 'Asaka'","ORDER BY hudud","GROUP BY hudud","INSERT INTO hudud"],"a":0,"e":"WHERE — условие фильтрации."},
+   {"q":"Чем опасна команда <code>UPDATE respondentlar SET soat = 0;</code>?","o":["Нет WHERE — во всех записях soat станет равным 0","Ничего не изменится","Таблица удалится","Изменится только первая запись"],"a":0,"e":"Поэтому сначала нужно проверить через SELECT … WHERE."},
+   {"q":"Что означает буква R в сокращении CRUD?","o":["Read — чтение (поиск)","Remove","Repeat","Report"],"a":0,"e":"Create, Read, Update, Delete."},
+   {"q":"Кто предложил реляционную модель данных?","o":["Edgar Codd","Джордж Гэллап","Bill Geyts","Tim Berners-Li"],"a":0,"e":"1970 год, IBM."},
+   {"q":"Что за база данных «World Values Survey»?","o":["База международных опросов о ценностях в странах мира","Список населения Узбекистана","Каталог библиотеки","Социальная сеть"],"a":0,"e":"Проводится волнами с 1981 года."},
+   {"q":"К чему приводит заполнение пустых ответов нулём («0»)?","o":["«Нет ответа» смешивается с настоящим 0 и искажает среднее значение","Это ни на что не влияет","База работает быстрее","Ключ создаётся автоматически"],"a":0,"e":"Пустое значение должно быть NULL или специальным кодом."}]
   </script></div>
 </section>
 
@@ -1066,7 +1066,7 @@ UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
     <li>Краткое эссе (1 страница): чем небольшая база опроса отличается от Big Data (например, миллионов постов); на какие вопросы может ответить вычислительная социология?</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Условия проживания студентов в общежитии","Каналы поиска работы для молодежи","Пользование государственными услугами населением махалли","Привычки чтения книг студентов","Онлайн-покупки семей","Занятия молодежи спортом","Стипендии и расходы студентов","Доверие к новостям в социальных сетях","Мотивы выбора профессии студентами","Пожилые люди и цифровые услуги","Трудовая миграция и семья","Участие в мероприятиях университета"]
+  ["Условия проживания студентов в общежитии","Каналы поиска работы у молодёжи","Пользование жителями махалли госуслугами","Читательские привычки студентов","Онлайн-покупки семей","Занятия молодёжи спортом","Стипендии и расходы студентов","Доверие к новостям в социальных сетях","Мотивы выбора профессии у студентов","Пожилые люди и цифровые услуги","Трудовая миграция и семья","Участие в университетских мероприятиях"]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1286,7 +1286,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1409,7 +1409,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

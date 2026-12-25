@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Digital footprint","d":"The data a person leaves during activity on the internet: posts, comments, \"likes\", searches, location, payments."},
-   {"t":"\"Found\" data","d":"Data that was not created specially for research but arose naturally (comments, posts). A questionnaire, by contrast, is \"designed\" data."},
-   {"t":"Kontent-tahlil","d":"A method of systematically analyzing the content of text, images and video by predefined categories (codes)."},
-   {"t":"Netnografiya","d":"An ethnographic method of studying online communities by observing them (a term proposed by R. Kozinets)."},
-   {"t":"API (Application Programming Interface)","d":"A platform's \"door\" opened for programs: with permission it lets you receive data in an orderly format (JSON)."},
-   {"t":"Web scraping","d":"Automatically collecting data from web pages with a program. The site's rules and the law must be observed."},
-   {"t":"Reprezentativlik","d":"How well a sample reflects the structure of the population (for example, the whole population)."},
-   {"t":"Bot","d":"A program-account that automatically leaves posts, comments or reactions. It can be used to artificially show public opinion."},
-   {"t":"Filter bubble","d":"An information \"shell\" that arises when an algorithm shows a user only content that matches their views (E. Pariser, 2011)."},
-   {"t":"Anonimlashtirish","d":"Removing or changing the features that allow a person to be identified from data (name, account, exact quotation)."}
+   {"t":"Digital footprint","d":"The data a person leaves behind while active online: posts, comments, “likes”, searches, location, payments."},
+   {"t":"Found data","d":"Data not created specially for research but arising naturally (comments, posts). A questionnaire, by contrast, yields “designed” data."},
+   {"t":"Content analysis","d":"A method of systematically analysing the content of text, images and video by predefined categories (codes)."},
+   {"t":"Netnography","d":"An ethnographic method that studies online communities by observing them (a term proposed by R. Kozinets)."},
+   {"t":"API (Application Programming Interface)","d":"A platform’s open “door” for programs: it lets them obtain data, with permission, in a structured format (JSON)."},
+   {"t":"Web scraping","d":"Automatic collection of data from web pages by a program. The site’s rules and the law must be observed."},
+   {"t":"Representativeness","d":"The sample correctly reflecting the structure of the population (for example, the whole population of a country)."},
+   {"t":"Bot","d":"A program account that posts, comments or reacts automatically. It can be used to fake public opinion."},
+   {"t":"Filter bubble","d":"The information “shell” that arises when an algorithm shows users only content matching their views (E. Pariser, 2011)."},
+   {"t":"Anonymization","d":"Removing or altering the features that allow a person to be identified from data (name, account, exact quote)."}
   ]
   </script></div>
 </section>
@@ -727,28 +727,28 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m12-iz'); if(!w) return;
     var A=[
-      ['I commented on a post in an open Telegram channel','Comment text, time, account name','Channel members and anyone','ochiq'],
-      ['I posted a photo on an open Instagram profile','Photo, comment, hashtags, sometimes location','Barcha foydalanuvchilar','ochiq'],
-      ['I left a review for a product on Uzum','Review text, rating (stars), date','Barcha xaridorlar','ochiq'],
-      ['I searched Google for "when is the stipend"','Search query, time, device','Google; tadqiqotchiga faqat Trends orqali umumlashgan holda','agregat'],
-      ['I watched a video on YouTube','Viewing history, duration','Platforma; ochiq faqat umumiy ko‘rishlar soni','agregat'],
-      ['I made a payment via Click/Payme','Amount, time, recipient','The bank and payment system (commercial secret)','yopiq'],
-      ['I called a taxi in Yandex Go','Route, geolocation, time','Kompaniya; ochiq emas','yopiq'],
-      ['I wrote to a friend in a private chat','Xabar matni','Only the two of you (and the platform)','yopiq'],
-      ['my.gov.uz orqali ariza topshirdim','Personal data, content of the application','Davlat organi; qonun bilan himoyalangan','yopiq'],
-      ['I voted in a poll in a mahalla group','The vote (anonymous or public, depending on the settings)','Guruh a’zolari; natija ko‘pincha ochiq','agregat']
+      ['I commented on a post in a public Telegram channel','Comment text, time, account name','Channel members and anyone','ochiq'],
+      ['I posted a photo on a public Instagram profile','Photo, comments, hashtags, sometimes location','All users','ochiq'],
+      ['I left a product review on Uzum','Review text, rating (stars), date','All shoppers','ochiq'],
+      ['I searched Google for “when is the scholarship”','Search query, time, device','Google; a researcher only in aggregated form through Trends','agregat'],
+      ['I watched a video on YouTube','Watch history, duration','The platform; only the total view count is public','agregat'],
+      ['I paid through Click/Payme','Amount, time, recipient','The bank and payment system (commercial secret)','yopiq'],
+      ['I ordered a taxi on Yandex Go','Route, geolocation, time','The company; not public','yopiq'],
+      ['I wrote to a friend in a private chat','The message text','Only the two of you (and the platform)','yopiq'],
+      ['I submitted an application through my.gov.uz','Personal data, content of the application','The government body; protected by law','yopiq'],
+      ['I voted in a poll in the mahalla group','Vote (anonymous or open, depending on settings)','Group members; the result is often public','agregat']
     ];
-    var C={ochiq:['#9ADBC5','Ochiq'],agregat:['#FFD27F','Agregat'],yopiq:['#FF8A80','Yopiq']};
+    var C={ochiq:['#9ADBC5','Public'],agregat:['#FFD27F','Agregat'],yopiq:['#FF8A80','Yopiq']};
     var l=w.querySelector('.m12-l');
     A.forEach(function(a,i){ var lb=document.createElement('label'); lb.innerHTML='<input type="checkbox" data-i="'+i+'"'+(i<5?' checked':'')+'> <span>'+a[0]+'</span>'; l.appendChild(lb); });
     function draw(){
       var on=[].slice.call(l.querySelectorAll('input')).filter(function(x){return x.checked;}).map(function(x){return A[+x.dataset.i];});
       var n={ochiq:0,agregat:0,yopiq:0}; on.forEach(function(a){n[a[3]]++;});
-      w.querySelector('.m12-sum').innerHTML='<span>Izlar: '+on.length+'</span><span style="color:#2E9E7E">Ochiq: '+n.ochiq+'</span><span style="color:#B7791F">Agregat: '+n.agregat+'</span><span style="color:#DC2626">Yopiq: '+n.yopiq+'</span>';
-      if(!on.length){ w.querySelector('.m12-t').innerHTML='<p>Nothing is ticked: you are a "digitally invisible" person 🙂</p>'; return; }
+      w.querySelector('.m12-sum').innerHTML='<span>Traces: '+on.length+'</span><span style="color:#2E9E7E">Open: '+n.ochiq+'</span><span style="color:#B7791F">Aggregate: '+n.agregat+'</span><span style="color:#DC2626">Closed: '+n.yopiq+'</span>';
+      if(!on.length){ w.querySelector('.m12-t').innerHTML='<p>Nothing is ticked: you are a “digitally invisible” person 🙂</p>'; return; }
       var h='<div class="table-wrap"><table><thead><tr><th>Action</th><th>What trace remains</th><th>Who sees it</th><th>For a researcher</th></tr></thead><tbody>';
       on.forEach(function(a){ h+='<tr><td>'+a[0]+'</td><td>'+a[1]+'</td><td>'+a[2]+'</td><td><span class="m12-o" style="background:'+C[a[3]][0]+';color:#1A2233">'+C[a[3]][1]+'</span></td></tr>'; });
-      h+='</tbody></table></div><p style="margin:8px 0 0;color:var(--text-2)">💡 «Ochiq» — ko‘rish mumkin, lekin bu avtomatik ravishda «istalgancha foydalanish mumkin» degani emas (12.3-mavzuga qarang). «Yopiq» iz faqat egasining roziligi yoki qonuniy asos bilan tadqiqotga kirishi mumkin.</p>';
+      h+='</tbody></table></div><p style="margin:8px 0 0;color:var(--text-2)">💡 “Public” means it can be seen, but that does not automatically mean “may be used however you like” (see topic 12.3). A “closed” trace may enter research only with its owner’s consent or on a legal basis.</p>';
       w.querySelector('.m12-t').innerHTML=h;
     }
     l.addEventListener('change',draw); draw();
@@ -756,7 +756,7 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-match" data-title="Identify the type of data"><script type="application/json">
-  [["The text of 250 comments on a post","Kontent"],["120 thousand views and 3 thousand shares of a video","Interaction"],["Information about who follows whom","Network"],["The time and language of the comments","Metadata"],["The monthly interest index of the \"job search\" query","Search statistics"]]
+  [["The text of 250 comments on a post","Content"],["120 thousand views and 3 thousand shares of a video","Interaction"],["Data on who follows whom","Network"],["The time and language of the comments","Metadata"],["A monthly interest index for the query “finding a job”","Search statistics"]]
   </script></div>
 </section>
 
@@ -837,18 +837,18 @@ Birlik:     bitta post (yoki bitta izoh) = bitta qator</pre>
   (function(){
     var w=document.getElementById('m12-lenta'); if(!w) return;
     var P=[
-      {id:1,m:2,d:'18-fevral',t:'City administration: from March, 6 new bus routes start operating in the city.',v:'14,2 ming',e:'neu',c:['Nihoyat!','Which streets will it pass through?']},
-      {id:2,m:3,d:'2-mart',t:'The new bus routes started running today. The map is in the app.',v:'21,5 ming',e:'neu',c:['The map is very clear, thanks','It hasn\'t reached our mahalla yet']},
-      {id:3,m:3,d:'6-mart',t:'Resident complaint: bus 12 has not come for 40 minutes in the morning, and there are many people at the stop.',v:'18,1 ming',e:'neg',c:['Yes, I was late for class too','There seems to be a shortage of drivers',{t:'The bus is very good, everything is great 👍👍👍',b:1}]},
-      {id:4,m:3,d:'9-mart',t:'🔥 DISCOUNT! Smartphones are 30 % cheaper at the "Mega Telefon" store by the bus stop!',v:'9,0 ming',e:'neu',ad:1,c:[]},
-      {id:5,m:3,d:'14-mart',t:'Students: the new bus route cut the trip to the university to 20 minutes.',v:'16,7 ming',e:'pos',c:['It really became convenient','It would be good if it also ran in the evening']},
-      {id:6,m:3,d:'15-mart',t:'Students: the new bus route cut the trip to the university to 20 minutes.',v:'3,2 ming',e:'pos',dup:5,c:['It really became convenient']},
-      {id:7,m:3,d:'20-mart',t:'A Navruz fair will be held in the city park. The program is attached.',v:'25,3 ming',e:'pos',c:['Bayram muborak!']},
-      {id:8,m:4,d:'3-aprel',t:'The card payment system on the buses stopped working, and passengers are looking for cash.',v:'19,8 ming',e:'neg',c:['It didn\'t work today either','I had no cash, so I walked',{t:'The bus is very good, everything is great 👍👍👍',b:1},{t:'The bus is very good, everything is great 👍👍👍',b:1}]},
-      {id:9,m:4,d:'11-aprel',t:'Transport department: the bus payment system has been restored, we apologize for the delay.',v:'12,4 ming',e:'neu',c:['Good, it was fixed quickly']},
-      {id:10,m:4,d:'22-aprel',t:'Poll: are you satisfied with the new bus routes? Vote 👇',v:'15,0 ming',e:'neu',c:['I\'m satisfied, but the interval is long','Yes, it has improved a lot']},
-      {id:11,m:4,d:'28-aprel',t:'Ecologists: the new electric buses will help clean the city\'s air.',v:'10,9 ming',e:'pos',c:['Ajoyib tashabbus']},
-      {id:12,m:5,d:'7-may',t:'Yozgi jadval: avtobuslar endi soat 23:00 gacha qatnaydi.',v:'17,6 ming',e:'pos',c:['Zo‘r yangilik!']}
+      {id:1,m:2,d:'18-fevral',t:'City administration: from March, 6 new bus routes will start in the city.',v:'14.2 thousand',e:'neu',c:['At last!','Which streets will they run along?']},
+      {id:2,m:3,d:'2-mart',t:'The new bus routes started running today. The map is in the app.',v:'21.5 thousand',e:'neu',c:['The map is very clear, thank you','It has not reached our neighbourhood yet']},
+      {id:3,m:3,d:'6-mart',t:'Residents’ complaint: bus No. 12 does not come for 40 minutes in the morning, the stop is crowded.',v:'18.1 thousand',e:'neg',c:['Yes, I was late for class too','Seems there are not enough drivers',{t:'The bus is very good, everything is great 👍👍👍',b:1}]},
+      {id:4,m:3,d:'9-mart',t:'🔥 SALE! Smartphones 30 % off at the “Mega Telefon” shop next to the bus stop!',v:'9.0 thousand',e:'neu',ad:1,c:[]},
+      {id:5,m:3,d:'14-mart',t:'Students: the new bus route has cut the trip to the university by 20 minutes.',v:'16.7 thousand',e:'pos',c:['It really has become convenient','It would be good if it ran in the evening too']},
+      {id:6,m:3,d:'15-mart',t:'Students: the new bus route has cut the trip to the university by 20 minutes.',v:'3.2 thousand',e:'pos',dup:5,c:['It really has become convenient']},
+      {id:7,m:3,d:'20-mart',t:'A Navruz festival will be held in the city park. The programme is attached.',v:'25.3 thousand',e:'pos',c:['Happy holiday!']},
+      {id:8,m:4,d:'3-aprel',t:'Card payment on buses has stopped working, passengers are left looking for cash.',v:'19.8 thousand',e:'neg',c:['It did not work today either','I had no cash and walked',{t:'The bus is very good, everything is great 👍👍👍',b:1},{t:'The bus is very good, everything is great 👍👍👍',b:1}]},
+      {id:9,m:4,d:'11-aprel',t:'Transport department: the bus payment system has been restored, we apologise for the delay.',v:'12.4 thousand',e:'neu',c:['Good, fixed quickly']},
+      {id:10,m:4,d:'22-aprel',t:'Poll: are you satisfied with the new bus routes? Vote 👇',v:'15.0 thousand',e:'neu',c:['Satisfied, but the intervals are long','Yes, much better']},
+      {id:11,m:4,d:'28-aprel',t:'Ecologists: the new electric buses will help clean up the city air.',v:'10.9 thousand',e:'pos',c:['A great initiative']},
+      {id:12,m:5,d:'7-may',t:'Summer timetable: buses now run until 23:00.',v:'17.6 thousand',e:'pos',c:['Great news!']}
     ];
     var code={};
     function sel(){
@@ -863,9 +863,9 @@ Birlik:     bitta post (yoki bitta izoh) = bitta qator</pre>
       var S=sel(),bot=w.querySelector('.m12-bot').checked,h='';
       if(!S.length) h='<p>The sample is empty. Change the keyword or the period.</p>';
       S.forEach(function(p){
-        h+='<div class="m12-p'+(p.ad?' ad':'')+'"><div class="m12-meta">@shahar_yangiliklari · '+p.d+' · 👁 '+p.v+(p.ad?'<span class="m12-tag">REKLAMA?</span>':'')+(p.dup?'<span class="m12-tag">TAKROR?</span>':'')+'</div><div>'+p.t+'</div>';
+        h+='<div class="m12-p'+(p.ad?' ad':'')+'"><div class="m12-meta">@shahar_yangiliklari · '+p.d+' · 👁 '+p.v+(p.ad?'<span class="m12-tag">AD?</span>':'')+(p.dup?'<span class="m12-tag">DUPLICATE?</span>':'')+'</div><div>'+p.t+'</div>';
         p.c.forEach(function(c){ var o=typeof c==='object'; h+='<div class="m12-cm'+(o&&bot?' bot':'')+'">💬 '+(o?'user'+(83000+p.id*7)+': '+c.t:c)+'</div>'; });
-        h+='<div class="m12-tone" data-id="'+p.id+'">'+[['pos','🙂 Ijobiy'],['neg','🙁 Salbiy'],['neu','😐 Neytral']].map(function(t){return '<button type="button" data-v="'+t[0]+'"'+(code[p.id]===t[0]?' class="on"':'')+'>'+t[1]+'</button>';}).join('')+'</div></div>';
+        h+='<div class="m12-tone" data-id="'+p.id+'">'+[['pos','🙂 Positive'],['neg','🙁 Negative'],['neu','😐 Neutral']].map(function(t){return '<button type="button" data-v="'+t[0]+'"'+(code[p.id]===t[0]?' class="on"':'')+'>'+t[1]+'</button>';}).join('')+'</div></div>';
       });
       w.querySelector('.m12-feed').innerHTML=h;
     }
@@ -874,14 +874,14 @@ Birlik:     bitta post (yoki bitta izoh) = bitta qator</pre>
     w.querySelector('.m12-chk').onclick=function(){
       var S=sel(),bot=w.querySelector('.m12-bot').checked,msg=[],ok=0,cd=0,cm=0,tn={pos:0,neg:0,neu:0};
       S.forEach(function(p){ p.c.forEach(function(c){ if(!(typeof c==='object'&&bot)) cm++; }); if(code[p.id]){ cd++; tn[code[p.id]]++; if(code[p.id]===p.e) ok++; } });
-      var r='<b>Tanlanma:</b> '+S.length+' ta post, '+cm+' comments. Coded: '+cd+' / '+S.length+'.';
-      if(cd) r+='<br><b>Tone distribution (as you coded it):</b> positive '+tn.pos+', salbiy '+tn.neg+', neytral '+tn.neu+'.<br><b>Tajribali kodlovchi bilan kelishuv:</b> '+Math.round(100*ok/cd)+' %'+(ok/cd>=0.8?' ✅ (above 80 %: good agreement)':' — the coding guide needs to be made clearer (for example: "an official announcement is neutral")');
-      if(S.some(function(p){return p.ad;})) msg.push('⚠ The sample contains an advertisement: it got in because it contains the word "avtobus" (bus). Searching by keyword also brings noise.');
-      if(S.some(function(p){return p.dup;})) msg.push('⚠ There is a repeated post: one opinion is counted twice.');
-      if(!bot&&S.some(function(p){return p.c.some(function(c){return typeof c==='object';});})) msg.push('⚠ Comments with identical text "👍👍👍" repeat under several posts from different accounts: this is a sign of bots or organized comments.');
-      if(w.querySelector('.m12-d').value==='all') msg.push('ℹ The period is wider than the one in the protocol (March–April): comparing the results with other studies becomes harder.');
-      if(w.querySelector('.m12-k').value.trim().toLowerCase()==='avtobus') msg.push('💡 When you search only with the word "avtobus" (bus), other posts about "transport", "bekat" (stop) and "yo‘nalish" (route) may be missed: the protocol had several keywords.');
-      if(!msg.some(function(m){return m.charAt(0)==='⚠';})&&cd===S.length&&S.length) msg.push('🎉 A clean sample and complete coding! Now you can copy this table into Excel and show the tone distribution in a chart.');
+      var r='<b>Sample:</b> '+S.length+' posts, '+cm+' comments. Coded: '+cd+' / '+S.length+'.';
+      if(cd) r+='<br><b>Tone distribution (coded by you):</b> positive '+tn.pos+', negative '+tn.neg+', neutral '+tn.neu+'.<br><b>Agreement with an experienced coder:</b> '+Math.round(100*ok/cd)+' %'+(ok/cd>=0.8?' ✅ (above 80 %: good agreement)':' : the coding guide needs to be clearer (for example: “official announcement: neutral”)');
+      if(S.some(function(p){return p.ad;})) msg.push('⚠ There is an advertisement in the sample: it got in because it contains the word “bus”. Keyword search also brings in noise.');
+      if(S.some(function(p){return p.dup;})) msg.push('⚠ There is a duplicate post: one opinion is counted twice.');
+      if(!bot&&S.some(function(p){return p.c.some(function(c){return typeof c==='object';});})) msg.push('⚠ Identical “👍👍👍” comments are repeated under several posts from different accounts: a sign of bots or organised commenting.');
+      if(w.querySelector('.m12-d').value==='all') msg.push('ℹ The period is wider than the protocol’s limit (March–April): comparing the results with other studies becomes harder.');
+      if(w.querySelector('.m12-k').value.trim().toLowerCase()==='avtobus') msg.push('💡 Searching only for the word “bus” may miss other posts about “transport”, “stop” and “route”: the protocol had several keywords.');
+      if(!msg.some(function(m){return m.charAt(0)==='⚠';})&&cd===S.length&&S.length) msg.push('🎉 A clean sample and complete coding! You can now move this table to Excel and show the tone distribution in a chart.');
       w.querySelector('.m12-res').innerHTML=r+(msg.length?'<br>'+msg.join('<br>'):'');
     };
     draw();
@@ -911,7 +911,7 @@ for i in range(n):
 
 # natijani chiqaring
   </script>
-  <script type="application/json" class="testlar">[{"in":"narx\n4\nNarx juda qimmat\nAvtobus kech keldi\nNARX oshib ketdi\nRahmat","out":"Topildi: 2 ta izoh (50%)","nom":"narx, 4 izoh"},{"in":"avtobus\n3\nAvtobus yaxshi\navtobus yomon\nbekat iflos","out":"Topildi: 2 ta izoh (67%)","nom":"yaxlitlash 66.7 → 67"},{"in":"metro\n2\nAvtobus kech\nTaksi qimmat","out":"Topildi: 0 ta izoh (0%)","nom":"hech biri"}]</script>
+  <script type="application/json" class="testlar">[{"in":"narx\n4\nNarx juda qimmat\nAvtobus kech keldi\nNARX oshib ketdi\nRahmat","out":"Topildi: 2 ta izoh (50%)","nom":"price, 4 comments"},{"in":"avtobus\n3\nAvtobus yaxshi\navtobus yomon\nbekat iflos","out":"Topildi: 2 ta izoh (67%)","nom":"rounding 66.7 → 67"},{"in":"metro\n2\nAvtobus kech\nTaksi qimmat","out":"Topildi: 0 ta izoh (0%)","nom":"neither"}]</script>
   <script type="text/plain" class="yechim">
 soz = input().lower()
 n = int(input())
@@ -964,7 +964,7 @@ print(f"Topildi: {topildi} ta izoh ({round(topildi / n * 100)}%)")
   (function(){
     var w=document.getElementById('m12-rep'); if(!w) return;
     var G=['18–24','25–34','35–44','45–54','55+'],POP=[16,24,21,17,22],OP=[62,55,41,30,18];
-    var PL={TikTok:[45,33,13,6,3],Instagram:[32,36,18,9,5],Telegram:[22,30,22,15,11],Facebook:[8,22,28,24,18],'Uyma-uy so‘rov':[16,24,21,17,22]};
+    var PL={TikTok:[45,33,13,6,3],Instagram:[32,36,18,9,5],Telegram:[22,30,22,15,11],Facebook:[8,22,28,24,18],'Door-to-door survey':[16,24,21,17,22]};
     var pl=w.querySelector('.m12-pl');
     Object.keys(PL).forEach(function(k,i){ var l=document.createElement('label'); l.innerHTML='<input type="checkbox" value="'+k+'"'+(i===1?' checked':'')+'> '+k; pl.appendChild(l); });
     function f(v){ return v.toFixed(1).replace('.',','); }
@@ -985,10 +985,10 @@ print(f"Topildi: {topildi} ta izoh ({round(topildi / n * 100)}%)")
       var b=est-truth; w.querySelector('.m12-bi').textContent=on.length?(b>0?'+':'')+f(b)+' p.p.':'—';
       w.querySelector('.m12-bi').style.color=!on.length?'':Math.abs(b)<2?'var(--ok)':Math.abs(b)<6?'var(--warn)':'var(--bad)';
       var n='';
-      if(!on.length) n='Choose at least one source.';
-      else if(wt) n='⚖️ Tortish qo‘llandi: har bir yosh guruhi javobi aholidagi ulushiga moslab «og‘irlik» oldi. Siljish yo‘qoldi — lekin faqat yosh bo‘yicha. Platforma foydalanuvchilari ta’lim, daromad va qarashlari bo‘yicha ham aholidan farq qilishi mumkin; bularni tortish to‘liq tuzatolmaydi. Bundan tashqari, kam vakillik qilingan guruhning (masalan, 55+) har bir javobi juda katta og‘irlik oladi — tasodifiy xato ortadi.';
-      else if(Math.abs(b)<2) n='✅ The sample structure is close to the population, so the estimate is almost right. This is exactly why a probability-based (door-to-door, random) survey is considered the "gold standard".';
-      else n='❌ The sample is skewed toward young people (or another group), so the estimate shows '+(b>0?'oshirib':'kamaytirib')+' . Platform data is not "the opinion of the population" but "the opinion of the'+on.join(' + ')+' foydalanuvchilari fikri».';
+      if(!on.length) n='Select at least one source.';
+      else if(wt) n='⚖️ Weighting applied: each age group’s answers got a “weight” matching its share of the population. The bias is gone, but only by age. Platform users may also differ from the population in education, income and views; weighting cannot fully correct these. Besides, every answer from an under-represented group (for example, 55+) gets a very large weight, so random error grows.';
+      else if(Math.abs(b)<2) n='✅ The sample structure is close to the population, so the estimate is almost correct. That is exactly why a probability-based (door-to-door, random) survey is considered the “gold standard”.';
+      else n='❌ The sample is skewed towards young people (or another group), so the estimate is shown as '+(b>0?'oshirib':'kamaytirib')+' . Platform data is not “the population’s opinion” but “'+on.join(' + ')+' users\' opinion”.';
       w.querySelector('.m12-n').textContent=n;
     }
     w.addEventListener('change',draw); draw();
@@ -1010,9 +1010,9 @@ print(f"Topildi: {topildi} ta izoh ({round(topildi / n * 100)}%)")
   <div class="callout warn"><span class="ct">Note</span><p>Personal data protection and research ethics are covered in detail separately in Lectures 15 and 16, and assessing the reliability of sources in Lecture 17. Here, remember the main rule: <b>ask not “Can I?” but “Is it right?”</b></p></div>
 
   <div class="w-quiz" data-title="Ethical dilemmas"><script type="application/json">
-  [{"q":"You want to quote verbatim in your article a student's post about depression from an open Instagram profile. What is the most correct way?","o":["Ask the author's consent, or rephrase the quotation so that it cannot be traced","The post is public: quote it with the account name, without asking anything","Insert a screenshot, hiding only the name","Do not read such posts at all"],"a":0,"e":"A sensitive topic: a verbatim quotation can reveal the author through search."},
-   {"q":"What is needed to analyze the messages of a closed mahalla Telegram group?","o":["The informed consent of the group's administrator and members","Nothing: you are a member of the group","Just not telling the administrator","Exporting the messages and posting them in a channel"],"a":0,"e":"Privacy is expected in a closed group: consent is necessary."},
-   {"q":"A site's terms of use prohibit automatic collection. What about you?","o":["Skreyping qilmayman; ruxsat so‘rayman yoki boshqa usul (API, qo‘lda, ochiq ma’lumot) tanlayman","I will collect anyway, because it is for science","I will collect from a different IP address","I will collect only at night"],"a":0,"e":"Following the platform's rules and the law is an ethical requirement."}]
+  [{"q":"In your article you want to quote word for word a student’s post about depression from a public Instagram profile. What is the most correct way?","o":["Ask the author’s consent, or paraphrase the quote so that they cannot be identified","The post is public, so quote it with the account name without asking anything","Insert a screenshot, hiding only the name","Never read such posts at all"],"a":0,"e":"A sensitive topic: a word-for-word quote can reveal the author through search."},
+   {"q":"What is needed to analyse the messages in a closed mahalla Telegram group?","o":["The informed consent of the group administrator and members","Nothing: you are a member of the group","Just not telling the administrator","Exporting the messages and posting them in a channel"],"a":0,"e":"Privacy is expected in a closed group, so consent is necessary."},
+   {"q":"A site’s terms of use forbid automatic collection. What do you do?","o":["I do not scrape; I ask permission or choose another way (API, by hand, open data)","Collect anyway, since the aim is scientific","Collect from a different IP address","Collect only at night"],"a":0,"e":"Following platform rules and the law is an ethical requirement."}]
   </script></div>
 </section>
 
@@ -1043,27 +1043,27 @@ print(f"Topildi: {topildi} ta izoh ({round(topildi / n * 100)}%)")
     <div><span class="e">📊</span><b>Google Trends</b>The trend of queries such as “job search”, “grant” or “visa” is an indicator of public mood.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"Social network comments usually reflect the opinion of the whole population representatively.","a":false,"e":"Comments are written by an active minority, and a platform's audience also differs from the population."},
+  [{"s":"Social media comments usually represent the opinion of the whole population.","a":false,"e":"Comments are written by an active minority, and the platform’s audience also differs from the population."},
    {"s":"Google Trends shows not the absolute number of searches but a relative interest index.","a":true,"e":"The index runs from 0 to 100, relative to the highest point in the chosen period and region."},
-   {"s":"If a post is public, quoting its author in any form is always ethically right.","a":false,"e":"Ochiqlik rozilik emas; anonimlashtirish va zararsizlik talab qilinadi."},
-   {"s":"Mass repetition of identical comments from different accounts may be a sign of bot activity.","a":true,"e":"Such comments are separated out at the cleaning step."},
-   {"s":"Weighting fully removes all biases in platform data.","a":false,"e":"Faqat hisobga olingan belgilar bo‘yicha (masalan, yosh) tuzatadi; boshqa farqlar qoladi."}]
+   {"s":"If a post is public, it is always ethically right to identify its author in any form.","a":false,"e":"Being public is not consent; anonymisation and doing no harm are required."},
+   {"s":"Mass repetition of identical comments from different accounts may be a sign of bot activity.","a":true,"e":"Such comments are separated out at the cleaning stage."},
+   {"s":"Weighting completely removes all the biases in platform data.","a":false,"e":"It corrects only for the features taken into account (age, for example); other differences remain."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 12"><script type="application/json">
-  [{"q":"What is a \"digital footprint\"?","o":["The data left as a result of a person's activity on the internet","A computer's serial number","Only passwords and logins","Sayt manzili"],"a":0,"e":"Postlar, izohlar, qidiruvlar, to‘lovlar, joylashuv va h.k."},
-   {"q":"What is social network data called, as opposed to questionnaire data?","o":["«Topilgan» ma’lumot","«Loyihalangan» ma’lumot","Eksperimental ma’lumot","Rasmiy statistika"],"a":0,"e":"It was not created specially for research."},
-   {"q":"Which data type do the number of views and shares of a video belong to?","o":["Interaction","Kontent","Network","Search statistics"],"a":0,"e":"Users' reaction to content."},
-   {"q":"The \"Export chat history\" function in Telegram Desktop is an example of which collection method?","o":["Platforma eksporti","Veb-skreyping","Onlayn intervyu","Netnografiya"],"a":0,"e":"An export tool provided by the platform itself."},
-   {"q":"Why is a selection protocol needed in online data collection?","o":["So that the researcher does not pick posts as they please","To collect more advertising","To delete data faster","To multiply bots"],"a":0,"e":"Criteria written in advance ensure objectivity."},
-   {"q":"What does the \"90–9–1 rule\" mean?","o":["A small part of the users creates the content, and most only read","90 % post — reklama","1 in every 9 comments is a bot","Data is deleted within 90 days"],"a":0,"e":"Participation inequality: comments are the voice of an active minority."},
-   {"q":"What problem does the result of a survey run on a platform used mostly by young people have?","o":["Representativeness: the age structure differs from the population","Reliability is always 100 %","There is no ethical problem","The result is automatically correct"],"a":0,"e":"The sample is biased, so the estimate is distorted."},
-   {"q":"Astroturfing nima?","o":["A campaign organized by an organization that looks like \"ordinary people's opinion\"","Planting artificial lawn","Platforma algoritmi","Ma’lumotni anonimlashtirish"],"a":0,"e":"Fake mass support."},
-   {"q":"What is the most ethically correct way to quote a public post?","o":["Anonymize it and, if necessary, rephrase the quotation","Insert a screenshot with the account name","Tag the author","Give the full post address and write the name"],"a":0,"e":"The chance of identifying the author should be minimal."},
-   {"q":"Why is intercoder agreement calculated?","o":["To check that the coding is consistent rather than subjective","To multiply the data","To find bots","To remove advertising"],"a":0,"e":"If two coders give the same result, the coding guide is clear."}]
+  [{"q":"What is a “digital trace”?","o":["Data left as a result of a person’s activity on the internet","A computer’s serial number","Only passwords and logins","Website address"],"a":0,"e":"Posts, comments, searches, payments, location and so on."},
+   {"q":"Unlike questionnaire data, what is social media data called?","o":["“Found” data","“Designed” data","Experimental data","Official statistics"],"a":0,"e":"It was not created specially for research."},
+   {"q":"What type of data are a video’s view and share counts?","o":["Interaction","Content","Network","Search statistics"],"a":0,"e":"Users’ reaction to content."},
+   {"q":"The “Export chat history” function in Telegram Desktop is an example of which collection method?","o":["Platform export","Web scraping","Online interview","Netnography"],"a":0,"e":"An export tool provided by the platform itself."},
+   {"q":"Why is a selection protocol needed when collecting data online?","o":["So that the researcher does not pick posts as they please","To collect more advertising","To delete data faster","To increase the number of bots"],"a":0,"e":"Criteria written in advance ensure impartiality."},
+   {"q":"What does the “90–9–1 rule” mean?","o":["A small share of users create the content; most only read","90 % of posts are ads","1 in every 9 comments is a bot","Data is deleted within 90 days"],"a":0,"e":"Participation inequality: comments are the voice of an active minority."},
+   {"q":"What problem does a survey run on a platform used mainly by young people have?","o":["Representativeness: the age structure differs from the population","Reliability is always 100 %","There is no ethical problem","The result is automatically correct"],"a":0,"e":"The sample is skewed, so the estimate is distorted."},
+   {"q":"What is astroturfing?","o":["A campaign organised by an organisation and disguised as “the opinion of ordinary people”","Laying an artificial lawn","Platform algorithm","Anonymising data"],"a":0,"e":"Fake grassroots support."},
+   {"q":"What is the most ethical way to quote from a public post?","o":["Anonymise and, if needed, paraphrase the quote","Insert a screenshot with the account name","Tag the author","Give the full post address and write the name"],"a":0,"e":"The chance of identifying the author should be minimal."},
+   {"q":"Why is inter-coder agreement calculated?","o":["To check that coding is consistent rather than subjective","To increase the amount of data","To find bots","To remove advertising"],"a":0,"e":"If two coders get the same result, the coding guide is clear."}]
   </script></div>
 </section>
 
@@ -1092,7 +1092,7 @@ print(f"Topildi: {topildi} ta izoh ({round(topildi / n * 100)}%)")
     <li>Show the distribution of tone in a chart and write 3–4 sentences about the limits of representativeness.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Discussions about city public transport.","Students' opinions about the stipend and the dormitory.","Discussion of market prices and the high cost of food.","Complaints about utilities (gas, electricity).","Mahalla improvement and greening.","Posts about youth employment and job searching.","Reviews of online education and distance courses.","Reviews of Uzum or other marketplace services.","Satisfaction with the services of healthcare institutions.","Discussions of wedding expenses and traditions.","Ecology: air quality and tree-cutting issues.","Sports events and the mood of football fans."]
+  ["Discussions about city public transport.","Students’ opinions about scholarships and student dormitories.","Discussion of market prices and expensive food.","Complaints about utilities (gas, electricity).","Neighbourhood improvement and greening.","Posts about youth employment and job searching.","Reviews of online education and distance courses.","Reviews of Uzum or other marketplace services.","Satisfaction with the services of healthcare institutions.","Discussions about wedding costs and traditions.","Ecology: air quality and tree felling.","Sports events and football fans’ mood."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1313,7 +1313,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1436,7 +1436,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

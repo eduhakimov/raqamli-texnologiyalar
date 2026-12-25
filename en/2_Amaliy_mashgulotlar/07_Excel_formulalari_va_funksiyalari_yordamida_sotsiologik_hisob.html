@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Fill handle","d":"The small square in the bottom-right corner of the selected cell. If you drag it down or double-click it, the formula is copied to the remaining rows."},
-   {"t":"Hosilaviy o‘zgaruvchi","d":"Xom ma’lumotdan formula bilan hisoblangan yangi ustun: haftalik soat (=E2*7), yosh guruhi (=IF(…))."},
-   {"t":"Share and percentage","d":"Ulush = qism / jami (0 dan 1 gacha). Foiz = ulush × 100. Excel’da ulushga «%» formatini berish ham mumkin."},
-   {"t":"Shartli funksiya","d":"Calculates only over the rows that match a condition: COUNTIF, COUNTIFS, AVERAGEIF, SUMIF."},
-   {"t":"Mutlaq havola ($)","d":"<code>$K$2</code> — nusxalanganda o‘zgarmaydigan havola. Foiz hisoblashda jami son shunday yoziladi."},
-   {"t":"Control total","d":"Natija to‘g‘riligini tekshiruvchi hisob: guruhlar soni yig‘indisi = jami anketalar, foizlar yig‘indisi = 100."},
-   {"t":"Validatsiya formulasi","d":"Qiymat ruxsat etilgan oraliqda ekanini tekshiradi: <code>=IF(OR(F2&lt;1;F2&gt;5);\"XATO\";\"OK\")</code>."},
-   {"t":"Umumlashtiruvchi jadval","d":"A small table in which the main indicators are gathered in one place by groups (female/male/total) — the «heart» of the report."}
+   {"t":"Fill handle","d":"The small square in the bottom right corner of the selected cell. Drag it down or double-click it to copy the formula to the remaining rows."},
+   {"t":"Derived variable","d":"A new column calculated from raw data with a formula: weekly hours (=E2*7), age group (=IF(…))."},
+   {"t":"Share and percentage","d":"Share = part / total (from 0 to 1). Percentage = share × 100. In Excel you can also apply the «%» format to a share."},
+   {"t":"Conditional function","d":"Calculates only over the rows that meet a condition: COUNTIF, COUNTIFS, AVERAGEIF, SUMIF."},
+   {"t":"Absolute reference ($)","d":"<code>$K$2</code> is a reference that does not change when copied. This is how the total is written when calculating percentages."},
+   {"t":"Control total","d":"A calculation that verifies the result: the sum of group counts = total questionnaires, the sum of percentages = 100."},
+   {"t":"Validation formula","d":"Checks that a value is within the allowed range: <code>=IF(OR(F2&lt;1;F2&gt;5);\"XATO\";\"OK\")</code>."},
+   {"t":"Summary table","d":"A small table that brings together the key indicators by group (female/male/total): the “heart” of the report."}
   ]
   </script></div>
 </section>
@@ -686,10 +686,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout warn"><span class="ct">How to work with the simulator</span><p>Click a cell → type the formula in the <b>fx</b> bar above → <b>Enter</b>. If you click another cell while writing a formula, its address is added to the formula (Shift + click — a range). “⬇ Fill down” copies the formula of the selected cell down to row 13. Grey cells are raw data and cannot be changed. Put <code>;</code> or <code>,</code> between arguments and a dot in decimals. Russian names work too: <code>СУММ</code>, <code>СРЗНАЧ</code>, <code>СЧЁТЕСЛИ</code>, <code>ЕСЛИ</code>. Your work is saved in this browser.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"<code>=AVERAGE(E2:E13)</code> va <code>=SUM(E2:E13)/12</code> 12 ta to‘liq javobda bir xil natija beradi.","a":true,"e":"O‘rtacha = yig‘indi / soni. Lekin bo‘sh katak bo‘lsa, AVERAGE uni hisobga olmaydi, /12 esa oladi — natija farq qiladi."},
-   {"s":"<code>=COUNTIF(B2:B13;\"ayol\")</code> «Ayol» deb yozilgan kataklarni ham sanaydi.","a":true,"e":"COUNTIF does not distinguish upper and lower case in a text condition."},
-   {"s":"<code>=E2/E15</code> formulani pastga to‘ldirsangiz, maxraj har doim E15 bo‘lib qoladi.","a":false,"e":"Nisbiy havola suriladi: E16, E17… To‘g‘risi <code>=E2/$E$15</code>."},
-   {"s":"In AVERAGEIF, the condition column and the column being averaged must be the same.","a":false,"e":"They can be different, and usually are: the «Shahar» condition is in column D, and the average is taken from column E."}]
+  [{"s":"<code>=AVERAGE(E2:E13)</code> and <code>=SUM(E2:E13)/12</code> give the same result when all 12 answers are filled in.","a":true,"e":"Average = sum / count. But if a cell is empty, AVERAGE ignores it while /12 still counts it, so the results differ."},
+   {"s":"<code>=COUNTIF(B2:B13;\"ayol\")</code> also counts cells that contain «Ayol».","a":true,"e":"COUNTIF is not case-sensitive in text criteria."},
+   {"s":"If you fill the formula <code>=E2/E15</code> down, the denominator always stays E15.","a":false,"e":"A relative reference shifts: E16, E17… The correct form is <code>=E2/$E$15</code>."},
+   {"s":"In AVERAGEIF the criteria column and the column being averaged must be the same.","a":false,"e":"They can be different, and usually are: the «city» condition is in column D, while the average is taken from column E."}]
   </script></div>
 </section>
 
@@ -715,11 +715,11 @@ code{color:var(--accent)}
   <p>A fictional (training) survey of first-year students at one of the higher education institutions of Andijan. Each row is one student.</p>
   <div class="table-wrap"><div class="cap">Table 7.2. Variables (codebook)</div>
   <table><thead><tr><th>Column</th><th>Variable</th><th>Values</th><th>Type</th></tr></thead><tbody>
-    <tr><td>A</td><td>No. (respondent identifier)</td><td>1–12</td><td>identifikator</td></tr>
+    <tr><td>A</td><td>No. (respondent identifier)</td><td>1–12</td><td>identifier</td></tr>
     <tr><td>B</td><td>Gender</td><td>Ayol (female) / Erkak (male)</td><td>nominal</td></tr>
-    <tr><td>C</td><td>Age</td><td>full years</td><td>miqdoriy</td></tr>
+    <tr><td>C</td><td>Age</td><td>full years</td><td>quantitative</td></tr>
     <tr><td>D</td><td>Area (permanent place of residence)</td><td>Shahar (city) / Qishloq (village)</td><td>nominal</td></tr>
-    <tr><td>E</td><td>Daily time on social networks</td><td>hour</td><td>miqdoriy</td></tr>
+    <tr><td>E</td><td>Daily time on social networks</td><td>hour</td><td>quantitative</td></tr>
     <tr><td>F</td><td>Satisfaction with student life</td><td>1 — not at all satisfied … 5 — completely satisfied</td><td>ordinal</td></tr>
   </tbody></table></div>
   <h3>Worked example: “giving birth” to one formula correctly</h3>
@@ -771,9 +771,9 @@ code{color:var(--accent)}
     <div class="a07-ms"></div><div class="a07-sum"></div>
   </div>
   <div class="w-trials" data-title="Predict, then check on Sheet 1" data-desc="Write the formula in an empty cell of Sheet 1 (for example, I2). Predict the result first, then check it."><script type="application/json">
-  [{"t":"Qavssiz o‘rtacha","task":"<p>Yozing: <code>=E2+E3/2</code></p>","predict":{"q":"Will it give the average hours of students 1 and 2?","o":["Ha, 3.5","Yo‘q, 5.5","Yo‘q, 3.5","#VALUE!"],"a":1},"result":"<code>5.5</code>","why":"Bo‘lish qo‘shishdan oldin bajariladi: 4 + 3/2 = 4 + 1,5 = 5,5.","more":"To‘g‘risi: <code>=(E2+E3)/2</code> → 3,5 yoki <code>=AVERAGE(E2:E3)</code>."},
-   {"t":"Foiz belgisi","task":"<p>Yozing: <code>=E2*50%</code></p>","predict":{"q":"Natija?","o":["200","2","0.5","#XATO!"],"a":1},"result":"<code>2</code>","why":"<code>50%</code> = 0,5. 4 × 0,5 = 2.","more":"Foiz belgisi raqamni 100 ga bo‘ladi: <code>=12%</code> → 0,12."},
-   {"t":"Adding a number to text","task":"<p>Yozing: <code>=B2+1</code></p>","predict":{"q":"Nima bo‘ladi?","o":["Ayol1","1","#VALUE!","#NAME?"],"a":2},"result":"<code>#VALUE!</code>","why":"B2 contains the text «Ayol»; you cannot add a number to text.","more":"Matnlarni ulash uchun <code>&amp;</code>: <code>=B2&amp;\" (\"&amp;C2&amp;\")\"</code> → «Ayol (18)»."}]
+  [{"t":"Average without brackets","task":"<p>Type: <code>=E2+E3/2</code></p>","predict":{"q":"Does this give the average hours of students 1 and 2?","o":["Ha, 3.5","No, 5.5","No, 3.5","#VALUE!"],"a":1},"result":"<code>5.5</code>","why":"Division is done before addition: 4 + 3/2 = 4 + 1.5 = 5.5.","more":"Correct: <code>=(E2+E3)/2</code> → 3.5 or <code>=AVERAGE(E2:E3)</code>."},
+   {"t":"Percent sign","task":"<p>Type: <code>=E2*50%</code></p>","predict":{"q":"Result?","o":["200","2","0.5","#XATO!"],"a":1},"result":"<code>2</code>","why":"<code>50%</code> = 0,5. 4 × 0,5 = 2.","more":"The percent sign divides a number by 100: <code>=12%</code> → 0.12."},
+   {"t":"Adding a number to text","task":"<p>Type: <code>=B2+1</code></p>","predict":{"q":"What happens?","o":["Ayol1","1","#VALUE!","#NAME?"],"a":2},"result":"<code>#VALUE!</code>","why":"B2 contains the text «Ayol», and you cannot add a number to text.","more":"To join text use <code>&amp;</code>: <code>=B2&amp;\" (\"&amp;C2&amp;\")\"</code> → «Ayol (18)»."}]
   </script></div>
 </section>
 
@@ -787,12 +787,12 @@ code{color:var(--accent)}
     <div class="a07-ms"></div><div class="a07-sum"></div>
   </div>
   <div class="w-match" data-title="Result ↔ sociological interpretation"><script type="application/json">
-  [["C15 = 19,58","The respondents’ average age is about 19.6 years"],["C16 = 5","The difference between the youngest and the oldest respondent is 5 years"],["F15 = 4","The median satisfaction rating is 4"],["B16 = 4","The number of women satisfied with life (rating 4–5) is 4"],["E17 ≈ 4,71","Urban students (Shahar) spend on average 4.7 hours a day on social networks"]]
+  [["C15 = 19,58","The respondents' average age is about 19.6 years"],["C16 = 5","The difference between the youngest and oldest respondent is 5 years"],["F15 = 4","The median satisfaction rating is 4"],["B16 = 4","4 women are satisfied with their life (rating 4–5)"],["E17 ≈ 4,71","City students spend an average of 4.7 hours a day on social media"]]
   </script></div>
   <div class="w-quiz" data-title="Questions on Sheet 2"><script type="application/json">
-  [{"q":"Satisfaction (1–5) is an ordinal scale. Which indicator is the most correct to show its central value?","o":["Median or mode","Yig‘indi","Oraliq","Standart chetlanish"],"a":0,"e":"Tartibli shkalada «5 va 3 ning o‘rtasi 4» degan arifmetik ma’no shartli; mediana va moda xavfsizroq. Amalda o‘rtacha ham ko‘p ishlatiladi, lekin izoh bilan."},
-   {"q":"<code>=IF(AND(E2&gt;=5;F2&lt;=3);\"Xavf\";\"\")</code> qaysi talabalarni belgilaydi?","o":["Those who spend 5+ hours a day AND whose satisfaction is 3 or lower","Those who spend 5+ hours a day OR whose satisfaction is low","Only those whose satisfaction is low","Hammasini"],"a":0,"e":"AND — both conditions must be met at the same time."},
-   {"q":"COUNTIFS(B2:B13;\"Ayol\";F2:F13;\"&gt;=4\") da diapazonlar o‘lchami har xil bo‘lsa (masalan, F2:F12)?","o":["#VALUE! xatosi","Avtomatik to‘g‘rilanadi","Only the first condition works","0 chiqadi"],"a":0,"e":"All ranges in COUNTIFS must be the same size."}]
+  [{"q":"Satisfaction (1–5) is an ordinal scale. Which measure best shows its central value?","o":["Median or mode","Sum","Range","Standard deviation"],"a":0,"e":"On an ordinal scale, the arithmetic claim “4 is midway between 5 and 3” is conditional; median and mode are safer. In practice the mean is also widely used, but with a caveat."},
+   {"q":"Which students does <code>=IF(AND(E2&gt;=5;F2&lt;=3);\"Xavf\";\"\")</code> flag?","o":["Those online 5+ hours a day AND with satisfaction of 3 or lower","Those online 5+ hours a day OR with low satisfaction","Only those with low satisfaction","All of them"],"a":0,"e":"AND: both conditions must be met at the same time."},
+   {"q":"What if the ranges in COUNTIFS(B2:B13;\"Ayol\";F2:F13;\"&gt;=4\") have different sizes (for example, F2:F12)?","o":["#VALUE! error","It is corrected automatically","Only the first condition works","0 is printed"],"a":0,"e":"All ranges in COUNTIFS must be the same size."}]
   </script></div>
 </section>
 
@@ -819,7 +819,7 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout note"><span class="ct">Rounding in a report</span><p>Do not round during calculations — round to 1 decimal place only for display in the report (the “Decrease Decimal” button in Excel or <code>ROUND</code>). Otherwise rounding errors pile up and the percentages add up to 99.9 or 100.1.</p></div>
   <div class="w-order" data-title="Algorithm for checking a result" data-desc="Put the stages of checking a calculation in the correct order."><script type="application/json">
-  ["Check the formula by hand for one respondent","Fill the formula down to all rows and look at the reference in the last row","Recalculate the indicator a second way","Compare the sum of the groups with the total (control total)","Gather the results in the summary table and write a sociological interpretation"]
+  ["Check the formula by hand for one respondent","Fill the formula into all rows and inspect the reference in the last row","Recalculate the indicator in a second way","Compare the sum of the groups with the total (control sum)","Gather the results into a summary table and write a sociological interpretation"]
   </script></div>
 </section>
 
@@ -851,11 +851,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What is the correct formula to calculate the share of women in percent (I2 — number of women, K2 — total)?","o":["<code>=I2/$K$2*100</code>","<code>=I2*$K$2/100</code>","<code>=$I$2/K2</code>","<code>=COUNT(I2)/K2</code>"],"a":0,"e":"Qism / jami × 100; jami mutlaq havola bilan."},
-   {"q":"7 of 12 respondents are women. What is the share of women in percent (to 1 decimal place)?","o":["58,3%","7%","41,7%","70%"],"a":0,"e":"7/12 = 0,5833… → 58,3%."},
-   {"q":"Bir talabaning soati kiritilmagan (bo‘sh). <code>=AVERAGE(E2:E11)</code> o‘rtachani nechta qiymat bo‘yicha hisoblaydi?","o":["9","10","11","0"],"a":0,"e":"Bo‘sh katak AVERAGE’da hisobga olinmaydi: 10 − 1 = 9."},
-   {"q":"Which formula finds the average satisfaction of urban students (Shahar)?","o":["<code>=AVERAGEIF(D2:D13;\"Shahar\";F2:F13)</code>","<code>=COUNTIF(D2:D13;\"Shahar\")</code>","<code>=AVERAGE(F2:F13;\"Shahar\")</code>","<code>=SUMIF(F2:F13;\"Shahar\")</code>"],"a":0,"e":"AVERAGEIF(shart diapazoni; shart; o‘rtacha diapazoni)."},
-   {"q":"Nazorat formulasi <code>=IF(I2+J2=COUNTA(A2:A13);\"OK\";\"XATO\")</code> «XATO» berdi. Eng ehtimolli sabab?","o":["There is an answer in the gender column written differently from «Ayol»/«Erkak»","The formula is wrong — you cannot use + inside IF","COUNTA does not count text","Excel xatosi"],"a":0,"e":"For example, a row written as «ayol » (with a trailing space) or «A» is not caught by COUNTIF, but COUNTA counts it."}]
+  [{"q":"Which formula correctly calculates the percentage of women (I2 = number of women, K2 = total)?","o":["<code>=I2/$K$2*100</code>","<code>=I2*$K$2/100</code>","<code>=$I$2/K2</code>","<code>=COUNT(I2)/K2</code>"],"a":0,"e":"Part / total × 100, with an absolute reference to the total."},
+   {"q":"7 of 12 respondents are women. What percentage are women (to 1 decimal place)?","o":["58,3%","7%","41,7%","70%"],"a":0,"e":"7/12 = 0,5833… → 58,3%."},
+   {"q":"One student's hours were not entered (blank). Over how many values does <code>=AVERAGE(E2:E11)</code> calculate the average?","o":["9","10","11","0"],"a":0,"e":"AVERAGE ignores an empty cell: 10 − 1 = 9."},
+   {"q":"Which formula finds the average satisfaction of city students?","o":["<code>=AVERAGEIF(D2:D13;\"Shahar\";F2:F13)</code>","<code>=COUNTIF(D2:D13;\"Shahar\")</code>","<code>=AVERAGE(F2:F13;\"Shahar\")</code>","<code>=SUMIF(F2:F13;\"Shahar\")</code>"],"a":0,"e":"AVERAGEIF(criteria range; criterion; average range)."},
+   {"q":"The control formula <code>=IF(I2+J2=COUNTA(A2:A13);\"OK\";\"XATO\")</code> returned “XATO”. What is the most likely cause?","o":["The gender column contains an answer written differently from «Ayol»/«Erkak»","The formula is wrong: + cannot be used inside IF","COUNTA does not count text","Excel error"],"a":0,"e":"For example, a row written as «ayol » or «A» is not caught by COUNTIF, but COUNTA counts it."}]
   </script></div>
 </section>
 
@@ -884,7 +884,7 @@ code{color:var(--accent)}
     <li>A summary table by group: count, average, percentage (with an absolute reference) and a control formula.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Students’ monthly expenses: gender, place of residence (dorm/rented/home), food, transport, communication expenses. Derived: total expenses, share of food (%).","Reading habits: gender, year of study, books read per month, reading minutes per day. Derived: books per year, weekly hours.","Sleep routine: gender, year of study, bedtime and wake-up hour, daily sleep. Category: less than 7 hours — «Not enough».","Sport faolligi: jins, yosh, haftalik mashg‘ulotlar, bir mashg‘ulot davomiyligi. Hosilaviy: haftalik daqiqa; toifa: 150 daqiqadan ko‘p — «Faol».","Mobil internet sarfi: jins, hudud, oylik GB, tarif narxi. Hosilaviy: 1 GB narxi; toifa: 20 GB dan ko‘p — «Faol foydalanuvchi».","Ish va o‘qish: jins, kurs, haftalik ish soati, oylik daromad. Hosilaviy: 1 soatlik daromad; toifa: 20 soatdan ko‘p — «To‘liq band».","Onlayn xaridlar: jins, yosh, oyiga buyurtmalar, o‘rtacha chek. Hosilaviy: oylik xarid summasi; toifa: «Faol xaridor».","Davlat xizmatlari: yosh, hudud, my.gov.uz orqali olingan xizmatlar, qoniqish (1–5). Toifa: qoniqish ≤ 2 — «Muammo».","Volunteering: gender, year of study, number of events during the year, hours spent. Derived: average hours per event.","Transport: region, distance (km), travel time (minutes), daily cost. Derived: average speed (km/h), monthly cost.","Language learning: gender, number of languages, weekly hours, certificate score. Category: levels by certificate score (nested IF).","Kino va seriallar: jins, yosh, haftalik ko‘rish soati, obuna xizmatlari soni. Hosilaviy: oylik soat; toifa: «Ko‘p tomosha qiluvchi»."]
+  ["Students' monthly expenses: gender, residence (dormitory/rented/home), food, transport, communication costs. Derived: total expenses, food share (%).","Reading habits: gender, year, books read per month, minutes of reading per day. Derived: books per year, hours per week.","Sleep pattern: gender, year, bedtime and wake-up time, daily sleep. Category: under 7 hours is “Insufficient”.","Sports activity: gender, age, workouts per week, length of one workout. Derived: minutes per week; category: over 150 minutes is “Active”.","Mobile data use: gender, district, GB per month, tariff price. Derived: price of 1 GB; category: over 20 GB is “Active user”.","Work and study: gender, year, working hours per week, monthly income. Derived: income per hour; category: over 20 hours is “Fully occupied”.","Online shopping: gender, age, orders per month, average receipt. Derived: monthly spending; category: “Active shopper”.","Public services: age, district, services received through my.gov.uz, satisfaction (1–5). Category: satisfaction ≤ 2 is “Problem”.","Volunteering: gender, year, number of events in a year, hours spent. Derived: average hours per event.","Transport: district, distance (km), travel time (minutes), daily cost. Derived: average speed (km/h), monthly cost.","Language learning: gender, number of languages, hours per week, certificate score. Category: levels by certificate score (nested IF).","Films and series: gender, age, viewing hours per week, number of subscription services. Derived: hours per month; category: “Heavy viewer”."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1102,7 +1102,7 @@ code{color:var(--accent)}
     function select(a){sel=a;nb.textContent=a;var raw=cells[a];inp.value=raw==null?'':raw;render();}
     function commit(){
       var raw=inp.value;
-      if(cfg.locked&&cfg.locked(sel)&&raw!==(cells[sel]==null?'':String(cells[sel]))){say('🔒 '+sel+' — raw data cell. Do not change it: type the formula in an empty cell.','bad');inp.value=cells[sel]==null?'':cells[sel];return false;}
+      if(cfg.locked&&cfg.locked(sel)&&raw!==(cells[sel]==null?'':String(cells[sel]))){say('🔒 '+sel+' is a raw data cell. Do not change it: write the formula in an empty cell.','bad');inp.value=cells[sel]==null?'':cells[sel];return false;}
       if(raw===''){delete edits[sel];if(init[sel]!==undefined)edits[sel]='';}else edits[sel]=raw;
       merge();save();cache={};vis={};
       var v=evalCell(sel);
@@ -1111,7 +1111,7 @@ code{color:var(--accent)}
       else say('');
       render();return true;
     }
-    var EXP={'#DIV/0!':'division by zero (the denominator is empty or 0).','#NAME?':'Excel did not recognize this name: the function name is misspelled or text was written without quotation marks.','#VALUE!':'an operation was applied to a value of the wrong type (for example, a number was added to text).','#XATO!':'formula sintaksisi buzilgan: qavslar, ; yoki qo‘shtirnoqni tekshiring (Excel buni ogohlantirish oynasi bilan bildiradi).','#SIKL!':'circular reference: the formula is trying to calculate itself (Excel gives a «Circular reference» warning).','#REF!':'the reference went outside the table boundary.','#N/A':'no matching value was found.','#NUM!':'the number is invalid (for example, the square root of a negative number).'};
+    var EXP={'#DIV/0!':'division by zero (the denominator is empty or 0).','#NAME?':'Excel did not recognise this name: a misspelt function name or text without quotation marks.','#VALUE!':'an operation was applied to the wrong type of value (for example, adding a number to text).','#XATO!':'the formula syntax is broken: check the brackets, ; and quotation marks (Excel reports this in a warning box).','#SIKL!':'circular reference: the formula is trying to calculate itself (Excel warns “Circular reference”).','#REF!':'the reference went beyond the edge of the sheet.','#N/A':'no matching value was found.','#NUM!':'the number is invalid (for example, the root of a negative number).'};
     for(var i=0;i<tds.length;i++){
       tds[i].addEventListener('mousedown',function(e){
         var a=this.getAttribute('data-a');
@@ -1131,12 +1131,12 @@ code{color:var(--accent)}
     box.querySelector('.rts-fill').addEventListener('click',function(){
       var raw=cells[sel];if(raw==null||raw===''){say('First select a cell with a formula.','bad');return;}
       var m=/^([A-Z]+)(\d+)$/.exec(sel),r0=parseInt(m[2],10),to=cfg.fillTo||NR,n=0;
-      if(r0>=to){say('Pastga to‘ldirish '+to+': select a cell higher up.','bad');return;}
+      if(r0>=to){say('Fill down works up to row '+to+': select a cell higher up.','bad');return;}
       for(var r=r0+1;r<=to;r++){var a=m[1]+r;if(cfg.locked&&cfg.locked(a))continue;edits[a]=shift(raw,r-r0,0);n++;}
-      merge();save();render();say('⬇ '+sel+' dagi formula '+n+' cells. Click a cell below to see how the references changed.','ok');
+      merge();save();render();say('⬇ '+sel+' formula '+n+' cell(s) filled by copying. Click a cell below to see how the references changed.','ok');
     });
-    box.querySelector('.rts-sf').addEventListener('click',function(){showF=!showF;this.textContent=showF?'123 Qiymatlarni ko‘rsatish':'ƒx Formulalarni ko‘rsatish';render();});
-    box.querySelector('.rts-rs').addEventListener('click',function(){if(!confirm('All your changes in the table will be erased. Continue?'))return;edits={};merge();save();say('The table was reset to its original state.');select('A1');});
+    box.querySelector('.rts-sf').addEventListener('click',function(){showF=!showF;this.textContent=showF?'123 Show values':'ƒx Show formulas';render();});
+    box.querySelector('.rts-rs').addEventListener('click',function(){if(!confirm('All your changes to the table will be deleted. Continue?'))return;edits={};merge();save();say('The table was reset to its original state.');select('A1');});
     var api={val:function(a){cache={};vis={};return evalCell(a);},raw:function(a){return cells[a]==null?'':String(cells[a]);},isE:isE,fmt:fmt,
       set:function(a,v){edits[a]=v;merge();save();select(a);},goto:function(a){select(a);inp.focus();}};
     select(cfg.start||'A1');
@@ -1145,8 +1145,8 @@ code{color:var(--accent)}
 
   function near(v,x,t){return typeof v==='number'&&Math.abs(v-x)<(t||0.01);}
   function uses(a,c,re){return /^=/.test(a.raw(c))&&re.test(a.raw(c));}
-  var H={A1:'№',B1:'Jinsi',C1:'Yoshi',D1:'Hudud',E1:'Soat (kuniga)',F1:'Qoniqish (1–5)'};
-  var R=[['Ayol',18,'Shahar',4,4],['Erkak',19,'Qishloq',3,3],['Ayol',20,'Shahar',6,2],['Erkak',18,'Shahar',5,4],['Ayol',21,'Qishloq',2,5],['Erkak',22,'Qishloq',7,2],['Ayol',19,'Shahar',3,4],['Ayol',18,'Qishloq',5,3],['Erkak',20,'Shahar',4,5],['Ayol',23,'Shahar',8,1],['Erkak',19,'Qishloq',2,4],['Ayol',18,'Shahar',3,4]];
+  var H={A1:'№',B1:'Jinsi',C1:'Yoshi',D1:'Area',E1:'Hours (per day)',F1:'Satisfaction (1–5)'};
+  var R=[['Female',18,'Urban',4,4],['Erkak',19,'Qishloq',3,3],['Female',20,'Urban',6,2],['Erkak',18,'Urban',5,4],['Female',21,'Qishloq',2,5],['Erkak',22,'Qishloq',7,2],['Female',19,'Urban',3,4],['Female',18,'Qishloq',5,3],['Erkak',20,'Urban',4,5],['Female',23,'Urban',8,1],['Erkak',19,'Qishloq',2,4],['Female',18,'Urban',3,4]];
   function base(extra,rows){var D={},k,i,j;for(k in H)D[k]=H[k];rows=rows||R;for(i=0;i<rows.length;i++){D['A'+(i+2)]=String(i+1);for(j=0;j<5;j++)if(rows[i][j]!==null)D['BCDEF'[j]+(i+2)]=String(rows[i][j]);}for(k in extra)D[k]=extra[k];return D;}
   var E=R.map(function(r){return r[3];}), F=R.map(function(r){return r[4];});
   function col(a,c,r1,r2,fn){for(var r=r1;r<=r2;r++){if(!fn(a.val(c+r),r-r1))return false;}return /^=/.test(a.raw(c+r2));}
@@ -1154,52 +1154,52 @@ code{color:var(--accent)}
     var w=document.getElementById(id); if(!w) return;
     var ms=w.querySelector('.a07-ms'), sm=w.querySelector('.a07-sum'), last=-1;
     cfg.onChange=function(a){var h='',n=0;for(var i=0;i<T.length;i++){var ok=false;try{ok=T[i].ok(a);}catch(e){}if(ok)n++;h+='<div class="'+(ok?'ok':'')+'">'+T[i].t+'</div>';}
-      ms.innerHTML=h; sm.textContent='Bajarildi: '+n+' / '+T.length+(n===T.length?' — barakalla! 🎉':'');
+      ms.innerHTML=h; sm.textContent='Completed: '+n+' / '+T.length+(n===T.length?' — well done! 🎉':'');
       if(n!==last){last=n;if(window.KG&&window.KG.setScore&&n>0)window.KG.setScore(id,n,T.length,label);}};
     cfg.key='A07:'+id; rtSheet(w.querySelector('.a07-host'),cfg);
   }
   function lockData(a){var m=/^([A-Z]+)(\d+)$/.exec(a);return (+m[2]<=13&&'ABCDEF'.indexOf(m[1])>=0)||(+m[2]===1);}
   /* 1-varaq */
-  mk('a07-s1',{cols:9,rows:17,fillTo:13,start:'G2',data:base({G1:'Haftalik soat',H1:'Sutkadan %',A15:'Jami:',A16:'O‘rtacha:'}),locked:lockData,
+  mk('a07-s1',{cols:9,rows:17,fillTo:13,start:'G2',data:base({G1:'Weekly hours',H1:'% of the day',A15:'Jami:',A16:'Average:'}),locked:lockData,
     hl:function(a){return /^G([2-9]|1[0-3])$/.test(a)||/^H([2-9]|1[0-3])$/.test(a)||a==='E15'||a==='E16';}},[
-    {t:'<b>1.</b> G ustunida haftalik soat: G2 ga <code>=E2*7</code>, so‘ng G13 gacha to‘ldiring.',ok:function(a){return col(a,'G',2,13,function(v,i){return near(v,E[i]*7);});}},
-    {t:'<b>2.</b> H ustunida kunlik vaqt sutkaning necha foizi: <code>=E2/24*100</code>, H13 gacha.',ok:function(a){return col(a,'H',2,13,function(v,i){return near(v,E[i]/24*100);});}},
+    {t:'<b>1.</b> Weekly hours in column G: enter <code>=E2*7</code> in G2, then fill down to G13.',ok:function(a){return col(a,'G',2,13,function(v,i){return near(v,E[i]*7);});}},
+    {t:'<b>2.</b> In column H, what percentage of the day the daily time takes: <code>=E2/24*100</code>, down to H13.',ok:function(a){return col(a,'H',2,13,function(v,i){return near(v,E[i]/24*100);});}},
     {t:'<b>3.</b> In E15, the total daily hours of all students (SUM).',ok:function(a){return near(a.val('E15'),52)&&/^=/.test(a.raw('E15'));}},
-    {t:'<b>4.</b> E16 da bir talabaga to‘g‘ri keladigan o‘rtacha soat — AVERAGE’siz: jami / talabalar soni (<code>=E15/12</code> yoki <code>=E15/COUNT(E2:E13)</code>).',ok:function(a){return near(a.val('E16'),52/12)&&/^=/.test(a.raw('E16'))&&!/AVERAGE|СРЗНАЧ/i.test(a.raw('E16'));}}
-  ],'7.2: matematik amallar (1-varaq)');
+    {t:'<b>4.</b> In E16, the average hours per student without AVERAGE: total / number of students (<code>=E15/12</code> or <code>=E15/COUNT(E2:E13)</code>).',ok:function(a){return near(a.val('E16'),52/12)&&/^=/.test(a.raw('E16'))&&!/AVERAGE|СРЗНАЧ/i.test(a.raw('E16'));}}
+  ],'7.2: mathematical operations (sheet 1)');
   /* 2-varaq */
-  mk('a07-s2',{cols:9,rows:18,fillTo:13,start:'C15',data:base({G1:'Faollik',H1:'Xavf guruhi',A15:'Natijalar →'}),locked:lockData,
+  mk('a07-s2',{cols:9,rows:18,fillTo:13,start:'C15',data:base({G1:'Faollik',H1:'Risk group',A15:'Results →'}),locked:lockData,
     hl:function(a){return ['C15','C16','F15','B15','B16','E17'].indexOf(a)>=0;}},[
-    {t:'<b>5.</b> C15 — average age (AVERAGE).',ok:function(a){return near(a.val('C15'),235/12)&&uses(a,'C15',/AVERAGE|СРЗНАЧ/i);}},
-    {t:'<b>6.</b> C16 — age range: the largest age minus the smallest age (MAX and MIN).',ok:function(a){return a.val('C16')===5&&uses(a,'C16',/MAX|МАКС/i)&&uses(a,'C16',/MIN|МИН/i);}},
-    {t:'<b>7.</b> F15 — the median of the satisfaction rating (MEDIAN).',ok:function(a){return a.val('F15')===4&&uses(a,'F15',/MEDIAN|МЕДИАНА/i);}},
-    {t:'<b>8.</b> B15 — the number of women (COUNTIF).',ok:function(a){return a.val('B15')===7&&uses(a,'B15',/COUNTIF|СЧ[ЁЕ]ТЕСЛИ/i);}},
-    {t:'<b>9.</b> B16 — the number of women whose satisfaction is 4 or higher (COUNTIFS, two conditions).',ok:function(a){return a.val('B16')===4&&uses(a,'B16',/COUNTIFS|СЧ[ЁЕ]ТЕСЛИМН/i);}},
-    {t:'<b>10.</b> E17 — the average daily hours of urban students (AVERAGEIF).',ok:function(a){return near(a.val('E17'),33/7)&&uses(a,'E17',/AVERAGEIF|СРЗНАЧЕСЛИ/i);}},
-    {t:'<b>11.</b> Column G: «Yuqori» (high) if 5 or more hours a day, otherwise «Oddiy» (normal) (IF), down to G13.',ok:function(a){return col(a,'G',2,13,function(v,i){return String(v).toLowerCase()===(E[i]>=5?'yuqori':'oddiy');})&&uses(a,'G2',/IF|ЕСЛИ/i);}},
-    {t:'<b>12.</b> Column H: «Xavf» (risk) if 5+ hours a day <i>and</i> satisfaction is 3 or lower, otherwise an empty text "" (IF + AND), down to H13.',ok:function(a){return col(a,'H',2,13,function(v,i){var w=(E[i]>=5&&F[i]<=3);return w?String(v).toLowerCase()==='xavf':(v===''||v===null);})&&uses(a,'H2',/AND|И\(/i);}}
-  ],'7.3: statistik va mantiqiy funksiyalar (2-varaq)');
+    {t:'<b>5.</b> C15: average age (AVERAGE).',ok:function(a){return near(a.val('C15'),235/12)&&uses(a,'C15',/AVERAGE|СРЗНАЧ/i);}},
+    {t:'<b>6.</b> C16: age range, the oldest age minus the youngest (MAX and MIN).',ok:function(a){return a.val('C16')===5&&uses(a,'C16',/MAX|МАКС/i)&&uses(a,'C16',/MIN|МИН/i);}},
+    {t:'<b>7.</b> F15: median satisfaction rating (MEDIAN).',ok:function(a){return a.val('F15')===4&&uses(a,'F15',/MEDIAN|МЕДИАНА/i);}},
+    {t:'<b>8.</b> B15: number of women (COUNTIF).',ok:function(a){return a.val('B15')===7&&uses(a,'B15',/COUNTIF|СЧ[ЁЕ]ТЕСЛИ/i);}},
+    {t:'<b>9.</b> B16: number of women with satisfaction of 4 or higher (COUNTIFS, two conditions).',ok:function(a){return a.val('B16')===4&&uses(a,'B16',/COUNTIFS|СЧ[ЁЕ]ТЕСЛИМН/i);}},
+    {t:'<b>10.</b> E17: average daily hours of city students (AVERAGEIF).',ok:function(a){return near(a.val('E17'),33/7)&&uses(a,'E17',/AVERAGEIF|СРЗНАЧЕСЛИ/i);}},
+    {t:'<b>11.</b> Column G: «Yuqori» if 5 hours a day or more, otherwise «Oddiy» (IF), down to G13.',ok:function(a){return col(a,'G',2,13,function(v,i){return String(v).toLowerCase()===(E[i]>=5?'yuqori':'oddiy');})&&uses(a,'G2',/IF|ЕСЛИ/i);}},
+    {t:'<b>12.</b> Column H: «Xavf» if 5+ hours a day <i>and</i> satisfaction is 3 or lower, otherwise empty text "" (IF + AND), down to H13.',ok:function(a){return col(a,'H',2,13,function(v,i){var w=(E[i]>=5&&F[i]<=3);return w?String(v).toLowerCase()==='xavf':(v===''||v===null);})&&uses(a,'H2',/AND|И\(/i);}}
+  ],'7.3: statistical and logical functions (sheet 2)');
   /* 3-varaq */
-  var lab={H1:'Characteristic',I1:'Ayol',J1:'Erkak',K1:'Total',L1:'Nazorat',H2:'Soni',H3:'O‘rtacha soat',H4:'O‘rtacha qoniqish',H5:'Share, %'};
+  var lab={H1:'Characteristic',I1:'Female',J1:'Erkak',K1:'Total',L1:'Nazorat',H2:'Count',H3:'Average hours',H4:'Average satisfaction',H5:'Share, %'};
   mk('a07-s3',{cols:12,rows:14,fillTo:13,start:'I2',data:base(lab),
     locked:function(a){return lockData(a)||/^H[1-5]$/.test(a);},hl:function(a){return /^[IJK][2-5]$/.test(a)||a==='L2';}},[
-    {t:'<b>13.</b> Row 2: I2 — women, J2 — number of men (COUNTIF), K2 — total (COUNTA or I2+J2).',ok:function(a){return a.val('I2')===7&&a.val('J2')===5&&a.val('K2')===12&&/^=/.test(a.raw('I2'))&&/^=/.test(a.raw('J2'))&&/^=/.test(a.raw('K2'));}},
-    {t:'<b>14.</b> Row 3: the average daily hours of women, men and all students (AVERAGEIF / AVERAGE).',ok:function(a){return near(a.val('I3'),31/7)&&near(a.val('J3'),21/5)&&near(a.val('K3'),52/12)&&/^=/.test(a.raw('I3'));}},
-    {t:'<b>15.</b> Row 4: the average satisfaction of women, men and all students.',ok:function(a){return near(a.val('I4'),23/7)&&near(a.val('J4'),18/5)&&near(a.val('K4'),41/12)&&/^=/.test(a.raw('I4'));}},
-    {t:'<b>16.</b> 5-qator: ulushi foizda — I5 ga <code>=I2/$K$2*100</code>, keyin J5 va K5 (K5 = 100 chiqishi kerak). Mutlaq havola shart!',ok:function(a){return near(a.val('I5'),700/12)&&near(a.val('J5'),500/12)&&near(a.val('K5'),100)&&/\$K\$2/i.test(a.raw('I5'))&&/\$K\$2/i.test(a.raw('J5'));}},
-    {t:'<b>17.</b> L2 — nazorat: ayollar + erkaklar = anketalar soni (COUNTA(A2:A13)) bo‘lsa «OK», aks holda «XATO».',ok:function(a){return String(a.val('L2')).toUpperCase()==='OK'&&uses(a,'L2',/IF|ЕСЛИ/i)&&/I2/i.test(a.raw('L2'));}}
-  ],'7.4: xulosa jadvali va nazorat (3-varaq)');
+    {t:'<b>13.</b> Row 2: I2 = number of women, J2 = number of men (COUNTIF), K2 = total (COUNTA or I2+J2).',ok:function(a){return a.val('I2')===7&&a.val('J2')===5&&a.val('K2')===12&&/^=/.test(a.raw('I2'))&&/^=/.test(a.raw('J2'))&&/^=/.test(a.raw('K2'));}},
+    {t:'<b>14.</b> Row 3: average daily hours of women, men and all students (AVERAGEIF / AVERAGE).',ok:function(a){return near(a.val('I3'),31/7)&&near(a.val('J3'),21/5)&&near(a.val('K3'),52/12)&&/^=/.test(a.raw('I3'));}},
+    {t:'<b>15.</b> Row 4: average satisfaction of women, men and all students.',ok:function(a){return near(a.val('I4'),23/7)&&near(a.val('J4'),18/5)&&near(a.val('K4'),41/12)&&/^=/.test(a.raw('I4'));}},
+    {t:'<b>16.</b> Row 5: share in percent: <code>=I2/$K$2*100</code> in I5, then J5 and K5 (K5 should be 100). An absolute reference is required!',ok:function(a){return near(a.val('I5'),700/12)&&near(a.val('J5'),500/12)&&near(a.val('K5'),100)&&/\$K\$2/i.test(a.raw('I5'))&&/\$K\$2/i.test(a.raw('J5'));}},
+    {t:'<b>17.</b> L2, check: «OK» if women + men = number of questionnaires (COUNTA(A2:A13)), otherwise «XATO».',ok:function(a){return String(a.val('L2')).toUpperCase()==='OK'&&uses(a,'L2',/IF|ЕСЛИ/i)&&/I2/i.test(a.raw('L2'));}}
+  ],'7.4: summary table and checks (sheet 3)');
   /* Boss */
-  var BR=[['Ayol',19,'Shahar',4,4],['Erkak',20,'Qishloq',3,7],['Ayol',190,'Shahar',5,3],['Erkak',18,'Shahar',null,4],['Ayol',21,'Qishloq',6,2],['Erkak',22,'Shahar',2,0],['Ayol',18,'Qishloq',5,5],['Erkak',19,'Shahar',3,4],['Ayol',20,'Qishloq',7,3],['Erkak',23,'Shahar',4,5]];
+  var BR=[['Female',19,'Urban',4,4],['Erkak',20,'Qishloq',3,7],['Female',190,'Urban',5,3],['Erkak',18,'Urban',null,4],['Female',21,'Qishloq',6,2],['Erkak',22,'Urban',2,0],['Female',18,'Qishloq',5,5],['Erkak',19,'Urban',3,4],['Female',20,'Qishloq',7,3],['Erkak',23,'Urban',4,5]];
   var bad=BR.map(function(r){return r[1]<14||r[1]>100||r[4]<1||r[4]>5;});
-  mk('a07-boss',{cols:8,rows:15,fillTo:11,start:'G2',data:base({G1:'Tekshiruv',A13:'Natijalar →'},BR),
+  mk('a07-boss',{cols:8,rows:15,fillTo:11,start:'G2',data:base({G1:'Check',A13:'Results →'},BR),
     locked:function(a){var m=/^([A-Z]+)(\d+)$/.exec(a);return (+m[2]<=11&&'ABCDEF'.indexOf(m[1])>=0)||(+m[2]===1);},
     hl:function(a){return /^G([2-9]|1[01])$/.test(a)||['G13','E13','E14'].indexOf(a)>=0;}},[
-    {t:'<b>B1.</b> Column G: «XATO» (error) if age is less than 14 or greater than 100, <i>or</i> satisfaction is less than 1 or greater than 5, otherwise «OK» (IF + OR), down to G11.',ok:function(a){var ok=col(a,'G',2,11,function(v,i){return String(v).toUpperCase()===(bad[i]?'XATO':'OK');});return ok&&uses(a,'G2',/OR|ИЛИ/i);}},
-    {t:'<b>B2.</b> G13 — how many questionnaires are in error (COUNTIF).',ok:function(a){return a.val('G13')===3&&uses(a,'G13',/COUNTIF|СЧ[ЁЕ]ТЕСЛИ/i);}},
-    {t:'<b>B3.</b> E13 — the average daily hours over only the «OK» questionnaires (AVERAGEIF on column G).',ok:function(a){return near(a.val('E13'),29/6)&&uses(a,'E13',/AVERAGEIF|СРЗНАЧЕСЛИ/i);}},
-    {t:'<b>B4.</b> E14 — the number of questionnaires with no hours entered (COUNTBLANK).',ok:function(a){return a.val('E14')===1&&uses(a,'E14',/COUNTBLANK|СЧИТАТЬПУСТОТЫ/i);}}
-  ],'Boss: the dirty data hunter');
+    {t:'<b>B1.</b> Column G: «XATO» if age is under 14 or over 100, <i>or</i> satisfaction is under 1 or over 5, otherwise «OK» (IF + OR), down to G11.',ok:function(a){var ok=col(a,'G',2,11,function(v,i){return String(v).toUpperCase()===(bad[i]?'XATO':'OK');});return ok&&uses(a,'G2',/OR|ИЛИ/i);}},
+    {t:'<b>B2.</b> G13: how many questionnaires have errors (COUNTIF).',ok:function(a){return a.val('G13')===3&&uses(a,'G13',/COUNTIF|СЧ[ЁЕ]ТЕСЛИ/i);}},
+    {t:'<b>B3.</b> E13: average daily hours for «OK» questionnaires only (AVERAGEIF on column G).',ok:function(a){return near(a.val('E13'),29/6)&&uses(a,'E13',/AVERAGEIF|СРЗНАЧЕСЛИ/i);}},
+    {t:'<b>B4.</b> E14: number of questionnaires with hours missing (COUNTBLANK).',ok:function(a){return a.val('E14')===1&&uses(a,'E14',/COUNTBLANK|СЧИТАТЬПУСТОТЫ/i);}}
+  ],'Boss: dirty data hunter');
 })();
 </script>
 <section class="final" id="natija">
@@ -1399,7 +1399,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1411,7 +1411,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1522,7 +1522,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

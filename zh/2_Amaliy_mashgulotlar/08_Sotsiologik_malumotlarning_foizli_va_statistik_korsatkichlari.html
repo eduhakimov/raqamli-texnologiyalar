@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/08_Sotsiologik_malumotlarning_foizli_va_statistik_korsatkichlari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/2_Amaliy_mashgulotlar/08_Sotsiologik_malumotlarning_foizli_va_statistik_korsatkichlari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/2_Amaliy_mashgulotlar/08_Sotsiologik_malumotlarning_foizli_va_statistik_korsatkichlari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/08_Sotsiologik_malumotlarning_foizli_va_statistik_korsatkichlari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/08_Sotsiologik_malumotlarning_foizli_va_statistik_korsatkichlari.html">
 </head>
 <body data-prog="rat">
-<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "rat", "title": "计算社会学数据的百分比和统计指标。依据调查结果确定绝对频数和相对频数。计算百分比、平均值及其他简单的描述性统计指标。从社会学内涵的角度对所得结果作简要解释", "lead": "你手上有40份“学生课余时间”调查问卷。今天你将用它们绘制一幅<b>数字画像</b>：哪项活动最受欢迎（频数和百分比），未作答者如何改变结果（有效百分比），学生每天在社交网络上花多少小时（均值、中位数、众数、极差、SD）——最后用3–4句话以<b>社会学家的语言</b>讲述出来。计算分别用手算、Excel公式和Python完成，每一项都会自动检查。", "duration": "2 个学时（80 分钟）", "goals": ["根据原始回答统计绝对频数并编制频数表", "计算百分比、有效百分比和累积百分比，并遵守舍入规则", "手工、用 Excel 和用 Python 计算平均数、中位数、众数、极差和标准差", "根据变量的测量尺度选择指标", "将结果写成简短的社会学文字，注明基数（n）、百分点、抽样误差，并对原因作谨慎解读"], "plan": ["计算社会学数据的百分比指标和统计指标", "根据问卷调查结果确定绝对频数和相对频数", "计算百分比、平均值及其他简单的描述性统计指标", "从社会学角度简要解读所得结果"], "file": "08_Sotsiologik_malumotlarning_foizli_va_statistik_korsatkichlari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "rat", "title": "计算社会学数据的百分比和统计指标。依据调查结果确定绝对频数和相对频数。计算百分比、平均值及其他简单的描述性统计指标。从社会学内涵的角度对所得结果作简要解释", "lead": "你手上有40份“学生课余时间”调查问卷。今天你将用它们绘制一幅<b>数字画像</b>：哪项活动最受欢迎（频数和百分比），未作答者如何改变结果（有效百分比），学生每天在社交网络上花多少小时（均值、中位数、众数、极差、SD）——最后用3–4句话以<b>社会学家的语言</b>讲述出来。计算分别用手算、Excel公式和Python完成，每一项都会自动检查。", "duration": "2课时（80分钟）", "goals": ["根据原始回答统计绝对频数并编制频数表", "计算百分比、有效百分比和累积百分比，并遵守舍入规则", "手工、用 Excel 和用 Python 计算平均数、中位数、众数、极差和标准差", "根据变量的测量尺度选择指标", "将结果写成简短的社会学文字，注明基数（n）、百分点、抽样误差，并对原因作谨慎解读"], "plan": ["计算社会学数据的百分比指标和统计指标", "根据问卷调查结果确定绝对频数和相对频数", "计算百分比、平均值及其他简单的描述性统计指标", "从社会学角度简要解读所得结果"], "file": "08_Sotsiologik_malumotlarning_foizli_va_statistik_korsatkichlari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◎</span><span>数字信息技术</span></a>
@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"Mutlaq chastota (f)","d":"答案出现的次数： 社交媒体 15 次."},
-   {"t":"Nisbiy chastota","d":"Chastotaning jami songa nisbati: 15 / 40 = 0,375. Foizda — 37,5%."},
-   {"t":"有效百分比","d":"Faqat javob berganlarga nisbatan foiz: 15 / 37 × 100 = 40,5%."},
-   {"t":"累积百分比","d":"这和前面的选项的百分比总和. 在一个有序的尺度上： 42.5% 的价值为 3 或以下."},
-   {"t":"O‘rtacha arifmetik","d":"Yig‘indi / soni. Excel: <code>AVERAGE</code>, Python: <code>statistics.mean</code>."},
-   {"t":"媒体与时尚","d":"Mediana — tartiblangan qatorning o‘rtasi (<code>MEDIAN</code>); moda — eng ko‘p uchraydigan qiymat (<code>MODE.SNGL</code>)."},
-   {"t":"Standart chetlanish","d":"Qiymatlarning o‘rtachadan o‘rtacha uzoqligi; tanlanmada (n − 1) ga bo‘linadi: <code>STDEV.S</code>, <code>statistics.stdev</code>."},
-   {"t":"Foiz punkti","d":"Ikki foiz orasidagi ayirma: 62% − 55% = 7 foiz punkti (7 foiz emas!)."}
+   {"t":"绝对频数（f）","d":"某个回答选项出现的次数：“社交网络”——15次。"},
+   {"t":"相对频率","d":"频数与总数之比：15 / 40 = 0.375。换算成百分比为 37.5%。"},
+   {"t":"有效百分比","d":"仅相对于作答者的百分比：15 / 37 × 100 = 40.5%。"},
+   {"t":"累积百分比","d":"本选项及之前各选项百分比之和。在顺序量表中：“42.5% 的评分为3及以下”。"},
+   {"t":"算术平均数","d":"总和 / 个数。Excel：<code>AVERAGE</code>，Python：<code>statistics.mean</code>。"},
+   {"t":"中位数与众数","d":"中位数是排序后数列的中间值（<code>MEDIAN</code>）；众数是出现最多的值（<code>MODE.SNGL</code>）。"},
+   {"t":"标准差","d":"各值偏离平均值的平均程度；样本中除以 (n − 1)：<code>STDEV.S</code>、<code>statistics.stdev</code>。"},
+   {"t":"百分点","d":"两个百分比之差：62% − 55% = 7个百分点（不是7%！）。"}
   ]
   </script></div>
 </section>
@@ -684,10 +684,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout warn"><span class="ct">舍入规则</span><p>百分比保留 <b>1 位小数</b>，平均数和 SD 保留 <b>2 位</b>。用未舍入的数字计算，只对结果舍入。舍入后的百分比之和可能是 99.9 或 100.1，这不是错误，在表下加注即可。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"如果没有答案，有效率大于或等于普通百分比.","a":true,"e":"分数变小 （N − m），所以百分比增大或不变."},
-   {"s":"在一个名义问题上 （比如爱好），累积率是重要的指标.","a":false,"e":"顺序是随意的，累积百分比无关紧要.它适用于有序和定量级别."},
-   {"s":"值为1，2，2，9的中位数是2.","a":true,"e":"Juft son: (2 + 2) / 2 = 2."},
-   {"s":"62%和55%的差异是7%.","a":false,"e":"它们的正确率是7个百分点，相对差异为7/55=12.7%."}]
+  [{"s":"如果有未作答者，有效百分比大于或等于普通百分比。","a":true,"e":"分母变小（N − m），因此百分比变大或保持不变。"},
+   {"s":"在定类问题（如最喜欢的活动）中，累计百分比是重要指标。","a":false,"e":"选项顺序是任意的，累计百分比没有意义。它适用于顺序量表和数量量表。"},
+   {"s":"若数值为 1、2、2、9，则中位数为2。","a":true,"e":"偶数个：(2 + 2) / 2 = 2。"},
+   {"s":"把 62% 与 55% 的差距说成“多7%”是正确的。","a":false,"e":"正确说法是“多7个百分点”。相对差异则是 7/55 ≈ 12.7%。"}]
   </script></div>
 </section>
 
@@ -740,11 +740,11 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a08-ft'); if(!w) return;
     var SEQ='TKTDDTSDTT-TST-DDKSSDKTS-TTTKDSKDTKTTSTD'.replace(/-/g,'M').split('');
-    var NM={T:'Ijtimoiy tarmoq',D:'Do‘stlar bilan',S:'Sport',K:'Kitob',M:'Javob yo‘q'}, ORD=['T','D','S','K','M'];
+    var NM={T:'社交网络',D:'与朋友相处',S:'体育',K:'Kitob',M:'没有应答'}, ORD=['T','D','S','K','M'];
     var ch=w.querySelector('.a08-chips');
     SEQ.forEach(function(k,i){var s=document.createElement('span');s.setAttribute('data-k',k);s.textContent=(i+1)+'. '+NM[k];s.onclick=function(){s.classList.toggle('x');};ch.appendChild(s);});
     var N=SEQ.length, F={}; ORD.forEach(function(k){F[k]=0;}); SEQ.forEach(function(k){F[k]++;}); var V=N-F.M;
-    var h=''; ORD.forEach(function(k){ h+='<tr><td>'+NM[k]+'</td><td><input data-t="f" data-k="'+k+'" inputmode="decimal" aria-label="'+NM[k]+' chastotasi"></td><td><input data-t="p" data-k="'+k+'" inputmode="decimal" aria-label="'+NM[k]+' foizi"></td><td>'+(k==='M'?'—':'<input data-t="v" data-k="'+k+'" inputmode="decimal" aria-label="'+NM[k]+' valid foizi">')+'</td></tr>'; });
+    var h=''; ORD.forEach(function(k){ h+='<tr><td>'+NM[k]+'</td><td><input data-t="f" data-k="'+k+'" inputmode="decimal" aria-label="'+NM[k]+' chastotasi"></td><td><input data-t="p" data-k="'+k+'" inputmode="decimal" aria-label="'+NM[k]+' 百分比"></td><td>'+(k==='M'?'—':'<input data-t="v" data-k="'+k+'" inputmode="decimal" aria-label="'+NM[k]+' 有效百分比">')+'</td></tr>'; });
     h+='<tr><td><b>Jami</b></td><td><input data-t="f" data-k="N" aria-label="Jami"></td><td>100</td><td>100</td></tr>';
     w.querySelector('tbody').innerHTML=h;
     function want(t,k){ if(k==='N') return N; if(t==='f') return F[k]; if(t==='p') return Math.round(F[k]/N*1000)/10; return Math.round(F[k]/V*1000)/10; }
@@ -752,8 +752,8 @@ code{color:var(--accent)}
       var ins=w.querySelectorAll('input'), ok=0;
       ins.forEach(function(i){ var v=parseFloat(String(i.value).replace(',','.').replace('%','')), g=want(i.getAttribute('data-t'),i.getAttribute('data-k')); var good=!isNaN(v)&&Math.abs(v-g)<=0.1001; i.className=good?'ok':'no'; if(good) ok++; });
       var r=w.querySelector('.a08-r');
-      r.innerHTML=(ok===ins.length?'🎉 Barcha '+ins.length+' katak to‘g‘ri! Valid foizlar yig‘indisi: 40,5 + 24,3 + 18,9 + 16,2 = 99,9 — yaxlitlash natijasi, xato emas.':'To‘g‘ri: <b>'+ok+' / '+ins.length+'</b>. Maslahat: f larni qayta sanang (jami 40 bo‘lishi kerak); foiz uchun maxraj 40, valid foiz uchun 40 − (javob yo‘q).');
-      if(window.KG&&window.KG.setScore) window.KG.setScore('a08-ft',ok,ins.length,'频率表 （手动）');
+      r.innerHTML=(ok===ins.length?'🎉 全部 '+ins.length+' 个单元格正确！有效百分比之和：40.5 + 24.3 + 18.9 + 16.2 = 99.9——这是四舍五入造成的，不是错误。':'正确：<b>'+ok+' / '+ins.length+'</b>。提示：重新核对各 f 值（合计应为40）；计算百分比时分母为40，有效百分比时为 40 −（未作答数）。');
+      if(window.KG&&window.KG.setScore) window.KG.setScore('a08-ft',ok,ins.length,'频数表（手工）');
     };
     w.querySelector('.a08-z').onclick=function(){ ch.querySelectorAll('span').forEach(function(s){s.classList.remove('x');}); };
   })();
@@ -781,7 +781,7 @@ k = int(input())
 n = int(input())
 m = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"15\n40\n3","out":"Foiz: 37.5%\nValid foiz: 40.5%"},{"in":"6\n40\n3","out":"Foiz: 15.0%\nValid foiz: 16.2%"},{"in":"50\n200\n20","out":"Foiz: 25.0%\nValid foiz: 27.8%"},{"in":"10\n10\n0","out":"Foiz: 100.0%\nValid foiz: 100.0%","nom":"javobsizlar yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"15\n40\n3","out":"Foiz: 37.5%\nValid foiz: 40.5%"},{"in":"6\n40\n3","out":"Foiz: 15.0%\nValid foiz: 16.2%"},{"in":"50\n200\n20","out":"Foiz: 25.0%\nValid foiz: 27.8%"},{"in":"10\n10\n0","out":"Foiz: 100.0%\nValid foiz: 100.0%","nom":"没有未作答者"}]</script>
   <script type="text/plain" class="yechim">
 k = int(input())
 n = int(input())
@@ -795,7 +795,7 @@ print(f"Valid foiz: {k / (n - m) * 100:.1f}%")
 from collections import Counter
 javoblar = input().split(",")
   </script>
-  <script type="application/json" class="testlar">[{"in":"Telegram,Instagram,Telegram,YouTube,Telegram,Instagram","out":"Instagram: 2\nTelegram: 3\nYouTube: 1"},{"in":"ha,yo‘q,ha,ha,bilmayman","out":"bilmayman: 1\nha: 3\nyo‘q: 1"},{"in":"sport","out":"sport: 1","nom":"bitta javob"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Telegram,Instagram,Telegram,YouTube,Telegram,Instagram","out":"Instagram: 2\nTelegram: 3\nYouTube: 1"},{"in":"ha,yo‘q,ha,ha,bilmayman","out":"bilmayman: 1\nha: 3\nyo‘q: 1"},{"in":"sport","out":"sport: 1","nom":"一个回答"}]</script>
   <script type="text/plain" class="yechim">
 from collections import Counter
 javoblar = input().split(",")
@@ -838,19 +838,19 @@ for javob in sorted(f):
   (function(){
     var w=document.getElementById('a08-st'); if(!w) return;
     var X=[2,3,3,4,4,4,5,5,6,3,2,7,4,1,5], box=w.querySelector('.a08-vals'), sorted=false;
-    function show(){ var a=sorted?X.slice().sort(function(p,q){return p-q;}):X; box.innerHTML=a.map(function(v,i){return '<span title="'+(i+1)+'-o‘rin">'+v+'</span>';}).join(''); }
-    w.querySelector('.a08-sort').onclick=function(){ sorted=!sorted; show(); this.textContent=sorted?'↕ Asl tartib':'↕ 排序'; };
+    function show(){ var a=sorted?X.slice().sort(function(p,q){return p-q;}):X; box.innerHTML=a.map(function(v,i){return '<span title="'+(i+1)+'号位">'+v+'</span>';}).join(''); }
+    w.querySelector('.a08-sort').onclick=function(){ sorted=!sorted; show(); this.textContent=sorted?'↕ 原始顺序':'↕ 排序'; };
     var n=X.length, s=0; X.forEach(function(v){s+=v;}); var mu=s/n, q=0; X.forEach(function(v){q+=(v-mu)*(v-mu);});
     var W={n:n,s:s,m:Math.round(mu*100)/100,me:4,mo:4,r:6,sd:Math.round(Math.sqrt(q/(n-1))*100)/100};
     w.querySelector('.a08-chk').onclick=function(){
       var ok=0, ins=w.querySelectorAll('input');
       ins.forEach(function(i){ var v=parseFloat(String(i.value).replace(',','.')), k=i.getAttribute('data-k'), g=W[k], t=(k==='m'||k==='sd')?0.011:0.0001; var good=!isNaN(v)&&Math.abs(v-g)<=t; i.className=good?'ok':'no'; if(good) ok++; });
-      w.querySelector('.a08-h').innerHTML=ok===ins.length?'都是正确的！平均值 （3.87） 比中位数和时尚 （4） 有点小. 花费较少时间的12个学生将平均线拉下来. SD ≈ 1.6 小时：大多数学生在2.35.5小时之间.':'To‘g‘ri: <b>'+ok+' / '+ins.length+'</b>. Mediana uchun qiymatlarni tartiblang: 15 ta qiymatda 8-o‘rindagi son.';
-      if(window.KG&&window.KG.setScore) window.KG.setScore('a08-st',ok,ins.length,'描述性统计 （手动）');
+      w.querySelector('.a08-h').innerHTML=ok===ins.length?'🎉 全部正确！平均值（3.87）略小于中位数和众数（4）：1–2名用时很少的学生把平均值拉低了。SD ≈ 1.6小时：大多数学生在2.3–5.5小时之间。':'正确：<b>'+ok+' / '+ins.length+'</b>。求中位数要先排序：15个值中排在第8位的数。';
+      if(window.KG&&window.KG.setScore) window.KG.setScore('a08-st',ok,ins.length,'描述统计（手工）');
     };
     w.querySelector('.a08-hint').onclick=function(){
       var rows=X.map(function(v){var d=v-mu;return v+' − '+mu.toFixed(2)+' = '+d.toFixed(2)+' → '+(d*d).toFixed(2);});
-      w.querySelector('.a08-h').innerHTML='<b>Qadamlar:</b> 1) o‘rtachani toping; 2) har bir qiymatdan ayiring va kvadratga oshiring; 3) kvadratlar yig‘indisini (n − 1) = 14 ga bo‘ling; 4) ildiz chiqaring.<br><span style="font-family:var(--f-mono);font-size:.82rem">'+rows.slice(0,4).join('<br>')+'<br>… (qolgan 11 tasini o‘zingiz)</span><br>Excel’da tekshirish: <code>=STDEV.S(A1:A15)</code>.';
+      w.querySelector('.a08-h').innerHTML='<b>步骤：</b>1）求平均值；2）每个值减去平均值后平方；3）平方和除以 (n − 1) = 14；4）开平方。<br><span style="font-family:var(--f-mono);font-size:.82rem">'+rows.slice(0,4).join('<br>')+'<br>……（其余11个自己完成）</span><br>在 Excel 中验证：<code>=STDEV.S(A1:A15)</code>。';
     };
     show();
   })();
@@ -864,7 +864,7 @@ f = [int(x) for x in input().split()]
 n = sum(f)
 kum = 0
   </script>
-  <script type="application/json" class="testlar">[{"in":"2 5 10 15 8","out":"1-baho: 5.0% (kumulyativ 5.0%)\n2-baho: 12.5% (kumulyativ 17.5%)\n3-baho: 25.0% (kumulyativ 42.5%)\n4-baho: 37.5% (kumulyativ 80.0%)\n5-baho: 20.0% (kumulyativ 100.0%)"},{"in":"1 1 1 1 1","out":"1-baho: 20.0% (kumulyativ 20.0%)\n2-baho: 20.0% (kumulyativ 40.0%)\n3-baho: 20.0% (kumulyativ 60.0%)\n4-baho: 20.0% (kumulyativ 80.0%)\n5-baho: 20.0% (kumulyativ 100.0%)"},{"in":"0 3 0 0 7","out":"1-baho: 0.0% (kumulyativ 0.0%)\n2-baho: 30.0% (kumulyativ 30.0%)\n3-baho: 0.0% (kumulyativ 30.0%)\n4-baho: 0.0% (kumulyativ 30.0%)\n5-baho: 70.0% (kumulyativ 100.0%)","nom":"nol chastotalar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2 5 10 15 8","out":"1-baho: 5.0% (kumulyativ 5.0%)\n2-baho: 12.5% (kumulyativ 17.5%)\n3-baho: 25.0% (kumulyativ 42.5%)\n4-baho: 37.5% (kumulyativ 80.0%)\n5-baho: 20.0% (kumulyativ 100.0%)"},{"in":"1 1 1 1 1","out":"1-baho: 20.0% (kumulyativ 20.0%)\n2-baho: 20.0% (kumulyativ 40.0%)\n3-baho: 20.0% (kumulyativ 60.0%)\n4-baho: 20.0% (kumulyativ 80.0%)\n5-baho: 20.0% (kumulyativ 100.0%)"},{"in":"0 3 0 0 7","out":"1-baho: 0.0% (kumulyativ 0.0%)\n2-baho: 30.0% (kumulyativ 30.0%)\n3-baho: 0.0% (kumulyativ 30.0%)\n4-baho: 0.0% (kumulyativ 30.0%)\n5-baho: 70.0% (kumulyativ 100.0%)","nom":"零频数"}]</script>
   <script type="text/plain" class="yechim">
 f = [int(x) for x in input().split()]
 n = sum(f)
@@ -880,7 +880,7 @@ for i, son in enumerate(f, 1):
 import statistics
 x = [float(t) for t in input().split()]
   </script>
-  <script type="application/json" class="testlar">[{"in":"2 3 3 4 4 4 5 5 6 3 2 7 4 1 5","out":"O‘rtacha: 3.87\nMediana: 4.00","nom":"15 talaba"},{"in":"4 5 5 6 10 100","out":"O‘rtacha: 21.67\nMediana: 5.50","nom":"chetki qiymat bilan"},{"in":"1 2 3 4","out":"O‘rtacha: 2.50\nMediana: 2.50"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2 3 3 4 4 4 5 5 6 3 2 7 4 1 5","out":"O‘rtacha: 3.87\nMediana: 4.00","nom":"15 名学生"},{"in":"4 5 5 6 10 100","out":"O‘rtacha: 21.67\nMediana: 5.50","nom":"含极端值"},{"in":"1 2 3 4","out":"O‘rtacha: 2.50\nMediana: 2.50"}]</script>
   <script type="text/plain" class="yechim">
 import statistics
 x = [float(t) for t in input().split()]
@@ -889,9 +889,9 @@ print(f"Mediana: {statistics.median(x):.2f}")
   </script></div>
 
   <div class="w-trials" data-title="预测一下：各指标会怎样变化？" data-desc="把新数据输入上面任务 5 的程序进行验证。"><script type="application/json">
-  [{"t":"一个手机粉丝","task":"<p>在列表末尾 <code>16</code> （每天工作16个小时！）</p>","predict":{"q":"哪一个变化更大？","o":["O‘rtacha","Mediana","两者相同","Hech biri"],"a":0},"result":"O‘rtacha 3,87 → 4,63; mediana 4 → 4","why":"平均值的幅很大，所以我们只看了中间数.","more":"报告显示： 半个学生每天花费超过4小时 （中位数） 这句话被保护了."},
-   {"t":"所有都是一样的","task":"<p>Kiriting: <code>3 3 3 3 3</code></p>","predict":{"q":"标准偏差是多少？","o":["3","0","1","Hisoblab bo‘lmaydi"],"a":1},"result":"SD = 0","why":"所有值均等于平均值，没有偏差.","more":"在社会学中，SD ≈ 0 是群体共识."},
-   {"t":"偶数行","task":"<p>Kiriting: <code>1 9</code></p>","predict":{"q":"Mediana?","o":["1","9","5","Mavjud emas"],"a":2},"result":"Mediana = 5,00","why":"得到两个中间值的平均值： （1 + 9） / 2.","more":"在这种情况下，中位数可能是没有人说过的值."}]
+  [{"t":"一个“手机迷”","task":"<p>在列表末尾添加<code>16</code>（每天16小时！）。</p>","predict":{"q":"哪个指标变化更大？","o":["中等","中位数","两者相同","以上都不是"],"a":0},"result":"平均值 3.87 → 4.63；中位数 4 → 4","why":"总和增加了16，所以平均值大幅上升。中位数只看中间位置的值。","more":"报告中写“一半学生每天超过4小时”（中位数），这种表述不受极端值影响。"},
+   {"t":"所有值都相同","task":"<p>输入：<code>3 3 3 3 3</code></p>","predict":{"q":"标准差等于多少？","o":["3","0","1","无法计算"],"a":1},"result":"SD = 0","why":"所有值都等于平均值——没有偏差。","more":"在社会学中，SD ≈ 0 表示群体意见一致（共识）。"},
+   {"t":"偶数个值的数列","task":"<p>输入：<code>1 9</code></p>","predict":{"q":"中位数？","o":["1","9","5","不存在"],"a":2},"result":"Mediana = 5,00","why":"个数为偶数时，取中间两个值的平均数：(1 + 9)/2。","more":"这种情况下，中位数可能是没有任何人给出过的值——这很正常。"}]
   </script></div>
 </section>
 
@@ -927,25 +927,25 @@ print(f"Mediana: {statistics.median(x):.2f}")
   (function(){
     var w=document.getElementById('a08-tb'); if(!w) return;
     var S=[
-      {l:'1. 根据 （关于谁？）',o:['让所有学生的','在参与调查的200名学生中','Ko‘pchilik yoshlarning'],a:1,e:'Natija faqat so‘ralgan 200 talabaga tegishli; tanlanma butun mamlakatni ifodalamaydi.'},
-      {l:'2. Asosiy raqamlar',o:['62%的受访者在网上学习，而55%的农村受访者','62% 的学生参加在线课程','大多数学生在网上学习'],a:0,e:'我们需要两个数字来比较两组.'},
-      {l:'3. Farqni nomlash',o:['差异为7%','差异为7个百分点','城市人口增加2倍'],a:1,e:'62 − 55 = 7 <b>foiz punkti</b>; «7 foiz» noto‘g‘ri, «2 baravar» umuman xato.'},
-      {l:'4. Ishonchlilik',o:['这种差异已经被证实.','Guruhlar kichik bo‘lgani uchun (qishloqda n = 80, tanlanma xatosi ≈ ±11%) farq tasodifiy bo‘lishi mumkin.','这些数字可能错了.'],a:1,e:'n = 80 da 55% uchun tanlanma xatosi ≈ 1,96·√(0,55·0,45/80) ≈ 0,11; 7 punktlik farq shu oraliq ichida.'},
-      {l:'5. 评论 （关于原因）',o:['所以，生活在农村的环境会阻碍网上学习.','更多的研究表明，这种差异可能与互联网质量，设备和空时间等因素有关.','农村的年轻人不想上学.'],a:1,e:'Bog‘liqlik sababni isbotlamaydi; ehtiyotkor, gipoteza shaklidagi izoh yoziladi.'}
+      {l:'1. 基数（针对谁？）',o:['在乌兹别克斯坦的全体大学生中，','在受访的200名学生中，城市学生有','在大多数青年人中，'],a:1,e:'结果只适用于受访的200名学生；该样本不能代表全国。'},
+      {l:'2. 主要数字',o:['62%参加在线课程学习，而农村学生为55%','62%参加在线课程学习','多数人参加在线课程学习'],a:0,e:'要比较两组，必须给出两个数字。'},
+      {l:'3. 如何表述差值',o:['——相差7%','——相差7个百分点','——城市学生多一倍'],a:1,e:'62 − 55 = 7个<b>百分点</b>；说“7%”不正确，说“2倍”更是完全错误。'},
+      {l:'4. 可靠性',o:['这一差异已得到确凿证明。','由于组别样本小（农村 n = 80，抽样误差约 ±11%），该差异可能是偶然的。','这些数字可能有误。'],a:1,e:'n = 80 时，55% 的抽样误差约为 1.96·√(0.55·0.45/80) ≈ 0.11；7个百分点的差异在此范围内。'},
+      {l:'5. 解释（关于原因）',o:['因此，住在农村妨碍了在线学习。','差异可能与网络质量、设备和空闲时间等因素有关——需要进一步研究来说明。','农村青年不想学习。'],a:1,e:'相关不能证明因果；解释应谨慎，以假设的形式书写。'}
     ];
     var box=w.querySelector('.a08-sl');
-    S.forEach(function(s,i){ var l=document.createElement('label'); l.innerHTML=s.l+'<select data-i="'+i+'"><option value="">— tanlang —</option>'+s.o.map(function(o,j){return '<option value="'+j+'">'+o+'</option>';}).join('')+'</select>'; box.appendChild(l); });
+    S.forEach(function(s,i){ var l=document.createElement('label'); l.innerHTML=s.l+'<select data-i="'+i+'"><option value="">— 请选择 —</option>'+s.o.map(function(o,j){return '<option value="'+j+'">'+o+'</option>';}).join('')+'</select>'; box.appendChild(l); });
     function txt(){ var p=[]; box.querySelectorAll('select').forEach(function(sel,i){ p.push(sel.value===''?'…':S[i].o[+sel.value]); }); w.querySelector('.a08-txt').textContent='«'+p[0]+' '+p[1]+' '+p[2]+'. '+p[3]+' '+p[4]+'»'; }
     box.addEventListener('change',txt); txt();
     w.querySelector('.a08-k').onclick=function(){ var ok=0, fb=[]; box.querySelectorAll('select').forEach(function(sel,i){ var g=sel.value!==''&&+sel.value===S[i].a; sel.className=g?'ok':'no'; if(g) ok++; else fb.push('<b>'+(i+1)+'.</b> '+S[i].e); });
-      w.querySelector('.a08-fb').innerHTML=ok===S.length?'，很棒的社会学分析！现在请你为自己的资料写下来.':'To‘g‘ri: '+ok+' / '+S.length+'<br>'+fb.join('<br>');
+      w.querySelector('.a08-fb').innerHTML=ok===S.length?'🎉 出色的社会学解读！现在请为你自己的数据也写一份。':'正确： '+ok+' / '+S.length+'<br>'+fb.join('<br>');
       if(window.KG&&window.KG.setScore) window.KG.setScore('a08-tb',ok,S.length,'解读构造器'); };
   })();
   </script>
   <div class="w-quiz" data-title="哪种解读是正确的？"><script type="application/json">
-  [{"q":"Qoniqish bahosi: o‘rtacha 3,6, mediana 4, n = 40. Eng to‘g‘ri jumla?","o":["至少有一半的学生满意度为4或5分","所有的学生都拿到了3.6分","Talabalar 72% baxtli","学生完全不满意"],"a":0,"e":"中位数是4 半个 4 或更高."},
-   {"q":"2025年，48%的学生参加了志愿活动;2026年，55%的学生参与了志愿活动.","o":["分数增长7个百分点","股份增长了7%","份额增长了55%","志愿者增加了两倍"],"a":0,"e":"两个百分比的差异是个百分点."},
-   {"q":"37人回答了\"休时间\"，有3人没有回答.","o":["准确的百分比和3个未回答者","只有简单的百分比，隐藏了那些没有回应的人.","将未回答的选项添加到最多的选项中","什么都不写"],"a":0,"e":"透明度：显示理由和没有答复的数量."}]
+  [{"q":"满意度评分：平均值3.6，中位数4，n = 40。哪句话最准确？","o":["至少一半学生把生活满意度评为4分或5分","所有学生都打了3.6分","72% 的学生是幸福的","学生们一点也不满意"],"a":0,"e":"中位数为4——一半的值在4及以上。"},
+   {"q":"2025年有48%的学生参与志愿活动，2026年为55%。哪种表述正确？","o":["比例上升了7个百分点","比例上升了7%","比例上升了55%","志愿者人数增加了一倍"],"a":0,"e":"两个百分比之差用百分点表示。"},
+   {"q":"有37人回答了“空闲时间”问题，3人未回答。报告中应该怎么写？","o":["有效百分比，并注明“3名受访者未作答”","只写普通百分比，隐去未作答者","把未作答者并入人数最多的选项","什么都不记录"],"a":0,"e":"透明原则：应标明基数和未作答人数。"}]
   </script></div>
 </section>
 
@@ -978,7 +978,7 @@ from collections import Counter
 javoblar = [j.strip() for j in input().split(",")]
 # hisobotni yozing
     </script>
-    <script type="application/json" class="testlar">[{"in":"tarmoq,kitob,tarmoq,do‘stlar,do‘stlar,tarmoq,sport,do‘stlar,tarmoq,tarmoq,-,tarmoq,sport,tarmoq,-,do‘stlar,do‘stlar,kitob,sport,sport,do‘stlar,kitob,tarmoq,sport,-,tarmoq,tarmoq,tarmoq,kitob,do‘stlar,sport,kitob,do‘stlar,tarmoq,kitob,tarmoq,tarmoq,sport,tarmoq,do‘stlar","out":"tarmoq: 15 | 37.5% | 40.5%\ndo‘stlar: 9 | 22.5% | 24.3%\nsport: 7 | 17.5% | 18.9%\nkitob: 6 | 15.0% | 16.2%\nJavob yo‘q: 3 | 7.5%\nJami: 40 | 100.0%","nom":"40 ta anketa"},{"in":"ha,yo‘q,ha,-,ha,yo‘q","out":"ha: 3 | 50.0% | 60.0%\nyo‘q: 2 | 33.3% | 40.0%\nJavob yo‘q: 1 | 16.7%\nJami: 6 | 100.0%"},{"in":"b,a,b,a,c","out":"a: 2 | 40.0% | 40.0%\nb: 2 | 40.0% | 40.0%\nc: 1 | 20.0% | 20.0%\nJavob yo‘q: 0 | 0.0%\nJami: 5 | 100.0%","nom":"teng chastotalar, javobsizsiz"}]</script>
+    <script type="application/json" class="testlar">[{"in":"tarmoq,kitob,tarmoq,do‘stlar,do‘stlar,tarmoq,sport,do‘stlar,tarmoq,tarmoq,-,tarmoq,sport,tarmoq,-,do‘stlar,do‘stlar,kitob,sport,sport,do‘stlar,kitob,tarmoq,sport,-,tarmoq,tarmoq,tarmoq,kitob,do‘stlar,sport,kitob,do‘stlar,tarmoq,kitob,tarmoq,tarmoq,sport,tarmoq,do‘stlar","out":"tarmoq: 15 | 37.5% | 40.5%\ndo‘stlar: 9 | 22.5% | 24.3%\nsport: 7 | 17.5% | 18.9%\nkitob: 6 | 15.0% | 16.2%\nJavob yo‘q: 3 | 7.5%\nJami: 40 | 100.0%","nom":"40 份问卷"},{"in":"ha,yo‘q,ha,-,ha,yo‘q","out":"ha: 3 | 50.0% | 60.0%\nyo‘q: 2 | 33.3% | 40.0%\nJavob yo‘q: 1 | 16.7%\nJami: 6 | 100.0%"},{"in":"b,a,b,a,c","out":"a: 2 | 40.0% | 40.0%\nb: 2 | 40.0% | 40.0%\nc: 1 | 20.0% | 20.0%\nJavob yo‘q: 0 | 0.0%\nJami: 5 | 100.0%","nom":"频数相同，无未作答者"}]</script>
     <script type="text/plain" class="yechim">
 from collections import Counter
 javoblar = [j.strip() for j in input().split(",")]
@@ -996,11 +996,11 @@ print(f"Jami: {n} | 100.0%")
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"在80名受访者中，有8人没有回答，36人答应了. 有效率是多少？","o":["50,0%","45,0%","36,0%","44,4%"],"a":0,"e":"36 / (80 − 8) = 36 / 72 = 0,5."},
-   {"q":"Qiymatlar: 5, 1, 4, 2, 3, 9. Mediana?","o":["3,5","3","4","4,0 dan katta"],"a":0,"e":"Tartiblangan: 1, 2, 3, 4, 5, 9 → (3 + 4) / 2 = 3,5."},
-   {"q":"哪个Excel函数可以计算选择的标准偏差？","o":["STDEV.S","STDEV.P","VAR.P","AVERAGE"],"a":0,"e":"STDEV.S — tanlanma (n − 1), STDEV.P — bosh to‘plam (n)."},
-   {"q":"满意度： 1 4， 2 6， 3 10 （共40个答案）. 累计百分比是3或更低？","o":["50,0%","25,0%","10,0%","20,0%"],"a":0,"e":"(4 + 6 + 10) / 40 = 20 / 40 = 50%."},
-   {"q":"在塔尔金达，这个差异是62%，在城里55%，在农村55%.","o":["7 foiz punkt","7 foiz","12,7 foiz punkt","1,13 foiz"],"a":0,"e":"利率差额是百分点."}]
+  [{"q":"80名受访者中8人未作答，36人回答“是”。“是”的有效百分比是多少？","o":["50,0%","45,0%","36,0%","44,4%"],"a":0,"e":"36 / (80 − 8) = 36 / 72 = 0,5."},
+   {"q":"数值：5、1、4、2、3、9。中位数是多少？","o":["3,5","3","4","大于4.0"],"a":0,"e":"排序后：1, 2, 3, 4, 5, 9 → (3 + 4) / 2 = 3.5。"},
+   {"q":"哪个 Excel 函数计算样本标准差？","o":["STDEV.S","STDEV.P","VAR.P","AVERAGE"],"a":0,"e":"STDEV.S 用于样本（n − 1），STDEV.P 用于总体（n）。"},
+   {"q":"满意度频数：1分 — 4，2分 — 6，3分 — 10（共40个回答）。“3分及以下”的累计百分比是多少？","o":["50,0%","25,0%","10,0%","20,0%"],"a":0,"e":"(4 + 6 + 10) / 40 = 20 / 40 = 50%."},
+   {"q":"在解读中，“城市62%、农村55%”的差异应如何表述？","o":["7 个百分点","百分之7","12.7 个百分点","百分之1.13"],"a":0,"e":"百分比之差用百分点表示。"}]
   </script></div>
 </section>
 
@@ -1028,7 +1028,7 @@ print(f"Jami: {n} | 100.0%")
     <li>写一段 4–5 句的社会学解读（基数、数字、比较、可靠性、说明）。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["主要新闻来源 （名义） + 每天阅读新闻的分钟.","喜欢的运动加上每周一小时的炼时间.","到达大学的方法 + 路程时间 （分钟）","喜欢的社交网络+每天使用时间.","月度支出的主要类型 + 月度支出 （千苏姆）","书的类型+每月阅读页面数.","选择职业的主要因素 + 学习满意度 （15）.","休活动 + 每周的休时间.","在线购物平台 + 每月订单数.","音乐类型 + 每天听音乐的时间.","外国语言 + 每周学习一小时.","住所类型 （住宅/租房/房屋） + 每天的睡眠时间."]
+  ["主要新闻来源（定类）+ 每天阅读新闻的分钟数。","最喜欢的运动项目 + 每周锻炼小时数。","上学的交通方式 + 路上时间（分钟）。","偏好的社交网络 + 每天使用小时数。","每月支出的主要类型 + 月支出（千苏姆）。","图书类型 + 每月阅读页数。","选择职业的主要因素 + 学习满意度（1–5）。","空闲时间的活动 + 每周空闲小时数。","网购平台 + 每月订单数。","音乐类型 + 每天听音乐分钟数。","外语语种 + 每周学习语言的小时数。","住所类型（宿舍/租房/家里）+ 每天睡眠小时数。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1225,7 +1225,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1239,7 +1239,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1248,7 +1248,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1260,7 +1260,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1371,7 +1371,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

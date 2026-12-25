@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/05_Microsoft_Excelda_sotsiologik_malumotlar_jadvalini_yaratish_S.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/2_Amaliy_mashgulotlar/05_Microsoft_Excelda_sotsiologik_malumotlar_jadvalini_yaratish_S.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/2_Amaliy_mashgulotlar/05_Microsoft_Excelda_sotsiologik_malumotlar_jadvalini_yaratish_S.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/05_Microsoft_Excelda_sotsiologik_malumotlar_jadvalini_yaratish_S.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/05_Microsoft_Excelda_sotsiologik_malumotlar_jadvalini_yaratish_S.html">
 </head>
 <body data-prog="rat">
-<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "rat", "title": "在 Microsoft Excel 中创建社会学数据表。为社会学研究结果设计 Excel 工作表的结构。将受访者和变量数据正确地放入行和列中。设置表格格式，使其便于后续分析", "lead": "今天我们把纸质问卷搬进“数字生活”。以“学生与社交网络”小问卷为基础，你将先设计表格结构（每个问题占几列？），再对回答进行编码录入，最后把表格整理成可供分析的形式：智能表格、冻结标题行、数字格式，以及控制录入的验证规则。", "duration": "2 个学时（80 分钟）", "goals": ["根据问卷题目编制变量清单和编码簿", "为每种题型（单选、多选、数值、开放题）选择正确的列结构", "按“一行一名受访者、一列一个变量”的原则无差错地编码并录入受访者的回答", "正确标记缺失值", "利用智能表格、冻结窗格、数字格式和数据验证规则使表格做好分析准备"], "plan": ["在 Microsoft Excel 中创建社会学数据表", "搭建用于社会学研究结果的 Excel 工作表结构", "将受访者和变量的数据正确排列到行和列中", "设置表格格式，使其便于后续分析"], "file": "05_Microsoft_Excelda_sotsiologik_malumotlar_jadvalini_yaratish_S.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "rat", "title": "在 Microsoft Excel 中创建社会学数据表。为社会学研究结果设计 Excel 工作表的结构。将受访者和变量数据正确地放入行和列中。设置表格格式，使其便于后续分析", "lead": "今天我们把纸质问卷搬进“数字生活”。以“学生与社交网络”小问卷为基础，你将先设计表格结构（每个问题占几列？），再对回答进行编码录入，最后把表格整理成可供分析的形式：智能表格、冻结标题行、数字格式，以及控制录入的验证规则。", "duration": "2课时（80分钟）", "goals": ["根据问卷题目编制变量清单和编码簿", "为每种题型（单选、多选、数值、开放题）选择正确的列结构", "按“一行一名受访者、一列一个变量”的原则无差错地编码并录入受访者的回答", "正确标记缺失值", "利用智能表格、冻结窗格、数字格式和数据验证规则使表格做好分析准备"], "plan": ["在 Microsoft Excel 中创建社会学数据表", "搭建用于社会学研究结果的 Excel 工作表结构", "将受访者和变量的数据正确排列到行和列中", "设置表格格式，使其便于后续分析"], "file": "05_Microsoft_Excelda_sotsiologik_malumotlar_jadvalini_yaratish_S.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◎</span><span>数字信息技术</span></a>
@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"O‘zgaruvchi (variable)","d":"Respondentlar bo‘yicha o‘zgaradigan belgi; jadvalda — bitta ustun. Nomi qisqa: <code>jins</code>, <code>q5_tg</code>."},
-   {"t":"Kod","d":"答案的选项是： 1  男， 2  女. 数字输入很快，算起来也很容易."},
-   {"t":"编码手册（codebook）","d":"变量，问题，代码和缺失值符号的列表. 在单独的\"代码\"页面上."},
-   {"t":"Nominal o‘zgaruvchi","d":"Tartibsiz toifalar: jins, yashash joyi, platforma. Kod raqami faqat «nom», 2 > 1 degani emas."},
-   {"t":"顺序变量","d":"类别有序：定位，完全同意...完全不同意."},
-   {"t":"二元变量","d":"只有 1 或 0 的列：选项为 1 ，未选项为 0 ."},
-   {"t":"缺失的值","d":"答案是没有的. 它可以用空格或一个特殊代码 （9，99） 来标记，但永远不会使用0."},
-   {"t":"数据验证","d":"这是一个规则，确保只允许输入值：列表，数区."}
+   {"t":"变量（variable）","d":"因受访者而异的特征；在表格中占一列。名称要短：<code>jins</code>、<code>q5_tg</code>。"},
+   {"t":"代码","d":"回答选项的编号：1为男，2为女。数字录入快、统计方便。"},
+   {"t":"编码手册（codebook）","d":"变量、题目、代码和缺失值标记的清单，放在单独的“代码”工作表中。"},
+   {"t":"名义变量","d":"无顺序的类别：性别、居住地、平台。代码只是“名称”，2 > 1 没有意义。"},
+   {"t":"定序（ordinal）变量","d":"类别有顺序：年级、“完全同意……完全不同意”量表。"},
+   {"t":"二值（虚拟，dummy）变量","d":"只取1或0的列：1表示选项被勾选，0表示未勾选。用于多选题。"},
+   {"t":"缺失值（missing）","d":"没有回答。用空单元格或专用代码（9、99）表示，绝不能用0。"},
+   {"t":"数据验证（Data Validation）","d":"保证单元格只能输入允许值的规则：列表、数值范围。"}
   ]
   </script></div>
 </section>
@@ -677,15 +677,15 @@ code{color:var(--accent)}
   <table><thead><tr><th>题型</th><th>示例</th><th>列数</th><th>值</th></tr></thead><tbody>
     <tr><td>单选题（定类）</td><td>你住在哪里？</td><td>1 ta</td><td>代码 1、2、3、4</td></tr>
     <tr><td>单选题（定序、量表）</td><td>对“……造成干扰”的态度</td><td>1 ta</td><td>1–4（另加 9“不知道”）</td></tr>
-    <tr><td>数量</td><td>你的年龄？每天几个小时？</td><td>1 ta</td><td>数字本身（不带单位）</td></tr>
+    <tr><td>数值型</td><td>你的年龄？每天几个小时？</td><td>1 ta</td><td>数字本身（不带单位）</td></tr>
     <tr><td>多选题</td><td>你使用哪些社交网络？</td><td>列数等于选项数</td><td>每列填 1/0</td></tr>
     <tr><td>开放题（文本）</td><td>你的建议</td><td>1 ta</td><td>文本（之后再编码）</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"在名义变量中，代码2表示比代码1大.","a":false,"e":"Nominal kodlar faqat nom: 2 — ayol, 1 — erkak; tartib yo‘q."},
-   {"s":"7个多选项问题占据了表中的7个列.","a":true,"e":"每个选项都是一个独立的1/0列."},
-   {"s":"年龄可以写成19岁，Excel会理解.","a":false,"e":"这将是文本，只有19个数字."},
-   {"s":"在没有回答的受访者中，输入0.","a":false,"e":"0 真实值. 这是一个空单元格，也可以是9/99."}]
+  [{"s":"在名义变量中，代码2表示比代码1“大”。","a":false,"e":"名义代码只是名称：2为女，1为男，没有顺序。"},
+   {"s":"有7个选项的多选题在表格中占7列。","a":true,"e":"每个选项单设一个1/0列。"},
+   {"s":"年龄列里可以写“19岁”，Excel 能看懂。","a":false,"e":"那样会变成文本。只写数字：19。"},
+   {"s":"在未作答受访者的单元格里填0是正确的。","a":false,"e":"0是真实数值。应留空或用代码9/99。"}]
   </script></div>
 </section>
 
@@ -693,7 +693,7 @@ code{color:var(--accent)}
   <h2>在 Microsoft Excel 中创建社会学数据表</h2>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">🎯 实验目的</h4><p>把纸质或在线问卷的回答整理成可直接分析、能防错的 Excel 工作簿：包含编码簿、数据表和录入规则。</p></div>
-    <div class="card"><h4 style="margin-top:0">装备</h4><p>Microsoft Excel（2016+ / Microsoft 365）或 Google Sheets、LibreOffice Calc。填好的问卷（今天用本页的 3 份样例问卷和你所在小组的小型调查）。</p></div>
+    <div class="card"><h4 style="margin-top:0">🧰 设备</h4><p>Microsoft Excel（2016+ / Microsoft 365）或 Google Sheets、LibreOffice Calc。填好的问卷（今天用本页的 3 份样例问卷和你所在小组的小型调查）。</p></div>
   </div>
 
   <h3>今天的问卷：《大学生与社交网络》</h3>
@@ -710,7 +710,7 @@ code{color:var(--accent)}
 
   <h3>执行步骤</h3>
   <div class="w-order" data-title="操作步骤" data-desc="请将步骤按正确顺序排列。"><script type="application/json">
-  ["分析问卷问题并创建变量列表","在代码表上写编码日记","输入变量名称到数据表的第 1 行","设置数值格式和验证规则","一个接一个地编码问卷","智能表，冷，调整宽度","检查输入数据 （错误值，重复）"]
+  ["分析问卷题目，列出变量清单","在“代码”工作表中编写编码手册","在“数据”工作表的第1行写入变量名","为各列设置数字格式和验证规则","逐份、逐行编码录入问卷","设置智能表格、冻结窗格和列宽","检查录入的数据（错误值、重复项）"]
   </script></div>
 
   <h3>报告格式</h3>
@@ -768,12 +768,12 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a05-kod'); if(!w) return;
-    var TY=['— tanlang —','Nominal (kodlar)','Tartibli (shkala)','Son (miqdor)','多个答案 （0/1）','文本 （公开的回复）'];
-    var Q=[['1. Jinsingiz?',[1],1,'两个类别，混乱.'],['2. 年龄 （全年）',[3],1,'Miqdor — son.'],['3. Kursingiz?',[2,3],1,'Kurs tartibga ega (1 < 2 < 3 < 4); son sifatida ham qabul qilinadi.'],['4. Qayerda yashaysiz?',[1],1,'四种类型的混乱.'],['5. 您使用哪些网络？ （几个）',[4],4,'每个行一个单独的0/1列：4个.'],['6. 一天有多少小时？',[3],1,'量是个数 （也可以是分数）.'],['7. ...妨碍我学习的时间 （14， 9）',[2],1,'Likert shkala — tartibli; 9 — maxsus kod.'],['8. Taklifingiz',[5],1,'Erkin matn; keyinchalik mazmun bo‘yicha kodlanadi.']];
+    var TY=['——请选择——','名义（代码）','顺序型（量表）','数值（数量）','多选（0/1）','文本（开放回答）'];
+    var Q=[['1. 您的性别？',[1],1,'两个类别，无顺序。'],['2. 你的年龄（周岁）',[3],1,'数量是数值。'],['3. 您的年级？',[2,3],1,'年级有顺序（1 < 2 < 3 < 4），按数值处理也算对。'],['4. 你住在哪里？',[1],1,'四个类别，无顺序。'],['5. 你使用哪些社交平台？（可多选）',[4],4,'每个平台单设一个0/1列，共4列。'],['6. 每天几小时？',[3],1,'数量用数字表示（可以是小数）。'],['7. “……影响我的学习”（1–4，9）',[2],1,'李克特量表是有序的；9 是特殊代码。'],['8. Taklifingiz',[5],1,'自由文本，之后按内容编码。']];
     var L=w.querySelector('.a05-l');
-    Q.forEach(function(q){ var r=document.createElement('div'); r.className='a05-r'; r.innerHTML='<span>'+q[0]+'</span>'; var s=document.createElement('select'); s.setAttribute('aria-label','类型'); TY.forEach(function(t,i){ var o=document.createElement('option'); o.value=i; o.textContent=t; s.appendChild(o); }); var c=document.createElement('select'); c.setAttribute('aria-label','Ustunlar soni'); ['—','1','2','3','4','5','8'].forEach(function(t){ var o=document.createElement('option'); o.textContent=t; c.appendChild(o); }); r.appendChild(s); r.appendChild(c); L.appendChild(r); });
+    Q.forEach(function(q){ var r=document.createElement('div'); r.className='a05-r'; r.innerHTML='<span>'+q[0]+'</span>'; var s=document.createElement('select'); s.setAttribute('aria-label','类型'); TY.forEach(function(t,i){ var o=document.createElement('option'); o.value=i; o.textContent=t; s.appendChild(o); }); var c=document.createElement('select'); c.setAttribute('aria-label','列数'); ['—','1','2','3','4','5','8'].forEach(function(t){ var o=document.createElement('option'); o.textContent=t; c.appendChild(o); }); r.appendChild(s); r.appendChild(c); L.appendChild(r); });
     w.querySelector('.a05-kc').addEventListener('click',function(){ var ok=0, tot=0, xs=[]; w.querySelectorAll('.a05-l .a05-r').forEach(function(r,i){ var ss=r.querySelectorAll('select'), t=+ss[0].value, c=+ss[1].value, q=Q[i]; var good=q[1].indexOf(t)>=0&&c===q[2]; r.className='a05-r '+(good?'ok':'no'); if(good) ok++; else xs.push('• '+q[0]+' — '+q[3]); tot+=(c||0); });
-      w.querySelector('.a05-o').innerHTML='<b>'+ok+' / 8</b> to‘g‘ri. Siz tanlagan ustunlar jami: <b>'+tot+'</b> (+1 ta ID ustuni).'+(ok===8?' 🏆 To‘g‘ri: 8 savol → 11 ta o‘zgaruvchi ustuni + ID = 12 ustun.':'<div style="color:var(--text-2);margin-top:6px">'+xs.join('<br>')+'</div>'); });
+      w.querySelector('.a05-o').innerHTML='<b>'+ok+' / 8</b> 正确。按你的选择，列数合计：<b>'+tot+'</b>（另加1个 ID 列）。'+(ok===8?' 🏆 正确：8个问题 → 11个变量列 + ID = 12列。':'<div style="color:var(--text-2);margin-top:6px">'+xs.join('<br>')+'</div>'); });
   })();
   </script>
 </section>
@@ -825,18 +825,18 @@ code{color:var(--accent)}
     var B=w.querySelector('.a05-b');
     A.forEach(function(r){ var tr=document.createElement('tr'); r.forEach(function(v,j){ var td=document.createElement('td'); if(j===0){ td.className='id'; td.textContent=v; } else { var i=document.createElement('input'); i.setAttribute('aria-label',r[0]+' '+H[j]); i.setAttribute('inputmode','decimal'); td.appendChild(i); } tr.appendChild(td); }); B.appendChild(tr); });
     function nv(s){ s=String(s).trim(); if(s==='') return ''; var t=s.replace(',','.'); return /^-?\d+(\.\d+)?$/.test(t)?String(parseFloat(t)):'#'+s; }
-    var why={'0_9':'分数与圆柱形： 3.5','1_10':'不知道  特种代码 9','2_2':'没有填写年龄的字节将会变得空白 （0不是！）','1_6':'没有选择的Instagram  0 （不空）','2_5':'Telegram belgilanmagan — 0'};
+    var why={'0_9':'小数用逗号：3,5','1_10':'“不知道”用专用代码9','2_2':'未写年龄：单元格留空（不是0！）','1_6':'未勾选 Instagram：填0（不留空）','2_5':'未勾选 Telegram——0'};
     w.querySelector('.a05-ck').addEventListener('click',function(){ var ok=0, tot=0, xs=[]; B.querySelectorAll('tr').forEach(function(tr,i){ tr.querySelectorAll('td').forEach(function(td,j){ if(j===0) return; tot++; var v=td.querySelector('input').value; var good=nv(v)===nv(A[i][j])&&!(A[i][j]===''&&v.trim()!==''); td.className=good?'ok':'no'; if(good) ok++; else xs.push('• '+A[i][0]+', '+H[j]+(why[i+'_'+j]?' — '+why[i+'_'+j]:'')); }); });
-      w.querySelector('.a05-o').innerHTML='<b>'+ok+' / '+tot+'</b> katak to‘g‘ri.'+(ok===tot?' 🏆 Mukammal kiritish!':'<div style="color:var(--text-2);margin-top:6px">'+xs.slice(0,10).join('<br>')+'</div>'); });
+      w.querySelector('.a05-o').innerHTML='<b>'+ok+' / '+tot+'</b> 个单元格正确。'+(ok===tot?' 🏆 录入完美！':'<div style="color:var(--text-2);margin-top:6px">'+xs.slice(0,10).join('<br>')+'</div>'); });
     w.querySelector('.a05-cl').addEventListener('click',function(){ B.querySelectorAll('input').forEach(function(i){ i.value=''; i.parentNode.className=''; }); w.querySelector('.a05-o').textContent=''; });
   })();
   </script>
 
   <div class="w-quiz" data-title="任务 3：找出结构中的错误"><script type="application/json">
-  [{"q":"Talaba jadvalni shunday tuzdi: 1-satrda R001, R002, R003…; A ustunda «jins», «yosh», «kurs». Nima xato?","o":["表格缩：应有回答在行，变量在列","什么都没有 ，这也是真的.","ID 必须是数字","表必须是有色的"],"a":0,"e":"排序，过和统计程序预期一个字符串的结构."},
-   {"q":"在\"小时\"列中： 3，2，5，4小时，1. 哪个值会产生问题？","o":["4小时 文本，不参与计算","因为它是2.5的微数","1 — juda kichik","3 — butun son"],"a":0,"e":"Birlik sarlavhada; katakda faqat son."},
-   {"q":"Sarlavha ikki qatorli: 1-satrda birlashtirilgan «5-savol», 2-satrda «Telegram | Instagram…». Nima qilasiz?","o":["在一行上缩减：q5_tg，q5_ig，q5_yt，q5_tt","Shunday qoldirish","将组合添加到第三行","5-savolni o‘chirish"],"a":0,"e":"整合和多行标题会破坏过器和导入."},
-   {"q":"在多个答案问题中，如何填写未选项框？","o":["0","Bo‘sh qoldiriladi","写为 没有","99"],"a":0,"e":"Bo‘sh — «javob yo‘q»; 0 — «bu variant tanlanmagan». Ma’nolari farqli."}]
+  [{"q":"一名学生这样制表：第1行是 R001、R002、R003……；A列是“jins”“yosh”“kurs”。错在哪里？","o":["表格“颠倒”了：受访者应在行，变量应在列","没错，这样也对","ID 必须是数字","表格必须是彩色的"],"a":0,"e":"排序、筛选和统计软件要求“一行一名受访者”的结构。"},
+   {"q":"“soat”列中有：3、2,5、“4小时”、1。哪个值会出问题？","o":["“4小时”是文本，不参与计算","2,5，因为是小数","1太小","3 — 整数"],"a":0,"e":"单位写在表头，单元格只填数字。"},
+   {"q":"表头有两行：第1行是合并的“第5题”，第2行是“Telegram | Instagram……”。你怎么办？","o":["合为一行：q5_tg、q5_ig、q5_yt、q5_tt","保持原样","把合并扩展到第三行","删掉第5题"],"a":0,"e":"合并的多行表头会破坏筛选和导入。"},
+   {"q":"多选题中未勾选选项的单元格应怎样填？","o":["0","留空","写“否”","99"],"a":0,"e":"空白表示“无回答”，0表示“未选此项”，含义不同。"}]
   </script></div>
 </section>
 
@@ -856,13 +856,13 @@ code{color:var(--accent)}
   <div class="callout warn"><span class="ct">列表分隔符</span><p>验证规则中的序列来源取决于区域设置：乌兹别克斯坦/俄罗斯设置下用 <code>1;2</code>（分号），美国设置下用 <code>1,2</code>。一种写法不行就试另一种，或者从“Kodlar”工作表的单元格区域引用列表。</p></div>
 
   <div class="w-trials" data-title="先预测，再在 Excel 中验证"><script type="application/json">
-  [{"t":"在智能表中创建新行","task":"<p><kbd>Ctrl</kbd>+<kbd>T</kbd> 创建一个表格.从最后一行到后面的第一个单元 <code>R016</code> 输入并点击Enter</p>","predict":{"q":"Nima bo‘ladi?","o":["保持为普通单元格","表会自动扩展： 新的行格式和检查规则","Xato chiqadi","Jadval o‘chadi"],"a":1},"result":"Jadval kengayadi.","why":"智能表可以追踪其边界，并将格式，公式和检查传递到新一行.","more":"接下来的图表和汇总表也会自动获取新的数据."},
-   {"t":"绕过验证","task":"<p><code>kurs</code> 这里有14的规则. <code>7</code> 复制 （<kbd>Ctrl</kbd>+<kbd>C</kbd>), <code>kurs</code> 放入一个单元格 （<kbd>Ctrl</kbd>+<kbd>V</kbd>).</p>","predict":{"q":"那么，Excel会做什么呢？","o":["输出一个错误信息","接受值并覆盖简单的插入规则","Katakni o‘chiradi","将 7 换成 4"],"a":1},"result":"接受 （并且通常会删除该规则）.","why":"Tekshiruv qo‘lda kiritishni nazorat qiladi; nusxalab qo‘yish uni chetlab o‘tadi.","more":"一旦输入了数据， <span class=\"menu\">检查数据 → 标记错误的数据</span> 让我们一起来看一下."},
-   {"t":"将单元格和排序进行整合","task":"<p>Sarlavhada A1:B1 birlashtirilgan. Butun jadvalni tanlab, <code>yosh</code> bo‘yicha saralashga urining.</p>","predict":{"q":"Natija?","o":["Saralanadi","Excel 返回一个错误： 需要合的单元格大小相同","仅对A列进行排序","改变表的颜色"],"a":1},"result":"错误地停止了排序.","why":"结合的单元格会破坏分类和过.","more":"Yechim: birlashtirishni bekor qiling; vizual markazlash uchun «Tanlov markazida» tekislash."}]
+  [{"t":"在智能表格中新增一行","task":"<p><kbd>已用 </kbd>Ctrl<kbd>+</kbd>T 创建表格。在最后一行下面的第一个单元格输入 <code>R016</code> 并按 Enter。</p>","predict":{"q":"会发生什么？","o":["仍是普通单元格","表格自动扩展：新行带上格式和验证规则","会报错","表被删除"],"a":1},"result":"表格会扩展。","why":"智能表格会跟踪自身范围，并把格式、公式和验证扩展到新行。","more":"因此后续的图表和数据透视表也会自动纳入新数据。"},
+   {"t":"绕过数据验证","task":"<p><code>kurs</code> 列设有1–4的规则。把别处写的 <code>7</code> 复制（<kbd>Ctrl</kbd>+<kbd>C</kbd>），粘贴到 <code>kurs</code> 单元格（<kbd>Ctrl</kbd>+<kbd>V</kbd>）。</p>","predict":{"q":"Excel 会怎样？","o":["弹出错误提示","接受该值：普通粘贴会连规则一起覆盖","删除单元格","把7改成4"],"a":1},"result":"会接受（而且往往把规则也删掉）。","why":"数据验证只管手工输入，复制粘贴会绕过它。","more":"数据录入完后，用<span class=\"menu\">数据验证 → 圈释无效数据</span>检查一遍。"},
+   {"t":"合并单元格与排序","task":"<p>表头中 A1:B1 已合并。选中整个表格，试着按 <code>yosh</code> 排序。</p>","predict":{"q":"结果是什么？","o":["会被排序","Excel 报错“合并单元格需要具有相同大小”","只有A列被排序","表格颜色改变"],"a":1},"result":"排序报错并中止。","why":"合并单元格会破坏排序和筛选。","more":"解决办法：取消合并；要视觉居中就用“跨列居中”对齐。"}]
   </script></div>
 
   <div class="w-match" data-title="任务 4：列与其格式"><script type="application/json">
-  [["id (R001)","Matn"],["telefon (+998…)","Matn"],["soat (3,5)","数，十进制"],["ulush (0,555)","Foiz (55,5 %)"],["anketa sanasi","Sana"],["jins (1/2)","一般，列表检查"]]
+  [["id (R001)","文本"],["电话（+998…）","文本"],["小时数（3.5）","数值，1位小数"],["比例（0.555）","百分数（55.5%）"],["问卷日期","日期"],["性别（1/2）","常规，序列验证"]]
   </script></div>
 </section>
 
@@ -871,7 +871,7 @@ code{color:var(--accent)}
   <p class="lead-p">任务 1–4 见上文（编码簿、录入、结构错误、格式）。下面还有四个任务，自动检查。</p>
 
   <div class="w-order" data-title="5. 设置序列验证规则" data-desc="jins 列只允许输入 1 或 2。请把步骤排好顺序。"><script type="application/json">
-  ["在 gender 列中选择数据","数据 → 检查数据","从 权限列表中选择","«Manba» maydoniga 1;2 yozish","在\"错误报道\"页面上输入： 只有 1 （男性） 或 2 （女性）","点击OK，输入3并尝试"]
+  ["选中 jins 列的数据单元格","数据 → 数据验证","在“允许”下拉框中选“序列”","在“来源”框中输入 1;2","在“出错警告”选项卡中写入：“只能输入1（男）或2（女）”","点 OK，输入3测试"]
   </script></div>
 
   <h3>6. 计算</h3>
@@ -893,23 +893,23 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a05-hisob'); if(!w) return;
     w.querySelectorAll('.a05-q').forEach(function(q){ var inp=q.querySelector('input'), fb=q.querySelector('.fb');
-      function chk(){ var v=inp.value.trim().toUpperCase().replace(',','.'), a=q.dataset.a.toUpperCase(); var ok=(isNaN(+a)?v===a:(v!==''&&+v===+a)); q.className='a05-q '+(ok?'ok':'no'); fb.innerHTML=ok?'✅ To‘g‘ri. '+q.dataset.e:'再想一下.'; }
+      function chk(){ var v=inp.value.trim().toUpperCase().replace(',','.'), a=q.dataset.a.toUpperCase(); var ok=(isNaN(+a)?v===a:(v!==''&&+v===+a)); q.className='a05-q '+(ok?'ok':'no'); fb.innerHTML=ok?'✅ 正确。 '+q.dataset.e:'❌ 再想想。'; }
       q.querySelector('button').addEventListener('click',chk); inp.addEventListener('keydown',function(e){ if(e.key==='Enter') chk(); }); });
   })();
   </script>
 
   <div class="w-quiz" data-title="7. 情境题"><script type="application/json">
-  [{"q":"运营商会输入200张纸质调查表. 最有效的方法是减少错误？","o":["设置每个代码列的验证规则","给运营商更多的咖啡","调整表格的颜色","输入后全部视觉检查"],"a":0,"e":"输入错误值时，规则会停止."},
-   {"q":"什么是开放式答案？","o":["存储在文本列中，然后按内容分组编码","O‘chirib tashlanadi","添加到一个共用单元格","每个单词一个列"],"a":0,"e":"内容分析将保留原始文本，而代码则在一个单独的列中."},
-   {"q":"在Excel下降到300行时，标题就消失了. 解决方案？","o":["视图 → 冻结窗格 → 冻结首行","每20行重复标题","Shriftni kattalashtirish","分离表格"],"a":0,"e":"结是最简单的解决方案."},
-   {"q":"为什么需要回答者ID？","o":["将每个行与原始查询表链接并找到副本","为了使表更长","根据Excel的要求","不用于隐藏受访者姓名"],"a":0,"e":"ID — satrning «pasporti»; shaxsiy ma’lumotni ham almashtiradi."}]
+  [{"q":"一名录入员录入200份纸质问卷。减少错误最有效的办法是什么？","o":["为每个代码列设置验证规则","给录入员多喝咖啡","把表格做成彩色的","录入后全部用眼睛核对"],"a":0,"e":"规则在输入的当下就拦住错误值。"},
+   {"q":"开放题回答（“建议”）怎么处理？","o":["保存在文本列，之后按内容分组编码","删掉","全部并写到一个单元格里","每个词放一列"],"a":0,"e":"为内容分析保留原文，代码另设一列。"},
+   {"q":"在 Excel 中滚到第300行就看不到表头了。怎么办？","o":["视图 → 冻结窗格 → 冻结首行","每20行重复一次表头","调大字号","把表格拆开"],"a":0,"e":"冻结窗格是最简单的办法。"},
+   {"q":"为什么需要受访者 ID？","o":["把每一行与原始问卷对应起来，并查找重复","让表格更长","因为 Excel 要求","不是为了隐藏受访者姓名"],"a":0,"e":"ID 是该行的“身份证”，同时也替代个人信息。"}]
   </script></div>
 
   <div class="w-tf" data-title="8. 对还是错？"><script type="application/json">
-  [{"s":"当智能表添加新行时，验证规则也会自动发布.","a":true,"e":"将表格格式和规则转移到新行."},
-   {"s":"复制的值可能会绕过验证规则.","a":true,"e":"因此，我们将通过标记错误的数据重新检查."},
-   {"s":"这张\"代码\"只需要打印.","a":false,"e":"对于分析师，运营商和其他研究人员来说，它是数据的\"价值\"."},
-   {"s":"O‘zbekiston hududiy sozlamasida ro‘yxatli tekshiruv manbai ko‘pincha 1;2 ko‘rinishida yoziladi.","a":true,"e":"列表分离符是点的直线."}]
+  [{"s":"向智能表格添加新行时，验证规则也会自动扩展过去。","a":true,"e":"表格格式和规则会延续到新行。"},
+   {"s":"复制粘贴的值可能绕过验证规则。","a":true,"e":"所以要用“圈释无效数据”复查。"},
+   {"s":"“代码”工作表只是为了打印。","a":false,"e":"它是分析员、录入员和其他研究者的数据“词典”。"},
+   {"s":"在乌兹别克斯坦区域设置下，序列验证的来源常写成 1;2。","a":true,"e":"列表分隔符是分号。"}]
   </script></div>
 </section>
 
@@ -944,11 +944,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"你住在哪里？ （4个选项，一个答案） 在表中占据了多少列？","o":["1 ta","4 ta","2 ta","0 — u matn"],"a":0,"e":"一个单一答案的问题，一个列，其中的代码是14."},
-   {"q":"答案是\"我不知道\".","o":["编码书中的特定代码 （例如9）","0","Bo‘sh katak","最大的比例值"],"a":0,"e":"这也是答案，但不符合标准."},
-   {"q":"哪个变量名最合适？","o":["q7_xalaqit","问题 7： 学习障碍","Savol 7","q 7"],"a":0,"e":"简短，没有空白，有意义."},
-   {"q":"这样一来，除了14之外的值都不会被输入？","o":["数据验证：整数 14","Shartli formatlash","Saralash","Muzlatish"],"a":0,"e":"验证规则限制输入."},
-   {"q":"在Excel中，当从左到右输入行值时，使用哪个按转移到下一个单元格？","o":["Tab","Enter","Esc","F2"],"a":0,"e":"Tab — o‘ngga; satr oxirida Enter — keyingi satr boshiga."}]
+  [{"q":"“你住在哪里？”（4个选项，单选）在表格中占几列？","o":["1 ta","4 ta","2 ta","0——它是文本"],"a":0,"e":"单选题占一列，里面填代码1–4。"},
+   {"q":"“不知道”这一回答如何编码？","o":["编码手册中规定的专用代码（如9）","0","空单元格","量表的最大值"],"a":0,"e":"它也是一种回答，但不属于量表。"},
+   {"q":"哪个变量名最好用？","o":["q7_xalaqit","第7题：影响学习","第7题","q 7"],"a":0,"e":"简短、无空格、见名知意。"},
+   {"q":"如何让年级只能输入1–4？","o":["数据验证：1–4的整数","条件格式","排序","冻结"],"a":0,"e":"验证规则会限制输入。"},
+   {"q":"在 Excel 中从左到右逐格录入一行时，用哪个键跳到下一个单元格？","o":["Tab","Enter","Esc","F2"],"a":0,"e":"Tab 向右；行末按 Enter 回到下一行开头。"}]
   </script></div>
 </section>
 
@@ -970,7 +970,7 @@ code{color:var(--accent)}
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习主题：<b>“数字社会学研究方法与在线数据收集”</b>（12 学时）。按照你的题目版本编制一份 8–10 题的问卷，向至少 20 名受访者收集数据（在线或纸质），并按本课要求在 Excel 中建立工作簿。报告中简要说明数据是如何收集、如何编码的。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["学生的阅读习惯：每月书数，类型 （多个答案），格式.","学生的兼职工作：工作，行业，每周的工作时间，收入差距.","城市交通：运输类型 （多个答案），每周的出行，满足 （Likert）.","在线购物：平台 （多个答案），每月的购买量，支付方式.","运动和健康生活：体育活动，每周的炼时间，睡眠时间.","学生宿舍：满意度在5个方面 （利卡特矩阵）.","自由时间：练习 （多个答案），每周的小时，和谁一起度过.","与家长的沟通：短信 （多个回复），每日消息，交谈语言.","饮食习惯：每天的食物，快餐频率，厨房价格 （15）.","选择职业的动机：六个动机中的利卡特，课程，性别.","数字素养：自评 （15） 在5个技能中，设备 （多个答案）.","生态行为：使用塑料，分类垃圾，参与生态活动."]
+  ["大学生阅读习惯：每月读书数量、体裁（多选）、形式。","大学生兼职：是否工作、行业、每周工时、收入区间。","城市交通：交通方式（多选）、每周出行次数、满意度（李克特量表）。","网购：平台（多选）、每月购买次数、支付方式。","运动与健康生活：运动项目、每周锻炼次数、睡眠时间。","学生宿舍：5个方面的满意度（李克特矩阵）。","课余时间：活动（多选）、每周时长、和谁一起度过。","与父母的沟通：通讯软件（多选）、每天消息数、交流语言。","饮食习惯：每日餐数、吃快餐频率、食堂评分（1–5）。","职业选择动机：6项动机的李克特量表、年级、性别。","数字素养：5项技能自评（1–5）、使用设备（多选）。","环保行为：塑料使用、垃圾分类、参加环保活动。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1166,7 +1166,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1180,7 +1180,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1189,7 +1189,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1312,7 +1312,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

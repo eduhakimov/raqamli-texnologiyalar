@@ -660,13 +660,13 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"Мой диск (My Drive)","d":"Ваше личное пространство в Google Drive: здесь хранятся созданные и загруженные вами файлы."},
-   {"t":"Доступные мне (Shared with me)","d":"Список файлов, которыми с вами поделились другие. Они не занимают место на вашем диске."},
-   {"t":"Formula","d":"Jadvalda <code>=</code> bilan boshlanadigan hisoblash ifodasi: <code>=AVERAGE(C2:C9)</code>."},
-   {"t":"Diapazon (range)","d":"Kataklar bloki: <code>C2:C9</code> — C ustunining 2-dan 9-gacha qatorlari."},
-   {"t":"COUNTIF / AVERAGEIF","d":"Shartga mos kataklarni sanash / ularning o‘rtachasini hisoblash: <code>=COUNTIF(B2:B9;\"Ayol\")</code>."},
-   {"t":"История ячейки (cell history)","d":"Возможность в Google Sheets щёлкнуть по ячейке правой кнопкой мыши и увидеть, кто, когда и какое значение записал."},
+   {"t":"Доступные мне (Shared with me)","d":"Список файлов, которыми с вами поделились. Они не занимают место на вашем диске."},
+   {"t":"Формула","d":"Вычислительное выражение в таблице, начинающееся с <code>=</code>: <code>=AVERAGE(C2:C9)</code>."},
+   {"t":"Диапазон (range)","d":"Блок ячеек: <code>C2:C9</code> — строки со 2-й по 9-ю столбца C."},
+   {"t":"COUNTIF / AVERAGEIF","d":"Подсчёт ячеек, отвечающих условию / вычисление их среднего: <code>=COUNTIF(B2:B9;\"Ayol\")</code>."},
+   {"t":"История ячейки (cell history)","d":"Возможность в Google Sheets: щёлкнуть ячейку правой кнопкой и увидеть, кто, когда и какое значение записал."},
    {"t":"Защищённый диапазон","d":"Лист или блок ячеек, который могут редактировать только указанные пользователи (Данные → Защитить листы и диапазоны)."},
-   {"t":"Принцип минимальных прав","d":"Давать каждому участнику только тот минимальный доступ, который нужен для его задачи."}
+   {"t":"Принцип минимальных прав","d":"Давать каждому участнику только минимальный доступ, нужный для его задачи."}
   ]
   </script></div>
 </section>
@@ -700,9 +700,9 @@ code{color:var(--accent)}
     <li><div class="st-title">Предоставление доступа</div><p>Дайте права на каждую папку и файл по правилам из пункта 14.4.</p></li>
   </ol>
   <div class="w-trials" data-title="Эксперименты: сделайте прогноз"><script type="application/json">
-  [{"t":"Общий файл и место","task":"<p>Малика поделилась с вами видеофайлом объёмом 2 ГБ, и он появился в разделе «Доступные мне».</p>","predict":{"q":"Сколько места из ваших 15 ГБ он займёт?","o":["0 ГБ — место считается у владельца файла","2 GB","1 ГБ — делится поровну","2 ГБ при открытии файла"],"a":0},"result":"Место берётся из квоты владельца файла.","why":"Файл, которым с вами поделились, — не копия: он лежит на диске владельца, а вы получаете право «доступа» к нему. Но если вы нажмёте «Создать копию», копия займёт ваше место."},
-   {"t":"Egasi o‘chirsa","task":"<p>Владелец файла (ваш бывший одногруппник) удалил командную таблицу со своего диска.</p>","predict":{"q":"Что произойдёт у участников команды?","o":["Файл пропадёт и у них","Файл останется у них","Останется только у редакторов","Файл автоматически перейдёт к вам"],"a":0},"result":"Файл перестанет открываться у всех (пока владелец не восстановит его из Корзины).","why":"Поэтому владельцем важных командных файлов должен быть руководитель проекта, либо право владельца нужно вовремя передать."},
-   {"t":"Загрузка Excel в Drive","task":"<p>Kompyuterdagi <code>javoblar.xlsx</code> faylini Drive’ga yuklab, ikki marta bosdingiz.</p>","predict":{"q":"Как откроется файл?","o":["В Google Sheets, с возможностью редактирования с сохранением формата Excel","Его можно будет только скачать","Xato beradi","Avtomatik o‘chiriladi"],"a":0},"result":"Sheets’da ochiladi; xohlasangiz «Fayl → Google Sheets sifatida saqlash».","why":"Drive Office formatlarini qo‘llab-quvvatlaydi; to‘liq hamkorlik imkoniyatlari uchun Google formatiga o‘tkazish qulay."}]
+  [{"t":"Общий файл и место на диске","task":"<p>Малика поделилась с вами видеофайлом на 2 ГБ, и он появился в «Доступных мне».</p>","predict":{"q":"Сколько из ваших 15 ГБ будет занято?","o":["0 ГБ — место считается у владельца файла","2 GB","1 ГБ — делится поровну","2 ГБ при открытии файла"],"a":0},"result":"Место берётся из квоты владельца файла.","why":"Общий файл — не копия: он лежит на диске владельца, вы получаете лишь «доступ». Но если нажать «Создать копию», копия займёт ваше место."},
+   {"t":"Если владелец удалит","task":"<p>Владелец файла (ваш бывший одногруппник) удалил командную таблицу со своего диска.</p>","predict":{"q":"Что будет у участников команды?","o":["Файл пропадёт и у них","Файл останется у них","Останется только у редакторов","Файл автоматически перейдёт к вам"],"a":0},"result":"Файл перестанет открываться у всех (пока владелец не восстановит его из Корзины).","why":"Поэтому владельцем важных командных файлов должен быть руководитель проекта, или права нужно передать вовремя."},
+   {"t":"Загрузка Excel на Диск","task":"<p>Вы загрузили на Диск файл <code>javoblar.xlsx</code> с компьютера и дважды щёлкнули по нему.</p>","predict":{"q":"Как откроется файл?","o":["В Google Sheets, с редактированием в формате Excel","Только скачать","Выдаст ошибку","Удалятся автоматически"],"a":0},"result":"Откроется в Sheets; при желании — «Файл → Сохранить как Google Таблицы».","why":"Диск поддерживает форматы Office; для полноценной совместной работы удобно преобразовать в формат Google."}]
   </script></div>
 </section>
 
@@ -711,9 +711,9 @@ code{color:var(--accent)}
   <p class="lead-p">Хорошая структура папок повторяет этапы исследования: <b>план → инструменты → исходные данные → анализ → отчёт</b>, а рядом — источники. Имя файла отвечает на вопросы «что, какая версия, когда».</p>
   <div class="table-wrap"><div class="cap">Таблица 14.2. Правила именования файлов</div>
   <table><thead><tr><th>Правило</th><th>Хорошо ✓</th><th>Плохо ✕</th></tr></thead><tbody>
-    <tr><td>Называет содержание</td><td><code>anketa_bosh_vaqt</code></td><td><code>Yangi hujjat (3)</code></td></tr>
+    <tr><td>Называет содержание</td><td><code>anketa_bosh_vaqt</code></td><td><code>Новый документ (3)</code></td></tr>
     <tr><td>Номер версии</td><td><code>anketa_v3</code></td><td><code>anketa_final_final2</code></td></tr>
-    <tr><td>Дата YYYY-MM-DD</td><td><code>javoblar_2026-11-28</code></td><td><code>javoblar 28 noyabr</code></td></tr>
+    <tr><td>Дата YYYY-MM-DD</td><td><code>javoblar_2026-11-28</code></td><td><code>ответы 28 ноября</code></td></tr>
     <tr><td>_ вместо пробела</td><td><code>intervyu_01_audio</code></td><td><code>intervyu 1 audio yozuv</code></td></tr>
     <tr><td>Без персональных данных</td><td><code>intervyu_R07</code></td><td><code>intervyu_Gulnora_Hasanova</code></td></tr>
   </tbody></table></div>
@@ -743,26 +743,26 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a14-drive'); if(!w) return;
     var P=['01_Reja','02_Vositalar','03_Xom_malumot 🔒','04_Tahlil','05_Hisobot','06_Manbalar'];
-    var F=[['📝','tadqiqot_rejasi_v2.docx',0,'Проблема, цель, задачи — этап планирования.'],['📄','anketa_v3_2026-11-20.docx',1,'Анкета — инструмент сбора данных.'],['📄','rozilik_shakli_namuna.pdf',1,'Форма информированного согласия тоже относится к инструментам исследования (пустой образец).'],['📄','intervyu_savollari.docx',1,'Инструкция к интервью — инструмент.'],['📊','Forms_javoblari (Sheets)',2,'Сырые ответы из Forms — только в папке с ограниченным доступом.'],['🎙','intervyu_R07_audio.mp3',2,'Аудиозапись позволяет определить личность — это сырые данные, доступ ограничен.'],['📊','kodlash_kitobi.xlsx',3,'Кодировочная книга (список кодов ответов) относится к этапу анализа.'],['📊','tahlil_nusxa_anonim.xlsx',3,'Анализ проводится на анонимизированной копии.'],['📝','hisobot_qoralama_v1.docx',4,'Hisobot matni.'],['📽','taqdimot_himoya.pptx',4,'Презентация — представление результатов.'],['📕','Granovetter_1973_weak_ties.pdf',5,'Научная статья — литература/источник.'],['📊','stat_uz_yoshlar_2024.xlsx',5,'Официальная статистика — источник вторичных данных, а не ваши собственные сырые данные.']];
+    var F=[['📝','tadqiqot_rejasi_v2.docx',0,'Проблема, цель, задачи — этап планирования.'],['📄','anketa_v3_2026-11-20.docx',1,'Анкета — инструмент сбора данных.'],['📄','rozilik_shakli_namuna.pdf',1,'Форма информированного согласия тоже относится к инструментам исследования (пустой образец).'],['📄','intervyu_savollari.docx',1,'Гайд интервью — инструмент.'],['📊','Forms_javoblari (Sheets)',2,'Сырые ответы из Forms — только в папке с ограниченным доступом.'],['🎙','intervyu_R07_audio.mp3',2,'Аудиозапись позволяет опознать человека — сырые данные, ограниченный доступ.'],['📊','kodlash_kitobi.xlsx',3,'Кодовая книга (список кодов ответов) относится к этапу анализа.'],['📊','tahlil_nusxa_anonim.xlsx',3,'Анализ проводят на обезличенной копии.'],['📝','hisobot_qoralama_v1.docx',4,'Текст отчёта.'],['📽','taqdimot_himoya.pptx',4,'Презентация — представление результатов.'],['📕','Granovetter_1973_weak_ties.pdf',5,'Научная статья — литература/источник.'],['📊','stat_uz_yoshlar_2024.xlsx',5,'Официальная статистика — источник вторичных данных, а не ваши сырые данные.']];
     var list=w.querySelector('.a14d-list');
     w.querySelector('.a14d-tree').innerHTML=P.map(function(p){return '<span>📁 <b>'+p+'</b></span>';}).join('');
     F.forEach(function(f){ var d=document.createElement('div'); d.className='a14d-f';
-      d.innerHTML='<span>'+f[0]+'</span><span class="nm">'+f[1]+'</span><select aria-label="Papka"><option value="-1">— papkani tanlang —</option>'+P.map(function(p,i){return '<option value="'+i+'">'+p+'</option>';}).join('')+'</select><span class="e"></span>';
+      d.innerHTML='<span>'+f[0]+'</span><span class="nm">'+f[1]+'</span><select aria-label="Papka"><option value="-1">— выберите папку —</option>'+P.map(function(p,i){return '<option value="'+i+'">'+p+'</option>';}).join('')+'</select><span class="e"></span>';
       list.appendChild(d); });
     var rows=list.querySelectorAll('.a14d-f');
     w.querySelector('.a14d-chk').addEventListener('click',function(){
       var ok=0;
       rows.forEach(function(r,i){ var v=+r.querySelector('select').value, t=v===F[i][2]; if(t) ok++; r.className='a14d-f '+(t?'ok':'no'); r.querySelector('.e').textContent='→ '+P[F[i][2]]+': '+F[i][3]; });
-      var res=w.querySelector('.a14d-res'); res.textContent=(ok===F.length?'🏆 ':'')+ok+' / '+F.length+' to‘g‘ri'+(ok===F.length?' — диск в образцовом порядке!':'. Qizil fayllar ostidagi izohni o‘qing.'); res.style.color=ok===F.length?'var(--ok)':'var(--warn)';
+      var res=w.querySelector('.a14d-res'); res.textContent=(ok===F.length?'🏆 ':'')+ok+' / '+F.length+' верно'+(ok===F.length?' — на диске образцовый порядок!':'. Прочитайте пояснения под красными файлами.'); res.style.color=ok===F.length?'var(--ok)':'var(--warn)';
     });
     w.querySelector('.a14d-rs').addEventListener('click',function(){ rows.forEach(function(r){ r.className='a14d-f'; r.querySelector('select').value='-1'; }); w.querySelector('.a14d-res').textContent=''; });
   })();
   </script>
 
   <div class="w-quiz" data-title="Какое имя файла лучшее?"><script type="application/json">
-  [{"q":"Анкета после третьей правки, 20 ноября 2026 года:","o":["anketa_v3_2026-11-20","Anketa YANGI (3)","anketa_final_oxirgi","20 noyabr anketa uchinchi"],"a":0,"e":"Содержание + версия + дата в формате ISO."},
-   {"q":"Запись интервью с респондентом № 7:","o":["intervyu_R07_audio","intervyu_Gulnora_audio","audio_yangi","Интервью R7 Гулноре 19 лет"],"a":0,"e":"Имя человека в названии файла не используется — применяется код."},
-   {"q":"Анонимизированная таблица для анализа:","o":["tahlil_anonim_2026-11-28","jadval","hamma_javoblar_ismlar_bilan","nusxa nusxasi"],"a":0,"e":"Имя сообщает о содержании и состоянии файла."}]
+  [{"q":"Анкета в третьей редакции, 20 ноября 2026 года:","o":["anketa_v3_2026-11-20","Anketa YANGI (3)","anketa_final_oxirgi","20 noyabr anketa uchinchi"],"a":0,"e":"Содержание + версия + дата ISO."},
+   {"q":"Запись интервью с 7-м респондентом:","o":["intervyu_R07_audio","intervyu_Gulnora_audio","audio_yangi","R7 intervyu Gulnora 19 yosh"],"a":0,"e":"Имя человека не пишут в имени файла — используют код."},
+   {"q":"Обезличенная таблица для анализа:","o":["tahlil_anonim_2026-11-28","таблица","hamma_javoblar_ismlar_bilan","копия копии"],"a":0,"e":"Имя говорит о содержимом и состоянии файла."}]
   </script></div>
 </section>
 
@@ -808,15 +808,15 @@ code{color:var(--accent)}
   <script>
   (function(){
     var COLS='ABCDEFGH'.split('');
-    var HEAD=['Kod','Jins','Yosh','Kurs','Soat','Qoniqish'];
-    var DATA=[['R01','Erkak',18,1,3,4],['R02','Ayol',19,1,5,3],['R03','Ayol',18,1,2,5],['R04','Erkak',20,2,4,3],['R05','Ayol',21,3,6,2],['R06','Erkak',19,2,1,5],['R07','Ayol',20,2,3,4],['R08','Erkak',22,4,2,4]];
+    var HEAD=['Kod','Пол','Возраст','Курс','Час','Qoniqish'];
+    var DATA=[['R01','Erkak',18,1,3,4],['R02','Женский',19,1,5,3],['R03','Женский',18,1,2,5],['R04','Erkak',20,2,4,3],['R05','Женский',21,3,6,2],['R06','Erkak',19,2,1,5],['R07','Женский',20,2,3,4],['R08','Erkak',22,4,2,4]];
     window.a14Sheet=function(id,TASKS){
       var w=document.getElementById(id); if(!w) return;
       var raw, who, sel='H2', marks={}, inp=w.querySelector('.a14s-fx input'), tbl=w.querySelector('table');
       function init(){ raw={}; who={}; marks={};
         HEAD.forEach(function(h,i){ raw[COLS[i]+'1']=h; });
         DATA.forEach(function(r,ri){ r.forEach(function(v,ci){ raw[COLS[ci]+(ri+2)]=String(v); }); });
-        raw.G1='Ko‘rsatkich'; raw.H1='Результат';
+        raw.G1='Показатель'; raw.H1='Результат';
         TASKS.forEach(function(t,i){ raw['G'+(i+2)]=t.lbl; }); }
       /* ---- formula engine ---- */
       function tokens(s){
@@ -855,7 +855,7 @@ code{color:var(--accent)}
           if(t.v==='('){ eat('('); var x=expr(); eat(')'); return x; }
           if(t.t==='n'||t.t==='s'){ eat(); return t.v; }
           if(t.t==='r'){ eat(); var refs=expand(t.v); if(refs.length===1) return val(refs[0],d); return refs.map(function(r){return val(r,d);}); }
-          if(t.t==='f'){ eat(); if(!FN[t.v]) throw 'noma’lum funksiya '+t.v; eat('('); var args=[]; if(peek()&&peek().v!==')'){ args.push(expr()); while(peek()&&(peek().v===','||peek().v===';')){ eat(); args.push(expr()); } } eat(')'); return FN[t.v](args); }
+          if(t.t==='f'){ eat(); if(!FN[t.v]) throw 'неизвестная функция '+t.v; eat('('); var args=[]; if(peek()&&peek().v!==')'){ args.push(expr()); while(peek()&&(peek().v===','||peek().v===';')){ eat(); args.push(expr()); } } eat(')'); return FN[t.v](args); }
           throw 'sintaksis'; }
         var r=expr(); if(p<T.length) throw 'sintaksis'; if(Array.isArray(r)) throw 'diapazon'; return r;
       }
@@ -882,12 +882,12 @@ code{color:var(--accent)}
       init(); draw(); listTasks(null);
     };
     window.a14Sheet('a14-sheet',[
-      {lbl:'O‘rtacha yosh',d:'Средний возраст респондентов.',f:'=AVERAGE(C2:C9)',h:'=AVERAGE(C2:C9)'},
-      {lbl:'Ayollar soni',d:'Сколько респондентов — женщины?',f:'=COUNTIF(B2:B9,"Ayol")',h:'COUNTIF(diapazon; "Ayol") — shart qo‘shtirnoqda.'},
-      {lbl:'Ayollar ulushi, %',d:'Доля женщин в процентах (от всех респондентов).',f:'=COUNTIF(B2:B9,"Ayol")/COUNT(C2:C9)*100',h:'Ayollar sonini (H3) respondentlar soniga bo‘lib, 100 ga ko‘paytiring: =H3/COUNT(C2:C9)*100.'},
-      {lbl:'Наибольшее число часов',d:'Ежедневное время в соцсетях (в часах) у респондента, проводящего там больше всех времени.',f:'=MAX(E2:E9)',h:'MAX funksiyasi.'},
-      {lbl:'Удовлетворённость женщин (ср.)',d:'Средний балл удовлетворённости учёбой у женщин.',f:'=AVERAGEIF(B2:B9,"Ayol",F2:F9)',h:'AVERAGEIF(shart_diapazoni; "Ayol"; o‘rtacha_diapazon).'},
-      {lbl:'4+ soat (kishi)',d:'Число тех, кто проводит там 4 часа в день и более.',f:'=COUNTIF(E2:E9,">=4")',h:'Sonli shartni ham qo‘shtirnoqqa oling: ">=4".'}
+      {lbl:'Средний возраст',d:'Средний возраст респондентов.',f:'=AVERAGE(C2:C9)',h:'=AVERAGE(C2:C9)'},
+      {lbl:'Число женщин',d:'Сколько респондентов — женщины?',f:'=COUNTIF(B2:B9,"Ayol")',h:'COUNTIF(диапазон; "Ayol") — условие в кавычках.'},
+      {lbl:'Доля женщин, %',d:'Доля женщин в процентах (от всех респондентов).',f:'=COUNTIF(B2:B9,"Ayol")/COUNT(C2:C9)*100',h:'Разделите число женщин (H3) на число респондентов и умножьте на 100: =H3/COUNT(C2:C9)*100.'},
+      {lbl:'Наибольшее число часов',d:'Часы в день у респондента, проводящего в соцсетях больше всех времени.',f:'=MAX(E2:E9)',h:'Функция MAX.'},
+      {lbl:'Удовлетворённость женщин (ср.)',d:'Средний балл удовлетворённости учёбой у женщин.',f:'=AVERAGEIF(B2:B9,"Ayol",F2:F9)',h:'AVERAGEIF(диапазон_условия; "Ayol"; диапазон_усреднения).'},
+      {lbl:'4+ часа (чел.)',d:'Число проводящих 4 часа в день и больше.',f:'=COUNTIF(E2:E9,">=4")',h:'Числовое условие тоже берите в кавычки: ">=4".'}
     ]);
   })();
   </script>
@@ -896,14 +896,14 @@ code{color:var(--accent)}
   <h3>Этикет совместного редактирования</h3>
   <div class="table-wrap"><div class="cap">Таблица 14.3. Инструменты совместной работы в Sheets</div>
   <table><thead><tr><th>Инструмент</th><th>Где</th><th>Когда используется</th></tr></thead><tbody>
-    <tr><td>Комментарий и <code>@ism</code></td><td>Правая кнопка → Комментарий</td><td>«@Malika, а разве возраст R05 в анкете не 23?» — назначается задача</td></tr>
+    <tr><td>Комментарий и <code>@имя</code></td><td>Правая кнопка → Комментарий</td><td>«@Malika, а разве возраст R05 в анкете не 23?» — назначается задача</td></tr>
     <tr><td>История ячейки</td><td>Правая кнопка → Показать историю изменений</td><td>Выяснить, кто и когда изменил значение</td></tr>
     <tr><td>История версий</td><td>Файл → История версий</td><td>Восстановить прежнее состояние, дать имя важной версии</td></tr>
     <tr><td>Защищённый диапазон</td><td>Данные → Защитить листы и диапазоны</td><td>Защитить столбцы исходных данных от случайных изменений</td></tr>
     <tr><td>Режим фильтрации</td><td>Данные → Создать фильтр-представление</td><td>Каждый работает со своим фильтром, не мешая другим</td></tr>
   </tbody></table></div>
   <div class="w-order" data-title="Порядок исправления ошибки в команде" data-desc="Вы нашли в таблице подозрительное значение. Восстановите правильную последовательность действий."><script type="application/json">
-  ["Открыть историю ячейки и посмотреть, кто и когда ввёл значение","Проверить первоисточник (ответ в Forms или бумажную анкету)","Оставить в ячейке комментарий с @именем и уведомить ответственного","Исправить значение после согласования","Отметить комментарий как «решённый»"]
+  ["Открыть историю ячейки и увидеть, кто и когда ввёл значение","Проверить первоисточник (ответ в Forms или бумажную анкету)","Оставить на ячейке комментарий с @именем, чтобы сообщить ответственному","Исправить значение после согласования","Отметить комментарий как «решён»"]
   </script></div>
 </section>
 
@@ -935,29 +935,29 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a14-share'); if(!w) return;
-    var R=[['none','Kirish yo‘q'],['view','Ko‘ruvchi'],['comment','Sharhlovchi'],['edit','Muharrir']];
-    var G=[['restricted','🔒 Cheklangan'],['link_view','🌐 Все, у кого есть ссылка — читатель'],['link_edit','🌐 Все, у кого есть ссылка — редактор']];
+    var R=[['none','Нет доступа'],['view','Читатель'],['comment','Sharhlovchi'],['edit','Редактор']];
+    var G=[['restricted','🔒 Доступ ограничен'],['link_view','🌐 Все, у кого есть ссылка, — читатель'],['link_edit','🌐 Все, у кого есть ссылка, — редактор']];
     var PPL=['👨‍🏫 Научный руководитель','👩 Malika','🧑 Javohir','🙋 Sardor'];
     var S=[
-      {f:'03_Xom_malumot/javoblar_ism_telefon.xlsx',d:'Сырые ответы из Forms: в них есть имена и телефоны респондентов.',p:[['view','comment'],['edit'],['none'],['none']],g:['restricted'],e:['Руководителю достаточно просмотра или комментариев.','Работает вместе с аналитиком — редактор.','Intervyuer anketani Forms havolasi orqali to‘ldiradi; shaxsiy ma’lumotlar jadvaliga kirishi shart emas.','Не участник проекта — доступа нет.'],ge:'Персональные данные — только «Ограниченный доступ».'},
-      {f:'02_Vositalar/anketa_v3.docx',d:'Черновик анкеты: руководитель и интервьюер должны высказать замечания, текст пишете вы и Малика.',p:[['comment'],['edit'],['comment'],['none']],g:['restricted'],e:['Высказывает замечания, сам не пишет — комментатор.','Hammuallif — muharrir.','Даёт отзыв по опыту работы в поле — комментатор.','Не участник проекта.'],ge:'Черновик пока не открывают для всех.'},
-      {f:'05_Hisobot/taqdimot_natijalar_anonim.pptx',d:'Итоговая презентация (только анонимные, обобщённые результаты). Участники конференции должны иметь возможность смотреть её по ссылке.',p:[['view','comment','edit'],['edit'],['view','comment'],['none','view']],g:['link_view'],e:['Руководитель может иметь любую роль.','Hammuallif — muharrir.','Достаточно просмотра или комментариев.','Ссылка открыта, поэтому отдельно добавлять не нужно.'],ge:'Anonim natijalar — havola orqali faqat ko‘rish uchun ochish mumkin; tahrirlash huquqi ommaga berilmaydi.'},
-      {f:'03_Xom_malumot/kalit_kod_ism.xlsx',d:'Файл-ключ: R01 → имя респондента. Эта таблица должна быть только у руководителя проекта (у вас, владельца файла).',p:[['none'],['none'],['none'],['none']],g:['restricted'],e:['В файл-ключ не заходит никто.','Аналитик работает с таблицей с псевдонимами — ключ ему не нужен.','Kerak emas.','Kerak emas.'],ge:'Самый секретный файл — только владелец.'}
+      {f:'03_Xom_malumot/javoblar_ism_telefon.xlsx',d:'Сырые ответы из Forms: есть имена и телефоны респондентов.',p:[['view','comment'],['edit'],['none'],['none']],g:['restricted'],e:['Руководителю достаточно просмотра или комментирования.','Аналитик работает с ним — редактор.','Интервьюер заполняет анкету по ссылке Forms; доступ к таблице с личными данными ему не нужен.','Не участник проекта — доступа нет.'],ge:'Персональные данные — только «Ограничен».'},
+      {f:'02_Vositalar/anketa_v3.docx',d:'Черновик анкеты: руководитель и интервьюер должны высказать замечания, текст пишете вы и Малика.',p:[['comment'],['edit'],['comment'],['none']],g:['restricted'],e:['Даёт замечания, сам не пишет — комментатор.','Соавтор — редактор.','Даёт замечания из полевого опыта — комментатор.','Не участник проекта.'],ge:'Черновик пока не открывают для всех.'},
+      {f:'05_Hisobot/taqdimot_natijalar_anonim.pptx',d:'Итоговая презентация (только анонимные агрегированные результаты). Участники конференции должны иметь возможность посмотреть её по ссылке.',p:[['view','comment','edit'],['edit'],['view','comment'],['none','view']],g:['link_view'],e:['У руководителя может быть любая роль.','Соавтор — редактор.','Достаточно просмотра или комментирования.','Ссылка открыта, поэтому отдельно добавлять не обязательно.'],ge:'Анонимные результаты можно открыть по ссылке только для просмотра; права редактирования всем не дают.'},
+      {f:'03_Xom_malumot/kalit_kod_ism.xlsx',d:'Файл-ключ: R01 → имя респондента. Эта таблица должна быть только у руководителя проекта (у вас, владельца файла).',p:[['none'],['none'],['none'],['none']],g:['restricted'],e:['Доступа к файлу-ключу нет ни у кого.','Аналитик работает с таблицей под псевдонимами — ключ не нужен.','Не нужен.','Не нужен.'],ge:'Самый секретный файл — только для владельца.'}
     ];
     var list=w.querySelector('.a14h-list'), sc={};
     S.forEach(function(s,i){
       var c=document.createElement('div'); c.className='a14h-sc';
       var h='<div class="a14h-fn">📄 '+s.f+'</div><div class="a14h-ds">'+s.d+'</div><div class="a14h-g">';
       PPL.forEach(function(p,j){ h+='<span>'+p+'</span><select data-p="'+j+'" aria-label="'+p+' huquqi">'+R.map(function(r){return '<option value="'+r[0]+'">'+r[1]+'</option>';}).join('')+'</select>'; });
-      h+='<span><b>Umumiy kirish</b></span><select data-g="1" aria-label="Umumiy kirish">'+G.map(function(g){return '<option value="'+g[0]+'">'+g[1]+'</option>';}).join('')+'</select></div><button class="btn sm primary" type="button">✔ Сохранить и проверить</button><div class="a14h-fb"></div>';
+      h+='<span><b>Общий доступ</b></span><select data-g="1" aria-label="Umumiy kirish">'+G.map(function(g){return '<option value="'+g[0]+'">'+g[1]+'</option>';}).join('')+'</select></div><button class="btn sm primary" type="button">✔ Сохранить и проверить</button><div class="a14h-fb"></div>';
       c.innerHTML=h; list.appendChild(c);
       c.querySelector('button').addEventListener('click',function(){
         var xato=[];
         PPL.forEach(function(p,j){ var v=c.querySelector('[data-p="'+j+'"]').value; if(s.p[j].indexOf(v)<0) xato.push('<b>'+p+'</b>: '+s.e[j]); });
-        var g=c.querySelector('[data-g]').value; if(s.g.indexOf(g)<0) xato.push('<b>Umumiy kirish</b>: '+s.ge);
+        var g=c.querySelector('[data-g]').value; if(s.g.indexOf(g)<0) xato.push('<b>Общий доступ</b>: '+s.ge);
         var ok=!xato.length; sc[i]=ok?1:0; c.className='a14h-sc '+(ok?'ok':'no');
-        c.querySelector('.a14h-fb').innerHTML=ok?'✅ Верно! Полностью соответствует принципу минимальных прав. '+s.ge:'❌ Tuzatish kerak:<br>'+xato.join('<br>');
-        var n=0; for(var k in sc) n+=sc[k]; w.querySelector('.a14h-tot').textContent='Natija: '+n+' / '+S.length;
+        c.querySelector('.a14h-fb').innerHTML=ok?'✅ Верно! Полностью соответствует принципу минимальных прав. '+s.ge:'❌ Нужно исправить:<br>'+xato.join('<br>');
+        var n=0; for(var k in sc) n+=sc[k]; w.querySelector('.a14h-tot').textContent='Результат: '+n+' / '+S.length;
       });
     });
   })();
@@ -989,7 +989,7 @@ code{color:var(--accent)}
       <ul class="a14s-tasks"></ul>
     </div>
     <script>
-    (function(){ if(window.a14Sheet) window.a14Sheet('a14-boss',[{lbl:'Soat farqi (A − E)',d:'Разница между средним ежедневным временем женщин и мужчин (одна формула).',f:'=AVERAGEIF(B2:B9,"Ayol",E2:E9)-AVERAGEIF(B2:B9,"Erkak",E2:E9)',h:'Соедините два AVERAGEIF знаком минус.'}]); })();
+    (function(){ if(window.a14Sheet) window.a14Sheet('a14-boss',[{lbl:'Разница часов (A − E)',d:'Разница средних часов в день у женщин и мужчин (одной формулой).',f:'=AVERAGEIF(B2:B9,"Ayol",E2:E9)-AVERAGEIF(B2:B9,"Erkak",E2:E9)',h:'Соедините два AVERAGEIF знаком минус.'}]); })();
     </script>
     <p style="margin-top:12px;font-size:.92rem;color:var(--text-2)"><b>Подсказка для интерпретации:</b> даже если разница составит 1,5 часа, по выборке из 8 человек нельзя заключить, что «все женщины проводят больше времени», — это лишь предварительное наблюдение, относящееся только к этой группе (лекции 8–9).</p>
   </div>
@@ -998,11 +998,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Какая формула вычисляет средний балл удовлетворённости у респондентов-мужчин?","o":["=AVERAGEIF(B2:B9,\"Erkak\",F2:F9)","=AVERAGE(\"Erkak\")","=COUNTIF(F2:F9,\"Erkak\")","=AVERAGEIF(F2:F9,\"Erkak\",B2:B9)"],"a":0,"e":"Сначала диапазон условия (пол), затем условие, затем диапазон, по которому берётся среднее."},
-   {"q":"Малика должна только просматривать таблицу и оставлять комментарии. Какая роль?","o":["Sharhlovchi","Muharrir","Ko‘ruvchi","Egasi"],"a":0,"e":"Комментатор оставляет комментарии, но не редактирует."},
-   {"q":"В какой папке вы сохраните таблицу с именами респондентов?","o":["03_Xom_malumot (с ограниченным доступом)","05_Hisobot","06_Manbalar","В корне «Моего диска», открытой для всех"],"a":0,"e":"Сырые данные хранятся в отдельной папке с ограниченным доступом."},
-   {"q":"Что вы сделаете, чтобы узнать, кто изменил значение в таблице?","o":["Посмотрю историю ячейки","Напишу всем в Telegram","Удалю файл и создам заново","Formula yozaman"],"a":0,"e":"Правая кнопка → Показать историю редактирования."},
-   {"q":"Что нужно сделать с пунктом «Редакторы могут изменять разрешения и открывать доступ» для конфиденциального файла?","o":["O‘chirish","Yoqib qo‘yish","Farqi yo‘q","Сделать файл общедоступным"],"a":0,"e":"Иначе редактор сможет открыть файл и другим."}]
+  [{"q":"Какая формула считает средний балл удовлетворённости у мужчин?","o":["=AVERAGEIF(B2:B9,\"Erkak\",F2:F9)","=AVERAGE(\"Erkak\")","=COUNTIF(F2:F9,\"Erkak\")","=AVERAGEIF(F2:F9,\"Erkak\",B2:B9)"],"a":0,"e":"Сначала диапазон условия (пол), затем условие, потом диапазон усреднения."},
+   {"q":"Малика должна только смотреть таблицу и оставлять комментарии. Какая роль?","o":["Комментатор","Редактор","Читатель","Владелец"],"a":0,"e":"Комментатор оставляет комментарии, но не редактирует."},
+   {"q":"В какой папке хранить таблицу с именами респондентов?","o":["03_Xom_malumot (ограниченный доступ)","05_Hisobot","06_Manbalar","В корне Моего диска, открыто всем"],"a":0,"e":"Сырые данные — в отдельной папке с ограниченным доступом."},
+   {"q":"Как узнать, кто изменил значение в таблице?","o":["Посмотрю историю ячейки","Напишу всем в Telegram","Удалю файл и создам заново","Напишу формулу"],"a":0,"e":"Правая кнопка → Показать историю изменений."},
+   {"q":"Что сделать с пунктом «Редакторы могут менять права доступа и делиться» для секретного файла?","o":["Удаление","Включить","Нет разницы","Сделать файл публичным"],"a":0,"e":"Иначе редактор сможет поделиться файлом с другими."}]
   </script></div>
 </section>
 
@@ -1030,7 +1030,7 @@ code{color:var(--accent)}
     <li>В отчёт добавьте скриншоты структуры папок, формул (Вид → Показать формулы) и окна доступа.</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание: тема опроса"><script type="application/json">
-  ["Ежедневная продолжительность сна студентов и успеваемость","Частота пользования общественным транспортом и удовлетворённость","Структура ежемесячных расходов студентов","Время, затрачиваемое на чтение книг (в неделю)","Занятия спортом и настроение","Количество онлайн-покупок и способ оплаты","Подработка и пропуски занятий","Ежедневное время в соцсетях и сон","Удовлетворённость условиями проживания в общежитии","Влияние родителей на выбор профессии (шкала 1–5)","Привычки питания: дома и вне дома","Участие в волонтёрской деятельности и мотивация"]
+  ["Продолжительность сна студентов и их успеваемость","Частота пользования общественным транспортом и удовлетворённость","Структура месячных расходов студентов","Время, затрачиваемое на чтение книг (в неделю)","Занятия спортом и настроение","Число онлайн-покупок и способ оплаты","Подработка и пропуски занятий","Ежедневное время в соцсетях и сон","Удовлетворённость условиями общежития","Влияние родителей на выбор профессии (шкала 1–5)","Привычки питания: дома и вне дома","Участие в волонтёрстве и мотивация"]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1251,7 +1251,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1263,7 +1263,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Запомните горячие клавиши');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' или ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1374,7 +1374,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

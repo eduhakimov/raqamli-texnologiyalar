@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/1_Maruza_darslari/03_Sotsiologik_malumotlar_bazalari_va_ularni_boshqarish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/1_Maruza_darslari/03_Sotsiologik_malumotlar_bazalari_va_ularni_boshqarish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/1_Maruza_darslari/03_Sotsiologik_malumotlar_bazalari_va_ularni_boshqarish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/1_Maruza_darslari/03_Sotsiologik_malumotlar_bazalari_va_ularni_boshqarish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/1_Maruza_darslari/03_Sotsiologik_malumotlar_bazalari_va_ularni_boshqarish.html">
 </head>
 <body data-prog="rat">
-<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "rat", "title": "社会学数据库及其管理", "lead": "你调查了600名学生。回答分散在Telegram、两个Excel文件和一本笔记本里。一个月后导师问：“来自阿萨卡的二年级女生每周在社交网络上花多少小时？”找到答案需要一天还是一秒钟，取决于这些数据<b>是如何存储的</b>。本课你将学习什么是数据库及其组成要素，数据的录入、排序、检索、更新和管理原则，以及社会学家如何使用知名数据库。", "duration": "2 个学时（80 分钟）", "goals": ["解释数据库、数据库管理系统、表、记录、字段和键等概念", "为社会学数据设计结构正确的表格（一行——一名受访者，一列——一个变量）", "选择主键并关联受访者表和答案表", "在模拟器和简单的 SQL 查询中完成数据的录入、排序、查找、更新和删除（CRUD）操作", "说明如何利用国际和国内的社会学数据来源（ESS、WVS、开放数据门户）", "在使用数据库时遵守匿名化、备份和访问权限规则"], "plan": ["数据库的概念、基本要素及其对系统存储社会学数据的意义", "数据录入、排序、查找、更新和管理的原则", "在社会学研究中有效利用数据库的途径"], "file": "03_Sotsiologik_malumotlar_bazalari_va_ularni_boshqarish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "rat", "title": "社会学数据库及其管理", "lead": "你调查了600名学生。回答分散在Telegram、两个Excel文件和一本笔记本里。一个月后导师问：“来自阿萨卡的二年级女生每周在社交网络上花多少小时？”找到答案需要一天还是一秒钟，取决于这些数据<b>是如何存储的</b>。本课你将学习什么是数据库及其组成要素，数据的录入、排序、检索、更新和管理原则，以及社会学家如何使用知名数据库。", "duration": "2课时（80分钟）", "goals": ["解释数据库、数据库管理系统、表、记录、字段和键等概念", "为社会学数据设计结构正确的表格（一行——一名受访者，一列——一个变量）", "选择主键并关联受访者表和答案表", "在模拟器和简单的 SQL 查询中完成数据的录入、排序、查找、更新和删除（CRUD）操作", "说明如何利用国际和国内的社会学数据来源（ESS、WVS、开放数据门户）", "在使用数据库时遵守匿名化、备份和访问权限规则"], "plan": ["数据库的概念、基本要素及其对系统存储社会学数据的意义", "数据录入、排序、查找、更新和管理的原则", "在社会学研究中有效利用数据库的途径"], "file": "03_Sotsiologik_malumotlar_bazalari_va_ularni_boshqarish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◎</span><span>数字信息技术</span></a>
@@ -659,16 +659,16 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"数据库","d":"一个有条理的，相互关联的数据库，它是关于一个特定的主题：受访者，答案，问题."},
-   {"t":"MBBT (DBMS)","d":"数据库管理系统：创建，填充，查询和保护数据库的软件 （MS Access，MySQL，PostgreSQL，SQLite）."},
-   {"t":"Jadval (table)","d":"关系数据库的基本元素是列和行结构."},
-   {"t":"Yozuv (record)","d":"一个表中的每一行是关于一个对象的信息.在社会学中，通常是一个受访者."},
-   {"t":"Maydon (field)","d":"列表中的一个参数是年龄，性别和地区."},
-   {"t":"主键（primary key）","d":"每个记录的唯一标识字段是： respondent_id. 它不会重复或空白."},
-   {"t":"外键（foreign key）","d":"Boshqa jadvalning birlamchi kalitiga ishora qiluvchi maydon: javoblar.respondent_id → respondentlar.id."},
-   {"t":"SQL","d":"结构化查询语言 （Structured Query Language） 是一种与关系数据库相关的语言：选择，插入，更新和删除."},
-   {"t":"CRUD","d":"创建，阅读，更新，删除：数据库中的四个基本操作."},
-   {"t":"编码书 （codebook）","d":"Har bir maydon nimani bildirishi, qanday kodlanganini (1 — erkak, 2 — ayol) tavsiflovchi hujjat; ma’lumotlar lug‘ati."}
+   {"t":"数据库（database）","d":"围绕特定主题、结构有序且相互关联的数据集合：受访者、回答、问题。"},
+   {"t":"数据库管理系统（DBMS）","d":"数据库管理系统：用于创建、填充、查询和保护数据库的软件（MS Access、MySQL、PostgreSQL、SQLite）。"},
+   {"t":"表（table）","d":"关系数据库的基本元素：由行和列组成的结构。"},
+   {"t":"记录（record）","d":"表中的一行是关于一个对象的数据。在社会学中通常对应一名受访者。"},
+   {"t":"字段（field）","d":"表中的一列是一个特征（变量）：年龄、性别、地区。"},
+   {"t":"主键（primary key）","d":"唯一标识每条记录的字段：respondent_id。它不重复，也不为空。"},
+   {"t":"外键（foreign key）","d":"引用另一张表主键的字段：javoblar.respondent_id → respondentlar.id。"},
+   {"t":"SQL","d":"Structured Query Language——操作关系数据库的语言：SELECT、INSERT、UPDATE、DELETE。"},
+   {"t":"CRUD","d":"Create、Read、Update、Delete——创建、读取（查找）、更新、删除：数据库的四种基本操作。"},
+   {"t":"编码手册（codebook）","d":"说明每个字段的含义及编码方式（1——男，2——女）的文档；即数据字典。"}
   ]
   </script></div>
 </section>
@@ -687,7 +687,7 @@ code{color:var(--accent)}
         <rect x="40" y="78" width="460" height="30" rx="6" fill="#FDE68A"/>
         <g fill="#1A2233"><text x="60" y="98">1</text><text x="140" y="98">女</text><text x="220" y="98">19</text><text x="300" y="98">安集延</text><text x="410" y="98">3.5</text></g>
         <rect x="40" y="112" width="460" height="30" rx="6" fill="#F7F5F0" stroke="#D6D3CC"/>
-        <g fill="#1A2233"><text x="60" y="132">2</text><text x="140" y="132">erkak</text><text x="220" y="132">21</text><text x="300" y="132">Asaka</text><text x="410" y="132">2.0</text></g>
+        <g fill="#1A2233"><text x="60" y="132">2</text><text x="140" y="132">男</text><text x="220" y="132">21</text><text x="300" y="132">Asaka</text><text x="410" y="132">2.0</text></g>
         <rect x="40" y="146" width="460" height="30" rx="6" fill="#F7F5F0" stroke="#D6D3CC"/>
         <g fill="#1A2233"><text x="60" y="166">3</text><text x="140" y="166">女</text><text x="220" y="166">20</text><text x="300" y="166">Xonobod</text><text x="410" y="166">4.0</text></g>
         <rect x="206" y="34" width="62" height="148" rx="10" fill="none" stroke="#F2706A" stroke-width="2.5" stroke-dasharray="6 4"/>
@@ -705,7 +705,7 @@ code{color:var(--accent)}
 
   <div class="table-wrap"><div class="cap">表 3.1 数据库术语及其社会学“对应说法”</div>
   <table><thead><tr><th>数据库术语</th><th>同义词</th><th>在社会学中</th></tr></thead><tbody>
-    <tr><td>表格</td><td>relation、table</td><td>调查结果数据集</td></tr>
+    <tr><td>排班表</td><td>relation、table</td><td>调查结果数据集</td></tr>
     <tr><td>记录</td><td>行，record、row</td><td>一名受访者（或一个家庭、社区、帖子）</td></tr>
     <tr><td>字段</td><td>列，field、column、属性</td><td>变量（variable）：年龄、性别、看法</td></tr>
     <tr><td>字段类型</td><td>data type</td><td>测量类型：数值（年龄）、文本（评论）、日期</td></tr>
@@ -725,12 +725,12 @@ code{color:var(--accent)}
     <svg viewBox="0 0 660 200" role="img" aria-label="关联表">
       <defs><marker id="m03-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#465068"/></marker></defs>
       <g font-family="Nunito, sans-serif" font-size="13">
-        <rect x="20" y="30" width="180" height="140" rx="14" fill="#99F6E4"/><text x="110" y="54" text-anchor="middle" font-weight="700" fill="#1A2233">respondentlar</text>
+        <rect x="20" y="30" width="180" height="140" rx="14" fill="#99F6E4"/><text x="110" y="54" text-anchor="middle" font-weight="700" fill="#1A2233">名受访者</text>
         <g fill="#1A2233"><text x="36" y="82">🔑 id</text><text x="36" y="104">性别</text><text x="36" y="126">tug_yil</text><text x="36" y="148">地区</text></g>
         <rect x="240" y="30" width="180" height="140" rx="14" fill="#FDE68A"/><text x="330" y="54" text-anchor="middle" font-weight="700" fill="#1A2233">javoblar</text>
         <g fill="#1A2233"><text x="256" y="82">🔑 javob_id</text><text x="256" y="104">🔗 respondent_id</text><text x="256" y="126">🔗 savol_id</text><text x="256" y="148">数值</text></g>
         <rect x="460" y="30" width="180" height="140" rx="14" fill="#C4B5FD"/><text x="550" y="54" text-anchor="middle" font-weight="700" fill="#1A2233">问题</text>
-        <g fill="#1A2233"><text x="476" y="82">🔑 id</text><text x="476" y="104">文本</text><text x="476" y="126">类型</text><text x="476" y="148">shkala</text></g>
+        <g fill="#1A2233"><text x="476" y="82">🔑 id</text><text x="476" y="104">文本</text><text x="476" y="126">类型</text><text x="476" y="148">量表</text></g>
         <path d="M252,100 C215,100 100,100 70,82" fill="none" stroke="#465068" stroke-width="2" marker-end="url(#m03-ar)"/>
         <path d="M400,122 C440,122 470,100 488,84" fill="none" stroke="#465068" stroke-width="2" marker-end="url(#m03-ar)"/>
         <text x="330" y="192" text-anchor="middle" fill="#465068" font-size="12">一名受访者——多个答案（1 : N）；  一个问题——多个答案（1 : N）</text>
@@ -761,10 +761,10 @@ code{color:var(--accent)}
     var w=document.getElementById('m03-pk'); if(!w) return;
     var C=['anketa_kodi','ism','yosh','telefon','hudud'];
     var R=[['A-101','Dilnoza','19','+998 90 …12','安集延'],['A-102','Jasur','20','','Asaka'],['A-103','Dilnoza','19','+998 93 …45','安集延'],['A-104','Sardor','21','+998 90 …12','Xonobod'],['A-105','Malika','20','+998 97 …78','Asaka']];
-    var M={0:'✅ <b>anketa_kodi</b> 正确的选择！每一个值都不是独一无二，也不是空洞.而且它不会透露受访者.',1:'❌ <b>名字</b> 此外，姓名是个人的信息：把它锁定在整个数据库中可能会破坏隐私.',2:'❌ <b>年龄</b> 不可能是密钥.',3:'❌ <b>电话</b>一个空值，一个重复值 （一家人的电话），个人信息.',4:'❌ <b>地区</b> 类别，许多受访者来自同一地区.'};
+    var M={0:'✅ <b>anketa_kodi</b>——选得对！每个值都唯一且不为空。而且它不会暴露受访者身份——对社会学家来说是理想的键。',1:'❌ <b>ism</b>有重复（两个“Dilnoza”）。此外姓名属于个人信息：用它作键、扩散到整个数据库会侵犯隐私。',2:'❌ <b>yosh</b>大量重复——不能作键。',3:'❌ <b>telefon</b>：一个值为空，一个重复（全家共用的电话）。它还是个人信息。',4:'❌ <b>hudud</b>——是类别字段，很多受访者来自同一地区。'};
     var tr=w.querySelector('thead tr'), tb=w.querySelector('tbody');
     C.forEach(function(c,i){ var th=document.createElement('th'); th.textContent=c; th.addEventListener('click',function(){ chk(i); }); tr.appendChild(th); });
-    R.forEach(function(r){ var t=document.createElement('tr'); r.forEach(function(v){ var td=document.createElement('td'); td.textContent=v||'(bo‘sh)'; t.appendChild(td); }); tb.appendChild(t); });
+    R.forEach(function(r){ var t=document.createElement('tr'); r.forEach(function(v){ var td=document.createElement('td'); td.textContent=v||'（空）'; t.appendChild(td); }); tb.appendChild(t); });
     function chk(i){
       var cnt={}; R.forEach(function(r){ cnt[r[i]]=(cnt[r[i]]||0)+1; });
       [].forEach.call(tb.rows,function(row,k){ [].forEach.call(row.cells,function(td,j){ td.className=''; if(j===i){ var v=R[k][i]; td.className= !v?'emp':(cnt[v]>1?'dup':'uni'); } }); });
@@ -821,7 +821,7 @@ code{color:var(--accent)}
     <h4 style="margin-top:0">🗄 受访者数据库<small style="color:var(--muted)">（学生与社交网络）</small></h4>
     <div class="m03-ms"></div>
     <div class="m03-f">
-      <label>性别<select class="f-j"><option value="ayol">女</option><option>erkak</option></select></label>
+      <label>性别<select class="f-j"><option value="ayol">女</option><option value="erkak">男</option></select></label>
       <label>年龄<input class="f-y" type="number" value="19"></label>
       <label>地区<select class="f-h"><option value="Andijon">安集延</option><option>Asaka</option><option>Xonobod</option><option>Shahrixon</option></select></label>
       <label>年级<select class="f-k"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
@@ -842,10 +842,10 @@ code{color:var(--accent)}
     var w=document.getElementById('m03-db'); if(!w) return;
     var D=[{id:1,j:'ayol',y:19,h:'安集延',k:1,s:3.5},{id:2,j:'erkak',y:21,h:'Asaka',k:3,s:2},{id:3,j:'ayol',y:20,h:'Xonobod',k:2,s:4},{id:4,j:'erkak',y:18,h:'安集延',k:1,s:5.5},{id:5,j:'ayol',y:22,h:'Asaka',k:4,s:1.5},{id:6,j:'erkak',y:20,h:'Shahrixon',k:2,s:3},{id:7,j:'ayol',y:19,h:'Asaka',k:2,s:6},{id:8,j:'ayol',y:20,h:'Xonobod',k:2,s:4}];
     var nid=9, edit=null;
-    var MS=[['ins','添加新受访者 （INSERT）'],['val','输入一个 150 年历史的记录  这个数据库会做什么？'],['whr','仅显示 Asaka 的受访者 （WHERE）'],['ord','按年龄逐渐排序 （ORDER BY ... DESC）'],['upd','编辑并保存任何记录 （UPDATE）'],['del','第8条记录是第三条记录的重复 删除']];
+    var MS=[['ins','➕ 添加一名新受访者（INSERT）'],['val','🛡 试着录入一条年龄为150的记录——数据库会怎么做？'],['whr','🔎 只显示Asaka的受访者（WHERE）'],['ord','↕ 按年龄从大到小排序（ORDER BY … DESC）'],['upd','✏ 任意编辑一条记录并保存（UPDATE）'],['del','🗑 第8条记录与第3条重复——删除它（DELETE）']];
     var done={};
     var ms=w.querySelector('.m03-ms'); MS.forEach(function(m){ var d=document.createElement('div'); d.dataset.k=m[0]; d.textContent='⬜ '+m[1]; ms.appendChild(d); });
-    function ok(k){ if(done[k]) return; done[k]=1; var d=ms.querySelector('[data-k="'+k+'"]'); d.className='ok'; d.textContent=d.textContent.replace('⬜','✅'); var n=Object.keys(done).length; if(window.KG&&window.KG.setScore) window.KG.setScore('m03-db',n,MS.length,'响应者数据库的任务'); }
+    function ok(k){ if(done[k]) return; done[k]=1; var d=ms.querySelector('[data-k="'+k+'"]'); d.className='ok'; d.textContent=d.textContent.replace('⬜','✅'); var n=Object.keys(done).length; if(window.KG&&window.KG.setScore) window.KG.setScore('m03-db',n,MS.length,'受访者数据库任务'); }
     var log=w.querySelector('.m03-log'), msg=w.querySelector('.m03-msg'), tb=w.querySelector('tbody');
     function L(s){ log.textContent+= '\n'+s; log.scrollTop=log.scrollHeight; }
     function q(s){ return w.querySelector(s); }
@@ -854,25 +854,25 @@ code{color:var(--accent)}
       var R=D.filter(function(r){ return !hv || r.h===hv; });
       R.sort(function(a,b){ return o==='yosh_a'? a.y-b.y || a.id-b.id : o==='yosh_d'? b.y-a.y || a.id-b.id : o==='soat_d'? b.s-a.s || a.id-b.id : a.id-b.id; });
       tb.innerHTML='';
-      R.forEach(function(r){ var t=document.createElement('tr'); if(edit===r.id) t.className='ed'; t.innerHTML='<td>'+r.id+'</td><td>'+r.j+'</td><td>'+r.y+'</td><td>'+r.h+'</td><td>'+r.k+'</td><td>'+r.s+'</td><td><button type="button" title="Tahrirlash" data-e="'+r.id+'">✏</button><button type="button" title="O‘chirish" data-d="'+r.id+'">🗑</button></td>'; tb.appendChild(t); });
-      q('.q-n').textContent='Topildi: '+R.length+' ta yozuv';
+      R.forEach(function(r){ var t=document.createElement('tr'); if(edit===r.id) t.className='ed'; t.innerHTML='<td>'+r.id+'</td><td>'+r.j+'</td><td>'+r.y+'</td><td>'+r.h+'</td><td>'+r.k+'</td><td>'+r.s+'</td><td><button type="button" title="Tahrirlash" data-e="'+r.id+'">✏</button><button type="button" title="删除" data-d="'+r.id+'">🗑</button></td>'; tb.appendChild(t); });
+      q('.q-n').textContent='找到： '+R.length+' 条记录';
     }
-    function sqlSel(){ var hv=q('.q-h').value, o=q('.q-o').value; var s='选择 * 从回答者'; if(hv) s+=" WHERE hudud = '"+hv+"'"; s+= o==='yosh_a'?' ORDER BY yosh':o==='yosh_d'?' ORDER BY yosh DESC':o==='soat_d'?' ORDER BY soat DESC':''; return s+';'; }
+    function sqlSel(){ var hv=q('.q-h').value, o=q('.q-o').value; var s='SELECT * FROM respondentlar'; if(hv) s+=" WHERE hudud = '"+hv+"'"; s+= o==='yosh_a'?' ORDER BY yosh':o==='yosh_d'?' ORDER BY yosh DESC':o==='soat_d'?' ORDER BY soat DESC':''; return s+';'; }
     q('.q-h').addEventListener('change',function(){ render(); L(sqlSel()); if(this.value==='Asaka') ok('whr'); });
     q('.q-o').addEventListener('change',function(){ render(); L(sqlSel()); if(this.value==='yosh_d') ok('ord'); });
     q('.f-go').addEventListener('click',function(){
       var y=parseInt(q('.f-y').value,10), s=parseFloat(q('.f-s').value);
-      if(isNaN(y)||y<16||y>99){ msg.innerHTML='⛔ <b>被拒绝：</b> 年龄必须是1699之间的整数 （字段限制为  CHECK）. 错误无法进入数据库.'; L("-- 错误： CHECK （年龄 BETWEEN 16 AND 99） 被破坏，无法添加条目"); if(y>=100) ok('val'); return; }
-      if(isNaN(s)||s<0||s>24){ msg.innerHTML='⛔ <b>被拒绝：</b> 每天024小时之间.'; L('-- 错误：检查 （在0和24之间）'); return; }
+      if(isNaN(y)||y<16||y>99){ msg.innerHTML='⛔ <b>已拒绝：</b>年龄必须是16–99之间的整数（字段约束——CHECK）。错误数据没有进入数据库。'; L("-- 错误：违反 CHECK (yosh BETWEEN 16 AND 99)，记录未添加"); if(y>=100) ok('val'); return; }
+      if(isNaN(s)||s<0||s>24){ msg.innerHTML='⛔ <b>已拒绝：</b>每天的小时数应在0–24之间。'; L('-- 错误：CHECK (soat BETWEEN 0 AND 24)'); return; }
       var r={j:q('.f-j').value,y:y,h:q('.f-h').value,k:+q('.f-k').value,s:s};
-      if(edit){ var x=D.filter(function(z){return z.id===edit;})[0]; if(x){ x.j=r.j;x.y=r.y;x.h=r.h;x.k=r.k;x.s=r.s; L("UPDATE respondentlar SET jins='"+r.j+"', yosh="+r.y+", hudud='"+r.h+"', kurs="+r.k+", soat="+r.s+" WHERE id = "+edit+';'); msg.innerHTML='✅ '+edit+'-yozuv yangilandi. <b>WHERE id = '+edit+'</b> 否则，整个表格就会发生变化！'; ok('upd'); } edit=null; q('.f-go').textContent='➕ 添加'; }
-      else { r.id=nid++; D.push(r); L("INSERT INTO （性别，年龄，地区，课程，时间） VALUES （'"+r.j+"', "+r.y+", '"+r.h+"', "+r.k+", "+r.s+");   -- id = "+r.id+" (avtomatik)"); msg.innerHTML='✅ Yangi yozuv qo‘shildi, id = '+r.id+' avtomatik berildi.'; ok('ins'); }
+      if(edit){ var x=D.filter(function(z){return z.id===edit;})[0]; if(x){ x.j=r.j;x.y=r.y;x.h=r.h;x.k=r.k;x.s=r.s; L("UPDATE respondentlar SET jins='"+r.j+"', yosh="+r.y+", hudud='"+r.h+"', kurs="+r.k+", soat="+r.s+" WHERE id = "+edit+';'); msg.innerHTML='✅ '+edit+'-yozuv yangilandi. <b>WHERE id = '+edit+'如果没有</b>，整张表都会被改掉！'; ok('upd'); } edit=null; q('.f-go').textContent='➕ 添加'; }
+      else { r.id=nid++; D.push(r); L("INSERT INTO respondentlar (jins, yosh, hudud, kurs, soat) VALUES ('"+r.j+"', "+r.y+", '"+r.h+"', "+r.k+", "+r.s+");   -- id = "+r.id+" （自动）"); msg.innerHTML='✅ 已添加新记录，id = '+r.id+' 已自动分配。'; ok('ins'); }
       render();
     });
     tb.addEventListener('click',function(e){
       var b=e.target.closest('button'); if(!b) return;
-      if(b.dataset.e){ var id=+b.dataset.e, x=D.filter(function(z){return z.id===id;})[0]; edit=id; q('.f-j').value=x.j; q('.f-y').value=x.y; q('.f-h').value=x.h; q('.f-k').value=x.k; q('.f-s').value=x.s; q('.f-go').textContent='💾 Saqlash (id '+id+')'; msg.textContent='Formada '+id+'- 编辑.然后按"保存".'; render(); }
-      if(b.dataset.d){ var id2=+b.dataset.d; D=D.filter(function(z){return z.id!==id2;}); L('DELETE FROM respondentlar WHERE id = '+id2+';'); msg.innerHTML= id2===8 ? '✅ 删除重写. 在实际项目中，请先备份！' : '⚠ '+id2+'-记录被删除. 它不是重复的 失去了真实受访者答案. 所以在删除之前，请检查并备份.'; if(id2===8) ok('del'); if(edit===id2){ edit=null; q('.f-go').textContent='➕ 添加'; } render(); }
+      if(b.dataset.e){ var id=+b.dataset.e, x=D.filter(function(z){return z.id===id;})[0]; edit=id; q('.f-j').value=x.j; q('.f-y').value=x.y; q('.f-h').value=x.h; q('.f-k').value=x.k; q('.f-s').value=x.s; q('.f-go').textContent='💾 保存（id '+id+')'; msg.textContent='表单中 '+id+'号记录。修改后点击“保存”。'; render(); }
+      if(b.dataset.d){ var id2=+b.dataset.d; D=D.filter(function(z){return z.id!==id2;}); L('DELETE FROM respondentlar WHERE id = '+id2+';'); msg.innerHTML= id2===8 ? '✅ 重复记录已删除。在实际项目中请先做备份！' : '⚠ '+id2+'号记录已删除。它并非重复记录——一条真实受访者的回答丢失了。所以删除前要核对，并保存备份。'; if(id2===8) ok('del'); if(edit===id2){ edit=null; q('.f-go').textContent='➕ 添加'; } render(); }
     });
     render();
   })();
@@ -984,7 +984,7 @@ UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
   <div class="callout info"><span class="ct">你知道吗？</span><p>社会学家常用的统计软件（SPSS、PSPP、Stata、R）实际上也按“单表数据库”的逻辑工作：行是个案，列是变量，单独的“Variable View”窗口则保存编码手册（变量名、变量标签、值标签）。第9讲会详细介绍。</p></div>
 
   <div class="w-match" data-title="情景与正确解答"><script type="application/json">
-  [["每年有一名受访者参加调查","通过 respondent_id 连接一个单独的表格"],["收集了姓名和电话","存储保密钥在表中"],["99有时是常见的","从编码本检查含义 （通常是 无答案）"],["三个测试者同时输入","访问权限和一个共同的数据库"],["笔记本电脑的损坏危险","定期备份在另一个位置"],["需要与其他国家进行比较","国际数据库 ，如WVS或ESS"]]
+  [["同一受访者每年都参加调查","单独建“javoblar”表，通过respondent_id关联"],["还收集了姓名和电话","存放在单独的受保护对照表中"],["数据库中经常出现数值“99”","在编码手册中核对含义（通常表示“未回答”）"],["三名调查员同时录入数据","DBMS访问权限和一个共享数据库"],["笔记本电脑损坏的风险","在别处定期备份"],["需要与其他国家比较","WVS、ESS等国际数据库"]]
   </script></div>
 </section>
 
@@ -1016,27 +1016,27 @@ UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
     <div><span class="e">🏥</span><b>门诊部</b>病历卡号是主键；就诊记录存放在单独的表中。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"主键值可以重复，但不能空.","a":false,"e":"关键既不一定是唯一的，也不一定是空的."},
-   {"s":"在 ORDER BY 中，修改数据库中的数据本身.","a":false,"e":"它只会改变结果出现的顺序."},
-   {"s":"在社会学调查表中，通常会有一条记录：一个受访者.","a":true,"e":"行是观察单位， 列是一个变量."},
-   {"s":"这本编码书解释了数据库中的代码的含义.","a":true,"e":"Masalan, 1 = erkak, 2 = ayol, 99 = javob yo‘q."},
-   {"s":"这种关系模型是21世纪的.","a":false,"e":"爱德加·科德在1970年提出了这个概念."}]
+  [{"s":"主键的值可以重复，但不能为空。","a":false,"e":"键必须既唯一又不为空。"},
+   {"s":"ORDER BY会改变数据库中的数据本身。","a":false,"e":"它只改变结果的显示顺序。"},
+   {"s":"在社会学调查表中，通常一条记录对应一名受访者。","a":true,"e":"行是观察单位，列是变量。"},
+   {"s":"编码手册解释数据库中各代码的含义。","a":true,"e":"例如，1＝男，2＝女，99＝未回答。"},
+   {"s":"关系模型出现于21世纪。","a":false,"e":"埃德加·科德（Edgar Codd）于1970年提出了它。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 3 结业测试"><script type="application/json">
-  [{"q":"MBBT nima?","o":["数据库创建和管理软件","在数据库中的一个表","Respondentlar ro‘yxati","Statistik formula"],"a":0,"e":"例如MS Access，MySQL，PostgreSQL和SQLite."},
-   {"q":"在社会学调查表中 <b>记录</b> （行） 通常是什么意思？","o":["Bitta respondentni","Bitta savolni","Bitta hududni","Butun so‘rovni"],"a":0,"e":"列是一个观察单位."},
-   {"q":"哪个字段最适合为主键？","o":["匿名答复者代码 （R-001）","Ism","年龄","地区"],"a":0,"e":"它们是独一无二的，不是空洞的，也不会透露自己的身份."},
-   {"q":"外钥匙的作用？","o":["将一个表关联到另一个表的初级密钥","用密码保护数据库","Jadvalni tartiblash","Ma’lumotni o‘chirish"],"a":0,"e":"javoblar.respondent_id → respondentlar.id"},
-   {"q":"如果只显示Asaka的回复者，需要 SQL 的哪个部分？","o":["WHERE hudud = 'Asaka'","ORDER BY hudud","GROUP BY 区域","INSERT INTO 区域"],"a":0,"e":"过条件为WHERE."},
-   {"q":"<code>UPDATE respondentlar SET soat = 0;</code> buyrug‘ining xavfi nimada?","o":["WHERE 不存在  所有记录的时间为0","什么都不会改变","Jadval o‘chadi","只有第一个记录会被更改"],"a":0,"e":"因此，我们需要先用SELECT ... WHERE进行检查."},
-   {"q":"简称 CRUD 的 R 是什么意思？","o":["阅读 （搜索）","Remove","Repeat","Report"],"a":0,"e":"创建，阅读，更新和删除"},
-   {"q":"谁提出了关系数据模型？","o":["Edgar Codd","Jorj Gellap","Bill Geyts","Tim Berners-Li"],"a":0,"e":"1970-yil, IBM."},
-   {"q":"世界价值观调查是什么数据库？","o":["世界各国价值观国际查询数据库","乌兹别克斯坦人口名录","Kutubxona katalogi","Ijtimoiy tarmoq"],"a":0,"e":"从1981年开始，海浪的运行."},
-   {"q":"填空题的结果是什么？","o":["没有答案和真实0混合在一起，破坏了平均值.","没有影响","让数据库运行更快","自动生成密钥"],"a":0,"e":"空的值必须为NULL或一个特殊代码."}]
+  [{"q":"什么是 DBMS？","o":["创建和管理数据库的软件","数据库中的一张表","受访者名单","统计公式"],"a":0,"e":"例如MS Access、MySQL、PostgreSQL、SQLite。"},
+   {"q":"社会学调查表中的一条<b>记录</b>（行）通常表示什么？","o":["一名受访者","一个问题","一个地区","整个调查"],"a":0,"e":"行是观察单位。"},
+   {"q":"哪个字段最适合作主键？","o":["匿名受访者编号（R-001）","Ism","年龄","地区"],"a":0,"e":"唯一、非空，且不暴露个人身份。"},
+   {"q":"外键（foreign key）的作用是什么？","o":["将一张表关联到另一张表的主键","用密码保护数据库","对表格排序","删除数据"],"a":0,"e":"javoblar.respondent_id → respondentlar.id"},
+   {"q":"只显示Asaka的受访者需要用SQL的哪一部分？","o":["WHERE hudud = 'Asaka'","ORDER BY hudud","GROUP BY hudud","INSERT INTO hudud"],"a":0,"e":"WHERE——筛选条件。"},
+   {"q":"命令<code>UPDATE respondentlar SET soat = 0;</code>的危险在哪里？","o":["没有WHERE——所有记录的soat都会变成0","什么都不会改变","表被删除","只会改变第一条记录"],"a":0,"e":"因此应先用SELECT … WHERE核查。"},
+   {"q":"缩写CRUD中的字母R代表什么？","o":["Read——读取（查找）","Remove","Repeat","Report"],"a":0,"e":"Create、Read、Update、Delete。"},
+   {"q":"谁提出了关系数据模型？","o":["Edgar Codd","乔治·盖洛普","Bill Geyts","Tim Berners-Li"],"a":0,"e":"1970 年，IBM。"},
+   {"q":"“World Values Survey”是什么样的数据库？","o":["关于世界各国价值观的国际调查数据库","乌兹别克斯坦人口名册","图书馆目录","社交网络"],"a":0,"e":"自1981年起按轮次开展。"},
+   {"q":"用“0”填充空白回答会有什么后果？","o":["“未回答”与真实的0混在一起，使平均值失真","没有任何影响","数据库运行得更快","自动生成键"],"a":0,"e":"空值应记为NULL或专用代码。"}]
   </script></div>
 </section>
 
@@ -1066,7 +1066,7 @@ UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
     <li>短文（1 页）：小型调查数据库与大数据（如数百万条帖子）有何区别？计算社会学能回答哪些问题？</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["学生住宿的条件","年轻人求职道","马哈拉居民使用公共服务","学生的阅读习惯","家庭在线购物","年轻人体育活动","学生的奖学金和费用","相信社交网络上的新闻","学生选择职业的动机","老年人与数字服务","劳动移民和家庭","参与大学活动"]
+  ["大学生宿舍居住条件","青年的求职渠道","社区（马哈拉）居民使用政务服务的情况","大学生的读书习惯","家庭的网上购物","青年的体育锻炼","大学生的奖学金与支出","对社交网络新闻的信任","大学生的择业动机","老年人与数字服务","劳务移民与家庭","参与学校活动"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1263,7 +1263,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1277,7 +1277,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1286,7 +1286,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1409,7 +1409,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/1_Maruza_darslari/06_Microsoft_Excel_dasturida_sotsiologik_malumotlar_bilan_ishlas.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/1_Maruza_darslari/06_Microsoft_Excel_dasturida_sotsiologik_malumotlar_bilan_ishlas.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/1_Maruza_darslari/06_Microsoft_Excel_dasturida_sotsiologik_malumotlar_bilan_ishlas.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/1_Maruza_darslari/06_Microsoft_Excel_dasturida_sotsiologik_malumotlar_bilan_ishlas.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/1_Maruza_darslari/06_Microsoft_Excel_dasturida_sotsiologik_malumotlar_bilan_ishlas.html">
 </head>
 <body data-prog="rat">
-<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "rat", "title": "在 Microsoft Excel 中处理社会学数据", "lead": "问卷发出去了，收回了300份回答。接下来你怎么处理？在Word表格里数吗？社会学家最主要的“工作台”是<b>电子表格</b>。本课你将学习Microsoft Excel的结构、如何把受访者的回答变成可供分析的表格，以及Excel的数据管理工具。公式则留到下一课。", "duration": "2 个学时（80 分钟）", "goals": ["区分工作簿、工作表、单元格、单元格地址和区域等概念", "识别 Excel 的数据类型（数值、文本、日期），避开常见的录入陷阱", "按照“一行——一名受访者，一列——一个变量”的原则组织社会学数据", "运用编码、缺失值和编码手册等概念", "运用表格格式设置（数字格式、智能表格、冻结窗格、条件格式）和初步清洗方法", "使用数据验证（Data Validation）、删除重复项和状态栏统计信息"], "plan": ["电子表格的结构、工作表与数据录入原则", "社会学数据的表格化组织、格式设置与初步处理方法", "利用 Excel 工具管理社会学研究数据的途径"], "file": "06_Microsoft_Excel_dasturida_sotsiologik_malumotlar_bilan_ishlas.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "rat", "title": "在 Microsoft Excel 中处理社会学数据", "lead": "问卷发出去了，收回了300份回答。接下来你怎么处理？在Word表格里数吗？社会学家最主要的“工作台”是<b>电子表格</b>。本课你将学习Microsoft Excel的结构、如何把受访者的回答变成可供分析的表格，以及Excel的数据管理工具。公式则留到下一课。", "duration": "2课时（80分钟）", "goals": ["区分工作簿、工作表、单元格、单元格地址和区域等概念", "识别 Excel 的数据类型（数值、文本、日期），避开常见的录入陷阱", "按照“一行——一名受访者，一列——一个变量”的原则组织社会学数据", "运用编码、缺失值和编码手册等概念", "运用表格格式设置（数字格式、智能表格、冻结窗格、条件格式）和初步清洗方法", "使用数据验证（Data Validation）、删除重复项和状态栏统计信息"], "plan": ["电子表格的结构、工作表与数据录入原则", "社会学数据的表格化组织、格式设置与初步处理方法", "利用 Excel 工具管理社会学研究数据的途径"], "file": "06_Microsoft_Excel_dasturida_sotsiologik_malumotlar_bilan_ishlas.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◎</span><span>数字信息技术</span></a>
@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">术语旁附有 Excel 英文和俄文界面中的名称。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"工作簿 （Workbook / Книга）","d":"一个Excel文件 （.xlsx）. 可能包含多个工作表."},
-   {"t":"工作表 / 表格","d":"书中的一个表单页.通过下面的标签进行交换： 原始_信息， 代码， 分析."},
-   {"t":"单元格 （Cell）","d":"列和行交叉点. 最小的数据：每个单元格中的一个值."},
-   {"t":"单元格地址","d":"列字母 + 行号：C7  C列，第 7 行. 在名称框中显示."},
-   {"t":"范围 （Range）","d":"Kataklar to‘plami: A2:F301 — A2 dan F301 gacha to‘rtburchak soha."},
-   {"t":"公式行 （包含一个公式）","d":"这是一个可以查看和编辑所选单元格实际内容的行. 单元格外观可能不同，内在值也可能不同！"},
-   {"t":"O‘zgaruvchi (variable)","d":"在社会学意义上，一个字符是根据受访者变化的 （性别，年龄，地区，答案）."},
-   {"t":"Kodlash (coding)","d":"用数字表示答案选项：1  男， 2  女. 数字很容易计算和分析."},
-   {"t":"数据验证","d":"这是一个Excel工具，它只允许输入一个值 （比如14位数） 的单元格."},
-   {"t":"智能表格 （以表格格式，Ctrl+T）","d":"将范围转换为命名表：自动过器，线条装饰，格式扩展到新行."}
+   {"t":"工作簿（Workbook）","d":"一个Excel文件（.xlsx），可包含多个工作表。"},
+   {"t":"工作表（Worksheet）","d":"工作簿中的一张表格页面。通过底部标签切换：“原始数据”“编码”“分析”。"},
+   {"t":"单元格（Cell）","d":"列与行的交叉处。数据最小的“格子”：一个单元格只放一个值。"},
+   {"t":"单元格地址（Address）","d":"列字母+行号：C7即C列第7行。显示在名称框中。"},
+   {"t":"区域（Range）","d":"一组单元格：A2:F301表示从A2到F301的矩形区域。"},
+   {"t":"编辑栏（Formula bar）","d":"显示并编辑所选单元格真实内容的那一行。单元格里看到的和实际存的值可能不同！"},
+   {"t":"变量（variable）","d":"从社会学角度看：随受访者而变化的特征（性别、年龄、地区、回答）。在表中对应一列。"},
+   {"t":"编码（coding）","d":"用数字表示答案选项：1——“男”，2——“女”。数字便于计数和分析。"},
+   {"t":"数据验证（Data Validation）","d":"确保单元格只能输入允许值（如年级1–4）的Excel工具。"},
+   {"t":"超级表（套用表格格式，Ctrl+T）","d":"把区域转成有名称的表格：自动筛选、隔行底色，格式自动扩展到新行。"}
   ]
   </script></div>
 </section>
@@ -691,14 +691,14 @@ code{color:var(--accent)}
       <g font-family="Segoe UI,sans-serif" font-size="12" fill="#605E5C"><text x="16" y="90">📥 获取数据</text><text x="16" y="110">（CSV、网页）</text><text x="150" y="90">⇅ 排序   ⏷ 筛选</text><text x="330" y="90">⫼ 分列</text><text x="330" y="110">⧉ 删除重复项</text><text x="510" y="90">✔ 数据验证</text><text x="700" y="90">▤ 组合   Σ 分类汇总</text></g>
       <rect y="124" width="1000" height="28" fill="#fff" stroke="#E1DFDD"/>
       <rect x="6" y="128" width="70" height="20" fill="#fff" stroke="#8A8886"/><text x="20" y="143" font-family="Segoe UI" font-size="12" fill="#323130">C3</text>
-      <text x="90" y="143" font-family="Segoe UI" font-size="13" fill="#605E5C">✓ 在线</text><text x="150" y="143" font-family="Segoe UI" font-size="13" fill="#323130">19</text>
+      <text x="90" y="143" font-family="Segoe UI" font-size="13" fill="#605E5C">✕ ✓ 𝑓x</text><text x="150" y="143" font-family="Segoe UI" font-size="13" fill="#323130">19</text>
       <rect y="152" width="1000" height="22" fill="#F3F2F1"/>
-      <g font-family="Segoe UI,sans-serif" font-size="12" fill="#605E5C" text-anchor="middle"><text x="20" y="167"> </text><text x="85" y="167">一个</text><text x="205" y="167">B 时间</text><text x="325" y="167" font-weight="700" fill="#107C41">C 类型</text><text x="445" y="167">没有</text><text x="565" y="167">没有</text><text x="685" y="167">在F</text><text x="805" y="167">在G</text><text x="925" y="167">没有</text></g>
+      <g font-family="Segoe UI,sans-serif" font-size="12" fill="#605E5C" text-anchor="middle"><text x="20" y="167"> </text><text x="85" y="167">A</text><text x="205" y="167">B</text><text x="325" y="167" font-weight="700" fill="#107C41">C</text><text x="445" y="167">D</text><text x="565" y="167">E</text><text x="685" y="167">F</text><text x="805" y="167">G</text><text x="925" y="167">H</text></g>
       <g font-family="Segoe UI,sans-serif" font-size="12" fill="#605E5C" text-anchor="middle"><text x="20" y="192">1</text><text x="20" y="216">2</text><text x="20" y="240" font-weight="700" fill="#107C41">3</text><text x="20" y="264">4</text><text x="20" y="288">5</text><text x="20" y="312">6</text><text x="20" y="336">7</text></g>
       <rect x="40" y="174" width="960" height="168" fill="#fff"/>
       <g stroke="#E1DFDD"><path d="M40 198H1000M40 222H1000M40 246H1000M40 270H1000M40 294H1000M40 318H1000M40 342H1000"/><path d="M145 174V342M265 174V342M385 174V342M505 174V342M625 174V342M745 174V342M865 174V342"/></g>
       <g font-family="Calibri,Segoe UI,sans-serif" font-size="13" fill="#323130"><text x="48" y="191" font-weight="700">ID</text><text x="150" y="191" font-weight="700">性别</text><text x="270" y="191" font-weight="700">yosh</text><text x="390" y="191" font-weight="700">年级</text><text x="510" y="191" font-weight="700">地区</text><text x="630" y="191" font-weight="700">小时</text>
-        <text x="48" y="215">R001</text><text x="150" y="215">1</text><text x="378" y="215" text-anchor="end">18</text><text x="498" y="215" text-anchor="end">1</text><text x="510" y="215">安集延市</text><text x="738" y="215" text-anchor="end">3,5</text>
+        <text x="48" y="215">R001</text><text x="150" y="215">1</text><text x="378" y="215" text-anchor="end">18</text><text x="498" y="215" text-anchor="end">1</text><text x="510" y="215">Andijon sh.</text><text x="738" y="215" text-anchor="end">3,5</text>
         <text x="48" y="239">R002</text><text x="150" y="239">2</text><text x="378" y="239" text-anchor="end">19</text><text x="498" y="239" text-anchor="end">2</text><text x="510" y="239">Asaka</text><text x="738" y="239" text-anchor="end">2</text></g>
       <rect x="265" y="222" width="120" height="24" fill="none" stroke="#107C41" stroke-width="2.5"/><rect x="380" y="241" width="6" height="6" fill="#107C41"/>
       <rect y="342" width="1000" height="170" fill="#fff"/>
@@ -708,15 +708,15 @@ code{color:var(--accent)}
       <g font-family="Segoe UI,sans-serif" font-size="12" fill="#fff"><text x="12" y="531">就绪</text><text x="560" y="531">平均值：18,5    计数：2    求和：37</text><text x="860" y="531">▦ ▤ ─●─ 100%</text></g>
     </svg>
     <script type="application/json">
-    [{"x":36,"y":10,"t":"数据格式 （Data / 数据）","d":"对于社会学家来说，最重要的标签是：从CSV和其他来源获取数据，进行排序，过，将文本分成列，删除重复内容，检查数据，对其进行分类."},
-     {"x":4,"y":25,"t":"名字框","d":"选择的单元格地址 （C3） 或范围名称. <code>F300</code> 按一下Enter，就会直接进入该单元格."},
-     {"x":15,"y":25,"t":"公式行 （包含一个公式）","d":"该单元格的实际内容.该单元格可以显示19，其中包含公式或19  （空白文本） 疑问时请参阅公式行"},
-     {"x":32.5,"y":31,"t":"Ustun sarlavhasi (A, B, C…)","d":"列以字母标记：A...Z，AA...AZ...最后是 XFD （第16384个列）. 在社会学表中，每个列都是一个变量."},
-     {"x":2,"y":44.5,"t":"Satr raqami (1, 2, 3…)","d":"列号为1至1，048，576. 在社会学表中，第一个列是标题，其余的则是每位受访者."},
-     {"x":32.5,"y":43.5,"t":"Faol katak","d":"绿色框的是您目前的工作位置.右下角的方格是自动完成标记：如果拖移，值或序列将继续执行."},
-     {"x":5,"y":47,"t":"文字在左边，数字在右边","d":"根据位，Excel将文本平行到左边，数字和日期平行到右边.如果一个数字是曲的，那么Excel会把它 <b>这里</b> 没有人知道！"},
-     {"x":5,"y":93.5,"t":"工作表标签","d":"Bitta kitobda bir nechta varaq: xom ma’lumot, kodlar ro‘yxati, tozalangan nusxa, tahlil. ⊕ — yangi varaq; ikki marta bosib — nomini o‘zgartirish."},
-     {"x":62,"y":98,"t":"状态行 （已有状态）","d":"如果选择了多个数值单元格，Excel也可以在没有公式的情况下显示平均值，数和总和. 非常方便快速检查."}]
+    [{"x":36,"y":10,"t":"“数据”选项卡（Data）","d":"对社会学者最重要的选项卡：从CSV等来源导入数据、排序、筛选、分列、删除重复项、数据验证、分组。"},
+     {"x":4,"y":25,"t":"名称框（Name Box）","d":"所选单元格的地址（C3）或区域名称。在此输入<code>F300</code>并按Enter，即可直接跳到该单元格。"},
+     {"x":15,"y":25,"t":"编辑栏（Formula bar）","d":"单元格的真实内容。单元格显示“19”，里面却可能是公式或“19 ”（带空格的文本）——有疑问就看编辑栏。"},
+     {"x":32.5,"y":31,"t":"列标（A、B、C……）","d":"列用字母标记：A…Z、AA…AZ……最后一列是XFD（第16384列）。在社会学数据表中，每一列是一个变量。"},
+     {"x":2,"y":44.5,"t":"行号（1、2、3……）","d":"行号从1到1 048 576。在社会学数据表中，第1行是标题，其余每行对应一名受访者。"},
+     {"x":32.5,"y":43.5,"t":"活动单元格","d":"带绿色边框的单元格是你当前所在位置。右下角的小方块是填充柄：拖动它即可延续数值或序列。"},
+     {"x":5,"y":47,"t":"文本靠左，数字靠右","d":"默认情况下，Excel文本靠左、数字和日期靠右对齐。如果数字“贴”在左边，说明Excel把它当成了<b>文本</b>！"},
+     {"x":5,"y":93.5,"t":"工作表标签","d":"一个工作簿中的多张表：原始数据、编码表、清理后的副本、分析。⊕——新建工作表；双击可重命名。"},
+     {"x":62,"y":98,"t":"状态栏（Status bar）","d":"选中多个数值单元格时，Excel无需公式即可显示平均值、计数和求和——快速核对非常方便。"}]
     </script>
   </div>
 
@@ -744,14 +744,14 @@ code{color:var(--accent)}
 
   <h3>数据录入原则</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">✅ 在</h4><ul>
+    <div class="card"><h4 style="margin-top:0">✅ 要做</h4><ul>
       <li>一个单元格只放一个值。</li>
       <li>一列只放一种类型的数据。</li>
       <li>录入时：按 Enter 向下移动，按 Tab 向右移动。</li>
       <li>选项类答案用代码（1、2、3）录入。</li>
       <li>用填充柄生成 ID：R001、R002……</li>
     </ul></div>
-    <div class="card"><h4 style="margin-top:0">不要</h4><ul>
+    <div class="card"><h4 style="margin-top:0">❌ 不要这样做</h4><ul>
       <li>合并单元格（Merge）：会导致排序和筛选失效。</li>
       <li>用空行和空列来“分隔”数据。</li>
       <li>用颜色表达信息（“红色表示拒答”）：颜色不参与计算。</li>
@@ -761,7 +761,7 @@ code{color:var(--accent)}
   </div>
 
   <h3>模拟器：迷你 Excel</h3>
-  <p>单击某个单元格，名称框和编辑栏会随之变化。在编辑栏中输入一个值，然后按 <b>Enter</b>。试试不同的值：<code>3,5</code>、<code>3.5</code>、<code>007</code>、<code>'007</code>、<code>18岁</code>、<code>2026-11-10</code>、<code>+998901234567</code>。然后开启<b>“数据验证”</b>，试着在 F 列输入 <code>30</code>，或在 B 列输入 <code>erkak</code>。单击列标字母，状态栏会显示该列的统计指标。</p>
+  <p>单击某个单元格，名称框和编辑栏会随之变化。在编辑栏中输入一个值，然后按 <b>Enter</b>。试试不同的值：<code>3,5</code>、<code>3.5</code>、<code>007</code>、<code>'007</code>、<code>18岁</code>、<code>2026-11-10</code>、<code>+998901234567</code>。然后开启<b>“数据验证”</b>，试着在 F 列输入 <code>30</code>，或在 B 列输入 <code>男</code>。单击列标字母，状态栏会显示该列的统计指标。</p>
   <div class="card" id="m06-sheet">
     <style>
       #m06-sheet .m06-bar{display:flex;gap:8px;align-items:center;margin-bottom:8px}
@@ -785,7 +785,7 @@ code{color:var(--accent)}
       #m06-sheet .m06-alert{display:none;margin-top:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--bad);background:rgba(251,113,133,.12)}
       #m06-sheet .m06-alert.on{display:block}
     </style>
-    <div class="m06-bar"><input class="m06-nb" value="A1" aria-label="名称框" readonly><div class="m06-fx"><i>时间：</i><input class="m06-in" aria-label="编辑栏" spellcheck="false"></div><button class="btn sm primary m06-ok" type="button" title="输入（Enter）">✓</button></div>
+    <div class="m06-bar"><input class="m06-nb" value="A1" aria-label="名称框" readonly><div class="m06-fx"><i>fx</i><input class="m06-in" aria-label="编辑栏" spellcheck="false"></div><button class="btn sm primary m06-ok" type="button" title="输入（Enter）">✓</button></div>
     <div class="m06-wrap"><table><thead><tr class="m06-h"></tr></thead><tbody class="m06-b"></tbody></table></div>
     <div class="m06-st"><span class="m06-s1">就绪</span></div>
     <div class="m06-alert"><b>⛔ 不允许的值</b><div class="m06-am"></div></div>
@@ -800,37 +800,37 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m06-sheet'); if(!w) return;
     var C=['A','B','C','D','E','F'], R=9;
-    var INIT=[['ID','jins','yosh','kurs','hudud','soat'],['R001','1','18','1','安集延市','3,5'],['R002','2','19','2','Asaka','2'],['R003','2','18','1','Xonobod','4,5'],['R004','1','20','3','安集延市','1,5'],['R005','2','21','4','Shahrixon','5'],['','','','','',''],['','','','','',''],['','','','','','']];
+    var INIT=[['ID','jins','yosh','kurs','hudud','soat'],['R001','1','18','1','Andijon sh.','3,5'],['R002','2','19','2','Asaka','2'],['R003','2','18','1','Xonobod','4,5'],['R004','1','20','3','Andijon sh.','1,5'],['R005','2','21','4','Shahrixon','5'],['','','','','',''],['','','','','',''],['','','','','','']];
     var D, sr=1, sc=0, col=-1;
-    var RULE={1:{t:'列表： 1 （男性） 或 2 （女性）',f:function(v){return v.n!==null&&(v.n===1||v.n===2);}},2:{t:'一个整数，从16到60.',f:function(v){return v.n!==null&&v.n%1===0&&v.n>=16&&v.n<=60;}},3:{t:'一个整数，从1到4.',f:function(v){return v.n!==null&&v.n%1===0&&v.n>=1&&v.n<=4;}},5:{t:'数字，从 0 到 24 （小时）',f:function(v){return v.n!==null&&v.n>=0&&v.n<=24;}}};
-    function parse(s){ var r={raw:s,n:null,type:'bo‘sh',show:s,note:''};
+    var RULE={1:{t:'列表：1（男）或2（女）',f:function(v){return v.n!==null&&(v.n===1||v.n===2);}},2:{t:'16到60之间的整数',f:function(v){return v.n!==null&&v.n%1===0&&v.n>=16&&v.n<=60;}},3:{t:'1到4之间的整数',f:function(v){return v.n!==null&&v.n%1===0&&v.n>=1&&v.n<=4;}},5:{t:'0到24之间的数（小时）',f:function(v){return v.n!==null&&v.n>=0&&v.n<=24;}}};
+    function parse(s){ var r={raw:s,n:null,type:'空',show:s,note:''};
       if(s===''){ return r; }
-      if(s.charAt(0)==='='){ r.type='formula'; r.note='我们将在第七讲中处理这些公式.这个模拟器不会计算它们.'; return r; }
-      if(s.charAt(0)==='\''){ r.type='matn'; r.show=s.slice(1); r.note='Apostrof (\') — «buni matn deb saqla» degan belgi. Katakda ko‘rinmaydi, boshidagi nollar saqlanadi.'; return r; }
+      if(s.charAt(0)==='='){ r.type='formula'; r.note='公式将在第7讲学习。本模拟器不计算公式。'; return r; }
+      if(s.charAt(0)==='\''){ r.type='matn'; r.show=s.slice(1); r.note='撇号（\'）表示“按文本保存”。它在单元格中不显示，前导零得以保留。'; return r; }
       var m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/)||null, m2=s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
-      if(m||m2){ var y=m?+m[1]:+m2[3], mo=m?+m[2]:+m2[2], d=m?+m[3]:+m2[1]; var dt=Date.UTC(y,mo-1,d), base=Date.UTC(1899,11,30); if(mo>=1&&mo<=12&&d>=1&&d<=31){ r.type='sana'; r.n=Math.round((dt-base)/864e5); r.show=(d<10?'0':'')+d+'.'+(mo<10?'0':'')+mo+'.'+y; r.note='将日期存储为一个数字： 在内 '+r.n+' (1900-yildan beri kunlar). Shuning uchun u o‘ngga tekislangan.'; return r; } }
+      if(m||m2){ var y=m?+m[1]:+m2[3], mo=m?+m[2]:+m2[2], d=m?+m[3]:+m2[1]; var dt=Date.UTC(y,mo-1,d), base=Date.UTC(1899,11,30); if(mo>=1&&mo<=12&&d>=1&&d<=31){ r.type='sana'; r.n=Math.round((dt-base)/864e5); r.show=(d<10?'0':'')+d+'.'+(mo<10?'0':'')+mo+'.'+y; r.note='Excel把日期作为数字保存：内部值为 '+r.n+' （自1900年起的天数）。因此它靠右对齐。'; return r; } }
       if(/^[+-]?\d+(,\d+)?$/.test(s)){ var t=s.replace(',','.'); r.n=parseFloat(t); r.type='son'; r.show=String(r.n).replace('.',',');
-        if(/^\+?\d{11,}$/.test(s)){ r.show=(r.n/Math.pow(10,String(Math.floor(r.n)).length-1)).toFixed(5).replace('.',',')+'E+'+(String(Math.floor(r.n)).length-1); r.note='12位数的数字是，Excel将其呈现为指数式，并且删除了+符号. 电话号码应该是！'; }
-        else if(/^0\d/.test(s)){ r.note='Boshidagi nol(lar) yo‘qoldi: «'+s+'» → '+r.show+'. ID yoki kod uchun bu xato! Apostrof qo‘ying: \''+s; }
-        else r.note='向右移动，用于计算.'; return r; }
-      if(/^\d+\.\d+$/.test(s)){ r.type='matn'; r.note='在乌兹别克斯坦/俄罗斯区域设置中，分数符 <b>一个</b>. «'+s+'变成了文字，而不是数字 （有时会变成日期！）.请注意它向左平衡.'; return r; }
-      if(/^\d+\s*\/\s*\d+$/.test(s)){ r.type='sana'; r.note='Excel «'+s+'不是一个分数， <b>年 月 日</b> 写下0.5作为分数.'; return r; }
-      r.type='matn'; if(/\d/.test(s)) r.note='混合数字和字母 <b>这里</b>在计算过程中，只能把单位写在标题上.'; else if(s!==s.trim()) r.note='最后/最前面有空格，  安迪生和安迪生是Excel的两种值！'; else r.note='文本向左移动.'; return r; }
+        if(/^\+?\d{11,}$/.test(s)){ r.show=(r.n/Math.pow(10,String(Math.floor(r.n)).length-1)).toFixed(5).replace('.',',')+'E+'+(String(Math.floor(r.n)).length-1); r.note='12位数字——Excel会用科学记数法显示并丢掉“+”号。电话号码必须是文本！'; }
+        else if(/^0\d/.test(s)){ r.note='前导零丢失了：«'+s+'» → '+r.show+'。对于ID或编码来说这是错误！请加撇号：\''+s; }
+        else r.note='数字靠右对齐并参与计算。'; return r; }
+      if(/^\d+\.\d+$/.test(s)){ r.type='matn'; r.note='在乌兹别克斯坦/俄罗斯区域设置下，小数分隔符是<b>逗号</b>。«'+s+'»变成了文本而不是数字（有时还会变成日期！）。注意它是靠左对齐的。'; return r; }
+      if(/^\d+\s*\/\s*\d+$/.test(s)){ r.type='sana'; r.note='Excel «'+s+'»会被Excel理解为<b>日期</b>而不是小数！要输入小数请写0,5。'; return r; }
+      r.type='matn'; if(/\d/.test(s)) r.note='数字和字母混在一起——这是<b>文本</b>，不参与计算。单位写在标题里，单元格只保留数字。'; else if(s!==s.trim()) r.note='开头或结尾有空格——对Excel来说“Andijon”和“Andijon ”是两个不同的值！'; else r.note='文本靠左对齐。'; return r; }
     function draw(){
       var h=w.querySelector('.m06-h'); h.innerHTML='<th></th>'; C.forEach(function(c,j){ var th=document.createElement('th'); th.textContent=c; if(j===col) th.className='on'; th.addEventListener('click',function(){ col=(col===j?-1:j); draw(); stat(); }); h.appendChild(th); });
       var b=w.querySelector('.m06-b'); b.innerHTML='';
       for(var i=0;i<R;i++){ var tr=document.createElement('tr'); var th=document.createElement('th'); th.textContent=i+1; tr.appendChild(th);
         for(var j=0;j<C.length;j++){ (function(i,j){ var td=document.createElement('td'); var v=parse(D[i][j]); td.textContent=v.show; var cl=[]; if(i===0&&D[i][j]) cl.push('hd'); if(v.type==='son'||v.type==='sana') cl.push('num'); if(i===sr&&j===sc) cl.push('sel'); if(j===col) cl.push('colsel'); if(D.bad&&D.bad[i+'_'+j]) cl.push('bad'); td.className=cl.join(' '); td.addEventListener('click',function(){ sr=i; sc=j; draw(); info(); }); tr.appendChild(td); })(i,j); }
         b.appendChild(tr); } }
-    function info(r,c,pre){ w.querySelector('.m06-nb').value=C[sc]+(sr+1); w.querySelector('.m06-in').value=D[sr][sc]; if(r===undefined){r=sr;c=sc;} var v=parse(D[r][c]); var t=r===0?'标题 （变量名称）':'Turi: <b>'+v.type+'</b>'; w.querySelector('.m06-info').innerHTML=(pre||'')+'<b>'+C[c]+(r+1)+'</b> · '+t+(v.note?' — '+v.note:''); }
+    function info(r,c,pre){ w.querySelector('.m06-nb').value=C[sc]+(sr+1); w.querySelector('.m06-in').value=D[sr][sc]; if(r===undefined){r=sr;c=sc;} var v=parse(D[r][c]); var t=r===0?'标题（变量名）':'类型：<b>'+v.type+'</b>'; w.querySelector('.m06-info').innerHTML=(pre||'')+'<b>'+C[c]+(r+1)+'</b> · '+t+(v.note?' — '+v.note:''); }
     function stat(){ var s=w.querySelector('.m06-s1'); if(col<0){ s.textContent='就绪'; return; } var n=0,k=0,sum=0; for(var i=1;i<R;i++){ var v=parse(D[i][col]); if(D[i][col]!=='') k++; if(v.type==='son'){ n++; sum+=v.n; } }
-      s.textContent=n?('O‘rtacha: '+(Math.round(sum/n*100)/100).toString().replace('.',',')+'    Soni: '+k+'    Yig‘indi: '+(Math.round(sum*100)/100).toString().replace('.',',')):('Soni: '+k+'   (sonli qiymat yo‘q — o‘rtacha hisoblanmaydi)'); }
+      s.textContent=n?('平均值： '+(Math.round(sum/n*100)/100).toString().replace('.',',')+'    数量： '+k+'    求和： '+(Math.round(sum*100)/100).toString().replace('.',',')):('数量： '+k+'   （没有数值——不计算平均值）'); }
     function commit(){ var val=w.querySelector('.m06-in').value, al=w.querySelector('.m06-alert'); al.classList.remove('on');
-      if(sr>0&&RULE[sc]&&w.querySelector('.m06-dv').checked&&val!==''&&!RULE[sc].f(parse(val))){ al.classList.add('on'); w.querySelector('.m06-am').innerHTML='«'+val.replace(/</g,'&lt;')+'» qiymati '+C[sc]+' 不符合列规则： <b>'+RULE[sc].t+'</b>. Qayta kiriting.'; return; }
-      D[sr][sc]=val; if(D.bad) delete D.bad[sr+'_'+sc]; var pr=sr; if(sr<R-1) sr++; draw(); info(pr,sc,'Kiritildi → '); stat(); }
+      if(sr>0&&RULE[sc]&&w.querySelector('.m06-dv').checked&&val!==''&&!RULE[sc].f(parse(val))){ al.classList.add('on'); w.querySelector('.m06-am').innerHTML='«'+val.replace(/</g,'&lt;')+'”的值 '+C[sc]+' 不符合该列规则：<b>'+RULE[sc].t+'</b>。请重新输入。'; return; }
+      D[sr][sc]=val; if(D.bad) delete D.bad[sr+'_'+sc]; var pr=sr; if(sr<R-1) sr++; draw(); info(pr,sc,'已输入 → '); stat(); }
     w.querySelector('.m06-in').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); commit(); } });
     w.querySelector('.m06-ok').addEventListener('click',commit);
-    w.querySelector('.m06-circ').addEventListener('click',function(){ D.bad={}; var n=0; for(var i=1;i<R;i++) for(var j in RULE){ if(D[i][j]!==''&&!RULE[j].f(parse(D[i][j]))){ D.bad[i+'_'+j]=1; n++; } } draw(); w.querySelector('.m06-info').innerHTML=n?('⭕ '+n+' 输入的每个单元格都不符合规则 （红圈）. 当你输入它们时，检查是打开的或已被复制.'):'✅所有值都符合规则.'; });
+    w.querySelector('.m06-circ').addEventListener('click',function(){ D.bad={}; var n=0; for(var i=1;i<R;i++) for(var j in RULE){ if(D[i][j]!==''&&!RULE[j].f(parse(D[i][j]))){ D.bad[i+'_'+j]=1; n++; } } draw(); w.querySelector('.m06-info').innerHTML=n?('⭕ '+n+' 个单元格不符合规则（红圈）。它们是在验证关闭时输入的，或是复制粘贴进来的。'):'✅ 所有数值都符合规则。'; });
     w.querySelector('.m06-rs').addEventListener('click',reset);
     function reset(){ D=INIT.map(function(r){return r.slice();}); sr=1; sc=0; col=-1; w.querySelector('.m06-alert').classList.remove('on'); draw(); info(); stat(); }
     reset();
@@ -838,10 +838,10 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-tf" data-title="快速检测：主题 6.1"><script type="application/json">
-  [{"s":"D15  D列与第 15 行交叉点的单元格.","a":true,"e":"地址：首先是列字，然后是行号."},
-   {"s":"如果单元格中的数字向左斜，则Excel可能会将其视为文本.","a":true,"e":"数字在静止时向右移动，文本则向左移动."},
-   {"s":"如果您输入 ID 号码007，Excel 会将其保存不变.","a":false,"e":"将数字转换为7. 如果要保存为文本，请选择'007或格式的 Text."},
-   {"s":"一个Excel文件可以有多个工作表.","a":true,"e":"Kitob — varaqlar to‘plami: xom ma’lumot, kodlar, tahlil va h.k."}]
+  [{"s":"D15是D列与第15行交叉处的单元格。","a":true,"e":"地址写法：先列字母，后行号。"},
+   {"s":"如果单元格中的数字靠左对齐，Excel可能把它当成了文本。","a":true,"e":"默认情况下数字靠右、文本靠左对齐。"},
+   {"s":"直接输入ID编号“007”，Excel会原样保存。","a":false,"e":"作为数字它会变成7。要按文本保存，请输入'007或把列格式设为“文本”。"},
+   {"s":"一个Excel文件中可以有多个工作表。","a":true,"e":"工作簿是工作表的集合：原始数据、编码、分析等。"}]
   </script></div>
 </section>
 
@@ -898,7 +898,7 @@ code{color:var(--accent)}
 
   <h3>设置格式：为了易读，而不是为了好看</h3>
   <div class="table-wrap"><div class="cap">表 6.4. 社会学表格的格式设置工具</div>
-  <table><thead><tr><th>工具</th><th>路径：</th><th>提供什么</th></tr></thead><tbody>
+  <table><thead><tr><th>工具</th><th>路径</th><th>提供什么</th></tr></thead><tbody>
     <tr><td>数字格式</td><td><kbd>Ctrl</kbd>+<kbd>1</kbd> → 数量</td><td>百分比（%）、小数位数、日期、文本：值不变，只改变显示方式</td></tr>
     <tr><td>智能表格</td><td><kbd>Ctrl</kbd>+<kbd>T</kbd>（插入 → 表格）</td><td>隔行底纹、自动筛选；格式和公式会自动扩展到新行</td></tr>
     <tr><td>冻结表头</td><td>视图 → 冻结窗格 → 冻结首行</td><td>滚动到第 300 行时仍能看到列名</td></tr>
@@ -918,10 +918,10 @@ code{color:var(--accent)}
   </ol>
 
   <div class="w-quiz" data-title="哪个表格的结构是正确的？"><script type="application/json">
-  [{"q":"三个受访者的性别和年龄. 哪一个结构对分析来说是正确的？","o":["Satrlar: R001, R002, R003; ustunlar: id | jins | yosh","Satrlar: jins, yosh; ustunlar: R001, R002, R003","Bitta katakda: «R001: erkak, 18; R002: ayol, 19…»","每个受访者在单独的页面上"],"a":0,"e":"列是\"受访者\"，字是\"变量\". 这是一个可以进行排序，过和分析的结构."},
-   {"q":"您使用哪些网络？ （多个答案）","o":["每个行一个单独的列，1/0","在一个单元格中，Telegram，YouTube","仅限首个标记的答案","每个答案一个新行"],"a":0,"e":"每个选项都是单独的二进制 （1/0） 变量，然后可以很容易地计算每个网络的百分比."},
-   {"q":"回答者没有回答月收入问题.","o":["留空或编码书中的特殊代码 （例如 99）","0","«yo‘q» so‘zi","O‘rtacha daromad"],"a":0,"e":"0被认为是真实值，因此会对结果产生误差. 缺失的值将被单独标记为 0."},
-   {"q":"在标题行中，哪个变量名最合适？","o":["q5_chastota","5. 你使用数字图书馆的频率有多大？","第五个问题 （） 很重要！","(birlashtirilgan katak) 5-savol"],"a":0,"e":"简短，没有空格的独特名称.全文在编码书中."}]
+  [{"q":"三名受访者的性别和年龄。哪种结构适合分析？","o":["行：R001、R002、R003；列：id | jins | yosh","行：jins、yosh；列：R001、R002、R003","放在一个单元格里：“R001：男，18；R002：女，19……”","每名受访者单独放一张表"],"a":0,"e":"行是受访者，列是变量。这种结构可以排序、筛选和分析。"},
+   {"q":"“你使用哪些社交网络？（可多选）”这个问题应如何录入？","o":["每个网络单独一列，填1/0","在一个单元格中填“Telegram, YouTube”","只录第一个勾选的答案","每个答案另起一行"],"a":0,"e":"每个选项是一个独立的二分（1/0）变量——之后很容易算出各网络的百分比。"},
+   {"q":"受访者没有回答“月收入”问题。单元格里应填什么？","o":["留空，或填编码手册中的专用代码（如99）","0","“否”这个词","平均收入"],"a":0,"e":"0会被当作真实值计算，从而扭曲结果。缺失值要单独标记。"},
+   {"q":"标题行中哪种变量名最方便？","o":["q5_chastota","5. 你多久使用一次数字图书馆？","问题5（频率）——重要！","（合并单元格）第5题"],"a":0,"e":"简短、无空格且唯一的名称。完整题干写在编码手册中。"}]
   </script></div>
 </section>
 
@@ -963,11 +963,11 @@ code{color:var(--accent)}
   <p>验证（<span class="menu">数据 → 数据验证</span>）由三部分组成：<b>条件</b>（允许哪些值）、<b>输入信息</b>（选中单元格时显示的提示）和<b>出错警告</b>（值错误时可选“停止”“警告”或“信息”）。正如你在模拟器中看到的，开启验证之前输入的错误值，可用“圈释无效数据”命令以红圈标出。</p>
 
   <div class="w-match" data-title="任务与 Excel 工具"><script type="application/json">
-  [["只有 14 在课程列","数据验证"],["在 300 行也显示标题","Sohalarni mahkamlash"],["同一个查询被输入两次","Dublikatlarni o‘chirish"],["仅查看阿萨卡地区的答案","Filtr"],["多点击的性别 × 定位表","数据透视表（PivotTable）"],["每天超过6小时的值会自动显示","条件格式"],["导入 Google 表单的 CSV","获取数据 （Power Query）"]]
+  [["“年级”列只允许输入1–4","数据验证"],["滚到第300行时仍能看到标题","冻结窗格"],["同一份问卷录入了两次","删除重复项"],["只查看Asaka区的回答","过滤器"],["几步点击生成“性别×年级”表","数据透视表（PivotTable）"],["每天超过6小时的数值自动标色","条件格式"],["导入Google Forms的CSV文件","获取数据（Power Query）"]]
   </script></div>
 
   <div class="w-kbd" data-title="Excel：处理数据的按钮"><script type="application/json">
-  [{"k":"Ctrl+T","d":"将范围转换为智能表"},{"k":"Ctrl+Shift+L","d":"打开/关闭过器"},{"k":"Ctrl+1","d":"单元格格式窗口"},{"k":"Ctrl+Down","d":"向下跳转到数据末端"},{"k":"Ctrl+Home","d":"A1 katakka qaytish"},{"k":"F2","d":"编辑模式"},{"k":"Alt+Enter","d":"在单元格中创建新行"},{"k":"Ctrl+;","d":"插入今天的日期"},{"k":"Ctrl+E","d":"快速填充 （Flash Fill）"},{"k":"Ctrl+Space","d":"选择整个列"},{"k":"Shift+Space","d":"选择整行"},{"k":"Ctrl+D","d":"将上方的单元格复制向下"}]
+  [{"k":"Ctrl+T","d":"将区域转换为超级表"},{"k":"Ctrl+Shift+L","d":"开启/关闭筛选"},{"k":"Ctrl+1","d":"“设置单元格格式”对话框"},{"k":"Ctrl+Down","d":"向下跳到数据末尾"},{"k":"Ctrl+Home","d":"返回A1单元格"},{"k":"F2","d":"单元格编辑模式"},{"k":"Alt+Enter","d":"在单元格内换行"},{"k":"Ctrl+;","d":"插入当天日期"},{"k":"Ctrl+E","d":"快速填充（Flash Fill）"},{"k":"Ctrl+Space","d":"选中整列"},{"k":"Shift+Space","d":"选中整行"},{"k":"Ctrl+D","d":"向下复制上方单元格"}]
   </script></div>
 
   <div class="callout info"><span class="ct">只能用 Excel 吗？</span><p>Google Sheets 免费，在浏览器中运行，支持多人协作编辑；Google Forms 的回答会直接进入其中。LibreOffice Calc 是一款免费的可安装替代软件。对于大规模、复杂的统计分析，则使用 SPSS、jamovi、R 或 Python（第9讲）。但“一行一名受访者”的原则处处相同。</p></div>
@@ -1001,27 +1001,27 @@ code{color:var(--accent)}
     <div><span class="e">📈</span><b>统计委员会</b>开放数据以 XLSX 格式发布，你可以把它们用到自己的研究中。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"Excel 将日期存储为一个内部数字.","a":true,"e":"自1900年以来的天数：2026-11-10 → 46336."},
-   {"s":"最好的方法是用0来编码\"我不知道\".","a":false,"e":"0作为数字. 特殊的代码 （9或99） 和编码书中的注释."},
-   {"s":"智能表 （Ctrl+T） 可以自动添加过键.","a":true,"e":"在标题行上会出现过按."},
-   {"s":"数据验证规则还会自动删除你在设置之前输入的值.","a":false,"e":"Eski qiymatlar qoladi; ularni «Noto‘g‘ri ma’lumotlarni belgilash» bilan topish mumkin."},
-   {"s":"状态列在没有公式的情况下返回中值和总和.","a":true,"e":"快速检查可以使用."}]
+  [{"s":"Excel在内部将日期保存为数字。","a":true,"e":"自1900年起经过的天数：2026-11-10 → 46336。"},
+   {"s":"用0给“不知道”编码是最好的办法。","a":false,"e":"0会作为数字参与计算。应使用专用代码（9或99），并在编码手册中说明。"},
+   {"s":"超级表（Ctrl+T）会自动添加筛选按钮。","a":true,"e":"标题行会出现筛选按钮。"},
+   {"s":"数据验证规则会自动删除设置规则之前输入的值。","a":false,"e":"旧值仍然保留；可用“圈释无效数据”找出它们。"},
+   {"s":"选中多个数字时，状态栏无需公式即可显示平均值和总和。","a":true,"e":"便于快速核对。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 6 结业测试"><script type="application/json">
-  [{"q":"这里B12是什么意思？","o":["B 列与 12 行交叉点的单元格","12 列和 B 行","B 到 12 的范围","12-varaqdagi B katak"],"a":0,"e":"首先是列中的字母，然后是行号."},
-   {"q":"A2:F301 diapazonida nechta satr bor?","o":["300","301","6","299"],"a":0,"e":"2 dan 301 gacha: 301 − 2 + 1 = 300."},
-   {"q":"在社会学数据表中，一行代表什么？","o":["一个受访者 （一个调查）","Bitta savolni","选择一个答案选项","Bitta hududni"],"a":0,"e":"行是观察单位 （响应者）， 列是变量."},
-   {"q":"这个数字在这个单元格的左边.这意味着什么？","o":["Excel 认为它是文本","数量太大了","Katak himoyalangan","Bu sana"],"a":0,"e":"数字在静止时向右移动，文本则向左移动."},
-   {"q":"为了存储 ID 数字，以零为首？","o":["输入为文本 （以0045或子格式的文字）","Shunchaki 0045 yozish","Shriftni o‘zgartirish","Katakni birlashtirish"],"a":0,"e":"这是一个数字，它是45的."},
-   {"q":"多个答案可能的问题在表中是如何表示的？","o":["每个选项分别为0/1 列","一个列以小数点","只有第一个答案","每个答案一个单独的表格"],"a":0,"e":"虚拟变量"},
-   {"q":"什么是编码本？","o":["变量列表，问题和代码","回答者名单","在 Excel 中使用密码簿","Formulalar ro‘yxati"],"a":0,"e":"每个代码都有一个解释."},
-   {"q":"让标题在第300行下面也能显示？","o":["视图 → 加固字段","Filtr","条件格式","Varaqni himoyalash"],"a":0,"e":"固定上一行."},
-   {"q":"哪个工具只能将 14 的值输入到价格列中？","o":["数据验证","Dublikatlarni o‘chirish","Saralash","智能表格"],"a":0,"e":"条件：一个整数，从1到4."},
-   {"q":"在社会学图表上，合并细胞的主要缺点是什么？","o":["打破分类和过","Faylni og‘irlashtiradi","Rangni o‘zgartiradi","Chop etilmaydi"],"a":0,"e":"合并是分析表的敌人."}]
+  [{"q":"地址B12表示什么？","o":["B列与第12行交叉处的单元格","第12列和B行","从B到12的区域","第 12 个工作表的 B 单元格"],"a":0,"e":"先写列字母，再写行号。"},
+   {"q":"区域 A2:F301 中有多少行？","o":["300","301","6","299"],"a":0,"e":"从2到301：301 − 2 + 1 = 300。"},
+   {"q":"社会学数据表中的一行代表什么？","o":["一名受访者（一份问卷）","一个问题","一个答案选项","一个地区"],"a":0,"e":"行是观察单位（受访者），列是变量。"},
+   {"q":"单元格中的数字靠左对齐，这可能说明什么？","o":["Excel把它识别为文本","数字太大","单元格受保护","该日期"],"a":0,"e":"默认情况下数字靠右、文本靠左对齐。"},
+   {"q":"如何让ID编号“0045”保留前导零？","o":["按文本输入（'0045或列格式设为“文本”）","直接写0045","更改字体","合并单元格"],"a":0,"e":"作为数字就只剩45。"},
+   {"q":"“可多选”问题在表中如何表示？","o":["每个选项单独设一个0/1列","放在一列中用逗号分隔","只记第一个答案","每个答案单独一张表"],"a":0,"e":"二分（虚拟）变量。"},
+   {"q":"什么是编码手册？","o":["变量及其题目和编码的清单","受访者姓名清单","记录Excel密码的本子","公式清单"],"a":0,"e":"它说明每个代码的含义。"},
+   {"q":"如何让滚动到第300行时仍能看到标题？","o":["视图→冻结窗格","过滤器","条件格式","保护工作表"],"a":0,"e":"冻结首行。"},
+   {"q":"哪个工具能保证“年级”列只能输入1–4？","o":["数据验证（Data Validation）","删除重复项","排序","智能表格"],"a":0,"e":"条件：1到4之间的整数。"},
+   {"q":"合并单元格在社会学数据表中的主要危害是什么？","o":["破坏排序和筛选","使文件变大","改变颜色","不打印"],"a":0,"e":"合并单元格是分析表的大敌。"}]
   </script></div>
 </section>
 
@@ -1050,7 +1050,7 @@ code{color:var(--accent)}
     <li>在“Tozalangan”（清洗后）工作表中：使用智能表格、冻结表头、设置数字格式，至少 2 列设置数据验证。在 README 中写下你完成的清洗步骤。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["学生在社交媒体上花费的时间 （每天小时，主平台，课程，类）.","学生的兼职工作 （工作，行业，每周的工作时间，收入范围）.","学生宿舍的生活条件 （利卡特级别的舒适度）.","阅读习惯 （每个月的书籍，类型多个答案，格式：纸质/电子）.","使用城市公共交通工具 （路线类型，周游，餐饮）.","在线购物 （平台多个回复，每月购物的数量，支付方式）.","学生的体育活动 （类型，每周的活动，原因）.","使用消息工具 （平台，日报，语言） 与父母沟通.","数字图书馆的使用频率和满意度 （利卡特矩阵， 4 个观点）.","学生的空时间 （练习多个答案，每周小时）.","饮食习惯 （每天进餐的次数，快餐的频率，厨房价格）.","选择职业的动机 （5个动机，课程和性别）."]
+  ["大学生使用社交网络的时间（每天小时数、主要平台、年级、性别）。","大学生兼职（是否工作、行业、每周小时数、收入区间）。","学生宿舍生活条件（用李克特量表测量满意度）。","阅读习惯（每月读书量、类型——可多选、形式：纸质/电子）。","城市公共交通使用情况（线路类型、每周出行次数、满意度）。","网上购物（平台——可多选、每月购买次数、支付方式）。","大学生体育锻炼（项目、每周锻炼次数、原因）。","用即时通讯软件与父母交流（平台、每天消息数、语言）。","数字图书馆使用频率与满意度（李克特矩阵，4个陈述）。","大学生的课余时间（活动——可多选、每周小时数）。","饮食习惯（每天用餐次数、快餐频率、食堂评分）。","择业动机（5项动机的李克特评分、年级、性别）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1248,7 +1248,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1262,7 +1262,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1271,7 +1271,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1394,7 +1394,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

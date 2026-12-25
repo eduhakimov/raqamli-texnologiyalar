@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/14_Google_Drive_va_Google_Sheets_yordamida_tadqiqot_malumotlarin.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/2_Amaliy_mashgulotlar/14_Google_Drive_va_Google_Sheets_yordamida_tadqiqot_malumotlarin.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/2_Amaliy_mashgulotlar/14_Google_Drive_va_Google_Sheets_yordamida_tadqiqot_malumotlarin.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/14_Google_Drive_va_Google_Sheets_yordamida_tadqiqot_malumotlarin.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/14_Google_Drive_va_Google_Sheets_yordamida_tadqiqot_malumotlarin.html">
 </head>
 <body data-prog="rat">
-<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "rat", "title": "使用 Google Drive 和 Google Sheets 保存和共享研究数据。在 Google Drive 中为社会学研究材料组织文件夹和文件。使用 Google Sheets 创建、保存数据并多人协作编辑。管理文件访问权限，并在研究参与者之间安全共享", "lead": "在第13讲中你从理论上学习了云和Google服务。今天要动手了：为研究搭建<b>Drive文件夹结构</b>，在<b>Google Sheets</b>中用公式处理调查数据（合著者此时也在修改表格！），并为每个文件设置<b>正确的访问权限</b>。三个模拟器和14项自动检查的任务。", "duration": "2 个学时（80 分钟）", "goals": ["在 Google Drive 中为研究项目建立合理的文件夹结构，并按命名规则归放文件", "在 Google Sheets 中建立社会学数据表，并用 AVERAGE、COUNTIF、AVERAGEIF、MAX 等函数进行计算", "与团队协作编辑表格、添加评论，并使用版本记录和单元格历史记录", "为每个文件和参与者选择最低必要的访问权限（查看者、评论者、编辑者）", "根据数据类型正确使用“受限”和“知道链接的任何人”两种模式"], "plan": ["用 Google Drive 和 Google Sheets 存储和共享研究数据", "在 Google Drive 中组织社会学研究材料的文件夹和文件", "用 Google Sheets 创建、保存和协作编辑数据", "管理文件访问权限，在研究参与者之间安全共享"], "file": "14_Google_Drive_va_Google_Sheets_yordamida_tadqiqot_malumotlarin.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "rat", "title": "使用 Google Drive 和 Google Sheets 保存和共享研究数据。在 Google Drive 中为社会学研究材料组织文件夹和文件。使用 Google Sheets 创建、保存数据并多人协作编辑。管理文件访问权限，并在研究参与者之间安全共享", "lead": "在第13讲中你从理论上学习了云和Google服务。今天要动手了：为研究搭建<b>Drive文件夹结构</b>，在<b>Google Sheets</b>中用公式处理调查数据（合著者此时也在修改表格！），并为每个文件设置<b>正确的访问权限</b>。三个模拟器和14项自动检查的任务。", "duration": "2课时（80分钟）", "goals": ["在 Google Drive 中为研究项目建立合理的文件夹结构，并按命名规则归放文件", "在 Google Sheets 中建立社会学数据表，并用 AVERAGE、COUNTIF、AVERAGEIF、MAX 等函数进行计算", "与团队协作编辑表格、添加评论，并使用版本记录和单元格历史记录", "为每个文件和参与者选择最低必要的访问权限（查看者、评论者、编辑者）", "根据数据类型正确使用“受限”和“知道链接的任何人”两种模式"], "plan": ["用 Google Drive 和 Google Sheets 存储和共享研究数据", "在 Google Drive 中组织社会学研究材料的文件夹和文件", "用 Google Sheets 创建、保存和协作编辑数据", "管理文件访问权限，在研究参与者之间安全共享"], "file": "14_Google_Drive_va_Google_Sheets_yordamida_tadqiqot_malumotlarin.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◎</span><span>数字信息技术</span></a>
@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"我的驱动器","d":"您在 Google Drive 上的个人空间：您创建和上传的所有文件都存储在这里."},
-   {"t":"与我共享 （与我共享）","d":"这是别人已连接到您的文件列表.它们不会占用您的磁盘空间."},
-   {"t":"Formula","d":"Jadvalda <code>=</code> bilan boshlanadigan hisoblash ifodasi: <code>=AVERAGE(C2:C9)</code>."},
-   {"t":"Diapazon (range)","d":"Kataklar bloki: <code>C2:C9</code> — C ustunining 2-dan 9-gacha qatorlari."},
-   {"t":"COUNTIF / AVERAGEIF","d":"Shartga mos kataklarni sanash / ularning o‘rtachasini hisoblash: <code>=COUNTIF(B2:B9;\"Ayol\")</code>."},
-   {"t":"细胞历史 （cell history）","d":"在 Google 页面中，右键单击一个字符来查看谁在什么时候输入了什么值."},
-   {"t":"受保护的范围","d":"只有指定用户可以编辑的表格或单元块 （数据 → 保护表格和范围）."},
-   {"t":"最小权限原则","d":"每个参与者只能获得他们任务所需的最小访问权限."}
+   {"t":"我的云端硬盘（My Drive）","d":"你在 Google Drive 中的个人空间：你创建和上传的文件都保存在这里。"},
+   {"t":"与我共享（Shared with me）","d":"别人分享给你的文件列表。它们不占用你的存储空间。"},
+   {"t":"公式","d":"表格中以 <code>=</code> 开头的计算表达式：<code>=AVERAGE(C2:C9)</code>。"},
+   {"t":"区域（range）","d":"单元格区域：<code>C2:C9</code> 即 C 列第2至第9行。"},
+   {"t":"COUNTIF / AVERAGEIF","d":"统计符合条件的单元格数 / 计算其平均值：<code>=COUNTIF(B2:B9;\"Ayol\")</code>。"},
+   {"t":"单元格历史记录（cell history）","d":"在 Google Sheets 中右键单击单元格，即可查看谁在何时写入了什么值。"},
+   {"t":"受保护的范围","d":"只有指定用户才能编辑的工作表或单元格区域（数据 → 保护工作表和范围）。"},
+   {"t":"最小权限原则","d":"只给每位参与者完成其任务所需的最小访问权限。"}
   ]
   </script></div>
 </section>
@@ -700,9 +700,9 @@ code{color:var(--accent)}
     <li><div class="st-title">分享</div><p>按照第14.4节的规则为每个文件夹和文件设置权限。</p></li>
   </ol>
   <div class="w-trials" data-title="测试：请预测"><script type="application/json">
-  [{"t":"已连接的文件和位置","task":"<p>玛丽卡给你一个2GB的视频文件，它出现在\"与我分享的人群中\".</p>","predict":{"q":"你的 15 GB 空间会占用多少？","o":["0 GB  的空间来自文件所有者","2 GB","将1GB分为","文件打开时 2 GB"],"a":0},"result":"位置是从文件所有者的帐户获取的.","why":"链接的文件不是副本，它是存储在所有者的磁盘上，你有权访问它.但是如果你点击\"创建副本\"，那么它就会占据你的位置."},
-   {"t":"Egasi o‘chirsa","task":"<p>文件所有者 （您的前队友） 从其磁盘上删除了团队表.</p>","predict":{"q":"对于会众来说，情况如何呢？","o":["文件也会消失","文件将会留在它们中","仅保留在编辑器中","文件会自动转移到您"],"a":0},"result":"该文件将被隐藏在所有人面前 （除非它的主人从篮子中恢复）.","why":"因此，重要团队文件必须由项目负责人拥有或及时转让."},
-   {"t":"将Excel上传到Drive","task":"<p>Kompyuterdagi <code>javoblar.xlsx</code> faylini Drive’ga yuklab, ikki marta bosdingiz.</p>","predict":{"q":"如何打开文件？","o":["在Google Sheets中，可以保存Excel的格式","仅可以下载","Xato beradi","Avtomatik o‘chiriladi"],"a":0},"result":"Sheets’da ochiladi; xohlasangiz «Fayl → Google Sheets sifatida saqlash».","why":"Drive Office formatlarini qo‘llab-quvvatlaydi; to‘liq hamkorlik imkoniyatlari uchun Google formatiga o‘tkazish qulay."}]
+  [{"t":"共享文件与存储空间","task":"<p>Malika 与你共享了一个 2 GB 的视频文件，它出现在“与我共享”中。</p>","predict":{"q":"你的 15 GB 空间会被占用多少？","o":["0 GB——空间算在文件所有者名下","2 GB","1 GB——两人平分","打开文件时占 2 GB"],"a":0},"result":"占用的是文件所有者的空间。","why":"共享文件并非副本——它仍在所有者的云端硬盘中，你只获得“访问权”。但如果点击“创建副本”，副本就会占用你的空间。"},
+   {"t":"如果所有者删除了文件","task":"<p>文件所有者（你以前的同班同学）从自己的云端硬盘中删除了团队表格。</p>","predict":{"q":"对团队成员会怎样？","o":["他们那里的文件也会消失","他们仍保留该文件","只有编辑者保留","文件自动转给你"],"a":0},"result":"所有人都无法打开该文件（除非所有者从回收站恢复）。","why":"因此，重要团队文件的所有权应归项目负责人，或及时转移。"},
+   {"t":"把 Excel 上传到云端硬盘","task":"<p>你把电脑上的 <code>javoblar.xlsx</code> 文件上传到云端硬盘并双击了它。</p>","predict":{"q":"文件会怎样打开？","o":["在 Google Sheets 中打开，可保留 Excel 格式编辑","只能下载","报错","被自动删除"],"a":0},"result":"在 Sheets 中打开；需要时可选“文件 → 另存为 Google 表格”。","why":"云端硬盘支持 Office 格式；要充分协作，转换为 Google 格式更方便。"}]
   </script></div>
 </section>
 
@@ -711,9 +711,9 @@ code{color:var(--accent)}
   <p class="lead-p">好的文件夹结构与研究阶段一一对应：<b>计划 → 调查工具 → 原始数据 → 分析 → 报告</b>，旁边放资料来源。文件名则要回答“是什么、哪个版本、什么时候”。</p>
   <div class="table-wrap"><div class="cap">表14.2　文件命名规则</div>
   <table><thead><tr><th>规则</th><th>好的写法 ✓</th><th>坏的</th></tr></thead><tbody>
-    <tr><td>说明内容</td><td><code>anketa_bosh_vaqt</code></td><td><code>Yangi hujjat (3)</code></td></tr>
+    <tr><td>说明内容</td><td><code>anketa_bosh_vaqt</code></td><td><code>新建文档 (3)</code></td></tr>
     <tr><td>版本号</td><td><code>anketa_v3</code></td><td><code>anketa_final_final2</code></td></tr>
-    <tr><td>日期格式 YYYY-MM-DD</td><td><code>javoblar_2026-11-28</code></td><td><code>javoblar 28 noyabr</code></td></tr>
+    <tr><td>日期格式 YYYY-MM-DD</td><td><code>javoblar_2026-11-28</code></td><td><code>答卷 11月28日</code></td></tr>
     <tr><td>用 _ 代替空格</td><td><code>intervyu_01_audio</code></td><td><code>intervyu 1 audio yozuv</code></td></tr>
     <tr><td>不含个人信息</td><td><code>intervyu_R07</code></td><td><code>intervyu_Gulnora_Hasanova</code></td></tr>
   </tbody></table></div>
@@ -743,26 +743,26 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a14-drive'); if(!w) return;
     var P=['01_Reja','02_Vositalar','03_Xom_malumot 🔒','04_Tahlil','05_Hisobot','06_Manbalar'];
-    var F=[['📝','tadqiqot_rejasi_v2.docx',0,'问题，目标，任务计划阶段.'],['📄','anketa_v3_2026-11-20.docx',1,'问卷是一个数据收集工具.'],['📄','rozilik_shakli_namuna.pdf',1,'知情同意表格也是一个研究工具 （空白样本）.'],['📄','intervyu_savollari.docx',1,'面试指南是一个工具.'],['📊','在Forms_replies （Sheets） 中',2,'从表单中得到的原始答案只能在一个有限的文件中.'],['🎙','intervyu_R07_audio.mp3',2,'音频记录是身份验证的原始数据，访问受限.'],['📊','kodlash_kitobi.xlsx',3,'编码书 （响应代码列表） 属于分析阶段.'],['📊','tahlil_nusxa_anonim.xlsx',3,'在匿名的副本上进行分析.'],['📝','hisobot_qoralama_v1.docx',4,'Hisobot matni.'],['📽','taqdimot_himoya.pptx',4,'介绍结果.'],['📕','Granovetter_1973_weak_ties.pdf',5,'科研文章文献/来源.'],['📊','stat_uz_yoshlar_2024.xlsx',5,'官方统计是二次数据，而不是原始数据.']];
+    var F=[['📝','tadqiqot_rejasi_v2.docx',0,'问题、目的、任务——计划阶段。'],['📄','anketa_v3_2026-11-20.docx',1,'问卷是数据收集工具。'],['📄','rozilik_shakli_namuna.pdf',1,'知情同意书也属于研究工具之列（空白样本）。'],['📄','intervyu_savollari.docx',1,'访谈提纲是研究工具。'],['📊','Forms_javoblari (Sheets)',2,'来自 Forms 的原始回答——只能放在受限文件夹中。'],['🎙','intervyu_R07_audio.mp3',2,'录音能识别出本人——属于原始数据，限制访问。'],['📊','kodlash_kitobi.xlsx',3,'编码手册（回答代码表）属于分析阶段。'],['📊','tahlil_nusxa_anonim.xlsx',3,'分析在匿名化副本上进行。'],['📝','hisobot_qoralama_v1.docx',4,'报告正文。'],['📽','taqdimot_himoya.pptx',4,'演示文稿用于展示成果。'],['📕','Granovetter_1973_weak_ties.pdf',5,'学术论文属于文献/来源。'],['📊','stat_uz_yoshlar_2024.xlsx',5,'官方统计是二手数据来源，而不是你自己的原始数据。']];
     var list=w.querySelector('.a14d-list');
     w.querySelector('.a14d-tree').innerHTML=P.map(function(p){return '<span>📁 <b>'+p+'</b></span>';}).join('');
     F.forEach(function(f){ var d=document.createElement('div'); d.className='a14d-f';
-      d.innerHTML='<span>'+f[0]+'</span><span class="nm">'+f[1]+'</span><select aria-label="Papka"><option value="-1">— papkani tanlang —</option>'+P.map(function(p,i){return '<option value="'+i+'">'+p+'</option>';}).join('')+'</select><span class="e"></span>';
+      d.innerHTML='<span>'+f[0]+'</span><span class="nm">'+f[1]+'</span><select aria-label="Papka"><option value="-1">— 请选择文件夹 —</option>'+P.map(function(p,i){return '<option value="'+i+'">'+p+'</option>';}).join('')+'</select><span class="e"></span>';
       list.appendChild(d); });
     var rows=list.querySelectorAll('.a14d-f');
     w.querySelector('.a14d-chk').addEventListener('click',function(){
       var ok=0;
       rows.forEach(function(r,i){ var v=+r.querySelector('select').value, t=v===F[i][2]; if(t) ok++; r.className='a14d-f '+(t?'ok':'no'); r.querySelector('.e').textContent='→ '+P[F[i][2]]+': '+F[i][3]; });
-      var res=w.querySelector('.a14d-res'); res.textContent=(ok===F.length?'🏆 ':'')+ok+' / '+F.length+' to‘g‘ri'+(ok===F.length?' 磁盘是以典型的顺序！':'. Qizil fayllar ostidagi izohni o‘qing.'); res.style.color=ok===F.length?'var(--ok)':'var(--warn)';
+      var res=w.querySelector('.a14d-res'); res.textContent=(ok===F.length?'🏆 ':'')+ok+' / '+F.length+' 正确'+(ok===F.length?' ——云端硬盘井井有条！':'。请阅读红色文件下方的说明。'); res.style.color=ok===F.length?'var(--ok)':'var(--warn)';
     });
     w.querySelector('.a14d-rs').addEventListener('click',function(){ rows.forEach(function(r){ r.className='a14d-f'; r.querySelector('select').value='-1'; }); w.querySelector('.a14d-res').textContent=''; });
   })();
   </script>
 
   <div class="w-quiz" data-title="哪个文件名最好？"><script type="application/json">
-  [{"q":"2026年11月20日发布的第三版问卷：","o":["anketa_v3_2026-11-20","Anketa YANGI (3)","anketa_final_oxirgi","11月20日问卷第三次"],"a":0,"e":"内容 + 版本 + ISO 日期"},
-   {"q":"与第7名回应者的采访记录：","o":["intervyu_R07_audio","intervyu_Gulnora_audio","audio_yangi","采访：R7"],"a":0,"e":"个人名字不会出现在文件名称中，只会使用代码."},
-   {"q":"分析的匿名表：","o":["tahlil_anonim_2026-11-28","jadval","hamma_javoblar_ismlar_bilan","nusxa nusxasi"],"a":0,"e":"文件名称表示文件的内容和状态."}]
+  [{"q":"第三版问卷，2026年11月20日：","o":["anketa_v3_2026-11-20","Anketa YANGI (3)","anketa_final_oxirgi","20 noyabr anketa uchinchi"],"a":0,"e":"内容 + 版本 + ISO 日期。"},
+   {"q":"第7号受访者的访谈录音：","o":["intervyu_R07_audio","intervyu_Gulnora_audio","audio_yangi","R7 intervyu Gulnora 19 yosh"],"a":0,"e":"文件名中不写人名——使用代码。"},
+   {"q":"供分析用的匿名化表格：","o":["tahlil_anonim_2026-11-28","表格","hamma_javoblar_ismlar_bilan","副本的副本"],"a":0,"e":"名称要说明文件内容和状态。"}]
   </script></div>
 </section>
 
@@ -800,7 +800,7 @@ code{color:var(--accent)}
       .a14-sh .a14s-tasks li.ok{background:rgba(5,150,105,.12)}
       .a14-sh .a14s-tasks li.no{background:rgba(220,38,38,.08)}
     </style>
-    <div class="a14s-fx"><span class="a14s-nm">H2</span><b style="font-style:italic;color:var(--muted)">时间：</b><input type="text" spellcheck="false" aria-label="公式栏" placeholder="=AVERAGE(C2:C9)"></div>
+    <div class="a14s-fx"><span class="a14s-nm">H2</span><b style="font-style:italic;color:var(--muted)">fx</b><input type="text" spellcheck="false" aria-label="公式栏" placeholder="=AVERAGE(C2:C9)"></div>
     <div class="a14s-tw"><table></table></div>
     <div class="a14s-btns"><button class="btn sm primary a14s-chk" type="button">✔ 检查</button><button class="btn sm a14s-mal" type="button">👩 Malika 进行修改</button><button class="btn sm a14s-rs" type="button">↺ 原始状态</button></div>
     <ul class="a14s-tasks"></ul>
@@ -808,15 +808,15 @@ code{color:var(--accent)}
   <script>
   (function(){
     var COLS='ABCDEFGH'.split('');
-    var HEAD=['Kod','Jins','Yosh','Kurs','Soat','Qoniqish'];
-    var DATA=[['R01','Erkak',18,1,3,4],['R02','Ayol',19,1,5,3],['R03','Ayol',18,1,2,5],['R04','Erkak',20,2,4,3],['R05','Ayol',21,3,6,2],['R06','Erkak',19,2,1,5],['R07','Ayol',20,2,3,4],['R08','Erkak',22,4,2,4]];
+    var HEAD=['Kod','性别','年龄','年级','小时','Qoniqish'];
+    var DATA=[['R01','Erkak',18,1,3,4],['R02','女',19,1,5,3],['R03','女',18,1,2,5],['R04','Erkak',20,2,4,3],['R05','女',21,3,6,2],['R06','Erkak',19,2,1,5],['R07','女',20,2,3,4],['R08','Erkak',22,4,2,4]];
     window.a14Sheet=function(id,TASKS){
       var w=document.getElementById(id); if(!w) return;
       var raw, who, sel='H2', marks={}, inp=w.querySelector('.a14s-fx input'), tbl=w.querySelector('table');
       function init(){ raw={}; who={}; marks={};
         HEAD.forEach(function(h,i){ raw[COLS[i]+'1']=h; });
         DATA.forEach(function(r,ri){ r.forEach(function(v,ci){ raw[COLS[ci]+(ri+2)]=String(v); }); });
-        raw.G1='Ko‘rsatkich'; raw.H1='结果';
+        raw.G1='指标'; raw.H1='结果';
         TASKS.forEach(function(t,i){ raw['G'+(i+2)]=t.lbl; }); }
       /* ---- formula engine ---- */
       function tokens(s){
@@ -855,7 +855,7 @@ code{color:var(--accent)}
           if(t.v==='('){ eat('('); var x=expr(); eat(')'); return x; }
           if(t.t==='n'||t.t==='s'){ eat(); return t.v; }
           if(t.t==='r'){ eat(); var refs=expand(t.v); if(refs.length===1) return val(refs[0],d); return refs.map(function(r){return val(r,d);}); }
-          if(t.t==='f'){ eat(); if(!FN[t.v]) throw 'noma’lum funksiya '+t.v; eat('('); var args=[]; if(peek()&&peek().v!==')'){ args.push(expr()); while(peek()&&(peek().v===','||peek().v===';')){ eat(); args.push(expr()); } } eat(')'); return FN[t.v](args); }
+          if(t.t==='f'){ eat(); if(!FN[t.v]) throw '未知函数 '+t.v; eat('('); var args=[]; if(peek()&&peek().v!==')'){ args.push(expr()); while(peek()&&(peek().v===','||peek().v===';')){ eat(); args.push(expr()); } } eat(')'); return FN[t.v](args); }
           throw 'sintaksis'; }
         var r=expr(); if(p<T.length) throw 'sintaksis'; if(Array.isArray(r)) throw 'diapazon'; return r;
       }
@@ -882,12 +882,12 @@ code{color:var(--accent)}
       init(); draw(); listTasks(null);
     };
     window.a14Sheet('a14-sheet',[
-      {lbl:'O‘rtacha yosh',d:'受访者的平均年龄.',f:'=AVERAGE(C2:C9)',h:'=AVERAGE(C2:C9)'},
-      {lbl:'Ayollar soni',d:'有多少受访者是女性？',f:'=COUNTIF(B2:B9,"Ayol")',h:'COUNTIF(diapazon; "Ayol") — shart qo‘shtirnoqda.'},
-      {lbl:'Ayollar ulushi, %',d:'女性占比为百分比 （相对于所有受访者）.',f:'=COUNTIF(B2:B9,"Ayol")/COUNT(C2:C9)*100',h:'Ayollar sonini (H3) respondentlar soniga bo‘lib, 100 ga ko‘paytiring: =H3/COUNT(C2:C9)*100.'},
-      {lbl:'最长小时数',d:'一个受访者每天在社交媒体上花费最多的时间.',f:'=MAX(E2:E9)',h:'MAX funksiyasi.'},
-      {lbl:'妇女的满足 （四）',d:'对于女性来说，学习满意度的平均分数.',f:'=AVERAGEIF(B2:B9,"Ayol",F2:F9)',h:'AVERAGEIF(shart_diapazoni; "Ayol"; o‘rtacha_diapazon).'},
-      {lbl:'4+ soat (kishi)',d:'每天花4个小时或更长的时间.',f:'=COUNTIF(E2:E9,">=4")',h:'Sonli shartni ham qo‘shtirnoqqa oling: ">=4".'}
+      {lbl:'平均年龄',d:'受访者的平均年龄。',f:'=AVERAGE(C2:C9)',h:'=AVERAGE(C2:C9)'},
+      {lbl:'女性人数',d:'有多少名受访者是女性？',f:'=COUNTIF(B2:B9,"Ayol")',h:'COUNTIF(区域; "Ayol")——条件要加引号。'},
+      {lbl:'女性比例，%',d:'女性百分比（占全部受访者）。',f:'=COUNTIF(B2:B9,"Ayol")/COUNT(C2:C9)*100',h:'用女性人数（H3）除以受访者人数再乘以100：=H3/COUNT(C2:C9)*100。'},
+      {lbl:'最长小时数',d:'在社交网络上花时间最多的受访者的每日小时数。',f:'=MAX(E2:E9)',h:'MAX 函数。'},
+      {lbl:'女性满意度（均值）',d:'女性学习满意度的平均分。',f:'=AVERAGEIF(B2:B9,"Ayol",F2:F9)',h:'AVERAGEIF(条件区域; "Ayol"; 求平均区域)。'},
+      {lbl:'4 小时以上（人）',d:'每天花4小时及以上的人数。',f:'=COUNTIF(E2:E9,">=4")',h:'数值条件也要加引号：">=4"。'}
     ]);
   })();
   </script>
@@ -896,14 +896,14 @@ code{color:var(--accent)}
   <h3>协作编辑礼仪</h3>
   <div class="table-wrap"><div class="cap">表14.3　Sheets 中的协作工具</div>
   <table><thead><tr><th>工具</th><th>应用场合</th><th>何时使用</th></tr></thead><tbody>
-    <tr><td>评论和<code>@ism</code></td><td>右键 → 评论</td><td>“@Malika，问卷上 R05 的年龄不是23吗？”——这样就分派了一项任务</td></tr>
+    <tr><td>评论和<code>@姓名</code></td><td>右键 → 评论</td><td>“@Malika，问卷上 R05 的年龄不是23吗？”——这样就分派了一项任务</td></tr>
     <tr><td>单元格历史记录</td><td>右键 → 显示修改记录</td><td>查明是谁、在何时改了数值</td></tr>
     <tr><td>版本历史</td><td>文件 → 版本记录</td><td>恢复到之前的状态，为重要版本命名</td></tr>
     <tr><td>受保护的范围</td><td>数据 → 保护工作表和范围</td><td>防止原始数据列被误改</td></tr>
     <tr><td>过滤视图</td><td>数据 → 创建过滤视图</td><td>每个人使用自己的筛选，互不干扰</td></tr>
   </tbody></table></div>
   <div class="w-order" data-title="团队纠错流程" data-desc="你在表格中发现了一个可疑的数值。请排出正确的操作顺序。"><script type="application/json">
-  ["打开单元格历史记录，查看谁在何时输入值","检查原始源 （如表单答案或纸质问卷）","在 @ name 字节中留下注释并通知负责人","在调整后修改值","将评论标记为已处理的"]
+  ["打开单元格历史记录，查看是谁在何时输入了该值","核对原始来源（Forms 回答或纸质问卷）","在单元格上用 @姓名 添加批注，通知负责人","商定后修改该值","将批注标记为“已解决”"]
   </script></div>
 </section>
 
@@ -935,29 +935,29 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a14-share'); if(!w) return;
-    var R=[['none','Kirish yo‘q'],['view','Ko‘ruvchi'],['comment','Sharhlovchi'],['edit','Muharrir']];
-    var G=[['restricted','🔒 Cheklangan'],['link_view','有引用的任何人  观众'],['link_edit','有引用的任何人 编辑']];
+    var R=[['none','无访问权限'],['view','查看者'],['comment','Sharhlovchi'],['edit','编辑']];
+    var G=[['restricted','🔒 受限'],['link_view','🌐 知道链接的任何人——查看者'],['link_edit','🌐 知道链接的任何人——编辑者']];
     var PPL=['👨‍🏫 指导教师','👩 Malika','🧑 Javohir','🙋 Sardor'];
     var S=[
-      {f:'03_Xom_malumot/javoblar_ism_telefon.xlsx',d:'答案的原始内容是被调查者的姓名和电话.',p:[['view','comment'],['edit'],['none'],['none']],g:['restricted'],e:['只是给主持人看或评论.','工作的分析师编辑.','Intervyuer anketani Forms havolasi orqali to‘ldiradi; shaxsiy ma’lumotlar jadvaliga kirishi shart emas.','不是项目成员 不准入'],ge:'个人信息仅限于受限制者.'},
-      {f:'02_Vositalar/anketa_v3.docx',d:'面试稿：主管和采访者要发表意见，你和玛丽卡一起写.',p:[['comment'],['edit'],['comment'],['none']],g:['restricted'],e:['评论员：，我没有写过任何文章.','Hammuallif — muharrir.','评论员从实地经验中得到了一些想法.','不是项目成员.'],ge:'这份报告还没有公布.'},
-      {f:'05_Hisobot/taqdimot_natijalar_anonim.pptx',d:'最后的演讲 （只提供匿名，综合结果）. 会议参与者应该通过链接查看.',p:[['view','comment','edit'],['edit'],['view','comment'],['none','view']],g:['link_view'],e:['领导者可以扮演任何角色.','Hammuallif — muharrir.','你只需要看或评论.','因为链接是开放的，所以不需要单独添加.'],ge:'Anonim natijalar — havola orqali faqat ko‘rish uchun ochish mumkin; tahrirlash huquqi ommaga berilmaydi.'},
-      {f:'03_Xom_malumot/kalit_kod_ism.xlsx',d:'关键文件：R01 → 受访者名称. 这个表只能在项目负责人 （即您，该文件的所有者） 的手中使用',p:[['none'],['none'],['none'],['none']],g:['restricted'],e:['没有人可以访问密钥文件.','分析器可以使用假名表，不需要密钥.','Kerak emas.','Kerak emas.'],ge:'最机密的文件只有所有者.'}
+      {f:'03_Xom_malumot/javoblar_ism_telefon.xlsx',d:'来自 Forms 的原始回答：含有受访者姓名和电话。',p:[['view','comment'],['edit'],['none'],['none']],g:['restricted'],e:['导师有查看或评论权限就够了。','分析员要处理它——设为编辑者。','访员通过 Forms 链接填写问卷；无需进入个人数据表。','不是项目成员——无访问权限。'],ge:'个人数据——只能设为“受限”。'},
+      {f:'02_Vositalar/anketa_v3.docx',d:'问卷草稿：导师和访员需提意见，正文由你和 Malika 撰写。',p:[['comment'],['edit'],['comment'],['none']],g:['restricted'],e:['提意见但不动笔——评论者。','合著者 — 编辑者。','根据实地经验提意见——评论者。','不是项目成员。'],ge:'草稿暂不向公众开放。'},
+      {f:'05_Hisobot/taqdimot_natijalar_anonim.pptx',d:'最终演示文稿（仅匿名汇总结果）。会议参与者应能通过链接查看。',p:[['view','comment','edit'],['edit'],['view','comment'],['none','view']],g:['link_view'],e:['导师可以是任何角色。','合著者 — 编辑者。','查看或评论权限即可。','链接已公开，无需单独添加。'],ge:'匿名结果可以通过链接开放，仅供查看；不向公众授予编辑权限。'},
+      {f:'03_Xom_malumot/kalit_kod_ism.xlsx',d:'对照表文件：R01 → 受访者姓名。此表只应由项目负责人掌握（即你，文件所有者）。',p:[['none'],['none'],['none'],['none']],g:['restricted'],e:['任何人都不能访问对照表文件。','分析员处理化名表格——不需要对照表。','不需要。','不需要。'],ge:'最机密的文件——仅限所有者。'}
     ];
     var list=w.querySelector('.a14h-list'), sc={};
     S.forEach(function(s,i){
       var c=document.createElement('div'); c.className='a14h-sc';
       var h='<div class="a14h-fn">📄 '+s.f+'</div><div class="a14h-ds">'+s.d+'</div><div class="a14h-g">';
       PPL.forEach(function(p,j){ h+='<span>'+p+'</span><select data-p="'+j+'" aria-label="'+p+' huquqi">'+R.map(function(r){return '<option value="'+r[0]+'">'+r[1]+'</option>';}).join('')+'</select>'; });
-      h+='<span><b>Umumiy kirish</b></span><select data-g="1" aria-label="Umumiy kirish">'+G.map(function(g){return '<option value="'+g[0]+'">'+g[1]+'</option>';}).join('')+'</select></div><button class="btn sm primary" type="button">✔ 保存和检查</button><div class="a14h-fb"></div>';
+      h+='<span><b>常规访问权限</b></span><select data-g="1" aria-label="Umumiy kirish">'+G.map(function(g){return '<option value="'+g[0]+'">'+g[1]+'</option>';}).join('')+'</select></div><button class="btn sm primary" type="button">✔ 保存并检查</button><div class="a14h-fb"></div>';
       c.innerHTML=h; list.appendChild(c);
       c.querySelector('button').addEventListener('click',function(){
         var xato=[];
         PPL.forEach(function(p,j){ var v=c.querySelector('[data-p="'+j+'"]').value; if(s.p[j].indexOf(v)<0) xato.push('<b>'+p+'</b>: '+s.e[j]); });
-        var g=c.querySelector('[data-g]').value; if(s.g.indexOf(g)<0) xato.push('<b>Umumiy kirish</b>: '+s.ge);
+        var g=c.querySelector('[data-g]').value; if(s.g.indexOf(g)<0) xato.push('<b>常规访问权限</b>： '+s.ge);
         var ok=!xato.length; sc[i]=ok?1:0; c.className='a14h-sc '+(ok?'ok':'no');
-        c.querySelector('.a14h-fb').innerHTML=ok?'✅是的！完全符合最低权利原则. '+s.ge:'❌ Tuzatish kerak:<br>'+xato.join('<br>');
-        var n=0; for(var k in sc) n+=sc[k]; w.querySelector('.a14h-tot').textContent='Natija: '+n+' / '+S.length;
+        c.querySelector('.a14h-fb').innerHTML=ok?'✅ 正确！完全符合最小权限原则。 '+s.ge:'❌ 需要修改：<br>'+xato.join('<br>');
+        var n=0; for(var k in sc) n+=sc[k]; w.querySelector('.a14h-tot').textContent='结果： '+n+' / '+S.length;
       });
     });
   })();
@@ -983,13 +983,13 @@ code{color:var(--accent)}
     <h3>终极关卡：一个公式算出性别差异</h3>
     <p>导师提问：“女性每天使用社交网络的时间平均比男性<b>多（或少）多少</b>小时？答案要放在一个单元格里，并且只用<b>一个公式</b>。”请在 <b>H2</b> 中写出：女性平均值减去男性平均值。然后用两句话从社会学角度解读结果（对一个8人样本，你能说什么？）。<span class="xp">+50 XP</span></p>
     <div class="card a14-sh" id="a14-boss">
-      <div class="a14s-fx"><span class="a14s-nm">H2</span><b style="font-style:italic;color:var(--muted)">时间：</b><input type="text" spellcheck="false" aria-label="公式栏"></div>
+      <div class="a14s-fx"><span class="a14s-nm">H2</span><b style="font-style:italic;color:var(--muted)">fx</b><input type="text" spellcheck="false" aria-label="公式栏"></div>
       <div class="a14s-tw"><table></table></div>
       <div class="a14s-btns"><button class="btn sm primary a14s-chk" type="button">✔ 检查</button><button class="btn sm a14s-mal" type="button">👩 Malika 进行修改</button><button class="btn sm a14s-rs" type="button">↺ 原始状态</button></div>
       <ul class="a14s-tasks"></ul>
     </div>
     <script>
-    (function(){ if(window.a14Sheet) window.a14Sheet('a14-boss',[{lbl:'Soat farqi (A − E)',d:'女性和男性每日平均小时的差异 （统一公式）.',f:'=AVERAGEIF(B2:B9,"Ayol",E2:E9)-AVERAGEIF(B2:B9,"Erkak",E2:E9)',h:'把两个平均值与负数结合起来.'}]); })();
+    (function(){ if(window.a14Sheet) window.a14Sheet('a14-boss',[{lbl:'小时差（A − E）',d:'女性与男性日均小时数之差（用一个公式）。',f:'=AVERAGEIF(B2:B9,"Ayol",E2:E9)-AVERAGEIF(B2:B9,"Erkak",E2:E9)',h:'用减号连接两个 AVERAGEIF。'}]); })();
     </script>
     <p style="margin-top:12px;font-size:.92rem;color:var(--text-2)"><b>解读提示：</b>即使差距达到1.5小时，也不能根据8人样本得出“所有女性都花更多时间”的结论——这只是针对这一群体的初步观察（第8–9讲）。</p>
   </div>
@@ -998,11 +998,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"如何计算男性受访者的平均满意度？","o":["=AVERAGEIF(B2:B9,\"Erkak\",F2:F9)","=AVERAGE(\"Erkak\")","=COUNTIF(F2:F9,\"Erkak\")","=AVERAGEIF(F2:F9,\"Erkak\",B2:B9)"],"a":0,"e":"首先是条件范围 （类），然后是条件，然后是平均值."},
-   {"q":"女王只需要看一下表格，然后留言.","o":["Sharhlovchi","Muharrir","Ko‘ruvchi","Egasi"],"a":0,"e":"评论员留言，而不是编辑."},
-   {"q":"哪个文件是你存储的？","o":["03_原材料 （有限）","05_Hisobot","06_Manbalar","它在我的磁盘的根部，是公开的."],"a":0,"e":"原始数据在一个独立的文件中."},
-   {"q":"如何查看谁在表中修改了值？","o":["查看单元格历史","我会在Telegram上给大家发短信","删除并重新创建文件","Formula yozaman"],"a":0,"e":"右键 → 显示编辑日期"},
-   {"q":"对于一个隐私文件，该如何处理？","o":["O‘chirish","Yoqib qo‘yish","Farqi yo‘q","将文件共享到"],"a":0,"e":"否则，编辑者可能会将文件分享给其他人."}]
+  [{"q":"哪个公式计算男性受访者的平均满意度分数？","o":["=AVERAGEIF(B2:B9,\"Erkak\",F2:F9)","=AVERAGE(\"Erkak\")","=COUNTIF(F2:F9,\"Erkak\")","=AVERAGEIF(F2:F9,\"Erkak\",B2:B9)"],"a":0,"e":"先写条件区域（性别），再写条件，最后写求平均区域。"},
+   {"q":"Malika 只需查看表格并留下评论。应给什么角色？","o":["评论者","编辑","查看者","所有者"],"a":0,"e":"评论者可以评论，但不能编辑。"},
+   {"q":"含受访者姓名的表格应存放在哪个文件夹？","o":["03_Xom_malumot（受限）","05_Hisobot","06_Manbalar","在“我的云端硬盘”根目录下，向所有人开放"],"a":0,"e":"原始数据应放在单独的受限文件夹中。"},
+   {"q":"怎样知道是谁修改了表格中的值？","o":["查看单元格历史记录","在 Telegram 上给所有人发消息","删除文件后重新创建","我来写公式"],"a":0,"e":"右键单击 → 显示编辑历史记录。"},
+   {"q":"对机密文件，“编辑者可以更改权限并共享”这一选项应如何处理？","o":["删除","开启它","没有区别","把文件设为公开"],"a":0,"e":"否则编辑者可能把文件再分享给别人。"}]
   </script></div>
 </section>
 
@@ -1030,7 +1030,7 @@ code{color:var(--accent)}
     <li>在报告中附上文件夹结构、公式视图（查看 → 显示公式）和共享窗口的截图。</li>
   </ol>
   <div class="w-variant" data-title="个人任务：问卷主题"><script type="application/json">
-  ["学生的日常睡眠时间和学习","公共交通使用频率和满足","学生每月支出的组成","阅读时间 （每周）","运动和情绪","在线购买数量和付款方式","兼职工作和错过课程","社交网络上的日常时间和睡眠","住宿条件的满意度","选择职业的父母影响 （15级）","饮食习惯：在家和外出","参与志愿活动和激励"]
+  ["大学生每日睡眠时长与学业成绩","公共交通使用频率与满意度","大学生月支出结构","每周读书时间","体育锻炼与心情","网购次数与支付方式","兼职与缺课","每天社交网络使用时间与睡眠","对宿舍条件的满意度","父母对职业选择的影响（1–5量表）","饮食习惯：在家与在外","志愿服务参与情况与动机"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1228,7 +1228,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1242,7 +1242,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1251,7 +1251,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1263,7 +1263,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1374,7 +1374,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

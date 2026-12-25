@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Prompt (ko‘rsatma)","d":"The text of the task given to AI. A good prompt: role + context + task + data + format + constraints."},
-   {"t":"Prompt engineering","d":"The skill of building instructions systematically and refining them step by step to get quality output from AI."},
-   {"t":"Kodbook (codebook)","d":"A coding guide: the name of each category, its definition, examples and rules for borderline cases. It is given to AI and to humans in the same form."},
-   {"t":"Agreement level","d":"Ikki kodlovchi (inson–inson yoki inson–SI) bir xil kod qo‘ygan javoblar ulushi. Masalan, 46 / 50 = 92%."},
-   {"t":"Verifikatsiya","d":"Checking an AI result by comparing it with the original data, calculations or a reliable source."},
-   {"t":"Redaksiya (redaction)","d":"Removing personal data (name, phone, address) from a text or replacing it with markers such as [NAME]."},
-   {"t":"Iterativ prompt","d":"Looking at the first result, clarifying the instruction and asking again: “use only 5 categories,” “give the percentage to 1 decimal place.”"},
-   {"t":"AI disclosure","d":"A note in the report on which AI tool was used, for which task, with what instruction, and how the result was checked."}
+   {"t":"Prompt (instruction)","d":"The text of the task given to an AI. A good prompt: role + context + task + data + format + constraints."},
+   {"t":"Prompt engineering","d":"The skill of composing instructions systematically and improving them step by step to get quality results from AI."},
+   {"t":"Codebook","d":"A coding guide: each category's name, definition, examples and rules for borderline cases. It is given to AI and humans alike."},
+   {"t":"Level of agreement","d":"The share of answers given the same code by two coders (human–human or human–AI). For example, 46 / 50 = 92%."},
+   {"t":"Verification","d":"Verifying an AI result by comparing it with the raw data, a calculation or a reliable source."},
+   {"t":"Redaction","d":"Removing personal data (name, phone, address) from text or replacing it with markers such as [ISM]."},
+   {"t":"Iterative prompt","d":"Refining the instruction after the first result and asking again: “use only 5 categories”, “give percentages to 1 decimal place”."},
+   {"t":"Disclosing the use of AI (AI disclosure)","d":"A note in the report on which AI tool was used, for what task, with what instruction and how the result was checked."}
   ]
   </script></div>
 </section>
@@ -681,10 +681,10 @@ code{color:var(--accent)}
     <tr><td><b>4. Disclose</b></td><td>Academic integrity and reproducibility</td><td>In the methodology: the tool, date, task, method of checking</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"AI counts data and always calculates percentages without error.","a":false,"e":"A language model predicts numbers as text too — check the calculation in Excel or Python."},
-   {"s":"Writing “do not add anything that is not in the answers” in the prompt reduces the risk of hallucination.","a":true,"e":"It does not eliminate it completely, but a constraint instruction pushes the model to rely on the given data."},
-   {"s":"If we remove the respondent’s name, the text becomes fully anonymous.","a":false,"e":"Indirect identifiers such as a group number, a district, an age or a unique event can also reveal a person."},
-   {"s":"If agreement between human and AI coding is 60%, the result can safely be used in the report.","a":false,"e":"Such low agreement signals that the instruction or the categories are unclear — first clarify the prompt."}]
+  [{"s":"AI always counts data and calculates percentages without errors.","a":false,"e":"A language model predicts numbers as text too, so check calculations in Excel or Python."},
+   {"s":"Writing “do not add anything that is not in the answers” in a prompt lowers the risk of hallucination.","a":true,"e":"It does not remove it entirely, but a constraint pushes the model to rely on the data provided."},
+   {"s":"If we remove the respondent's name, the text becomes completely anonymous.","a":false,"e":"Indirect identifiers such as group number, district, age or a unique event can also reveal a person."},
+   {"s":"If agreement between human and AI coding is 60%, the result can be used in a report without concern.","a":false,"e":"Such low agreement means the instruction or categories are unclear; the prompt must be refined first."}]
   </script></div>
 </section>
 
@@ -787,7 +787,7 @@ code{color:var(--accent)}
         <label for="a17-f0">1. Role</label><textarea id="a17-f0" data-k="rol" placeholder="You work as a …"></textarea>
         <label for="a17-f1">2. Context</label><textarea id="a17-f1" data-k="kon" placeholder="What is the study about and whom is it for?"></textarea>
         <label for="a17-f2">3. Task</label><textarea id="a17-f2" data-k="vaz" placeholder="With a precise verb: sort, count, compare…"></textarea>
-        <label for="a17-f3">4. Data</label><textarea id="a17-f3" data-k="mal" placeholder="Answers (anonymized): …"></textarea>
+        <label for="a17-f3">4. Data</label><textarea id="a17-f3" data-k="mal" placeholder="Answers (anonymised): …"></textarea>
         <label for="a17-f4">5. Format</label><textarea id="a17-f4" data-k="fmt" placeholder="Table, columns, percentage precision…"></textarea>
         <label for="a17-f5">6. Constraints</label><textarea id="a17-f5" data-k="chk" placeholder="What should it not do?"></textarea>
       </div>
@@ -812,28 +812,28 @@ code{color:var(--accent)}
     var M=[
       {n:'A role is given (who it should act as)',p:12,f:function(){return v('rol').length>=10;}},
       {n:'The role fits the topic (sociologist, researcher, analyst)',p:6,f:function(){return has(l('rol'),['sotsiolog','tadqiqot','tahlil','ekspert','mutaxassis']);}},
-      {n:'Context: the research topic and goal',p:12,f:function(){return v('kon').length>=25;}},
-      {n:'The task has a clear verb (assign, categorize, count, compare, identify, summarize)',p:16,f:function(){return has(l('vaz'),['ajrat','toifala','hisobla','sana','solishtir','aniqla','umumlashtir','kodla','guruhla']);}},
+      {n:'Context: research topic and aim',p:12,f:function(){return v('kon').length>=25;}},
+      {n:'The task uses a clear verb (separate, categorise, count, compare, identify, summarise)',p:16,f:function(){return has(l('vaz'),['ajrat','toifala','hisobla','sana','solishtir','aniqla','umumlashtir','kodla','guruhla']);}},
       {n:'Categories (codebook) are specified',p:10,f:function(){var s=l('vaz')+' '+l('kon')+' '+l('chk'); return has(s,['toifa','kategoriya','internet','issiqlik','shovqin','oshxona']);}},
-      {n:'Ma’lumot berilgan',p:12,f:function(){return v('mal').length>=20;}},
-      {n:'Format: table/list/columns',p:14,f:function(){return has(l('fmt'),['jadval','ro‘yxat','royxat','ustun','json','csv','foiz']);}},
-      {n:'Constraint: rely only on the given data, do not make things up',p:18,f:function(){return has(l('chk'),['faqat','qo‘shma','qoshma','to‘qima','toqima','o‘ylab topma','bilmasang','aniq emas','yo‘q narsa']);}}
+      {n:'Data is provided',p:12,f:function(){return v('mal').length>=20;}},
+      {n:'Format: table/list/columns',p:14,f:function(){return has(l('fmt'),['jadval','a list','royxat','ustun','json','csv','foiz']);}},
+      {n:'Constraint: rely only on the data given, do not invent',p:18,f:function(){return has(l('chk'),['faqat','do not add','qoshma','do not invent','toqima','do not make up','bilmasang','unclear','not in the answers']);}}
     ];
     var PII=/(\+?998[\s-]?\d{2}|\b\d{2}[\s-]\d{3}[\s-]\d{2}[\s-]\d{2}\b|@[a-z0-9_]{4,}|pasport|AA\d{7}|AB\d{7})/i;
     function upd(){
-      var parts=[['Rol',v('rol')],['Kontekst',v('kon')],['Vazifa',v('vaz')],['Ma’lumot',v('mal')],['Format',v('fmt')],['Cheklovlar',v('chk')]].filter(function(p){return p[1];});
-      pv.textContent=parts.length?parts.map(function(p){return p[1];}).join('\n\n'):'(hali bo‘sh)';
+      var parts=[['Rol',v('rol')],['Context',v('kon')],['Task',v('vaz')],['Data',v('mal')],['Format',v('fmt')],['Cheklovlar',v('chk')]].filter(function(p){return p[1];});
+      pv.textContent=parts.length?parts.map(function(p){return p[1];}).join('\n\n'):'(still empty)';
       var s=0,li=[]; M.forEach(function(m){var ok=m.f(); if(ok) s+=m.p; li.push('<li class="'+(ok?'ok':'no')+'">'+(ok?'✓ ':'○ ')+m.n+' ('+m.p+')</li>');});
       var pii=PII.test(v('mal')+' '+v('kon'));
-      if(pii){s=Math.max(0,s-40); li.unshift('<li class="wr">⚠ The data contains personal information such as a phone number, @username or passport! −40 points. Anonymize it first.</li>');}
-      if(v('vaz').length && v('vaz').length<12){li.push('<li class="wr">The task is too short — “analyze” is not enough.</li>');}
+      if(pii){s=Math.max(0,s-40); li.unshift('<li class="wr">⚠ The data contains personal information such as a phone number, @username or passport! −40 points. Anonymise it first.</li>');}
+      if(v('vaz').length && v('vaz').length<12){li.push('<li class="wr">The task is too short: “analyse” is not enough.</li>');}
       sc.textContent=s; mb.style.width=s+'%'; mb.style.background=s>=80?'var(--ok)':s>=50?'var(--warn)':'var(--bad)'; fb.innerHTML=li.join('');
-      if(s>=80) out.innerHTML='<b>🤖 SI javobi (simulyatsiya):</b> Berilgan 12 ta javob 5 toifaga ajratildi.<table><tr><th>Toifa</th><th>Soni</th><th>Foiz</th></tr><tr><td>Internet</td><td>4</td><td>33,3%</td></tr><tr><td>Issiqlik/suv</td><td>2</td><td>16,7%</td></tr><tr><td>Ovqat/oshxona</td><td>2</td><td>16,7%</td></tr><tr><td>Shovqin/tartib</td><td>2</td><td>16,7%</td></tr><tr><td>Boshqa</td><td>2</td><td>16,7%</td></tr></table><small>«Aniq emas» deb belgilangan javoblar: yo‘q. ✅ Aniq prompt — tekshirish oson natija. Lekin baribir 17.3 dagi kabi tekshiring!</small>';
-      else if(s>=50) out.innerHTML='<b>🤖 AI answer (simulation):</b> Students are mostly dissatisfied with the internet and everyday conditions. Internet-related problems make up roughly 40–50%, and noise and food issues also appear… <br><small>⚠ The percentages are “approximate” and the categories are unclear — such a result is hard to check.</small>';
-      else out.innerHTML='<b>🤖 AI answer (simulation):</b> The dormitory is an important part of student life. Good conditions increase study effectiveness. To solve the problems, the administration and students need to cooperate… <br><small>😴 General statements, no numbers, not based on the data.</small>';
+      if(s>=80) out.innerHTML='<b>🤖 AI reply (simulation):</b> The 12 answers provided were sorted into 5 categories.<table><tr><th>Category</th><th>Count</th><th>Percent</th></tr><tr><td>Internet</td><td>4</td><td>33.3%</td></tr><tr><td>Heating/water</td><td>2</td><td>16.7%</td></tr><tr><td>Food/canteen</td><td>2</td><td>16.7%</td></tr><tr><td>Noise/order</td><td>2</td><td>16.7%</td></tr><tr><td>Other</td><td>2</td><td>16.7%</td></tr></table><small>Answers marked “Unclear”: none. ✅ A clear prompt gives a result that is easy to check. But check it anyway, as in 17.3!</small>';
+      else if(s>=50) out.innerHTML='<b>🤖 AI reply (simulation):</b> Students are mainly unhappy with the internet and living conditions. Internet problems make up roughly 40–50%, and noise and food issues also occur… <br><small>⚠ The percentages are “rough” and the categories are unclear; such a result is hard to check.</small>';
+      else out.innerHTML='<b>🤖 AI reply (simulation):</b> The dormitory is an important part of student life. Good conditions improve study performance. To solve the problems the administration and students must work together… <br><small>😴 Generalities, no figures, not based on the data.</small>';
     }
     w.querySelectorAll('textarea').forEach(function(t){t.addEventListener('input',upd);});
-    w.querySelector('.a17-bad').addEventListener('click',function(){F.rol.value='';F.kon.value='';F.vaz.value='Tahlil qil';F.mal.value='Comments: Wi-Fi does not work (Aziz, +998 90 123 45 67), the room is cold…';F.fmt.value='';F.chk.value='';upd();});
+    w.querySelector('.a17-bad').addEventListener('click',function(){F.rol.value='';F.kon.value='';F.vaz.value='Analyze this';F.mal.value='Comments: Wi-Fi doesn\'t work (Aziz, +998 90 123 45 67), the room is cold…';F.fmt.value='';F.chk.value='';upd();});
     w.querySelector('.a17-clr').addEventListener('click',function(){Object.keys(F).forEach(function(k){F[k].value='';});upd();});
     upd();
   })();
@@ -841,21 +841,21 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first</h3>
   <div class="w-trials" data-title="How does the result change when the prompt changes?"><script type="application/json">
-  [{"t":"Toifalarsiz so‘rov","task":"<p>Prompt: <i>«Bu 12 ta javobni toifalarga ajrat.»</i> (toifalar ro‘yxati berilmagan). Agar chatbotingiz bo‘lsa, 17.2-jadvaldagi javoblar bilan sinab ko‘ring.</p>","predict":{"q":"Nima bo‘ladi?","o":["Exactly our 5 categories come out","The AI makes up its own categories, which may be different each time","The AI refuses","Only one category comes out"],"a":1},"result":"The AI creates its own categories such as “Infrastructure,” “Living conditions,” “Technical problems.”","why":"If no codebook is given, the categories are left to the model’s “imagination” and cannot be compared with other studies.","more":"Solution: add the list of categories and their definitions to the prompt."},
-   {"t":"An answer that starts with “but”","task":"<p>Javob №3: <i>«Internet bor, lekin oshxona soat 18:00 da yopiladi»</i>. Promptda chegaraviy holat qoidasi yo‘q.</p>","predict":{"q":"Which error is the most likely?","o":["The category is marked “Internet”","The answer gets deleted","Two new categories get created","Xato bo‘lmaydi"],"a":0},"result":"Sometimes it is coded as “Internet.”","why":"The word “internet” comes first. Modern models often understand it correctly, but there is no guarantee.","more":"Add to the codebook: “If an answer contains ‘but’, the main problem is the part after it.”"},
-   {"t":"Foiz so‘rash","task":"<p>Prompt: <i>“Calculate the percentage of each category”</i>, but the total number of answers is not stated and the answers were sent in two messages.</p>","predict":{"q":"What is the risk?","o":["The percentages may be calculated from the wrong base (for example, only from the answers in the second message)","The percentages will always be correct","AI cannot calculate a percentage","A chart appears instead of a percentage"],"a":0},"result":"The percentages may be divided by the wrong denominator.","why":"The model may not “remember” all the information in the context equally, or may count incorrectly.","more":"Write “Total: 12 answers” in the prompt and check the calculation in Python/Excel."}]
+  [{"t":"A request without categories","task":"<p>Prompt: <i>“Sort these 12 answers into categories.”</i> (no list of categories is given). If you have a chatbot, try it with the answers in table 17.2.</p>","predict":{"q":"What happens?","o":["Exactly our 5 categories will come out","The AI invents its own categories, possibly different each time","The AI refuses","Only one category comes out"],"a":1},"result":"The AI creates its own categories such as “Infrastructure”, “Living conditions”, “Technical problems”.","why":"Without a codebook the categories are left to the model's “imagination” and cannot be compared with other studies.","more":"Solution: add the list of categories and their definitions to the prompt."},
+   {"t":"An answer starting with “but”","task":"<p>Answer no. 3: <i>“There is internet, but the canteen closes at 18:00”</i>. The prompt has no rule for borderline cases.</p>","predict":{"q":"What is the most likely error?","o":["The category is marked as “Internet”","The answer is deleted","Two new categories are created","There will be no error"],"a":0},"result":"It is sometimes coded as “Internet”.","why":"The word “internet” appears first. Modern models often understand correctly, but there is no guarantee.","more":"Add to the codebook: “If an answer contains ‘but’, the main problem is the part after it”."},
+   {"t":"Asking for percentages","task":"<p>Prompt: <i>“Calculate the percentage of each category”</i>, but the total number of answers is not stated and the answers were sent in two separate messages.</p>","predict":{"q":"What is the risk?","o":["Percentages are calculated on the wrong base (for example, only the answers in the second message)","The percentages are always correct","The AI cannot calculate percentages","A chart appears instead of percentages"],"a":0},"result":"The percentages may be divided by the wrong denominator.","why":"The model may not “remember” all data in the context equally, or may count wrongly.","more":"Write “Total: 12 answers” in the prompt and check the calculation in Python/Excel."}]
   </script></div>
 
   <h3>Independent tasks (17.2)</h3>
   <div class="w-quiz" data-title="Task 2. Choose the best prompt"><script type="application/json">
-  [{"q":"Goal: determine the tone of 200 comments. Which prompt is best?","o":["«Sen sotsiologsan. Quyidagi 200 ta anonim izohning har birini “ijobiy”, “salbiy” yoki “neytral” deb belgila; kinoya bo‘lsa, ma’nosiga qarab baholab, yoniga (kinoya) deb yoz. Natija: jadval № | tonallik | izoh. Ishonching komil bo‘lmasa “aniq emas” deb yoz.»","“Are the comments good or bad?”","“Do a sentiment analysis.”","“Read the comments, what do you think?”"],"a":0,"e":"Role, task, categories, borderline-case rule, format and constraint — all are there."},
-   {"q":"Which is an example of the <b>constraints</b> component?","o":["“Rely only on the given text, do not add new facts.”","“You are an experienced sociologist.”","“Give the result in a table.”","“The research is about dormitory conditions.”"],"a":0,"e":"A constraint says what should not be done."},
-   {"q":"Prompt: “Group the answers.” What is the most important step to improve it?","o":["Add the list of categories and their definitions","Add the word “please”","Translate the prompt into English","Add an exclamation mark"],"a":0,"e":"A codebook makes the result comparable and checkable."},
-   {"q":"Which format is convenient for copying an AI result easily into Excel?","o":["A table with clearly defined columns (or CSV)","Uzun esse","She’r","Bitta abzas"],"a":0,"e":"Ask for a table/CSV format."}]
+  [{"q":"Aim: to determine the tone of 200 comments. Which prompt is best?","o":["“You are a sociologist. Label each of the 200 anonymous comments below as ‘positive’, ‘negative’ or ‘neutral’; if there is sarcasm, judge by the meaning and write (sarcasm) next to it. Output: a table of no. | tone | comment. If you are not sure, write ‘unclear’.”","“Are the comments good or bad?”","“Do sentiment analysis.”","“Read the comments; what do you think?”"],"a":0,"e":"It has everything: role, task, categories, borderline-case rule, format and constraint."},
+   {"q":"Which is an example of the <b>constraint</b> component?","o":["“Rely only on the given text, do not add new facts.”","“You are an experienced sociologist.”","“Give the result in a table.”","“The study is about dormitory conditions.”"],"a":0,"e":"A constraint says what must not be done."},
+   {"q":"Prompt: “Group the answers”. What is the most important step to improve it?","o":["Adding the list of categories and their definitions","Adding the word “please”","Translating the prompt into English","Adding an exclamation mark"],"a":0,"e":"A codebook makes the result comparable and verifiable."},
+   {"q":"Which format makes it easy to move an AI result into Excel?","o":["A table with clearly defined columns (or CSV)","Long essay","A poem","One paragraph"],"a":0,"e":"Ask for a table/CSV format."}]
   </script></div>
 
   <div class="w-order" data-title="Task 3. Assemble the prompt" data-desc="Arrange the parts of the prompt in logical order: role → context → task → data → format → constraints."><script type="application/json">
-  ["You are a sociologist who studies the problems of young people.","The student council ran an anonymous survey to improve dormitory conditions.","Assign each answer to one of 5 categories: Internet, Heating/water, Noise/order, Food/canteen, Other.","Javoblar (jami 12 ta): 1) Kechqurun Wi-Fi ishlamaydi; 2) …","Natijani jadvalda ber: № | toifa; oxirida toifa | soni | foiz (1 xona aniqlikda).","Faqat berilgan javoblarga tayan; ishonching komil bo‘lmasa “Aniq emas” deb yoz."]
+  ["You are a sociologist who studies young people's problems.","The student council ran an anonymous survey to improve dormitory conditions.","Assign each answer to one of 5 categories: Internet, Heating/water, Noise/order, Food/canteen, Other.","Answers (12 in total): 1) Wi-Fi doesn't work in the evenings; 2) …","Give the result in a table: № | category; at the end category | count | percent (to 1 decimal place).","Rely only on the given answers; if you are not sure, write “Unclear”."]
   </script></div>
 </section>
 
@@ -902,22 +902,22 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a17-ts'); if(!w) return;
     var C=[
-      ["A total of 12 answers were analyzed.",1,"Correct: there are 12 answers in the table."],
-      ["The most common problem is the internet (5 answers, 41.7%).",0,"Wrong: according to the expert, Internet is 4 (33.3%). The AI merged answer No. 3 (“There is internet, but the canteen…”) into the internet category."],
-      ["Problems with heating and hot water appear in 2 answers.",1,"To‘g‘ri: №2 va №5."],
-      ["The food/canteen problem appears in only 1 answer (8.3%).",0,"Wrong: according to the expert it is 2 (No. 3, No. 7). Because No. 3 was coded wrongly, this came out wrong too — one error affects two places."],
-      ["The noise problem was recorded in 2 answers (16.7%).",1,"To‘g‘ri: №4 va №10; 2/12 = 16,7%."],
-      ["Most students are completely dissatisfied with dormitory conditions.",0,"Asossiz: savol «eng katta muammo» haqida edi; umumiy qoniqish darajasi so‘ralmagan. Bu xulosa ma’lumotdan kelib chiqmaydi."],
-      ["The problems mostly intensify in the winter months.",0,"Ma’lumotda yo‘q: faqat bitta javobda «qishda» deyilgan; mavsumiylik haqida so‘ralmagan. Bu — SI qo‘shgan «tendensiya»."],
-      ["The “Other” category included crowding in the room and broken household appliances.",1,"To‘g‘ri: №8 va №11."]
+      ["A total of 12 answers were analysed.",1,"Correct: the table has 12 answers."],
+      ["The most frequent problem is the internet (5 answers, 41.7%).",0,"Error: according to the expert, Internet has 4 (33.3%). The AI added answer no. 3 (“There is internet, but the canteen…”) to the internet."],
+      ["Problems with heating and hot water occur in 2 answers.",1,"Correct: No. 2 and No. 5."],
+      ["The food/canteen problem occurs in only 1 answer (8.3%).",0,"Error: according to the expert there are 2 (nos. 3 and 7). Because no. 3 was coded wrongly, this is wrong too: one error affects two places."],
+      ["The noise problem was noted in 2 answers (16.7%).",1,"Correct: No. 4 and No. 10; 2/12 = 16.7%."],
+      ["Most students are completely dissatisfied with dormitory conditions.",0,"Unfounded: the question was about the “biggest problem”; overall satisfaction was not asked. This conclusion does not follow from the data."],
+      ["The problems mainly worsen in the winter months.",0,"Not in the data: only one answer says “in winter”; seasonality was not asked about. This is a “trend” added by the AI."],
+      ["The “Other” category included overcrowding in rooms and broken household appliances.",1,"Correct: No. 8 and No. 11."]
     ];
     var L=w.querySelector('.a17-list'), sum=w.querySelector('.a17-sum'), ans={};
     function chiz(){ans={}; sum.textContent=''; L.innerHTML=C.map(function(c,i){return '<div class="a17-r" data-i="'+i+'"><span>'+(i+1)+'. '+c[0]+'</span><span class="a17-b"><button class="btn sm" type="button" data-v="1" aria-label="to‘g‘ri">✓</button> <button class="btn sm" type="button" data-v="0" aria-label="xato">✗</button></span><div class="a17-e">'+c[2]+'</div></div>';}).join('');
       L.querySelectorAll('.a17-r').forEach(function(r){r.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){r.querySelectorAll('button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); ans[r.dataset.i]=+b.dataset.v;});});});}
     w.querySelector('.a17-chk').addEventListener('click',function(){
-      if(Object.keys(ans).length<C.length){sum.textContent='Yana '+(C.length-Object.keys(ans).length)+' claims not evaluated.';return;}
+      if(Object.keys(ans).length<C.length){sum.textContent='Another '+(C.length-Object.keys(ans).length)+' claim(s) not yet assessed.';return;}
       var s=0; L.querySelectorAll('.a17-r').forEach(function(r){var i=+r.dataset.i, ok=ans[i]===C[i][1]; if(ok) s++; r.classList.remove('ok','no'); r.classList.add(ok?'ok':'no');});
-      sum.textContent='Natija: '+s+' / '+C.length+'. '+(s===C.length?'🏆 Excellent! You found 4 problems in the AI report: 2 calculation errors and 2 unfounded conclusions.':'Read the notes on the red cards: AI errors often start with a single wrong coding and “spread” to several numbers.');
+      sum.textContent='Result: '+s+' / '+C.length+'. '+(s===C.length?'🏆 Excellent! You found 4 problems in the AI report: 2 calculation errors and 2 unfounded conclusions.':'Read the notes on the red cards: AI errors often start from one wrong code and “spread” to several figures.');
     });
     w.querySelector('.a17-rs').addEventListener('click',chiz);
     chiz();
@@ -949,7 +949,7 @@ for i in range(n):
     kodlar.append(input())
 # shu yerdan davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\nInternet\nShovqin\nInternet\nOshxona\nShovqin","out":"Internet: 2 (40.0%)\nShovqin: 2 (40.0%)\nOshxona: 1 (20.0%)","nom":"5 ta javob"},{"in":"3\nSuv\nSuv\nSuv","out":"Suv: 3 (100.0%)","nom":"bitta toifa"},{"in":"6\nB\nA\nC\nA\nB\nA","out":"A: 3 (50.0%)\nB: 2 (33.3%)\nC: 1 (16.7%)","nom":"saralash"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\nInternet\nShovqin\nInternet\nOshxona\nShovqin","out":"Internet: 2 (40.0%)\nShovqin: 2 (40.0%)\nOshxona: 1 (20.0%)","nom":"5 answers"},{"in":"3\nSuv\nSuv\nSuv","out":"Suv: 3 (100.0%)","nom":"one category"},{"in":"6\nB\nA\nC\nA\nB\nA","out":"A: 3 (50.0%)\nB: 2 (33.3%)\nC: 1 (16.7%)","nom":"sorting"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 kodlar = []
@@ -969,7 +969,7 @@ kodlar = [input() for i in range(n)]
 toifa = input()
 dav = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nInternet\nSuv\nInternet\nShovqin\nInternet\n50","out":"Tasdiqlandi: 50.0%","nom":"to‘g‘ri da’vo"},{"in":"12\nInternet\nSuv\nOshxona\nShovqin\nSuv\nInternet\nOshxona\nBoshqa\nInternet\nShovqin\nBoshqa\nInternet\nInternet\n41.7","out":"Rad etildi: haqiqiy 33.3%, SI 41.7%","nom":"TTJ: SI xatosi"},{"in":"3\nA\nB\nC\nA\n33","out":"Tasdiqlandi: 33.3%","nom":"yaxlitlash ichida"},{"in":"5\nA\nA\nB\nB\nB\nC\n10","out":"Rad etildi: haqiqiy 0.0%, SI 10.0%","nom":"toifa yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nInternet\nSuv\nInternet\nShovqin\nInternet\n50","out":"Tasdiqlandi: 50.0%","nom":"correct claim"},{"in":"12\nInternet\nSuv\nOshxona\nShovqin\nSuv\nInternet\nOshxona\nBoshqa\nInternet\nShovqin\nBoshqa\nInternet\nInternet\n41.7","out":"Rad etildi: haqiqiy 33.3%, SI 41.7%","nom":"dormitory: AI error"},{"in":"3\nA\nB\nC\nA\n33","out":"Tasdiqlandi: 33.3%","nom":"within rounding"},{"in":"5\nA\nA\nB\nB\nB\nC\n10","out":"Rad etildi: haqiqiy 0.0%, SI 10.0%","nom":"no category"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 kodlar = [input() for i in range(n)]
@@ -983,7 +983,7 @@ else:
   </script></div>
 
   <div class="w-match" data-title="Task 7. Error ↔ its type"><script type="application/json">
-  [["The AI counted 13 out of 12 answers","Hisob xatosi"],["“There is internet, but the canteen is closed” — coded as “Internet”","Kodlash xatosi"],["The conclusion “All students are dissatisfied with the dormitory”","Interpretation error (over-generalization)"],["A “seasonal trend” that is not in the data was added","Gallyutsinatsiya"],["Foizlar yig‘indisi 112%","Hisob xatosi"]]
+  [["The AI counted 13 out of 12 answers","Calculation error"],["“There is internet, but the canteen is closed” coded as “Internet”","Coding error"],["The conclusion “All students are unhappy with the dormitory”","Error of interpretation (overgeneralisation)"],["A “seasonal trend” that is not in the data was added","Hallucination"],["The percentages add up to 112%","Calculation error"]]
   </script></div>
 </section>
 
@@ -1022,7 +1022,7 @@ else:
   <script>
   (function(){
     var w=document.getElementById('a17-mf'); if(!w) return;
-    var T="Moderator: Iltimos, o‘zingizni tanishtiring. | Respondent: Men *Dilnoza* *Yusupova*, *SOC-24-07* guruhdanman, TTJ’ning *312-xonasida* turaman. Telefonim *+998* *91* *234* *56* *78*, Telegram’da *@dilnoza_y02*. Eng katta muammo — kechqurun internet yo‘qligi. Komendant *Rahimova* opa «tez orada tuzatamiz» deydi, lekin bir oydan beri o‘zgarish yo‘q. Men *2006-yil* *14-martda* tug‘ilganman, *Baliqchi* tumanidagi *Qo‘rg‘ontepa* qishlog‘idanman, uyga borsam ham internet sust. Kutubxonada o‘tirib dars tayyorlaymiz.";
+    var T="Moderator: Please introduce yourself. | Respondent: I am *Dilnoza* *Yusupova*, from group *SOC-24-07*, I live in the dormitory in *room-312*. My phone is *+998* *91* *234* *56* *78*, on Telegram *@dilnoza_y02*. The biggest problem is no internet in the evenings. The warden, Ms *Rahimova*, says “we'll fix it soon”, but nothing has changed for a month. I was born in *2006*, on *14-March*, I'm from *Qo‘rg‘ontepa* village in *Baliqchi* district, and the internet is weak when I go home too. We prepare for classes in the library.";
     var tx=w.querySelector('.a17-tx'), res=w.querySelector('.a17-res'), snd=w.querySelector('.a17-snd');
     function chiz(){
       res.textContent=''; snd.style.display='none';
@@ -1040,10 +1040,10 @@ else:
       tx.querySelectorAll('.a17-w').forEach(function(s){var p=s.dataset.p==='1',r=s.classList.contains('red'); s.dataset.done=1;
         if(p){jami++; if(r){top++;s.classList.add('good');} else {miss++;s.classList.add('miss');}} else if(r){ort++;s.classList.add('over');}});
       var ok=miss===0;
-      res.textContent=(ok?'✅ Barcha '+jami+' identifiers were covered.':'❌ '+miss+' identifiers remain uncovered (in the red frame) — this text will not be sent to AI!')+(ort?'\n⚠ '+ort+' ordinary words were covered unnecessarily (yellow frame) — the content for the analysis may be lost.':'')+'\nYopilishi kerak edi: ism-familiya, guruh, xona, telefon, Telegram, uchinchi shaxs (komendant), aniq tug‘ilgan sana, tuman va qishloq nomi.';
+      res.textContent=(ok?'✅ All '+jami+' identifier(s) masked.':'❌ '+miss+' identifier(s) left open (red frame): this text is not sent to the AI!')+(ort?'\n⚠ '+ort+' ordinary word(s) masked unnecessarily (yellow frame): content needed for analysis may be lost.':'')+'\nShould have been masked: first name and surname, group, room, phone, Telegram, third person (warden), exact date of birth, district and village names.';
       if(ok){
         var out=[]; tx.querySelectorAll('.a17-w').forEach(function(s){out.push(s.dataset.p==='1'?'█'+((s.textContent.match(/[,.]$/)||[''])[0]):s.textContent);});
-        snd.style.display='block'; snd.textContent='SI’ga yuborilgan matn:\n'+out.join(' ').replace(/█(?: █)+/g,'█').replace(/█/g,'[YASHIRILDI]');
+        snd.style.display='block'; snd.textContent='Text sent to the AI:\n'+out.join(' ').replace(/█(?: █)+/g,'█').replace(/█/g,'[YASHIRILDI]');
       }
     });
     w.querySelector('.a17-rs').addEventListener('click',chiz);
@@ -1062,10 +1062,10 @@ else:
   <div class="callout warn"><span class="ct">Note</span><p>The rules may differ by university, faculty and even teacher. Before doing a task, find out whether the use of AI is permitted. If in doubt, ask and disclose.</p></div>
 
   <div class="w-tf" data-title="Task 9. Ethical situations"><script type="application/json">
-  [{"s":"If you delete the respondent’s name but leave the group number, the text is anonymous.","a":false,"e":"Guruh raqami kichik jamoani bildiradi; boshqa belgilar bilan birga odamni oson tanitadi."},
-   {"s":"You do not have to write in the report that you manually checked the codes given by AI.","a":false,"e":"Tekshiruv usuli va moslik darajasi — natijaning ishonchliligini ko‘rsatadi; metodikada yoziladi."},
-   {"s":"Disclosing grammar polished with the help of AI is recommended in many cases.","a":true,"e":"Ko‘pgina OTM va jurnallar kichik yordamni ham qayd etishni so‘raydi; aniq talabni o‘z OTMingizdan bilib oling."},
-   {"s":"To make the result come out “nicer,” you can ask AI to rewrite a few answers.","a":false,"e":"This is falsification (fabrication) of data, one of the most serious academic violations."}]
+  [{"s":"If you delete the respondent's name but keep the group number, the text is anonymous.","a":false,"e":"A group number points to a small community; together with other details it easily identifies a person."},
+   {"s":"It is not necessary to state in the report that you manually checked the codes given by AI.","a":false,"e":"The checking method and level of agreement show how reliable the result is; they are written in the methodology."},
+   {"s":"Disclosing grammar clean-up done with AI is recommended in most cases.","a":true,"e":"Many universities and journals ask for even minor help to be noted; find out the exact requirement from your own university."},
+   {"s":"To make the result look “nicer”, you may ask AI to rewrite some of the answers.","a":false,"e":"This is falsification (fabrication) of data, one of the most serious academic offences."}]
   </script></div>
 </section>
 
@@ -1093,7 +1093,7 @@ else:
 n = int(input())
 # har bir qatorni ';' bo‘yicha ajrating: inson, si = input().split(';')
     </script>
-    <script type="application/json" class="testlar">[{"in":"5\nInternet;Internet\nOshxona;Internet\nSuv;Suv\nShovqin;Shovqin\nBoshqa;Boshqa","out":"Moslik: 4/5 (80.0%)\nFarq: 2-javob: inson=Oshxona, SI=Internet\nQaror: natijadan foydalanish mumkin","nom":"chegara 80%"},{"in":"4\nA;B\nA;A\nC;B\nD;D","out":"Moslik: 2/4 (50.0%)\nFarq: 1-javob: inson=A, SI=B\nFarq: 3-javob: inson=C, SI=B\nQaror: promptni aniqlashtiring","nom":"past moslik"},{"in":"3\nX;X\nY;Y\nZ;Z","out":"Moslik: 3/3 (100.0%)\nQaror: natijadan foydalanish mumkin","nom":"to‘liq moslik"},{"in":"6\nInternet;Internet\nSuv;Suv\nOshxona;Internet\nShovqin;Shovqin\nBoshqa;Suv\nInternet;Internet","out":"Moslik: 4/6 (66.7%)\nFarq: 3-javob: inson=Oshxona, SI=Internet\nFarq: 5-javob: inson=Boshqa, SI=Suv\nQaror: promptni aniqlashtiring","nom":"66.7%"}]</script>
+    <script type="application/json" class="testlar">[{"in":"5\nInternet;Internet\nOshxona;Internet\nSuv;Suv\nShovqin;Shovqin\nBoshqa;Boshqa","out":"Moslik: 4/5 (80.0%)\nFarq: 2-javob: inson=Oshxona, SI=Internet\nQaror: natijadan foydalanish mumkin","nom":"threshold 80%"},{"in":"4\nA;B\nA;A\nC;B\nD;D","out":"Moslik: 2/4 (50.0%)\nFarq: 1-javob: inson=A, SI=B\nFarq: 3-javob: inson=C, SI=B\nQaror: promptni aniqlashtiring","nom":"low agreement"},{"in":"3\nX;X\nY;Y\nZ;Z","out":"Moslik: 3/3 (100.0%)\nQaror: natijadan foydalanish mumkin","nom":"full agreement"},{"in":"6\nInternet;Internet\nSuv;Suv\nOshxona;Internet\nShovqin;Shovqin\nBoshqa;Suv\nInternet;Internet","out":"Moslik: 4/6 (66.7%)\nFarq: 3-javob: inson=Oshxona, SI=Internet\nFarq: 5-javob: inson=Boshqa, SI=Suv\nQaror: promptni aniqlashtiring","nom":"66.7%"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 mos = 0
@@ -1119,11 +1119,11 @@ else:
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"Which component of the prompt formula restrains AI most from “making things up”?","o":["Cheklovlar","Rol","Kontekst","Format"],"a":0,"e":"Constraints such as “Rely only on the given data.”"},
-   {"q":"4 of the 12 answers are “Internet.” The AI wrote “41.7%.” How do you assess it?","o":["Xato: 4/12 = 33,3%","To‘g‘ri","A rounding difference, not important","Tekshirib bo‘lmaydi"],"a":0,"e":"An 8-percentage-point difference — a calculation or coding error."},
-   {"q":"Human and AI assigned the same code in 44 of 50 answers. The agreement?","o":["88%","44%","94%","6%"],"a":0,"e":"44 / 50 × 100 = 88%."},
-   {"q":"Which one is an indirect identifier?","o":["The dormitory room number","The opinion “the internet is slow”","javob uzunligi","so‘rovnoma sanasi"],"a":0,"e":"A room number points to a small group, even to a single person."},
-   {"q":"What does not have to be in the note on the use of AI in the report?","o":["All the greeting messages you sent to the AI","The tool name and date","For which task it was used","How the result was checked"],"a":0,"e":"Asosiy ko‘rsatmalar ilovada beriladi; ortiqcha yozishmalar shart emas."}]
+  [{"q":"Which component of the prompt formula does most to stop AI from “making things up”?","o":["Constraints","Role","Context","Format"],"a":0,"e":"Constraints such as “Rely only on the data given”."},
+   {"q":"4 of 12 answers are “Internet”. The AI wrote “41.7%”. How do you assess this?","o":["Error: 4/12 = 33.3%","Correct","A rounding difference, not important","Unverifiable"],"a":0,"e":"A gap of 8 percentage points: a calculation or coding error."},
+   {"q":"A human and AI gave the same code to 44 of 50 answers. Agreement?","o":["88%","44%","94%","6%"],"a":0,"e":"44 / 50 × 100 = 88%."},
+   {"q":"Which one is an indirect identifier?","o":["Dormitory room number","The opinion “the internet is slow”","answer length","The date of the survey"],"a":0,"e":"A room number points to a small group or even one person."},
+   {"q":"What does not have to be in the report's note on AI use?","o":["All the greeting messages you sent to the AI","The tool's name and date","What task it was used for","How the result was checked"],"a":0,"e":"The main instructions are given in the appendix; other correspondence is not needed."}]
   </script></div>
 </section>
 
@@ -1146,7 +1146,7 @@ else:
   <h2>Independent work</h2>
   <p>The independent work topic in the course syllabus: <b>“Artificial intelligence and promising directions in sociological research”</b> (12 hours). On the topic of your variant, collect 15–20 open answers or comments (or use the set given by your teacher), anonymise them, draw up a codebook, code them with AI, code them yourself too and calculate the level of agreement.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Students’ opinions about the stipend amount: a codebook with 4–5 categories.","Telegram comments about city buses: tone (positive/negative/neutral) and themes.","Open answers about online learning experience: categories of advantages and problems.","Leisure time of young people in the neighborhood: categorizing by what they do.","Habits of reading news on social networks: coding by source type.","Opinions about the university canteen: categories of price, quality, service, hygiene.","Students’ attitudes toward part-time work: coding by reasons and barriers.","Suggestions about library services: categories and priority.","Young people and reading: open answers on reasons for not reading.","Sports facilities and a healthy lifestyle: opinions of neighborhood youth.","Raqamli davlat xizmatlari (my.gov.uz) tajribasi: qulaylik va muammolar toifalari.","Using AI for studying: categorizing by the purposes students use it for."]
+  ["Students' opinions on the size of the student grant: a codebook with 4–5 categories.","Telegram comments about city buses: tone (positive/negative/neutral) and topics.","Open answers about online learning experience: categories of advantages and problems.","Free time of young people in the neighbourhood: categorising by what they do.","News-reading habits on social networks: coding by type of source.","Opinions on the university canteen: price, quality, service and hygiene categories.","Students' attitudes to part-time work: coding by reasons and obstacles.","Suggestions on library services: categories and priority.","Young people and reading: open answers on reasons for not reading.","Sports facilities and healthy living: views of neighbourhood youth.","Experience with digital public services (my.gov.uz): categories of convenience and problems.","Using AI in studies: categorising the purposes students use it for."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1367,7 +1367,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1379,7 +1379,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1490,7 +1490,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

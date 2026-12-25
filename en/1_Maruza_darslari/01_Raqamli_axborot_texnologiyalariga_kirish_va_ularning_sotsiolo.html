@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Ma’lumot (data)","d":"“Raw” facts that have not yet been analyzed: numbers, words, symbols. For example, “19”, “yes”, “Andijan” in a questionnaire."},
-   {"t":"Axborot (information)","d":"Processed data that has meaning. “62 percent of respondents get their news from social networks” is information."},
-   {"t":"Information technology (IT)","d":"The set of methods and tools for collecting, storing, processing, transmitting and presenting information."},
-   {"t":"AKT (ICT)","d":"Information and communication technologies: IT + means of communication (the internet, mobile networks, messengers)."},
-   {"t":"Raqamli texnologiya","d":"Technology that represents and works with information as 0s and 1s (bits): the computer, the smartphone, a cloud service, artificial intelligence."},
-   {"t":"Raqamlashtirish (digitization)","d":"Converting analog information into digital form: scanning a paper questionnaire, turning an archive book into a PDF."},
-   {"t":"Digital transformation (digitalization)","d":"Rebuilding the processes themselves on a digital basis: an online survey with automatic analysis instead of a paper survey."},
-   {"t":"Digital footprint","d":"All the data a person leaves on the internet and digital devices: posts, searches, payments, location."},
-   {"t":"Digital divide","d":"The difference between groups (urban–rural, young–old) in their ability to use digital technologies."},
-   {"t":"Raqamli sotsiologiya","d":"The branch of sociology that studies how digital technologies change society and uses digital data in research."}
+   {"t":"Data","d":"“Raw” facts that have not yet been analysed: numbers, words, symbols. For example, “19”, “yes”, “Andijan” in a questionnaire."},
+   {"t":"Information","d":"Processed data that carries meaning. “62 per cent of respondents get their news from social media” is information."},
+   {"t":"Information technology (IT)","d":"A set of methods and tools for collecting, storing, processing, transmitting and presenting information."},
+   {"t":"ICT","d":"Information and communication technology: IT plus means of communication (the internet, mobile networks, messengers)."},
+   {"t":"Digital technology","d":"Technology that works with information represented as 0s and 1s (bits): computers, smartphones, cloud services, artificial intelligence."},
+   {"t":"Digitization","d":"Converting analogue information into digital form: scanning a paper questionnaire, turning an archive book into a PDF."},
+   {"t":"Digital transformation (digitalization)","d":"Rebuilding the processes themselves on a digital basis: an online survey with automatic analysis instead of a paper one."},
+   {"t":"Digital footprint","d":"All the data a person leaves on the internet and on digital devices: posts, searches, payments, location."},
+   {"t":"Digital divide","d":"The gap between groups (urban and rural, young and old) in their ability to use digital technology."},
+   {"t":"Digital sociology","d":"A field of sociology that studies how digital technology changes society and uses digital data in research."}
   ]
   </script></div>
 </section>
@@ -699,7 +699,7 @@ code{color:var(--accent)}
         <text x="495" y="162">62% of young people get</text>
         <text x="495" y="176">their news online</text>
         <text x="445" y="104">Reason: trust in TV</text>
-        <text x="445" y="118">pasaymoqda</text>
+        <text x="445" y="118">is decreasing</text>
         <text x="395" y="44">Decision: a media</text>
         <text x="395" y="58">literacy course for youth</text>
       </g>
@@ -738,12 +738,12 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m01-tl'); if(!w) return;
     var D=[
-      {n:'1. Yozuv',d:'4th–3rd millennium BC',t:'Cuneiform, papyrus, parchment, paper',s:'Information began to be stored outside human memory',j:'State administration, tax registers and the first “censuses” appeared',r:'The observer relies only on handwritten chronicles'},
-      {n:'2. Kitob bosish',d:'Mid-15th century (Gutenberg’s press)',t:'Printed book, newspaper, magazine',s:'Thousands of identical copies of a single text',j:'Literacy became widespread, and the concept of “public opinion” took shape',r:'In the 19th century: the first statistical bureaus, paper questionnaires'},
-      {n:'3. Elektr aloqasi',d:'19th century – early 20th century',t:'Telegraph, telephone, radio, later television',s:'Information crossed distance almost instantly',j:'The era of mass culture and mass communication',r:'Telephone surveys, measuring radio audiences'},
-      {n:'4. Computers and the microprocessor',d:'The second half of the 20th century',t:'Electronic computing machines, the personal computer',s:'Automatic processing of information',j:'Offices, banks and statistics were computerized',r:'Punch cards, then statistical packages such as SPSS (from 1968)'},
-      {n:'5. The internet and mobile communication',d:'1990-yillar – 2000-yillar',t:'The World Wide Web, e-mail, the smartphone, social networks',s:'Everyone is both a consumer and a producer of information',j:'Network society, online communities, the digital footprint',r:'Online surveys (CAWI), social network analysis'},
-      {n:'6. Big Data and artificial intelligence',d:'2010-yillardan hozirgacha',t:'Cloud computing, Big Data, machine learning, large language models',s:'The volume of data is beyond what a person can process',j:'Platform economy, algorithmic governance, digital government services',r:'Computational sociology, automatic analysis of millions of posts'}
+      {n:'1. Writing',d:'4th–3rd millennium BC',t:'Cuneiform, papyrus, parchment, paper',s:'Information began to be stored outside human memory',j:'State administration, tax registers and the first “population counts” appeared',r:'The observer relies only on handwritten chronicles'},
+      {n:'2. Printing',d:'Mid-15th century (Gutenberg’s press)',t:'Printed books, newspapers, journals',s:'Thousands of identical copies of one text',j:'Literacy became widespread and the concept of “public opinion” took shape',r:'In the 19th century: the first statistical bureaus, paper questionnaires'},
+      {n:'3. Electrical communication',d:'19th century – early 20th century',t:'Telegraph, telephone, radio, later television',s:'Information began to cross distances almost in an instant',j:'The era of mass culture and mass communication',r:'Telephone surveys, measuring radio audiences'},
+      {n:'4. Computers and the microprocessor',d:'The second half of the 20th century',t:'Electronic computers, the personal computer',s:'Automatic processing of information',j:'Offices, banks and statistics became computerised',r:'Punched cards, later statistical packages such as SPSS (from 1968)'},
+      {n:'5. The internet and mobile communication',d:'1990s – 2000s',t:'World Wide Web, email, smartphones, social networks',s:'Everyone is both a consumer and a producer of information',j:'Network society, online communities, digital footprints',r:'Online surveys (CAWI), social media analysis'},
+      {n:'6. Big Data and artificial intelligence',d:'From the 2010s to the present',t:'Cloud computing, Big Data, machine learning, large language models',s:'Data volumes so large that humans cannot process them',j:'The platform economy, algorithmic management, digital public services',r:'Computational sociology, automatic analysis of millions of posts'}
     ];
     var st=w.querySelector('.m01-st'), bar=w.querySelector('.m01-bar i'), h=w.querySelector('.m01-h'), p=w.querySelector('.m01-p');
     D.forEach(function(x,i){ var b=document.createElement('button'); b.type='button'; b.textContent=x.n; b.addEventListener('click',function(){show(i);}); st.appendChild(b); });
@@ -752,7 +752,7 @@ code{color:var(--accent)}
       [].forEach.call(st.children,function(b,k){ b.className=(k===i?'on':''); });
       bar.style.width=((i+1)/D.length*100)+'%';
       h.textContent=x.n.replace(/^\d+\. /,'')+' — '+x.d;
-      p.innerHTML='<div><b>Texnologiya</b>'+x.t+'</div><div><b>Nima o‘zgardi</b>'+x.s+'</div><div><b>Jamiyatga ta’siri</b>'+x.j+'</div><div><b>How the sociologist worked</b>'+x.r+'</div>';
+      p.innerHTML='<div><b>Technology</b>'+x.t+'</div><div><b>What changed</b>'+x.s+'</div><div><b>Impact on society</b>'+x.j+'</div><div><b>How sociologists worked</b>'+x.r+'</div>';
     }
     show(4);
   })();
@@ -781,10 +781,10 @@ code{color:var(--accent)}
   <div class="callout note"><span class="ct">A sociologist’s view</span><p>Technology is not neutral. Telegram neighbourhood chats change relations between neighbours, Uzum changes market culture, my.gov.uz shortens the distance between citizen and state. Digital technologies are both a <b>tool</b> of sociology (a research instrument) and its <b>subject</b> (an object of study) — always keep these two sides apart.</p></div>
 
   <div class="w-tf" data-title="Quick check: Topic 1.1"><script type="application/json">
-  [{"s":"“40 percent of respondents read a book every day” — this is raw data.","a":false,"e":"This is a processed, meaningful result — information. Raw data is the individual answers: “yes”, “no”."},
-   {"s":"Scanning paper questionnaires into PDFs is digitization.","a":true,"e":"Analog information was converted to digital form, but the process itself did not change."},
-   {"s":"The invention of printing did not affect the formation of public opinion.","a":false,"e":"Printed texts made literacy and newspapers widespread and gave a big push to the formation of public opinion."},
-   {"s":"The concept of ICT is broader than IT: it also includes means of communication.","a":true,"e":"AKT = axborot texnologiyalari + kommunikatsiya (aloqa) texnologiyalari."}]
+  [{"s":"“40 per cent of respondents read a book every day” is raw data.","a":false,"e":"This is a processed, meaningful result, that is, information. Raw data is the individual answers: “yes”, “no”."},
+   {"s":"Scanning paper questionnaires into PDFs is digitization.","a":true,"e":"Analogue information was converted to digital form, but the process itself did not change."},
+   {"s":"The invention of printing had no influence on the formation of public opinion.","a":false,"e":"Printed texts spread literacy and newspapers widely and gave a major boost to the formation of public opinion."},
+   {"s":"The concept of ICT is broader than IT: it also includes means of communication.","a":true,"e":"ICT = information technology + communication technology."}]
   </script></div>
 </section>
 
@@ -841,18 +841,18 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m01-iz'); if(!w) return;
     var A=[
-      ['💬 60 messages in Telegram',60,['ijtimoiy aloqa','vaqt']],
-      ['📸 Instagram’da 40 daqiqa',120,['qiziqishlar','vaqt']],
-      ['💳 3 payments through Click/Payme',3,['iste’mol','pul']],
-      ['🚌 2 trips with an ATTO card',2,['joylashuv','vaqt']],
-      ['🚕 A taxi in Yandex Go',6,['joylashuv','pul']],
+      ['💬 60 messages on Telegram',60,['social communication','vaqt']],
+      ['📸 40 minutes on Instagram',120,['qiziqishlar','vaqt']],
+      ['💳 3 payments via Click/Payme',3,['consumption','pul']],
+      ['🚌 2 rides with an ATTO card',2,['joylashuv','vaqt']],
+      ['🚕 A taxi via Yandex Go',6,['joylashuv','pul']],
       ['🔎 15 searches on Google',15,['qiziqishlar']],
       ['▶ 5 videos on YouTube',10,['qiziqishlar','vaqt']],
-      ['🛒 Uzum’da buyurtma',8,['iste’mol','joylashuv']],
-      ['🎓 HEMIS’ga kirish',4,['ta’lim']],
-      ['🏛 my.gov.uz xizmati',5,['davlat xizmati']]
+      ['🛒 An order on Uzum',8,['consumption','joylashuv']],
+      ['🎓 Logging in to HEMIS',4,['ta’lim']],
+      ['🏛 my.gov.uz service',5,['public service']]
     ];
-    var SOC={'ijtimoiy aloqa':'who communicates with whom — the structure of social networks','vaqt':'daily routine, free time and screen-time culture','qiziqishlar':'values, trends, public opinion','iste’mol':'standard of living, consumption habits','pul':'financial behavior, giving up cash','joylashuv':'urban mobility, which areas are “active”','ta’lim':'attitude to study, digital education','davlat xizmati':'citizen–state relations, trust in e-government'};
+    var SOC={'social communication':'who communicates with whom: the structure of social networks','vaqt':'daily routine, the culture of leisure and screen time','qiziqishlar':'values, trends, public opinion','consumption':'standard of living, consumption habits','pul':'financial behaviour, giving up cash','joylashuv':'urban mobility, which areas are “active”','ta’lim':'attitude to studying, digital education','public service':'citizen–state relations, trust in e-government'};
     var g=w.querySelector('.m01-g');
     A.forEach(function(a,i){ var l=document.createElement('label'); l.innerHTML='<input type="checkbox"> '+a[0]; l.querySelector('input').addEventListener('change',function(){ l.classList.toggle('on',this.checked); upd(); }); g.appendChild(l); });
     function upd(){
@@ -860,13 +860,13 @@ code{color:var(--accent)}
       [].forEach.call(g.querySelectorAll('input'),function(c,i){ if(c.checked){ n+=A[i][1]; A[i][2].forEach(function(x){t[x]=1;}); } });
       var ks=Object.keys(t);
       w.querySelector('.m01-n').textContent=n; w.querySelector('.m01-y').textContent=(n*365).toLocaleString('ru-RU'); w.querySelector('.m01-k').textContent=ks.length;
-      w.querySelector('.m01-soc').innerHTML = ks.length ? '<b>What a sociologist could study:</b><br>'+ks.map(function(k){return '<span class="m01-tag">'+k+'</span> '+SOC[k];}).join('<br>')+'<br><br>⚠ <b>But:</b> this data is yours. Collecting and analyzing it without your consent is an ethical problem — we will talk about this in Lectures 15–16.' : 'Tick the boxes — what a sociologist could learn from this data will appear here.';
+      w.querySelector('.m01-soc').innerHTML = ks.length ? '<b>What a sociologist can study:</b><br>'+ks.map(function(k){return '<span class="m01-tag">'+k+'</span> '+SOC[k];}).join('<br>')+'<br><br>⚠ <b>But:</b> this data is yours. Collecting and analysing it without your consent is an ethical problem, which we will discuss in Lectures 15–16.' : 'Tick the boxes — what a sociologist could learn from this data will appear here.';
     }
   })();
   </script>
 
   <div class="w-match" data-title="Research direction and digital tool"><script type="application/json">
-  [["Onlayn so‘rovnoma","Google Forms, KoboToolbox"],["Statistical analysis","SPSS, PSPP, Jamovi"],["Masofaviy fokus-guruh","Zoom, Google Meet"],["Hududiy tahlil","GIS xaritalar"],["Collaborative document writing","Google Docs"],["Social network analysis","a collection of posts and comments"]]
+  [["Online survey","Google Forms, KoboToolbox"],["Statistical analysis","SPSS, PSPP, Jamovi"],["Remote focus group","Zoom, Google Meet"],["Regional analysis","GIS maps"],["Writing a document together","Google Docs"],["Social network analysis","a collection of posts and comments"]]
   </script></div>
 </section>
 
@@ -950,18 +950,18 @@ for manba in sorted(set(javoblar), key=javoblar.count, reverse=True):
   <script>
   (function(){
     var w=document.getElementById('m01-kv'); if(!w) return;
-    var T=['— tanlang —','Google Forms','Qog‘oz daftar','Google Drive (private folder)','A public Telegram channel','Google Sheets / Excel','Paint','SPSS / PSPP / Jamovi','Word (counting by hand)','PowerPoint / Google Slides + charts','Ovozli xabar'];
+    var T=['— choose —','Google Forms','Paper notebook','Google Drive (private folder)','A public Telegram channel','Google Sheets / Excel','Paint','SPSS / PSPP / Jamovi','Word (counting by hand)','PowerPoint / Google Slides + charts','Voice message'];
     var S=[
-      {i:'📥',c:'#FDE68A',n:'Collecting responses from 200 students',ok:[1],e:'An online questionnaire puts responses into a table automatically. A paper notebook means manual entry and errors.'},
-      {i:'🗄',c:'#99F6E4',n:'Storing responses safely',ok:[3],e:'A private cloud folder: access only for the team. Putting respondent data in a public channel violates privacy!'},
-      {i:'⚙',c:'#93C5FD',n:'Cleaning, coding, sorting',ok:[5],e:'A spreadsheet is the main tool for sorting, filters and formulas.'},
-      {i:'📊',c:'#C4B5FD',n:'Statistically comparing groups',ok:[7,5],e:'Statistical packages (SPSS, PSPP, Jamovi) or spreadsheet functions. Counting by hand in Word is slow and error-prone.'},
-      {i:'📣',c:'#FBCFE8',n:'Presenting the result at the department',ok:[9],e:'A short presentation and clear charts — the most convenient form for an audience.'}
+      {i:'📥',c:'#FDE68A',n:'Collecting answers from 200 students',ok:[1],e:'An online form puts the answers into a table automatically. A paper notebook means manual entry and errors.'},
+      {i:'🗄',c:'#99F6E4',n:'Storing the answers securely',ok:[3],e:'A private cloud folder: only the team has access. Putting respondents’ data on a public channel violates confidentiality!'},
+      {i:'⚙',c:'#93C5FD',n:'Cleaning, coding, sorting',ok:[5],e:'A spreadsheet is the main tool for sorting, filtering and formulas.'},
+      {i:'📊',c:'#C4B5FD',n:'Comparing groups statistically',ok:[7,5],e:'Statistical packages (SPSS, PSPP, Jamovi) or spreadsheet functions. Counting by hand in Word is slow and error-prone.'},
+      {i:'📣',c:'#FBCFE8',n:'Presenting the results to the department',ok:[9],e:'A short presentation with clear charts is the most convenient format for an audience.'}
     ];
     var rows=w.querySelector('.m01-rows');
     S.forEach(function(s,k){
       var d=document.createElement('div'); d.className='m01-row';
-      d.innerHTML='<span class="m01-i" style="background:'+s.c+'">'+s.i+'</span><span><b>'+(k+1)+'-bosqich.</b> '+s.n+'</span><select aria-label="vosita">'+T.map(function(t,j){return '<option value="'+j+'">'+t+'</option>';}).join('')+'</select><span class="m01-r"></span>';
+      d.innerHTML='<span class="m01-i" style="background:'+s.c+'">'+s.i+'</span><span><b>'+(k+1)+'-step.</b> '+s.n+'</span><select aria-label="vosita">'+T.map(function(t,j){return '<option value="'+j+'">'+t+'</option>';}).join('')+'</select><span class="m01-r"></span>';
       rows.appendChild(d);
     });
     var fb=w.querySelector('.m01-fb');
@@ -970,18 +970,18 @@ for manba in sorted(set(javoblar), key=javoblar.count, reverse=True):
       [].forEach.call(rows.children,function(d,k){
         var v=+d.querySelector('select').value, ok=S[k].ok.indexOf(v)>=0; if(ok) got++;
         d.querySelector('.m01-r').textContent= v? (ok?'✅':'❌') : '⬜';
-        if(v && !ok) msg.push('<b>'+(k+1)+'-bosqich:</b> '+S[k].e);
+        if(v && !ok) msg.push('<b>'+(k+1)+'-step:</b> '+S[k].e);
       });
       fb.style.display='block';
-      fb.innerHTML='<b>Natija: '+got+' / '+S.length+'</b>'+(got===S.length?' 🎉 Great! The pipeline works completely.':'')+(msg.length?'<br>'+msg.join('<br>'):'');
-      if(window.KG && window.KG.setScore) window.KG.setScore('m01-kv',got,S.length,'Tadqiqot konveyeri');
+      fb.innerHTML='<b>Result: '+got+' / '+S.length+'</b>'+(got===S.length?' 🎉 Great! The pipeline is fully working.':'')+(msg.length?'<br>'+msg.join('<br>'):'');
+      if(window.KG && window.KG.setScore) window.KG.setScore('m01-kv',got,S.length,'Research pipeline');
     });
     w.querySelector('.m01-rst').addEventListener('click',function(){ [].forEach.call(rows.querySelectorAll('select'),function(s){s.value=0;}); [].forEach.call(rows.querySelectorAll('.m01-r'),function(s){s.textContent='';}); fb.style.display='none'; });
   })();
   </script>
 
   <div class="w-order" data-title="Put the research stages in order" data-desc="A study on “Wi-Fi quality in the student dormitory and academic results”. Arrange the stages in the correct order."><script type="application/json">
-  ["Define the problem and hypothesis","Build a questionnaire in Google Forms and share the link","Export the responses to Google Sheets and clean them","Calculate percentages and averages","Show the results in a presentation with charts"]
+  ["Define the problem and the hypothesis","Build a questionnaire in Google Forms and share the link","Export the answers to Google Sheets and clean them","Calculate percentages and averages","Show the results with charts in a presentation"]
   </script></div>
 
   <div class="callout tip"><span class="ct">Tip</span><p>When choosing a tool, ask three questions: <b>1)</b> how much data is there? (Excel is enough for 50 answers; 5 million posts need special software); <b>2)</b> is it personal data? (if so, store it securely); <b>3)</b> who will read the result? (tables and statistics for the academic council, a simple chart for a mahalla meeting).</p></div>
@@ -1015,27 +1015,27 @@ for manba in sorted(set(javoblar), key=javoblar.count, reverse=True):
     <div><span class="e">📺</span><b>Media</b>Telegram channel statistics show when the audience reads and what it reads.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"The digital divide just means that internet speed differs between cities.","a":false,"e":"The divide is broader: whether people have a device, skills, age, income, language — all the differences in the ability to use technology."},
-   {"s":"In an online survey, data entry errors are reduced because answers are not typed in by hand.","a":true,"e":"The response goes directly into the spreadsheet."},
-   {"s":"The Google Flu Trends example proves that big data always gives an accurate forecast.","a":false,"e":"On the contrary: the project overestimated illness and was shut down — big data without theory is dangerous."},
-   {"s":"Telegram mahalla chats can also be a subject of research for a sociologist.","a":true,"e":"They form a new social structure and a new form of communication."},
-   {"s":"To share the list of respondents faster, you can post it in a public Telegram channel.","a":false,"e":"That would disclose personal data — protected, private storage is needed."}]
+  [{"s":"The digital divide simply means that internet speed differs between cities.","a":false,"e":"The divide is broader: having a device or not, skills, age, income, language, that is, every difference in access."},
+   {"s":"Data entry errors decrease in online surveys because answers are not typed in by hand.","a":true,"e":"The answer goes straight into a spreadsheet."},
+   {"s":"The Google Flu Trends example proves that big data always gives accurate forecasts.","a":false,"e":"On the contrary: the project overestimated illness rates and was shut down. Big data without theory is dangerous."},
+   {"s":"Neighbourhood chats on Telegram can also be a research subject for a sociologist.","a":true,"e":"They create a new social structure and a new form of communication."},
+   {"s":"To share the list of respondents faster, you can post it on a public Telegram channel.","a":false,"e":"That discloses personal data: it must be kept closed and protected."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 1"><script type="application/json">
-  [{"q":"Which of the following is an example of <b>information</b>?","o":["“70 percent of those surveyed use Telegram every day”","«19»","«ha»","«Andijon»"],"a":0,"e":"A processed, meaningful result is information. The others are raw data."},
-   {"q":"What is the main difference between ICT and IT?","o":["It also includes means of communication","It refers only to computers","It refers only to programs","Farqi yo‘q"],"a":0,"e":"ICT stands for information and communication technologies."},
-   {"q":"Scanning paper questionnaires is an example of which process?","o":["Raqamlashtirish (digitization)","Raqamli transformatsiya","Big Data analysis","Digital ethnography"],"a":0,"e":"Analog → digital form. The process itself did not change."},
-   {"q":"Which information revolution gave the strongest push to the formation of the concept of public opinion?","o":["Kitob bosish","The appearance of writing","Mikroprotsessor","Sun’iy intellekt"],"a":0,"e":"Printed books and newspapers made text widely available."},
-   {"q":"A digital footprint is…","o":["the sum of data a person leaves in the digital environment","the speed of a computer","only pictures on social networks","parol"],"a":0,"e":"Posts, searches, payments, location — all of it is a digital footprint."},
-   {"q":"What is the <b>most serious</b> methodological risk of an online survey?","o":["People who do not use the internet are not covered","Responses arrive quickly","Bepul bo‘lishi","Responses go into the table automatically"],"a":0,"e":"Because of the digital divide, the sample may not be representative."},
-   {"q":"What is the correct order of the data life cycle?","o":["collect → store → process → analyze → present","analyze → collect → present → store","store → present → collect → analyze","present → analyze → process → collect"],"a":0,"e":"Data is collected first, and the result is presented at the end."},
-   {"q":"Which tool is a free program designed for statistical analysis?","o":["PSPP","Paint","Telegram","Google Meet"],"a":0,"e":"PSPP is a free alternative to SPSS."},
-   {"q":"What is the main lesson of the Google Flu Trends project?","o":["Even big data can give a wrong conclusion without theory and verification","Search engines cure disease","Big data is always accurate","The flu cannot be studied on the internet"],"a":0,"e":"“Big Data hubris” — volume does not replace quality."},
-   {"q":"What does “digital technology is the subject of sociology” mean?","o":["The effect of technology on society becomes an object of study","A sociologist works only on a computer","Sociology is a programming science","Technology has nothing to do with research"],"a":0,"e":"For example, studying the effect of Telegram chats on neighborly relations."}]
+  [{"q":"Which of the following is an example of <b>information</b>?","o":["“70 per cent of those surveyed use Telegram every day”","«19»","«ha»","“Andijon”"],"a":0,"e":"A processed, meaningful result is information. The rest is raw data."},
+   {"q":"What is the main difference between the concepts of ICT and IT?","o":["It also includes means of communication","It refers only to computers","It refers only to software","It makes no difference"],"a":0,"e":"ICT stands for information and communication technology."},
+   {"q":"Which process is scanning paper questionnaires an example of?","o":["Digitization","Digital transformation","Big Data analysis","Digital ethnography"],"a":0,"e":"Analogue → digital form. The process itself has not changed."},
+   {"q":"Which information revolution gave the strongest push to the emergence of the concept of public opinion?","o":["Printing","The invention of writing","Microprocessor","Artificial intelligence"],"a":0,"e":"Printed books and newspapers brought texts to the masses."},
+   {"q":"A digital footprint is…","o":["the sum of the data a person leaves in the digital environment","the speed at which a computer operates","only the pictures posted on social media","password"],"a":0,"e":"Posts, searches, payments, location are all part of the digital footprint."},
+   {"q":"What is the <b>most serious</b> methodological risk of an online survey?","o":["People who do not use the internet are left out","Answers come in quickly","It is free of charge","Answers go into a table automatically"],"a":0,"e":"Because of the digital divide, the sample may not be representative."},
+   {"q":"What is the correct order of the data life cycle?","o":["collection → storage → processing → analysis → presentation","analysis → collection → presentation → storage","storage → presentation → collection → analysis","presentation → analysis → processing → collection"],"a":0,"e":"Data is collected first, and the result is presented at the end."},
+   {"q":"Which tool is free software designed for statistical analysis?","o":["PSPP","Paint","Telegram","Google Meet"],"a":0,"e":"PSPP is a free alternative to SPSS."},
+   {"q":"What is the main lesson of the Google Flu Trends project?","o":["Even big data can lead to wrong conclusions without theory and verification","Search engines cure diseases","Big data is always accurate","Flu cannot be studied on the internet"],"a":0,"e":"“Big data hubris”: volume is no substitute for quality."},
+   {"q":"What does “digital technology is a subject of sociology” mean?","o":["The impact of technology on society becomes the object of study","A sociologist works only on a computer","Sociology is a programming discipline","Technology has nothing to do with research"],"a":0,"e":"For example, studying how Telegram chats affect relations between neighbours."}]
   </script></div>
 </section>
 
@@ -1064,7 +1064,7 @@ for manba in sorted(set(javoblar), key=javoblar.count, reverse=True):
     <li>Write one idea for a small study a sociologist could carry out in this field: question, data source, digital tools (collection → presentation).</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Davlat xizmatlari: my.gov.uz va fuqarolarning davlat bilan munosabati","Cashless payments (Click, Payme) and the culture of the family budget","Online trade (Uzum, OLX) and traditional market culture","Telegram mahalla and house chats: a new form of neighborly relations","Distance education and students’ study habits","Taxi aggregators (Yandex Go) and urban mobility","Young people and short videos (Reels, Shorts): the culture of free time","Online job ads and the labor market","The digital divide: opportunities of urban and rural youth","The older generation and the smartphone: intergenerational digital help","Electronic libraries (ZiyoNET) and reading culture","Online medical services and trust in health care"]
+  ["Public services: my.gov.uz and citizens’ relations with the state","Cashless payments (Click, Payme) and family budgeting culture","Online shopping (Uzum, OLX) and the culture of the traditional bazaar","Neighbourhood and apartment-block chats on Telegram: a new form of neighbourly relations","Distance learning and students’ study habits","Taxi aggregators (Yandex Go) and urban mobility","Young people and short videos (Reels, Shorts): the culture of leisure","Online job advertisements and the labour market","The digital divide: opportunities of urban and rural youth","The older generation and smartphones: digital help across generations","Electronic libraries (ZiyoNET) and reading culture","Online medical services and trust in healthcare"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1284,7 +1284,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1407,7 +1407,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Mutlaq ko‘rsatkich","d":"A number in natural units: population size, number of births, number of unemployed. It is not suitable for comparison when regions differ in size."},
-   {"t":"Nisbiy ko‘rsatkich","d":"The ratio of two quantities: share (%), cases per 1,000 people (‰), growth rate, index."},
-   {"t":"Koeffitsient (1000 kishiga, ‰)","d":"The number of events divided by the average population × 1,000. For example, the crude birth rate."},
-   {"t":"Age–sex pyramid","d":"A back-to-back horizontal bar chart showing the distribution of the population by age group and sex."},
-   {"t":"Dependency ratio","d":"The ratio of people of non-working age (0–14 and 65+) to people of working age (15–64) × 100 (the international definition)."},
-   {"t":"Kartogramma (choropleth)","d":"A map in which regions are shaded in a color tone according to the value of the indicator."},
-   {"t":"Open data","d":"Davlat va tashkilotlar bepul, qayta foydalanish mumkin bo‘lgan formatda e’lon qiladigan ma’lumotlar (masalan, data.egov.uz)."},
-   {"t":"Tafovut (gap)","d":"The difference between the indicators of two groups: in percentage points (difference) or as a number of times (ratio)."}
+   {"t":"Absolute indicator","d":"A number in natural units: population, number of births, number of unemployed. It is unsuitable for comparison if the regions differ in size."},
+   {"t":"Relative indicator","d":"A ratio of two quantities: share (%), cases per 1000 people (‰), growth rate, index."},
+   {"t":"Rate (per 1,000 people, ‰)","d":"The number of events divided by the average population × 1000. For example, the crude birth rate."},
+   {"t":"Age–sex pyramid","d":"A back-to-back horizontal bar chart showing the population's distribution by age group and sex."},
+   {"t":"Demographic dependency ratio","d":"The ratio of people not of working age (0–14 and 65+) to people of working age (15–64) × 100 (international definition)."},
+   {"t":"Choropleth map","d":"A map whose regions are shaded according to the value of an indicator."},
+   {"t":"Open data","d":"Data that governments and organisations publish free of charge in a reusable format (for example, data.egov.uz)."},
+   {"t":"Gap","d":"The difference between the indicators of two groups: in percentage points (subtraction) or in times (ratio)."}
   ]
   </script></div>
 </section>
@@ -682,10 +682,10 @@ code{color:var(--accent)}
     <tr><td>Composition and its change</td><td>Employment by sector (agriculture, industry, services)</td><td>100 % stacked column</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"Comparing the number of unemployed in two regions in absolute numbers gives a correct conclusion.","a":false,"e":"Viloyatlar aholisi har xil; ishsizlik darajasi (%) bilan solishtirish kerak."},
-   {"s":"On a cartogram, the darker the region’s color, the higher the indicator (sequential scale).","a":true,"e":"A sequential palette: light — low, dark — high."},
-   {"s":"If the base of an age-sex pyramid is wide, the population has many young people.","a":true,"e":"A wide base — high birth rate, a young population."},
-   {"s":"The lower the dependency ratio, the heavier the burden on those who work.","a":false,"e":"The opposite: the higher the ratio, the more children and elderly people there are for every 100 workers."}]
+  [{"s":"Comparing the absolute numbers of unemployed in two regions gives a correct conclusion.","a":false,"e":"Regions have different populations; compare by unemployment rate (%)."},
+   {"s":"On a choropleth map, the darker a region is, the higher the indicator (sequential scale).","a":true,"e":"Sequential palette: light means less, dark means more."},
+   {"s":"If the base of an age-sex pyramid is wide, the population has many young people.","a":true,"e":"A wide base means high fertility and a young population."},
+   {"s":"The lower the demographic dependency ratio, the heavier the burden on those who work.","a":false,"e":"The opposite: when the ratio is high, there are more children and elderly per 100 workers."}]
   </script></div>
 </section>
 
@@ -711,7 +711,7 @@ code{color:var(--accent)}
     <li><div class="st-title">Convert to long format (if needed)</div><p>If the years are in columns (2020, 2021, …), for a graph it is more convenient to have them in rows: <code>Region | Year | Value</code> — this is the “long” (tidy) format.</p></li>
   </ol>
   <div class="w-order" data-title="1. Order of preparation" data-desc="Put in order the stages of preparing a table from the open data portal for a chart."><script type="application/json">
-  ["Search for the dataset on the portal and download XLSX/CSV","Record the source and the download date separately","Remove note rows, merged headings and the “Total” row","Check the units and write them in the column headings","Calculate the relative indicators (%, ‰)","Build a chart that matches the data and interpret it"]
+  ["Find the required dataset on the portal and download it as XLSX/CSV","Record the source and the download date separately","Remove comment rows, merged headers and the “Total” row","Check the units and write them in the column headers","Calculate the relative indicators (%, ‰)","Build a chart that suits the data and interpret it"]
   </script></div>
 </section>
 
@@ -730,14 +730,14 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-trials" data-title="Test cases: predict first, then check"><script type="application/json">
-  [{"t":"A large and a small region","task":"<p>Region A: population 3,000,000, 66,000 births during the year. Region B: population 900,000, 23,400 births.</p>","predict":{"q":"Where is the birth rate higher?","o":["In region A (66 thousand — more)","B hududda","Teng","Aniqlab bo‘lmaydi"],"a":1},"result":"A: 22,0 ‰; B: 26,0 ‰ — B hududda yuqori","why":"The absolute number is always larger in a large region. The coefficient removes the effect of size.","more":"Hisob: 66000/3000000×1000 = 22; 23400/900000×1000 = 26."},
-   {"t":"Percentage point and percent","task":"<p>Internet use in the village rose from 40% to 60%.</p>","predict":{"q":"Which statement is correct?","o":["20 foizga oshdi","Rose by 20 percentage points, or by 1.5 times","60 foizga oshdi","2 baravar oshdi"],"a":1},"result":"+20 p.p., nisbiy o‘sish +50 %","why":"Ayirma — foiz punkt; nisbat — (60−40)/40 = 50 %.","more":"These two concepts are often mixed up in media texts."},
-   {"t":"Fixed-base index","task":"<p>Nikohlar soni: 2020-yil — 280 ming, 2025-yil — 252 ming. 2020 = 100.</p>","predict":{"q":"2025-yil indeksi?","o":["90","110","28","252"],"a":0},"result":"252/280×100 = 90","why":"An index of 90 means 10% lower than the base year.","more":"Indices make it possible to compare indicators in different units on one chart (all start at 100). The numbers are hypothetical."}]
+  [{"t":"Large and small region","task":"<p>Region A: population 3 000 000, 66 000 births in a year. Region B: population 900 000, 23 400 births.</p>","predict":{"q":"Where is the birth rate higher?","o":["In region A (66 thousand is a lot)","In district B","Equal","It cannot be determined"],"a":1},"result":"A: 22.0 ‰; B: 26.0 ‰ — higher in district B","why":"The absolute number is always larger in a big region. A rate removes the effect of size.","more":"Calculation: 66000/3000000×1000 = 22; 23400/900000×1000 = 26."},
+   {"t":"Percentage points and percent","task":"<p>Internet use in rural areas rose from 40 % to 60 %.</p>","predict":{"q":"Which statement is correct?","o":["Rose by 20 percent","It rose by 20 percentage points, or 1.5 times","Rose by 60 percent","doubled"],"a":1},"result":"+20 p.p., relative growth +50 %","why":"The difference is in percentage points; the ratio is (60−40)/40 = 50%.","more":"These two concepts are often confused in media texts."},
+   {"t":"Fixed-base index","task":"<p>Number of marriages: 2020 — 280 thousand, 2025 — 252 thousand. 2020 = 100.</p>","predict":{"q":"The 2025 index?","o":["90","110","28","252"],"a":0},"result":"252/280×100 = 90","why":"An index of 90 means 10 % less than in the base year.","more":"Indices make it possible to compare indicators with different units on one chart (all start at 100). The figures are illustrative."}]
   </script></div>
 
   <h3>Independent tasks</h3>
   <div class="w-match" data-title="2. Question → indicator" data-desc="Match each research question with the suitable relative indicator."><script type="application/json">
-  [["In which region is the birth rate higher?","1000 kishiga tug‘ilishlar (‰)"],["What part of the population is made up of young people?","Ulush (%)"],["How much did the population grow compared with last year?","O‘sish sur’ati (%)"],["How many children and elderly people are there per worker?","Dependency ratio"],["How many men are there per 100 women?","Sex ratio"],["Comparing indicators in different units relative to 2015","Bazaviy indeks (2015 = 100)"]]
+  [["In which region is fertility higher?","Births per 1000 people (‰)"],["What part of the population are young people?","Share (%)"],["How much has the population grown compared with last year?","Growth rate (%)"],["How many children and elderly are there per working person?","Demographic dependency ratio"],["How many men are there per 100 women?","Sex ratio"],["Comparing indicators with different units relative to 2015","Base index (2015 = 100)"]]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. Birth rate" data-stdin="3\nAndijon 3400000 78200\nNavoiy 1050000 22050\nSirdaryo 900000 21600" data-desc="The first line gives the number of regions n, then n lines «Hudud aholi tug‘ilganlar». For each region print «Hudud: X.X‰» (1 decimal place), and at the end «Eng yuqori: Hudud». In a tie, take the first. (The numbers are fictional.)">
@@ -748,7 +748,7 @@ for i in range(n):
     hudud, aholi, tugilgan = input().split()
     # koeffitsientni hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nAndijon 3400000 78200\nNavoiy 1050000 22050\nSirdaryo 900000 21600","out":"Andijon: 23.0‰\nNavoiy: 21.0‰\nSirdaryo: 24.0‰\nEng yuqori: Sirdaryo","nom":"3 hudud"},{"in":"2\nA 1000 25\nB 2000 50","out":"A: 25.0‰\nB: 25.0‰\nEng yuqori: A","nom":"teng"},{"in":"1\nX 120000 2995","out":"X: 25.0‰\nEng yuqori: X","nom":"yaxlitlash 24.96"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nAndijon 3400000 78200\nNavoiy 1050000 22050\nSirdaryo 900000 21600","out":"Andijon: 23.0‰\nNavoiy: 21.0‰\nSirdaryo: 24.0‰\nEng yuqori: Sirdaryo","nom":"3 districts"},{"in":"2\nA 1000 25\nB 2000 50","out":"A: 25.0‰\nB: 25.0‰\nEng yuqori: A","nom":"teng"},{"in":"1\nX 120000 2995","out":"X: 25.0‰\nEng yuqori: X","nom":"rounding 24.96"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 eng_nom, eng = None, -1
@@ -790,9 +790,9 @@ print(f"Eng yuqori: {eng_nom}")
     var w=document.getElementById('a11-pir'); if(!w) return;
     var G=['0–4','5–9','10–14','15–19','20–24','25–29','30–34','35–39','40–44','45–49','50–54','55–59','60–64','65–69','70–74','75+'];
     var T=[
-      {n:'Kengayuvchi (progressiv)',m:[7.0,6.3,5.7,5.0,4.3,3.7,3.1,2.6,2.2,1.8,1.5,1.2,0.9,0.7,0.5,0.4],f:[6.7,6.1,5.5,4.9,4.3,3.7,3.2,2.7,2.3,1.9,1.6,1.3,1.0,0.8,0.6,0.6],d:'A wide base and a rapidly narrowing top: high birth rate, a young and fast-growing population. Demand for education, schools and jobs is high.'},
-      {n:'Statsionar (barqaror)',m:[3.4,3.4,3.4,3.4,3.4,3.3,3.3,3.3,3.2,3.2,3.1,3.0,2.8,2.5,2.1,2.6],f:[3.2,3.2,3.2,3.2,3.3,3.3,3.3,3.3,3.3,3.2,3.2,3.1,3.0,2.8,2.5,3.6],d:'An almost straight-walled “column”: births and deaths are in balance, the population is stable. The share of elderly people is noticeable.'},
-      {n:'Torayuvchi (regressiv)',m:[2.2,2.4,2.6,2.9,3.2,3.6,3.9,4.0,3.9,3.7,3.5,3.3,3.0,2.6,2.0,2.2],f:[2.1,2.3,2.5,2.8,3.1,3.5,3.8,3.9,3.9,3.8,3.6,3.5,3.3,3.0,2.6,3.6],d:'A narrow base and a wide middle (a “jug”): low birth rate, an ageing population. The burden on the pension system and health care grows.'}
+      {n:'Expansive (progressive)',m:[7.0,6.3,5.7,5.0,4.3,3.7,3.1,2.6,2.2,1.8,1.5,1.2,0.9,0.7,0.5,0.4],f:[6.7,6.1,5.5,4.9,4.3,3.7,3.2,2.7,2.3,1.9,1.6,1.3,1.0,0.8,0.6,0.6],d:'A wide base and a quickly narrowing top: high fertility, a young and fast-growing population. Demand for education, schools and jobs is high.'},
+      {n:'Stationary (stable)',m:[3.4,3.4,3.4,3.4,3.4,3.3,3.3,3.3,3.2,3.2,3.1,3.0,2.8,2.5,2.1,2.6],f:[3.2,3.2,3.2,3.2,3.3,3.3,3.3,3.3,3.3,3.2,3.2,3.1,3.0,2.8,2.5,3.6],d:'An almost straight-walled “column”: births and deaths are balanced, the population is stable. The share of elderly is noticeable.'},
+      {n:'Constrictive (regressive)',m:[2.2,2.4,2.6,2.9,3.2,3.6,3.9,4.0,3.9,3.7,3.5,3.3,3.0,2.6,2.0,2.2],f:[2.1,2.3,2.5,2.8,3.1,3.5,3.8,3.9,3.9,3.8,3.6,3.5,3.3,3.0,2.6,3.6],d:'A narrow base and a wide middle (“urn”): low fertility, an ageing population. The burden on the pension system and healthcare grows.'}
     ];
     var cur=0,bb=w.querySelector('.a11-b');
     T.forEach(function(t,i){ var b=document.createElement('button'); b.type='button'; b.textContent=t.n; b.onclick=function(){cur=i;draw();}; bb.appendChild(b); });
@@ -801,7 +801,7 @@ print(f"Eng yuqori: {eng_nom}")
       var t=T[cur],s=0; t.m.forEach(function(v,i){s+=v+t.f[i];}); var k=100/s,M=t.m.map(function(v){return v*k;}),F=t.f.map(function(v){return v*k;});
       var W=600,H=380,cx=300,top=30,rh=(H-60)/16,sc=36;
       var o='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:640px;height:auto;color:var(--text)" role="img" aria-label="Yosh-jins piramidasi"><g font-family="Nunito, sans-serif" font-size="11" fill="currentColor">';
-      o+='<text x="'+(cx-120)+'" y="18" text-anchor="middle" font-weight="800" fill="#4A90D9">Erkaklar</text><text x="'+(cx+120)+'" y="18" text-anchor="middle" font-weight="800" fill="#E8798B">Ayollar</text>';
+      o+='<text x="'+(cx-120)+'" y="18" text-anchor="middle" font-weight="800" fill="#4A90D9">Men</text><text x="'+(cx+120)+'" y="18" text-anchor="middle" font-weight="800" fill="#E8798B">Women</text>';
       for(var i=0;i<16;i++){ var y=top+(15-i)*rh;
         o+='<rect x="'+(cx-22-M[i]*sc).toFixed(1)+'" y="'+(y+1)+'" width="'+(M[i]*sc).toFixed(1)+'" height="'+(rh-2).toFixed(1)+'" fill="#4A90D9"/>';
         o+='<rect x="'+(cx+22)+'" y="'+(y+1)+'" width="'+(F[i]*sc).toFixed(1)+'" height="'+(rh-2).toFixed(1)+'" fill="#E8798B"/>';
@@ -810,8 +810,8 @@ print(f"Eng yuqori: {eng_nom}")
       o+='<text x="'+cx+'" y="'+(H-0)+'" text-anchor="middle" fill-opacity=".7">aholiga nisbatan %</text>';
       w.querySelector('.a11-sv').innerHTML=o+'</g></svg>';
       var a=0,b=0,c=0,mm=0,ff=0; for(i=0;i<16;i++){ var v=M[i]+F[i]; if(i<3) a+=v; else if(i<13) b+=v; else c+=v; mm+=M[i]; ff+=F[i]; }
-      w.querySelector('.a11-k').innerHTML='<div>0–14 yosh<b>'+f1(a)+' %</b></div><div>15–64 yosh<b>'+f1(b)+' %</b></div><div>65+ yosh<b>'+f1(c)+' %</b></div><div>Demografik yuk<b>'+Math.round((a+c)/b*100)+'</b></div>';
-      w.querySelector('.a11-d').textContent=t.d+' Sex ratio: per 100 women there are '+Math.round(mm/ff*100)+' erkak.';
+      w.querySelector('.a11-k').innerHTML='<div>0–14 yosh<b>'+f1(a)+' %</b></div><div>15–64 yosh<b>'+f1(b)+' %</b></div><div>65+ yosh<b>'+f1(c)+' %</b></div><div>Dependency ratio<b>'+Math.round((a+c)/b*100)+'</b></div>';
+      w.querySelector('.a11-d').textContent=t.d+' Sex ratio: men per 100 women: '+Math.round(mm/ff*100)+' erkak.';
       bb.querySelectorAll('button').forEach(function(x,j){x.classList.toggle('on',j===cur);});
     }
     draw();
@@ -819,16 +819,16 @@ print(f"Eng yuqori: {eng_nom}")
   </script>
 
   <div class="w-quiz" data-title="4. Read the pyramid"><script type="application/json">
-  [{"q":"Which pyramid type shows rapid population ageing?","o":["Contracting (regressive) — narrow base, wide middle","Expanding — wide base","Statsionar","Any pyramid"],"a":0,"e":"Tor asos — kam tug‘ilish; keng o‘rta va yuqori qism — katta yoshdagilar ko‘p."},
-   {"q":"Why is the dependency ratio high in an expanding pyramid?","o":["The share of children (0–14) is large","There are very many elderly people","There are very many workers","Erkaklar ko‘p"],"a":0,"e":"Most of the burden comes from children."},
-   {"q":"At the very top of the pyramid the women’s bars are longer than the men’s. What does this mean?","o":["Women’s life expectancy is higher","Women give birth more","Ma’lumot xato","Men have migrated"],"a":0,"e":"In most countries women live longer on average — there are more women at old age."},
-   {"q":"In the pyramid, the bars for men aged 20–34 are noticeably shorter than for women. A likely explanation?","o":["Labor migration of men","Yuqori tug‘ilish","Women’s lives are short","The wrong chart type"],"a":0,"e":"When working-age men leave for another region or country, it creates a “notch” in the pyramid."}]
+  [{"q":"Which type of pyramid shows that the population is ageing rapidly?","o":["Constrictive (regressive): narrow base, wide middle","Expansive: wide base","Inpatient","Any pyramid"],"a":0,"e":"A narrow base means few births; the wide middle and upper parts mean many older people."},
+   {"q":"Why is the dependency ratio high in an expansive pyramid?","o":["The share of children (0–14) is large","There are very many elderly","There are very many workers","There are many men"],"a":0,"e":"Most of the burden falls on children."},
+   {"q":"At the very top of the pyramid the women's bars are longer than the men's. What does this mean?","o":["Women have a higher life expectancy","More girls are born","The data are wrong","The men have migrated"],"a":0,"e":"In most countries women live longer on average, so there are more women in old age."},
+   {"q":"In the pyramid, the bars for men aged 20–34 are noticeably shorter than for women. What is a likely explanation?","o":["Labour migration of men","High birth rate","Women have a shorter life span","Wrong chart type"],"a":0,"e":"When working-age men leave for another region or country, a “notch” forms in the pyramid."}]
   </script></div>
 
   <h3>The trick for building a pyramid in Excel</h3>
   <p>Excel has no special “pyramid” type. It is made from a horizontal bar chart: the men's values are made <b>negative</b> and the two series are overlapped.</p>
   <div class="w-order" data-title="5. Steps for building a pyramid in Excel"><script type="application/json">
-  ["Table: A — age group, B — men, C — women (age groups from youngest to oldest)","D ustunida erkaklarni manfiy qilish: =-B2 va pastga cho‘zish","Select columns A, D and C and add a Линейчатая (Bar) chart","Ряд параметрлари: Перекрытие (Overlap) = 100 %, Боковой зазор (Gap width) = 0–10 %","Gorizontal o‘q formatida son formatini 0;0 qilib, minus belgisini yashirish","Move the category axis labels to the “Внизу/Low” position, then add the title and the source"]
+  ["Table: A — age group, B — men, C — women (age groups from youngest to oldest)","Make the men negative in column D: =-B2 and drag down","Select columns A, D and C and add a Bar chart","Ряд параметрлари: Перекрытие (Overlap) = 100 %, Боковой зазор (Gap width) = 0–10 %","In the horizontal axis format set the number format to 0;0 to hide the minus sign","Set the category axis labels to “Low” and write the title and source"]
   </script></div>
 
   <h3>Simulator: regional choropleth map</h3>
@@ -851,8 +851,8 @@ print(f"Eng yuqori: {eng_nom}")
   <script>
   (function(){
     var w=document.getElementById('a11-map'); if(!w) return;
-    var R=[['QQR','Qoraqalpog‘iston',0,0,[49,33,64]],['XOR','Xorazm',1,1,[33,32,66]],['NAV','Navoiy',2,0,[49,30,74]],['BUX','Buxoro',2,1,[36,30,70]],['JIZ','Jizzax',3,0,[46,33,63]],['SAM','Samarqand',3,1,[36,32,69]],['QSH','Qashqadaryo',3,2,[42,35,61]],['SUR','Surxondaryo',4,3,[36,36,58]],['TSH','Toshkent sh.',4,0,[100,27,92]],['SIR','Sirdaryo',4,1,[42,31,66]],['TVL','Toshkent v.',5,0,[49,29,80]],['NAM','Namangan',5,1,[64,33,72]],['FAR','Farg‘ona',5,2,[56,32,73]],['AND','Andijon',6,1,[52,32,75]]];
-    var Q=[[0,'max','Which region has the highest share of urban population?'],[0,'minx','Excluding Tashkent city, which region has the lowest share of urban population?'],[1,'max','Which region has the highest share of youth?'],[2,'min','Which region has the lowest daily internet use?']];
+    var R=[['QQR','Karakalpakstan',0,0,[49,33,64]],['XOR','Xorazm',1,1,[33,32,66]],['NAV','Navoiy',2,0,[49,30,74]],['BUX','Buxoro',2,1,[36,30,70]],['JIZ','Jizzax',3,0,[46,33,63]],['SAM','Samarkand',3,1,[36,32,69]],['QSH','Qashqadaryo',3,2,[42,35,61]],['SUR','Surxondaryo',4,3,[36,36,58]],['TSH','Tashkent city',4,0,[100,27,92]],['SIR','Sirdaryo',4,1,[42,31,66]],['TVL','Tashkent region',5,0,[49,29,80]],['NAM','Namangan',5,1,[64,33,72]],['FAR','Fergana',5,2,[56,32,73]],['AND','Andijan',6,1,[52,32,75]]];
+    var Q=[[0,'max','Which region has the highest share of urban population?'],[0,'minx','Excluding Tashkent city, which region has the lowest share of urban population?'],[1,'max','Which region has the highest share of young people?'],[2,'min','Which region has the lowest daily internet use?']];
     var qi=0,score={};
     function pal(t){ var a=[232,240,250],b=[25,72,160]; return 'rgb('+a.map(function(x,i){return Math.round(x+(b[i]-x)*t);}).join(',')+')'; }
     function draw(){
@@ -861,10 +861,10 @@ print(f"Eng yuqori: {eng_nom}")
       R.forEach(function(r,i){ var t=(r[4][ind]-mn)/(mx-mn||1),x=10+r[2]*S,y=10+r[3]*S,c=pal(t),tc=t>0.55?'#fff':'#1A2233';
         o+='<g class="t" data-i="'+i+'"><rect x="'+x+'" y="'+y+'" width="'+(S-6)+'" height="'+(S-6)+'" rx="10" fill="'+c+'"/><text x="'+(x+(S-6)/2)+'" y="'+(y+30)+'" font-size="14" font-weight="800" fill="'+tc+'">'+r[0]+'</text><text x="'+(x+(S-6)/2)+'" y="'+(y+52)+'" font-size="15" fill="'+tc+'">'+r[4][ind]+'</text><title>'+r[1]+': '+r[4][ind]+' %</title></g>'; });
       var ly=4*S+24; for(var k=0;k<=5;k++){ o+='<rect x="'+(10+k*40)+'" y="'+ly+'" width="40" height="14" fill="'+pal(k/5)+'"/>'; }
-      o+='<text x="10" y="'+(ly+30)+'" font-size="11" text-anchor="start" fill="currentColor">'+mn+' %</text><text x="250" y="'+(ly+30)+'" font-size="11" text-anchor="end" fill="currentColor">'+mx+' %</text><text x="270" y="'+(ly+12)+'" font-size="11" text-anchor="start" fill="currentColor">och — kam, to‘q — ko‘p (ketma-ket shkala)</text>';
+      o+='<text x="10" y="'+(ly+30)+'" font-size="11" text-anchor="start" fill="currentColor">'+mn+' %</text><text x="250" y="'+(ly+30)+'" font-size="11" text-anchor="end" fill="currentColor">'+mx+' %</text><text x="270" y="'+(ly+12)+'" font-size="11" text-anchor="start" fill="currentColor">light: less, dark: more (sequential scale)</text>';
       w.querySelector('.a11-sv').innerHTML=o+'</g></svg>';
       w.querySelector('.a11-sv svg').style.color='var(--text)';
-      w.querySelector('.a11-q').innerHTML='<b>'+(qi+1)+'/'+Q.length+'question</b> (switch the indicator to the right setting and click a tile): '+Q[qi][2];
+      w.querySelector('.a11-q').innerHTML='<b>'+(qi+1)+'/'+Q.length+'— question</b> (switch the indicator to the right one and click a cell): '+Q[qi][2];
     }
     w.querySelector('.a11-ind').onchange=draw;
     w.querySelector('.a11-sv').addEventListener('click',function(e){
@@ -873,10 +873,10 @@ print(f"Eng yuqori: {eng_nom}")
       else if(q[1]==='min') best=vals.indexOf(Math.min.apply(null,vals));
       else { var v2=vals.map(function(v,j){return R[j][0]==='TSH'?999:v;}); best=v2.indexOf(Math.min.apply(null,v2)); }
       var ind=+w.querySelector('.a11-ind').value,r=w.querySelector('.a11-r');
-      if(ind!==q[0]){ r.textContent='⚠ First switch the indicator to match the question.'; return; }
-      if(i===best){ score[qi]=1; r.textContent='✅ To‘g‘ri: '+R[i][1]+' ('+R[i][4][q[0]]+' %). '; qi=(qi+1)%Q.length; draw(); }
-      else r.textContent='❌ '+R[i][1]+' — '+R[i][4][q[0]]+' %. Look at the color tone and the numbers again.';
-      var n=Object.keys(score).length; r.textContent+=' Natija: '+n+' / '+Q.length+(n===Q.length?' 🎉 You can read a cartogram!':'');
+      if(ind!==q[0]){ r.textContent='⚠ First switch the indicator to the one that matches the question.'; return; }
+      if(i===best){ score[qi]=1; r.textContent='✅ Correct: '+R[i][1]+' ('+R[i][4][q[0]]+' %). '; qi=(qi+1)%Q.length; draw(); }
+      else r.textContent='❌ '+R[i][1]+' — '+R[i][4][q[0]]+' %. Look again at the shades and the figures.';
+      var n=Object.keys(score).length; r.textContent+=' Natija: '+n+' / '+Q.length+(n===Q.length?' 🎉 You can read a choropleth map!':'');
     });
     draw();
   })();
@@ -931,8 +931,8 @@ print(f"Eng yuqori: {eng_nom}")
     }
     w.querySelectorAll('input[type=range],input[type=checkbox]').forEach(function(x){x.addEventListener('input',draw);x.addEventListener('change',draw);});
     w.querySelector('.a11-ck').onclick=function(){ var v=+w.querySelector('.a11-in').value,r=w.querySelector('.a11-rs');
-      if(v===2024) r.textContent='✅ To‘g‘ri: 2024-yilda farq 91 − 82 = 9 p.p. (2023-yilda hali 11 p.p. edi).';
-      else if(v===2025) r.textContent='❌ 2025-yilda ham 10 dan kam (7 p.p.), lekin bu birinchi marta emas.';
+      if(v===2024) r.textContent='✅ Correct: in 2024 the gap was 91 − 82 = 9 p.p. (in 2023 it was still 11 p.p.).';
+      else if(v===2025) r.textContent='❌ In 2025 it is also below 10 (7 p.p.), but that is not the first time.';
       else r.textContent='❌ Move the slider and check the gap in each year.'; };
     draw();
   })();
@@ -948,7 +948,7 @@ for i in range(n):
 
 # xulosani chiqaring
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n2015 58 31\n2020 81 62\n2025 92 85","out":"2015: farq 27 p.p.\n2020: farq 19 p.p.\n2025: farq 7 p.p.\nFarq qisqarmoqda","nom":"shahar/qishloq"},{"in":"2\n2010 40 38\n2020 60 45","out":"2010: farq 2 p.p.\n2020: farq 15 p.p.\nFarq kengaymoqda","nom":"kengayish"},{"in":"2\n2019 50 45\n2024 70 65","out":"2019: farq 5 p.p.\n2024: farq 5 p.p.\nFarq o‘zgarmagan","nom":"o‘zgarmagan"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n2015 58 31\n2020 81 62\n2025 92 85","out":"2015: farq 27 p.p.\n2020: farq 19 p.p.\n2025: farq 7 p.p.\nFarq qisqarmoqda","nom":"shahar/qishloq"},{"in":"2\n2010 40 38\n2020 60 45","out":"2010: farq 2 p.p.\n2020: farq 15 p.p.\nFarq kengaymoqda","nom":"widening"},{"in":"2\n2019 50 45\n2024 70 65","out":"2019: farq 5 p.p.\n2024: farq 5 p.p.\nFarq o‘zgarmagan","nom":"unchanged"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 farqlar = []
@@ -966,10 +966,10 @@ else:
   </script></div>
 
   <div class="w-quiz" data-title="8. Explain the gap and the trend"><script type="application/json">
-  [{"q":"Shahar: 58 % → 92 %; qishloq: 31 % → 85 %. Qaysi xulosa to‘g‘ri?","o":["Both groups are growing; because the village grew faster, the gap has narrowed","The city grew faster","Farq kengaygan","The village is declining"],"a":0,"e":"Shahar +34 p.p., qishloq +54 p.p.; farq 27 → 7 p.p."},
-   {"q":"Farq 27 p.p. dan 7 p.p. ga qisqardi. Nisbat (shahar/qishloq) qanday o‘zgardi?","o":["≈ 1,87 × dan ≈ 1,08 × gacha","O‘zgarmadi","Oshdi","Aniqlab bo‘lmaydi"],"a":0,"e":"58/31 ≈ 1,87; 92/85 ≈ 1,08."},
-   {"q":"Which sentence is the most correct sociological interpretation?","o":["«Raqamli tafovut qisqarmoqda; buning sabablarini (infratuzilma, narxlar, smartfonlar) alohida o‘rganish kerak»","“Rural residents are now no different from city residents”","“The internet has completely changed village life”","“The chart proves that the internet has become cheaper”"],"a":0,"e":"Grafik sababni ko‘rsatmaydi; ehtiyotkor ifoda."},
-   {"q":"Which visual is especially convenient for showing the gap between two groups (many regions for one year)?","o":["A “dumbbell” chart: two dots in each region and a line between them","Doiraviy diagramma","Bitta ustun","Gistogramma"],"a":0,"e":"Chiziq uzunligi — farq; ko‘p hududni ixcham solishtiradi."}]
+  [{"q":"City: 58 % → 92 %; village: 31 % → 85 %. Which conclusion is correct?","o":["Both groups grew; the gap narrowed because the village grew faster","The city grew faster","The gap has widened","There is a decline in the village"],"a":0,"e":"City +34 p.p., village +54 p.p.; gap 27 → 7 p.p."},
+   {"q":"The gap narrowed from 27 p.p. to 7 p.p. How did the ratio (city/village) change?","o":["from ≈ 1.87× to ≈ 1.08×","It did not change","It increased","It cannot be determined"],"a":0,"e":"58/31 ≈ 1,87; 92/85 ≈ 1,08."},
+   {"q":"Which sentence is the most accurate sociological comment?","o":["“The digital divide is narrowing; its causes (infrastructure, prices, smartphones) need separate study”","“Rural residents no longer differ from city dwellers”","“The internet has completely changed village life”","“The chart proves that the internet has become cheaper”"],"a":0,"e":"The chart does not show the cause; cautious wording."},
+   {"q":"Which visual is especially handy for showing the difference between two groups (many regions, one year)?","o":["A dumbbell chart: two dots for each region and a line between them","Pie chart","One column","Histogram"],"a":0,"e":"The length of the line is the difference; it compares many regions compactly."}]
   </script></div>
 </section>
 
@@ -1006,7 +1006,7 @@ for i in range(n):
     # guruhlarga ajrating va yig‘ing
 
     </script>
-    <script type="application/json" class="testlar">[{"in":"5\n0 300 280\n15 500 520\n40 400 410\n65 90 120\n80 30 50","out":"Jami: 2700\n0-14: 21.5%\n15-64: 67.8%\n65+: 10.7%\nDemografik yuk: 48\nJins nisbati: 96","nom":"namuna"},{"in":"3\n0 100 100\n15 200 200\n65 100 100","out":"Jami: 800\n0-14: 25.0%\n15-64: 50.0%\n65+: 25.0%\nDemografik yuk: 100\nJins nisbati: 100","nom":"yuk 100"},{"in":"4\n0 50 50\n5 40 40\n20 300 260\n60 30 30","out":"Jami: 800\n0-14: 22.5%\n15-64: 77.5%\n65+: 0.0%\nDemografik yuk: 29\nJins nisbati: 111","nom":"keksalar yo‘q"}]</script>
+    <script type="application/json" class="testlar">[{"in":"5\n0 300 280\n15 500 520\n40 400 410\n65 90 120\n80 30 50","out":"Jami: 2700\n0-14: 21.5%\n15-64: 67.8%\n65+: 10.7%\nDemografik yuk: 48\nJins nisbati: 96","nom":"example"},{"in":"3\n0 100 100\n15 200 200\n65 100 100","out":"Jami: 800\n0-14: 25.0%\n15-64: 50.0%\n65+: 25.0%\nDemografik yuk: 100\nJins nisbati: 100","nom":"load 100"},{"in":"4\n0 50 50\n5 40 40\n20 300 260\n60 30 30","out":"Jami: 800\n0-14: 22.5%\n15-64: 77.5%\n65+: 0.0%\nDemografik yuk: 29\nJins nisbati: 111","nom":"no elderly"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 bola = ishchi = keksa = 0
@@ -1036,11 +1036,11 @@ print(f"Jins nisbati: {round(erkak / ayol * 100)}")
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"In a region with a population of 2 million, 50 thousand children are born per year. What is the birth rate?","o":["25 ‰","2,5 ‰","50 ‰","250 ‰"],"a":0,"e":"50 000 / 2 000 000 × 1000 = 25."},
-   {"q":"Why are the values for men made negative when building a pyramid in Excel?","o":["So that the columns are drawn to the left of the center","So that the number of men decreases","So that the formula works","To change the color"],"a":0,"e":"Manfiy qiymatlar chap tomonga ketadi; minus belgisi son formati bilan yashiriladi."},
-   {"q":"Which indicator is suitable for a cartogram?","o":["Ishsizlik darajasi, %","Ishsizlar soni","Hudud maydoni","Hudud nomi"],"a":0,"e":"A relative indicator on a cartogram."},
-   {"q":"«2015=100» bazaviy indeksi 2025-yilda 135 ga teng. Bu…","o":["It has risen by 35% compared with 2015","135 ta hodisa","35 p.p. ga oshgan","1,35 % ga oshgan"],"a":0,"e":"Index 135 — +35% relative to the base."},
-   {"q":"Ikki guruh farqi 20 p.p. dan 5 p.p. ga o‘zgargan. Bu qanday tendensiya?","o":["Yaqinlashish (konvergensiya)","Uzoqlashish","Mavsumiylik","Barqarorlik"],"a":0,"e":"The gap has narrowed — the groups are getting closer."}]
+  [{"q":"If 50 thousand children are born a year in a region of 2 million people, what is the birth rate?","o":["25 ‰","2,5 ‰","50 ‰","250 ‰"],"a":0,"e":"50 000 / 2 000 000 × 1000 = 25."},
+   {"q":"Why are the men's values made negative when building a pyramid in Excel?","o":["So that the bars are drawn from the centre to the left","So that the number of men decreases","So that the formula works","To change the colour"],"a":0,"e":"Negative values go to the left; the minus sign is hidden with a number format."},
+   {"q":"Which indicator suits a choropleth map?","o":["Unemployment rate, %","Number of unemployed","Region area","Region name"],"a":0,"e":"A choropleth map needs a relative indicator."},
+   {"q":"The base index “2015=100” equals 135 in 2025. This…","o":["It has risen by 35 % compared with 2015","135 events","Up by 35 p.p.","Up by 1.35%"],"a":0,"e":"An index of 135 means +35 % against the base."},
+   {"q":"The difference between two groups changed from 20 p.p. to 5 p.p. What kind of trend is this?","o":["Convergence","Divergence","Seasonality","Stability"],"a":0,"e":"The difference has narrowed: the groups are coming closer."}]
   </script></div>
 </section>
 
@@ -1062,7 +1062,7 @@ print(f"Jins nisbati: {round(erkak / ayol * 100)}")
   <h2>Independent work</h2>
   <p>Independent study topic from the course syllabus: <b>“E-government, open data, smart city and GIS technologies”</b> (12 hours). According to your variant, take real data from official statistics or the open data portal (with a source link and download date), calculate relative indicators and create at least two visuals: one showing differences between regions or groups, the other a process over time. Write a 5–7 sentence conclusion.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Share of urban population by region (a cartogram or a sorted column chart) and its dynamics for the republic.","The age-sex pyramid of the republic’s population (latest year) and the shares of 0–14 / 65+.","Population and growth rate of your region (last 10 years).","Crude birth rate by region (‰).","Dynamics of the number of marriages and divorces (with a base index).","Population density by region (people/km²) — a cartogram.","The difference in economic activity or employment between men and women.","Dynamics of the number of people admitted to higher education and the sex composition.","Labor migration or internal migration indicators (based on available open data).","Mobile internet or broadband internet subscribers by region (per 1,000 people).","Life expectancy: the dynamics of the gap between men and women.","Preschool education coverage by districts of your region (if open data is available)."]
+  ["Share of urban population by region (choropleth map or sorted bars) and the national trend.","Age-sex pyramid of the national population (latest year) and the 0–14 / 65+ shares.","Population size and growth rate of your region (last 10 years).","Crude birth rate by region (‰).","Trend in the number of marriages and divorces (with a base index).","Population density by region (people/km²): choropleth map.","Difference in economic activity or employment between men and women.","Trend in the number of higher education admissions and their gender composition.","Labour migration or internal migration indicators (based on available open data).","Mobile or broadband internet subscribers by region (per 1000 people).","Average life expectancy: trend in the gap between men and women.","Preschool enrolment by district of your region (if open data are available)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1282,7 +1282,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1405,7 +1405,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
