@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/1_Maruza_darslari/15_Sotsiologik_tadqiqotlarda_shaxsiy_malumotlarni_himoyalash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/1_Maruza_darslari/15_Sotsiologik_tadqiqotlarda_shaxsiy_malumotlarni_himoyalash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/1_Maruza_darslari/15_Sotsiologik_tadqiqotlarda_shaxsiy_malumotlarni_himoyalash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/1_Maruza_darslari/15_Sotsiologik_tadqiqotlarda_shaxsiy_malumotlarni_himoyalash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/1_Maruza_darslari/15_Sotsiologik_tadqiqotlarda_shaxsiy_malumotlarni_himoyalash.html">
 </head>
 <body data-prog="rat">
-<script type="application/json" id="lesson-meta">{"id": "M15", "kind": "maruza", "num": 15, "prog": "rat", "title": "Protecting personal data in sociological research", "lead": "A respondent trusted you and spoke about their family’s financial difficulties, their health or their political views. Now this information is on your laptop, in a Google Sheets table, in a Telegram chat… Protecting it is a sociologist’s <b>professional and legal duty</b>. In this lesson you will learn what personal data is, how to manage it safely from collection to destruction, and how to prevent a data leak. You will anonymize a table yourself and try out a “re-identification” attack.", "duration": "2 academic hours (80 minutes)", "goals": ["you can define the concept of personal data on the basis of Uzbekistan’s legislation and distinguish direct, indirect and special-category data", "you can correctly apply the concepts of anonymity and confidentiality, anonymization and pseudonymization", "you can plan the life cycle of respondent data (collection, storage, processing, transfer, destruction) according to security requirements", "you can anonymize a data table and assess its level of k-anonymity", "you can identify the main causes of unauthorized access and data leakage and choose technical, organizational and physical protection measures", "you can justify in practice the importance of a strong password and two-factor authentication"], "plan": ["The concept of personal data, its types and its significance in the sociological research process", "Complying with information security requirements when collecting, storing, processing and transferring respondent data", "Methods of preventing unauthorized access and disclosure of data"], "file": "15_Sotsiologik_tadqiqotlarda_shaxsiy_malumotlarni_himoyalash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M15", "kind": "maruza", "num": 15, "prog": "rat", "title": "Protecting personal data in sociological research", "lead": "A respondent trusted you and spoke about their family’s financial difficulties, their health or their political views. Now this information is on your laptop, in a Google Sheets table, in a Telegram chat… Protecting it is a sociologist’s <b>professional and legal duty</b>. In this lesson you will learn what personal data is, how to manage it safely from collection to destruction, and how to prevent a data leak. You will anonymize a table yourself and try out a “re-identification” attack.", "duration": "2 academic hours (80 minutes)", "goals": ["define the concept of personal data on the basis of Uzbek legislation and distinguish direct, indirect and special-category data", "use the concepts of anonymity and confidentiality, anonymisation and pseudonymisation correctly", "plan the life cycle of respondents’ data (collection, storage, processing, transfer, destruction) in line with security requirements", "anonymise a data table and assess its level of k-anonymity", "identify the main causes of unauthorised use and data leaks and choose technical, organisational and physical protection measures", "justify in practice the importance of a strong password and two-step authentication"], "plan": ["The concept of personal data, its types and its significance in sociological research", "Following information security requirements when collecting, storing, processing and transferring data about respondents", "Ways of preventing unauthorised use and disclosure of data"], "file": "15_Sotsiologik_tadqiqotlarda_shaxsiy_malumotlarni_himoyalash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◎</span><span>Digital Information Technologies</span></a>
@@ -648,12 +648,12 @@ code{color:var(--accent)}
     <span class="chip">:ik-kitob: <b>Lecture 15</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">📱 <b>Digital skills</b> · simulators</span>
-    <span class="chip">⚡ Trust is the most valuable data</span>
+    <span class="chip">⚡ Trust is the most precious data</span>
   </div>
   <div class="num">15</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can define the concept of personal data on the basis of Uzbekistan’s legislation and distinguish direct, indirect and special-category data</li><li>you can correctly apply the concepts of anonymity and confidentiality, anonymization and pseudonymization</li><li>you can plan the life cycle of respondent data (collection, storage, processing, transfer, destruction) according to security requirements</li><li>you can anonymize a data table and assess its level of k-anonymity</li><li>you can identify the main causes of unauthorized access and data leakage and choose technical, organizational and physical protection measures</li><li>you can justify in practice the importance of a strong password and two-factor authentication</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of personal data, its types and its significance in the sociological research process</li><li>Complying with information security requirements when collecting, storing, processing and transferring respondent data</li><li>Methods of preventing unauthorized access and disclosure of data</li></ol></div></div><div class="pyto"><p>The simulators use only <b>fictitious</b> data. And never type your real password into a password checker — that is also part of the lesson 😉</p></div></section>
-<div class="hook"><b class="q">A table without names — is it a safe table?</b><p>A student dropped the survey results into the group chat: “I deleted the names, don’t worry.” Only age, gender, neighborhood and faculty remained in the table. The next day one of the groupmates wrote: “A 19-year-old girl from Yangiobod at the Faculty of Philology — that’s Gulnora! So her family has financial difficulties…”. There was no name, but <b>the person was identified</b>. Today we learn how to prevent such mistakes.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>define the concept of personal data on the basis of Uzbek legislation and distinguish direct, indirect and special-category data</li><li>use the concepts of anonymity and confidentiality, anonymisation and pseudonymisation correctly</li><li>plan the life cycle of respondents’ data (collection, storage, processing, transfer, destruction) in line with security requirements</li><li>anonymise a data table and assess its level of k-anonymity</li><li>identify the main causes of unauthorised use and data leaks and choose technical, organisational and physical protection measures</li><li>justify in practice the importance of a strong password and two-step authentication</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of personal data, its types and its significance in sociological research</li><li>Following information security requirements when collecting, storing, processing and transferring data about respondents</li><li>Ways of preventing unauthorised use and disclosure of data</li></ol></div></div><div class="pyto"><p>The simulators use only <b>made-up</b> data. And never type your real password into the password checker — that is part of the lesson too 😉</p></div></section>
+<div class="hook"><b class="q">Is a table without names a safe table?</b><p>A student posted survey results to a group chat: “I deleted the names, don’t worry.” Only age, sex, mahalla and faculty were left in the table. The next day a classmate wrote: “A 19-year-old girl from Yangiobod in the Philology Faculty — that’s Gulnora! So her family is having money trouble…” There was no name, yet <b>the person was identified</b>. Today we learn to prevent such mistakes.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -674,37 +674,37 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Types of personal data" data-sub="Topic 15.1">
-  <h2>The concept of personal data, its types and its significance in the sociological research process</h2>
-  <p class="lead-p">A sociologist collects data about people — that is their profession. But behind every questionnaire stands a living person, with their reputation, family and safety. That is why “what data counts as personal?” is one of the first questions of a study.</p>
+  <h2>The concept of personal data, its types and its significance in sociological research</h2>
+  <p class="lead-p">A sociologist collects data about people — that is the job. But behind every questionnaire there is a living person, with their reputation, family and safety. So the question “Which data counts as personal?” is one of the first questions of any research.</p>
 
-  <div class="callout def"><span class="ct">Definition</span><p>According to the <b>Law of the Republic of Uzbekistan “On Personal Data”</b> (2 July 2019, No. ZRU-547), <strong>personal data</strong> is information relating to a specific individual or making it possible to identify them, recorded electronically, on paper and/or on another physical medium. Always check the exact wording and articles against the current text on <b>lex.uz</b>.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p>Under the Republic of Uzbekistan’s <b>Law “On Personal Data”</b> (2 July 2019, O‘RQ-547), <strong>personal data</strong> is information recorded electronically, on paper and/or on another physical medium that relates to a particular individual or makes it possible to identify them. Always check the exact wording and articles in the current text on <b>lex.uz</b>.</p></div>
 
   <h3>Types of personal data</h3>
-  <div class="table-wrap"><div class="cap">Table 15.1. A classification of personal data that matters for research</div>
-  <table><thead><tr><th>Type</th><th>Content</th><th>Example in a questionnaire</th><th>Risk level</th></tr></thead><tbody>
-    <tr><td>Direct identifiers</td><td>Identify a person on their own</td><td>Full name, phone number, email, passport, JSHSHIR, facial photo, voice recording</td><td>🔴 High</td></tr>
-    <tr><td>Indirect (quasi-) identifiers</td><td>May identify a person in combination</td><td>Age, gender, neighborhood, faculty, year of study, occupation, ethnicity</td><td>🟠 Medium — high in combination</td></tr>
-    <tr><td>Special-category data</td><td>Risk of discrimination or harm if disclosed</td><td>Health, religious and political views, intimate life, criminal record</td><td>🔴 Very high</td></tr>
-    <tr><td>Biometric data</td><td>Bodily characteristics</td><td>Fingerprint, facial image, voice</td><td>🔴 Very high (cannot be replaced!)</td></tr>
-    <tr><td>Behavioral data and digital traces</td><td>Online activity</td><td>IP address, location, social-network profile</td><td>🟠 Medium–high</td></tr>
+  <div class="table-wrap"><div class="cap">Table 15.1. A classification of personal data important for research</div>
+  <table><thead><tr><th>Type</th><th>Contents</th><th>Example from a questionnaire</th><th>Risk level</th></tr></thead><tbody>
+    <tr><td>Direct identifiers</td><td>Identify a person on their own</td><td>Full name, phone, email, passport, PINFL (personal identification number), face photo, voice recording</td><td>🔴 High</td></tr>
+    <tr><td>Indirect (quasi-) identifiers</td><td>Together they can identify a person</td><td>Age, sex, mahalla, faculty, year of study, occupation, ethnicity</td><td>🟠 Medium — high in combination</td></tr>
+    <tr><td>Special categories of data</td><td>Disclosure risks discrimination or harm</td><td>Health, religious and political views, intimate life, criminal record</td><td>🔴 Very high</td></tr>
+    <tr><td>Biometric data</td><td>Physical characteristics of the body</td><td>Fingerprint, facial image, voice</td><td>🔴 Very high (cannot be replaced!)</td></tr>
+    <tr><td>Behaviour and digital traces</td><td>Online activity</td><td>IP address, location, social media profile</td><td>🟠 Medium to high</td></tr>
   </tbody></table></div>
 
   <h3>Anonymity and confidentiality are not the same thing!</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--ok)">🕶 Anonymous research</h4><p style="margin:0">The researcher <b>also</b> does not know whose answer it is. For example, in Google Forms no email is collected and no name is asked. To the respondent: “The survey is anonymous.”</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--info)">🔐 Confidential research</h4><p style="margin:0">The researcher <b>knows</b> who the person is (for example, a phone number is needed for a repeat interview), but guarantees not to disclose it to anyone. To the respondent: “Your answers will be kept confidential.”</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">🕶 Anonymous research</h4><p style="margin:0">The researcher does not know <b>either</b> whose answer is whose. For example, Google Forms does not collect email addresses and no name is asked. To the respondent: “The survey is anonymous.”</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--info)">🔐 Confidential research</h4><p style="margin:0">The researcher <b>knows</b> who the person is (for example, a phone number is needed for a repeat interview) but guarantees not to disclose it to anyone. To the respondent: “Your answers will be kept confidential.”</p></div>
   </div>
   <div class="callout warn"><span class="ct">Note</span><p>If a phone number was asked in the questionnaire, calling it <b>“anonymous”</b> is deceiving the respondent. The right word is <b>“confidential”</b>. This difference matters for respondent trust and research ethics (covered in detail in Lecture 16).</p></div>
 
   <h3>Why is this especially important in sociology?</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">🤝</div><h4>Trust</h4><p>If respondents believe their data is protected, they answer more openly and truthfully. Where there is no trust, “socially desirable” (right-looking) answers multiply.</p></div>
-    <div class="feature"><div class="ic">🛡</div><h4>Do no harm</h4><p>A disclosed answer can harm a person’s job, family relationships and reputation.</p></div>
-    <div class="feature"><div class="ic">⚖️</div><h4>Legality</h4><p>Personal data is protected by law; violating this leads to liability.</p></div>
+    <div class="feature"><div class="ic">🤝</div><h4>Trust</h4><p>If respondents trust that their data is protected, they answer more openly and truthfully. Where there is no trust, “socially desirable” (right-looking) answers increase.</p></div>
+    <div class="feature"><div class="ic">🛡</div><h4>Doing no harm</h4><p>A disclosed answer can damage a person’s job, family relationships and reputation.</p></div>
+    <div class="feature"><div class="ic">⚖️</div><h4>Legality</h4><p>Personal data is protected by law; violations lead to liability.</p></div>
   </div>
 
   <h3>Game: sort the data</h3>
-  <p>Place each questionnaire item in the correct category. Click the button — you get the answer immediately.</p>
+  <p>Put each questionnaire item into the right category. Press a button and you get an answer immediately.</p>
   <div class="card" id="m15-sort">
     <style>
       #m15-sort .m15s-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 12px;border-radius:12px;background:var(--surface-2);margin-bottom:6px}
@@ -744,28 +744,28 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Security requirements" data-sub="Topic 15.2">
-  <h2>Complying with information security requirements when collecting, storing, processing and transferring respondent data</h2>
-  <p class="lead-p">Respondent data “travels” through a study: from the questionnaire to the table, from the table to the analysis, from the analysis to the report. Every stop is a potential “hole” for leakage. Security is planned <b>at every stage</b> of this journey.</p>
+  <h2>Following information security requirements when collecting, storing, processing and transferring data about respondents</h2>
+  <p class="lead-p">In research, respondent data “travels”: from the questionnaire to a table, from the table to analysis, from analysis to the report. Every stop is a potential “hole” for leaks. Security is planned <b>at every stage</b> of this journey.</p>
 
   <h3>The three pillars of information security: the CIA triad</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">🔒</div><h4>Confidentiality</h4><p>Only those with permission see the data. (Confidentiality)</p></div>
-    <div class="feature"><div class="ic">✔️</div><h4>Integrity</h4><p>Data is not changed or corrupted without authorization. (Integrity)</p></div>
-    <div class="feature"><div class="ic">⏱</div><h4>Accessibility</h4><p>Those with permission can access the data when needed. (Availability)</p></div>
+    <div class="feature"><div class="ic">🔒</div><h4>Confidentiality</h4><p>Only authorised people see the data. (Confidentiality)</p></div>
+    <div class="feature"><div class="ic">✔️</div><h4>Integrity</h4><p>Data is not altered or damaged without authorisation. (Integrity)</p></div>
+    <div class="feature"><div class="ic">⏱</div><h4>Accessibility</h4><p>Authorised people can access the data when they need it. (Availability)</p></div>
   </div>
 
   <h3>The data life cycle and the requirements at each stage</h3>
   <div class="timeline">
-    <div class="tl"><span class="yr">STAGE 1</span><h4>Collection</h4><p><b>Minimization:</b> ask only for the data needed for the research aim (if you need age — an age group, not a date of birth). Obtain <b>informed consent</b>: state the purpose, the retention period and who will see it. In Google Forms, turn off “Collect email addresses” if it is not needed.</p></div>
-    <div class="tl"><span class="yr">STAGE 2</span><h4>Storage</h4><p>Keep identifiers (name, phone) and answers in <b>separate files</b>; they are linked only through codes such as R01, R02. The key file is password-protected and held only by the project leader. Use strong passwords and 2FA on accounts. Access — “Restricted”. Disk encryption (BitLocker, FileVault) should be turned on in the laptop.</p></div>
-    <div class="tl"><span class="yr">STAGE 3</span><h4>Processing</h4><p>The analyst is given only a <b>pseudonymized or anonymized</b> table. Quasi-identifiers are generalized (age → age group, neighborhood → district). Small groups (1–2 people) are not shown in the results.</p></div>
-    <div class="tl"><span class="yr">STAGE 4</span><h4>Transfer</h4><p>Do not send raw data through open chats, public channels or “anyone with the link”. If necessary, share with named people or use a password-protected archive; give the password through another channel. The report should contain only <b>aggregated</b> results (percentages, means).</p></div>
-    <div class="tl"><span class="yr">STAGE 5</span><h4>Archiving and destruction</h4><p>Keep data for the period stated in the consent. When the period ends, identifiers are securely deleted (from the Trash too!) and paper questionnaires are shredded.</p></div>
+    <div class="tl"><span class="yr">STAGE 1</span><h4>Collection</h4><p><b>Minimisation:</b> ask only for data needed for the research aim (if you need age, ask for an age group, not a date of birth). Obtain <b>informed consent</b>: state the purpose, the storage period and who will see the data. In Google Forms, turn off “Collect email addresses” if it is not needed.</p></div>
+    <div class="tl"><span class="yr">STAGE 2</span><h4>Storage</h4><p>Keep identifiers (name, phone) and answers <b>in separate files</b>; they are linked only through a code such as R01, R02. The key file is password-protected and held only by the project leader. Use strong passwords and 2FA on accounts. Access: “Restricted”. Turn on disk encryption (BitLocker, FileVault) on the laptop.</p></div>
+    <div class="tl"><span class="yr">STAGE 3</span><h4>Processing</h4><p>The analyst is given only a <b>pseudonymised or anonymised</b> table. Quasi-identifiers are generalised (age → age group, mahalla → district). Small groups (1–2 people) are not shown in the results.</p></div>
+    <div class="tl"><span class="yr">STAGE 4</span><h4>Transfer</h4><p>Do not send raw data through open chats, public channels or “anyone with the link”. If necessary, share by name or send a password-protected archive, and give the password through another channel. The report contains only <b>aggregated</b> results (percentages, averages).</p></div>
+    <div class="tl"><span class="yr">STAGE 5</span><h4>Archiving and destruction</h4><p>The storage period must be as stated in the consent. When it ends, identifiers are securely deleted (from the Recycle Bin too!) and paper questionnaires are shredded.</p></div>
   </div>
-  <div class="callout info"><span class="ct">Legal context</span><p>According to the amendments made in 2021 to Uzbekistan’s personal data legislation, when the personal data of citizens of Uzbekistan is processed using information technologies, it must be stored on technical means (servers) <b>within the territory of the republic</b>. In the European Union, the <b>GDPR</b> (General Data Protection Regulation) has applied since 2018. In large, official research projects, agree on where the data is stored with your academic supervisor and the organization’s lawyers.</p></div>
+  <div class="callout info"><span class="ct">Legal context</span><p>Under amendments made in 2021 to Uzbekistan’s personal data legislation, when the personal data of Uzbek citizens is processed using information technology, it must be stored on technical facilities (servers) <b>located in the territory of the Republic</b>. In the European Union, <b>GDPR</b> (the General Data Protection Regulation) has applied since 2018. In large official research projects, agree the question of where data is stored with your research supervisor and the organisation’s lawyers.</p></div>
 
-  <h3>Lab: anonymize the table</h3>
-  <p>Below are the results of a survey of 12 students (fictitious data). Research question: <b>“Does your family have financial difficulties?”</b> — this is a sensitive answer. Choose an action for each column. The goal: <b>no direct identifiers remain and k ≥ 3</b>, while the table stays useful for analysis (utility ≥ 4).</p>
+  <h3>Lab: anonymise the table</h3>
+  <p>Below are the results of a survey of 12 students (made-up data). The research question, <b>“Is your family facing financial difficulty?”</b>, gets a sensitive answer. Choose an action for each column. The goal: <b>no direct identifiers left, k ≥ 3</b>, and the table still useful for analysis (usefulness ≥ 4).</p>
   <div class="card" id="m15-anonim">
     <style>
       #m15-anonim .m15a-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}
@@ -782,10 +782,10 @@ code{color:var(--accent)}
       #m15-anonim .m15a-m b{display:block;font:800 1.5rem var(--f-display)}
       #m15-anonim .m15a-v{margin-top:10px;padding:12px 14px;border-radius:12px;font-size:.92rem}
     </style>
-    <h4 style="margin-top:0">🧪 Anonymization workshop</h4>
+    <h4 style="margin-top:0">🧪 Anonymisation workshop</h4>
     <div class="m15a-ctl"></div>
     <div class="m15a-tw"><table><thead></thead><tbody></tbody></table></div>
-    <div class="m15a-m"><div>Direct identifier<b class="m15a-id">2</b></div><div>k-anonymity<b class="m15a-k">1</b></div><div>Utility (0–8)<b class="m15a-u">8</b></div></div>
+    <div class="m15a-m"><div>Direct identifiers<b class="m15a-id">2</b></div><div>k-anonymity<b class="m15a-k">1</b></div><div>Usefulness (0–8)<b class="m15a-u">8</b></div></div>
     <div class="m15a-v"></div>
   </div>
   <script>
@@ -839,38 +839,38 @@ code{color:var(--accent)}
     ctl.addEventListener('change',upd); upd();
   })();
   </script>
-  <div class="callout tip"><span class="ct">A lesson from the lab</span><p>Deleting a name is the <b>beginning</b> of anonymization, not the end. There is always a balance between security and utility: if you delete everything, there is no risk — but there is no research either. The art lies in <b>generalization</b>. Even if a pseudonym (R01) is chosen, the key file must be kept separate and protected.</p></div>
+  <div class="callout tip"><span class="ct">The lesson from the lab</span><p>Deleting the name is the <b>beginning</b> of anonymisation, not the end. There is always a balance between safety and usefulness: delete everything and there is no risk, but no research either. The art lies in <b>generalisation</b>. Even if a pseudonym (R01) is chosen, the key file must be separate and protected.</p></div>
 
-  <div class="w-order" data-title="Put the secure workflow back in order" data-desc="Put the steps of working with respondent data in the correct order."><script type="application/json">
+  <div class="w-order" data-title="Restore the safe workflow" data-desc="Put the stages of working with respondent data in the right order."><script type="application/json">
   ["Minimize the list of data needed for the research aim","Obtain the respondent’s informed consent","Collect the answers and separate the identifiers into a separate key file","Prepare a pseudonymized table for analysis","Publish only aggregated results in the report","Securely destroy the identifiers when the retention period ends"]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Preventing leaks" data-sub="Topic 15.3">
-  <h2>Methods of preventing unauthorized access and disclosure of data</h2>
-  <p class="lead-p">Data most often leaks not because of a “hacker attack” but because of plain <b>carelessness</b>: a wrongly shared link, a laptop left open in a café, the password “123456”, a login typed into a fake link. So a large part of protection lies in our habits.</p>
+  <h2>Ways of preventing unauthorised use and disclosure of data</h2>
+  <p class="lead-p">Data often leaks not because of a “hacker attack” but through simple <b>carelessness</b>: a wrongly shared link, a laptop left open in a café, the password “123456”, a login typed into a fake link. So a large part of protection lies in our habits.</p>
 
   <h3>Threats and countermeasures</h3>
-  <div class="table-wrap"><div class="cap">Table 15.2. The main causes of data leakage</div>
+  <div class="table-wrap"><div class="cap">Table 15.2. The main causes of data leaks</div>
   <table><thead><tr><th>Threat</th><th>What it looks like</th><th>Protective measure</th></tr></thead><tbody>
     <tr><td>Phishing</td><td>A fake email or Telegram message saying “Your Google account has been blocked, follow this link”</td><td>Check the link address, go to the official site yourself, 2FA</td></tr>
     <tr><td>A weak or reused password</td><td>One password everywhere; the password is the year of birth</td><td>A long passphrase, a separate password for each service, a password manager</td></tr>
-    <tr><td>Wrong access settings</td><td>A spreadsheet set to “anyone with the link — editor”</td><td>“Restricted” mode, the principle of least privilege, periodic review</td></tr>
-    <tr><td>Loss of a device</td><td>A laptop or phone was stolen</td><td>Screen lock, disk encryption, the “Find My Device” function</td></tr>
-    <tr><td>Public Wi-Fi</td><td>Signing in to an account through an open network at a café or station</td><td>HTTPS sites, mobile internet, caution</td></tr>
-    <tr><td>Social engineering</td><td>“I’m your supervisor’s assistant, send me the spreadsheet”</td><td>Confirm the person through another channel, learn to say “no”</td></tr>
-    <tr><td>An internal error (insider)</td><td>A team member copied the file to their personal chat</td><td>A confidentiality commitment, training, an access log</td></tr>
+    <tr><td>Wrong access settings</td><td>A table set to “anyone with the link — editor”</td><td>“Restricted” mode, the principle of least privilege, periodic checks</td></tr>
+    <tr><td>Loss of a device</td><td>A laptop or phone is stolen</td><td>Screen lock, disk encryption, the “Find my device” feature</td></tr>
+    <tr><td>Public Wi-Fi</td><td>Signing in to an account over an open network in a café or station</td><td>HTTPS sites, mobile internet, caution</td></tr>
+    <tr><td>Social engineering</td><td>“I am your research supervisor’s assistant, send me the table”</td><td>Confirm identity through another channel, learn to say “no”</td></tr>
+    <tr><td>Internal error (insider)</td><td>A team member copied a file into a personal chat</td><td>A confidentiality commitment, training, an access log</td></tr>
   </tbody></table></div>
 
   <h3>Three layers of protection</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">💻</div><h4>Technical</h4><p>Encryption, strong password + 2FA, antivirus and updates, access permissions, backup copies.</p></div>
-    <div class="feature"><div class="ic">📋</div><h4>Organizational</h4><p>Rules that define who accesses what, signing a confidentiality commitment, training the team, a plan of action in case of an incident.</p></div>
-    <div class="feature"><div class="ic">🚪</div><h4>Physical</h4><p>Paper questionnaires in a locked cabinet, not showing the screen to strangers, shredding unneeded paper.</p></div>
+    <div class="feature"><div class="ic">💻</div><h4>Technical</h4><p>Encryption, strong password + 2FA, antivirus and updates, access rights, backups.</p></div>
+    <div class="feature"><div class="ic">📋</div><h4>Organizational</h4><p>Rules on who may access what, signing a confidentiality commitment, training the team, an action plan in case of an incident.</p></div>
+    <div class="feature"><div class="ic">🚪</div><h4>Physical</h4><p>Paper questionnaires in a locked cabinet, not showing the screen to outsiders, shredding unneeded paper.</p></div>
   </div>
 
-  <h3>Simulator: how long does your password “live”?</h3>
-  <p>Enter password options and see the approximate time to crack them. The calculation is simplified: the attacker is assumed to try 10 billion options per second (a set of modern graphics cards can reach a speed close to this in an offline attack). <b>Do not type your real password!</b></p>
+  <h3>Simulator: how long will your password “live”?</h3>
+  <p>Enter password variants and see the estimated time to crack them. The calculation is simplified: the attacker is assumed to try 10 billion variants per second (a set of modern graphics cards can reach a speed close to this in an offline attack). <b>Do not type your real password!</b></p>
   <div class="card" id="m15-parol">
     <style>
       #m15-parol input[type=text]{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 1rem var(--f-mono)}
@@ -882,10 +882,10 @@ code{color:var(--accent)}
       #m15-parol .m15p-t{margin-top:10px;font-size:.92rem}
       #m15-parol .m15p-ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
     </style>
-    <input type="text" placeholder="Type a password option…" autocomplete="off" spellcheck="false" aria-label="password option">
+    <input type="text" placeholder="Type a password variant…" autocomplete="off" spellcheck="false" aria-label="password variant">
     <div class="m15p-ex"><span style="font-size:.82rem;color:var(--text-2)">Try:</span><button class="btn sm" type="button">aziz2007</button><button class="btn sm" type="button">P@ssw0rd</button><button class="btn sm" type="button">Xk9#mQ2v</button><button class="btn sm" type="button">choynak-qovun-yomg‘ir-73</button></div>
     <div class="m15p-bar"><i></i></div>
-    <div class="m15p-g"><div>Length<b class="m15p-l">0</b></div><div>Character set<b class="m15p-c">0</b></div><div>Entropy (bits)<b class="m15p-e">0</b></div><div>Approximate time to crack<b class="m15p-v">—</b></div></div>
+    <div class="m15p-g"><div>Length<b class="m15p-l">0</b></div><div>Character set<b class="m15p-c">0</b></div><div>Entropy (bits)<b class="m15p-e">0</b></div><div>Estimated cracking time<b class="m15p-v">—</b></div></div>
     <div class="m15p-t"></div>
   </div>
   <script>
@@ -916,15 +916,15 @@ code{color:var(--accent)}
     upd();
   })();
   </script>
-  <div class="callout note"><span class="ct">Important</span><p>Even the strongest password is useless if you type it into a phishing site yourself. That is why <b>two-factor authentication (2FA)</b> is necessary: even if the password is stolen, the attacker cannot sign in without the code on your phone. In a Google account: “Manage your Google Account → Security → 2-Step Verification”.</p></div>
+  <div class="callout note"><span class="ct">Important</span><p>Even the strongest password is useless if you type it into a phishing site yourself. That is why <b>two-factor authentication (2FA)</b> is necessary: even if the password is stolen, the attacker cannot get in without the code on your phone. In your Google account: “Manage your Google Account → Security → 2-Step Verification”.</p></div>
 
-  <h3>How to recognize phishing?</h3>
+  <h3>How can you recognise phishing?</h3>
   <div class="dodont">
-    <div class="dont"><h4>🚩 Warning signs</h4><ul><li>Rushing you: “If you do not confirm within 24 hours, the account will be deleted!”</li><li>The address is slightly different: <code>g00gle-security.com</code>, <code>my-gov-uz.info</code></li><li>A request for a password, an SMS code or card details</li><li>An unexpected attachment (file): “Anketa_natijalari.exe”</li><li>An offer that is too good: “You won a grant, send your details”</li></ul></div>
-    <div class="do"><h4>✓ The right action</h4><ul><li>Do not click the link — go to the official site yourself</li><li>Check the sender through another channel (a phone call)</li><li>Never tell anyone an SMS code — not even a “bank employee”</li><li>Report a suspicious message to the team and the administrator</li><li>If you have already typed in your password — change it immediately</li></ul></div>
+    <div class="dont"><h4>🚩 Warning signs</h4><ul><li>Rushing you: “Confirm within 24 hours or your account will be deleted!”</li><li>A slightly different address: <code>g00gle-security.com</code>, <code>my-gov-uz.info</code></li><li>Asking for a password, SMS code or card details</li><li>An unexpected attachment (file): “Anketa_natijalari.exe”</li><li>An offer that is too good: “You have won a grant, send your details”</li></ul></div>
+    <div class="do"><h4>✓ The right action</h4><ul><li>Do not click the link — go to the official site yourself</li><li>Check the sender through another channel (a call)</li><li>Never tell anyone an SMS code — not even a “bank employee”</li><li>Report a suspicious message to the team and the administrator</li><li>If you have already entered your password, change it immediately</li></ul></div>
   </div>
 
-  <div class="w-quiz" data-title="Situational test: data defender"><script type="application/json">
+  <div class="w-quiz" data-title="Situational test: data protector"><script type="application/json">
   [{"q":"An unknown person on Telegram: “I’m from the dean’s office, drop the survey spreadsheet here.” What do you do?","o":["I refuse and verify by calling the dean’s office through an official channel","I send it right away — it’s the dean’s office, after all","I only delete the names and send it","I drop the spreadsheet into the group chat"],"a":0,"e":"This is a classic social-engineering technique. Confirm the person through an independent channel."},
    {"q":"You signed in to your Google account on a shared computer in the university library and worked with the survey spreadsheet. Before leaving…","o":["I sign out of the account and check that no password has been saved in the browser","I just close the browser","I leave without shutting down the computer","I let the next student use it too"],"a":0,"e":"If a session is left open on a shared computer, the next user gets into all your files."},
    {"q":"Where should the audio recordings of a focus group be stored?","o":["In a folder with restricted access, protected by a password and 2FA","In a public Telegram channel","On YouTube, open to everyone","In the phone’s gallery, with no password"],"a":0,"e":"Ovoz — shaxsni aniqlovchi ma’lumot; kirish qat’iy cheklanishi kerak."},
@@ -935,31 +935,31 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Why it is risky</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>“I deleted the name — now it is anonymous”</td><td>A combination of quasi-identifiers identifies a person</td><td>Generalization, checking k-anonymity</td></tr>
-    <tr><td>Calling a questionnaire that asks for a phone number “anonymous”</td><td>Misleading the respondent, an ethics violation</td><td>Writing “confidential” and ensuring protection</td></tr>
-    <tr><td>Collecting all the data “just in case”</td><td>Extra data means extra risk</td><td>Minimization: only the necessary data</td></tr>
-    <tr><td>Keeping the key file and the answers in one table</td><td>If one file leaks — everything is exposed</td><td>Keeping identifiers in a separate, protected file</td></tr>
-    <tr><td>Dropping the raw table into a group chat</td><td>Uncontrolled spread that cannot be undone</td><td>Sharing by name, only aggregated results</td></tr>
-    <tr><td>One password for all services</td><td>If one site leaks, all accounts are open</td><td>A separate password for each service, a password manager, 2FA</td></tr>
+    <tr><td>“I deleted the name — now it is anonymous”</td><td>A combination of quasi-identifiers identifies the person</td><td>Generalising, checking k-anonymity</td></tr>
+    <tr><td>Calling a questionnaire that asks for a phone number “anonymous”</td><td>Misleading the respondent, a breach of ethics</td><td>Writing “confidential” and providing the protection</td></tr>
+    <tr><td>Collecting all data “just in case”</td><td>Extra data means extra risk</td><td>Minimisation: only the necessary data</td></tr>
+    <tr><td>Keeping the key file and the answers in one table</td><td>If one file leaks, everything is exposed</td><td>Keeping identifiers in a separate, protected file</td></tr>
+    <tr><td>Posting a raw table to a group chat</td><td>Uncontrolled spread that cannot be undone</td><td>Sharing by name, aggregate results only</td></tr>
+    <tr><td>One password for all services</td><td>If one site leaks, all accounts are opened</td><td>A separate password for each service, a password manager, 2FA</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>Personal data is any information that relates to a person or makes it possible to identify them (Law, 2019, ZRU-547).</li>
+    <li>Personal data is any information that relates to a person or makes it possible to identify them (Law of 2019, O‘RQ-547).</li>
     <li>Types: direct identifier, quasi-identifier, special category, biometric.</li>
-    <li>Anonymous ≠ confidential. Pseudonymous ≠ anonymous (there is a key!).</li>
+    <li>Anonymous ≠ confidential. Pseudonym ≠ anonymous (there is a key!).</li>
     <li>Life cycle: collection → storage → processing → transfer → destruction; protection at every stage.</li>
-    <li>k-anonymity: every row is hidden among at least k similar rows.</li>
+    <li>k-anonymity: each row is hidden among at least k similar rows.</li>
     <li>Protection: technical + organisational + physical; a strong passphrase and 2FA.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">💳</span><b>Payme/Click SMS code</b>The code is your “signature”. Anyone who asks for it is a fraudster.</div>
-    <div><span class="e">🏥</span><b>Polyclinic</b>A doctor does not tell your neighbor your diagnosis — this is special-category data.</div>
-    <div><span class="e">📋</span><b>University surveys</b>Even if no name is asked, now you know that “group + gender + age” can identify you.</div>
+    <div><span class="e">🏥</span><b>Polyclinic</b>A doctor does not tell your neighbour your diagnosis — it is special-category data.</div>
+    <div><span class="e">📋</span><b>University surveys</b>Now you know that even if no name is asked, “group + sex + age” can identify you.</div>
   </div>
-  <div class="w-match" data-title="Match the concept to its definition"><script type="application/json">
+  <div class="w-match" data-title="Match the concept and the definition"><script type="application/json">
   [["Anonimlashtirish","Removing the possibility of identifying a person in an irreversible way"],["Psevdonimlashtirish","Replacing a name with a code, with the key stored separately"],["Minimallashtirish","Collecting only the data needed for the purpose"],["Fishing","Obtaining a password or code through a fake message"],["2FA","Requiring a second confirmation in addition to the password"],["Agregatlash","Summarizing results as percentages and averages"]]
   </script></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
@@ -989,25 +989,25 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What is meant by personal data?</summary><p>Information relating to a specific individual or making it possible to identify them, recorded in electronic, paper or other physical form (the Law “On Personal Data”, 2019).</p></details>
-    <details class="qa"><summary>Distinguish direct and indirect identifiers with examples.</summary><p>Direct: full name, phone number, passport, JSHSHIR, facial photo. Indirect (quasi): age, gender, neighborhood, faculty — together they may identify a person.</p></details>
-    <details class="qa"><summary>What does special-category data include, and why is it protected separately?</summary><p>Racial or ethnic origin, political and religious views, health, intimate life and others. If disclosed, the risk of discrimination and serious harm is high.</p></details>
+    <details class="qa"><summary>What is meant by personal data?</summary><p>Information recorded in electronic, paper or other physical form that relates to a particular individual or makes it possible to identify them (Law “On Personal Data”, 2019).</p></details>
+    <details class="qa"><summary>Distinguish direct and indirect identifiers with examples.</summary><p>Direct: full name, phone, passport, PINFL, face photo. Indirect (quasi): age, sex, mahalla, faculty — together they can identify a person.</p></details>
+    <details class="qa"><summary>What do special categories of data include, and why are they specially protected?</summary><p>Racial or ethnic origin, political and religious views, health, intimate life and others. If disclosed, the risk of discrimination and serious harm is high.</p></details>
     <details class="qa"><summary>What is the difference between anonymity and confidentiality?</summary><p>With anonymity even the researcher does not know who the respondent is; with confidentiality the researcher knows but undertakes not to disclose it.</p></details>
-    <details class="qa"><summary>What is the difference between anonymization and pseudonymization?</summary><p>Anonymisation removes the possibility of re-identifying a person; pseudonymisation replaces the identifier with a code, and it can be linked back through a separate key.</p></details>
-    <details class="qa"><summary>Name one security requirement for each stage of the respondent data life cycle.</summary><p>Collection — minimisation and consent; storage — separating identifiers, restricted access, 2FA; processing — pseudonyms/generalisation; transfer — only to named people or in aggregate; destruction — secure deletion when the term ends.</p></details>
-    <details class="qa"><summary>What is k-anonymity? How can k be increased?</summary><p>Every record being indistinguishable, by quasi-identifiers, from at least k−1 other records. To increase it: generalization (age → group, neighborhood → district), deleting a column, merging small groups.</p></details>
-    <details class="qa"><summary>Name 4 common causes of data leakage.</summary><p>Phishing, a weak/reused password, wrong access settings, loss of a device (also social engineering and internal errors).</p></details>
-    <details class="qa"><summary>Give examples of technical, organizational and physical protection measures.</summary><p>Technical — encryption, 2FA; organisational — access rules, a confidentiality undertaking, training; physical — keeping questionnaires in a locked cabinet, shredding paper.</p></details>
+    <details class="qa"><summary>What is the difference between anonymisation and pseudonymisation?</summary><p>Anonymisation removes the possibility of re-identifying the person; pseudonymisation replaces the identifier with a code, and the link can be restored with a separate key.</p></details>
+    <details class="qa"><summary>Name one security requirement for each stage of the life cycle of respondent data.</summary><p>Collection — minimisation and consent; storage — separating identifiers, restricted access, 2FA; processing — pseudonyms/generalisation; transfer — only by name or in aggregate; destruction — secure deletion when the period ends.</p></details>
+    <details class="qa"><summary>What is k-anonymity? How can k be increased?</summary><p>Each record is indistinguishable, by its quasi-identifiers, from at least k−1 other records. To increase it: generalise (age → group, mahalla → district), delete a column, merge small groups.</p></details>
+    <details class="qa"><summary>Name 4 common causes of data leaks.</summary><p>Phishing, weak or reused passwords, wrong access settings, loss of a device (also social engineering and internal errors).</p></details>
+    <details class="qa"><summary>Give examples of technical, organisational and physical protection measures.</summary><p>Technical — encryption, 2FA; organisational — access rules, a confidentiality commitment, training; physical — keeping questionnaires in a locked cabinet, shredding paper.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>Independent work topic in the course syllabus: <b>“Digital Security, Personal Data and Digital Hygiene”</b> (12 hours).</p>
+  <p>Independent study topic from the course syllabus: <b>“Digital security, personal data and digital hygiene”</b> (12 hours).</p>
   <ol class="num-list">
-    <li><b>Data management plan.</b> For the study on your variant, draw up a 1-page plan: what data is collected (with minimization), where and for how long it is stored, who can access it, how it is anonymized, when it is destroyed.</li>
-    <li><b>Questionnaire audit.</b> In a draft questionnaire of 8–10 questions matching your plan, categorize each question (identifier / quasi / special / not personal) and justify that each one is truly necessary.</li>
-    <li><b>Digital hygiene.</b> Turn on 2FA on your own Google (or other main) account and complete the “Security Checkup”. In the report, write not passwords or codes but only a list of the steps taken.</li>
+    <li><b>Data management plan.</b> Draw up a 1-page plan for the research in your variant: what data is collected (with minimisation), where and how long it is stored, who has access, how it is anonymised and when it is destroyed.</li>
+    <li><b>Questionnaire audit.</b> In a draft questionnaire of 8–10 questions that matches your plan, categorise each question (identifier / quasi / special / not personal) and justify why each one is really necessary.</li>
+    <li><b>Digital hygiene.</b> Turn on 2FA in your own Google (or other main) account and go through the “Security Checkup”. In the report write only the list of steps completed, not passwords or codes.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment: research topic"><script type="application/json">
   ["Mental health and stress levels among students","Young people’s attitudes toward religious values","Attitudes toward domestic violence in families","Students’ financial situation and part-time work","The life of family members in labor migration","The educational environment of students with disabilities","Young people’s participation in elections","Satisfaction with medical services among patients with chronic illnesses","The problem of credit dependence in neighborhoods","Students’ attitudes toward online gambling and games","Experience of cyberbullying on social networks","Use of social protection programs by large families"]
@@ -1015,9 +1015,9 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
     <tr><td>The data management plan covers all stages of the life cycle</td><td>2</td></tr>
-    <tr><td>The questionnaire questions are categorized correctly, and unnecessary data has been removed</td><td>1</td></tr>
-    <tr><td>The anonymization method is clearly stated (generalization, pseudonym, k)</td><td>1</td></tr>
-    <tr><td>The digital hygiene steps were completed, and the report contains no confidential data</td><td>1</td></tr>
+    <tr><td>The questionnaire questions are categorised correctly and unnecessary data is removed</td><td>1</td></tr>
+    <tr><td>The anonymisation method is clearly stated (generalisation, pseudonym, k)</td><td>1</td></tr>
+    <tr><td>The digital hygiene steps are completed and the report contains no confidential data</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
@@ -1025,12 +1025,12 @@ code{color:var(--accent)}
   <h2>Summary</h2>
   <div class="takeaways">
     <div><b>Definition</b>Any information that relates to a person or makes it possible to identify them is personal data.</div>
-    <div><b>Types</b>Identifier, quasi-identifier, special category, biometric — the risk level differs.</div>
-    <div><b>Anonymous ≠ confidential</b>Make the promise to the respondent with the right word.</div>
-    <div><b>Life cycle</b>Protection is planned at every stage, from collection to destruction.</div>
-    <div><b>Name deleted ≠ anonymous</b>Generalize quasi-identifiers, check k ≥ 3.</div>
+    <div><b>Types</b>Identifier, quasi-identifier, special category, biometric — the risk levels differ.</div>
+    <div><b>Anonymous ≠ confidential</b>Use the right word when you make a promise to a respondent.</div>
+    <div><b>Life cycle</b>Protection is planned at every stage from collection to destruction.</div>
+    <div><b>Name deleted ≠ anonymous</b>Generalise quasi-identifiers and check that k ≥ 3.</div>
     <div><b>Least privilege</b>Everyone accesses only the data needed for their own task.</div>
-    <div><b>Habits</b>Say “no” to phishing, use a long passphrase, 2FA everywhere.</div>
+    <div><b>Habits</b>Say “no” to phishing, use a long passphrase and 2FA everywhere.</div>
     <div><b>Trust</b>Protected data is the guarantee of truthful answers and quality research.</div>
   </div>
 </section>

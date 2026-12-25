@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/2_Amaliy_mashgulotlar/09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/2_Amaliy_mashgulotlar/09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html">
 </head>
 <body data-prog="rat">
-<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "amaliy", "num": 9, "prog": "rat", "title": "Processing sociological data with statistical software. Entering or importing sociological data into a statistical software environment. Defining variables and carrying out the basic statistical processing operations. Viewing the results in table form and making a preliminary interpretation", "lead": "16 people answered your Google Forms survey and you downloaded the result as a CSV file. Now it is time to bring it into <b>statistical software</b>, define the variables correctly, split age into groups, produce frequencies, descriptive statistics and a crosstab — and read the result and write a preliminary conclusion. You will do all of this in the <b>«Mini-Stat»</b> simulator on this page (following the logic of PSPP/Jamovi) and in Python, then repeat it at home in real free software.", "duration": "2 academic hours (80 minutes)", "goals": ["you can import survey results as CSV into statistical software", "you can give variables short names, the correct measurement scale and missing-value codes", "you can recode a quantitative variable into groups (Recode)", "you can run Frequencies, Descriptives and Crosstabs analyses and read the output tables", "you can program the same operations in Python (csv, statistics, Counter)", "you can make a preliminary interpretation of the results, taking the limits of a small sample into account"], "plan": ["Processing sociological data with statistical software", "Entering or importing sociological data into a statistical software environment", "Defining variables and performing basic statistical processing operations", "Viewing the results in table form and making a preliminary interpretation"], "file": "09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "amaliy", "num": 9, "prog": "rat", "title": "Processing sociological data with statistical software. Entering or importing sociological data into a statistical software environment. Defining variables and carrying out the basic statistical processing operations. Viewing the results in table form and making a preliminary interpretation", "lead": "16 people answered your Google Forms survey and you downloaded the result as a CSV file. Now it is time to bring it into <b>statistical software</b>, define the variables correctly, split age into groups, produce frequencies, descriptive statistics and a crosstab — and read the result and write a preliminary conclusion. You will do all of this in the <b>«Mini-Stat»</b> simulator on this page (following the logic of PSPP/Jamovi) and in Python, then repeat it at home in real free software.", "duration": "2 academic hours (80 minutes)", "goals": ["import survey results as a CSV file into a statistical program", "give variables short names, the correct measurement scale and missing value codes", "recode a quantitative variable into groups (Recode)", "run Frequencies, Descriptives and Crosstabs analyses and read the output tables", "program the same operations in Python (csv, statistics, Counter)", "give a preliminary interpretation of the results, taking the limits of a small sample into account"], "plan": ["Processing sociological data with a statistical program", "Entering or importing sociological data into a statistical software environment", "Defining variables and performing the basic statistical processing operations", "Viewing the results as tables and making a preliminary interpretation"], "file": "09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◎</span><span>Digital Information Technologies</span></a>
@@ -648,12 +648,12 @@ code{color:var(--accent)}
     <span class="chip">:ik-kitob: <b>Practical class 9</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">📱 <b>Digital skills</b> · simulators</span>
-    <span class="chip">⚡ Import → Label → Analyse → Read</span>
+    <span class="chip">⚡ Import → Define → Analyse → Read</span>
   </div>
   <div class="num">09</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can import survey results as CSV into statistical software</li><li>you can give variables short names, the correct measurement scale and missing-value codes</li><li>you can recode a quantitative variable into groups (Recode)</li><li>you can run Frequencies, Descriptives and Crosstabs analyses and read the output tables</li><li>you can program the same operations in Python (csv, statistics, Counter)</li><li>you can make a preliminary interpretation of the results, taking the limits of a small sample into account</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Processing sociological data with statistical software</li><li>Entering or importing sociological data into a statistical software environment</li><li>Defining variables and performing basic statistical processing operations</li><li>Viewing the results in table form and making a preliminary interpretation</li></ol></div></div><div class="pyto"><p>Before pressing the analysis button in the software, always look at the Variables window: are the names short, are the scales right, is 99 marked as a «missing value»? This 1-minute check saves you from hours of hunting for errors.</p></div></section>
-<div class="hook"><b class="q">Why did «average age 28.8» come out, when almost all respondents are students?</b><p>Because the questionnaire had the rule «if you do not want to say your age, write 99», and one person wrote 99. The program took this as a real age. In a small sample of 16 people, a single «99» lifts the mean from 24.1 to 28.8. Working in statistical software is not about pressing buttons, but about <b>speaking correctly to the program about the data</b>: which column is what, which code means «no answer», which scale. Today we practice exactly this.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>import survey results as a CSV file into a statistical program</li><li>give variables short names, the correct measurement scale and missing value codes</li><li>recode a quantitative variable into groups (Recode)</li><li>run Frequencies, Descriptives and Crosstabs analyses and read the output tables</li><li>program the same operations in Python (csv, statistics, Counter)</li><li>give a preliminary interpretation of the results, taking the limits of a small sample into account</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Processing sociological data with a statistical program</li><li>Entering or importing sociological data into a statistical software environment</li><li>Defining variables and performing the basic statistical processing operations</li><li>Viewing the results as tables and making a preliminary interpretation</li></ol></div></div><div class="pyto"><p>Before pressing the analysis button in a program, always look at the Variables window: are the names short, are the scales right, is 99 marked as a “missing value”? This 1-minute check saves you hours of hunting for errors.</p></div></section>
+<div class="hook"><b class="q">Why did the “average age come out as 28.8” when almost all respondents are students?</b><p>Because the questionnaire had the rule “if you do not want to state your age, write 99”, and one person wrote 99. The program took it as a real age. In a small sample of 16, a single “99” pushes the average up from 24.1 to 28.8. Working in a statistical program is not about pressing buttons but about <b>telling the program the truth about the data</b>: which column is what, which code means “no answer”, which scale it is. That is what we practise today.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -673,14 +673,14 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <div class="table-wrap"><div class="cap">Table 9.1. The same operation — in different programs</div>
+  <div class="table-wrap"><div class="cap">Table 9.1. The same operation in different programs</div>
   <table><thead><tr><th>Operation</th><th>PSPP / SPSS</th><th>Jamovi</th><th>Python</th></tr></thead><tbody>
     <tr><td>Import</td><td>File ▸ Import Data ▸ Text (CSV)</td><td>☰ ▸ Open ▸ file</td><td><code>csv.DictReader</code>, <code>pd.read_csv</code></td></tr>
     <tr><td>Defining a variable</td><td>Variable View</td><td>Data ▸ Setup</td><td>dictionary (dict), <code>astype</code></td></tr>
     <tr><td>Missing value</td><td>Missing ▸ Discrete: 99</td><td>Setup ▸ Missing values: <code>== 99</code></td><td><code>if x != 99</code>, <code>na_values=[99]</code></td></tr>
     <tr><td>Recoding</td><td>Transform ▸ Recode into Different Variables</td><td>Data ▸ Transform</td><td><code>if/elif</code> or <code>pd.cut</code></td></tr>
     <tr><td>Frequencies</td><td>Analyze ▸ Descriptive Statistics ▸ Frequencies</td><td>Exploration ▸ Descriptives (Frequency tables)</td><td><code>Counter</code>, <code>value_counts()</code></td></tr>
-    <tr><td>Crosstab</td><td>Analyze ▸ Descriptive Statistics ▸ Crosstabs</td><td>Frequencies ▸ Independent Samples (χ² test)</td><td><code>pd.crosstab</code></td></tr>
+    <tr><td>Cross-tabulation</td><td>Analyze ▸ Descriptive Statistics ▸ Crosstabs</td><td>Frequencies ▸ Independent Samples (χ² test)</td><td><code>pd.crosstab</code></td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"«Your age (full years)» is a good variable name.","a":false,"e":"That is a label. A name must be short and without spaces: <code>yosh</code>."},
@@ -691,44 +691,44 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Aim and procedure" data-sub="Topic 9.1">
-  <h2>Processing sociological data with statistical software</h2>
-  <p class="lead-p">Today’s class is a small but complete «statistical software cycle». You do it first in the simulator in the browser, then (as independent work) in real software.</p>
+  <h2>Processing sociological data with a statistical program</h2>
+  <p class="lead-p">Today's class is a small but complete “statistical program cycle”. You do it first in a browser simulator, then (as independent work) in a real program.</p>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">🎯 Aim of the work</h4><p>To acquire the skill of importing online survey results into statistical software, defining variables, performing basic analyses and making a preliminary interpretation of the results.</p></div>
-    <div class="card"><h4 style="margin-top:0">🧰 Software</h4><ul>
-      <li>The «Mini-Stat» simulator and Python blocks on the page (no installation required).</li>
-      <li>For home: <b>PSPP</b> (gnu.org/software/pspp) or <b>Jamovi</b> (jamovi.org) — both are free, for Windows/macOS/Linux.</li>
-      <li>Data: the hypothetical «Youth and Online Shopping» survey, 16 respondents (CSV).</li>
+    <div class="card"><h4 style="margin-top:0">🎯 Aim of the work</h4><p>Learn to import online survey results into a statistical program, define variables, run basic analyses and give a preliminary interpretation of the results.</p></div>
+    <div class="card"><h4 style="margin-top:0">🧰 Programs</h4><ul>
+      <li>The “Mini-Stat” simulator and the Python blocks on this page (no installation needed).</li>
+      <li>For home: <b>PSPP</b> (gnu.org/software/pspp) or <b>Jamovi</b> (jamovi.org) — both free, Windows/macOS/Linux.</li>
+      <li>Data: a fictional survey “Young people and online shopping”, 16 respondents (CSV).</li>
     </ul></div>
   </div>
   <h3>Procedure</h3>
   <ol class="steps">
-    <li><div class="st-title">Import</div><p>Bring the CSV text into the program and check the number of rows/columns (16 × 7).</p></li>
-    <li><div class="st-title">Defining variables</div><p>Short names, the correct measure, missing value 99 for <code>yosh</code>.</p></li>
-    <li><div class="st-title">Recoding</div><p>Split age into the groups «18–24», «25–34», «35+».</p></li>
-    <li><div class="st-title">Analysis</div><p>Frequencies (online shopping), Descriptives (age), Crosstabs (region × online shopping).</p></li>
-    <li><div class="st-title">Reading and interpretation</div><p>Find the needed numbers in the result tables and write a 3–4 sentence preliminary conclusion.</p></li>
+    <li><div class="st-title">Import</div><p>Bring the CSV text into the program and check the number of rows and columns (16 × 7).</p></li>
+    <li><div class="st-title">Defining variables</div><p>Short names, the correct measurement type, missing value 99 for <code>yosh</code>.</p></li>
+    <li><div class="st-title">Recoding</div><p>Splitting age into the groups “18–24”, “25–34”, “35+”.</p></li>
+    <li><div class="st-title">Analytics</div><p>Frequencies (online shopping), Descriptives (age), Crosstabs (area × online shopping).</p></li>
+    <li><div class="st-title">Reading and interpreting</div><p>Find the numbers you need in the output tables and write a 3–4 sentence preliminary conclusion.</p></li>
   </ol>
   <h3>Report format</h3>
   <ul class="checklist">
-    <li data-pts="1">A screenshot of the imported data and the completed Variables window</li>
+    <li data-pts="1">A screenshot of the imported data and the filled-in Variables window</li>
     <li data-pts="1">The Recode result (frequencies of yosh_guruh)</li>
-    <li data-pts="1">The output tables of Frequencies, Descriptives and Crosstabs</li>
-    <li data-pts="1">A comparison with the results of the analysis in Python</li>
+    <li data-pts="1">Frequencies, Descriptives and Crosstabs output tables</li>
+    <li data-pts="1">Comparison with the results of the analysis in Python</li>
     <li data-pts="1">A 3–4 sentence preliminary interpretation (base, numbers, limitations)</li>
   </ul>
 </section>
 
-<section class="sec" data-toc="Entry and import" data-sub="Topic 9.2">
+<section class="sec" data-toc="Data entry and import" data-sub="Topic 9.2">
   <h2>Entering or importing sociological data into a statistical software environment</h2>
-  <p class="lead-p">Data can be brought into the program in two ways: <b>manual entry</b> (paper questionnaires) and <b>import</b> (Google Forms, Excel, CSV). Online surveys almost always use the second way.</p>
+  <p class="lead-p">Data can be brought into a program in two ways: <b>manual entry</b> (paper questionnaires) and <b>import</b> (Google Forms, Excel, CSV). Online surveys almost always use the second.</p>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">✍ Manual entry</h4><p>First the variables (Variables) are created, then the data are entered row by row in the Data window. To reduce errors, two people enter separately and the results are compared.</p></div>
-    <div class="card"><h4 style="margin-top:0">📥 Import</h4><p>Google Forms ▸ Responses ▸ Sheets ▸ File ▸ Download ▸ CSV. In the program: File ▸ Import Data. Check that the separator is a comma, the first row holds the names, and the encoding is UTF-8.</p></div>
+    <div class="card"><h4 style="margin-top:0">✍ Manual entry</h4><p>First the variables (Variables) are created, then data are entered row by row in the Data window. To reduce errors, two people enter the data separately and the results are compared.</p></div>
+    <div class="card"><h4 style="margin-top:0">📥 Import</h4><p>Google Forms ▸ Responses ▸ Sheets ▸ File ▸ Download ▸ CSV. In the program: File ▸ Import Data. Check that the delimiter is a comma, the first row holds the names and the encoding is UTF-8.</p></div>
   </div>
-  <div class="callout warn"><span class="ct">CSV pitfalls</span><p>1) The question text arrives as the column name — long and with spaces; 2) the Uzbek letters “o‘” and “g‘” get “broken” if the encoding is wrong; 3) if there is a comma inside an answer, it is put in quotation marks — a simple “split” breaks it; 4) an empty cell is a system-missing value.</p></div>
+  <div class="callout warn"><span class="ct">CSV pitfalls</span><p>1) The question text arrives as the column name — long and with spaces; 2) the Uzbek letters «o‘», «g‘» get “garbled” if the encoding is wrong; 3) if an answer contains a comma, it is enclosed in quotation marks — a plain “split” breaks this; 4) a blank cell is a system-missing value.</p></div>
 
-  <p>Now work in the simulator. <b>Mini-Stat</b> is a training program following the logic of PSPP and Jamovi. Each stage is marked automatically in the task list below. Your work is saved in this browser.</p>
+  <p>Now work in the simulator. <b>Mini-Stat</b> is a training program that follows the logic of PSPP and Jamovi. Each stage is ticked off automatically in the task list below. Your work is saved in this browser.</p>
 
   <div class="card" id="a09-app">
     <style>
@@ -757,7 +757,7 @@ code{color:var(--accent)}
       #a09-app .a09-ts div.ok:before{content:"✓ ";color:var(--ok);font-weight:800}
       #a09-app .a09-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
     </style>
-    <h4 style="margin-top:0">📈 Mini-Stat: «Youth and Online Shopping» (16 respondents)</h4>
+    <h4 style="margin-top:0">📈 Mini-Stat: “Young people and online shopping” (16 respondents)</h4>
     <div class="a09-win">
       <div class="a09-top">
         <button type="button" data-p="imp">📥 Import</button>
@@ -775,8 +775,8 @@ code{color:var(--accent)}
   </div>
 
   <h3>Import in Python: reading a CSV</h3>
-  <p>What does statistical software do on import? It splits the file into rows, the rows into cells by commas, and takes the first row as the variable names. Write this yourself in Python.</p>
-  <div class="w-py" id="py-1" data-title="1. Import check" data-desc="The first line gives the number of data rows k, the second line the header (comma-separated), then k rows are entered. Print three lines: «Satrlar: k», «Ustunlar: m» and «Nomlar: nom1; nom2; …»." data-stdin="3\nid,jins,yosh\n1,Ayol,19\n2,Erkak,22\n3,Ayol,99">
+  <p>What does a statistical program do on import? It splits the file into lines, the lines into cells at commas, and takes the first line as the variable names. Write this yourself in Python.</p>
+  <div class="w-py" id="py-1" data-title="1. Import check" data-desc="The first line gives the number of data rows k, the second the header (comma-separated), then k rows are entered. Print three lines: «Satrlar: k», «Ustunlar: m» and «Nomlar: nom1; nom2; …»." data-stdin="3\nid,jins,yosh\n1,Ayol,19\n2,Erkak,22\n3,Ayol,99">
   <script type="text/plain" class="kod">
 k = int(input())
 sarlavha = input().split(",")
@@ -794,22 +794,22 @@ print("Nomlar: " + "; ".join(sarlavha))
 </section>
 
 <section class="sec" data-toc="Variables and operations" data-sub="Topic 9.3">
-  <h2>Defining variables and performing basic statistical processing operations</h2>
-  <p class="lead-p">The imported data are still «raw»: the names are long, some scales are wrong, and the code 99 stands as a real age. Put things in order in the Variables window, then work with Recode and Analyze.</p>
-  <div class="table-wrap"><div class="cap">Table 9.2. Codebook for today’s data</div>
-  <table><thead><tr><th>Column (question)</th><th>Recommended name</th><th>Measure</th><th>Missing value</th></tr></thead><tbody>
+  <h2>Defining variables and performing the basic statistical processing operations</h2>
+  <p class="lead-p">The imported data are still “raw”: the names are long, some scales are wrong and the code 99 is sitting there as a real age. Put things in order in the Variables window, then work with Recode and Analyze.</p>
+  <div class="table-wrap"><div class="cap">Table 9.2. Codebook for today's data</div>
+  <table><thead><tr><th>Column (question)</th><th>Suggested name</th><th>Measurement type</th><th>Missing value</th></tr></thead><tbody>
     <tr><td>№</td><td><code>id</code></td><td>Nominal (identifier)</td><td>—</td></tr>
     <tr><td>Your gender</td><td><code>jins</code></td><td>Nominal</td><td>—</td></tr>
-    <tr><td>Your age (full years; 99 if you prefer not to say)</td><td><code>yosh</code></td><td>Scale</td><td>99</td></tr>
+    <tr><td>Your age (full years; write 99 if you prefer not to say)</td><td><code>yosh</code></td><td>Scale</td><td>99</td></tr>
     <tr><td>Your place of residence</td><td><code>hudud</code></td><td>Nominal</td><td>—</td></tr>
     <tr><td>Do you shop online?</td><td><code>onlayn</code></td><td>Nominal</td><td>—</td></tr>
-    <tr><td>How many hours a day on the internet?</td><td><code>soat</code></td><td>Scale</td><td>—</td></tr>
+    <tr><td>How many hours a day do you spend on the internet?</td><td><code>soat</code></td><td>Scale</td><td>—</td></tr>
     <tr><td>Satisfaction with internet quality (1–5)</td><td><code>qoniqish</code></td><td>Ordinal</td><td>empty cell</td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">In real software</span><p><b>PSPP:</b> the “Variable View” tab below → the name in the Name column, the scale in the Measure column, “Discrete missing values: 99” in the Missing column. <b>Jamovi:</b> double-click the column header → Setup: name, “Measure type”, <code>== 99</code> in the “Missing values” field.</p></div>
+  <div class="callout tip"><span class="ct">In a real program</span><p><b>PSPP:</b> the “Variable View” tab at the bottom → the name in the Name column, the scale in the Measure column, “Discrete missing values: 99” in the Missing column. <b>Jamovi:</b> double-click the column header → Setup: name, “Measure type”, and <code>== 99</code> in the “Missing values” field.</p></div>
 
   <h3>In Python: missing values and recoding</h3>
-  <div class="w-py" id="py-2" data-title="2. Excluding the missing value" data-desc="Ages are entered on one line (separated by spaces); 99 means “did not say”. Print two lines: «N = n» (excluding the 99s) and «O‘rtacha = x» (to 2 decimal places)." data-stdin="19 22 20 18 25 99 31 21 19 35 20 23 28 19 42 20">
+  <div class="w-py" id="py-2" data-title="2. Excluding missing values" data-desc="Ages are entered on one line (separated by spaces); 99 means “did not say”. Print two lines: «N = n» (excluding the 99s) and «O‘rtacha = x» (to 2 decimal places)." data-stdin="19 22 20 18 25 99 31 21 19 35 20 23 28 19 42 20">
   <script type="text/plain" class="kod">
 yoshlar = [int(t) for t in input().split()]
   </script>
@@ -821,7 +821,7 @@ print(f"N = {len(haqiqiy)}")
 print(f"O‘rtacha = {sum(haqiqiy) / len(haqiqiy):.2f}")
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="3. Recode: age groups" data-desc="Ages are entered on one line. Print the count of each group: «18–24: a», «25–34: b», «35+: c», «Yo‘q (99): d» (Yo‘q = missing). (The dash is the long dash «–».) Assume there are no ages of 17 or younger." data-stdin="19 22 20 18 25 99 31 21 19 35 20 23 28 19 42 20">
+  <div class="w-py" id="py-3" data-title="3. Recode: age groups" data-desc="Ages are entered on one line. Print the count of each group: «18–24: a», «25–34: b», «35+: c», «Yo‘q (99): d». (The dash is an en dash «–».) Assume there are no ages of 17 or less." data-stdin="19 22 20 18 25 99 31 21 19 35 20 23 28 19 42 20">
   <script type="text/plain" class="kod">
 yoshlar = [int(t) for t in input().split()]
   </script>
@@ -843,12 +843,12 @@ print(f"25–34: {b}")
 print(f"35+: {c}")
 print(f"Yo‘q (99): {d}")
   </script></div>
-  <div class="callout note"><span class="ct">Note</span><p>The order in Recode is just like in an IF chain: <b>the missing value first</b>, then the groups. Otherwise 99 falls into the «35+» group. Try this yourself in the simulator: do Recode without marking Missing and compare the results.</p></div>
+  <div class="callout note"><span class="ct">Note</span><p>The order in Recode is just as in an IF chain: <b>the missing value first</b>, then the groups. Otherwise 99 falls into the “35+” group. Try it yourself in the simulator: run Recode without marking Missing and compare the result.</p></div>
 </section>
 
 <section class="sec" data-toc="Reading and interpreting the results" data-sub="Topic 9.4">
-  <h2>Viewing the results in table form and making a preliminary interpretation</h2>
-  <p class="lead-p">Find the needed numbers in the tables of Mini-Stat’s Output window and enter them. This is the most important skill in working with statistical software: <b>finding the one you need among many numbers</b>.</p>
+  <h2>Viewing the results as tables and making a preliminary interpretation</h2>
+  <p class="lead-p">Find the required numbers in the tables of Mini-Stat's Output window and enter them. This is the most important skill in working with a statistical program: <b>finding the number you need among many</b>.</p>
   <div class="card" id="a09-q">
     <style>
       #a09-q .a09-qg{display:grid;gap:8px}
@@ -859,15 +859,15 @@ print(f"Yo‘q (99): {d}")
       #a09-q input.no{border-color:var(--bad);background:rgba(220,38,38,.10)}
       #a09-q .a09-qr{margin-top:10px;font-size:.92rem}
     </style>
-    <h4 style="margin-top:0">🔎 Tasks on reading the Output</h4>
+    <h4 style="margin-top:0">🔎 Output reading tasks</h4>
     <div class="a09-qg">
-      <label>1. Frequencies (onlayn): the valid percent of those who shop online, %<input data-k="1" inputmode="decimal"></label>
-      <label>2. Descriptives (yosh, 99 excluded): the mean age (2 decimals)<input data-k="2" inputmode="decimal"></label>
-      <label>3. Descriptives (yosh): by how much had the mean been «lifted» when 99 was not marked? (2 decimals)<input data-k="3" inputmode="decimal"></label>
+      <label>1. Frequencies (onlayn): valid percentage of online shoppers, %<input data-k="1" inputmode="decimal"></label>
+      <label>2. Descriptives (yosh, 99 excluded): mean age (2 places)<input data-k="2" inputmode="decimal"></label>
+      <label>3. Descriptives (yosh): how high was the mean “pushed” when 99 was not marked? (2 places)<input data-k="3" inputmode="decimal"></label>
       <label>4. Frequencies (qoniqish): how many answers are missing (Missing)?<input data-k="4" inputmode="decimal"></label>
-      <label>5. Crosstabs (hudud × onlayn): what percent of urban respondents shop online?<input data-k="5" inputmode="decimal"></label>
-      <label>6. Crosstabs: what percent of rural respondents shop online?<input data-k="6" inputmode="decimal"></label>
-      <label>7. Crosstabs: the number of cells with an expected frequency below 5<input data-k="7" inputmode="decimal"></label>
+      <label>5. Crosstabs (hudud × onlayn): what percentage of city residents shop online?<input data-k="5" inputmode="decimal"></label>
+      <label>6. Crosstabs: what percentage of village residents shop online?<input data-k="6" inputmode="decimal"></label>
+      <label>7. Crosstabs: the number of cells with an expected count below 5<input data-k="7" inputmode="decimal"></label>
     </div>
     <div class="row" style="margin-top:10px"><button type="button" class="btn sm primary a09-qc">🧪 Check</button></div>
     <div class="a09-qr"></div>
@@ -884,11 +884,11 @@ print(f"Yo‘q (99): {d}")
   </script>
 
   <h3>Preliminary interpretation</h3>
-  <div class="callout def"><span class="ct">Example</span><p>“16 respondents took part in the survey (average age 24,1; one person did not state their age). 56 percent of them said they shop online. 7 of 8 city residents and 2 of 8 rural residents shop online. Although the difference looks large, the sample is very small (n = 16) and the expected frequency in all cells is below 5, so the chi-square result (χ² = 6,35; p ≈ 0,012) is considered approximate. A larger sample is needed to check the conclusion.”</p></div>
+  <div class="callout def"><span class="ct">Sample</span><p>“16 respondents took part in the survey (mean age 24.1; one person did not state their age). 56 percent of them said they shop online. 7 of the 8 city residents shop online, but only 2 of the 8 village residents. Although the difference looks large, the sample is very small (n = 16) and the expected count is below 5 in all cells, so the chi-square result (χ² = 6.35; p ≈ 0.012) is only approximate. A larger sample is needed to test the conclusion.”</p></div>
   <div class="w-order" data-title="Put the interpretation sentences in order" data-desc="A preliminary interpretation is built in this order: base → overall number → groups → test → limitation. Put the sentences in order."><script type="application/json">
   ["16 respondents took part in the survey.","56 percent of them said they shop online.","87.5 percent of city residents and 25 percent of village residents shop online.","The chi-square test showed the difference to be significant (p ≈ 0.012).","However, the sample is small and the expected frequencies are below 5 — the result is approximate."]
   </script></div>
-  <div class="w-py" id="py-4" data-title="4. Row percentages" data-desc="On the first line k, then k rows: «hudud,onlayn». For each region (in alphabetical order) print the percentage of «Ha» (Yes) answers: «Qishloq: 25.0%» (Qishloq = village)." data-stdin="4\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha">
+  <div class="w-py" id="py-4" data-title="4. Row percentages" data-desc="The first line gives k, then k lines: «hudud,onlayn». For each area (in alphabetical order) print the percentage of «Ha» answers: «Qishloq: 25.0%»." data-stdin="4\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha">
   <script type="text/plain" class="kod">
 k = int(input())
 juftlar = [input().split(",") for _ in range(k)]
@@ -908,14 +908,14 @@ for h in hududlar:
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>The long question text was left as the name</td><td>it cannot be used in syntax and formulas, and the tables are unreadable</td><td>short name + label</td></tr>
-    <tr><td>99 not marked as Missing</td><td>average age 28,8 instead of 24,1; in Recode 99 → “35+”</td><td>Missing before the analysis</td></tr>
-    <tr><td>Ratings (1–5) left as Scale</td><td>the program treats them as «pure numbers» and offers analyses unsuitable for an ordinal scale</td><td>Ordinal</td></tr>
-    <tr><td>Comparing column percentages in a crosstab</td><td>an answer to the wrong question</td><td>row percentages by the independent variable (hudud)</td></tr>
-    <tr><td>Blindly trusting the p-value in a small sample</td><td>expected frequencies &lt; 5 — the test is imprecise</td><td>state the warning in the report, a larger n</td></tr>
-    <tr><td>Opening the CSV in Excel, saving it and importing again</td><td>dates and decimal separators may change</td><td>import the original CSV directly</td></tr>
+    <tr><td>The long question text has been left as the name</td><td>it cannot be used in syntax or formulas, and tables are unreadable</td><td>short name + label</td></tr>
+    <tr><td>99 is not marked as Missing</td><td>mean age is 28.8 instead of 24.1; in Recode 99 → “35+”</td><td>set Missing before analysis</td></tr>
+    <tr><td>Scores (1–5) left as Scale</td><td>the program treats them as “pure numbers” and offers analyses that do not suit an ordinal scale</td><td>Ordinal</td></tr>
+    <tr><td>Comparing column percentages in a cross-table</td><td>answers the wrong question</td><td>row percentages by the independent variable (area)</td></tr>
+    <tr><td>Trusting the p-value “blindly” in a small sample</td><td>expected counts &lt; 5 — the test is unreliable</td><td>state the warning in the report; use a larger n</td></tr>
+    <tr><td>Opening a CSV in Excel, saving it and importing it again</td><td>dates and decimal separators may get changed</td><td>import the original CSV directly</td></tr>
   </tbody></table></div>
-  <div class="w-trials" data-title="Predict, then check in Mini-Stat"><script type="application/json">
+  <div class="w-trials" data-title="Predict first, then check in Mini-Stat"><script type="application/json">
   [{"t":"Missing’siz Recode","task":"<p>In Variables leave Missing empty for <code>yosh</code> and run Recode.</p>","predict":{"q":"How many people will be in the «35+» group?","o":["2","3","1","0"],"a":1},"result":"<b>3</b> (to‘g‘risi 2)","why":"The «did not say» code 99 fell into the «35+» group as a number greater than 35.","more":"Avval Missing = 99, keyin Recode — shunda 35+ da 2 kishi va 1 ta yo‘q qiymat."},
    {"t":"Descriptives of a nominal variable","task":"<p>Try selecting <code>hudud</code> in Analyze ▸ Descriptives.</p>","predict":{"q":"Nima bo‘ladi?","o":["The average region is calculated","The program says it cannot calculate a mean for a text variable","A crosstab appears","Dastur yopiladi"],"a":1},"result":"Warning: the mean is only for Scale variables","why":"«Shahar» (city)/«Qishloq» (village) are nominal categories; arithmetic on them is meaningless.","more":"Use Frequencies for a nominal variable."},
    {"t":"Flipping a crosstab","task":"<p>In Crosstabs swap rows and columns: onlayn × hudud.</p>","predict":{"q":"χ² qiymati o‘zgaradimi?","o":["Yes, it doubles","No, it stays the same","Ha, 0 bo‘ladi","Hisoblab bo‘lmaydi"],"a":1},"result":"χ² = 6,35 — o‘zgarmaydi","why":"Xi-kvadrat jadval yo‘nalishiga bog‘liq emas; faqat foizlar (satr/ustun) ma’nosi o‘zgaradi.","more":"So always check in which direction you calculated the percentages."}]
@@ -925,12 +925,12 @@ for h in hududlar:
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: write your own «Crosstabs»</h3>
-    <p>Repeat the statistical software’s crosstab and chi-square calculation in Python. On the first line k, then k rows «row_category,column_category». <span class="xp">+70 XP</span></p>
+    <h3>Boss level: write your own “Crosstabs”</h3>
+    <p>Reproduce a statistical program's cross-table and chi-square calculation in Python. The first line gives k, then k lines «satr_kategoriya,ustun_kategoriya». <span class="xp">+70 XP</span></p>
     <ul>
-      <li>One line for each row category (in alphabetical order): <code>Qishloq: Ha 2 (25.0%), Yo‘q 6 (75.0%)</code> — the column categories are also in alphabetical order, and the percent is the row percent.</li>
+      <li>One line for each row category (in alphabetical order): <code>Qishloq: Ha 2 (25.0%), Yo‘q 6 (75.0%)</code> — column categories also in alphabetical order, the percentage is the row percentage.</li>
       <li>The last line: <code>Xi-kvadrat = 6.35, df = 1</code> (χ² to 2 decimal places; df = (rows − 1)(columns − 1)).</li>
-      <li>χ² = Σ (observed − expected)² / expected, expected = row total × column total / N.</li>
+      <li>χ² = Σ (observed − expected)² / expected, where expected = row total × column total / N.</li>
     </ul>
     <div class="w-py" id="py-5" data-title="Mini-Crosstabs" data-stdin="4\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha" data-rows="20">
     <script type="text/plain" class="kod">
@@ -980,34 +980,34 @@ print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What ways are there to bring data into statistical software?</summary><p>Manual entry (Data View) and import (CSV, XLSX, SAV files). The results of online surveys are usually imported via CSV.</p></details>
-    <details class="qa"><summary>What should you pay attention to when importing a CSV?</summary><p>The separator, whether the first row holds the names, the encoding (UTF-8), commas inside answers, empty cells.</p></details>
-    <details class="qa"><summary>What is the difference between a variable name and a label?</summary><p>The name is a short identifier (<code>yosh</code>); the label is the full question text (shown in the output tables).</p></details>
-    <details class="qa"><summary>How does the program determine scales on import, and why should you check them?</summary><p>It usually takes numeric columns as Scale and text ones as Nominal. Identifiers and ratings (1–5) may be marked wrongly — they are corrected by hand.</p></details>
-    <details class="qa"><summary>What errors occur if the missing value (99) is not marked?</summary><p>The mean and SD are distorted, it falls into the wrong group in Recode, and «age 99» appears in the frequency table.</p></details>
-    <details class="qa"><summary>How is Recode done and where is the result written?</summary><p>Value ranges are mapped to new codes (18–24 → 1 …); the result is written to a new variable (INTO), the original variable is kept.</p></details>
-    <details class="qa"><summary>For which variables are Frequencies, Descriptives and Crosstabs used?</summary><p>Frequencies — categorical (and few-valued) variables; Descriptives — Scale; Crosstabs — the association of two categorical variables.</p></details>
-    <details class="qa"><summary>What do you take into account when interpreting crosstab results in a small sample?</summary><p>Expected frequencies below 5, unstable percentages; the result is presented as preliminary/approximate.</p></details>
+    <details class="qa"><summary>What ways are there to bring data into a statistical program?</summary><p>Manual entry (Data View) and import (CSV, XLSX, SAV files). Results of online surveys are usually imported via CSV.</p></details>
+    <details class="qa"><summary>What should you watch for when importing a CSV?</summary><p>The delimiter, the first row holding the names, the encoding (UTF-8), commas inside answers, blank cells.</p></details>
+    <details class="qa"><summary>What is the difference between a variable's name and its label?</summary><p>The name is a short identifier (<code>yosh</code>), the label is the full question text (shown in output tables).</p></details>
+    <details class="qa"><summary>How does a program determine scales during import, and why should you check them?</summary><p>It usually takes numeric columns as Scale and text columns as Nominal. Identifiers and scores (1–5) may be marked wrongly — correct them by hand.</p></details>
+    <details class="qa"><summary>What errors arise if the missing value (99) is not marked?</summary><p>The mean and SD are distorted, Recode puts it in the wrong group, and “age 99” appears in the frequency table.</p></details>
+    <details class="qa"><summary>How is Recode performed, and where is the result written?</summary><p>Value ranges are mapped to new codes (18–24 → 1 …); the result is written to a new variable (INTO), and the original variable is kept.</p></details>
+    <details class="qa"><summary>For which variables are Frequencies, Descriptives and Crosstabs used?</summary><p>Frequencies — categorical variables (and those with few values); Descriptives — Scale; Crosstabs — the relationship between two categorical variables.</p></details>
+    <details class="qa"><summary>What do you take into account when interpreting cross-table results from a small sample?</summary><p>Expected counts below 5 and unstable percentages; the result is presented as preliminary/approximate.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The independent-study topic in the course syllabus: <b>«Digital data processing, Big Data and computational sociology»</b> (12 hours). Today’s work is the practical core of this topic: import, cleaning, coding, analysis. Big Data projects have exactly these stages too, only they are automated with program code.</p>
+  <p>Independent study topic from the course syllabus: <b>“Digital data processing, Big Data and computational sociology”</b> (12 hours). Today's work is the practical core of this topic: import, cleaning, coding, analysis. Big Data projects have exactly the same stages, only automated with program code.</p>
   <ol class="num-list">
-    <li>Install PSPP or Jamovi. Import today’s 16-respondent CSV (copy it from the Import window in the simulator and save it in UTF-8 under the name <code>onlayn.csv</code>) and repeat all the stages of the simulator in real software.</li>
-    <li>Run a small Google Forms survey with at least 20 answers on your variant, import the CSV and define the variables.</li>
+    <li>Install PSPP or Jamovi. Import today's CSV with 16 respondents (copy it from the Import window of the simulator and save it as <code>onlayn.csv</code> in UTF-8) and repeat all the simulator stages in the real program.</li>
+    <li>According to your variant, run a small Google Forms survey with at least 20 answers, import the CSV and define the variables.</li>
     <li>Run Frequencies, Descriptives, one Recode and one Crosstabs; save the Output.</li>
-    <li>Write a 3–4 sentence preliminary interpretation and state the limits of a small sample.</li>
+    <li>Write a 3–4 sentence preliminary interpretation and state the limitations of a small sample.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["Jins × kitob o‘qish (ha/yo‘q); miqdoriy: oyiga kitoblar soni; Recode: 0, 1–2, 3+.","Hudud × sport bilan shug‘ullanish; miqdoriy: haftalik soat; Recode: 0–2, 3–5, 6+.","Kurs × ishlash (ha/yo‘q); miqdoriy: haftalik ish soati; Recode: 0, 1–20, 21+.","Yashash joyi (TTJ/ijara/uy) × xarajatdan qoniqish; miqdoriy: oylik xarajat; Recode: 3 guruh.","Jins × asosiy yangilik manbai; miqdoriy: kunlik daqiqa; Recode: 0–30, 31–60, 61+.","Hudud × my.gov.uz’dan foydalanish; miqdoriy: yil davomidagi murojaatlar soni; Recode: 0, 1–3, 4+.","Jins × volontyorlik; miqdoriy: tadbirlar soni; Recode: 0, 1–2, 3+.","Yosh guruhi × afzal ijtimoiy tarmoq; miqdoriy: kunlik soat; Recode yoshdan.","Kurs × uyqu yetarliligi; miqdoriy: uyqu soati; Recode: &lt;6, 6–8, &gt;8.","Hudud × chet tili o‘rganish; miqdoriy: haftalik soat; Recode: 0, 1–4, 5+.","Jins × onlayn xarid chastotasi; miqdoriy: oylik summa; Recode: 3 guruh.","Kurs × kutubxonadan foydalanish; miqdoriy: oyiga tashriflar; Recode: 0, 1–3, 4+."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>The software is installed, the CSV was imported correctly</td><td>1</td></tr>
-    <tr><td>Variables: names, scales, Missing are correct</td><td>1</td></tr>
-    <tr><td>Recode, Frequencies, Descriptives, Crosstabs are done</td><td>2</td></tr>
+    <tr><td>The program is installed and the CSV is imported correctly</td><td>1</td></tr>
+    <tr><td>Variables: names, scales and Missing are correct</td><td>1</td></tr>
+    <tr><td>Recode, Frequencies, Descriptives and Crosstabs are done</td><td>2</td></tr>
     <tr><td>Interpretation: the numbers are read correctly, limitations are stated</td><td>1</td></tr>
   </tbody></table></div>
 </section>
@@ -1015,13 +1015,13 @@ print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Import</b>Google Forms → CSV → File ▸ Import; check the number of rows/columns.</div>
+    <div><b>Import</b>Google Forms → CSV → File ▸ Import; check the number of rows and columns.</div>
     <div><b>Name + label</b>A short name for analysis, the question text in the label.</div>
-    <div><b>Scales</b>Do not trust automatic detection: id — Nominal, 1–5 ratings — Ordinal.</div>
-    <div><b>Missing</b>If 99 is not marked, both the mean and Recode break.</div>
-    <div><b>Recode</b>Missing value first, then groups; the result goes into a new variable.</div>
-    <div><b>Three analyses</b>Frequencies — categories, Descriptives — numbers, Crosstabs — association.</div>
-    <div><b>Interpretation</b>Take the numbers exactly from the Output, and warn about the small n and the expected frequencies.</div>
+    <div><b>Scales</b>Do not trust automatic detection: id — Nominal, a 1–5 score — Ordinal.</div>
+    <div><b>Missing</b>If 99 is not marked, both the mean and Recode are spoiled.</div>
+    <div><b>Recode</b>The missing value first, then the groups; the result goes into a new variable.</div>
+    <div><b>Three analyses</b>Frequencies — categories, Descriptives — numbers, Crosstabs — relationships.</div>
+    <div><b>Interpretation</b>Take the numbers exactly from the Output; warn about the small n and the expected counts.</div>
   </div>
 </section>
 

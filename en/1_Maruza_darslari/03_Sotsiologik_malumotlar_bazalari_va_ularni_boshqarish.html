@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/1_Maruza_darslari/03_Sotsiologik_malumotlar_bazalari_va_ularni_boshqarish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/1_Maruza_darslari/03_Sotsiologik_malumotlar_bazalari_va_ularni_boshqarish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/1_Maruza_darslari/03_Sotsiologik_malumotlar_bazalari_va_ularni_boshqarish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/1_Maruza_darslari/03_Sotsiologik_malumotlar_bazalari_va_ularni_boshqarish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/1_Maruza_darslari/03_Sotsiologik_malumotlar_bazalari_va_ularni_boshqarish.html">
 </head>
 <body data-prog="rat">
-<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "rat", "title": "Sociological databases and their management", "lead": "You surveyed 600 students. The answers are in Telegram, in two Excel files and in a notebook. A month later your supervisor asks: “How many hours a week do second-year girls from Asaka spend on social networks?” Whether finding the answer takes a day or a second depends on how the data was <b>stored</b>. In this class you will learn what a database is, its elements, the principles of entering, sorting, searching, updating and managing data, and how sociologists use well-known databases.", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain the concepts of database, DBMS, table, record, field and key", "you can draw the design of a correctly structured table for sociological data (one row — one respondent, one column — one variable)", "you can choose a primary key and link the respondents and answers tables", "you can perform data entry, sorting, searching, updating and deleting (CRUD) in the simulator and in simple SQL queries", "you can explain the possibilities of using international and national sociological data sources (ESS, WVS, open data portals)", "you can apply the rules of anonymity, backup copies and access rights when working with a database"], "plan": ["The concept of a database, its main elements and its importance for the systematic storage of sociological data", "Principles of entering, sorting, searching, updating and managing data", "Possibilities of using databases effectively in sociological research"], "file": "03_Sotsiologik_malumotlar_bazalari_va_ularni_boshqarish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "rat", "title": "Sociological databases and their management", "lead": "You surveyed 600 students. The answers are in Telegram, in two Excel files and in a notebook. A month later your supervisor asks: “How many hours a week do second-year girls from Asaka spend on social networks?” Whether finding the answer takes a day or a second depends on how the data was <b>stored</b>. In this class you will learn what a database is, its elements, the principles of entering, sorting, searching, updating and managing data, and how sociologists use well-known databases.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the concepts of database, DBMS, table, record, field and key", "design a properly structured table for sociological data (one row — one respondent, one column — one variable)", "choose a primary key and link the respondent and answer tables", "perform data entry, sorting, searching, updating and deleting (CRUD) in the simulator and in simple SQL queries", "explain how to use international and national sources of sociological data (ESS, WVS, open data portals)", "apply the rules of anonymity, backup and access rights when working with a database"], "plan": ["The concept of a database, its main elements and its importance for the systematic storage of sociological data", "Principles of entering, sorting, searching, updating and managing data", "Making effective use of databases in sociological research"], "file": "03_Sotsiologik_malumotlar_bazalari_va_ularni_boshqarish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◎</span><span>Digital Information Technologies</span></a>
@@ -648,12 +648,12 @@ code{color:var(--accent)}
     <span class="chip">:ik-kitob: <b>Lecture 3</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">📱 <b>Digital skills</b> · simulators</span>
-    <span class="chip">⚡ Orderly data — a quick answer</span>
+    <span class="chip">⚡ Orderly data — a fast answer</span>
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can explain the concepts of database, DBMS, table, record, field and key</li><li>you can draw the design of a correctly structured table for sociological data (one row — one respondent, one column — one variable)</li><li>you can choose a primary key and link the respondents and answers tables</li><li>you can perform data entry, sorting, searching, updating and deleting (CRUD) in the simulator and in simple SQL queries</li><li>you can explain the possibilities of using international and national sociological data sources (ESS, WVS, open data portals)</li><li>you can apply the rules of anonymity, backup copies and access rights when working with a database</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of a database, its main elements and its importance for the systematic storage of sociological data</li><li>Principles of entering, sorting, searching, updating and managing data</li><li>Possibilities of using databases effectively in sociological research</li></ol></div></div><div class="pyto"><p>Today you will meet a real database language for the first time — <b>SQL</b>. Don’t be afraid: this is not programming, but asking a database a question with an English sentence: «SELECT … FROM … WHERE …» = “show … from where … under what condition”.</p></div></section>
-<div class="hook"><b class="q">How does HEMIS “recognize” you?</b><p>When you log in to the university system, it instantly shows your name, your group, your grades and your attendance. Among thousands of students, how are exactly your data found? The answer is a <b>database</b>: every student has a unique <b>ID</b> number, and the grades are linked to that ID in a separate table. A sociologist works in the same way: every respondent is a unique code, and their answers are stored in a table under that code. The name is not needed at all!</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain the concepts of database, DBMS, table, record, field and key</li><li>design a properly structured table for sociological data (one row — one respondent, one column — one variable)</li><li>choose a primary key and link the respondent and answer tables</li><li>perform data entry, sorting, searching, updating and deleting (CRUD) in the simulator and in simple SQL queries</li><li>explain how to use international and national sources of sociological data (ESS, WVS, open data portals)</li><li>apply the rules of anonymity, backup and access rights when working with a database</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of a database, its main elements and its importance for the systematic storage of sociological data</li><li>Principles of entering, sorting, searching, updating and managing data</li><li>Making effective use of databases in sociological research</li></ol></div></div><div class="pyto"><p>Today you will meet a real database language for the first time — <b>SQL</b>. Don’t worry: this is not programming but asking the database a question in an English sentence: “SELECT … FROM … WHERE …” = “show … from where … on what condition”.</p></div></section>
+<div class="hook"><b class="q">How does HEMIS “recognise” you?</b><p>When you log in to the university system, it instantly shows your name, group, grades and attendance. How are exactly your data found among thousands of students? The answer is a <b>database</b>: every student has a unique <b>ID</b> number, and grades are linked to that ID in a separate table. A sociologist works the same way: every respondent has a unique code, and their answers are stored in a table under that code. The name is not needed at all!</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -675,9 +675,9 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="The database and its elements" data-sub="Topic 3.1">
   <h2>The concept of a database, its main elements and its importance for the systematic storage of sociological data</h2>
-  <p class="lead-p">Imagine a library: if the books are piled up at random, you have to leaf through everything to find the one you need. With a catalog, shelves and call numbers, you find it in a minute. A database is such a “library with a catalog” for data.</p>
+  <p class="lead-p">Imagine a library: if the books are piled up at random, you have to leaf through all of them to find the one you need. With a catalogue, shelves and shelf marks you find it in a minute. A database is such a “catalogued library” for data.</p>
 
-  <div class="callout def"><span class="ct">Definition</span><p>A <strong>database</strong> is a collection of interrelated data about a particular subject area, organized by set rules, stored in computer memory and managed by a DBMS. The most widespread today is the <b>relational (table) model</b>; it was proposed in 1970 by IBM scientist Edgar Codd.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p><strong>A database</strong> is a set of interrelated data about a particular subject area, organised by set rules, stored in computer memory and managed with a DBMS. The most widespread today is the <b>relational (table) model</b>; it was proposed in 1970 by IBM scientist Edgar Codd.</p></div>
 
   <figure class="fig">
     <svg viewBox="0 0 660 230" role="img" aria-label="Elements of a table">
@@ -695,8 +695,8 @@ code{color:var(--accent)}
           <text x="520" y="62">← fields (columns)</text>
           <text x="520" y="98">← record (row) = 1 respondent</text>
           <text x="520" y="132">← record</text>
-          <text x="180" y="206" fill="#F2706A">field «yosh» = one variable</text>
-          <text x="40" y="26">table: respondentlar</text>
+          <text x="180" y="206" fill="#F2706A">the “age” field = one variable</text>
+          <text x="40" y="26">table: respondents</text>
         </g>
       </g>
     </svg>
@@ -705,22 +705,22 @@ code{color:var(--accent)}
 
   <div class="table-wrap"><div class="cap">Table 3.1. Database terms and their sociological “translation”</div>
   <table><thead><tr><th>Database term</th><th>Synonym</th><th>In sociology</th></tr></thead><tbody>
-    <tr><td>Table</td><td>relation, table</td><td>the dataset of survey results</td></tr>
-    <tr><td>Record</td><td>row, record, row</td><td>one respondent (or one family, mahalla, post)</td></tr>
-    <tr><td>Field</td><td>column, field, column, attribute</td><td>a variable: age, gender, opinion</td></tr>
+    <tr><td>Table</td><td>relation, table</td><td>the data array of survey results</td></tr>
+    <tr><td>Record</td><td>row, record</td><td>one respondent (or one family, mahalla, post)</td></tr>
+    <tr><td>Field</td><td>column, field, attribute</td><td>variable: age, sex, opinion</td></tr>
     <tr><td>Field type</td><td>data type</td><td>type of measurement: number (age), text (comment), date</td></tr>
     <tr><td>Primary key</td><td>primary key</td><td>respondent code (R-001), questionnaire number</td></tr>
     <tr><td>Data dictionary</td><td>codebook, metadata</td><td>codebook: “1 = male, 2 = female, 9 = no answer”</td></tr>
   </tbody></table></div>
 
-  <h3>Spreadsheet (Excel) and database: what is the difference?</h3>
+  <h3>A spreadsheet (Excel) and a database: what is the difference?</h3>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">📗 Excel / Google Sheets</h4><ul class="clean"><li>you can type anything into any cell</li><li>slows down with hundreds of thousands of rows</li><li>confusion when many people edit at once</li><li>ideal for small surveys and quick analysis</li></ul></div>
-    <div class="card"><h4 style="margin-top:0">🗄 Database</h4><ul class="clean"><li>each field has a type and constraints (age — numbers only)</li><li>works quickly with millions of records</li><li>many users, access rights</li><li>tables are linked through keys</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">🗄 Database</h4><ul class="clean"><li>each field has a type and constraints (age — numbers only)</li><li>works fast with millions of records</li><li>many users, access rights</li><li>tables are linked through keys</li></ul></div>
   </div>
 
   <h3>One table or several?</h3>
-  <p>If one respondent is surveyed in several waves (for example, every year) or there are many open answers, it is convenient to split the data into <b>linked tables</b>. Then the information about the respondent is written only once.</p>
+  <p>If a respondent is surveyed in several waves (for example, every year) or there are many open answers, it is convenient to split the data into <b>linked tables</b>. Then information about the respondent is written only once.</p>
   <figure class="fig">
     <svg viewBox="0 0 660 200" role="img" aria-label="Linked tables">
       <defs><marker id="m03-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#465068"/></marker></defs>
@@ -740,7 +740,7 @@ code{color:var(--accent)}
   </figure>
 
   <h3>Exercise: find the primary key</h3>
-  <p>Which column in the table below can be a primary key? Click a column header — the simulator checks whether the values repeat or are empty.</p>
+  <p>Which column in the table below can be the primary key? Click a column header — the simulator checks whether values repeat or are empty.</p>
   <div class="card" id="m03-pk">
     <style>
       #m03-pk table{width:100%;border-collapse:collapse;font-size:.92rem}
@@ -774,33 +774,33 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <h3>Why is the systematic storage of sociological data important?</h3>
+  <h3>Why is it important to store sociological data systematically?</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">🔎</div><h4>Quick answers</h4><p>A complex question like “second-year girls from Asaka” is answered in seconds.</p></div>
-    <div class="feature"><div class="ic">🧹</div><h4>Clean data</h4><p>Field types and constraints stop errors at the moment of entry.</p></div>
-    <div class="feature"><div class="ic">🔁</div><h4>Reproducibility</h4><p>Another researcher can recheck the result in the same database.</p></div>
-    <div class="feature"><div class="ic">📆</div><h4>Dynamics</h4><p>Comparing yearly survey waves in one database shows change.</p></div>
+    <div class="feature"><div class="ic">🔎</div><h4>Fast answers</h4><p>An answer in seconds to a complex question such as “second-year female students from Asaka”.</p></div>
+    <div class="feature"><div class="ic">🧹</div><h4>Clean data</h4><p>Field types and constraints stop errors right at the point of entry.</p></div>
+    <div class="feature"><div class="ic">🔁</div><h4>Reproducibility</h4><p>Another researcher can recheck the result on the very same database.</p></div>
+    <div class="feature"><div class="ic">📆</div><h4>Dynamics</h4><p>Comparing each year’s survey waves in one database — seeing change.</p></div>
     <div class="feature"><div class="ic">🔒</div><h4>Protection</h4><p>Access rights: the interviewer only enters, the analyst only reads.</p></div>
-    <div class="feature"><div class="ic">🤝</div><h4>Secondary analysis</h4><p>Using data collected once for other questions as well.</p></div>
+    <div class="feature"><div class="ic">🤝</div><h4>Secondary analysis</h4><p>Using data collected once to answer other questions too.</p></div>
   </div>
 </section>
 
 <section class="sec" data-toc="CRUD principles" data-sub="Topic 3.2">
   <h2>Principles of entering, sorting, searching, updating and managing data</h2>
-  <p class="lead-p">In any database — from HEMIS to the Uzum catalog — there are four basic operations: <b>create, read, update, delete</b> (CRUD). Sorting and management (backup, rights) are added to them.</p>
+  <p class="lead-p">Any database — from HEMIS to the Uzum catalogue — has four basic operations: <b>create, read, update, delete</b> (CRUD). Sorting and management (backups, rights) are added to them.</p>
 
-  <div class="table-wrap"><div class="cap">Table 3.2. Basic operations and their SQL form</div>
+  <div class="table-wrap"><div class="cap">Table 3.2. Basic operations and their form in SQL</div>
   <table><thead><tr><th>Operation</th><th>Meaning</th><th>SQL</th><th>Principle</th></tr></thead><tbody>
-    <tr><td>Entry</td><td>add a new record</td><td><code>INSERT INTO … VALUES …</code></td><td>validation: age 16–99, required fields filled in</td></tr>
-    <tr><td>Search (filtering)</td><td>find records that match a condition</td><td><code>SELECT … WHERE …</code></td><td>a precise condition; text values must be written consistently</td></tr>
-    <tr><td>Sorting</td><td>arrange in ascending/descending order</td><td><code>ORDER BY yosh DESC</code></td><td>the original data does not change, only the view</td></tr>
-    <tr><td>Update</td><td>change an existing record</td><td><code>UPDATE … SET … WHERE …</code></td><td>UPDATE without WHERE — the whole table changes! ⚠</td></tr>
-    <tr><td>Delete</td><td>remove a record</td><td><code>DELETE FROM … WHERE …</code></td><td>back up first; better to mark as “excluded” than to delete the original data</td></tr>
-    <tr><td>Management</td><td>backup, rights, integrity</td><td><code>GRANT</code>, backup</td><td>who can see what; regular backups</td></tr>
+    <tr><td>Entry</td><td>adding a new record</td><td><code>INSERT INTO … VALUES …</code></td><td>validation: age 16–99, required fields filled in</td></tr>
+    <tr><td>Searching (filtering)</td><td>finding records that match a condition</td><td><code>SELECT … WHERE …</code></td><td>a precise condition; text values must be written the same way</td></tr>
+    <tr><td>Sorting</td><td>arranging in ascending/descending order</td><td><code>ORDER BY yosh DESC</code></td><td>the source data do not change, only the view</td></tr>
+    <tr><td>Update</td><td>changing an existing record</td><td><code>UPDATE … SET … WHERE …</code></td><td>UPDATE without WHERE changes the whole table! ⚠</td></tr>
+    <tr><td>Delete</td><td>removing a record</td><td><code>DELETE FROM … WHERE …</code></td><td>back up first; better to mark a record “excluded” than to delete the original data</td></tr>
+    <tr><td>Management</td><td>backup, rights, integrity</td><td><code>GRANT</code>, backup</td><td>who can see what; regular backup copies</td></tr>
   </tbody></table></div>
 
-  <h3>Simulator: the “Respondents database” app</h3>
-  <p>This is a model of a small DBMS app. Each time you press a button, the SQL form of that operation appears in the <b>log</b> below. Complete the 6 tasks — they are ticked off automatically.</p>
+  <h3>Simulator: the “Respondent database” app</h3>
+  <p>This is a model of a small DBMS application. Each time you press a button, the SQL form of that operation appears in the <b>log</b> below. Complete the 6 tasks — they are ticked automatically.</p>
   <div class="card" id="m03-db">
     <style>
       #m03-db .m03-ms{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px;margin-bottom:12px}
@@ -824,8 +824,8 @@ code{color:var(--accent)}
       <label>Gender<select class="f-j"><option value="ayol">female</option><option>erkak</option></select></label>
       <label>Age<input class="f-y" type="number" value="19"></label>
       <label>Region<select class="f-h"><option value="Andijon">Andijan</option><option>Asaka</option><option>Xonobod</option><option>Shahrixon</option></select></label>
-      <label>Year of study<select class="f-k"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
-      <label>Hours/day on networks<input class="f-s" type="number" step="0.5" value="3"></label>
+      <label>Year<select class="f-k"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <label>Hours a day on social networks<input class="f-s" type="number" step="0.5" value="3"></label>
       <label>&nbsp;<button class="btn primary sm f-go" type="button">➕ Add</button></label>
     </div>
     <div class="m03-msg"></div>
@@ -834,7 +834,7 @@ code{color:var(--accent)}
       <label>Sorting<select class="q-o"><option value="id">id ↑</option><option value="yosh_a">age ↑</option><option value="yosh_d">age ↓</option><option value="soat_d">hours ↓</option></select></label>
       <span style="font-size:.88rem;color:var(--text-2)" class="q-n"></span>
     </div>
-    <div class="table-wrap" style="margin:0"><table><thead><tr><th>id</th><th>sex</th><th>yosh</th><th>region</th><th>course</th><th>hour</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="table-wrap" style="margin:0"><table><thead><tr><th>id</th><th>sex</th><th>yosh</th><th>region</th><th>year</th><th>hour</th><th></th></tr></thead><tbody></tbody></table></div>
     <div class="m03-log">-- SQL log</div>
   </div>
   <script>
@@ -878,9 +878,9 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <h3>First acquaintance with SQL</h3>
-  <p>Behind every button in the simulator there is an SQL command. Now try writing one yourself. Change the query in the window below and press ▶. The database has 12 respondents: <code>id, jins, yosh, hudud, kurs, soat</code> (soat = hours spent on social networks per day).</p>
-  <div class="w-sql" data-title="1. Search and sort" data-desc="Shows respondents from Andijon sorted by age. Try replacing 'Andijon' with 'Asaka' and ORDER BY yosh with ORDER BY soat DESC.">
+  <h3>A first introduction to SQL</h3>
+  <p>Behind every button in the simulator there is an SQL command. Now try writing one yourself. Change the query in the window below and press ▶. The database has 12 respondents: <code>id, jins, yosh, hudud, kurs, soat</code> (hours spent on social networks per day).</p>
+  <div class="w-sql" data-title="1. Searching and sorting" data-desc="Shows the respondents from Andijan sorted by age. Try changing 'Andijon' to 'Asaka' and ORDER BY yosh to ORDER BY soat DESC.">
   <script type="text/plain" class="baza">
 CREATE TABLE respondentlar (id INTEGER PRIMARY KEY, jins TEXT, yosh INTEGER, hudud TEXT, kurs INTEGER, soat REAL);
 INSERT INTO respondentlar VALUES
@@ -895,7 +895,7 @@ WHERE hudud = 'Andijon'
 ORDER BY yosh;
   </script></div>
 
-  <div class="w-sql" data-title="2. Grouping: averages by region" data-desc="COUNT is the number, AVG is the average. For each region, the number of respondents and the average hours are calculated. Replace GROUP BY hudud with GROUP BY jins.">
+  <div class="w-sql" data-title="2. Grouping: averages by region" data-desc="COUNT — the number, AVG — the average. For each region the number of respondents and the average hours are calculated. Change GROUP BY hudud to GROUP BY jins.">
   <script type="text/plain" class="baza">
 CREATE TABLE respondentlar (id INTEGER PRIMARY KEY, jins TEXT, yosh INTEGER, hudud TEXT, kurs INTEGER, soat REAL);
 INSERT INTO respondentlar VALUES
@@ -912,8 +912,8 @@ ORDER BY ortacha_soat DESC;
   </script></div>
 
   <div class="boss">
-    <h3>Mini-task: the supervisor’s question</h3>
-    <p>“Show the female respondents (<b>ayol</b>) who spend <b>4 or more hours</b> a day on social networks, in descending order of hours.” Only the <code>id</code>, <code>hudud</code> and <code>soat</code> columns should appear. Write the query and press <b>🧪 Check</b>. <span class="xp">+30 XP</span></p>
+    <h3>Mini-task: the manager’s question</h3>
+    <p>“Show the <b>female</b> respondents who spend <b>4 hours or more</b> a day on social networks, in descending order of hours.” Output only the <code>id</code>, <code>hudud</code> and <code>soat</code> columns. Write the query and press <b>🧪 Check</b>. <span class="xp">+30 XP</span></p>
     <p style="color:var(--text-2)"><b>Tip:</b> two conditions are joined with <code>AND</code>; “greater than or equal to” is <code>&gt;=</code>.</p>
     <div class="w-sql" data-title="Women and social networks">
     <script type="text/plain" class="baza">
@@ -937,7 +937,7 @@ ORDER BY soat DESC;
     </script></div>
   </div>
 
-  <div class="w-sql" data-title="3. Update: correcting a respondent’s answer" data-desc="The interviewer entered 7.0 for respondent 10’s hours, but it was actually 1.0. Fix it with UPDATE. Careful: if you forget WHERE, everyone’s hours will become 1.0!" data-tekshir="SELECT id, soat FROM respondentlar ORDER BY id">
+  <div class="w-sql" data-title="3. Updating: correcting a respondent’s answer" data-desc="The interviewer entered 7.0 hours for respondent 10, but it was actually 1.0. Fix it with UPDATE. Caution: if you forget WHERE, every respondent’s hours will become 1.0!" data-tekshir="SELECT id, soat FROM respondentlar ORDER BY id">
   <script type="text/plain" class="baza">
 CREATE TABLE respondentlar (id INTEGER PRIMARY KEY, jins TEXT, yosh INTEGER, hudud TEXT, kurs INTEGER, soat REAL);
 INSERT INTO respondentlar VALUES
@@ -955,33 +955,33 @@ SET soat = 1.0
 UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
   </script></div>
 
-  <div class="callout warn"><span class="ct">Management principles</span><p><b>1. Integrity:</b> field types and constraints (age — a number, 16–99). <b>2. Access rights:</b> the interviewer — entry, the analyst — reading, the supervisor — everything. <b>3. Backup copies:</b> regular, kept elsewhere. <b>4. Change log:</b> who changed what and when. <b>5. Do not touch the original data:</b> cleaning and analysis are done on a copy of the original file.</p></div>
+  <div class="callout warn"><span class="ct">Management principles</span><p><b>1. Integrity:</b> field types and constraints (age — a number, 16–99). <b>2. Access rights:</b> interviewer — entry, analyst — reading, manager — everything. <b>3. Backup:</b> regular, in another place. <b>4. Change log:</b> who changed what and when. <b>5. Leave the source data untouched:</b> cleaning and analysis are done on a copy of the original file.</p></div>
 </section>
 
 <section class="sec" data-toc="Using databases" data-sub="Topic 3.3">
-  <h2>Possibilities of using databases effectively in sociological research</h2>
-  <p class="lead-p">A sociologist uses databases in two ways: to store <b>their own data</b> in an orderly way, and to analyze large international or state databases <b>collected by others</b> (secondary analysis).</p>
+  <h2>Making effective use of databases in sociological research</h2>
+  <p class="lead-p">A sociologist uses databases in two ways: to keep <b>their own data</b> in order, and to analyse large international or government databases <b>collected by others</b> (secondary analysis).</p>
 
   <div class="table-wrap"><div class="cap">Table 3.3. Well-known data sources used by sociologists</div>
-  <table><thead><tr><th>Source</th><th>What it contains</th><th>Since when</th></tr></thead><tbody>
-    <tr><td><b>World Values Survey (WVS)</b></td><td>surveys on values, beliefs and trust across the countries of the world</td><td>since 1981, in waves</td></tr>
-    <tr><td><b>European Social Survey (ESS)</b></td><td>social relations, trust and migration in European countries</td><td>since 2002, every two years</td></tr>
-    <tr><td><b>General Social Survey (GSS)</b></td><td>attitudes and behavior in US society</td><td>since 1972</td></tr>
-    <tr><td><b>ISSP</b></td><td>an international social survey program: a different topic each year (family, work, religion…)</td><td>since the 1980s</td></tr>
-    <tr><td><b>Official statistics (stat.uz)</b></td><td>population, migration, employment and income indicators</td><td>updated regularly</td></tr>
+  <table><thead><tr><th>Source</th><th>What is there</th><th>Since when</th></tr></thead><tbody>
+    <tr><td><b>World Values Survey (WVS)</b></td><td>surveys on values, beliefs and trust in countries around the world</td><td>since 1981, in waves</td></tr>
+    <tr><td><b>European Social Survey (ESS)</b></td><td>social attitudes, trust and migration in European countries</td><td>since 2002, every two years</td></tr>
+    <tr><td><b>General Social Survey (GSS)</b></td><td>attitudes and behaviour in US society</td><td>since 1972</td></tr>
+    <tr><td><b>ISSP</b></td><td>International Social Survey Programme: a separate topic each year (family, work, religion…)</td><td>since the 1980s</td></tr>
+    <tr><td><b>Official statistics (stat.uz)</b></td><td>indicators of population, migration, employment and income</td><td>updated regularly</td></tr>
     <tr><td><b>Open data portal (data.egov.uz)</b></td><td>open datasets of ministries and agencies (CSV, XLSX, JSON)</td><td>updated regularly</td></tr>
   </tbody></table></div>
 
   <h3>Rules for effective use</h3>
   <ol class="steps">
-    <li><div class="st-title">Read the codebook</div><p>What does each variable mean, how is it coded, and what are special values such as “−9” or “99”? (often “no answer”). Analyzing a database without the codebook is traveling without a map.</p></li>
-    <li><div class="st-title">Learn about the sample and the weights</div><p>In large surveys every respondent has a “weight”. If you ignore it, the percentages may come out wrong.</p></li>
-    <li><div class="st-title">Keep the original file, work on a copy</div><p>Cleaning, recoding, filtering — all on the copy. Write down every change.</p></li>
-    <li><div class="st-title">Ensure anonymity</div><p>Name, phone and exact address should not be in the main table. If they are needed, keep them in a separate, protected “key table”, linked only through the respondent code.</p></li>
-    <li><div class="st-title">Cite your sources</div><p>International databases have terms of use: you must state the source and the wave number.</p></li>
+    <li><div class="st-title">Read the codebook</div><p>What does each variable mean, how is it coded, what are special values such as “−9” or “99”? (often “no answer”). Analysing a database without the codebook is like travelling without a map.</p></li>
+    <li><div class="st-title">Find out about the sample and weights</div><p>In large surveys every respondent has a “weight”. If you ignore it, the percentages may come out wrong.</p></li>
+    <li><div class="st-title">Keep the original file, work on a copy</div><p>Cleaning, recoding, filtering — all on a copy. Keep a record of every change.</p></li>
+    <li><div class="st-title">Ensure anonymity</div><p>Names, phone numbers and exact addresses should not be in the main table. If they are needed, they go into a separate, protected “key table”, linked only through the respondent code.</p></li>
+    <li><div class="st-title">Cite the source</div><p>International databases have terms of use: you must state the source and the wave number.</p></li>
   </ol>
 
-  <div class="callout info"><span class="ct">Did you know?</span><p>The statistical programs that are popular with sociologists (SPSS, PSPP, Stata, R) also work on the logic of “a single table database”: a row is an observation, a column is a variable, and the codebook (variable name, label, value labels) is kept in a separate “Variable View” window. We will talk about this in detail in Lecture 9.</p></div>
+  <div class="callout info"><span class="ct">Did you know?</span><p>Popular statistical programs for sociologists (SPSS, PSPP, Stata, R) also essentially work on a “one-table database” logic: a row is an observation, a column is a variable, and a separate “Variable View” window stores the codebook (variable name, label, value labels). We discuss this in detail in Lecture 9.</p></div>
 
   <div class="w-match" data-title="Situation and the right solution"><script type="application/json">
   [["One respondent takes part in the survey every year","A separate “answers” table, linked through respondent_id"],["Names and phone numbers were collected too","Store them in a separate, protected key table"],["The value “99” appears often in the database","Check its meaning in the codebook (usually “no answer”)"],["Three interviewers enter data at the same time","DBMS access rights and one shared database"],["The risk of the laptop breaking","Regular backup copies in another place"],["Comparison with other countries is needed","International databases such as WVS or ESS"]]
@@ -991,27 +991,27 @@ UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Two pieces of data in one cell: “19, Andijon”</td><td>you can neither sort by age nor search by region</td><td>one field — one variable</td></tr>
-    <tr><td>One value written in different ways: “Andijon”, “andijon”, “Andijon sh.” (sh. = city)</td><td>searching and grouping go wrong — three different regions appear</td><td>a selection list (select) and a single writing rule</td></tr>
-    <tr><td>Making the name the key</td><td>it repeats, and privacy is violated</td><td>a unique anonymous code (R-001)</td></tr>
-    <tr><td>UPDATE or DELETE without WHERE</td><td>the whole table changes or is erased</td><td>check first with SELECT … WHERE, make a backup</td></tr>
-    <tr><td>Filling an empty cell with “0”</td><td>“no answer” and “0 hours” get mixed up, and the average is spoiled</td><td>empty (NULL) or a special code, explained in the codebook</td></tr>
-    <tr><td>A single copy on a laptop</td><td>if it is lost, the whole study is lost</td><td>The 3-2-1 backup rule</td></tr>
+    <tr><td>Two pieces of data in one cell: “19, Andijan”</td><td>you can neither sort by age nor search by region</td><td>one field — one variable</td></tr>
+    <tr><td>One value written in different ways: “Andijon”, “andijon”, “Andijon sh.”</td><td>searching and grouping go wrong — three different regions appear</td><td>a drop-down list (select) and a single spelling rule</td></tr>
+    <tr><td>Using the name as a key</td><td>it repeats and breaches confidentiality</td><td>a unique anonymous code (R-001)</td></tr>
+    <tr><td>UPDATE or DELETE without WHERE</td><td>the whole table is changed or deleted</td><td>check first with SELECT … WHERE, make a backup</td></tr>
+    <tr><td>Filling an empty cell with “0”</td><td>“no answer” and “0 hours” get mixed up and distort the average</td><td>empty (NULL) or a special code, explained in the codebook</td></tr>
+    <tr><td>The only copy is on a laptop</td><td>if it is lost, the whole study is lost</td><td>the 3-2-1 backup rule</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>Database = orderly, linked data; DBMS = the program that manages it.</li>
+    <li>A database = organised, linked data; a DBMS is the program that manages it.</li>
     <li>Table → record (row, respondent) → field (column, variable).</li>
     <li>A primary key is unique and not empty; a foreign key links tables.</li>
     <li>CRUD: INSERT, SELECT (WHERE, ORDER BY), UPDATE, DELETE.</li>
-    <li>Management: integrity, rights, backup, log, not touching the original file.</li>
-    <li>Secondary analysis: WVS, ESS, GSS, official statistics, open data — with the codebook.</li>
+    <li>Management: integrity, rights, backup, log, leaving the original file untouched.</li>
+    <li>Secondary analysis: WVS, ESS, GSS, official statistics, open data — with a codebook.</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">🎓</span><b>HEMIS</b>Students, subjects, grades — tables linked with keys.</div>
+    <div><span class="e">🎓</span><b>HEMIS</b>Students, courses, grades — tables linked by keys.</div>
     <div><span class="e">🛒</span><b>Uzum</b>Products, orders, customers — filtering and sorting at every step.</div>
     <div><span class="e">🏥</span><b>Polyclinic</b>The patient card number is the primary key; visits are in a separate table.</div>
   </div>
@@ -1043,26 +1043,26 @@ UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>Explain the concepts of database and DBMS.</summary><p>A database is a collection of orderly, linked data; a DBMS is the software for creating, filling, querying and protecting a database.</p></details>
-    <details class="qa"><summary>What are the main elements of a relational table?</summary><p>The table, record (row), field (column), field type, and primary and foreign keys.</p></details>
-    <details class="qa"><summary>What requirements apply to a primary key?</summary><p>Unique (not repeated), not empty, preferably unchanging; in sociology, a code that does not reveal identity.</p></details>
-    <details class="qa"><summary>Name three differences between a spreadsheet and a database.</summary><p>A database has field types and constraints; works fast with millions of records; supports many users and access rights; tables are linked by keys.</p></details>
+    <details class="qa"><summary>Explain the concepts of database and DBMS.</summary><p>A database is a set of organised, linked data; a DBMS is the program that creates, fills, queries and protects the database.</p></details>
+    <details class="qa"><summary>What are the main elements of a relational table?</summary><p>Table, record (row), field (column), field type, primary and foreign keys.</p></details>
+    <details class="qa"><summary>What requirements must a primary key meet?</summary><p>Unique (never repeats), not empty, preferably unchanging; in sociology — a code that does not reveal the person.</p></details>
+    <details class="qa"><summary>Name three differences between a spreadsheet and a database.</summary><p>A database has field types and constraints; works fast with millions of records; supports many users and access rights; its tables are linked by keys.</p></details>
     <details class="qa"><summary>Match the CRUD operations with SQL commands.</summary><p>Create — INSERT, Read — SELECT, Update — UPDATE, Delete — DELETE.</p></details>
-    <details class="qa"><summary>How do searching and sorting differ?</summary><p>Searching (WHERE) selects the records that match a condition; sorting (ORDER BY) changes the order in which they are arranged, not their number.</p></details>
-    <details class="qa"><summary>Why is WHERE so important in UPDATE and DELETE?</summary><p>Without WHERE the operation applies to all records in the table — the data is damaged or lost.</p></details>
-    <details class="qa"><summary>What are the main principles of database management?</summary><p>Integrity (types and constraints), access rights, backup copies, a change log, preserving the original data.</p></details>
-    <details class="qa"><summary>What is secondary analysis? Give an example.</summary><p>Analyzing data collected by others for a new question: for example, comparing the level of social trust in different countries using the WVS database.</p></details>
-    <details class="qa"><summary>How is respondents’ privacy ensured in a database?</summary><p>Only an anonymous code in the main table; personal data in a separate protected table; access rights are restricted.</p></details>
+    <details class="qa"><summary>How do searching and sorting differ?</summary><p>Searching (WHERE) selects the records that match a condition; sorting (ORDER BY) changes their order, not their number.</p></details>
+    <details class="qa"><summary>Why is WHERE so important in UPDATE and DELETE?</summary><p>Without WHERE the operation applies to all records in the table — data are corrupted or lost.</p></details>
+    <details class="qa"><summary>What are the main principles of database management?</summary><p>Integrity (types and constraints), access rights, backups, a change log, preserving the source data.</p></details>
+    <details class="qa"><summary>What is secondary analysis? Give an example.</summary><p>Analysing data collected by others to answer a new question: for example, comparing levels of social trust across countries using the WVS database.</p></details>
+    <details class="qa"><summary>How is respondents’ confidentiality ensured in a database?</summary><p>Only an anonymous code in the main table; personal data in a separate protected table; restricted access rights.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The independent-study topic in the course syllabus: <b>“Processing digital data, Big Data and computational sociology”</b> (12 hours).</p>
+  <p>Independent work topic in the course syllabus: <b>“Digital data processing, Big Data and computational sociology”</b> (12 hours).</p>
   <ol class="num-list">
-    <li>Draw a database design for the study of your option: at least 2 tables, each with fields, types, and primary and foreign keys (on paper or in draw.io).</li>
-    <li>Build a codebook: for each field, its name, meaning, values and codes, and the “no answer” code.</li>
-    <li>Write 3 questions about the database in plain Uzbek and as SQL (for example, “number of women from Asaka” → <code>SELECT COUNT(*) …</code>).</li>
+    <li>Draw a database design for the study in your variant: at least 2 tables, each with fields, their types, primary and foreign keys (on paper or in draw.io).</li>
+    <li>Compile a codebook: for each field, its name, meaning, values and codes, and the “no answer” code.</li>
+    <li>Write 3 questions about the database both in plain Uzbek and in SQL (for example, “number of women from Asaka” → <code>SELECT COUNT(*) …</code>).</li>
     <li>A short essay (1 page): the difference between a small survey database and Big Data (for example, millions of posts); what questions can computational sociology answer?</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
@@ -1073,20 +1073,20 @@ UPDATE respondentlar SET soat = 1.0 WHERE id = 10;
     <tr><td>Database design: tables, fields, types and keys are correct</td><td>2</td></tr>
     <tr><td>The codebook is complete and has a “no answer” code</td><td>1</td></tr>
     <tr><td>The 3 questions match in words and in SQL</td><td>1</td></tr>
-    <tr><td>The essay on Big Data and computational sociology is well-grounded</td><td>1</td></tr>
+    <tr><td>The essay on Big Data and computational sociology is well argued</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Database</b>Orderly, linked data; a DBMS manages them.</div>
-    <div><b>Table language</b>Record = respondent, field = variable.</div>
+    <div><b>Database</b>Organised, linked data; a DBMS manages it.</div>
+    <div><b>The language of tables</b>Record = respondent, field = variable.</div>
     <div><b>Keys</b>Primary — a unique anonymous code; foreign — links tables.</div>
-    <div><b>CRUD</b>INSERT, SELECT (WHERE, ORDER BY), UPDATE, DELETE — do not forget WHERE!</div>
-    <div><b>Management</b>Constraints, rights, backup copies, log.</div>
-    <div><b>Secondary analysis</b>WVS, ESS, GSS, stat.uz, open data — with the codebook.</div>
-    <div><b>Privacy</b>Personal data in a separate, protected place.</div>
+    <div><b>CRUD</b>INSERT, SELECT (WHERE, ORDER BY), UPDATE, DELETE — don’t forget WHERE!</div>
+    <div><b>Management</b>Constraints, rights, backups, log.</div>
+    <div><b>Secondary analysis</b>WVS, ESS, GSS, stat.uz, open data — with a codebook.</div>
+    <div><b>Confidentiality</b>Personal data kept separately in a protected place.</div>
   </div>
 </section>
 <section class="final" id="natija">

@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/03_Onlayn_sorovnoma_natijalarini_yigish_va_eksport_qilish_Onlayn.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/2_Amaliy_mashgulotlar/03_Onlayn_sorovnoma_natijalarini_yigish_va_eksport_qilish_Onlayn.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/2_Amaliy_mashgulotlar/03_Onlayn_sorovnoma_natijalarini_yigish_va_eksport_qilish_Onlayn.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/03_Onlayn_sorovnoma_natijalarini_yigish_va_eksport_qilish_Onlayn.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/03_Onlayn_sorovnoma_natijalarini_yigish_va_eksport_qilish_Onlayn.html">
 </head>
 <body data-prog="rat">
-<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "rat", "title": "Collecting and exporting online survey results. Viewing the responses received through an online survey and running a preliminary check. Exporting the results to a spreadsheet and checking the structure and completeness of the data. Preparing the data for further statistical processing", "lead": "The survey is closed — 237 responses! Now comes the most important but often forgotten stage: <b>viewing, checking, exporting and cleaning the responses</b>. Duplicate responses, a “150-year-old” respondent, people who failed the attention question, one region written three different ways: “andijon”, “Andijon sh.”, “ANDIJON”… Today you will find this “garbage” and bring the data to a state ready for statistical analysis.", "duration": "2 academic hours (80 minutes)", "goals": ["you can view Google Forms responses in the Summary, Question and Individual views and carry out a preliminary check", "you can identify duplicate, out-of-range, contradictory and attention-check-failing responses", "you can link responses to Google Sheets, export them in CSV or XLSX format and solve encoding (UTF-8) problems", "you can check the table structure against the “one row — one respondent, one column — one variable” rule and for completeness", "you can code responses (Likert → 1–5, checkboxes → 0/1 columns) and prepare a codebook and an anonymous “clean” file"], "plan": ["Collecting and exporting online survey results", "Viewing the responses received through an online survey and carrying out a preliminary check", "Exporting the results to a spreadsheet and checking the structure and completeness of the data", "Preparing the obtained data for further statistical processing"], "file": "03_Onlayn_sorovnoma_natijalarini_yigish_va_eksport_qilish_Onlayn.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "rat", "title": "Collecting and exporting online survey results. Viewing the responses received through an online survey and running a preliminary check. Exporting the results to a spreadsheet and checking the structure and completeness of the data. Preparing the data for further statistical processing", "lead": "The survey is closed — 237 responses! Now comes the most important but often forgotten stage: <b>viewing, checking, exporting and cleaning the responses</b>. Duplicate responses, a “150-year-old” respondent, people who failed the attention question, one region written three different ways: “andijon”, “Andijon sh.”, “ANDIJON”… Today you will find this “garbage” and bring the data to a state ready for statistical analysis.", "duration": "2 academic hours (80 minutes)", "goals": ["view Google Forms responses in summary, question and individual views and run an initial check on them", "identify duplicate, out-of-range and contradictory answers and those that failed the attention check", "link responses to Google Sheets, export them as CSV or XLSX and solve encoding (UTF-8) problems", "check the table structure against the rule “one row is one respondent, one column is one variable” and for completeness", "code the answers (Likert → 1–5, checkboxes → 0/1 columns) and prepare a codebook and an anonymous “clean” file"], "plan": ["Collecting and exporting online survey results", "Viewing the answers received through an online survey and running an initial check", "Exporting the results to a spreadsheet and checking the structure and completeness of the data", "Preparing the data obtained for further statistical processing"], "file": "03_Onlayn_sorovnoma_natijalarini_yigish_va_eksport_qilish_Onlayn.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◎</span><span>Digital Information Technologies</span></a>
@@ -648,12 +648,12 @@ code{color:var(--accent)}
     <span class="chip">:ik-kitob: <b>Practical class 3</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">📱 <b>Digital skills</b> · simulators</span>
-    <span class="chip">⚡ Clean data — correct conclusions</span>
+    <span class="chip">⚡ Clean data, correct conclusions</span>
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can view Google Forms responses in the Summary, Question and Individual views and carry out a preliminary check</li><li>you can identify duplicate, out-of-range, contradictory and attention-check-failing responses</li><li>you can link responses to Google Sheets, export them in CSV or XLSX format and solve encoding (UTF-8) problems</li><li>you can check the table structure against the “one row — one respondent, one column — one variable” rule and for completeness</li><li>you can code responses (Likert → 1–5, checkboxes → 0/1 columns) and prepare a codebook and an anonymous “clean” file</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Collecting and exporting online survey results</li><li>Viewing the responses received through an online survey and carrying out a preliminary check</li><li>Exporting the results to a spreadsheet and checking the structure and completeness of the data</li><li>Preparing the obtained data for further statistical processing</li></ol></div></div><div class="pyto"><p>Data analysts have a popular saying: most of the work is cleaning, and the analysis is the small part that comes after. Today there are also a few small Python tasks — almost all of the code is ready, and you only fill in a line or two. Don’t be afraid!</p></div></section>
-<div class="hook"><b class="q">“Garbage in — garbage out”: if garbage goes in, garbage comes out</b><p>Imagine: the survey result says “the students’ average age is 27”. You are surprised and open the table: one respondent wrote “150” for age, two submitted the questionnaire twice, and three chose “5” in the attention question (although it said “choose 3”). After these errors were fixed, the average age turned out to be 19.6. Any percentage or average calculated without checking the data is a <b>beautiful but false</b> number.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>view Google Forms responses in summary, question and individual views and run an initial check on them</li><li>identify duplicate, out-of-range and contradictory answers and those that failed the attention check</li><li>link responses to Google Sheets, export them as CSV or XLSX and solve encoding (UTF-8) problems</li><li>check the table structure against the rule “one row is one respondent, one column is one variable” and for completeness</li><li>code the answers (Likert → 1–5, checkboxes → 0/1 columns) and prepare a codebook and an anonymous “clean” file</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Collecting and exporting online survey results</li><li>Viewing the answers received through an online survey and running an initial check</li><li>Exporting the results to a spreadsheet and checking the structure and completeness of the data</li><li>Preparing the data obtained for further statistical processing</li></ol></div></div><div class="pyto"><p>There is a well-known saying among data analysts: most of the work is cleaning, and analysis is the smaller part that follows. Today there are also a few small Python tasks, in which almost all the code is ready and you only fill in a line or two. Don't be afraid!</p></div></section>
+<div class="hook"><b class="q">“Garbage in, garbage out”: put rubbish in and rubbish comes out</b><p>Imagine: a survey shows that “the average age of students is 27”. Surprised, you open the table: one respondent entered “150” as their age, two submitted the questionnaire twice, and three chose “5” in the attention-check question (although it said “choose 3”). Once these errors were fixed, the average age became 19.6. Any percentage or average calculated without checking the data is a <b>pretty but false</b> figure.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -677,22 +677,22 @@ code{color:var(--accent)}
     <svg viewBox="0 0 660 140" role="img" aria-label="From responses to a clean file">
       <defs><marker id="a03-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#465068"/></marker></defs>
       <g font-family="Nunito, sans-serif" font-size="13" text-anchor="middle">
-        <rect x="6" y="40" width="112" height="62" rx="14" fill="#C4B5FD"/><text x="62" y="66" font-weight="700" fill="#1A2233">Responses</text><text x="62" y="86" fill="#1A2233">Forms</text>
-        <rect x="138" y="40" width="112" height="62" rx="14" fill="#FDE68A"/><text x="194" y="66" font-weight="700" fill="#1A2233">Assessment</text><text x="194" y="86" fill="#1A2233">view, flag</text>
+        <rect x="6" y="40" width="112" height="62" rx="14" fill="#C4B5FD"/><text x="62" y="66" font-weight="700" fill="#1A2233">Answers</text><text x="62" y="86" fill="#1A2233">Forms</text>
+        <rect x="138" y="40" width="112" height="62" rx="14" fill="#FDE68A"/><text x="194" y="66" font-weight="700" fill="#1A2233">Assessment</text><text x="194" y="86" fill="#1A2233">view, mark</text>
         <rect x="270" y="40" width="112" height="62" rx="14" fill="#93C5FD"/><text x="326" y="66" font-weight="700" fill="#1A2233">Export</text><text x="326" y="86" fill="#1A2233">Sheets, CSV, XLSX</text>
         <rect x="402" y="40" width="112" height="62" rx="14" fill="#99F6E4"/><text x="458" y="66" font-weight="700" fill="#1A2233">Check</text><text x="458" y="86" fill="#1A2233">structure, completeness</text>
-        <rect x="534" y="40" width="120" height="62" rx="14" fill="#FBCFE8"/><text x="594" y="66" font-weight="700" fill="#1A2233">Prepare</text><text x="594" y="86" fill="#1A2233">coding, anonymizing</text>
+        <rect x="534" y="40" width="120" height="62" rx="14" fill="#FBCFE8"/><text x="594" y="66" font-weight="700" fill="#1A2233">Prepare</text><text x="594" y="86" fill="#1A2233">coding, anonymity</text>
         <g stroke="#465068" stroke-width="2" marker-end="url(#a03-ar)"><line x1="118" y1="71" x2="136" y2="71"/><line x1="250" y1="71" x2="268" y2="71"/><line x1="382" y1="71" x2="400" y2="71"/><line x1="514" y1="71" x2="532" y2="71"/></g>
-        <text x="330" y="128" fill="#465068" font-size="12">the original (raw) file does not change — all work is done on a copy</text>
+        <text x="330" y="128" fill="#465068" font-size="12">the original (raw) file stays unchanged: all work is done on a copy</text>
       </g>
     </svg>
     <figcaption><b>Figure 3.1.</b> From responses to a file ready for statistical analysis</figcaption>
   </figure>
   <div class="table-wrap"><div class="cap">Table 3.1. Export formats</div>
   <table><thead><tr><th>Format</th><th>Advantage</th><th>Note</th></tr></thead><tbody>
-    <tr><td>Google Sheets (linked spreadsheet)</td><td>responses are added in real time, teamwork</td><td>do not touch the original sheet — clean on a copy sheet</td></tr>
-    <tr><td>CSV</td><td>universal: read by Excel, SPSS, PSPP, R, Python</td><td>only one sheet, formatting is not saved; encoding (UTF-8) and delimiter (comma/semicolon)</td></tr>
-    <tr><td>XLSX</td><td>Excel format, several sheets, formatting</td><td>some statistical programs require setup when importing</td></tr>
+    <tr><td>Google Sheets (linked spreadsheet)</td><td>answers are added in real time, teamwork</td><td>do not touch the original sheet; clean on a copy</td></tr>
+    <tr><td>CSV</td><td>universal: readable by Excel, SPSS, PSPP, R, Python</td><td>only one sheet, no formatting; mind the encoding (UTF-8) and the delimiter (comma/semicolon)</td></tr>
+    <tr><td>XLSX</td><td>Excel format, several sheets, formatting</td><td>some statistical programs require settings on import</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"In the Google Forms response table the first column is the timestamp (Timestamp).","a":true,"e":"The date and time each response was submitted."},
@@ -702,16 +702,16 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Collecting and exporting" data-sub="Topic 3.1">
+<section class="sec" data-toc="Collection and export" data-sub="Topic 3.1">
   <h2>Collecting and exporting online survey results</h2>
-  <p class="lead-p">First we go through the whole path once, step by step: from Google Forms responses to an Excel file on your computer.</p>
+  <p class="lead-p">First let us go through the whole path once, step by step: from Google Forms responses to an Excel file on your computer.</p>
   <h3>Sample task. Exporting the “Reading habits” responses</h3>
   <ol class="steps">
-    <li><div class="st-title">Open the Responses tab</div><p>Google Forms → <b>Responses</b>. The number of responses is at the top. Switch off “Accepting responses” — now the data is “frozen”.</p></li>
-    <li><div class="st-title">Link to Sheets</div><p><b>“Link to Sheets”</b> → “Create a new spreadsheet”. A table opens in Google Sheets: column 1 is the timestamp, the following ones are the questions (header = question text).</p></li>
-    <li><div class="st-title">Protect the original sheet</div><p>Rename the sheet “Javoblar_xom” and do not touch it. Right-click it → “Duplicate” → name the copy “Toza”. Do all the cleaning there.</p></li>
-    <li><div class="st-title">Download</div><p>In Sheets: <b>File → Download → Microsoft Excel (.xlsx)</b> or <b>Comma-separated values (.csv)</b>. You can also do it from Forms itself: Responses → ⋮ → “Download responses (.csv)”.</p></li>
-    <li><div class="st-title">Open it correctly in Excel</div><p>If double-clicking a CSV garbles the letters “o‘” and “g‘” (for example, “oâ€˜”), then in Excel use: <b>Data → From Text/CSV</b> → encoding: <b>65001: Unicode (UTF-8)</b>, delimiter: comma.</p></li>
+    <li><div class="st-title">Open the Responses tab</div><p>Google Forms → <b>Responses</b>. The number of answers is at the top. Switch off “Accepting responses”: the data is now “frozen”.</p></li>
+    <li><div class="st-title">Link to Sheets</div><p><b>“Link to Sheets”</b> → “Create a new spreadsheet”. A table opens in Google Sheets: the 1st column is the timestamp, the following ones are the questions (heading = question text).</p></li>
+    <li><div class="st-title">Protect the original sheet</div><p>Name the sheet “Javoblar_xom” and do not touch it. Right-click it → “Duplicate” → name the copy “Toza”. All cleaning happens here.</p></li>
+    <li><div class="st-title">Download</div><p>Sheets: <b>File → Download → Microsoft Excel (.xlsx)</b> or <b>Comma-separated values (.csv)</b>. From Forms itself too: Responses → ⋮ → “Download responses (.csv)”.</p></li>
+    <li><div class="st-title">Open it correctly in Excel</div><p>If the letters “o‘” and “g‘” get garbled (for example “oâ€˜”) when you double-click a CSV, then in Excel use <b>Data → From Text/CSV</b> → encoding: <b>65001: Unicode (UTF-8)</b>, delimiter: comma.</p></li>
     <li><div class="st-title">Name and save the files</div><p><code>2025-10_kitob_sorov_XOM.csv</code> and <code>2025-10_kitob_sorov_TOZA.xlsx</code>. Both in one research folder, with a backup copy.</p></li>
   </ol>
   <div class="w-order" data-title="Put the export steps in order"><script type="application/json">
@@ -719,22 +719,22 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Preliminary check" data-sub="Topic 3.2">
-  <h2>Viewing the responses received through an online survey and carrying out a preliminary check</h2>
-  <p class="lead-p">Google Forms shows responses in three ways: <b>Summary</b> (charts — the overall picture), <b>Question</b> (all responses to a single question — convenient for spotting odd values), <b>Individual</b> (each respondent’s questionnaire — to see a suspicious response in full).</p>
-  <div class="table-wrap"><div class="cap">Table 3.2. A preliminary-check list</div>
+<section class="sec" data-toc="Initial check" data-sub="Topic 3.2">
+  <h2>Viewing the answers received through an online survey and running an initial check</h2>
+  <p class="lead-p">Google Forms shows responses in three ways: <b>Summary</b> (charts, the overall picture), <b>Question</b> (all answers to one question, handy for spotting odd values), <b>Individual</b> (each respondent's questionnaire, to see a suspicious answer in full).</p>
+  <div class="table-wrap"><div class="cap">Table 3.2. Initial checklist</div>
   <table><thead><tr><th>Problem</th><th>What it looks like</th><th>What to do</th></tr></thead><tbody>
-    <tr><td>🔁 Duplicate response</td><td>the same time (or a few seconds apart) and the same answers</td><td>keep one and remove the rest</td></tr>
-    <tr><td>📏 Out of range</td><td>age 150, −5; 30 hours a day</td><td>make the wrong value empty (missing) or drop the row</td></tr>
-    <tr><td>👀 Attention question</td><td>a different answer to the “choose 3” question</td><td>filled in carelessly — drop the row</td></tr>
-    <tr><td>⚖ Contradictory response</td><td>17 years old but a 4th-year student; “I don’t work” but 40 working hours</td><td>check logically, drop if necessary</td></tr>
-    <tr><td>⬜ Key answer missing</td><td>the central question of the study is empty</td><td>count it as “missing” in the analysis</td></tr>
-    <tr><td>🔤 Spelling variation</td><td>“andijon”, “Andijon sh.”, “ANDIJON”</td><td>do not drop, but standardize (3.4)</td></tr>
+    <tr><td>🔁 Duplicate answer</td><td>the same time (or a few seconds apart) and identical answers</td><td>keep one and remove the rest</td></tr>
+    <tr><td>📏 Out of range</td><td>age 150 or −5; 30 hours a day</td><td>make the wrong value blank (missing) or remove the row</td></tr>
+    <tr><td>👀 Attention check</td><td>a different answer to the question “choose 3”</td><td>filled in carelessly: remove the row</td></tr>
+    <tr><td>⚖ Contradictory answer</td><td>17 years old but in the 4th year; “I don't work” but 40 working hours</td><td>check logically and remove if necessary</td></tr>
+    <tr><td>⬜ Key answer missing</td><td>the central question of the research is blank</td><td>count it as “missing” in the analysis</td></tr>
+    <tr><td>🔤 Spelling differences</td><td>“andijon”, “Andijon sh.”, “ANDIJON”</td><td>do not remove, but unify (3.4)</td></tr>
   </tbody></table></div>
-  <div class="callout warn"><span class="ct">Important</span><p>For each row you drop, write the <b>reason</b> in a separate column (“duplicate”, “attention”). In the report: “9 of 237 responses were dropped: 3 duplicates, 4 attention-question failures, 2 range errors” — this increases the credibility of your study.</p></div>
+  <div class="callout warn"><span class="ct">Important</span><p>Write the <b>reason</b> for every removed row in a separate column (“duplicate”, “attention”). In the report: “9 of 237 answers were removed: 3 duplicates, 4 attention check, 2 range errors”. This makes your research more reliable.</p></div>
 
-  <h3>Simulator: the response checker</h3>
-  <p>This is a part of an exported table. The attention question: “Please choose 3 here”. Choose a diagnosis for each row and press “Check”.</p>
+  <h3>Simulator: response inspector</h3>
+  <p>This is part of an exported table. The attention-check question: “Please choose 3 here”. Choose a diagnosis for each row and press “Check”.</p>
   <div class="card" id="a03-tz">
     <style>
       #a03-tz table{width:100%;border-collapse:collapse;font-size:.86rem}
@@ -746,8 +746,8 @@ code{color:var(--accent)}
       #a03-tz tr.no td{background:rgba(251,113,133,.12)}
       #a03-tz .a03-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);display:none}
     </style>
-    <h4 style="margin-top:0">🧹 Answer checker <small style="color:var(--muted)">(Google Sheets view)</small></h4>
-    <div class="table-wrap" style="margin:0"><table><thead><tr><th>№</th><th>Timestamp</th><th>Age</th><th>Year of study</th><th>Region</th><th>Attention (3)</th><th>Satisfaction 1–5</th><th>Comment</th><th>Diagnosis</th></tr></thead><tbody></tbody></table></div>
+    <h4 style="margin-top:0">🧹 Response inspector <small style="color:var(--muted)">(Google Sheets view)</small></h4>
+    <div class="table-wrap" style="margin:0"><table><thead><tr><th>№</th><th>Timestamp</th><th>Age</th><th>Year</th><th>Region</th><th>Attention (3)</th><th>Satisfaction 1–5</th><th>Note</th><th>Diagnosis</th></tr></thead><tbody></tbody></table></div>
     <div class="row" style="margin-top:10px"><button class="btn primary sm a03-chk" type="button">✔ Check</button></div>
     <div class="a03-fb"></div>
   </div>
@@ -782,28 +782,28 @@ code{color:var(--accent)}
   </script>
 </section>
 
-<section class="sec" data-toc="Exporting and checking" data-sub="Topic 3.3">
+<section class="sec" data-toc="Export and checking" data-sub="Topic 3.3">
   <h2>Exporting the results to a spreadsheet and checking the structure and completeness of the data</h2>
-  <p class="lead-p">Is the exported table “in the right shape”? Will a statistics program understand it? We check this with three questions: <b>structure</b>, <b>types</b>, <b>completeness</b>.</p>
+  <p class="lead-p">Is the exported table “in the right shape”? Will a statistical program understand it? We check this with three questions: <b>structure</b>, <b>types</b>, <b>completeness</b>.</p>
   <div class="grid c3">
-    <div class="feature"><div class="ic">▦</div><h4>Structure</h4><p>1 row — 1 respondent; 1 column — 1 variable; no merged cells, empty rows or “Total” row.</p></div>
-    <div class="feature"><div class="ic">🔢</div><h4>Types</h4><p>Only numbers in the age column; dates in date format; no text such as “19 years old” or “nineteen”.</p></div>
-    <div class="feature"><div class="ic">📋</div><h4>Completeness</h4><p>Number of rows = number of answers; how many empty cells in each column; the share of gaps in the key questions.</p></div>
+    <div class="feature"><div class="ic">▦</div><h4>Structure</h4><p>1 row = 1 respondent; 1 column = 1 variable; no merged cells, blank rows or “Total” row.</p></div>
+    <div class="feature"><div class="ic">🔢</div><h4>Types</h4><p>Only numbers in the age column; dates in date format; no text such as “19 years” or “nineteen”.</p></div>
+    <div class="feature"><div class="ic">📋</div><h4>Completeness</h4><p>Number of rows = number of answers; how many blank cells each column has; the share of gaps in the key questions.</p></div>
   </div>
   <div class="table-wrap"><div class="cap">Table 3.3. Useful tools for checking (Google Sheets / Excel)</div>
   <table><thead><tr><th>Task</th><th>Tool or formula</th></tr></thead><tbody>
-    <tr><td>Number of rows</td><td><code>=COUNTA(A2:A)</code> — filled cells in the timestamp column</td></tr>
-    <tr><td>Number of empty cells</td><td><code>=COUNTBLANK(F2:F238)</code></td></tr>
-    <tr><td>Out-of-range age</td><td><code>=COUNTIF(B2:B238;"&gt;99")</code>, filter: “number less than 16 or greater than 99”</td></tr>
+    <tr><td>Number of rows</td><td><code>=COUNTA(A2:A)</code>: filled cells in the timestamp column</td></tr>
+    <tr><td>Number of blank cells</td><td><code>=COUNTBLANK(F2:F238)</code></td></tr>
+    <tr><td>Age out of range</td><td><code>=COUNTIF(B2:B238;"&gt;99")</code>, filter: “number less than 16 or greater than 99”</td></tr>
     <tr><td>Removing duplicates</td><td>Sheets: Data → Data cleanup → Remove duplicates; Excel: Data → Remove Duplicates</td></tr>
     <tr><td>Extra spaces</td><td><code>=TRIM(D2)</code>; Sheets: Data cleanup → Trim whitespace</td></tr>
-    <tr><td>Splitting checkbox answers</td><td>Data → Split text to columns (separator: comma)</td></tr>
+    <tr><td>Splitting checkbox answers</td><td>Data → Split text to columns (delimiter: comma)</td></tr>
   </tbody></table></div>
-  <div class="callout info"><span class="ct">Separator in formulas</span><p>The separator between formula arguments depends on the language and regional settings: on some computers it is a comma (<code>,</code>), on others a semicolon (<code>;</code>). If you get an error, try the other one. Formulas are studied in detail in lecture and practical class 7.</p></div>
+  <div class="callout info"><span class="ct">The separator in formulas</span><p>The character between formula arguments depends on language and regional settings: some computers use a comma (<code>,</code>), others a semicolon (<code>;</code>). If you get an error, try the other one. Formulas are studied in detail in Lecture 7 and its practical class.</p></div>
 
   <h3>A quick check with Python</h3>
-  <p>For large tables it is convenient to automate the checking. In the small tasks below almost all of the code is ready — just write the line named in the comment and press <b>🧪 Check</b>. Input format: the first line holds the number of responses, then each response is on a separate line.</p>
-  <div class="w-py" id="py-1" data-title="1. Counting empty answers" data-desc="The answers in the age column are given; an empty line means no answer. Count the empty ones. The output has three lines: Jami, Bo‘sh, To‘liq." data-stdin="5\n19\n\n20\n\n21">
+  <p>With large tables it is convenient to automate the check. In the small tasks below almost all the code is ready: just write the line marked in the comment and press <b>🧪 Check</b>. Input format: the first line holds the number of answers, then each answer is on its own line.</p>
+  <div class="w-py" id="py-1" data-title="1. Counting blank answers" data-desc="The answers from the age column are given; an empty line means no answer. Count the blanks. The output is three lines: Jami, Bo‘sh, To‘liq." data-stdin="5\n19\n\n20\n\n21">
   <script type="text/plain" class="kod">
 n = int(input())
 bosh = 0
@@ -828,7 +828,7 @@ print("Bo‘sh:", bosh)
 print("To‘liq:", n - bosh)
   </script></div>
 
-  <div class="w-trials" data-title="Export experiments: predict first"><script type="application/json">
+  <div class="w-trials" data-title="Export tests: predict first"><script type="application/json">
   [{"t":"CSV and Uzbek letters","task":"<p>You opened by double-click in Excel a CSV file containing “O‘g‘il bolalar” (boys).</p>","predict":{"q":"What might you see?","o":["Garbled characters such as “Oâ€˜gâ€˜il”","Everything is correct, always","Fayl ochilmaydi","Only numbers are visible"],"a":0},"result":"The characters may be garbled.","why":"Excel sometimes reads a CSV not as UTF-8 but in another encoding.","more":"The fix: Data → From Text/CSV → 65001: Unicode (UTF-8)."},
    {"t":"Katakchali savol","task":"<p>“Which networks do you use?” (checkboxes). The respondent ticked Telegram and YouTube.</p>","predict":{"q":"How does it look in the table?","o":["In a single cell: “Telegram, YouTube”","Ikki qatorda","Automatically in two separate columns","Only the first is saved"],"a":0},"result":"In a single cell, separated by a comma.","why":"Tahlil uchun har bir tarmoq — alohida 0/1 ustun (3.4-bo‘lim)."},
    {"t":"Shkala yorliqlari","task":"<p>A linear scale 1–5 with the labels “not at all satisfied” and “completely satisfied” at its ends.</p>","predict":{"q":"What happens in the export?","o":["Faqat raqam (1–5)","Yorliq matni","The number and label together","Bo‘sh"],"a":0},"result":"Raqam.","why":"A scale arrives as a numeric variable — coding is not needed. A text scale in the “Multiple choice” type, however, must be coded."}]
@@ -836,19 +836,19 @@ print("To‘liq:", n - bosh)
 </section>
 
 <section class="sec" data-toc="Preparing for statistics" data-sub="Topic 3.4">
-  <h2>Preparing the obtained data for further statistical processing</h2>
-  <p class="lead-p">Statistical software (Excel formulas, SPSS, PSPP, Jamovi) cannot add the word “Satisfied” into an average. The data must take the form of <b>numbers, short column names and a codebook</b>.</p>
+  <h2>Preparing the data obtained for further statistical processing</h2>
+  <p class="lead-p">A statistical program (Excel formulas, SPSS, PSPP, Jamovi) cannot add the word “Satisfied” into an average. The data must take the form of <b>numbers, short column names and a codebook</b>.</p>
   <ol class="steps">
-    <li><div class="st-title">Shorten column names</div><p>“How satisfied are you with the services of the university library?” → <code>q5_kutubxona</code>. Latin letters, no spaces, must not start with a digit. The full question text stays in the codebook.</p></li>
-    <li><div class="st-title">Code text answers</div><p>Gender: male = 1, female = 2. Yes = 1, No = 0. Likert: “completely dissatisfied” = 1 … “completely satisfied” = 5. “Don’t know” gets a separate code (for example, 9) and is treated as missing in the analysis.</p></li>
+    <li><div class="st-title">Shorten the column names</div><p>“How satisfied are you with the services of the university library?” → <code>q5_kutubxona</code>. Latin letters, no spaces, do not start with a digit. The full question text stays in the codebook.</p></li>
+    <li><div class="st-title">Code text answers</div><p>Gender: male = 1, female = 2. Yes = 1, No = 0. Likert: “not satisfied at all” = 1 … “fully satisfied” = 5. “I don't know” gets a separate code (for example, 9) and is treated as missing in the analysis.</p></li>
     <li><div class="st-title">Split checkboxes into 0/1 columns</div><p>“Telegram, YouTube” → <code>tg = 1</code>, <code>ig = 0</code>, <code>yt = 1</code>…</p></li>
-    <li><div class="st-title">Standardize the texts</div><p>“andijon”, “Andijon sh.” → “Andijon”. Open answers can later be coded by theme.</p></li>
-    <li><div class="st-title">Anonymize</div><p>Remove the email, name and phone columns or replace them with a code such as <code>R001</code>. If there is a key (code ↔ person), keep it in a separate, password-protected file.</p></li>
-    <li><div class="st-title">Write the codebook</div><p>For each column: its name, question text, values and their codes, the missing code, and how it was changed.</p></li>
+    <li><div class="st-title">Unify the text values</div><p>“andijon”, “Andijon sh.” → “Andijon”. Open answers can later be coded by topic.</p></li>
+    <li><div class="st-title">Anonymise</div><p>Remove the email, name and phone columns or replace them with a code such as <code>R001</code>. If there is a key (code ↔ person), keep it in a separate password-protected file.</p></li>
+    <li><div class="st-title">Write a codebook</div><p>For each column: name, question text, values and their codes, the missing code, how it was transformed.</p></li>
   </ol>
 
   <h3>Simulator: splitting checkboxes into 0/1 columns</h3>
-  <p>On the left are the checkbox-question answers from the export (each row is one respondent). Edit them or add new ones — the “ready for analysis” table on the right is rebuilt automatically.</p>
+  <p>On the left are the exported answers to a checkbox question (each line is one respondent). Change them or add new ones, and the “ready for analysis” table on the right is rebuilt automatically.</p>
   <div class="card" id="a03-dm">
     <style>
       #a03-dm .a03-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px}
@@ -860,9 +860,9 @@ print("To‘liq:", n - bosh)
       #a03-dm td.one{background:rgba(52,211,153,.2);font-weight:700}
       #a03-dm tfoot td{font-weight:700;background:var(--surface-2)}
     </style>
-    <h4 style="margin-top:0">🔀 Dummy-column builder</h4>
+    <h4 style="margin-top:0">🔀 Dummy column maker</h4>
     <div class="a03-g">
-      <div><small style="color:var(--text-2)">“Which networks do you use?” (export)</small><textarea aria-label="javoblar">Telegram, Instagram
+      <div><small style="color:var(--text-2)">“Which social networks do you use?” (export)</small><textarea aria-label="javoblar">Telegram, Instagram
 Telegram, YouTube
 Instagram, TikTok, YouTube
 Telegram
@@ -870,7 +870,7 @@ YouTube, Telegram, Instagram
 TikTok
 telegram,  instagram
 Telegram, Boshqa: Facebook</textarea></div>
-      <div><small style="color:var(--text-2)">Table ready for analysis (1 — chosen, 0 — not)</small><div class="table-wrap" style="margin:0"><table><thead></thead><tbody></tbody><tfoot></tfoot></table></div></div>
+      <div><small style="color:var(--text-2)">Table ready for analysis (1 = selected, 0 = not)</small><div class="table-wrap" style="margin:0"><table><thead></thead><tbody></tbody><tfoot></tfoot></table></div></div>
     </div>
   </div>
   <script>
@@ -890,9 +890,9 @@ Telegram, Boshqa: Facebook</textarea></div>
     ta.addEventListener('input',build); build();
   })();
   </script>
-  <p>Note: in row 7, “telegram,  instagram” (lowercase, extra space) was automatically standardized to “Telegram” and “Instagram”, while “Boshqa: Facebook” (“Other: Facebook”) went into the “Boshqa” (Other) column. The percentages in the bottom row are the first result of the analysis in the following classes! The percentages add up to more than 100% — because one person chose several networks.</p>
+  <p>Note: “telegram,  instagram” in row 7 (lower case, extra space) was automatically unified into “Telegram” and “Instagram”, and “Other: Facebook” went into the “Other” column. The percentages in the bottom row are the first result of the analysis in the coming lessons! They add up to more than 100% because one person chose several networks.</p>
 
-  <div class="w-py" id="py-2" data-title="2. Standardizing region names" data-desc="Region names are written in different ways. Bring them to one form and print how many of each region there are, in alphabetical order. The place to fill in is the commented line." data-stdin="6\nAndijon\n andijon\nANDIJON\nAndijon sh.\nAsaka\nasaka shahri">
+  <div class="w-py" id="py-2" data-title="2. Unifying region names" data-desc="Region names are written in different ways. Bring them to one form and print how many times each region occurs, in alphabetical order. The place to fill in is the commented line." data-stdin="6\nAndijon\n andijon\nANDIJON\nAndijon sh.\nAsaka\nasaka shahri">
   <script type="text/plain" class="kod">
 n = int(input())
 sanoq = {}
@@ -920,7 +920,7 @@ for nom in sorted(sanoq):
     print(nom, sanoq[nom])
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="3. Coding Likert answers" data-desc="Convert the text answers into 1–5 using a dictionary (codes) and print the average rating rounded to 2 decimal places. The program prints the label “O‘rtacha baho:” (average rating) — keep it exactly as in the code." data-stdin="4\nQoniqaman\nbetaraf\nTo‘liq qoniqaman\nqoniqmayman">
+  <div class="w-py" id="py-3" data-title="3. Coding Likert answers" data-desc="Convert the text answers into 1–5 using a dictionary (codes) and print the average score rounded to 2 decimal places." data-stdin="4\nQoniqaman\nbetaraf\nTo‘liq qoniqaman\nqoniqmayman">
   <script type="text/plain" class="kod">
 kod = {"umuman qoniqmayman": 1, "qoniqmayman": 2, "betaraf": 3,
        "qoniqaman": 4, "to‘liq qoniqaman": 5}
@@ -951,8 +951,8 @@ print("O‘rtacha baho:", round(yigindi / n, 2))
 
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">Auto-checked tasks: <b>1</b> — the response checker (3.2), <b>2–4</b> — Python tasks (3.3–3.4), <b>5</b> — the codebook (3.4), <b>6–7</b> — those below, <b>8</b> — Boss level.</p>
-  <div class="w-order" data-title="6. Cleaning sequence" data-desc="Restore the safest and most logical order."><script type="application/json">
+  <p class="lead-p">Automatically checked tasks: <b>1</b> is the response inspector (3.2), <b>2–4</b> are the Python tasks (3.3–3.4), <b>5</b> is the codebook (3.4), <b>6–7</b> are those below, <b>8</b> is the Boss level.</p>
+  <div class="w-order" data-title="6. The cleaning sequence" data-desc="Restore the safest and most logical order."><script type="application/json">
   ["Create a copy of the original (raw) file","Remove duplicate responses","Flag responses that failed the attention question or are out of range","Standardize text values","Convert responses to numeric codes","Remove emails and personal data","Write the codebook and save the clean file"]
   </script></div>
   <div class="w-quiz" data-title="7. Situational questions"><script type="application/json">
@@ -966,12 +966,12 @@ print("O‘rtacha baho:", round(yigindi / n, 2))
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Cleaning on the sheet of original responses</td><td>if you make a mistake, it cannot be undone</td><td>“raw” and “clean” — separate sheets/files</td></tr>
-    <tr><td>Turning empty cells into 0</td><td>averages and percentages come out wrong</td><td>empty or a special missing code</td></tr>
-    <tr><td>Deleting a row without writing the reason</td><td>the result cannot be verified</td><td>a “reason for removal” column and statistics in the report</td></tr>
-    <tr><td>Opening a CSV with the wrong encoding</td><td>“o‘” and “g‘” get garbled, and if saved they stay garbled</td><td>Import with UTF-8</td></tr>
-    <tr><td>Leaving checkbox answers in a single column</td><td>the share of each option cannot be calculated</td><td>each option — a 0/1 column</td></tr>
-    <tr><td>Sharing a file with the email column</td><td>respondents’ confidentiality is broken</td><td>anonymize first</td></tr>
+    <tr><td>Cleaning on the original response sheet</td><td>if you make a mistake, there is no going back</td><td>“raw” and “clean” as separate sheets or files</td></tr>
+    <tr><td>Turning blank cells into 0</td><td>averages and percentages are wrong</td><td>a blank or a special missing code</td></tr>
+    <tr><td>Deleting a row without writing down why</td><td>the result cannot be verified</td><td>a “reason for removal” column and statistics in the report</td></tr>
+    <tr><td>Opening a CSV with the wrong encoding</td><td>“o‘” and “g‘” get garbled, and if saved they stay that way</td><td>import as UTF-8</td></tr>
+    <tr><td>Leaving checkbox answers in one column</td><td>the share of each option cannot be calculated</td><td>each option in its own 0/1 column</td></tr>
+    <tr><td>Sharing a file with an email column</td><td>respondents' privacy is breached</td><td>anonymise first</td></tr>
   </tbody></table></div>
 </section>
 
@@ -979,8 +979,8 @@ print("O‘rtacha baho:", round(yigindi / n, 2))
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level: a mini cleaning pipeline</h3>
-    <p>Each answer comes in the form <code>yosh;hudud;baho</code> (age; region; rating from 1 to 5). The program must: <b>1)</b> skip exactly duplicated lines; <b>2)</b> skip lines where the age is not a number or is outside the range 16–99; <b>3)</b> print the number of remaining clean lines and the average rating (to 2 decimal places). <span class="xp">+50 XP</span></p>
-    <p style="color:var(--text-2)"><b>Tip:</b> collect the lines already seen in <code>set()</code>; <code>qator.split(";")</code> splits it into three parts; <code>yosh.isdigit()</code> checks whether it consists only of digits.</p>
+    <p>Each answer arrives as <code>yosh;hudud;baho</code> (baho, the score, is from 1 to 5). The program must: <b>1)</b> drop exactly duplicated lines; <b>2)</b> drop lines where the age is not a number or lies outside 16–99; <b>3)</b> print the number of remaining clean lines and the average score (to 2 decimal places). <span class="xp">+50 XP</span></p>
+    <p style="color:var(--text-2)"><b>Hint:</b> collect the lines already seen in a <code>set()</code>; <code>qator.split(";")</code> splits into three parts; <code>yosh.isdigit()</code> tells whether it consists only of digits.</p>
     <div class="w-py" id="py-4" data-title="Cleaning pipeline" data-stdin="6\n19;Andijon;4\n19;Andijon;4\n150;Asaka;5\n20;Asaka;3\n;Xonobod;2\n21;andijon;5" data-rows="16">
     <script type="text/plain" class="kod">
 n = int(input())
@@ -1030,33 +1030,33 @@ print("O‘rtacha baho:", round(sum(baholar) / len(baholar), 2))
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What are the three ways to view Google Forms responses?</summary><p>Summary (charts), Question (all responses to one question), Individual (each respondent’s questionnaire).</p></details>
-    <details class="qa"><summary>What problems are looked for in the preliminary check?</summary><p>Duplicates, out-of-range values, attention-question failures, contradictory answers, a key question left empty, spelling variations.</p></details>
-    <details class="qa"><summary>What is the difference between CSV and XLSX?</summary><p>CSV — plain text, universal, one sheet, no formatting; XLSX — the Excel format, keeps multiple sheets and formatting.</p></details>
-    <details class="qa"><summary>How do you open a CSV in Excel without garbling Uzbek letters?</summary><p>Data → From Text/CSV → encoding 65001: Unicode (UTF-8), the right delimiter.</p></details>
-    <details class="qa"><summary>What do you look at when checking the table structure?</summary><p>1 row — 1 respondent, 1 column — 1 variable; no merged cells, empty rows or total rows; correct types in the columns.</p></details>
-    <details class="qa"><summary>How do you check completeness?</summary><p>Number of rows = number of answers; number of empty cells in each column (COUNTBLANK); share of gaps in the key questions.</p></details>
-    <details class="qa"><summary>What is coding? Give an example.</summary><p>Turning text answers into numbers: Yes = 1, No = 0; Likert 1–5; “Don’t know” = 9 (missing).</p></details>
-    <details class="qa"><summary>What is written in a codebook?</summary><p>The column name, the full question text, values and their codes, the missing code, the history of changes.</p></details>
-    <details class="qa"><summary>Why must you anonymize before sharing a clean file?</summary><p>Email, name and phone identify the respondent; disclosing them breaks privacy and legal requirements.</p></details>
+    <details class="qa"><summary>What are the three ways of viewing Google Forms responses?</summary><p>Summary (charts), Question (all answers to one question), Individual (each respondent's questionnaire).</p></details>
+    <details class="qa"><summary>What problems are looked for in the initial check?</summary><p>Duplicates, out-of-range values, attention-check errors, contradictory answers, a blank key question, spelling differences.</p></details>
+    <details class="qa"><summary>What is the difference between CSV and XLSX?</summary><p>CSV is a plain-text, universal format with one sheet and no formatting; XLSX is the Excel format, which keeps multiple sheets and formatting.</p></details>
+    <details class="qa"><summary>How do you open a CSV in Excel without garbling Uzbek letters?</summary><p>Data → From Text/CSV → encoding 65001: Unicode (UTF-8), with the correct delimiter.</p></details>
+    <details class="qa"><summary>What do you look at when checking the table structure?</summary><p>1 row = 1 respondent, 1 column = 1 variable; no merged cells, blank rows or total rows; the correct data type in each column.</p></details>
+    <details class="qa"><summary>How do you check completeness?</summary><p>Number of rows = number of answers; number of blank cells in each column (COUNTBLANK); the share of gaps in the key questions.</p></details>
+    <details class="qa"><summary>What is coding? Give an example.</summary><p>Converting text answers into numbers: Yes = 1, No = 0; Likert 1–5; “I don't know” = 9 (missing).</p></details>
+    <details class="qa"><summary>What is written in a codebook?</summary><p>Column name, full question text, values and their codes, the missing code, the history of changes.</p></details>
+    <details class="qa"><summary>Why must a clean file be anonymised before it is shared?</summary><p>Email, name and phone number identify a respondent; disclosing them violates privacy and legal requirements.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The independent study topic in the course program: <b>“Digital security, personal data and digital hygiene”</b> (12 hours).</p>
+  <p>Independent study topic from the course syllabus: <b>“Digital security, personal data and digital hygiene”</b> (12 hours).</p>
   <ol class="num-list">
-    <li>Link the responses you collected in Practical class 2 (or the sample responses given by the instructor) to Google Sheets and create the “raw” and “clean” sheets.</li>
-    <li>Carry out an initial check: a reason column for each removed row; statistics in the report (“M of N were removed: …”).</li>
-    <li>Code the clean sheet, split the checkbox question into 0/1 columns and write the codebook.</li>
-    <li>Write a short guide (0.5–1 page) on the digital hygiene issue in your variant: how will your survey files be protected?</li>
+    <li>Link the responses you collected in Practical 2 (or the sample ones given by the teacher) to Google Sheets and create “raw” and “clean” sheets.</li>
+    <li>Run the initial check: a reason column for every removed row; statistics in the report (“M of N were removed: …”).</li>
+    <li>Code the clean sheet, split the checkbox question into 0/1 columns and write a codebook.</li>
+    <li>Write a short guide (0.5–1 page) on the digital hygiene issue of your variant: how are your survey files protected?</li>
   </ol>
   <div class="w-variant" data-title="Individual task (digital hygiene)"><script type="application/json">
   ["Replacing the email column with an anonymous code and protecting the key file","Setting the access rights of a Google Sheets file (view / edit)","A 3-2-1 backup plan for survey files","A strong password and two-step authentication: protecting a Google account","Hiding names and phone numbers found in open answers","The risks of sending a clean file via Telegram and a safe alternative","The procedure for deleting test responses and personal data","How long to keep raw data after the study ends, and how to destroy it","Rules for signing out when working on a shared computer (a computer lab)","Writing the confidentiality promise given to respondents in the text of the questionnaire","Not leaving personal data in file names","A checklist before sharing data with a colleague"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Raw and clean sheets are separated, the reasons for removal are recorded</td><td>1</td></tr>
+    <tr><td>Raw and clean sheets are separated, reasons for removal are written down</td><td>1</td></tr>
     <tr><td>Coding is correct, the checkbox question is split into 0/1 columns</td><td>2</td></tr>
     <tr><td>The codebook is complete</td><td>1</td></tr>
     <tr><td>The digital hygiene guide is clear and practical</td><td>1</td></tr>
@@ -1066,13 +1066,13 @@ print("O‘rtacha baho:", round(sum(baholar) / len(baholar), 2))
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Freeze</b>When the survey ends, switch off accepting responses, then export.</div>
-    <div><b>Raw ≠ clean</b>The original file does not change; all work is done on a copy.</div>
-    <div><b>Check</b>Duplicates, range, attention question, contradictions, blanks — flag them with a reason.</div>
-    <div><b>Export</b>Sheets, CSV (UTF-8!), XLSX — depending on the purpose.</div>
-    <div><b>Structure</b>1 row — 1 respondent, 1 column — 1 variable, correct types.</div>
-    <div><b>Coding</b>Text → number, checkboxes → 0/1 columns, a codebook.</div>
-    <div><b>Anonymity</b>A “clean” file without email and personal data.</div>
+    <div><b>Freeze</b>When the survey ends, stop accepting responses, then export.</div>
+    <div><b>Raw ≠ clean</b>The original file is unchanged; all work is done on a copy.</div>
+    <div><b>Checking</b>Duplicates, range, attention check, contradiction, gaps: mark them with the reason.</div>
+    <div><b>Export</b>Sheets, CSV (UTF-8!), XLSX, depending on the purpose.</div>
+    <div><b>Structure</b>1 row = 1 respondent, 1 column = 1 variable, correct types.</div>
+    <div><b>Coding</b>Text → number, checkboxes → 0/1 columns, codebook.</div>
+    <div><b>Anonymity</b>A “clean” file without email or personal data.</div>
   </div>
 </section>
 <section class="final" id="natija">

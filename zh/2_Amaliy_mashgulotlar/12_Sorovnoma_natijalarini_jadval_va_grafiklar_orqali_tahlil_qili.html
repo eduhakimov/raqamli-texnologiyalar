@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/12_Sorovnoma_natijalarini_jadval_va_grafiklar_orqali_tahlil_qili.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/2_Amaliy_mashgulotlar/12_Sorovnoma_natijalarini_jadval_va_grafiklar_orqali_tahlil_qili.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/2_Amaliy_mashgulotlar/12_Sorovnoma_natijalarini_jadval_va_grafiklar_orqali_tahlil_qili.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/12_Sorovnoma_natijalarini_jadval_va_grafiklar_orqali_tahlil_qili.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/12_Sorovnoma_natijalarini_jadval_va_grafiklar_orqali_tahlil_qili.html">
 </head>
 <body data-prog="rat">
-<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "rat", "title": "通过表格和曲线图分析调查结果。按类别对调查答案分组并创建汇总表。在图表和曲线图中展示主要指标。通过对比可视化结果与数值结果得出社会学结论", "lead": "问卷关闭了，Google Sheets里是一张60行的回答表。现在主要工作开始了：对回答进行<b>分组</b>、制作<b>汇总表</b>（数据透视表）、用<b>图表</b>展示主要指标，并对照数字与图形得出<b>有依据的结论</b>。本课你将使用数据透视表模拟器、李克特量表图表和“结论裁判”。", "duration": "2 个学时（80 分钟）", "goals": ["根据调查问题 ，您可以设计一个调查分析计划 （问题 → 变量 → 表格 → 图表）", "您可以将答案重新编码为类别 （年龄组，利卡特级别为3）", "在Excel和Google Sheets中，您可以使用PivotTable来创建频率和交叉表，以及平均值.", "您可以在二面 （差距） 积分图中显示利卡特级别的答案", "通过对比视觉和数值结果，分辨出有根据的结论，没有依据的结论以及需要谨慎的结论.", "至少有6个任务可以通过自动检查完成"], "plan": ["通过表格和图形分析调查结果", "按类别分组调查结果并创建概括表", "在图表和图表中显示主要指标", "通过比较视觉和数值结果形成社会学结论"], "file": "12_Sorovnoma_natijalarini_jadval_va_grafiklar_orqali_tahlil_qili.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "rat", "title": "通过表格和曲线图分析调查结果。按类别对调查答案分组并创建汇总表。在图表和曲线图中展示主要指标。通过对比可视化结果与数值结果得出社会学结论", "lead": "问卷关闭了，Google Sheets里是一张60行的回答表。现在主要工作开始了：对回答进行<b>分组</b>、制作<b>汇总表</b>（数据透视表）、用<b>图表</b>展示主要指标，并对照数字与图形得出<b>有依据的结论</b>。本课你将使用数据透视表模拟器、李克特量表图表和“结论裁判”。", "duration": "2 个学时（80 分钟）", "goals": ["根据研究问题制定问卷分析计划（问题 → 变量 → 表格 → 图表）", "将回答重新编码为类别（年龄组、把李克特量表归并为 3 组）", "在 Excel 和 Google Sheets 中用数据透视表（PivotTable）编制频数表、交叉表和平均值表", "用发散型（diverging）堆积图呈现李克特量表的回答", "对比可视化结果与数值结果，区分有依据、无依据和需要谨慎对待的结论", "完成至少 6 个带自动检查的任务"], "plan": ["用表格和图形分析问卷结果", "按类别对问卷回答分组并制作汇总表", "用图表和图形呈现主要指标", "通过对比可视化结果与数值结果得出社会学结论"], "file": "12_Sorovnoma_natijalarini_jadval_va_grafiklar_orqali_tahlil_qili.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◎</span><span>数字信息技术</span></a>
@@ -652,12 +652,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">12</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>根据调查问题 ，您可以设计一个调查分析计划 （问题 → 变量 → 表格 → 图表）</li><li>您可以将答案重新编码为类别 （年龄组，利卡特级别为3）</li><li>在Excel和Google Sheets中，您可以使用PivotTable来创建频率和交叉表，以及平均值.</li><li>您可以在二面 （差距） 积分图中显示利卡特级别的答案</li><li>通过对比视觉和数值结果，分辨出有根据的结论，没有依据的结论以及需要谨慎的结论.</li><li>至少有6个任务可以通过自动检查完成</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>通过表格和图形分析调查结果</li><li>按类别分组调查结果并创建概括表</li><li>在图表和图表中显示主要指标</li><li>通过比较视觉和数值结果形成社会学结论</li></ol></div></div><div class="pyto"><p>在每个结论旁边问三个问题： <b>有多少人？</b> （n） 在 <b>在哪些人中？</b> （选题） <b>这是否是因果关系？</b> 如果答案是，那么我们就有了结论.</p></div></section>
-<div class="hook"><b class="q">80%的学生同意，这是一个强有力的结果吗？</b><p>如果是300人中的240人，那就是答案.如果是5个人中的4人，那么这只是一个对话.如果这个问题写成"你不同意吗？" 那它不是结果，而是问题的影响. 调查分析不仅仅是绘制图表和图形：这些数字背后的东西 <b>谁，多少以及如何</b> 艺术就是找到答案.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>根据研究问题制定问卷分析计划（问题 → 变量 → 表格 → 图表）</li><li>将回答重新编码为类别（年龄组、把李克特量表归并为 3 组）</li><li>在 Excel 和 Google Sheets 中用数据透视表（PivotTable）编制频数表、交叉表和平均值表</li><li>用发散型（diverging）堆积图呈现李克特量表的回答</li><li>对比可视化结果与数值结果，区分有依据、无依据和需要谨慎对待的结论</li><li>完成至少 6 个带自动检查的任务</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>用表格和图形分析问卷结果</li><li>按类别对问卷回答分组并制作汇总表</li><li>用图表和图形呈现主要指标</li><li>通过对比可视化结果与数值结果得出社会学结论</li></ol></div></div><div class="pyto"><p>每个结论都要问三个问题：<b>多少人？</b>（n）、<b>在哪些人中？</b>（样本）、<b>是相关还是因果？</b>三个问题都有答案，结论才算完成。</p></div></section>
+<div class="hook"><b class="q">“80 % 的大学生表示同意”——这个结果有说服力吗？</b><p>如果是 300 名学生中的 240 人——是的。如果是 5 名学生中的 4 人——那不过是闲聊。如果问题是这样问的：“你也同意，对吧？”——那就不是结果，而是提问方式造成的影响。问卷分析不只是画表作图，而是一门从数字背后找出<b>谁、多少、怎样</b>的答案的艺术。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"分析计划","d":"这份文件预先确定了每一个调查问题使用的变量，表格和图表."},
    {"t":"代码书 （codebook）","d":"每个问题 （变量） 的名称，答案选项和它们的代码 （1  女，2  男）."},
@@ -673,12 +673,12 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
-  <div class="table-wrap"><div class="cap">表12.1 . 调查分析的主要表</div>
-  <table><thead><tr><th>表格</th><th>答案问题</th><th>图表</th></tr></thead><tbody>
-    <tr><td>频率表 （单个变量）</td><td>多大？，有多少种选择呢？</td><td>柱形 / 横形 / 圆形</td></tr>
-    <tr><td>交叉表 （两个变量， % 分组）</td><td>各个群体会有所不同吗？</td><td>聚合或100% 的总量列</td></tr>
-    <tr><td>平均表 （组 × 数值变量）</td><td>哪个群体的比例更高？</td><td>列式 （中型），盒装</td></tr>
-    <tr><td>利卡特表 （多个观点 × 5级）</td><td>哪一个观点更符合？</td><td>双面组合列</td></tr>
+  <div class="table-wrap"><div class="cap">表 12.1　问卷分析的主要表格</div>
+  <table><thead><tr><th>表格</th><th>回答的问题</th><th>图表</th></tr></thead><tbody>
+    <tr><td>频数表（单变量）</td><td>“有多少？”“哪个选项最多？”</td><td>柱形图/条形图/饼图</td></tr>
+    <tr><td>交叉表（两个变量，按组计百分比）</td><td>“各群体有差异吗？”</td><td>簇状柱形图或百分比堆积柱形图</td></tr>
+    <tr><td>平均值表（群体 × 定量变量）</td><td>“哪个群体的指标更高？”</td><td>柱形图（平均值）、箱线图</td></tr>
+    <tr><td>李克特量表汇总表（多条陈述 × 5 级）</td><td>“对哪条陈述更认同？”</td><td>发散型堆积图</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"在交叉表中，以比较分组的比例计算出分组.","a":true,"e":"绝对数是欺骗性的，因为它们的群体大小不相同."},
@@ -689,43 +689,43 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="分析计划" data-sub="主题 12.1">
-  <h2>通过表格和图形分析调查结果</h2>
-  <p class="lead-p">工作目的是对学生和数字环境的调查 （60名受访者，条件数据） 的结果进行分类，概括，可视化和结论. 需要：Excel或Google Sheets，此页面上的模拟器.</p>
+  <h2>用表格和图形分析问卷结果</h2>
+  <p class="lead-p">本次任务是对教学问卷《大学生与数字环境》（60 名受访者，虚构数据）的结果进行分组、汇总、可视化并得出结论。需要 Excel 或 Google Sheets 以及本页的模拟器。</p>
 
-  <h3>样本任务1 ，代码书和分析计划</h3>
-  <div class="table-wrap"><div class="cap">表12.2 . 代码书 （简要）</div>
-  <table><thead><tr><th>一个变量</th><th>问题</th><th>答案 / 代码</th><th>刻度</th></tr></thead><tbody>
-    <tr><td>性别</td><td>您的性别</td><td>女，男</td><td>名义</td></tr>
-    <tr><td>课程</td><td>你在哪个学年？</td><td>1, 2, 3, 4</td><td>有序的</td></tr>
-    <tr><td>地区</td><td>您的永久居住地</td><td>城市，农村</td><td>名义</td></tr>
-    <tr><td>小时</td><td>你每天上网的时间有多少小时？</td><td>1 ... 9 （小时）</td><td>数量化</td></tr>
-    <tr><td>platforma</td><td>最常使用的平台</td><td>收音机，Instagram，YouTube和TikTok的使用者</td><td>名义</td></tr>
-    <tr><td>干扰</td><td>社交媒体影响了我的学习</td><td>1 完全不同意 ... 5 完全同意</td><td>顺序 （利克特）</td></tr>
+  <h3>示范任务 1：编码簿与分析计划</h3>
+  <div class="table-wrap"><div class="cap">表 12.2　编码簿（简版）</div>
+  <table><thead><tr><th>变量</th><th>问题</th><th>回答/代码</th><th>刻度</th></tr></thead><tbody>
+    <tr><td>性别</td><td>你的性别</td><td>女，男</td><td>名义</td></tr>
+    <tr><td>年级</td><td>你在读几年级？</td><td>1, 2, 3, 4</td><td>定序</td></tr>
+    <tr><td>地区</td><td>你的常住地</td><td>城市、农村</td><td>名义</td></tr>
+    <tr><td>小时</td><td>你每天上网几个小时？</td><td>1 …… 9（小时）</td><td>定量</td></tr>
+    <tr><td>platforma</td><td>你最常用的平台</td><td>Telegram、Instagram、YouTube、TikTok</td><td>名义</td></tr>
+    <tr><td>干扰</td><td>“社交网络妨碍我的学习”</td><td>1 — 完全不同意 …… 5 — 完全同意</td><td>定序（李克特）</td></tr>
   </tbody></table></div>
-  <div class="table-wrap"><div class="cap">表12.3 . 分析计划</div>
+  <div class="table-wrap"><div class="cap">表 12.3　分析计划</div>
   <table><thead><tr><th>研究问题</th><th>变量</th><th>表格</th><th>图表</th></tr></thead><tbody>
-    <tr><td>学生们最喜欢哪个平台？</td><td>platforma</td><td>频数</td><td>横向的列</td></tr>
-    <tr><td>T2. 在线时间是否会随着课程的升级而变化？</td><td>课程 × 小时</td><td>平均值</td><td>列式 （按课程顺序）</td></tr>
-    <tr><td>问3：女性和男性在选择平台上有什么不同？</td><td>性别 × 平台</td><td>交叉表，% 的行</td><td>聚合的列</td></tr>
-    <tr><td>问4：学生们认为社交网络是学习的障碍吗？</td><td>干扰 （重新编码）</td><td>频率，按组分</td><td>双面组合列</td></tr>
+    <tr><td>T1. 大学生更常选择哪个平台？</td><td>platforma</td><td>词频</td><td>水平条形图</td></tr>
+    <tr><td>T2. 上网时间是否随年级升高而变化？</td><td>年级 × 时长</td><td>平均值</td><td>柱形图（按年级顺序）</td></tr>
+    <tr><td>T3. 女生和男生在平台选择上有差异吗？</td><td>jins × platforma</td><td>交叉表，行 %</td><td>簇状柱形图</td></tr>
+    <tr><td>T4. 大学生是否认为社交网络妨碍学习？</td><td>xalaqit（重新编码后）</td><td>分组频数</td><td>发散型堆积图</td></tr>
   </tbody></table></div>
-  <div class="w-order" data-title="1. 分析阶段" data-desc="分析调查结果的步骤要有序."><script type="application/json">
+  <div class="w-order" data-title="1. 分析阶段" data-desc="把分析问卷结果的各阶段按正确顺序排列。"><script type="application/json">
   ["根据研究问题制定分析计划","导出答案以检查完整性和错误","重编码 （分组） 所需的变量","总表：频率，交叉表，平均值","在图表中显示主要指标","通过比较数字和图片，并根据n的限制得出结论"]
   </script></div>
 </section>
 
-<section class="sec" data-toc="组合和汇总表" data-sub="主题 12.2">
-  <h2>按类别分组调查结果并创建概括表</h2>
-  <p class="lead-p">两个步骤： <b>重编码</b> （回复放大），然后 <b>总表</b> （自动总结）</p>
+<section class="sec" data-toc="分组与数据透视表" data-sub="主题 12.2">
+  <h2>按类别对问卷回答分组并制作汇总表</h2>
+  <p class="lead-p">分两步：先<b>重新编码</b>（合并归类回答），再做<b>数据透视表</b>（自动汇总）。</p>
 
-  <h3>重编码</h3>
+  <h3>重新编码</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">利克特 15 → 3组</h4><p style="margin:0">12 → 不粉色， 3 → 中性， 45 → 粉色. <code>=IF(F2&lt;=2;"Rozi emas";IF(F2=3;"Neytral";"Rozi"))</code></p></div>
-    <div class="card"><h4 style="margin-top:0">时间 → 组</h4><p style="margin:0">≤ 2 → 2小时， 34 → 34小时， ≥ 5 → 5+小时. Excel： <code>=IF(D2&lt;=2;"2 soatgacha";IF(D2&lt;=4;"3–4 soat";"5+ soat"))</code></p></div>
+    <div class="card"><h4 style="margin-top:0">李克特 1–5 → 3 组</h4><p style="margin:0">1–2 → 「Rozi emas」，3 → 「Neytral」，4–5 → 「Rozi」。Excel：<code>=IF(F2&lt;=2;"Rozi emas";IF(F2=3;"Neytral";"Rozi"))</code></p></div>
+    <div class="card"><h4 style="margin-top:0">时长 → 分组</h4><p style="margin:0">≤ 2 → 「2 soatgacha」，3–4 → 「3–4 soat」，≥ 5 → 「5+ soat」。Excel：<code>=IF(D2&lt;=2;"2 soatgacha";IF(D2&lt;=4;"3–4 soat";"5+ soat"))</code></p></div>
   </div>
-  <div class="callout note"><span class="ct">备注</span><p>在 Excel 中的俄语/乌克兰语区域设置中，公式中的参数 <b>点状柱</b> (<code>;</code>） 在英语设置中 <b>一个</b> (<code>,</code>Google Sheets也可以根据帐户设置的区域进行分类.</p></div>
+  <div class="callout note"><span class="ct">说明</span><p>在 Excel 的乌兹别克语/俄语区域设置中，公式参数用<b>分号</b>（<code>;</code>）分隔，在英语设置中用<b>逗号</b>（<code>,</code>）分隔。Google Sheets 同样依据表格设置的区域。</p></div>
 
-  <div class="w-py" id="py-1" data-title="2. 重编码利卡特答案" data-stdin="8\n1\n4\n5\n3\n2\n4\n4\n5" data-desc="在第一行，答案数为n个，然后是n个分 （15）. 12 不等式，3 中性，4 5 等式. 在三行，组：取出 （P%） 的数量 （P被整数包成），顺序： 不等式， 中性， 等式. 然后，网： X 等式 %减去不等式% （含百分比差值，表示+25， -10， +0）.">
+  <div class="w-py" id="py-1" data-title="2. 对李克特回答重新编码" data-stdin="8\n1\n4\n5\n3\n2\n4\n4\n5" data-desc="第一行输入回答数 n，之后是 n 个分值（1–5）。1–2 为「Rozi emas」，3 为「Neytral」，4–5 为「Rozi」。分三行输出「Guruh: soni (P%)」（P 四舍五入为整数），顺序为 Rozi emas、Neytral、Rozi。然后输出「Netto: X」，即 Rozi % 减 Rozi emas %（舍入后百分比之差，带符号：+25、-10、+0）。">
   <script type="text/plain" class="kod">
 n = int(input())
 guruh = {"Rozi emas": 0, "Neytral": 0, "Rozi": 0}
@@ -753,32 +753,32 @@ for nom, soni in guruh.items():
     print(f"{nom}: {soni} ({foiz[nom]}%)")
 print(f"Netto: {foiz['Rozi'] - foiz['Rozi emas']:+d}")
   </script></div>
-  <div class="callout warn"><span class="ct">注意： 在Python中圆</span><p>在Python的 <code>round()</code> 函数最接近于.5 <b>一对</b> 周边数 （银行周边）： <code>round(12.5) = 12</code>, <code>round(62.5) = 62</code>. 在Excel的 <code>ОКРУГЛ/ROUND</code> 其他 <code>13</code> 和第 <code>63</code> 因此，在应用程序和Excel中，结果可能会有1个差异.</p></div>
+  <div class="callout warn"><span class="ct">注意：Python 中的舍入</span><p>Python 的 <code>round()</code> 函数把“.5”舍入到最近的<b>偶数</b>（银行家舍入法）：<code>round(12.5) = 12</code>，<code>round(62.5) = 62</code>。而 Excel 的 <code>ОКРУГЛ/ROUND</code> 得到 <code>13</code> 和 <code>63</code>。因此程序和 Excel 的结果可能相差 1——要清楚报告中用的是哪种方法。</p></div>
 
-  <h3>总结表 （PivotTable）： 一步一个步</h3>
+  <h3>数据透视表（PivotTable）：分步操作</h3>
   <div class="tabs">
     <div class="tab" data-label="Microsoft Excel">
       <ol class="steps">
-        <li><div class="st-title">选择数据</div><p>点击表中的任意一个单元格 （标题在第一个行，没有空的行）.</p></li>
-        <li><div class="st-title">添加总表</div><p><b>插件 → 汇总表</b> （Insert → PivotTable） → 在一个新的表.</p></li>
-        <li><div class="st-title">抽取字段</div><p>在右面板中的字段 <b>列表</b> （排列） <b>标签大小</b> （列） <b>标签： 的</b> （价值） <b>过器</b> 拖动到过器区域.</p></li>
-        <li><div class="st-title">选择帐户类型</div><p>值中的面积 → <b>字体的参数值</b>： Количество （Count）， Среднее （Average）; 补充计算 → <b>按行% 的火量</b>.</p></li>
-        <li><div class="st-title">组合图表</div><p>分析 → <b>汇编图</b> （PivotChart） 一个连接图表.</p></li>
+        <li><div class="st-title">选定数据</div><p>点击表格内任一单元格（第一行是表头，没有空行）。</p></li>
+        <li><div class="st-title">插入数据透视表</div><p><b>插件 → 汇总表</b> （Insert → PivotTable） → 在一个新的表.</p></li>
+        <li><div class="st-title">拖动字段</div><p>在右面板中的字段 <b>列表</b> （排列） <b>标签大小</b> （列） <b>标签： 的</b> （价值） <b>过器</b> 拖动到过器区域.</p></li>
+        <li><div class="st-title">选择计算类型</div><p>值中的面积 → <b>字体的参数值</b>： Количество （Count）， Среднее （Average）; 补充计算 → <b>按行% 的火量</b>.</p></li>
+        <li><div class="st-title">数据透视图</div><p>分析 → <b>汇编图</b> （PivotChart） 一个连接图表.</p></li>
       </ol>
     </div>
     <div class="tab" data-label="Google Sheets">
       <ol class="steps">
-        <li><div class="st-title">范围</div><p>设置数据范围 （例如 <code>A1:G61</code>).</p></li>
-        <li><div class="st-title">插入 → 中枢表</div><p>新页面 → 创建.</p></li>
-        <li><div class="st-title">列 / 值 / 过器</div><p>在右边的编辑器中，使用Add键添加字段.</p></li>
-        <li><div class="st-title">Summarize by 和 显示为</div><p>值： <b>摘要 by</b> COUNTA 或 AVERAGE; <b>显示为</b> % 的行.</p></li>
-        <li><div class="st-title">图表</div><p>选择一个总表，然后 Insert → Chart.</p></li>
+        <li><div class="st-title">范围</div><p>选定数据区域（例如 <code>A1:G61</code>）。</p></li>
+        <li><div class="st-title">Insert → Pivot table</div><p>«New sheet» → Create。</p></li>
+        <li><div class="st-title">Rows / Columns / Values / Filters</div><p>在右侧编辑器中用“Add”按钮添加字段。</p></li>
+        <li><div class="st-title">Summarize by 与 Show as</div><p>Values：<b>Summarize by</b> 选 COUNTA 或 AVERAGE；<b>Show as</b> 选 «% of row»。</p></li>
+        <li><div class="st-title">图表</div><p>选中数据透视表后执行 Insert → Chart。</p></li>
       </ol>
     </div>
   </div>
 
-  <h3>独立任务：模拟组合表</h3>
-  <p>下面是60个受访者的数据 （有条件）. 选择行，列，值和过器. 图表和图表将立即更新. 完成三项任务 <span class="xp">每个 + 15 张</span></p>
+  <h3>独立任务：数据透视表模拟器</h3>
+  <p>下面是 60 名受访者的数据（虚构）。选择行、列、值和筛选条件，表格和图表会立即更新。请完成三项任务 <span class="xp">每项 +15 XP</span></p>
 
   <div class="card" id="a12-pv">
     <style>
@@ -799,20 +799,20 @@ print(f"Netto: {foiz['Rozi'] - foiz['Rozi emas']:+d}")
       #a12-pv details{margin:6px 0}
       #a12-pv pre{max-height:160px;overflow:auto;font-size:11px}
     </style>
-    <h4 style="margin-top:0">PivotTable模拟器</h4>
+    <h4 style="margin-top:0">🧮 数据透视表（PivotTable）模拟器</h4>
     <div class="a12-ms"></div>
     <div class="a12-task"></div>
-    <details><summary>查看原始数据 （60行）</summary><pre class="code a12-raw"></pre></details>
+    <details><summary>查看原始数据（60 行）</summary><pre class="code a12-raw"></pre></details>
     <div class="a12-f">
-      <label>排列 （row）<select class="a12-r"></select></label>
-      <label>专 （Columns）<select class="a12-c"></select></label>
-      <label>值 （Values）<select class="a12-v"><option value="cnt">数字表示</option><option value="row">在 % 行中</option><option value="col">按% 的列</option><option value="avg">平均时间 （Average）</option></select></label>
+      <label>行（Rows）<select class="a12-r"></select></label>
+      <label>列（Columns）<select class="a12-c"></select></label>
+      <label>值（Values）<select class="a12-v"><option value="cnt">计数（Count）</option><option value="row">按行 %</option><option value="col">按列 %</option><option value="avg">平均时长（Average）</option></select></label>
       <label>过器<select class="a12-fl"></select></label>
     </div>
     <div class="a12-tab"></div>
     <div class="a12-ch"></div>
-    <div class="row" style="margin-top:8px"><button class="btn sm primary a12-chk" type="button">✓检查任务</button></div>
-    <div class="a12-res">选择一个任务并设置它.</div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a12-chk" type="button">✓ 检查任务</button></div>
+    <div class="a12-res">选择任务并进行设置。</div>
   </div>
   <script>
   (function(){
@@ -876,28 +876,28 @@ print(f"Netto: {foiz['Rozi'] - foiz['Rozi emas']:+d}")
   </script>
 </section>
 
-<section class="sec" data-toc="在图表中显示" data-sub="主题 12.3">
-  <h2>在图表和图表中显示主要指标</h2>
-  <p class="lead-p">不是所有表格都能在报告中找到答案，而只是研究问题. <b>基本指标</b> 通常只需要四倍六的图表就够了.</p>
+<section class="sec" data-toc="用图表呈现" data-sub="主题 12.3">
+  <h2>用图表和图形呈现主要指标</h2>
+  <p class="lead-p">报告中不必把所有表格都画成图，只需把回答研究问题的<b>关键指标</b>做成图表。通常 4–6 张就够了。</p>
 
-  <div class="w-match" data-title="3. 指标 → 图" data-desc="在分析图中，对应每个结果的图表."><script type="application/json">
-  [["平台评分 （单回复率）","选择的水平列"],["课程平均在线时间","列式 （按课程顺序）"],["女/男 × 平台 （% 的排）","聚合或100% 的总量列"],["5个意见的同意度 （利克尔特）","双边 （隔离） 积分列"],["每天在线时间分布 （19小时）","Gistogramma"]]
+  <div class="w-match" data-title="3. 指标 → 图表" data-desc="为分析计划中的每项结果配对合适的图表。"><script type="application/json">
+  [["平台评分 （单回复率）","选择的水平列"],["课程平均在线时间","柱形图（按年级顺序）"],["女/男 × 平台 （% 的排）","簇状柱形图或百分比堆积柱形图"],["5个意见的同意度 （利克尔特）","双边 （隔离） 积分列"],["每天在线时间分布 （19小时）","Gistogramma"]]
   </script></div>
 
-  <h3>模拟器： 利卡特图</h3>
-  <p>显示利卡特答案的最佳方式 <b>双面组合柱</b>不粉红的左边，粉红的右边，中立的中心. 一看就能看到哪些观点得到了支持，哪些被拒绝. 请尝试更改设置 （数字是有条件的，n=120）.</p>
+  <h3>模拟器：李克特图</h3>
+  <p>展示李克特回答最方便的方式是<b>发散型堆积图</b>：“不同意”向左，“同意”向右，中立居中。一眼就能看出哪条陈述得到支持、哪条遭到否定。试着改一改设置（数字为虚构，n = 120）。</p>
   <div class="card" id="a12-lk">
     <style>
       #a12-lk .a12-c{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0}
       #a12-lk .a12-c label{display:inline-flex;gap:6px;align-items:center}
       #a12-lk .a12-o{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
     </style>
-    <h4 style="margin-top:0">利克特：双边图</h4>
+    <h4 style="margin-top:0">📊 李克特：发散型图</h4>
     <div class="a12-c">
       <label><input type="radio" name="a12m" value="div" checked> 双向</label>
-      <label><input type="radio" name="a12m" value="stk"> 简单的 100% 汇总</label>
-      <label><input type="checkbox" class="a12-srt"> 根据色进行排序</label>
-      <label><input type="checkbox" class="a12-net"> 显示净指数</label>
+      <label><input type="radio" name="a12m" value="stk"> 普通百分比堆积图</label>
+      <label><input type="checkbox" class="a12-srt"> 按“同意”排序</label>
+      <label><input type="checkbox" class="a12-net"> 显示净值指标</label>
     </div>
     <div class="a12-sv"></div>
     <div class="a12-o"></div>
@@ -937,20 +937,20 @@ print(f"Netto: {foiz['Rozi'] - foiz['Rozi emas']:+d}")
 </section>
 
 <section class="sec" data-toc="形成结论" data-sub="主题 12.4">
-  <h2>通过比较视觉和数值结果形成社会学结论</h2>
-  <p class="lead-p">图表告诉你看起来像什么，表则告诉你有多少. 当两者一致并考虑了限制时，结论是可靠的.</p>
+  <h2>通过对比可视化结果与数值结果得出社会学结论</h2>
+  <p class="lead-p">图表说明“看到了什么”，表格说明“具体是多少”。当二者相互吻合且考虑了局限时，结论才可靠。</p>
 
-  <h3>样本任务2 . 构建结论</h3>
+  <h3>示范任务 2：构建结论</h3>
   <ol class="steps">
-    <li><div class="st-title">从图表中查看模式</div><p>从第一课到第四课的学分都在下降.</p></li>
-    <li><div class="st-title">从表中通过数字验证</div><p>平均5.2小时到3.5小时，然后写下每个组的n.</p></li>
-    <li><div class="st-title">评估差异大小</div><p>2 p.p. 差异几乎没有;20 p.p. 很明显.小的n是大概的.</p></li>
-    <li><div class="st-title">选择边界</div><p>在这项调查中，有60人不是所有的学生.</p></li>
-    <li><div class="st-title">不是原因，而是关联</div><p>随着课程的增加，有所下降;这可能是由于学习量，工作或其他因素造成的，但需要检查.</p></li>
+    <li><div class="st-title">从图表中看出规律</div><p>“从一年级到四年级，柱子逐渐降低”。</p></li>
+    <li><div class="st-title">用表中的数字加以证实</div><p>写明“平均从 5.2 小时降到 3.5 小时”以及每组的 n。</p></li>
+    <li><div class="st-title">评估差异大小</div><p>相差 2 个百分点几乎等于没有差异；相差 20 个百分点则很明显。n 较小时要注明“大致”。</p></li>
+    <li><div class="st-title">样本的局限</div><p>“在本次调查的参与者中……”——60 个人并不代表“所有大学生”。</p></li>
+    <li><div class="st-title">是相关，不是因果</div><p>“随着年级升高观察到下降趋势；可能与课业负担、工作或其他因素有关，但还需验证”。</p></li>
   </ol>
 
-  <h3>独立委托：结论裁判</h3>
-  <p>下面的图表和基于它的七个结论. <b>基本的</b>, <b>需要注意的是</b> 或根据 <b>没有理由</b> 评价为 <span class="xp">+ 20 个 XP</span></p>
+  <h3>独立任务：结论裁判</h3>
+  <p>下面是一个表格和据此得出的 7 条结论。请把每条评为<b>有依据</b>、<b>需谨慎</b>或<b>无依据</b> <span class="xp">+20 XP</span></p>
   <div class="card" id="a12-hakam">
     <style>
       #a12-hakam table{width:100%;border-collapse:collapse;font-size:.92rem;margin-bottom:10px}
@@ -963,16 +963,16 @@ print(f"Netto: {foiz['Rozi'] - foiz['Rozi emas']:+d}")
       #a12-hakam .a12-e{font-size:.88rem;margin-top:4px}
       #a12-hakam .a12-tot{font:700 1rem var(--f-mono);margin-top:8px}
     </style>
-    <h4 style="margin-top:0">️ 总结裁判</h4>
-    <div class="table-wrap"><table><thead><tr><th>指标</th><th>一级课程 （n=15）</th><th>课程2 （n=15）</th><th>3 课程 （n=15）</th><th>4 课程 （n=15）</th></tr></thead><tbody>
-      <tr><td>平均在线时间，小时</td><td>5,2</td><td>4,6</td><td>4,1</td><td>3,5</td></tr>
-      <tr><td>5个+小时的份额，%</td><td>47</td><td>40</td><td>27</td><td>20</td></tr>
-      <tr><td>赞同同意， %</td><td>53</td><td>47</td><td>40</td><td>33</td></tr>
-      <tr><td>主要平台  Telegram， %</td><td>40</td><td>40</td><td>47</td><td>47</td></tr>
+    <h4 style="margin-top:0">⚖️ 结论裁判</h4>
+    <div class="table-wrap"><table><thead><tr><th>指标</th><th>一年级（n=15）</th><th>二年级（n=15）</th><th>三年级（n=15）</th><th>四年级（n=15）</th></tr></thead><tbody>
+      <tr><td>平均上网时间（小时）</td><td>5,2</td><td>4,6</td><td>4,1</td><td>3,5</td></tr>
+      <tr><td>“5 小时以上”占比，%</td><td>47</td><td>40</td><td>27</td><td>20</td></tr>
+      <tr><td>“造成妨碍”——同意，%</td><td>53</td><td>47</td><td>40</td><td>33</td></tr>
+      <tr><td>主要平台为 Telegram，%</td><td>40</td><td>40</td><td>47</td><td>47</td></tr>
     </tbody></table></div>
-    <p style="margin:0 0 6px;color:var(--text-2);font-size:.88rem">此外，37%的女性和13%的男性表示Instagram是他们的主要平台 （n = 30）.</p>
+    <p style="margin:0 0 6px;color:var(--text-2);font-size:.88rem">另外：37 % 的女生和 13 % 的男生把 Instagram 列为主要平台（各 n = 30）。来源：教学问卷，虚构数据。</p>
     <div class="a12-list"></div>
-    <div class="row" style="margin-top:8px"><button class="btn sm primary a12-hk" type="button">✓检查价格</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a12-hk" type="button">✓ 检查评定</button></div>
     <div class="a12-tot"></div>
   </div>
   <script>
@@ -995,8 +995,8 @@ print(f"Netto: {foiz['Rozi'] - foiz['Rozi emas']:+d}")
   })();
   </script>
 
-  <div class="w-quiz" data-title="4. 结论撰写规则"><script type="application/json">
-  [{"q":"哪个表达式是最准确的选择界限？","o":["在这项调查中，有...","«Barcha yoshlar…»","«Hamma biladiki…»","«O‘zbekiston jamiyatida…»"],"a":0,"e":"结果只是关于被问到的人."},
+  <div class="w-quiz" data-title="4. 撰写结论的规则"><script type="application/json">
+  [{"q":"哪个表达式是最准确的选择界限？","o":["“在本次调查的参与者中……”","«Barcha yoshlar…»","«Hamma biladiki…»","«O‘zbekiston jamiyatida…»"],"a":0,"e":"结果只是关于被问到的人."},
    {"q":"Diagrammada farq katta ko‘rinyapti, jadvalda esa u 2 p.p. Nima qilish kerak?","o":["检查箭头边缘：可能不是从0开始的","Diagrammaga ishonish","Jadvalni o‘chirish","将差异写成 急"],"a":0,"e":"Vizual va sonli natija mos kelishi kerak; nomuvofiqlik — xato belgisi."},
    {"q":"为什么总结在 n 旁边？","o":["让学生评估结果的可靠性","选择更长的文本","要求是这样的，没有意义","隐藏百分比"],"a":0,"e":"百分之六十是三到五人，或者300到500人的差异."}]
   </script></div>
@@ -1005,23 +1005,23 @@ print(f"Netto: {foiz['Rozi'] - foiz['Rozi emas']:+d}")
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>在报告中直接添加每个问题自动图表 （Google Forms Summary）</td><td>组没有差异，圈子多，没有结论</td><td>分析计划的交叉表和选择图</td></tr>
-    <tr><td>错误方向的百分比</td><td>获取其他问题的答案</td><td>如果组在行中 ，则按% 的行</td></tr>
-    <tr><td>只有平均利卡分</td><td>隐藏一个封装</td><td>分布 + 净值</td></tr>
-    <tr><td>小组 （n） &lt; 30） 百分比转化为强有力的结论</td><td>随机差异将会是隐藏的</td><td>显示n，写成"估计".</td></tr>
-    <tr><td>总结60人参与的调查结果为"公众意见"</td><td>代表性失效</td><td>在这项调查中，有...</td></tr>
-    <tr><td>没有更新汇总表 （添加了新的答案）</td><td>旧结果</td><td>转移表 → 更新</td></tr>
+    <tr><td>把每道题的自动图表（Google Forms“Summary”）直接放进报告</td><td>看不出群体差异、饼图一大堆、没有结论</td><td>按分析计划做交叉表和精选图表</td></tr>
+    <tr><td>交叉表中百分比方向算错</td><td>得到的是另一个问题的答案</td><td>群体放在行上时用行 %</td></tr>
+    <tr><td>李克特题只看平均分</td><td>两极分化被掩盖</td><td>分布 + 净值指标</td></tr>
+    <tr><td>用小群体（n &lt; 30）的百分比下强结论</td><td>偶然差异被当成“新发现”</td><td>标明 n，写上“大致”</td></tr>
+    <tr><td>把 60 人的调查概括为“社会舆论”</td><td>代表性受损</td><td>“在本次调查的参与者中……”</td></tr>
+    <tr><td>数据透视表未刷新（已新增回答）</td><td>结果仍是旧的</td><td>转移表 → 更新</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>主人级别： 交叉表格生成器</h3>
-    <p>该程序将读取第一个行中的 n 个答案，然后在第 n 个行中读取一对"小组回答" （例如： <code>Ayol Instagram</code>） 列出每个组的 （按字母顺序）： <b>所有的</b> 答案的选择 （按字母顺序排列，即使在这个群体中并不常见） 是0.0%，分别以百分比和一个小数为单位. <span class="xp">+ 50 XP 的时间</span></p>
+    <h3>Boss level：交叉表生成器</h3>
+    <p>程序从第一行读取回答数 n，之后是 n 行「guruh javob」数据对（例如 <code>Ayol Instagram</code>）。对每个群体（按字母顺序）输出一行：群体名称、n 以及<b>全部</b>回答选项（按字母顺序，即使该群体中未出现也输出 0.0%）的行百分比，保留 1 位小数，用“ | ”分隔。<span class="xp">+50 XP</span></p>
     <pre class="code"><span class="code-cap">示例输出</span>Ayol (n=4): Instagram 50.0% | Telegram 50.0% | YouTube 0.0%
 Erkak (n=2): Instagram 0.0% | Telegram 50.0% | YouTube 50.0%</pre>
-    <div class="w-py" id="py-2" data-title="交叉表格生成器" data-stdin="6\nAyol Instagram\nErkak YouTube\nAyol Telegram\nAyol Instagram\nErkak Telegram\nAyol Telegram" data-rows="14">
+    <div class="w-py" id="py-2" data-title="交叉表生成器" data-stdin="6\nAyol Instagram\nErkak YouTube\nAyol Telegram\nAyol Instagram\nErkak Telegram\nAyol Telegram" data-rows="14">
     <script type="text/plain" class="kod">
 n = int(input())
 juftlar = []
@@ -1048,13 +1048,13 @@ for g in guruhlar:
         qism.append(f"{j} {ichida.count(j) / len(ichida) * 100:.1f}%")
     print(f"{g} (n={len(ichida)}): " + " | ".join(qism))
     </script></div>
-    <p><b>下一步：</b> 在Google Sheets中使用Pivot table （Show as： % of row） 创建相同的表格，并检查结果是否一致.</p>
+    <p><b>下一步：</b>在 Google Sheets 中用 Pivot table 做同样的表（«Show as: % of row»），检查结果是否一致。</p>
   </div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"在 Excel 中，在总和表中，何时选择%？","o":["参数值 → 额外的计算 → % 的总和","Вставка → Диаграмма","Данные → Фильтр","Главная → Шрифт"],"a":0,"e":"在值域设置中."},
    {"q":"如何将15的答案重新编码为3组？","o":["12不同意，3个中立，45赞成","1个不同意， 24个中立，5个赞成.","1–3 rozi emas, 4–5 rozi","Qayta kodlanmaydi"],"a":0,"e":"标准对称分组."},
    {"q":"净值+40意味着什么？","o":["Rozilar ulushi rozi emaslardan 40 p.p. ko‘p","40 kishi rozi","40 % neytral","O‘rtacha ball 4,0"],"a":0,"e":"Netto = rozi % − rozi emas %."},
@@ -1066,42 +1066,42 @@ for g in guruhlar:
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>什么是调查分析计划，为什么我们需要它？</summary><p>这份文件预先确定了每个研究问题的变量，表格和图表; 它使分析有序和有针对性，避免不必要的表格.</p></details>
-    <details class="qa"><summary>这本密码书显示了什么？</summary><p>变量名称，问题文本，答案选项和代码，尺度表.</p></details>
-    <details class="qa"><summary>重编码是什么？给一个例子.</summary><p>将答案分为大小的类别：确切年龄 → 年龄组; 利卡特15 → 不赞成/中立/同意.</p></details>
-    <details class="qa"><summary>一个 PivotTable 包含了哪些字段？</summary><p>行，列，值 （Values 数量，平均值，百分比） 和过器.</p></details>
-    <details class="qa"><summary>如何可视化这些答案？</summary><p>双面积分柱：左边不，右边中立;另外是净值.</p></details>
-    <details class="qa"><summary>仅仅依靠平均分数是危险的</summary><p>隐藏了平均偏差：如果一半是1，一半是5，那么平均值就是3.</p></details>
-    <details class="qa"><summary>什么是基本结论的证据？</summary><p>视觉和数值结果一致;差异大小足够大;n个群体被列出;样本边界明确;相关性而不是因果关系.</p></details>
-    <details class="qa"><summary>如何解释小组的结果？</summary><p>给出一个绝对数，并使用一些谨慎的表达式，比如"估计"， "趋势正在观察中".</p></details>
+    <details class="qa"><summary>什么是问卷分析计划？为什么需要它？</summary><p>它是一份事先为每个研究问题确定变量、表格和图表的文件；使分析有序、有的放矢，避免做无用的表。</p></details>
+    <details class="qa"><summary>编码簿中要列明哪些内容？</summary><p>变量名、问题原文、回答选项及其代码、测量尺度。</p></details>
+    <details class="qa"><summary>什么是重新编码？请举例。</summary><p>把回答归并为更大的类别：具体年龄 → 年龄组；李克特 1–5 → “不同意/中立/同意”。</p></details>
+    <details class="qa"><summary>数据透视表（PivotTable）由哪些字段区域组成？</summary><p>行（Rows）、列（Columns）、值（Values——计数、平均值、百分比）和筛选器（Filters）。</p></details>
+    <details class="qa"><summary>李克特回答如何可视化？</summary><p>发散型堆积图：“不同意”向左，“同意”向右，中立居中；另外给出净值指标。</p></details>
+    <details class="qa"><summary>为什么只依赖平均分很危险？</summary><p>平均分会掩盖两极分化：即使一半打 1 分、一半打 5 分，平均分仍是 3。</p></details>
+    <details class="qa"><summary>有依据的结论有哪些特征？</summary><p>可视化结果与数值结果一致；差异足够大；标明了各组的 n；样本局限清楚；说的是相关而非因果。</p></details>
+    <details class="qa"><summary>小群体的结果应如何解读？</summary><p>标明 n，百分比与绝对数一并给出，并使用“大致”“观察到某种趋势”等谨慎措辞。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题： <b>数字社会学研究方法和在线数据收集</b> （12小时）. 根据您的选择，进行68问的Google表格调查 （至少30名受访者） 或使用老师提供的预备资料. 准备一个分析计划，代码书，至少3个总和表 （点数表，交叉表，平均值或利卡特），以及3个图表，57句结论. 在Discord上发送Google 页面链接到课程帖子.</p>
+  <p>课程大纲中的自主学习主题：<b>“数字社会学研究方法与在线数据收集”</b>（12 学时）。按照你的题目版本，用 Google Forms 做一次含 6–8 个问题的问卷调查（至少 30 名受访者），或使用教师提供的现成数据。准备分析计划、编码簿、至少 3 个数据透视表（频数、交叉表、平均值或李克特）和 3 张图表，并写 5–7 句结论。把 Google Sheets 链接发到 Discord 上本课的帖子里。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["学生对睡眠模式和学习效率的看法 （按课程和性别）.","学生的新闻来源和信任度 （利卡特）.","在线购物习惯：平台和购买频率 （按地区）.","校园服务的满意度 （食堂，图书馆，Wi-Fi） 是一个利卡特级别.","学生的休时间：活动类型和性别差异.","学生与额外的工作和学习的协调 （按课程）.","阅读习惯：每个月的书籍数量和类型 （课程平均值）.","运动和健康生活方式：每周活动 （按性别）.","未来的职业计划：国家，私营部门，海外，自己的企业 （按地区）.","数字安全习惯：密码，两步验证.","人工智能在学习中的应用与应对.","公共交通的使用和满足 （按地区）."]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>编制了分析计划和代码书，重新编码正确</td><td>1</td></tr>
-    <tr><td>3个总和表是正确的 （指数方向，n）</td><td>2</td></tr>
-    <tr><td>3 个图表是合适的类型和正确的形式</td><td>1</td></tr>
-    <tr><td>根据结论：以数字，样本边界和限制</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>已制定分析计划和编码簿，重新编码正确</td><td>1</td></tr>
+    <tr><td>3 个数据透视表正确（百分比方向、标明 n）</td><td>2</td></tr>
+    <tr><td>3 张类型恰当、格式规范的图表</td><td>1</td></tr>
+    <tr><td>结论有依据：有数字、说明样本范围和局限</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>计划第一</b>问题 → 变量 → 表格 → 图表</div>
-    <div><b>代码书</b>每一个变量，答案和标杆都被记录下来.</div>
-    <div><b>重编码</b>利克特是12 / 3 / 45;小时 → 分组.</div>
-    <div><b>时间表</b>行，列，值 （数量，% ，平均），过器</div>
-    <div><b>这样</b>两面的总和是柱子+净值;不要被平均值所欺骗.</div>
-    <div><b>数字 + 图片</b>视觉效果和数量都应该一致.</div>
-    <div><b>谨慎的结论</b>n是选择边界，关系≠因果.</div>
+    <div><b>计划先行</b>问题 → 变量 → 表格 → 图表。</div>
+    <div><b>编码簿</b>每个变量、回答和尺度都要记录在案。</div>
+    <div><b>重新编码</b>李克特 1–2 / 3 / 4–5；时长 → 分组。</div>
+    <div><b>PivotTable</b>Rows、Columns、Values（计数、%、平均值）、Filters。</div>
+    <div><b>李克特</b>发散型堆积图 + 净值；别被平均分骗了。</div>
+    <div><b>数字 + 图形</b>可视化结果与数值结果必须一致。</div>
+    <div><b>谨慎下结论</b>n、样本局限、相关 ≠ 因果。</div>
   </div>
 </section>
 <section class="final" id="natija">

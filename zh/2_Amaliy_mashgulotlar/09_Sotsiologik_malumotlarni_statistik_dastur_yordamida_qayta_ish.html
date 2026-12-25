@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/2_Amaliy_mashgulotlar/09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/2_Amaliy_mashgulotlar/09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html">
 </head>
 <body data-prog="rat">
-<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "amaliy", "num": 9, "prog": "rat", "title": "使用统计软件处理社会学数据。将社会学数据录入或导入统计软件环境。定义变量并执行基本的统计处理操作。以表格形式查看所得结果并作初步解释", "lead": "16个人回答了你在Google Forms上的问卷，你把结果下载成了CSV文件。现在该把它导入<b>统计软件</b>，正确定义变量，把年龄分组，输出频数、描述统计和交叉表——然后阅读结果并写出初步结论。所有这些你将在页面上的<b>“Mini-Stat”</b>模拟器（按PSPP/Jamovi的逻辑）和Python中完成，回家后再用真正的免费软件重做一遍。", "duration": "2 个学时（80 分钟）", "goals": ["可以将调查结果作为 CSV 导入统计程序", "你可以给变量一个简短的名字，一个正确的尺度和无值代码", "您可以将量变量重新编码为组", "您可以使用 Frequencies，Descriptives 和 Crosstabs 来读取输出表", "你也可以用Python编程类似的操作 （如csv，statistics，Counter）.", "能够根据小样本限制对结果进行初步解释"], "plan": ["通过统计程序处理社会学数据", "将社会学数据输入或导入到统计环境", "确定变量并执行基本的统计处理", "查看结果并初步解释"], "file": "09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "amaliy", "num": 9, "prog": "rat", "title": "使用统计软件处理社会学数据。将社会学数据录入或导入统计软件环境。定义变量并执行基本的统计处理操作。以表格形式查看所得结果并作初步解释", "lead": "16个人回答了你在Google Forms上的问卷，你把结果下载成了CSV文件。现在该把它导入<b>统计软件</b>，正确定义变量，把年龄分组，输出频数、描述统计和交叉表——然后阅读结果并写出初步结论。所有这些你将在页面上的<b>“Mini-Stat”</b>模拟器（按PSPP/Jamovi的逻辑）和Python中完成，回家后再用真正的免费软件重做一遍。", "duration": "2 个学时（80 分钟）", "goals": ["把问卷结果以 CSV 格式导入统计软件", "为变量设置简短名称、正确的测量尺度和缺失值代码", "将定量变量重新编码分组（Recode）", "执行 Frequencies、Descriptives 和 Crosstabs 分析并读懂输出表", "用 Python（csv、statistics、Counter）编程实现同样的操作", "在考虑小样本局限的前提下对结果作初步解读"], "plan": ["用统计软件处理社会学数据", "将社会学数据录入或导入统计软件环境", "定义变量并执行基本的统计处理操作", "以表格形式查看结果并作初步解读"], "file": "09_Sotsiologik_malumotlarni_statistik_dastur_yordamida_qayta_ish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◎</span><span>数字信息技术</span></a>
@@ -648,16 +648,16 @@ code{color:var(--accent)}
     <span class="chip">:ik-kitob: <b>实践课 9</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">📱 <b>数字技能</b> · 模拟器</span>
-    <span class="chip">⚡ 导入 → 标注 → 分析 → 解读</span>
+    <span class="chip">⚡ 导入 → 定义 → 分析 → 解读</span>
   </div>
   <div class="num">09</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>可以将调查结果作为 CSV 导入统计程序</li><li>你可以给变量一个简短的名字，一个正确的尺度和无值代码</li><li>您可以将量变量重新编码为组</li><li>您可以使用 Frequencies，Descriptives 和 Crosstabs 来读取输出表</li><li>你也可以用Python编程类似的操作 （如csv，statistics，Counter）.</li><li>能够根据小样本限制对结果进行初步解释</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>通过统计程序处理社会学数据</li><li>将社会学数据输入或导入到统计环境</li><li>确定变量并执行基本的统计处理</li><li>查看结果并初步解释</li></ol></div></div><div class="pyto"><p>在应用程序中点击解析键之前，请始终查看变量窗口：名称是否缩写，尺度是否正确，99是不是值？ 1分钟的检查可以节省数小时的错误搜索时间.</p></div></section>
-<div class="hook"><b class="q">为什么平均年龄为28.8岁，而几乎所有受访者都是大学生？</b><p>因为如果你不想在问卷上说出你的年龄，那么你应该写99岁.一个人写了99.这个程序认为这是真实的年龄.在16个小样本中，一个99的平均值从24.1升至28.8 <b>谈论信息时说实话</b>哪个数列是什么，哪个代码表示没有答案，哪个比例. 今天我们将会练习这些.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>把问卷结果以 CSV 格式导入统计软件</li><li>为变量设置简短名称、正确的测量尺度和缺失值代码</li><li>将定量变量重新编码分组（Recode）</li><li>执行 Frequencies、Descriptives 和 Crosstabs 分析并读懂输出表</li><li>用 Python（csv、statistics、Counter）编程实现同样的操作</li><li>在考虑小样本局限的前提下对结果作初步解读</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>用统计软件处理社会学数据</li><li>将社会学数据录入或导入统计软件环境</li><li>定义变量并执行基本的统计处理操作</li><li>以表格形式查看结果并作初步解读</li></ol></div></div><div class="pyto"><p>在软件里点击分析按钮之前，务必先看一眼 Variables 窗口：变量名够短吗？尺度对吗？99 是否已标为“缺失值”？这 1 分钟的检查能省去几个小时的找错时间。</p></div></section>
+<div class="hook"><b class="q">受访者几乎全是大学生，为什么“平均年龄算出来是 28.8”？</b><p>因为问卷中有一条规则：“如果不愿透露年龄，请填 99”，有一个人填了 99。软件把它当成了真实年龄。在 16 人的小样本里，一个“99”就把平均值从 24.1 拉高到了 28.8。使用统计软件不是按按钮，而是要<b>把数据的情况正确地告诉软件</b>：哪一列是什么、哪个代码表示“未回答”、属于哪种尺度。今天我们练的就是这个。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"CSV （分为逗号的值）","d":"这是一个直线分隔的文本表.Google Forms，Excel 和所有统计程序都能读到它."},
    {"t":"Import","d":"将外部文件导入应用程序：PSPP  File ▸ 进口数据，Jamowi  ▸ Open （CSV，XLSX，SAV）."},
@@ -673,14 +673,14 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
-  <div class="table-wrap"><div class="cap">表 9.1. 同样的操作在不同的应用程序中</div>
-  <table><thead><tr><th>操作</th><th>这里是 PSPP / SPSS</th><th>总计</th><th>Python</th></tr></thead><tbody>
-    <tr><td>导入</td><td>文件 ▸ 数据导入 ▸ 文本 （CSV）</td><td>▸ 打开文件</td><td><code>csv.DictReader</code>, <code>pd.read_csv</code></td></tr>
-    <tr><td>选择一个变量</td><td>Variable View</td><td>数据 ▸ 设置</td><td>字典 （dict） <code>astype</code></td></tr>
-    <tr><td>缺失值</td><td>失踪 ▸ 不公开： 99</td><td>设置 ▸ 缺失值： <code>== 99</code></td><td><code>if x != 99</code>, <code>na_values=[99]</code></td></tr>
-    <tr><td>重编码</td><td>Transform ▸ 在不同变量中记录</td><td>数据 ▸ 转换</td><td><code>if/elif</code> 或根据 <code>pd.cut</code></td></tr>
-    <tr><td>频率：</td><td>分析 ▸ 说明性统计 ▸ Frequencies</td><td>探索 ▸描述 （频率表）</td><td><code>Counter</code>, <code>value_counts()</code></td></tr>
-    <tr><td>交叉表</td><td>分析 ▸ 描述性统计 ▸ 交叉数据</td><td>Frequencies ▸ 独立样本 （χ2测试）</td><td><code>pd.crosstab</code></td></tr>
+  <div class="table-wrap"><div class="cap">表 9.1　同一操作在不同软件中的做法</div>
+  <table><thead><tr><th>操作</th><th>PSPP / SPSS</th><th>Jamovi</th><th>Python</th></tr></thead><tbody>
+    <tr><td>导入</td><td>File ▸ Import Data ▸ Text (CSV)</td><td>☰ ▸ Open ▸ 文件</td><td><code>csv.DictReader</code>, <code>pd.read_csv</code></td></tr>
+    <tr><td>定义变量</td><td>Variable View</td><td>Data ▸ Setup</td><td>字典（dict）、<code>astype</code></td></tr>
+    <tr><td>缺失值</td><td>Missing ▸ Discrete: 99</td><td>Setup ▸ Missing values: <code>== 99</code></td><td><code>if x != 99</code>, <code>na_values=[99]</code></td></tr>
+    <tr><td>重新编码</td><td>Transform ▸ Recode into Different Variables</td><td>Data ▸ Transform</td><td><code>if/elif</code> 或根据 <code>pd.cut</code></td></tr>
+    <tr><td>频率：</td><td>Analyze ▸ Descriptive Statistics ▸ Frequencies</td><td>Exploration ▸ Descriptives (Frequency tables)</td><td><code>Counter</code>, <code>value_counts()</code></td></tr>
+    <tr><td>交叉表</td><td>Analyze ▸ Descriptive Statistics ▸ Crosstabs</td><td>Frequencies ▸ Independent Samples (χ² test)</td><td><code>pd.crosstab</code></td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"您的年龄 （全年）   好变量的名称.","a":false,"e":"这是一个标签 . 名称必须简短且没有空格： <code>yosh</code>."},
@@ -691,44 +691,44 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="实验目的与步骤" data-sub="主题 9.1">
-  <h2>通过统计程序处理社会学数据</h2>
-  <p class="lead-p">今天的练习是一个小，但完整的统计程序循环.你会在浏览器中的模拟器中执行它，然后 （作为独立工作） 在真实程序中执行它.</p>
+  <h2>用统计软件处理社会学数据</h2>
+  <p class="lead-p">今天的课是一个小而完整的“统计软件工作流程”。你先在浏览器模拟器中完成，然后（作为自主学习）在真正的软件中完成。</p>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">🎯 实验目的</h4><p>掌握如何将在线调查结果导入统计软件，识别变量，执行基本分析和初步解释结果.</p></div>
-    <div class="card"><h4 style="margin-top:0">应用程序</h4><ul>
-      <li>页面上的Mini-Stat模拟器和Python块 （不需要安装）.</li>
-      <li>对于房子： <b>PSPP</b> （gnu.org/software/pspp） 或 <b>总计</b> 两者都是免费的，Windows/macOS/Linux.</li>
-      <li>资料来源： "青少年与在线商务"条件调查，16名受访者 （CSV）.</li>
+    <div class="card"><h4 style="margin-top:0">🎯 实验目的</h4><p>掌握把在线问卷结果导入统计软件、定义变量、进行基本分析并对结果作初步解读的技能。</p></div>
+    <div class="card"><h4 style="margin-top:0">🧰 软件</h4><ul>
+      <li>本页的“Mini-Stat”模拟器和 Python 代码块（无需安装）。</li>
+      <li>在家使用：<b>PSPP</b>（gnu.org/software/pspp）或 <b>Jamovi</b>（jamovi.org）——两者都免费，支持 Windows/macOS/Linux。</li>
+      <li>数据：虚构调查《青年与网购》，16 名受访者（CSV）。</li>
     </ul></div>
   </div>
   <h3>执行步骤</h3>
   <ol class="steps">
-    <li><div class="st-title">导入</div><p>输入CSV文本并检查行/列数 （16 × 7）.</p></li>
-    <li><div class="st-title">标记变量</div><p>简称，正确的尺寸类型 <code>yosh</code> 没有值为99</p></li>
-    <li><div class="st-title">重编码</div><p>将年龄分为1824，2534和35+.</p></li>
-    <li><div class="st-title">分析</div><p>Frequencies （在线购买）， Descriptives （年龄）， Crosstabs （地区 × 在线购买）.</p></li>
-    <li><div class="st-title">阅读和解释</div><p>在结果表上找到正确的数字，然后在3×4句中做出初步结论.</p></li>
+    <li><div class="st-title">导入</div><p>把 CSV 文本导入软件并检查行数和列数（16 × 7）。</p></li>
+    <li><div class="st-title">定义变量</div><p>简短名称、正确的测量类型、为 <code>yosh</code> 设置缺失值 99。</p></li>
+    <li><div class="st-title">重新编码</div><p>把年龄分为“18–24”“25–34”“35+”三组。</p></li>
+    <li><div class="st-title">分析</div><p>Frequencies（网购）、Descriptives（年龄）、Crosstabs（地区 × 网购）。</p></li>
+    <li><div class="st-title">读表与解读</div><p>在结果表中找到所需数字，写出 3–4 句初步结论。</p></li>
   </ol>
   <h3>报告格式</h3>
   <ul class="checklist">
-    <li data-pts="1">导入的数据和已填写变量窗口的截图</li>
-    <li data-pts="1">记录结果 （年龄组频率）</li>
-    <li data-pts="1">Frequencies，Descriptives和Crosstabs的输出表</li>
-    <li data-pts="1">与Python分析结果进行比较</li>
-    <li data-pts="1">34句初步解释 （基础，数字和限制）</li>
+    <li data-pts="1">导入的数据和填好的 Variables 窗口的截图</li>
+    <li data-pts="1">Recode 结果（yosh_guruh 的频数）</li>
+    <li data-pts="1">Frequencies、Descriptives 和 Crosstabs 输出表</li>
+    <li data-pts="1">与 Python 分析结果的对比</li>
+    <li data-pts="1">3–4 句初步解读（基数、数字、局限）</li>
   </ul>
 </section>
 
-<section class="sec" data-toc="输入和导入" data-sub="主题 9.2">
-  <h2>将社会学数据输入或导入到统计环境</h2>
-  <p class="lead-p">有两种方式来输入数据： <b>手动输入</b> （纸质问卷） 和 <b>导入的</b> 网上查询几乎总是使用第二种方法.</p>
+<section class="sec" data-toc="录入与导入" data-sub="主题 9.2">
+  <h2>将社会学数据录入或导入统计软件环境</h2>
+  <p class="lead-p">把数据弄进软件有两种方式：<b>手工录入</b>（纸质问卷）和<b>导入</b>（Google Forms、Excel、CSV）。在线调查几乎总是用第二种。</p>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">✍ 手动输入</h4><p>首先创建变量，然后在数据窗口中排列输入.为了减少错误，两个人分别输入并对比结果.</p></div>
-    <div class="card"><h4 style="margin-top:0">导入</h4><p>Google Forms ▸ 答案 ▸ 表格 ▸ 文件 ▸ 下载 CSV. 在程序中： 文件 ▸ 导入数据. 请检查分隔符 （垂直），前行名称，并确保编码为 UTF-8.</p></div>
+    <div class="card"><h4 style="margin-top:0">✍ 手工录入</h4><p>先创建变量（Variables），再在 Data 窗口逐行录入。为减少错误，可由两人分别录入后比对结果。</p></div>
+    <div class="card"><h4 style="margin-top:0">📥 导入</h4><p>Google Forms ▸ 回复 ▸ Sheets ▸ File ▸ Download ▸ CSV。在软件中：File ▸ Import Data。检查分隔符为逗号、第一行是变量名、编码为 UTF-8。</p></div>
   </div>
-  <div class="callout warn"><span class="ct">CSV 的陷</span><p>1） 问题文本的字段名称是长且空; 2） 如果答案中包含一个小数点，它会被取代为一个整数. 3） 如果答案中有个圆柱，它将被添加到句子里面. 4） 空单元格没有系统值.</p></div>
+  <div class="callout warn"><span class="ct">CSV 的陷阱</span><p>1）问题全文会成为列名——又长又带空格；2）编码不对时，乌兹别克语字母 «o‘»、«g‘» 会变成乱码；3）回答中含逗号时会被加上引号——简单的“split”会把它拆错；4）空白单元格是系统缺失值。</p></div>
 
-  <p>现在，让我们在模拟器上工作. <b>迷你状态</b> PSPP和Jamowi逻辑教程. 每个步骤都会在下面的任务列表中自动标记. 你的工作将存储在这个浏览器中.</p>
+  <p>现在在模拟器中操作。<b>Mini-Stat</b> 是一个按 PSPP 和 Jamovi 逻辑设计的教学软件。每完成一个阶段，下面的任务清单会自动打勾。你的操作保存在本浏览器中。</p>
 
   <div class="card" id="a09-app">
     <style>
@@ -757,26 +757,26 @@ code{color:var(--accent)}
       #a09-app .a09-ts div.ok:before{content:"✓ ";color:var(--ok);font-weight:800}
       #a09-app .a09-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
     </style>
-    <h4 style="margin-top:0">迷你状态： 青少年和在线商务 （16名受访者）</h4>
+    <h4 style="margin-top:0">📈 Mini-Stat：《青年与网购》（16 名受访者）</h4>
     <div class="a09-win">
       <div class="a09-top">
-        <button type="button" data-p="imp">导入</button>
-        <button type="button" data-p="dv">数据</button>
-        <button type="button" data-p="vv">可变量</button>
-        <button type="button" data-p="rc">记录</button>
-        <button type="button" data-p="an">分析</button>
-        <button type="button" data-p="out">输出</button>
+        <button type="button" data-p="imp">📥 导入</button>
+        <button type="button" data-p="dv">🔢 Data</button>
+        <button type="button" data-p="vv">🏷 Variables</button>
+        <button type="button" data-p="rc">🔁 Recode</button>
+        <button type="button" data-p="an">📊 Analyze</button>
+        <button type="button" data-p="out">📄 Output</button>
       </div>
       <div class="a09-p"></div>
     </div>
     <div class="a09-msg"></div>
     <div class="a09-ts"></div>
-    <div class="row" style="margin-top:8px"><button type="button" class="btn sm a09-reset">重新启动模拟器</button></div>
+    <div class="row" style="margin-top:8px"><button type="button" class="btn sm a09-reset">↺ 从头重置模拟器</button></div>
   </div>
 
-  <h3>在Python中导入：阅读CSV</h3>
-  <p>统计程序在导入时会做什么？它将文件分为行，并将这些行分解成子. 它把第一个行作为变量名字. 你自己用Python写下来吧.</p>
-  <div class="w-py" id="py-1" data-title="1. 进口检查" data-desc="在第一行，输入 k 个数据列;在第二行，输入一个标题 （用斜），然后输入 k 条. 输出三行： 字符串：k， 句子：m和 名称：1名2：..." data-stdin="3\nid,jins,yosh\n1,Ayol,19\n2,Erkak,22\n3,Ayol,99">
+  <h3>用 Python 导入：读取 CSV</h3>
+  <p>统计软件导入时做了什么？它把文件拆成行，再按逗号把行拆成单元格，并把第一行当作变量名。请你自己用 Python 写出来。</p>
+  <div class="w-py" id="py-1" data-title="1. 导入检查" data-desc="第一行输入数据行数 k，第二行输入表头（逗号分隔），然后输入 k 行。输出三行：「Satrlar: k」「Ustunlar: m」和「Nomlar: nom1; nom2; …」。" data-stdin="3\nid,jins,yosh\n1,Ayol,19\n2,Erkak,22\n3,Ayol,99">
   <script type="text/plain" class="kod">
 k = int(input())
 sarlavha = input().split(",")
@@ -793,23 +793,23 @@ print("Nomlar: " + "; ".join(sarlavha))
   </script></div>
 </section>
 
-<section class="sec" data-toc="变量和操作" data-sub="主题 9.3">
-  <h2>确定变量并执行基本的统计处理</h2>
-  <p class="lead-p">导入的数据仍然很糟糕：名称很长，一些尺度是错误的，99代码仍旧有效. 在变量窗口中进行排序，然后使用Recode和Analyze.</p>
-  <div class="table-wrap"><div class="cap">表 9.2 . 编码本今天的数据</div>
-  <table><thead><tr><th>列 （问题）</th><th>推的名称</th><th>测量类型</th><th>缺失值</th></tr></thead><tbody>
-    <tr><td>№</td><td><code>id</code></td><td>名称 （标识符）</td><td>—</td></tr>
-    <tr><td>您的性别</td><td><code>jins</code></td><td>名义</td><td>—</td></tr>
-    <tr><td>您的年龄 （全年; 如果未指定99岁）</td><td><code>yosh</code></td><td>标尺：</td><td>99</td></tr>
-    <tr><td>您的居住地</td><td><code>hudud</code></td><td>名义</td><td>—</td></tr>
-    <tr><td>你在网上购物吗？</td><td><code>onlayn</code></td><td>名义</td><td>—</td></tr>
-    <tr><td>每天在网上花多少时间？</td><td><code>soat</code></td><td>标尺：</td><td>—</td></tr>
-    <tr><td>互联网质量满意度 （15）</td><td><code>qoniqish</code></td><td>顺序式</td><td>空的单元格</td></tr>
+<section class="sec" data-toc="变量与操作" data-sub="主题 9.3">
+  <h2>定义变量并执行基本的统计处理操作</h2>
+  <p class="lead-p">导入的数据还很“原始”：名称过长，有些尺度不对，代码 99 还被当作真实年龄。先在 Variables 窗口整理好，再使用 Recode 和 Analyze。</p>
+  <div class="table-wrap"><div class="cap">表 9.2　今天数据的编码簿</div>
+  <table><thead><tr><th>列（问题）</th><th>建议名称</th><th>测量类型</th><th>缺失值</th></tr></thead><tbody>
+    <tr><td>№</td><td><code>id</code></td><td>定类（标识符）</td><td>—</td></tr>
+    <tr><td>你的性别</td><td><code>jins</code></td><td>名义</td><td>—</td></tr>
+    <tr><td>你的年龄（周岁；不愿透露请填 99）</td><td><code>yosh</code></td><td>Scale</td><td>99</td></tr>
+    <tr><td>你的居住地</td><td><code>hudud</code></td><td>名义</td><td>—</td></tr>
+    <tr><td>你网购吗？</td><td><code>onlayn</code></td><td>名义</td><td>—</td></tr>
+    <tr><td>你每天上网几个小时？</td><td><code>soat</code></td><td>Scale</td><td>—</td></tr>
+    <tr><td>对网络质量的满意度（1–5）</td><td><code>qoniqish</code></td><td>Ordinal</td><td>空单元格</td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">在真实应用程序中</span><p><b>在 PSPP：</b> 下面的标签是 Variable View → Name，从 Measure 列中取出一个名称， Missing 列中的标签是 Discrete missing values： 99. <b>总共为：</b> 双击列标题 → Setup： name， Measure type， Missing values的字段 <code>== 99</code>.</p></div>
+  <div class="callout tip"><span class="ct">在真正的软件中</span><p><b>PSPP：</b>底部的“Variable View”标签页 → 在 Name 列填名称，在 Measure 列选尺度，在 Missing 列设“Discrete missing values: 99”。<b>Jamovi：</b>双击列标题 → Setup：名称、“Measure type”，在“Missing values”字段中填 <code>== 99</code>。</p></div>
 
-  <h3>在Python中：无值和重编码</h3>
-  <div class="w-py" id="py-2" data-title="2 . 删除零值" data-desc="输入一行是年轻人 （含空格）; 99  没有. 输出两行： N = n （除99之外） 和 中等 = x （多达2个房间）." data-stdin="19 22 20 18 25 99 31 21 19 35 20 23 28 19 42 20">
+  <h3>用 Python：缺失值与重新编码</h3>
+  <div class="w-py" id="py-2" data-title="2. 剔除缺失值" data-desc="在一行中输入各年龄（空格分隔），99 表示“未透露”。输出两行：「N = n」（不含 99）和「O‘rtacha = x」（保留 2 位小数）。" data-stdin="19 22 20 18 25 99 31 21 19 35 20 23 28 19 42 20">
   <script type="text/plain" class="kod">
 yoshlar = [int(t) for t in input().split()]
   </script>
@@ -821,7 +821,7 @@ print(f"N = {len(haqiqiy)}")
 print(f"O‘rtacha = {sum(haqiqiy) / len(haqiqiy):.2f}")
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="3. 记录： 年龄组" data-desc="排成一行，每组的年轻人. 1824：a， 2534：b， 35+：c， 不 （99）：d. （线条长线.） 假设没有17岁及以下的孩子." data-stdin="19 22 20 18 25 99 31 21 19 35 20 23 28 19 42 20">
+  <div class="w-py" id="py-3" data-title="3. Recode：年龄组" data-desc="在一行中输入各年龄。输出每组人数：「18–24: a」「25–34: b」「35+: c」「Yo‘q (99): d」。（连接号为短破折号「–」。）假定没有 17 岁及以下的年龄。" data-stdin="19 22 20 18 25 99 31 21 19 35 20 23 28 19 42 20">
   <script type="text/plain" class="kod">
 yoshlar = [int(t) for t in input().split()]
   </script>
@@ -843,12 +843,12 @@ print(f"25–34: {b}")
 print(f"35+: {c}")
 print(f"Yo‘q (99): {d}")
   </script></div>
-  <div class="callout note"><span class="ct">请注意</span><p>重编码的顺序是IF链中的顺序： <b>没有值</b>现在我们可以在模拟器上试一下，不用标记Missing，然后再重新编码并比较结果.</p></div>
+  <div class="callout note"><span class="ct">请注意</span><p>Recode 中的顺序和 IF 链一样：<b>先处理缺失值</b>，再分组。否则 99 会落入“35+”组。你可以在模拟器中亲自试试：不标记 Missing 就做 Recode，对比一下结果。</p></div>
 </section>
 
-<section class="sec" data-toc="阅读和解释结果" data-sub="主题 9.4">
-  <h2>查看结果并初步解释</h2>
-  <p class="lead-p">在MiniStat的输出窗口中查找并输入所需的数字. 这是统计软件最重要的操作技能： <b>在多个数字中找到值</b>.</p>
+<section class="sec" data-toc="结果的读取与解读" data-sub="主题 9.4">
+  <h2>以表格形式查看结果并作初步解读</h2>
+  <p class="lead-p">在 Mini-Stat 的 Output 窗口的表格中找到所需数字并填入。这是使用统计软件最重要的技能：<b>从众多数字中找出需要的那一个</b>。</p>
   <div class="card" id="a09-q">
     <style>
       #a09-q .a09-qg{display:grid;gap:8px}
@@ -859,15 +859,15 @@ print(f"Yo‘q (99): {d}")
       #a09-q input.no{border-color:var(--bad);background:rgba(220,38,38,.10)}
       #a09-q .a09-qr{margin-top:10px;font-size:.92rem}
     </style>
-    <h4 style="margin-top:0">读取输出任务</h4>
+    <h4 style="margin-top:0">🔎 读取 Output 的任务</h4>
     <div class="a09-qg">
-      <label>1. 频率 （在线）： 在线购物者的有效百分比，%<input data-k="1" inputmode="decimal"></label>
-      <label>2. 描述词 （年龄，99发）：平均年龄 （2房间）<input data-k="2" inputmode="decimal"></label>
-      <label>3. 描述词 （年龄）：如果不设置99的话，平均升了多少？ （2位）<input data-k="3" inputmode="decimal"></label>
-      <label>4. 频率：有多少个错误的答案 ？<input data-k="4" inputmode="decimal"></label>
-      <label>5. 交叉站点 （本地 × 在线）：有多少城市居民在网上购物？<input data-k="5" inputmode="decimal"></label>
-      <label>6. 农村购物者的百分比是多少？<input data-k="6" inputmode="decimal"></label>
-      <label>7. 交叉杆：预期频率小于 5 的单元数<input data-k="7" inputmode="decimal"></label>
+      <label>1. Frequencies（onlayn）：网购者的有效百分比，%<input data-k="1" inputmode="decimal"></label>
+      <label>2. Descriptives（yosh，已剔除 99）：平均年龄（2 位小数）<input data-k="2" inputmode="decimal"></label>
+      <label>3. Descriptives（yosh）：未标记 99 时，平均值被“拉高”到了多少？（2 位小数）<input data-k="3" inputmode="decimal"></label>
+      <label>4. Frequencies（qoniqish）：有多少个缺失回答（Missing）？<input data-k="4" inputmode="decimal"></label>
+      <label>5. Crosstabs（hudud × onlayn）：城市居民中有百分之多少网购？<input data-k="5" inputmode="decimal"></label>
+      <label>6. Crosstabs：农村居民中有百分之多少网购？<input data-k="6" inputmode="decimal"></label>
+      <label>7. Crosstabs：期望频数小于 5 的单元格个数<input data-k="7" inputmode="decimal"></label>
     </div>
     <div class="row" style="margin-top:10px"><button type="button" class="btn sm primary a09-qc">🧪 检查</button></div>
     <div class="a09-qr"></div>
@@ -883,12 +883,12 @@ print(f"Yo‘q (99): {d}")
   })();
   </script>
 
-  <h3>首次解读</h3>
-  <div class="callout def"><span class="ct">模板：</span><p>16名受访者 （平均年龄为24.1岁;其中一人未指定年龄） 在调查中表示，56%的人表示他们会在网上购物. 8分之7的城市居民和8分之2的农村居民是网上购物的. 虽然差异看起来很大，但样本非常小 （n = 16），所有细胞的预期频率都低于5，因此chi-square结果 （χ2 = 6.35;p ≈ 0.012） 是近似的.需要更大的样本来验证结论.</p></div>
-  <div class="w-order" data-title="排列解释句子" data-desc="一个初步的解释是这样的：基础 → 总数 → 分类 → 测试 → 限制.排序句子."><script type="application/json">
+  <h3>初步解读</h3>
+  <div class="callout def"><span class="ct">范例</span><p>“本次调查共有 16 名受访者（平均年龄 24.1 岁，一人未透露年龄）。其中 56% 表示网购。8 名城市居民中有 7 人网购，而 8 名农村居民中只有 2 人。虽然差异看起来很大，但样本很小（n = 16），且所有单元格的期望频数都小于 5，因此卡方结果（χ² = 6.35；p ≈ 0.012）只能视为近似值。要检验这一结论，还需要更大的样本。”</p></div>
+  <div class="w-order" data-title="给解读句子排序" data-desc="初步解读按以下顺序组织：基数 → 总体数字 → 分组 → 检验 → 局限。请把句子排好顺序。"><script type="application/json">
   ["这项调查涉及16名受访者.","56%的受访者表示他们会在网上购物.","只有87.5%的城市人口和25%的农村人口在网上购物.","千平方测试显示了显著的差异 （p ≈ 0.012）.","但是样本很小，预期的频率低于5，所以结果是概算."]
   </script></div>
-  <div class="w-py" id="py-4" data-title="4. 额度的百分比" data-desc="在第一个行中，k 列，然后是 k 行： 地区，在线. 按字母顺序计算每个地区的答案比例：  是： 村庄：25.0%" data-stdin="4\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha">
+  <div class="w-py" id="py-4" data-title="4. 行百分比" data-desc="第一行输入 k，之后是 k 行「hudud,onlayn」。按字母顺序输出每个地区回答「Ha」的百分比：「Qishloq: 25.0%」。" data-stdin="4\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha">
   <script type="text/plain" class="kod">
 k = int(input())
 juftlar = [input().split(",") for _ in range(k)]
@@ -908,14 +908,14 @@ for h in hududlar:
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>长问题文本已被命名</td><td>不能在语法和公式中使用，无法读取表格</td><td>简称 + 标签</td></tr>
-    <tr><td>99 没有标记为 Missing</td><td>平均年龄从24.1到28.8; 在Recode上，99 → 35+</td><td>在分析之前</td></tr>
-    <tr><td>值 （15） 没有缩放</td><td>应用程序将它们称为"纯数"，并提供不符合序列的分析.</td><td>顺序式</td></tr>
-    <tr><td>在切线表中比较列的百分比</td><td>错误的问题答案</td><td>独立变量 （地区） 的行百分比</td></tr>
-    <tr><td>在小样本中盲目相信p值</td><td>预期频率 &lt; 5 测试未明</td><td>在报告中记录警告，n越大</td></tr>
-    <tr><td>在 Excel 中打开，保存和重新导入 CSV</td><td>日期和小数除法符可以变化</td><td>直接导入原始的 CSV</td></tr>
+    <tr><td>直接用冗长的问题原文作变量名</td><td>语法和公式中无法使用，表格难以阅读</td><td>简短名称 + 标签</td></tr>
+    <tr><td>99 没有标为 Missing</td><td>平均年龄变成 28.8 而不是 24.1；Recode 时 99 → “35+”</td><td>分析前先设置 Missing</td></tr>
+    <tr><td>评分（1–5）仍设为 Scale</td><td>软件把它们当作“纯数值”，推荐不适合定序尺度的分析</td><td>Ordinal</td></tr>
+    <tr><td>在交叉表中比较列百分比</td><td>回答的不是所问的问题</td><td>按自变量（地区）计算行百分比</td></tr>
+    <tr><td>小样本中“盲目”相信 p 值</td><td>期望频数 &lt; 5，检验不准确</td><td>在报告中写明这一警告；增大 n</td></tr>
+    <tr><td>用 Excel 打开 CSV、保存后再导入</td><td>日期和小数分隔符可能被改变</td><td>直接导入原始 CSV</td></tr>
   </tbody></table></div>
-  <div class="w-trials" data-title="预测，然后在Mini状态中检查"><script type="application/json">
+  <div class="w-trials" data-title="先预测，再在 Mini-Stat 中验证"><script type="application/json">
   [{"t":"Missing’siz Recode","task":"<p>在 Variables 中 <code>yosh</code> 保持空格，然后执行Recode.</p>","predict":{"q":"35+组中有多少人？","o":["2","3","1","0"],"a":1},"result":"<b>3</b> (to‘g‘risi 2)","why":"99 不算是比 35 大的数字，属于 35+.","more":"Avval Missing = 99, keyin Recode — shunda 35+ da 2 kishi va 1 ta yo‘q qiymat."},
    {"t":"标称变量的描述","task":"<p>分析 ▸ 在 Descriptives 中 <code>hudud</code> 您可以在下面的页面中选择</p>","predict":{"q":"Nima bo‘ladi?","o":["这是一个平均区域","表示程序无法计算文本变量的平均值","显示截图表","Dastur yopiladi"],"a":1},"result":"警告：仅用于大小变量","why":"城市/乡村是名义类别，其中的算法无意义.","more":"使用Frequencies作为名义变量."},
    {"t":"旋转截图表","task":"<p>在交叉表格中，替换行和列：在线 × 区域</p>","predict":{"q":"χ² qiymati o‘zgaradimi?","o":["是的，是两倍.","没有，它仍然是相同的","Ha, 0 bo‘ladi","Hisoblab bo‘lmaydi"],"a":1},"result":"χ² = 6,35 — o‘zgarmaydi","why":"Xi-kvadrat jadval yo‘nalishiga bog‘liq emas; faqat foizlar (satr/ustun) ma’nosi o‘zgaradi.","more":"所以，请始终检查您的百分比计算方向."}]
@@ -925,14 +925,14 @@ for h in hududlar:
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>主人级别： 输入您的交叉标记</h3>
-    <p>在Python中重复统计程序的交叉表和chi-square计算.第一个行是k，然后是k个行列_类别，列_类别 <span class="xp">+ 70 个XP</span></p>
+    <h3>Boss level：编写你自己的“Crosstabs”</h3>
+    <p>用 Python 复现统计软件的交叉表和卡方计算。第一行输入 k，之后是 k 行「satr_kategoriya,ustun_kategoriya」。<span class="xp">+70 XP</span></p>
     <ul>
-      <li>每个行类别 （按字母顺序） 的一行： <code>Qishloq: Ha 2 (25.0%), Yo‘q 6 (75.0%)</code> 列类别也按字母顺序排列，百分比是行的百分比.</li>
-      <li>最后一行： <code>平方Xi = 6.35，df = 1</code> （χ2 到 2 位; df = （行-1） （（列-1）））.</li>
-      <li>χ2 = Σ （观察到 - 预期） 2 / 预期，预期=行总 ×列总/N.</li>
+      <li>每个行类别输出一行（按字母顺序）：<code>Qishloq: Ha 2 (25.0%), Yo‘q 6 (75.0%)</code>——列类别也按字母顺序，百分比为行百分比。</li>
+      <li>最后一行：<code>Xi-kvadrat = 6.35, df = 1</code>（χ² 保留 2 位小数；df = (行数 − 1)(列数 − 1)）。</li>
+      <li>χ² = Σ (观测值 − 期望值)² / 期望值，其中期望值 = 行合计 × 列合计 / N。</li>
     </ul>
-    <div class="w-py" id="py-5" data-title="迷你十字棒" data-stdin="4\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha" data-rows="20">
+    <div class="w-py" id="py-5" data-title="Mini-Crosstabs" data-stdin="4\nShahar,Ha\nQishloq,Yo‘q\nShahar,Ha\nQishloq,Ha" data-rows="20">
     <script type="text/plain" class="kod">
 k = int(input())
 juftlar = [input().split(",") for _ in range(k)]
@@ -968,7 +968,7 @@ print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"如何将Google Forms的结果输入到统计程序？","o":["从 Sheets 下载 CSV 并使用 File ▸ Import Data 打开","截图一个结果页面","手动重写每个答案","仅复制图表"],"a":0,"e":"CSV 是一个跨应用程序的通用格式."},
    {"q":"哪个变量名称是正确的？","o":["<code>q5_qoniqish</code>","<code>5-savol</code>","<code>Internet sifati</code>","<code>qoniqish(1-5)</code>"],"a":0,"e":"一个字母，没有空格和特殊符号."},
    {"q":"16名受访者中只有1人表示年龄为99岁.在 Missing 定义的描述词中， N 是多少？","o":["15","16","99","1"],"a":0,"e":"如果值为零，则将其从分析中删除."},
@@ -980,48 +980,48 @@ print(f"Xi-kvadrat = {xi:.2f}, df = {df}")
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>如何将数据输入统计程序？</summary><p>手动输入 （数据视图） 和导入 （CSV，XLSX，SAV文件）. 在线查询的结果通常通过 CSV 来导入.</p></details>
-    <details class="qa"><summary>在 CSV 导入时需要注意什么？</summary><p>区分符是第一行名称，UTF-8，答案中的小数点和空格.</p></details>
-    <details class="qa"><summary>变量名称和标签的区别？</summary><p>名称  简称 （<code>yosh</code>），标签完整的问题文本 （显示在输出表中）.</p></details>
-    <details class="qa"><summary>在导入时，该应用程序如何检测尺度？为什么要检查它们？</summary><p>通常数字列为Scale，文本列为Nominal. 标识符和评价 （15） 可能被错误指定，因此可以手动更正.</p></details>
-    <details class="qa"><summary>如果没有设置无值 （99） 时会产生哪些错误？</summary><p>平均和SD被打破了，在Recode上错误的组中出现了99年.</p></details>
-    <details class="qa"><summary>那么，recode是如何执行的？结果在哪里被记录下来？</summary><p>值区间被调整为新的代码 （1824 → 1 ...）;结果被写入一个新变量 （INTO），保留原来的变量.</p></details>
-    <details class="qa"><summary>频率，描述和交叉标记是用来定义哪些变量？</summary><p>Frequencies  分类 （和低值） 变量; Descriptives  Scale; Crosstabs 两个分类变量的关系.</p></details>
-    <details class="qa"><summary>在小样本中，你会如何解释交叉表的结果？</summary><p>预期频率小于5，百分比不稳定;结果显示为初步/估计.</p></details>
+    <details class="qa"><summary>把数据弄进统计软件有哪些方法？</summary><p>手工录入（Data View）和导入（CSV、XLSX、SAV 文件）。在线调查的结果通常通过 CSV 导入。</p></details>
+    <details class="qa"><summary>导入 CSV 时要注意什么？</summary><p>分隔符、第一行是否为变量名、编码（UTF-8）、回答内部的逗号、空白单元格。</p></details>
+    <details class="qa"><summary>变量名和变量标签有什么区别？</summary><p>名称是简短的标识符（<code>yosh</code>），标签是问题全文（显示在输出表中）。</p></details>
+    <details class="qa"><summary>软件导入时如何判定尺度？为什么需要检查？</summary><p>通常把数值列判为 Scale，文本列判为 Nominal。标识符和评分（1–5）可能被判错，需要手动改正。</p></details>
+    <details class="qa"><summary>如果不标记缺失值（99），会出现哪些错误？</summary><p>平均值和 SD 失真，Recode 时分错组，频数表里会出现“99 岁”。</p></details>
+    <details class="qa"><summary>Recode 如何操作？结果写到哪里？</summary><p>把取值区间对应到新代码（18–24 → 1……）；结果写入新变量（INTO），原变量保留。</p></details>
+    <details class="qa"><summary>Frequencies、Descriptives 和 Crosstabs 分别用于哪些变量？</summary><p>Frequencies 用于分类变量（及取值较少的变量）；Descriptives 用于 Scale 变量；Crosstabs 用于分析两个分类变量的关联。</p></details>
+    <details class="qa"><summary>在解读小样本的交叉表结果时，你会考虑什么？</summary><p>期望频数小于 5、百分比不稳定；结果应标明为初步/近似结果。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题： <b>数字数据处理，大数据和计算社会学</b> 今天的任务是这个主题的实用核心：导入，除，编码和分析. 大数据项目也包含了这些步骤，只不过它们会被软件代码自动化.</p>
+  <p>课程大纲中的自主学习主题：<b>“数字数据处理、大数据与计算社会学”</b>（12 学时）。今天的内容正是这一主题的实践核心：导入、清理、编码、分析。大数据项目经历的也是这些阶段，只是用程序代码实现了自动化。</p>
   <ol class="num-list">
-    <li>安装PSPP或Jamowi. 复制今天的16名受访者CSV （从模拟器中的导入窗口， <code>onlayn.csv</code> 导入模拟器中的所有步骤在真实应用程序中重复.</li>
-    <li>根据您的选择，对至少20个答案进行一个小Google表格查询，导入CSV，标记变量.</li>
-    <li>执行 Frequencies，Descriptives，一个 Recode 和一个 Crosstabs;保存输出.</li>
-    <li>写出34句的初步解释，并说明小样本限制.</li>
+    <li>安装 PSPP 或 Jamovi。导入今天 16 名受访者的 CSV（从模拟器的 Import 窗口复制，以 <code>onlayn.csv</code> 为名、UTF-8 编码保存），并在真正的软件中重做模拟器的所有步骤。</li>
+    <li>按照你的题目版本，用 Google Forms 做一次至少 20 份回答的小型调查，导入 CSV 并定义变量。</li>
+    <li>执行 Frequencies、Descriptives、一次 Recode 和一次 Crosstabs；保存 Output。</li>
+    <li>写 3–4 句初步解读，并指出小样本的局限。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["Jins × kitob o‘qish (ha/yo‘q); miqdoriy: oyiga kitoblar soni; Recode: 0, 1–2, 3+.","Hudud × sport bilan shug‘ullanish; miqdoriy: haftalik soat; Recode: 0–2, 3–5, 6+.","Kurs × ishlash (ha/yo‘q); miqdoriy: haftalik ish soati; Recode: 0, 1–20, 21+.","Yashash joyi (TTJ/ijara/uy) × xarajatdan qoniqish; miqdoriy: oylik xarajat; Recode: 3 guruh.","Jins × asosiy yangilik manbai; miqdoriy: kunlik daqiqa; Recode: 0–30, 31–60, 61+.","Hudud × my.gov.uz’dan foydalanish; miqdoriy: yil davomidagi murojaatlar soni; Recode: 0, 1–3, 4+.","Jins × volontyorlik; miqdoriy: tadbirlar soni; Recode: 0, 1–2, 3+.","Yosh guruhi × afzal ijtimoiy tarmoq; miqdoriy: kunlik soat; Recode yoshdan.","Kurs × uyqu yetarliligi; miqdoriy: uyqu soati; Recode: &lt;6, 6–8, &gt;8.","Hudud × chet tili o‘rganish; miqdoriy: haftalik soat; Recode: 0, 1–4, 5+.","Jins × onlayn xarid chastotasi; miqdoriy: oylik summa; Recode: 3 guruh.","Kurs × kutubxonadan foydalanish; miqdoriy: oyiga tashriflar; Recode: 0, 1–3, 4+."]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>已安装该应用程序，正确导入的 CSV</td><td>1</td></tr>
-    <tr><td>变量：名称，尺度，错过的正确</td><td>1</td></tr>
-    <tr><td>Recode， Frequencies， Descriptives， Crosstabs 已经完成了</td><td>2</td></tr>
-    <tr><td>解析：数字读取正确，限制显示</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>软件已安装，CSV 导入正确</td><td>1</td></tr>
+    <tr><td>Variables：名称、尺度和 Missing 设置正确</td><td>1</td></tr>
+    <tr><td>已完成 Recode、Frequencies、Descriptives、Crosstabs</td><td>2</td></tr>
+    <tr><td>解读：数字读取正确，指出了局限</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>导入：</b>Google Forms → CSV → 文件 ▸ 导入;检查行数和列数.</div>
-    <div><b>名称 + 标签</b>简称是为了分析，问题标记为.</div>
-    <div><b>尺度表</b>不要依赖于自动识别：id  名义， 15评分  普通.</div>
-    <div><b>没有了</b>如果不设置99，则平均值和Recode都会被打破.</div>
-    <div><b>记录</b>首先是无值，然后是组;结果在一个新的变量中.</div>
-    <div><b>三个分析</b>Frequencies 类别，descriptives 数字，crosstabs 关联性.</div>
-    <div><b>发言人</b>直接从输出中获取数字，警告小n和预期频率.</div>
+    <div><b>导入</b>Google Forms → CSV → File ▸ Import；检查行数和列数。</div>
+    <div><b>名称 + 标签</b>简短名称用于分析，问题原文放在标签里。</div>
+    <div><b>尺度</b>不要轻信自动判定：id 是 Nominal，1–5 评分是 Ordinal。</div>
+    <div><b>Missing</b>不标记 99，平均值和 Recode 都会出错。</div>
+    <div><b>Recode</b>先处理缺失值，再分组；结果存入新变量。</div>
+    <div><b>三种分析</b>Frequencies 看类别，Descriptives 看数值，Crosstabs 看关联。</div>
+    <div><b>解读</b>从 Output 中准确取数；提醒 n 较小以及期望频数的问题。</div>
   </div>
 </section>
 

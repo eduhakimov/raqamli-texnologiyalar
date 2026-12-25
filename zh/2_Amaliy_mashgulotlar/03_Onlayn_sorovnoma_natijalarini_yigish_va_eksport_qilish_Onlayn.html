@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/03_Onlayn_sorovnoma_natijalarini_yigish_va_eksport_qilish_Onlayn.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/2_Amaliy_mashgulotlar/03_Onlayn_sorovnoma_natijalarini_yigish_va_eksport_qilish_Onlayn.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/2_Amaliy_mashgulotlar/03_Onlayn_sorovnoma_natijalarini_yigish_va_eksport_qilish_Onlayn.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/03_Onlayn_sorovnoma_natijalarini_yigish_va_eksport_qilish_Onlayn.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/03_Onlayn_sorovnoma_natijalarini_yigish_va_eksport_qilish_Onlayn.html">
 </head>
 <body data-prog="rat">
-<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "rat", "title": "收集并导出在线调查结果。查看通过在线调查收到的答案并进行初步检查。将结果导出到电子表格，并检查数据的结构和完整性。为后续的统计处理准备所得数据", "lead": "调查结束了——237份回答！现在是最重要却常被遗忘的阶段：<b>查看、检查、导出和清洗</b>回答。重复回答、“150岁”的受访者、没通过注意力检测题的人、同一地区的三种不同写法，如“andijon”“Andijon sh.”“ANDIJON”……今天你将找出这些“垃圾”，把数据整理到可以进行统计分析的状态。", "duration": "2 个学时（80 分钟）", "goals": ["您可以在摘要，问题和单独的视图中查看 Google 表格的答案并进行初步检查", "您可以找到反复的答案，范围之外的答案，矛盾的答案和没有经过注意力测试的问题.", "通过将答案链接到 Google Sheets 并以 CSV 或 XLSX 格式导出，并解决 UTF-8 编码问题", "您可以根据规则和完整性检查表格结构： 一行，一个受访者，一列，一个变量.", "编码答案 （Likert → 15，小框 → 0/1 列），编码书，并准备一个匿名的\"干净\"文件"], "plan": ["收集和导出在线调查结果", "查看通过在线调查收到的答案并进行初步审查", "将结果导出到电子表格并检查数据的结构和完整性", "准备获取的数据进行统计处理"], "file": "03_Onlayn_sorovnoma_natijalarini_yigish_va_eksport_qilish_Onlayn.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "rat", "title": "收集并导出在线调查结果。查看通过在线调查收到的答案并进行初步检查。将结果导出到电子表格，并检查数据的结构和完整性。为后续的统计处理准备所得数据", "lead": "调查结束了——237份回答！现在是最重要却常被遗忘的阶段：<b>查看、检查、导出和清洗</b>回答。重复回答、“150岁”的受访者、没通过注意力检测题的人、同一地区的三种不同写法，如“andijon”“Andijon sh.”“ANDIJON”……今天你将找出这些“垃圾”，把数据整理到可以进行统计分析的状态。", "duration": "2 个学时（80 分钟）", "goals": ["在摘要、按问题、个别三种视图中查看Google Forms的回答，并进行初步检查", "识别重复、超出范围、相互矛盾以及未通过注意力检测题的回答", "将回答关联到Google Sheets，导出为CSV或XLSX格式，并解决编码（UTF-8）问题", "按“一行一名受访者、一列一个变量”的规则检查表格结构及数据完整性", "对回答进行编码（李克特 → 1–5，复选框 → 0/1列），编制编码簿和匿名的“干净”文件"], "plan": ["在线问卷结果的收集与导出", "查看在线问卷收到的回答并进行初步检查", "将结果导出到电子表格，并检查数据的结构和完整性", "为后续统计处理准备所获数据"], "file": "03_Onlayn_sorovnoma_natijalarini_yigish_va_eksport_qilish_Onlayn.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◎</span><span>数字信息技术</span></a>
@@ -646,18 +646,18 @@ code{color:var(--accent)}
   <p class="lead">调查结束了——237份回答！现在是最重要却常被遗忘的阶段：<b>查看、检查、导出和清洗</b>回答。重复回答、“150岁”的受访者、没通过注意力检测题的人、同一地区的三种不同写法，如“andijon”“Andijon sh.”“ANDIJON”……今天你将找出这些“垃圾”，把数据整理到可以进行统计分析的状态。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实践课 3</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2学时（80分钟）</b></span>
     <span class="chip">📱 <b>数字技能</b> · 模拟器</span>
-    <span class="chip">⚡ 数据干净，结论正确</span>
+    <span class="chip">⚡ 数据干净，结论才正确</span>
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>您可以在摘要，问题和单独的视图中查看 Google 表格的答案并进行初步检查</li><li>您可以找到反复的答案，范围之外的答案，矛盾的答案和没有经过注意力测试的问题.</li><li>通过将答案链接到 Google Sheets 并以 CSV 或 XLSX 格式导出，并解决 UTF-8 编码问题</li><li>您可以根据规则和完整性检查表格结构： 一行，一个受访者，一列，一个变量.</li><li>编码答案 （Likert → 15，小框 → 0/1 列），编码书，并准备一个匿名的"干净"文件</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>收集和导出在线调查结果</li><li>查看通过在线调查收到的答案并进行初步审查</li><li>将结果导出到电子表格并检查数据的结构和完整性</li><li>准备获取的数据进行统计处理</li></ol></div></div><div class="pyto"><p>数据分析师们常说，大作业是清理，而分析则是一个小工作. 今天有几个Python小任务，几乎所有的代码都已经完成了，你只需要填写一两行. 不要害怕！</p></div></section>
-<div class="hook"><b class="q">垃圾进去，垃圾出去.</b><p>想象一下：调查结果显示，这些学生的平均年龄为27岁.你会惊地看到一个表格：一位受访者给出了150岁，两个人发送了两次问卷，3个在关注问题上选择了5岁 （当时说是选3岁）.这些错误被纠正后，平均年龄为19.6岁. 没有检查数据的任何百分比和平均值 <b>漂亮，但是一个谎言</b> 这是一个数字.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>在摘要、按问题、个别三种视图中查看Google Forms的回答，并进行初步检查</li><li>识别重复、超出范围、相互矛盾以及未通过注意力检测题的回答</li><li>将回答关联到Google Sheets，导出为CSV或XLSX格式，并解决编码（UTF-8）问题</li><li>按“一行一名受访者、一列一个变量”的规则检查表格结构及数据完整性</li><li>对回答进行编码（李克特 → 1–5，复选框 → 0/1列），编制编码簿和匿名的“干净”文件</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在线问卷结果的收集与导出</li><li>查看在线问卷收到的回答并进行初步检查</li><li>将结果导出到电子表格，并检查数据的结构和完整性</li><li>为后续统计处理准备所获数据</li></ol></div></div><div class="pyto"><p>数据分析师中流传着一句话：大部分工作是清洗数据，分析只是之后的一小部分。今天还有几个Python小任务，代码几乎都已写好，你只需补上一两行。别害怕！</p></div></section>
+<div class="hook"><b class="q">“Garbage in — garbage out”：垃圾进，垃圾出</b><p>想象一下：问卷结果显示“学生平均年龄27岁”。你很惊讶，打开表格一看：一名受访者把年龄填成了“150”，两人把问卷提交了两次，三人在注意力检测题上选了“5”（题目明明要求“请选3”）。改正这些错误后，平均年龄是19.6岁。任何未经数据检查就算出的百分比和平均值，都是<b>好看却虚假</b>的数字。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"Eksport (export)","d":"将数据输出到一个可以在其他应用程序中打开的文件：Google Forms → CSV或Google Sheets → XLSX."},
    {"t":"CSV","d":"逗号分隔值 （Comma-Separated Values） 是一个带有点分隔的简单文本表文件.几乎任何程序都可以读取它."},
@@ -674,25 +674,25 @@ code{color:var(--accent)}
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
   <figure class="fig">
-    <svg viewBox="0 0 660 140" role="img" aria-label="从答案到清除文件">
+    <svg viewBox="0 0 660 140" role="img" aria-label="从回答到干净的文件">
       <defs><marker id="a03-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#465068"/></marker></defs>
       <g font-family="Nunito, sans-serif" font-size="13" text-anchor="middle">
-        <rect x="6" y="40" width="112" height="62" rx="14" fill="#C4B5FD"/><text x="62" y="66" font-weight="700" fill="#1A2233">回答</text><text x="62" y="86" fill="#1A2233">在Forms中</text>
-        <rect x="138" y="40" width="112" height="62" rx="14" fill="#FDE68A"/><text x="194" y="66" font-weight="700" fill="#1A2233">考核</text><text x="194" y="86" fill="#1A2233">查看，标记</text>
-        <rect x="270" y="40" width="112" height="62" rx="14" fill="#93C5FD"/><text x="326" y="66" font-weight="700" fill="#1A2233">导出</text><text x="326" y="86" fill="#1A2233">页面，CSV，XLSX</text>
-        <rect x="402" y="40" width="112" height="62" rx="14" fill="#99F6E4"/><text x="458" y="66" font-weight="700" fill="#1A2233">检查</text><text x="458" y="86" fill="#1A2233">结构，完整性</text>
-        <rect x="534" y="40" width="120" height="62" rx="14" fill="#FBCFE8"/><text x="594" y="66" font-weight="700" fill="#1A2233">准备</text><text x="594" y="86" fill="#1A2233">编码，匿名</text>
+        <rect x="6" y="40" width="112" height="62" rx="14" fill="#C4B5FD"/><text x="62" y="66" font-weight="700" fill="#1A2233">答案</text><text x="62" y="86" fill="#1A2233">Forms</text>
+        <rect x="138" y="40" width="112" height="62" rx="14" fill="#FDE68A"/><text x="194" y="66" font-weight="700" fill="#1A2233">考核</text><text x="194" y="86" fill="#1A2233">查看、标记</text>
+        <rect x="270" y="40" width="112" height="62" rx="14" fill="#93C5FD"/><text x="326" y="66" font-weight="700" fill="#1A2233">导出</text><text x="326" y="86" fill="#1A2233">Sheets、CSV、XLSX</text>
+        <rect x="402" y="40" width="112" height="62" rx="14" fill="#99F6E4"/><text x="458" y="66" font-weight="700" fill="#1A2233">检查</text><text x="458" y="86" fill="#1A2233">结构、完整性</text>
+        <rect x="534" y="40" width="120" height="62" rx="14" fill="#FBCFE8"/><text x="594" y="66" font-weight="700" fill="#1A2233">准备</text><text x="594" y="86" fill="#1A2233">编码、匿名</text>
         <g stroke="#465068" stroke-width="2" marker-end="url(#a03-ar)"><line x1="118" y1="71" x2="136" y2="71"/><line x1="250" y1="71" x2="268" y2="71"/><line x1="382" y1="71" x2="400" y2="71"/><line x1="514" y1="71" x2="532" y2="71"/></g>
-        <text x="330" y="128" fill="#465068" font-size="12">原始文件不会被更改 所有工作都会在副本中完成</text>
+        <text x="330" y="128" fill="#465068" font-size="12">原始文件保持不变，所有操作都在副本上进行</text>
       </g>
     </svg>
-    <figcaption><b>图 3.1 这里.</b> 从答案到准备好进行统计分析的文件</figcaption>
+    <figcaption><b>图3.1</b> 从回答到可供统计分析的文件</figcaption>
   </figure>
   <div class="table-wrap"><div class="cap">表3.1 导出格式</div>
   <table><thead><tr><th>格式</th><th>优势</th><th>请注意</th></tr></thead><tbody>
-    <tr><td>Google 页面 （链接的表格）</td><td>实时添加答案，与团队合作</td><td>不要触摸原始页面 在复制页面上清除</td></tr>
-    <tr><td>CSV</td><td>它可以读Excel，SPSS，PSPP，R和Python</td><td>只有一个页面，没有保存格式;编码 （UTF-8） 和分隔符 （垂直/点）</td></tr>
-    <tr><td>XLSX</td><td>Excel 格式，多张表格式</td><td>某些统计程序需要在导入时进行设置</td></tr>
+    <tr><td>Google Sheets（关联表格）</td><td>回答实时添加，便于团队协作</td><td>不要改动原始工作表，在副本上清洗</td></tr>
+    <tr><td>CSV</td><td>通用格式：Excel、SPSS、PSPP、R、Python都能读取</td><td>只有一个工作表，不保留格式；注意编码（UTF-8）和分隔符（逗号/分号）</td></tr>
+    <tr><td>XLSX</td><td>Excel格式，支持多个工作表和格式设置</td><td>某些统计软件导入时需要进行设置</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"在 Google 表单的回复表中 ，第一个列是时间 （Timestamp）.","a":true,"e":"每个回复的日期和时间."},
@@ -702,39 +702,39 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="收集和导出" data-sub="主题 3.1">
-  <h2>收集和导出在线调查结果</h2>
-  <p class="lead-p">首先，我们将逐步走遍整个过程：从Google表单的答案到您电脑上的Excel文件.</p>
-  <h3>样本任务. 导出答案： 书阅读习惯</h3>
+<section class="sec" data-toc="收集与导出" data-sub="主题 3.1">
+  <h2>在线问卷结果的收集与导出</h2>
+  <p class="lead-p">先把整个流程一步步走一遍：从Google Forms的回答到你电脑上的Excel文件。</p>
+  <h3>示范任务：导出“读书习惯”问卷的回答</h3>
   <ol class="steps">
-    <li><div class="st-title">打开答案标签</div><p>在 Google 表单 → <b>答案：</b> （答复） 顶部的回复数. 正在接受回复请移动按现在数据已被结</p></li>
-    <li><div class="st-title">链接到表格</div><p><b>链接到Sheets</b> （链接到表格） → 创建新表. 在 Google Sheets 中打开一个表：第 1 列时间符号，其次是问题 （标题=问答）.</p></li>
-    <li><div class="st-title">保护原始文件</div><p>把页面命名为"答案_默认"，不要触摸它. 右键 → 复制 → 将副本命名为"清理". 所有的清理都在这里.</p></li>
-    <li><div class="st-title">下载时间：</div><p>页面： <b>文件 → 下载 → Microsoft Excel （. xlsx）</b> 或根据 <b>用垂直线分隔的值 （. csv）</b>. 在表单本身： 答案 →  →  下载答案 （.csv）</p></li>
-    <li><div class="st-title">在 Excel 中正确打开</div><p>如果双击CSV导致o和g字母被破坏 （例如，oâ€ ̃），Excel会： <b>数据 → 从文本/CSV</b> （数据 → 从文本/ CSV） → 编码： <b>65001 唯一字符 （UTF-8）</b>分数：一个动词.</p></li>
-    <li><div class="st-title">命名并保存文件</div><p><code>2025-10_kitob_sorov_XOM.csv</code> 和第 <code>2025-10_kitob_sorov_TOZA.xlsx</code>两者都在一个研究文件里，还有一个备份.</p></li>
+    <li><div class="st-title">打开“回答”标签页</div><p>Google Forms → <b>回答</b>（Responses）。顶部显示回答数量。关闭“正在接收回复”，数据就此“冻结”。</p></li>
+    <li><div class="st-title">关联到Sheets</div><p><b>“关联到表格”</b>（Link to Sheets） → “新建电子表格”。Google Sheets中会打开一张表：第1列是时间戳，后面各列是问题（列标题 = 问题文字）。</p></li>
+    <li><div class="st-title">保护原始工作表</div><p>把工作表命名为“Javoblar_xom”，不要改动它。右键单击 → “复制” → 把副本命名为“Toza”。所有清洗都在这里进行。</p></li>
+    <li><div class="st-title">下载时间：</div><p>Sheets：<b>文件 → 下载 → Microsoft Excel（.xlsx）</b>或<b>逗号分隔值（.csv）</b>。也可直接从Forms下载：回答 → ⋮ → “下载回复（.csv）”。</p></li>
+    <li><div class="st-title">在Excel中正确打开</div><p>如果双击打开CSV时“o‘”“g‘”等字母显示为乱码（例如“oâ€˜”），请在Excel中使用：<b>数据 → 从文本/CSV</b>（Data → From Text/CSV） → 编码：<b>65001: Unicode (UTF-8)</b>，分隔符：逗号。</p></li>
+    <li><div class="st-title">命名并保存文件</div><p><code>2025-10_kitob_sorov_XOM.csv</code>和<code>2025-10_kitob_sorov_TOZA.xlsx</code>。两者放在同一研究文件夹中，并留备份。</p></li>
   </ol>
-  <div class="w-order" data-title="排序出口步骤"><script type="application/json">
+  <div class="w-order" data-title="为导出步骤排序"><script type="application/json">
   ["接收回复","将答案链接到 Google 页面","复制原始文件","作为XLSX或CSV下载副本","在 Excel 中打开并使用 UTF-8 编码验证"]
   </script></div>
 </section>
 
-<section class="sec" data-toc="进行初步检查" data-sub="主题 3.2">
-  <h2>查看通过在线调查收到的答案并进行初步审查</h2>
-  <p class="lead-p">Google 表单会显示三种类型的回复： <b>小结</b> （图表 总体图）， <b>问题</b> （一个问题的所有答案都适合找到奇异的值）， <b>单独的</b> （每个受访者调查可疑答案的完整查看）</p>
-  <div class="table-wrap"><div class="cap">表3.2 . 初步检查清单</div>
-  <table><thead><tr><th>问题</th><th>如何看待</th><th>要做什么</th></tr></thead><tbody>
-    <tr><td>重复回应</td><td>同一个时间 （或几秒差） 和相同的答案</td><td>留下一个，删除另一个</td></tr>
-    <tr><td>📏 超出范围</td><td>年龄150岁 ，-5岁; 每天30小时</td><td>错误的值或行被删除</td></tr>
-    <tr><td>注意问题</td><td>另一个答案选择3</td><td>忽略填写的行</td></tr>
-    <tr><td>有矛盾的答案</td><td>17岁，但是四年级; 不工作，但是工作时间为40小时</td><td>逻辑检查，如果有必要删除</td></tr>
-    <tr><td>没有主要答案</td><td>研究的核心问题是空白</td><td>在分析中作为missing</td></tr>
-    <tr><td>字体差异</td><td>安迪乔恩，安迪乔恩市，ANDIJON</td><td>不排斥，而是统一 （3.4）</td></tr>
+<section class="sec" data-toc="初步检查" data-sub="主题 3.2">
+  <h2>查看在线问卷收到的回答并进行初步检查</h2>
+  <p class="lead-p">Google Forms有三种回答视图：<b>摘要</b>（图表，总体情况）、<b>问题</b>（某一问题的全部回答，便于发现异常值）、<b>个别</b>（每位受访者的问卷，可完整查看可疑回答）。</p>
+  <div class="table-wrap"><div class="cap">表3.2 初步检查清单</div>
+  <table><thead><tr><th>问题</th><th>表现形式</th><th>要做什么</th></tr></thead><tbody>
+    <tr><td>🔁 重复回答</td><td>时间相同（或相差几秒）且答案一致</td><td>保留一条，删除其余</td></tr>
+    <tr><td>📏 超出范围</td><td>年龄150、−5；每天30小时</td><td>将错误值置空（缺失值）或剔除该行</td></tr>
+    <tr><td>👀 注意力检测题</td><td>对“请选3”这道题给出其他答案</td><td>填写敷衍，剔除该行</td></tr>
+    <tr><td>⚖ 自相矛盾的回答</td><td>17岁却读四年级；“不工作”却填了40个工时</td><td>做逻辑核查，必要时剔除</td></tr>
+    <tr><td>⬜ 缺少关键回答</td><td>研究的核心问题未作答</td><td>分析时按“缺失值”处理</td></tr>
+    <tr><td>🔤 写法差异</td><td>“andijon”、“Andijon sh.”、“ANDIJON”</td><td>不要剔除，而是统一写法（3.4）</td></tr>
   </tbody></table></div>
-  <div class="callout warn"><span class="ct">重要</span><p>对于每一个被排除的行 <b>原因</b>在237个答案中，有9个被排除在外： 3个重复问题，4个注意点问题，2个范围错误.</p></div>
+  <div class="callout warn"><span class="ct">重要</span><p>每个被剔除的行都要在单独一列写明<b>原因</b>（“重复”“注意力”）。报告中写：“237份回答中剔除9份：重复3份、未通过注意力检测4份、超出范围2份”，这会提高研究的可信度。</p></div>
 
-  <h3>模拟器： 回复控制器</h3>
-  <p>这里是出口的部分表. 注意问题： 请在这里选择3个. 每一行选择诊断，然后点击"检查".</p>
+  <h3>模拟器：回答检查员</h3>
+  <p>这是导出表格的一部分。注意力检测题为：“请在此选择3”。为每一行选择诊断结果，然后点击“检查”。</p>
   <div class="card" id="a03-tz">
     <style>
       #a03-tz table{width:100%;border-collapse:collapse;font-size:.86rem}
@@ -746,15 +746,15 @@ code{color:var(--accent)}
       #a03-tz tr.no td{background:rgba(251,113,133,.12)}
       #a03-tz .a03-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);display:none}
     </style>
-    <h4 style="margin-top:0">答案监控器 <small style="color:var(--muted)">（Google 页面视图）</small></h4>
-    <div class="table-wrap" style="margin:0"><table><thead><tr><th>№</th><th>时间戳</th><th>年龄</th><th>年级</th><th>地区</th><th>注意 （3）</th><th>满意度为15</th><th>备注</th><th>诊断</th></tr></thead><tbody></tbody></table></div>
-    <div class="row" style="margin-top:10px"><button class="btn primary sm a03-chk" type="button">✔ 进行检查</button></div>
+    <h4 style="margin-top:0">🧹 回答检查员 <small style="color:var(--muted)">（Google Sheets视图）</small></h4>
+    <div class="table-wrap" style="margin:0"><table><thead><tr><th>№</th><th>时间戳</th><th>年龄</th><th>年级</th><th>地区</th><th>注意力（3）</th><th>满意度1–5</th><th>说明</th><th>诊断</th></tr></thead><tbody></tbody></table></div>
+    <div class="row" style="margin-top:10px"><button class="btn primary sm a03-chk" type="button">✔ 检查</button></div>
     <div class="a03-fb"></div>
   </div>
   <script>
   (function(){
     var w=document.getElementById('a03-tz'); if(!w) return;
-    var O=[['ok','✅ Toza'],['dup','🔁 Takror'],['range','📏 超出范围'],['attn','注意问题错误'],['contra','⚖ Ziddiyatli'],['empty','没有主要答案']];
+    var O=[['ok','✅ Toza'],['dup','🔁 Takror'],['range','📏 超出范围'],['attn','注意问题错误'],['contra','⚖ Ziddiyatli'],['empty','⬜ 缺少关键回答']];
     var R=[
       ['02.10.2025 09:14:05','19','1','Andijon','3','4','Kutubxona yaxshi','ok',''],
       ['02.10.2025 09:15:40','20','2','Asaka','3','2','Wi-Fi sust','ok',''],
@@ -782,28 +782,28 @@ code{color:var(--accent)}
   </script>
 </section>
 
-<section class="sec" data-toc="导出和检查" data-sub="主题 3.3">
-  <h2>将结果导出到电子表格并检查数据的结构和完整性</h2>
-  <p class="lead-p">输出的表格是正确的吗？统计软件能理解它吗？我们用三个问题来检查： <b>结构</b>, <b>其他类型</b>, <b>整体性</b>.</p>
+<section class="sec" data-toc="导出与检查" data-sub="主题 3.3">
+  <h2>将结果导出到电子表格，并检查数据的结构和完整性</h2>
+  <p class="lead-p">导出的表格“格式正确”吗？统计软件能读懂吗？我们从三个方面检查：<b>结构</b>、<b>类型</b>、<b>完整性</b>。</p>
   <div class="grid c3">
-    <div class="feature"><div class="ic">▦</div><h4>结构</h4><p>1行1个受访者; 1列1个变量; 合并的单元格，空的行，没有一行全部.</p></div>
-    <div class="feature"><div class="ic">🔢</div><h4>类型</h4><p>年龄列只有数字;日期格式为年份;没有文字，如19岁，十九.</p></div>
-    <div class="feature"><div class="ic">📋</div><h4>完整性</h4><p>行数 = 答案数;每个列有多少空格;基本问题的空格比例.</p></div>
+    <div class="feature"><div class="ic">▦</div><h4>结构</h4><p>1行 = 1名受访者；1列 = 1个变量；不要有合并（merge）单元格、空行和“合计”行。</p></div>
+    <div class="feature"><div class="ic">🔢</div><h4>类型</h4><p>年龄列只能是数字；日期用日期格式；不能有“19岁”“十九”之类的文字。</p></div>
+    <div class="feature"><div class="ic">📋</div><h4>完整性</h4><p>行数 = 回答份数；每列有多少空单元格；关键问题的缺失比例。</p></div>
   </div>
-  <div class="table-wrap"><div class="cap">表3.3 . 有用的查询工具 （Google Sheets / Excel）</div>
+  <div class="table-wrap"><div class="cap">表3.3 实用的检查工具（Google Sheets / Excel）</div>
   <table><thead><tr><th>任务</th><th>工具或公式</th></tr></thead><tbody>
-    <tr><td>行数</td><td><code>=COUNTA(A2:A)</code> 时间标志列中填写的单元</td></tr>
-    <tr><td>空的单元格数</td><td><code>=COUNTBLANK(F2:F238)</code></td></tr>
-    <tr><td>年龄超出范围</td><td><code>=COUNTIF(B2:B238;"&gt;99")</code>， 过器：小于16或大于99</td></tr>
-    <tr><td>删除重复</td><td>Sheets： 数据 → 清除数据 → 删除重复; Excel： Data → Remove Duplicates</td></tr>
-    <tr><td>过多的空格</td><td><code>=TRIM(D2)</code>; Sheets： 清除数据 → 删除空格</td></tr>
-    <tr><td>解析多个单元的答案</td><td>数据 → 将文本分成列 （分隔符： ）</td></tr>
+    <tr><td>行数</td><td><code>=COUNTA(A2:A)</code>——时间戳列中已填写的单元格数</td></tr>
+    <tr><td>空单元格数</td><td><code>=COUNTBLANK(F2:F238)</code></td></tr>
+    <tr><td>超出范围的年龄</td><td><code>=COUNTIF(B2:B238;"&gt;99")</code>，筛选条件：“数字小于16或大于99”</td></tr>
+    <tr><td>删除重复项</td><td>Sheets：数据 → 数据清理 → 删除重复项；Excel：Data → Remove Duplicates</td></tr>
+    <tr><td>多余空格</td><td><code>=TRIM(D2)</code>；Sheets：数据清理 → 删除空白字符</td></tr>
+    <tr><td>拆分复选框答案</td><td>数据 → 分列（分隔符：逗号）</td></tr>
   </tbody></table></div>
-  <div class="callout info"><span class="ct">公式中的分数</span><p>公式参数之间的符号取决于语言和区域设置：在某些计算机中 ，可以使用 （<code>,</code>），其他则为点 （<code>;</code>如果错了，请尝试其他公式. 公式将在第7讲和实践中得到更详细的研究.</p></div>
+  <div class="callout info"><span class="ct">公式中的分隔符</span><p>公式参数之间用什么符号，取决于语言和区域设置：有些电脑用逗号（<code>,</code>），有些用分号（<code>;</code>）。如果报错，就换另一种试试。公式将在第7讲及其实践课中详细学习。</p></div>
 
-  <h3>使用Python快速检查</h3>
-  <p>在大表中 ，自动化检查是很方便的 . 下面的小任务几乎已经完成了所有代码 只写下注释中的行，然后 <b>检查</b>输入格式：首行列出答案数，然后每个答案单独排在一行.</p>
-  <div class="w-py" id="py-1" data-title="1. 计算空的答案" data-desc="年龄列给出答案;空格行 没有答案. 数字空格数. 输出有三个行：总，空格，整数." data-stdin="5\n19\n\n20\n\n21">
+  <h3>用Python快速检查</h3>
+  <p>表格很大时，让检查自动化会很方便。下面的小任务中代码几乎都已写好，只需补上注释处的那一行，然后点击<b>🧪 检查</b>。输入格式：第一行是回答数量，之后每个回答各占一行。</p>
+  <div class="w-py" id="py-1" data-title="1. 统计空白回答" data-desc="给出年龄列中的回答；空行表示未作答。请统计空白数量。输出三行：Jami、Bo‘sh、To‘liq。" data-stdin="5\n19\n\n20\n\n21">
   <script type="text/plain" class="kod">
 n = int(input())
 bosh = 0
@@ -828,27 +828,27 @@ print("Bo‘sh:", bosh)
 print("To‘liq:", n - bosh)
   </script></div>
 
-  <div class="w-trials" data-title="出口测试： 预测"><script type="application/json">
+  <div class="w-trials" data-title="导出测验：先预测"><script type="application/json">
   [{"t":"CSV 和 乌兹别克字母","task":"<p>您刚在Excel中双击打开一个CSV文件，里面包含\"孩子\".</p>","predict":{"q":"它们可能是什么？","o":["失调的符号，例如：","一切都是正确的","Fayl ochilmaydi","仅显示数字"],"a":0},"result":"标志可能会被扭曲.","why":"有时候，Excel会读取CSV的编码不是UTF-8，而是不同的.","more":"解决方案： 数据 → 从文本/CSV → 65001： Unicode （UTF-8）."},
    {"t":"Katakchali savol","task":"<p>你使用哪些网络？ （鼓掌） 受访者选择了Telegram和YouTube.</p>","predict":{"q":"在表格中看起来如何？","o":["在一个单元格中： Telegram， YouTube","Ikki qatorda","自动在两个单独的列中","只有保存第一个"],"a":0},"result":"在一个单元格中，用小数点.","why":"Tahlil uchun har bir tarmoq — alohida 0/1 ustun (3.4-bo‘lim)."},
    {"t":"Shkala yorliqlari","task":"<p>标尺为15，边缘有\"不满意\"和\"完全满意\"的标签.</p>","predict":{"q":"在出口时会发生什么？","o":["Faqat raqam (1–5)","Yorliq matni","包含数字和标签","Bo‘sh"],"a":0},"result":"Raqam.","why":"字符串是数字变量，不需要编码. 字符串的文本类型是，其中一个选择."}]
   </script></div>
 </section>
 
-<section class="sec" data-toc="统计准备工作" data-sub="主题 3.4">
-  <h2>准备获取的数据进行统计处理</h2>
-  <p class="lead-p">统计软件 （Excel公式，SPSS，PSPP，Jamowi） 不能将"满意"加到平均值. <b>数字，简短的列名和编码书</b> 这样一来，你就会发现</p>
+<section class="sec" data-toc="为统计分析做准备" data-sub="主题 3.4">
+  <h2>为后续统计处理准备所获数据</h2>
+  <p class="lead-p">统计软件（Excel公式、SPSS、PSPP、Jamovi）无法把“满意”这个词算进平均值。数据必须采用<b>数字、简短列名和编码簿</b>的形式。</p>
   <ol class="steps">
-    <li><div class="st-title">缩短列名</div><p>你对大学图书馆的服务有多满意？ → <code>q5_kutubxona</code>没有字母，没有空格，没有数字. 完整的问题只能留在编码书中.</p></li>
-    <li><div class="st-title">编码文本回复</div><p>性别：男性=1，女性=2. 是=1，不=0. 利卡特：完全不满意 =1... 完全满意 =5. 不知道 单独的代码 （例如，9），在分析中 missing.</p></li>
-    <li><div class="st-title">将单元格分成0/1的列</div><p>电报，YouTube → <code>tg = 1</code>, <code>ig = 0</code>, <code>yt = 1</code>…</p></li>
-    <li><div class="st-title">统一文本</div><p>andijon，Andijon sh. → Andijon. 可以根据主题编码开放的答案以后.</p></li>
-    <li><div class="st-title">匿名化</div><p>删除电子邮件，姓名和电话列 <code>R001</code> 如果密钥是"人"，那么它就会被存储在一个单独的，加密的文件中.</p></li>
-    <li><div class="st-title">写一个编码本</div><p>每个列：标题，问题文本，值和代码，缺失代码以及如何更改.</p></li>
+    <li><div class="st-title">缩短列名</div><p>“你对大学图书馆的服务有多满意？” → <code>q5_kutubxona</code>。使用拉丁字母、不含空格、不以数字开头。问题全文保留在编码簿中。</p></li>
+    <li><div class="st-title">为文字答案编码</div><p>性别：男 = 1，女 = 2。是 = 1，否 = 0。李克特量表：“完全不满意” = 1 …… “完全满意” = 5。“不知道”单独编码（例如9），分析时按缺失值处理。</p></li>
+    <li><div class="st-title">把复选框答案拆分为0/1列</div><p>“Telegram, YouTube” → <code>tg = 1</code>、<code>ig = 0</code>、<code>yt = 1</code>……</p></li>
+    <li><div class="st-title">统一文本写法</div><p>“andijon”、“Andijon sh.” → “Andijon”。开放式回答以后可以按主题编码。</p></li>
+    <li><div class="st-title">匿名化</div><p>删除邮箱、姓名、电话列，或用<code>R001</code>之类的编号代替。如果有对照密钥（编号 ↔ 个人），单独存放在设有密码的文件中。</p></li>
+    <li><div class="st-title">编写编码簿</div><p>每一列写明：列名、问题文字、取值及其编码、缺失值代码、做过何种转换。</p></li>
   </ol>
 
-  <h3>模拟器： 将单元格分成 0/1 的列</h3>
-  <p>左边是出口的单元格问题答案 （每行为一个受访者）. 修改或添加新的. 右边是准备分析表将自动重建.</p>
+  <h3>模拟器：将复选框答案拆分为0/1列</h3>
+  <p>左侧是导出的复选框题回答（每行一名受访者）。修改它们或添加新的回答，右侧“可供分析”的表格会自动重新生成。</p>
   <div class="card" id="a03-dm">
     <style>
       #a03-dm .a03-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px}
@@ -860,9 +860,9 @@ print("To‘liq:", n - bosh)
       #a03-dm td.one{background:rgba(52,211,153,.2);font-weight:700}
       #a03-dm tfoot td{font-weight:700;background:var(--surface-2)}
     </style>
-    <h4 style="margin-top:0">虚拟的柱子制作</h4>
+    <h4 style="margin-top:0">🔀 虚拟变量列生成器</h4>
     <div class="a03-g">
-      <div><small style="color:var(--text-2)">您使用哪些网络？ （出口）</small><textarea aria-label="javoblar">Telegram, Instagram
+      <div><small style="color:var(--text-2)">“你使用哪些社交网络？”（导出数据）</small><textarea aria-label="javoblar">Telegram, Instagram
 Telegram, YouTube
 Instagram, TikTok, YouTube
 Telegram
@@ -870,7 +870,7 @@ YouTube, Telegram, Instagram
 TikTok
 telegram,  instagram
 Telegram, Boshqa: Facebook</textarea></div>
-      <div><small style="color:var(--text-2)">准备分析的表格 （1已选， 0不存在）</small><div class="table-wrap" style="margin:0"><table><thead></thead><tbody></tbody><tfoot></tfoot></table></div></div>
+      <div><small style="color:var(--text-2)">可供分析的表格（1 = 已选，0 = 未选）</small><div class="table-wrap" style="margin:0"><table><thead></thead><tbody></tbody><tfoot></tfoot></table></div></div>
     </div>
   </div>
   <script>
@@ -890,9 +890,9 @@ Telegram, Boshqa: Facebook</textarea></div>
     ta.addEventListener('input',build); build();
   })();
   </script>
-  <p>注意：第7行中的telegram，Instagram （小写字母，多余空格） 已自动被归类为Telegram和Instagram，而其他：Facebook则落入"其他"列. 下一行的百分比是下一个课程的分析结果！ 百分比的总和高于100%，因为一个人选择了多个网络.</p>
+  <p>请注意：第7行的“telegram,  instagram”（小写字母、多余空格）已自动统一为“Telegram”和“Instagram”，而“其他：Facebook”归入了“其他”列。底行的百分比就是后续课程分析的第一个结果！各百分比之和超过100%，因为一个人可以选多个社交网络。</p>
 
-  <div class="w-py" id="py-2" data-title="2. 统一地区名称" data-desc="每个地区的名称是不同的. 把它们整合到一个视图中，然后按字母顺序排列出每个区域有多少名. 填写位置是注释行." data-stdin="6\nAndijon\n andijon\nANDIJON\nAndijon sh.\nAsaka\nasaka shahri">
+  <div class="w-py" id="py-2" data-title="2. 统一地区名称" data-desc="地区名称写法各不相同。请将其统一，并按字母顺序输出每个地区出现的次数。需要填写的位置是带注释的那一行。" data-stdin="6\nAndijon\n andijon\nANDIJON\nAndijon sh.\nAsaka\nasaka shahri">
   <script type="text/plain" class="kod">
 n = int(input())
 sanoq = {}
@@ -920,7 +920,7 @@ for nom in sorted(sanoq):
     print(nom, sanoq[nom])
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="3. 编码类似答案" data-desc="用代码将文字答案转换为 15 并以 2 位数圆平均值." data-stdin="4\nQoniqaman\nbetaraf\nTo‘liq qoniqaman\nqoniqmayman">
+  <div class="w-py" id="py-3" data-title="3. 李克特量表回答编码" data-desc="用字典（编码）把文字回答转换为1–5，并输出保留2位小数的平均分。" data-stdin="4\nQoniqaman\nbetaraf\nTo‘liq qoniqaman\nqoniqmayman">
   <script type="text/plain" class="kod">
 kod = {"umuman qoniqmayman": 1, "qoniqmayman": 2, "betaraf": 3,
        "qoniqaman": 4, "to‘liq qoniqaman": 5}
@@ -944,18 +944,18 @@ for i in range(n):
 print("O‘rtacha baho:", round(yigindi / n, 2))
   </script></div>
 
-  <div class="w-match" data-title="编码书：值和代码"><script type="application/json">
+  <div class="w-match" data-title="编码簿：取值与代码"><script type="application/json">
   [["jins = «ayol»","2"],["q3_ishlaydi = «Ha»","1"],["q3_ishlaydi = «Yo‘q»","0"],["q5_kutubxona = «to‘liq qoniqaman»","5"],["q5_kutubxona = «Bilmayman»","9 (missing)"],["email ustuni","将被删除 （匿名）"]]
   </script></div>
 </section>
 
 <section class="sec" data-toc="自主任务" data-sub="实践">
   <h2>自主任务</h2>
-  <p class="lead-p">自动检查的任务： <b>1</b> 答案监控员 （3.2）， <b>2–4</b> Python任务 （3.33.4）， <b>5</b> 编码书 （3.4）， <b>6–7</b> 下列人员： <b>8</b> 老板级别</p>
-  <div class="w-order" data-title="6 ， 清洗顺序" data-desc="恢复最安全和合理的秩序."><script type="application/json">
+  <p class="lead-p">自动检查的任务：<b>1</b>为回答检查员（3.2），<b>2–4</b>为Python任务（3.3–3.4），<b>5</b>为编码簿（3.4），<b>6–7</b>见下文，<b>8</b>为终极关卡。</p>
+  <div class="w-order" data-title="6. 清洗顺序" data-desc="还原最安全、最合理的顺序。"><script type="application/json">
   ["复制原始文件","删除重复回复","标记未经过注意问题且在范围之外的答案","将文本值统一","将答案转换为数字代码","删除电子邮件和个人数据","写代码本并保持清洁的文件"]
   </script></div>
-  <div class="w-quiz" data-title="7. 情况问题"><script type="application/json">
+  <div class="w-quiz" data-title="7. 情境题"><script type="application/json">
   [{"q":"在237个回答中，有15个是关于月度支出的问题.","o":["我会留空 （missing） 并且在报告中写下15人没有回复","0 bilan to‘ldiraman","用平均值填写，然后不告诉任何人","取消整个请求"],"a":0,"e":"透明度是基本的原则.隐藏一个错误，也不是一个错误."},
    {"q":"Ikki javobning vaqt belgisi 09:15:40 va 09:15:43, barcha javoblar bir xil. Bu nima?","o":["可能的重复 需要省略一个","两种不同的受访者，","注意问题错误","Diapazon xatosi"],"a":0,"e":"在几秒钟之内，你可能会在同一条调查问卷上按两次."},
    {"q":"您将要向同事发送一个干净的文件.哪些列确实会被删除？","o":["电子邮件和电话","年龄和课程","Qoniqish baholari","时间戳"],"a":0,"e":"个人身份信息.时间标记通常会被删除或缩短为日期."},
@@ -966,22 +966,22 @@ print("O‘rtacha baho:", round(yigindi / n, 2))
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>在原始答复表中清除</td><td>如果错了，则无法返回</td><td>干净和清洁单独的页/文件</td></tr>
-    <tr><td>将空的单元格变为0</td><td>平均值和百分比不正确</td><td>虚空或自定义的 missing code</td></tr>
-    <tr><td>删除未注明原因的行</td><td>不能检查结果</td><td>列"删除原因"和统计数据</td></tr>
-    <tr><td>打开CSV的编码不对</td><td>o，g会被打破，如果保存了它就会保持失效.</td><td>使用 UTF-8 导入</td></tr>
-    <tr><td>保持单行列式答案</td><td>不能计算每个选项的分量</td><td>每个选项  0/1 列</td></tr>
-    <tr><td>使用邮件列共享文件</td><td>侵犯了受访者的隐私</td><td>首先匿名化</td></tr>
+    <tr><td>直接在原始回答表上清洗</td><td>一旦出错就无法复原</td><td>“原始”和“干净”分设工作表/文件</td></tr>
+    <tr><td>把空单元格填成0</td><td>平均值和百分比出错</td><td>留空或使用专门的缺失值代码</td></tr>
+    <tr><td>删除行却不记录原因</td><td>结果无法核查</td><td>设“剔除原因”列，并在报告中给出统计</td></tr>
+    <tr><td>用错误的编码打开CSV</td><td>“o‘”“g‘”变成乱码，一旦保存就永远是乱码</td><td>以UTF-8导入</td></tr>
+    <tr><td>把复选框答案留在一列中</td><td>无法计算各选项的占比</td><td>每个选项单设一个0/1列</td></tr>
+    <tr><td>分享带邮箱列的文件</td><td>受访者隐私遭到侵犯</td><td>先做匿名化</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>主层： 微型清洁机</h3>
-    <p>每个答案 <code>yosh;hudud;baho</code> （价格为 1 到 5 分）. 程序： <b>1)</b> 删除重复的行; <b>2)</b> 删除年龄为非数值或在1699之外的行; <b>3)</b> 计算剩余的清单行数和平均值 （最多 2 个房间）. <span class="xp">+ 50 XP 的时间</span></p>
-    <p style="color:var(--text-2)"><b>建议：</b> 查看的行数 <code>set()</code> 时间： <code>qator.split(";")</code> 分为三个部分; <code>yosh.isdigit()</code> 只是一个数字.</p>
-    <div class="w-py" id="py-4" data-title="清洁输送机" data-stdin="6\n19;Andijon;4\n19;Andijon;4\n150;Asaka;5\n20;Asaka;3\n;Xonobod;2\n21;andijon;5" data-rows="16">
+    <h3>终极关卡：迷你清洗流水线</h3>
+    <p>每条回答的格式为<code>yosh;hudud;baho</code>（baho为评分，从1到5）。程序需要：<b>1)</b>去掉完全重复的行；<b>2)</b>去掉年龄不是数字或不在16–99范围内的行；<b>3)</b>输出剩余干净行的数量和平均分（保留2位小数）。<span class="xp">+50 XP</span></p>
+    <p style="color:var(--text-2)"><b>提示：</b>把已经处理过的行收进<code>set()</code>；<code>qator.split(";")</code>把行拆成三部分；<code>yosh.isdigit()</code>判断是否只由数字组成。</p>
+    <div class="w-py" id="py-4" data-title="清洗流水线" data-stdin="6\n19;Andijon;4\n19;Andijon;4\n150;Asaka;5\n20;Asaka;3\n;Xonobod;2\n21;andijon;5" data-rows="16">
     <script type="text/plain" class="kod">
 n = int(input())
 korilgan = set()
@@ -1018,7 +1018,7 @@ print("O‘rtacha baho:", round(sum(baholar) / len(baholar), 2))
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"如何将Google Forms的回复传输到 Google Sheets？","o":["链接到答案标签 → Sheets","Sozlamalar → Email","Preview → Yuborish","Mavzu → Rang"],"a":0,"e":"链接到新的或现有的表格"},
    {"q":"什么是\"数据净化法则\"？","o":["1 行  1 名受访者， 1 列  1 个变量","1 qator — 1 savol","每个单元格多个值","在表末尾的行全部"],"a":0,"e":"这就是统计软件所期望的."},
    {"q":"如果答案没有经过注意力问题，该怎么办？","o":["这样就会被排除在分析之外，并写出原因.","获得最高分数","删除关注问题","Hech narsa"],"a":0,"e":"过度填写的调查结果会导致错误."},
@@ -1030,49 +1030,49 @@ print("O‘rtacha baho:", round(sum(baholar) / len(baholar), 2))
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>查看 Google 表单的回复有哪些三种方式？</summary><p>总结 （图表），问题 （单个问题的所有答案），单独的 （每个受访者调查）.</p></details>
-    <details class="qa"><summary>什么问题会在初步检查中被发现？</summary><p>重复，不合范围的值，注意力问题错误，矛盾的答案，缺席的主题，拼写差异.</p></details>
-    <details class="qa"><summary>是否有什么区别？</summary><p>CSV 纯文本，通用，单页，没有格式化;XLSX  Excel 格式，多页和格式化保存.</p></details>
-    <details class="qa"><summary>如何在 Excel 中打开 CSV，而不破坏汉字？</summary><p>数据 → 文本/CSV → 编码 65001： Unicode （UTF-8），正确的分隔符.</p></details>
-    <details class="qa"><summary>在检查表格结构时，我们需要注意什么？</summary><p>一行1个受访者，一列1个变量;整合的单元格，空白的行，没有总数的行;直线的列.</p></details>
-    <details class="qa"><summary>你是如何检查完整性？</summary><p>行数 = 答案数;每个列的空格数 （COUNTBLANK）;基本问题的空格比例.</p></details>
-    <details class="qa"><summary>什么是编码，举一个例子.</summary><p>将文本答案转换为数字： 是 = 1， 不是 = 0; 喜欢率 15; 不知道 = 9 （失踪）.</p></details>
-    <details class="qa"><summary>代码书里写着什么？</summary><p>列名，完整问题文本，值和代码，缺失代码，修改日期.</p></details>
-    <details class="qa"><summary>为什么在分享一个干净的文件之前必须匿名？</summary><p>电子邮件，姓名和电话可以识别受访者; 泄露这些信息可能会违反隐私或法律要求.</p></details>
+    <details class="qa"><summary>查看Google Forms回答有哪三种方式？</summary><p>摘要（图表）、问题（某一问题的全部回答）、个别（每位受访者的问卷）。</p></details>
+    <details class="qa"><summary>初步检查时要查找哪些问题？</summary><p>重复回答、超出范围的数值、注意力检测题答错、自相矛盾的回答、关键问题空白、写法差异。</p></details>
+    <details class="qa"><summary>CSV与XLSX格式有何区别？</summary><p>CSV是纯文本通用格式，只有一个工作表、不带格式；XLSX是Excel格式，可保留多个工作表和格式。</p></details>
+    <details class="qa"><summary>如何在Excel中打开CSV而不使乌兹别克语字母变成乱码？</summary><p>数据 → 从文本/CSV → 编码选65001: Unicode (UTF-8)，并选正确的分隔符。</p></details>
+    <details class="qa"><summary>检查表格结构时要看什么？</summary><p>1行 = 1名受访者，1列 = 1个变量；没有合并单元格、空行和合计行；各列数据类型正确。</p></details>
+    <details class="qa"><summary>如何检查数据完整性？</summary><p>行数 = 回答份数；每列空单元格数（COUNTBLANK）；关键问题的缺失比例。</p></details>
+    <details class="qa"><summary>什么是编码？请举例。</summary><p>把文字回答转换为数字：是 = 1，否 = 0；李克特量表1–5；“不知道” = 9（缺失值）。</p></details>
+    <details class="qa"><summary>编码簿里要写什么？</summary><p>列名、问题全文、取值及其编码、缺失值代码、修改记录。</p></details>
+    <details class="qa"><summary>为什么分享干净文件之前必须匿名化？</summary><p>邮箱、姓名、电话能识别受访者身份；公开这些信息违反隐私和法律要求。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题： <b>数字安全，个人数据和数字卫生</b> （12小时）</p>
+  <p>课程大纲中的自主学习主题：<b>“数字安全、个人数据与数字卫生”</b>（12学时）。</p>
   <ol class="num-list">
-    <li>在练习2中收集的答案 （或老师提供的样本） 链接到Google Sheets，创建"干净"和"清洁"表.</li>
-    <li>进行初步检查：每一条已删除的行为原因列;在报告中统计 （从N删除了M： ...）.</li>
-    <li>编码一张白纸，把一个字符串问题分成0/1的列，写一本编程书.</li>
-    <li>写一个简短的指南 （0.51页） 关于你选择的数字卫生问题：你的查询文件是如何保护的？</li>
+    <li>把你在实践课2中收集的回答（或教师提供的示例回答）关联到Google Sheets，建立“原始”和“干净”两个工作表。</li>
+    <li>进行初步检查：每个被剔除的行都在原因列中注明；在报告中给出统计（“N份中剔除M份：……”）。</li>
+    <li>对干净工作表进行编码，把复选框题拆分为0/1列，并编写编码簿。</li>
+    <li>针对你题号对应的数字卫生问题写一份简短指南（0.5至1页）：你的问卷文件是如何保护的？</li>
   </ol>
-  <div class="w-variant" data-title="个人任务 （数字卫生）"><script type="application/json">
+  <div class="w-variant" data-title="个人任务（数字卫生）"><script type="application/json">
   ["用匿名代码替换邮件列并保护密钥文件","设置 Google Sheets 的访问权限 （查看 / 编辑）","查询文件的 3-2-1 备份计划","强密码和两步验证：保护您的 Google 帐户","隐藏公开回复中的姓名和电话","通过 Telegram 发送纯文件的风险和安全替代方案","删除测试答案和个人数据","在研究结束后保存和删除原始数据","在通用计算机 （计算机类） 上运行时的退出规则","在问卷文本中写出答复者保密承诺","删除文件名中的个人信息","在与同事共享数据之前的检查清单"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>已分开原始和清洁的纸张，并写出原因.</td><td>1</td></tr>
-    <tr><td>编码是正确的，单元格查询分为0/1列</td><td>2</td></tr>
-    <tr><td>完整的编码本</td><td>1</td></tr>
-    <tr><td>数字卫生指南明确和实用</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>原始与干净工作表分开，剔除原因已写明</td><td>1</td></tr>
+    <tr><td>编码正确，复选框题已拆分为0/1列</td><td>2</td></tr>
+    <tr><td>编码簿完整</td><td>1</td></tr>
+    <tr><td>数字卫生指南清晰实用</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>删除</b>查询结束后，请关闭回复接收，然后导出.</div>
-    <div><b>粗质≠纯度</b>原始文件不会被更改，所有工作都在副本中.</div>
-    <div><b>控制方式</b>标记重复，范围，注意力问题，矛盾，空格.</div>
-    <div><b>导出：</b>根据目标，使用 Sheets，CSV （UTF-8！），XLSX.</div>
-    <div><b>编辑</b>一行一个受访者，一列一个变量，正确的类型.</div>
-    <div><b>编码方式</b>文本 → 数字，单元格 → 0/1 列，编码书.</div>
-    <div><b>匿名使用</b>没有电子邮件或个人数据的"干净"文件.</div>
+    <div><b>冻结数据</b>问卷结束后先停止接收回复，再导出。</div>
+    <div><b>原始 ≠ 干净</b>原始文件不改动，所有操作在副本上进行。</div>
+    <div><b>检查</b>重复、范围、注意力题、矛盾、缺失，都要标记并写明原因。</div>
+    <div><b>导出</b>Sheets、CSV（用UTF-8！）、XLSX，按目的选用。</div>
+    <div><b>结构</b>1行 = 1名受访者，1列 = 1个变量，类型正确。</div>
+    <div><b>编码</b>文本 → 数字，复选框 → 0/1列，编码簿。</div>
+    <div><b>匿名</b>“干净”文件中不含邮箱和个人数据。</div>
   </div>
 </section>
 <section class="final" id="natija">

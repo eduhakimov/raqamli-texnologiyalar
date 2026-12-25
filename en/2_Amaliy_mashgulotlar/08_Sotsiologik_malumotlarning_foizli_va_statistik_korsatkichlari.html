@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/08_Sotsiologik_malumotlarning_foizli_va_statistik_korsatkichlari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/2_Amaliy_mashgulotlar/08_Sotsiologik_malumotlarning_foizli_va_statistik_korsatkichlari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/2_Amaliy_mashgulotlar/08_Sotsiologik_malumotlarning_foizli_va_statistik_korsatkichlari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/08_Sotsiologik_malumotlarning_foizli_va_statistik_korsatkichlari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/08_Sotsiologik_malumotlarning_foizli_va_statistik_korsatkichlari.html">
 </head>
 <body data-prog="rat">
-<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "rat", "title": "Calculating percentage and statistical indicators of sociological data. Determining absolute and relative frequencies from survey results. Calculating percentages, averages and other simple descriptive statistics. Briefly interpreting the results from a sociological point of view", "lead": "You have 40 questionnaires from the survey “Students’ free time”. Today you will build a <b>digital portrait</b> from them: which activity is the most popular (frequency and percentage), how non-responses change the result (valid percent), how many hours a day students spend on social networks (mean, median, mode, range, SD) — and finally you will tell it all in 3–4 sentences <b>in a sociologist’s language</b>. You will do the calculations by hand, with Excel formulas and in Python; each is checked automatically.", "duration": "2 academic hours (80 minutes)", "goals": ["you can count absolute frequencies from raw answers and build a frequency table", "you can calculate percent, valid percent and cumulative percent and follow the rounding rule", "you can calculate the mean, median, mode, range and standard deviation by hand, in Excel and in Python", "you can choose an indicator that suits the variable’s scale", "you can turn results into a short sociological text with the base (n), percentage points, sampling error and a careful causal interpretation"], "plan": ["Calculating percentage and statistical indicators of sociological data", "Determining absolute and relative frequencies from survey results", "Calculating percentages, averages and other simple descriptive statistics", "Briefly interpreting the obtained results from a sociological point of view"], "file": "08_Sotsiologik_malumotlarning_foizli_va_statistik_korsatkichlari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "rat", "title": "Calculating percentage and statistical indicators of sociological data. Determining absolute and relative frequencies from survey results. Calculating percentages, averages and other simple descriptive statistics. Briefly interpreting the results from a sociological point of view", "lead": "You have 40 questionnaires from the survey “Students’ free time”. Today you will build a <b>digital portrait</b> from them: which activity is the most popular (frequency and percentage), how non-responses change the result (valid percent), how many hours a day students spend on social networks (mean, median, mode, range, SD) — and finally you will tell it all in 3–4 sentences <b>in a sociologist’s language</b>. You will do the calculations by hand, with Excel formulas and in Python; each is checked automatically.", "duration": "2 academic hours (80 minutes)", "goals": ["count absolute frequencies from raw answers and build a frequency table", "calculate the percentage, valid percentage and cumulative percentage and follow the rounding rule", "calculate the mean, median, mode, range and standard deviation by hand, in Excel and in Python", "choose a measure that suits the scale of the variable", "turn results into a short sociological text with the base (n), percentage points, sampling error and a cautious reading of causes"], "plan": ["Calculating percentage and statistical indicators of sociological data", "Determining absolute and relative frequencies from survey results", "Calculating percentages, means and other simple descriptive statistics", "Briefly interpreting the results from a sociological point of view"], "file": "08_Sotsiologik_malumotlarning_foizli_va_statistik_korsatkichlari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◎</span><span>Digital Information Technologies</span></a>
@@ -648,12 +648,12 @@ code{color:var(--accent)}
     <span class="chip">:ik-kitob: <b>Practical class 8</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">📱 <b>Digital skills</b> · simulators</span>
-    <span class="chip">⚡ Count first — then speak</span>
+    <span class="chip">⚡ Count first, then speak</span>
   </div>
   <div class="num">08</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can count absolute frequencies from raw answers and build a frequency table</li><li>you can calculate percent, valid percent and cumulative percent and follow the rounding rule</li><li>you can calculate the mean, median, mode, range and standard deviation by hand, in Excel and in Python</li><li>you can choose an indicator that suits the variable’s scale</li><li>you can turn results into a short sociological text with the base (n), percentage points, sampling error and a careful causal interpretation</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Calculating percentage and statistical indicators of sociological data</li><li>Determining absolute and relative frequencies from survey results</li><li>Calculating percentages, averages and other simple descriptive statistics</li><li>Briefly interpreting the obtained results from a sociological point of view</li></ol></div></div><div class="pyto"><p>Today’s golden rule: before writing every percentage, ask yourself — <b>«out of how many?»</b> 40 out of 15, or 37 out of 15? The answers differ: 37.5% and 40.5%.</p></div></section>
-<div class="hook"><b class="q">«40 percent of students spend their free time on the phone» — is that right?</b><p>In 15 of 40 questionnaires “social networks” is written. 15 / 40 = 37,5%. But 3 students did not answer this question at all. Relative to those who answered: 15 / 37 = 40,5%. So both figures are “correct” — they just answer <b>different questions</b>. Today you will calculate such subtleties with your own hands and learn which figure to state when.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>count absolute frequencies from raw answers and build a frequency table</li><li>calculate the percentage, valid percentage and cumulative percentage and follow the rounding rule</li><li>calculate the mean, median, mode, range and standard deviation by hand, in Excel and in Python</li><li>choose a measure that suits the scale of the variable</li><li>turn results into a short sociological text with the base (n), percentage points, sampling error and a cautious reading of causes</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Calculating percentage and statistical indicators of sociological data</li><li>Determining absolute and relative frequencies from survey results</li><li>Calculating percentages, means and other simple descriptive statistics</li><li>Briefly interpreting the results from a sociological point of view</li></ol></div></div><div class="pyto"><p>Today's golden rule: before writing any percentage, ask yourself <b>“out of how many?”</b>. Is it 15 out of 40 or 15 out of 37? The answers differ: 37.5% and 40.5%.</p></div></section>
+<div class="hook"><b class="q">“40 percent of students spend their free time on the phone” — is that true?</b><p>In 15 of 40 questionnaires the answer is “social networks”. 15 / 40 = 37.5%. But 3 students did not answer this question at all. Relative to those who answered: 15 / 37 = 40.5%. So both figures are “correct” — they just answer <b>different questions</b>. Today you will calculate such subtleties with your own hands and learn which figure to quote when.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -661,7 +661,7 @@ code{color:var(--accent)}
   [
    {"t":"Mutlaq chastota (f)","d":"How many times an answer option occurred: «social networks» — 15."},
    {"t":"Nisbiy chastota","d":"Chastotaning jami songa nisbati: 15 / 40 = 0,375. Foizda — 37,5%."},
-   {"t":"Valid percent","d":"Faqat javob berganlarga nisbatan foiz: 15 / 37 × 100 = 40,5%."},
+   {"t":"Valid percentage","d":"Faqat javob berganlarga nisbatan foiz: 15 / 37 × 100 = 40,5%."},
    {"t":"Cumulative percent","d":"The sum of the percentages of this option and the previous ones. On an ordinal scale: «42.5% of the ratings are 3 or lower»."},
    {"t":"O‘rtacha arifmetik","d":"Yig‘indi / soni. Excel: <code>AVERAGE</code>, Python: <code>statistics.mean</code>."},
    {"t":"Median and mode","d":"Mediana — tartiblangan qatorning o‘rtasi (<code>MEDIAN</code>); moda — eng ko‘p uchraydigan qiymat (<code>MODE.SNGL</code>)."},
@@ -673,16 +673,16 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <div class="table-wrap"><div class="cap">Table 8.1. Formulas for today’s calculations</div>
-  <table><thead><tr><th>Indicator</th><th>Formula</th><th>Excel</th><th>Python</th></tr></thead><tbody>
+  <div class="table-wrap"><div class="cap">Table 8.1. Formulas for today's calculations</div>
+  <table><thead><tr><th>Characteristic</th><th>Formula</th><th>Excel</th><th>Python</th></tr></thead><tbody>
     <tr><td>Frequency</td><td>counting</td><td><code>=COUNTIF(B2:B41;"Sport")</code></td><td><code>Counter(javoblar)</code></td></tr>
     <tr><td>Percent</td><td>f / N × 100</td><td><code>=C2/$C$7*100</code></td><td><code>f / n * 100</code></td></tr>
-    <tr><td>Valid percent</td><td>f / (N − non-respondents) × 100</td><td><code>=C2/($C$7-$C$6)*100</code></td><td><code>f / (n - m) * 100</code></td></tr>
-    <tr><td>Cumulative percent</td><td>previous cumulative + current percent</td><td><code>=E2+D3</code></td><td><code>kum += p</code></td></tr>
+    <tr><td>Valid percentage</td><td>f / (N − non-responses) × 100</td><td><code>=C2/($C$7-$C$6)*100</code></td><td><code>f / (n - m) * 100</code></td></tr>
+    <tr><td>Cumulative percent</td><td>previous cumulative + current percentage</td><td><code>=E2+D3</code></td><td><code>kum += p</code></td></tr>
     <tr><td>Mean / median / mode</td><td>Σx/n; the middle one; the most frequent</td><td><code>AVERAGE</code>, <code>MEDIAN</code>, <code>MODE.SNGL</code></td><td><code>mean</code>, <code>median</code>, <code>mode</code></td></tr>
     <tr><td>Range, SD</td><td>max − min; √(Σ(x − x̄)² / (n − 1))</td><td><code>MAX-MIN</code>, <code>STDEV.S</code></td><td><code>max(x)-min(x)</code>, <code>stdev</code></td></tr>
   </tbody></table></div>
-  <div class="callout warn"><span class="ct">Rounding rule</span><p>Round percentages <b>to 1 decimal place</b>, and the mean and SD <b>to 2 decimal places</b>. Do the calculation with unrounded numbers and round only the result. The sum of rounded percentages may be 99.9 or 100.1 — this is not an error; write a note under the table.</p></div>
+  <div class="callout warn"><span class="ct">Rounding rule</span><p>Round percentages to <b>1 decimal place</b>, the mean and SD to <b>2 places</b>. Calculate with unrounded numbers and round only the result. Rounded percentages may add up to 99.9 or 100.1 — this is not an error; add a note below the table.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"If there are non-respondents, the valid percent is greater than or equal to the ordinary percent.","a":true,"e":"The denominator gets smaller (N − m), so the percentage grows or stays the same."},
    {"s":"In a nominal question (for example, favorite activity), the cumulative percent is an important indicator.","a":false,"e":"The order of the options is arbitrary — cumulative percent is meaningless. It is for ordinal and quantitative scales."},
@@ -691,26 +691,26 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Procedure and data" data-sub="Topic 8.1">
+<section class="sec" data-toc="Work procedure and data" data-sub="Topic 8.1">
   <h2>Calculating percentage and statistical indicators of sociological data</h2>
-  <p class="lead-p">A hypothetical training survey: «Students’ Free Time», 40 respondents. Today we work with two questions: a <b>nominal</b> question (how do you mainly spend your free time?) and a <b>quantitative</b> question (how many hours a day do you spend on social networks?). Each question type has its own indicators.</p>
+  <p class="lead-p">A fictional training survey, “Students' free time”, 40 respondents. Today we work with two questions: a <b>nominal</b> question (how do you mainly spend your free time?) and a <b>quantitative</b> question (how many hours a day do you spend on social networks?). Each question type has its own measures.</p>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">❶ Nominal question → frequencies</h4><p>Answers: <b>social network</b>, <b>with friends</b>, <b>sport</b>, <b>books</b>; 3 students did not answer. Measures: f, percent, valid percent, mode.</p></div>
-    <div class="card"><h4 style="margin-top:0">❷ Quantitative question → descriptive statistics</h4><p>Daily hours from 15 students. Indicators: n, sum, mean, median, mode, range, standard deviation.</p></div>
+    <div class="card"><h4 style="margin-top:0">❶ Nominal question → frequencies</h4><p>Answers: <b>social networks</b>, <b>with friends</b>, <b>sport</b>, <b>books</b>; 3 students did not answer. Measures: f, percentage, valid percentage, mode.</p></div>
+    <div class="card"><h4 style="margin-top:0">❷ Quantitative question → descriptive statistics</h4><p>Daily hours from 15 students. Measures: n, sum, mean, median, mode, range, standard deviation.</p></div>
   </div>
-  <h3>Sample task: calculating one percentage «completely»</h3>
+  <h3>Worked example: calculating one percentage “completely”</h3>
   <ol class="steps">
-    <li><div class="st-title">Define the question</div><p>«What share of students spend their free time on sport?» — a nominal question, indicator: percent.</p></li>
-    <li><div class="st-title">Count (f)</div><p>We count the “Sport” answers: f = 7. In Excel: <code>=COUNTIF(B2:B41;"sport")</code>.</p></li>
-    <li><div class="st-title">Choose the base</div><p>All respondents N = 40, those who answered 40 − 3 = 37. For a report the valid percent is usually used.</p></li>
-    <li><div class="st-title">Calculate and round</div><p>Percent = 7/40 × 100 = 17,5%; valid percent = 7/37 × 100 = 18,918… ≈ <b>18,9%</b>.</p></li>
-    <li><div class="st-title">Write the sentence</div><p>«Of the 37 students who answered the question, 18.9 percent said they mainly spend their free time on sport.»</p></li>
+    <li><div class="st-title">Pin down the question</div><p>“What share of students spend their free time on sport?” — a nominal question; measure: percentage.</p></li>
+    <li><div class="st-title">Count (f)</div><p>We count the “sport” answers: f = 7. In Excel: <code>=COUNTIF(B2:B41;"sport")</code>.</p></li>
+    <li><div class="st-title">Choose the base</div><p>All respondents N = 40, those who answered 40 − 3 = 37. A report usually uses the valid percentage.</p></li>
+    <li><div class="st-title">Calculate and round</div><p>Percentage = 7/40 × 100 = 17.5%; valid percentage = 7/37 × 100 = 18.918… ≈ <b>18.9%</b>.</p></li>
+    <li><div class="st-title">Put it into a sentence</div><p>“18.9 percent of the 37 students who answered the question said they spend their free time mainly on sport.”</p></li>
   </ol>
 </section>
 
 <section class="sec" data-toc="Absolute and relative frequencies" data-sub="Topic 8.2">
   <h2>Determining absolute and relative frequencies from survey results</h2>
-  <p class="lead-p">Below are the answers of 40 questionnaires to the question «How do you mainly spend your free time?». Count them (you can click a counted answer to mark it), then fill in the table and press <b>Check</b>. Write percentages to 1 decimal place, and fractions with a period or a comma.</p>
+  <p class="lead-p">Below are the answers from 40 questionnaires to the question “How do you mainly spend your free time?”. Count them (you can click each answer to mark it as counted), then fill in the table and press <b>Check</b>. Write percentages to 1 decimal place, using a dot or a comma.</p>
   <div class="card" id="a08-ft">
     <style>
       #a08-ft .a08-chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 12px}
@@ -732,7 +732,7 @@ code{color:var(--accent)}
     </style>
     <h4 style="margin-top:0">🗳 40 answers (click to mark)</h4>
     <div class="a08-chips"></div>
-    <div class="table-wrap" style="margin:0"><table><thead><tr><th>Answer</th><th>f</th><th>Percent, %</th><th>Valid percent, %</th></tr></thead><tbody></tbody></table></div>
+    <div class="table-wrap" style="margin:0"><table><thead><tr><th>Answer</th><th>f</th><th>Percentage, %</th><th>Valid percentage, %</th></tr></thead><tbody></tbody></table></div>
     <div class="row" style="margin-top:10px"><button type="button" class="btn sm primary a08-c">🧪 Check</button> <button type="button" class="btn sm a08-z">↺ Clear marks</button></div>
     <div class="a08-r"></div>
   </div>
@@ -758,11 +758,11 @@ code{color:var(--accent)}
     w.querySelector('.a08-z').onclick=function(){ ch.querySelectorAll('span').forEach(function(s){s.classList.remove('x');}); };
   })();
   </script>
-  <div class="callout tip"><span class="ct">The same table in Excel</span><p>If the answers are in B2:B41: f — <code>=COUNTIF($B$2:$B$41;A2)</code>, no answer — <code>=COUNTBLANK($B$2:$B$41)</code>, total — <code>=SUM(C2:C6)</code> (check: 40), percent — <code>=C2/$C$7*100</code>, valid percent — <code>=C2/($C$7-$C$6)*100</code>. Remember the absolute reference from practical class 7!</p></div>
+  <div class="callout tip"><span class="ct">The same table in Excel</span><p>If the answers are in B2:B41: f — <code>=COUNTIF($B$2:$B$41;A2)</code>, no answer — <code>=COUNTBLANK($B$2:$B$41)</code>, total — <code>=SUM(C2:C6)</code> (control: 40), percentage — <code>=C2/$C$7*100</code>, valid percentage — <code>=C2/($C$7-$C$6)*100</code>. Remember the absolute reference from Practical class 7!</p></div>
 
   <h3>Counting frequencies in Python</h3>
-  <p>Now let a program do the same job. In the tasks write <code>input()</code> without a prompt text; the <b>🧪 Check</b> button tests your program with several tests.</p>
-  <div class="w-py" id="py-1" data-title="1. Percentage calculator" data-desc="Two integers are entered: the number who chose the option k and the total respondents n. Print the percentage to 1 decimal place in the form «37.5%»." data-stdin="15\n40">
+  <p>Now let a program do the same job. In the tasks, write <code>input()</code> without a prompt text; the <b>🧪 Check</b> button tries your program on several tests.</p>
+  <div class="w-py" id="py-1" data-title="1. Percentage calculator" data-desc="Two integers are entered: the number k who chose the option and the total number of respondents n. Print the percentage to 1 decimal place in the form «37.5%»." data-stdin="15\n40">
   <script type="text/plain" class="kod">
 k = int(input())
 n = int(input())
@@ -775,7 +775,7 @@ n = int(input())
 print(f"{k / n * 100:.1f}%")
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="2. Percent and valid percent" data-desc="Three numbers are entered: k (those who chose the option), n (total questionnaires), m (non-respondents). Print two lines: «Foiz: X%» (Foiz = percent) and «Valid foiz: Y%» (valid percent) (to 1 decimal place)." data-stdin="15\n40\n3">
+  <div class="w-py" id="py-2" data-title="2. Percentage and valid percentage" data-desc="Three numbers are entered: k (chose the option), n (total questionnaires), m (did not answer). Print two lines: «Foiz: X%» and «Valid foiz: Y%» (to 1 decimal place)." data-stdin="15\n40\n3">
   <script type="text/plain" class="kod">
 k = int(input())
 n = int(input())
@@ -805,9 +805,9 @@ for javob in sorted(f):
   </script></div>
 </section>
 
-<section class="sec" data-toc="Percent, mean and others" data-sub="Topic 8.3">
-  <h2>Calculating percentages, averages and other simple descriptive statistics</h2>
-  <p class="lead-p">Now a quantitative question: 15 students said how many hours a day they spend on social networks. Sort the values and calculate. You may use a calculator — what matters is understanding the steps.</p>
+<section class="sec" data-toc="Percentage, mean and others" data-sub="Topic 8.3">
+  <h2>Calculating percentages, means and other simple descriptive statistics</h2>
+  <p class="lead-p">Now the quantitative question: 15 students said how many hours a day they spend on social networks. Sort the values and calculate. You may use a calculator — what matters is understanding the steps.</p>
   <div class="card" id="a08-st">
     <style>
       #a08-st .a08-vals{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
@@ -819,17 +819,17 @@ for javob in sorted(f):
       #a08-st input.no{border-color:var(--bad);background:rgba(220,38,38,.10)}
       #a08-st .a08-h{margin-top:10px;font-size:.92rem}
     </style>
-    <h4 style="margin-top:0">⏱ Daily social-network hours (15 students)</h4>
+    <h4 style="margin-top:0">⏱ Daily hours on social networks (15 students)</h4>
     <div class="a08-vals"></div>
     <div class="row"><button type="button" class="btn sm a08-sort">↕ Sort</button></div>
     <div class="a08-g">
       <label>n (count)<input data-k="n" inputmode="decimal"></label>
       <label>Sum Σx<input data-k="s" inputmode="decimal"></label>
-      <label>Mean (2 decimals)<input data-k="m" inputmode="decimal"></label>
+      <label>Mean (2 places)<input data-k="m" inputmode="decimal"></label>
       <label>Median<input data-k="me" inputmode="decimal"></label>
       <label>Mode<input data-k="mo" inputmode="decimal"></label>
       <label>Range (max − min)<input data-k="r" inputmode="decimal"></label>
-      <label>Standard deviation, n − 1 (2 decimals)<input data-k="sd" inputmode="decimal"></label>
+      <label>Standard deviation, n − 1 (2 places)<input data-k="sd" inputmode="decimal"></label>
     </div>
     <div class="row" style="margin-top:10px"><button type="button" class="btn sm primary a08-chk">🧪 Check</button> <button type="button" class="btn sm a08-hint">💡 Help with SD</button></div>
     <div class="a08-h"></div>
@@ -856,9 +856,9 @@ for javob in sorted(f):
   })();
   </script>
 
-  <h3>Ordinal scale: cumulative percent</h3>
-  <p>40 answers to the question «Are you satisfied with student life?» (1 — not at all … 5 — completely): rating 1 — 2, rating 2 — 5, rating 3 — 10, rating 4 — 15, rating 5 — 8. Cumulative percent: «42.5% of the ratings are 3 or lower», «57.5% are 4 and 5». Automate this in Python.</p>
-  <div class="w-py" id="py-4" data-title="4. Cumulative percent" data-desc="Five numbers on one line — the frequencies of ratings 1, 2, 3, 4, 5 (separated by spaces). For each rating print «k-baho: P% (kumulyativ K%)» (k-baho = rating k, kumulyativ = cumulative) to 1 decimal place." data-stdin="2 5 10 15 8">
+  <h3>Ordinal scale: cumulative percentage</h3>
+  <p>40 answers to the question “Are you satisfied with student life?” (1 — not at all … 5 — completely): score 1 — 2 answers, 2 — 5, 3 — 10, 4 — 15, 5 — 8. Cumulative percentage: “42.5% of the scores are 3 or lower”, “57.5% are 4 or 5”. Automate this in Python.</p>
+  <div class="w-py" id="py-4" data-title="4. Cumulative percentage" data-desc="One line holds 5 numbers — the frequencies of scores 1, 2, 3, 4, 5 (separated by spaces). For each score print «k-baho: P% (kumulyativ K%)» to 1 decimal place." data-stdin="2 5 10 15 8">
   <script type="text/plain" class="kod">
 f = [int(x) for x in input().split()]
 n = sum(f)
@@ -875,7 +875,7 @@ for i, son in enumerate(f, 1):
     print(f"{i}-baho: {p:.1f}% (kumulyativ {kum:.1f}%)")
   </script></div>
 
-  <div class="w-py" id="py-5" data-title="5. Mean and median" data-desc="Numbers (hours) separated by spaces are entered on one line. Print two lines: «O‘rtacha: X» (mean) and «Mediana: Y» (median) — both to 2 decimal places. Use the statistics module." data-stdin="2 3 3 4 4 4 5 5 6 3 2 7 4 1 5">
+  <div class="w-py" id="py-5" data-title="5. Mean and median" data-desc="Numbers (hours) are entered on one line, separated by spaces. Print two lines: «O‘rtacha: X» and «Mediana: Y» — both to 2 decimal places. Use the statistics module." data-stdin="2 3 3 4 4 4 5 5 6 3 2 7 4 1 5">
   <script type="text/plain" class="kod">
 import statistics
 x = [float(t) for t in input().split()]
@@ -888,7 +888,7 @@ print(f"O‘rtacha: {statistics.mean(x):.2f}")
 print(f"Mediana: {statistics.median(x):.2f}")
   </script></div>
 
-  <div class="w-trials" data-title="Predict: how will the indicators change?" data-desc="Check by giving new data to the program from task 5 above."><script type="application/json">
+  <div class="w-trials" data-title="Predict: how will the measures change?" data-desc="Check by giving new data to the program from task 5 above."><script type="application/json">
   [{"t":"One «phone fanatic»","task":"<p>Add <code>16</code> to the end of the list (16 hours a day!).</p>","predict":{"q":"Which indicator changes more?","o":["O‘rtacha","Mediana","Both the same","Hech biri"],"a":0},"result":"O‘rtacha 3,87 → 4,63; mediana 4 → 4","why":"16 was added to the sum, so the mean rose sharply. The median looks only at the middle value.","more":"In a report: «half of the students spend more than 4 hours a day» (median) — this is a statement protected from extreme values."},
    {"t":"Everyone the same","task":"<p>Kiriting: <code>3 3 3 3 3</code></p>","predict":{"q":"What does the standard deviation equal?","o":["3","0","1","Hisoblab bo‘lmaydi"],"a":1},"result":"SD = 0","why":"All values equal the mean — there is no deviation.","more":"In sociology, SD ≈ 0 means the group’s opinion is uniform (consensus)."},
    {"t":"An even-sized series","task":"<p>Kiriting: <code>1 9</code></p>","predict":{"q":"Mediana?","o":["1","9","5","Mavjud emas"],"a":2},"result":"Mediana = 5,00","why":"With an even count, the average of the two middle values is taken: (1 + 9)/2.","more":"In such a case the median may be a value nobody gave — this is normal."}]
@@ -896,18 +896,18 @@ print(f"Mediana: {statistics.median(x):.2f}")
 </section>
 
 <section class="sec" data-toc="Sociological interpretation" data-sub="Topic 8.4">
-  <h2>Briefly interpreting the obtained results from a sociological point of view</h2>
-  <p class="lead-p">The numbers are ready. Now turn them into 3–4 sentences that a teacher, a dean or a journalist can understand. A good interpretation formula: <b>base + main number + comparison + careful note</b>.</p>
-  <div class="table-wrap"><div class="cap">Table 8.2. The «language» of interpretation</div>
+  <h2>Briefly interpreting the results from a sociological point of view</h2>
+  <p class="lead-p">The numbers are ready. Now turn them into 3–4 sentences that a teacher, a dean or a journalist would understand. The formula for a good interpretation: <b>base + key number + comparison + cautious comment</b>.</p>
+  <div class="table-wrap"><div class="cap">Table 8.2. The “language” of interpretation</div>
   <table><thead><tr><th>Number</th><th>✕ Bad interpretation</th><th>✓ Good interpretation</th></tr></thead><tbody>
-    <tr><td>Valid percent 40.5%</td><td>«40 percent of students are addicted to the phone»</td><td>«Of the 37 students who answered, 40.5 percent said they mainly spend their free time on social networks»</td></tr>
-    <tr><td>Median 4 hours</td><td>«Everyone sits 4 hours»</td><td>«Half of the students spend 4 or more hours a day on social networks»</td></tr>
-    <tr><td>Mode — social network</td><td>«There are no other activities»</td><td>“The most frequently chosen answer is social networks; in second place is communication with friends (24,3%)”</td></tr>
-    <tr><td>SD 1.6 hours</td><td>(not mentioned at all)</td><td>«The answers are relatively uniform: most students are in the 2–6 hour range»</td></tr>
+    <tr><td>Valid percentage 40.5%</td><td>“40 percent of students are addicted to their phones”</td><td>“40.5 percent of the 37 students who answered said they spend their free time mainly on social networks”</td></tr>
+    <tr><td>Median 4 hours</td><td>“Everyone spends 4 hours online”</td><td>“Half of the students spend 4 hours a day or more on social networks”</td></tr>
+    <tr><td>Mode — social networks</td><td>“There are no other activities”</td><td>“The most frequent answer is social networks; second is spending time with friends (24.3%)”</td></tr>
+    <tr><td>SD 1.6 hours</td><td>(not mentioned at all)</td><td>“The answers are fairly similar: most students fall between 2 and 6 hours”</td></tr>
   </tbody></table></div>
 
   <h3>Interpretation builder</h3>
-  <p>Results: 62% of urban students (n = 120) and 55% of rural students (n = 80) study in online courses. For each part choose the most correct option and check.</p>
+  <p>Results: 62% of city students (n = 120) and 55% of rural students (n = 80) study on online courses. Choose the most accurate option for each part and check.</p>
   <div class="card" id="a08-tb">
     <style>
       #a08-tb .a08-sl{display:grid;gap:10px}
@@ -952,23 +952,23 @@ print(f"Mediana: {statistics.median(x):.2f}")
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Calculating valid percent by dividing by 40</td><td>the percentages sum to 92.5%</td><td>the denominator is those who answered (37)</td></tr>
-    <tr><td>Taking the median from an unsorted series</td><td>a random «middle» number</td><td>first arrange in ascending order</td></tr>
-    <tr><td>Taking one middle value in an even-sized series</td><td>a wrong median</td><td>the average of the two middle ones</td></tr>
-    <tr><td>Dividing SD by n (for a sample)</td><td>SD comes out slightly smaller</td><td>for a sample (n − 1): <code>STDEV.S</code></td></tr>
-    <tr><td>Recalculating ranges from rounded percentages</td><td>rounding error accumulates</td><td>calculate from unrounded values</td></tr>
-    <tr><td>Giving cumulative percent for a nominal question</td><td>a meaningless sentence: «75% up to sport and books»</td><td>only on an ordinal/quantitative scale</td></tr>
+    <tr><td>Calculating the valid percentage by dividing by 40</td><td>the percentages add up to 92.5%</td><td>the denominator is those who answered (37)</td></tr>
+    <tr><td>Taking the median from an unsorted series</td><td>a random “middle” number</td><td>sort in ascending order first</td></tr>
+    <tr><td>Taking a single middle value in a series with an even number of items</td><td>wrong median</td><td>the average of the two middle values</td></tr>
+    <tr><td>Dividing by n for SD (for a sample)</td><td>SD comes out slightly too small</td><td>for a sample use (n − 1): <code>STDEV.S</code></td></tr>
+    <tr><td>Recalculating intervals from rounded percentages</td><td>rounding error accumulates</td><td>calculate from unrounded values</td></tr>
+    <tr><td>Giving a cumulative percentage for a nominal question</td><td>a meaningless sentence: “75% up to sport and books”</td><td>only on ordinal or quantitative scales</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: an automatic frequencies report</h3>
-    <p>Answers separated by commas are entered on one line; <code>-</code> means no answer. The program must print a report like the Frequencies table in SPSS. <span class="xp">+60 XP</span></p>
+    <h3>Boss level: an automatic frequency report</h3>
+    <p>Answers are entered on one line, separated by commas; <code>-</code> means no answer. The program should print a report like the SPSS Frequencies table. <span class="xp">+60 XP</span></p>
     <ul>
-      <li>Answers in <b>descending</b> order of frequency, and in <b>alphabetical</b> order if equal: <code>javob: f | foiz% | valid%</code> (percentages to 1 decimal place).</li>
-      <li>Then <code>Javob yo‘q: m | foiz%</code> (even if there are no non-responses, with 0).</li>
+      <li>Answers in <b>descending</b> order of frequency, ties in <b>alphabetical</b> order: <code>javob: f | foiz% | valid%</code> (percentages to 1 decimal place).</li>
+      <li>Then <code>Javob yo‘q: m | foiz%</code> (even if there are no missing answers, show 0).</li>
       <li>At the end <code>Jami: N | 100.0%</code>.</li>
     </ul>
     <p><b>Tip:</b> <code>sorted(f.items(), key=lambda t: (-t[1], t[0]))</code>.</p>
@@ -1007,25 +1007,25 @@ print(f"Jami: {n} | 100.0%")
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What are absolute and relative frequency? Give an example.</summary><p>Absolute is the number of answers (15), relative is its ratio to the total (15/40 = 0,375 or 37,5%).</p></details>
-    <details class="qa"><summary>When do percent and valid percent differ, and which one is given in a report?</summary><p>They differ when there are non-respondents. Usually the valid percent is given and the number of non-respondents is shown separately.</p></details>
-    <details class="qa"><summary>How is cumulative percent calculated and on which scales is it used?</summary><p>The percentages of the previous options are added one after another; meaningful for ordinal and quantitative scales.</p></details>
-    <details class="qa"><summary>How do you find the median in an odd-sized and an even-sized series?</summary><p>First you sort; with an odd count it is the middle element, with an even count the average of the two middle ones.</p></details>
-    <details class="qa"><summary>State the steps for calculating the standard deviation.</summary><p>Mean → deviations → squares → sum → divide by (n − 1) → square root.</p></details>
-    <details class="qa"><summary>Why is it useful to give the median together with the mean?</summary><p>Their difference shows the skewness of the distribution and the influence of extreme values.</p></details>
-    <details class="qa"><summary>What is the difference between percent and percentage point?</summary><p>A percentage point is the difference between two percentages (62 − 55 = 7 p.p.), while a percent change is relative (7/55 ≈ 12,7%).</p></details>
-    <details class="qa"><summary>How is a sociological interpretation built?</summary><p>Base (who, n) + main number + comparison + reliability (sampling error) + a careful note (a hypothesis, not a cause).</p></details>
+    <details class="qa"><summary>What are absolute and relative frequency? Give an example.</summary><p>Absolute — the number of answers (15); relative — its ratio to the total (15/40 = 0.375 or 37.5%).</p></details>
+    <details class="qa"><summary>When do the percentage and valid percentage differ, and which one goes into a report?</summary><p>They differ when there are non-responses. Usually the valid percentage is reported, and the number of non-responses is shown separately.</p></details>
+    <details class="qa"><summary>How is the cumulative percentage calculated, and on which scales is it used?</summary><p>The percentages of the preceding options are added one after another; it is meaningful on ordinal and quantitative scales.</p></details>
+    <details class="qa"><summary>How do you find the median of a series with an odd and an even number of values?</summary><p>First sort; with an odd number it is the middle element, with an even number the average of the two middle ones.</p></details>
+    <details class="qa"><summary>Name the steps for calculating the standard deviation.</summary><p>Mean → deviations → squares → sum → divide by (n − 1) → square root.</p></details>
+    <details class="qa"><summary>Why is it useful to report the median along with the mean?</summary><p>The difference between them shows the skew of the distribution and the effect of extreme values.</p></details>
+    <details class="qa"><summary>What is the difference between a percentage and a percentage point?</summary><p>A percentage point is the difference between two percentages (62 − 55 = 7 p.p.), while a percentage change is relative (7/55 ≈ 12.7%).</p></details>
+    <details class="qa"><summary>How is a sociological interpretation constructed?</summary><p>Base (who, n) + key number + comparison + reliability (sampling error) + cautious comment (a hypothesis, not a cause).</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The independent-study topic in the course syllabus: <b>«Digital data processing, Big Data and computational sociology»</b> (12 hours). Calculating with a program, as in today’s Boss task, is the simplest form of computational sociology: the rule is written once, then applied to data of any size.</p>
+  <p>Independent study topic from the course syllabus: <b>“Digital data processing, Big Data and computational sociology”</b> (12 hours). Calculating with a program, as in today's Boss task, is the simplest form of computational sociology: the rule is written once and then applied to data of any size.</p>
   <ol class="num-list">
-    <li>Collect at least 30 answers to the questions of your variant (classmates, Google Forms).</li>
-    <li>A frequency table (f, percent, valid percent) for a nominal question — with Excel formulas.</li>
-    <li>For a quantitative question, n, mean, median, mode, range, SD — in Excel and in Python code similar to the Boss program; show that the results agree.</li>
-    <li>Write a 4–5 sentence sociological interpretation (base, number, comparison, reliability, note).</li>
+    <li>Collect at least 30 answers to the questions of your variant (group mates, Google Forms).</li>
+    <li>A frequency table for the nominal question (f, percentage, valid percentage) — with Excel formulas.</li>
+    <li>For the quantitative question: n, mean, median, mode, range, SD — in Excel and in Python code similar to the Boss program; show that the results match.</li>
+    <li>Write a 4–5 sentence sociological interpretation (base, number, comparison, reliability, comment).</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["Main news source (nominal) + daily minutes spent reading news.","Favorite sport + weekly training hours.","Way of getting to the university + travel time (minutes).","Preferred social network + daily hours of use.","Main type of monthly expense + monthly expense (thousand soum).","Book genre + pages read per month.","Main factor in choosing a profession + satisfaction with studies (1–5).","Free-time activity + weekly free hours.","Online shopping platform + number of orders per month.","Music genre + daily minutes of listening to music.","Foreign language + weekly hours of language study.","Type of residence (dorm/rented/home) + daily hours of sleep."]
@@ -1033,22 +1033,22 @@ print(f"Jami: {n} | 100.0%")
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
     <tr><td>Data collected (n ≥ 30), non-responses marked correctly</td><td>1</td></tr>
-    <tr><td>Frequency table and percentages are error-free</td><td>1</td></tr>
+    <tr><td>The frequency table and percentages are error-free</td><td>1</td></tr>
     <tr><td>Descriptive statistics match in Excel and Python</td><td>2</td></tr>
-    <tr><td>The interpretation contains all 5 elements</td><td>1</td></tr>
+    <tr><td>The interpretation includes all 5 elements</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Count first</b>The absolute frequency is the base of any percentage; the total is the check.</div>
-    <div><b>Two kinds of percent</b>Percent — out of all; valid percent — out of those who answered.</div>
+    <div><b>Count first</b>The absolute frequency is the basis of every percentage; the total is the control.</div>
+    <div><b>Two kinds of percentage</b>Percentage — of everyone, valid percentage — of those who answered.</div>
     <div><b>Cumulative</b>Only for ordinal and quantitative questions.</div>
-    <div><b>Center</b>Mean, median, mode — comparing all three reveals the distribution.</div>
-    <div><b>Spread</b>Range and SD (n − 1) — how uniform the opinions are.</div>
-    <div><b>Three tools</b>Understanding by hand, speed in Excel, automation in Python — the result is the same.</div>
-    <div><b>Interpretation</b>Base + number + percentage points + ±error + a careful note.</div>
+    <div><b>Centre</b>Mean, median, mode — comparing all three reveals the distribution.</div>
+    <div><b>Spread</b>Range and SD (n − 1) — how similar the opinions are.</div>
+    <div><b>Three tools</b>Understand by hand, work fast in Excel, automate in Python — the result is the same.</div>
+    <div><b>Interpretation</b>Base + number + percentage points + ±error + cautious comment.</div>
   </div>
 </section>
 <section class="final" id="natija">
