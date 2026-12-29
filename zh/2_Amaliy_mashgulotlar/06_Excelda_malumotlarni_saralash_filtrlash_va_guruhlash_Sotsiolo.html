@@ -6,7 +6,7 @@
 <title>实践课 6. 在 Excel 中对数据进行排序、筛选和分组。按给定特征对社会学数据进行升序或降序排序。使用筛选工具提取所需的受访者或指标。按类别对数据分组并为分析做好准备 — 数字信息技术</title>
 <meta name="description" content="上次实践课你为“学生与社交网络”调查创建了表格。今天我们要和这张表“对话”：谁在网上花的时间最多？住宿舍的女生有多少？哪个年级的平均成绩高？回答这些问题不用公式——只用排序、筛选和分组。练习先在含20名受访者的教学表格模拟器中完成，然后在Excel中做同样的操作。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/06_Excelda_malumotlarni_saralash_filtrlash_va_guruhlash_Sotsiolo.html">
+<link rel="canonical" href="https://eduhakimov.uz/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/06_Excelda_malumotlarni_saralash_filtrlash_va_guruhlash_Sotsiolo.html">
 <meta name="theme-color" content="#F7F5F0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('rt26:theme')||'light')}catch(e){}</script>
@@ -618,7 +618,7 @@ code{color:var(--accent)}
 .hook,.hook .q{overflow-wrap:anywhere}.sec .card [class$="-fn"]{overflow-wrap:anywhere}
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/06_Excelda_malumotlarni_saralash_filtrlash_va_guruhlash_Sotsiolo.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/2_Amaliy_mashgulotlar/06_Excelda_malumotlarni_saralash_filtrlash_va_guruhlash_Sotsiolo.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/2_Amaliy_mashgulotlar/06_Excelda_malumotlarni_saralash_filtrlash_va_guruhlash_Sotsiolo.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/06_Excelda_malumotlarni_saralash_filtrlash_va_guruhlash_Sotsiolo.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/06_Excelda_malumotlarni_saralash_filtrlash_va_guruhlash_Sotsiolo.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/06_Excelda_malumotlarni_saralash_filtrlash_va_guruhlash_Sotsiolo.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/raqamli-texnologiyalar/en/2_Amaliy_mashgulotlar/06_Excelda_malumotlarni_saralash_filtrlash_va_guruhlash_Sotsiolo.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/raqamli-texnologiyalar/ru/2_Amaliy_mashgulotlar/06_Excelda_malumotlarni_saralash_filtrlash_va_guruhlash_Sotsiolo.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/06_Excelda_malumotlarni_saralash_filtrlash_va_guruhlash_Sotsiolo.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/06_Excelda_malumotlarni_saralash_filtrlash_va_guruhlash_Sotsiolo.html">
 </head>
 <body data-prog="rat">
 <script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "rat", "title": "在 Excel 中对数据进行排序、筛选和分组。按给定特征对社会学数据进行升序或降序排序。使用筛选工具提取所需的受访者或指标。按类别对数据分组并为分析做好准备", "lead": "上次实践课你为“学生与社交网络”调查创建了表格。今天我们要和这张表“对话”：谁在网上花的时间最多？住宿舍的女生有多少？哪个年级的平均成绩高？回答这些问题不用公式——只用<b>排序</b>、<b>筛选</b>和<b>分组</b>。练习先在含20名受访者的教学表格模拟器中完成，然后在Excel中做同样的操作。", "duration": "2课时（80分钟）", "goals": ["按一个或多个字段对数据进行安全的升序和降序排序", "理解“扩展选定区域”规则，避免排序时“打乱”行的错误", "用自动筛选及文本、数值条件筛出所需受访者并统计人数", "按类别对数据分组并计算分类汇总（计数、平均值）", "将数值变量划分为组（年龄组），为分析做准备", "从社会学角度简要解读排序和分组结果"], "plan": ["在 Excel 中排序、筛选和分组数据", "按指定字段对社会学数据进行升序或降序排序", "利用筛选工具提取所需的受访者或指标", "按类别对数据分组，为分析做准备"], "file": "06_Excelda_malumotlarni_saralash_filtrlash_va_guruhlash_Sotsiolo.html"}</script>
@@ -1094,7 +1094,7 @@ for toifa in sorted(son):
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="05_Microsoft_Excelda_sotsiologik_malumotlar_jadvalini_yaratish_S.html"><small>← 上一课</small><b>实践课 5. 在 Microsoft Excel 中创建社会学数据表。为社会学研究结果设计 Excel 工作表的结构。将受访者和变量数据正确地放入行和列中。设置表格格式，使其便于后续分析</b></a><a class="next" href="07_Excel_formulalari_va_funksiyalari_yordamida_sotsiologik_hisob.html"><small>下一课 →</small><b>实践课 7. 使用 Excel 公式和函数进行社会学计算。借助 Excel 公式对社会学数据进行简单的数学计算。通过统计函数和逻辑函数求出总值、平均值及其他结果。检查计算结果的正确性并在表格中汇总</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《数字信息技术》课程大纲（RAT1106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《数字信息技术》课程大纲（RAT1106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

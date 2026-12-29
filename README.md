@@ -2,7 +2,7 @@
 
 Raqamli axborot texnologiyalari – interaktiv darslik
 
-**Ochish:** https://eduhakimov.github.io/raqamli-texnologiyalar/
+**Ochish:** https://eduhakimov.uz/raqamli-texnologiyalar/
 
 O'rnatish talab qilinmaydi: brauzerda ishlaydi.
 

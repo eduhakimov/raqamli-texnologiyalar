@@ -6,7 +6,7 @@
 <title>实践课 12. 通过表格和曲线图分析调查结果。按类别对调查答案分组并创建汇总表。在图表和曲线图中展示主要指标。通过对比可视化结果与数值结果得出社会学结论 — 数字信息技术</title>
 <meta name="description" content="问卷关闭了，Google Sheets里是一张60行的回答表。现在主要工作开始了：对回答进行分组、制作汇总表（数据透视表）、用图表展示主要指标，并对照数字与图形得出有依据的结论。本课你将使用数据透视表模拟器、李克特量表图表和“结论裁判”。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/12_Sorovnoma_natijalarini_jadval_va_grafiklar_orqali_tahlil_qili.html">
+<link rel="canonical" href="https://eduhakimov.uz/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/12_Sorovnoma_natijalarini_jadval_va_grafiklar_orqali_tahlil_qili.html">
 <meta name="theme-color" content="#F7F5F0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('rt26:theme')||'light')}catch(e){}</script>
@@ -618,7 +618,7 @@ code{color:var(--accent)}
 .hook,.hook .q{overflow-wrap:anywhere}.sec .card [class$="-fn"]{overflow-wrap:anywhere}
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/12_Sorovnoma_natijalarini_jadval_va_grafiklar_orqali_tahlil_qili.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/raqamli-texnologiyalar/en/2_Amaliy_mashgulotlar/12_Sorovnoma_natijalarini_jadval_va_grafiklar_orqali_tahlil_qili.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/raqamli-texnologiyalar/ru/2_Amaliy_mashgulotlar/12_Sorovnoma_natijalarini_jadval_va_grafiklar_orqali_tahlil_qili.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/12_Sorovnoma_natijalarini_jadval_va_grafiklar_orqali_tahlil_qili.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/12_Sorovnoma_natijalarini_jadval_va_grafiklar_orqali_tahlil_qili.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/12_Sorovnoma_natijalarini_jadval_va_grafiklar_orqali_tahlil_qili.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/raqamli-texnologiyalar/en/2_Amaliy_mashgulotlar/12_Sorovnoma_natijalarini_jadval_va_grafiklar_orqali_tahlil_qili.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/raqamli-texnologiyalar/ru/2_Amaliy_mashgulotlar/12_Sorovnoma_natijalarini_jadval_va_grafiklar_orqali_tahlil_qili.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/raqamli-texnologiyalar/zh/2_Amaliy_mashgulotlar/12_Sorovnoma_natijalarini_jadval_va_grafiklar_orqali_tahlil_qili.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/raqamli-texnologiyalar/2_Amaliy_mashgulotlar/12_Sorovnoma_natijalarini_jadval_va_grafiklar_orqali_tahlil_qili.html">
 </head>
 <body data-prog="rat">
 <script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "rat", "title": "通过表格和曲线图分析调查结果。按类别对调查答案分组并创建汇总表。在图表和曲线图中展示主要指标。通过对比可视化结果与数值结果得出社会学结论", "lead": "问卷关闭了，Google Sheets里是一张60行的回答表。现在主要工作开始了：对回答进行<b>分组</b>、制作<b>汇总表</b>（数据透视表）、用<b>图表</b>展示主要指标，并对照数字与图形得出<b>有依据的结论</b>。本课你将使用数据透视表模拟器、李克特量表图表和“结论裁判”。", "duration": "2课时（80分钟）", "goals": ["根据研究问题制定问卷分析计划（问题 → 变量 → 表格 → 图表）", "将回答重新编码为类别（年龄组、把李克特量表归并为 3 组）", "在 Excel 和 Google Sheets 中用数据透视表（PivotTable）编制频数表、交叉表和平均值表", "用发散型（diverging）堆积图呈现李克特量表的回答", "对比可视化结果与数值结果，区分有依据、无依据和需要谨慎对待的结论", "完成至少 6 个带自动检查的任务"], "plan": ["用表格和图形分析问卷结果", "按类别对问卷回答分组并制作汇总表", "用图表和图形呈现主要指标", "通过对比可视化结果与数值结果得出社会学结论"], "file": "12_Sorovnoma_natijalarini_jadval_va_grafiklar_orqali_tahlil_qili.html"}</script>
@@ -1114,7 +1114,7 @@ for g in guruhlar:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="11_Aholi_ijtimoiy_guruhlar_va_ijtimoiy_jarayonlarga_oid_malumotl.html"><small>← 上一课</small><b>实践课 11. 人口、社会群体和社会过程数据的可视化。选择并整理有关人口和各社会群体的统计数据。以表格、图表和曲线图的形式将数据可视化。依据可视化结果找出社会群体和社会过程之间的差异与趋势</b></a><a class="next" href="13_Internet_va_ijtimoiy_tarmoqlardan_sotsiologik_malumotlarni_iz.html"><small>下一课 →</small><b>实践课 13. 从互联网和社交网络中搜索社会学数据。针对给定的社会学问题，从互联网和社交网络中查找相关资料。评估所找来源的作者、时效性和可靠性。选择对研究有用的数字信息并加以整理</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《数字信息技术》课程大纲（RAT1106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《数字信息技术》课程大纲（RAT1106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>
